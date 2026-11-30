@@ -28,9 +28,9 @@ STEP = Path(__file__).resolve().parents[2]
         (
             "triple_join",
             "triple_join/model.py",
-            4200,
-            (-10, -10, -2.5),
-            (10, 10, 15.5),
+            8200,
+            (-15, -15, -2.5),
+            (15, 15, 15.5),
             3,
         ),
         ("moved_join", "moved_join/model.py", 4200, (-8, -10, -2.5), (12, 10, 15.5), 3),
