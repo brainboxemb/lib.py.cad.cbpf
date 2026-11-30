@@ -215,18 +215,30 @@ renders the same error object consumed by future MCP integrations.&lt;/p&gt;
       <description>
         
         
-        &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work.&lt;/p&gt;
+        &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
+qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0000--step0001&#34;&gt;Step0000 / step0001&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0000--step0001&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0000--step0001&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create a separate change proposal for repository/tooling bootstrap and the one-box frontend-only implementation. Review it before implementing. Inspect template.cad.library for the minimal reusable CI path; configure Python coding standards, isolated tests, generated API inventory/reference/concept overview and IR evidence. Prove the example runs without any backend. Review all source and evidence before S2.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;step0002&#34;&gt;Step0002&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0002&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0002&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Add one real backend interaction without changing the user example unnecessarily. Define the execution contract, separate runtime setup, trace and geometry verification. Review before S3.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;step0003&#34;&gt;Step0003&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0003&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0003&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Propose explicit representation of two independent boxes. Prove frontend-only operation without backend runtime. Retain the prior step as an independent snapshot.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0002-infrastructure-closeout-16&#34;&gt;Step0002 infrastructure closeout (#16)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0002-infrastructure-closeout-16&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0002-infrastructure-closeout-16&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The S2 library is qualified on dev. Complete the shared PR evidence lane
+(build/pr, Pages /pr/), including live ownership, candidate qualification
+publication, release/conflict behavior and synchronization to dev.
+Keep the stable library lane unchanged until a reviewed grouped promotion.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;step0003--selectable-stub-backend-17&#34;&gt;Step0003 — selectable stub backend (#17)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0003--selectable-stub-backend-17&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0003--selectable-stub-backend-17&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Prepare the change proposal for a separately installable snapshot based on
+the accepted S2 source. Preserve Forge().configure_backend(backend) and
+the explicit session lifecycle. Select a stub or SolidCraft through the
+same library contract and thin CLI. Prove deterministic stub operations
+without any CAD runtime, and clearly distinguish simulated results from
+observed CAD geometry. Review the proposal before implementation.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;step0004--multiple-independent-objects&#34;&gt;Step0004 — multiple independent objects&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0004--multiple-independent-objects&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0004--multiple-independent-objects&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;After S3 acceptance, propose two independent boxes in one neutral model.
+Prove frontend-only operation without CAD runtime or implicit union.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;step0005--multiple-objects-on-a-backend&#34;&gt;Step0005 — multiple objects on a backend&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0005--multiple-objects-on-a-backend&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0005--multiple-objects-on-a-backend&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;After S4 acceptance, propose actual multi-object execution and identity
+handling. Later feature ordering remains governed by requirements.md.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S0/S1 acceptance -&amp;gt; S2 acceptance -&amp;gt; S3 acceptance. Later phase order belongs to requirements.md until selected for implementation.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;open-decisions&#34;&gt;Open decisions&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;open-decisions&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#open-decisions&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1: package names, IR and geometry conventions, tool selection and minimal shared CI adoption. S2: actual backend protocol and version/setup. Build override schema and publication mechanism must be proven rather than assumed.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S2 infrastructure closeout -&amp;gt; S3 acceptance -&amp;gt; S4 acceptance -&amp;gt; S5.
+Promote dev to main only at an explicitly reviewed meaningful boundary.&lt;/p&gt;
 
       </description>
     </item>
@@ -302,19 +314,19 @@ renders the same error object consumed by future MCP integrations.&lt;/p&gt;
 			&lt;tr&gt;
 					&lt;td&gt;REQ-009&lt;/td&gt;
 					&lt;td&gt;Multiple independent objects&lt;/td&gt;
-					&lt;td&gt;S3&lt;/td&gt;
+					&lt;td&gt;S4&lt;/td&gt;
 					&lt;td&gt;Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;REQ-010&lt;/td&gt;
 					&lt;td&gt;Transformations&lt;/td&gt;
-					&lt;td&gt;S4+&lt;/td&gt;
+					&lt;td&gt;S5+&lt;/td&gt;
 					&lt;td&gt;Verify intended coordinate transform and actual geometry.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;REQ-011&lt;/td&gt;
 					&lt;td&gt;Boolean operations&lt;/td&gt;
-					&lt;td&gt;S4+&lt;/td&gt;
+					&lt;td&gt;S5+&lt;/td&gt;
 					&lt;td&gt;Verify union/difference semantics and resulting geometry.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
@@ -401,16 +413,34 @@ renders the same error object consumed by future MCP integrations.&lt;/p&gt;
 					&lt;td&gt;S1/S2&lt;/td&gt;
 					&lt;td&gt;Generate concept overview from API inventory; distinguish untested, unsupported and observed execution.&lt;/td&gt;
 			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;REQ-026&lt;/td&gt;
+					&lt;td&gt;Structured actionable diagnostics&lt;/td&gt;
+					&lt;td&gt;S1&lt;/td&gt;
+					&lt;td&gt;Stable codes, source context when known, and actual unsupported Sphere rejection evidence.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;REQ-027&lt;/td&gt;
+					&lt;td&gt;Selectable test backend&lt;/td&gt;
+					&lt;td&gt;S3&lt;/td&gt;
+					&lt;td&gt;Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;REQ-028&lt;/td&gt;
+					&lt;td&gt;Shared PR evidence&lt;/td&gt;
+					&lt;td&gt;S2 closeout&lt;/td&gt;
+					&lt;td&gt;One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes.&lt;/td&gt;
+			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;| REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;phase-gates&#34;&gt;Phase gates&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;phase-gates&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#phase-gates&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.&lt;/li&gt;
 &lt;li&gt;S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.&lt;/li&gt;
 &lt;li&gt;S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.&lt;/li&gt;
-&lt;li&gt;S3 / step0003: two independent boxes, frontend-only proof; retain the S2 backend code but do not require it for this test.&lt;/li&gt;
-&lt;li&gt;S4 / step0004: two boxes with backend, proposed follow-up.&lt;/li&gt;
+&lt;li&gt;S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.&lt;/li&gt;
+&lt;li&gt;S4 / step0004: two independent boxes, frontend-only proof.&lt;/li&gt;
+&lt;li&gt;S5 / step0005: two boxes with backend, proposed follow-up.&lt;/li&gt;
 &lt;li&gt;Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.&lt;/p&gt;

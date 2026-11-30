@@ -9,18 +9,22 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.forge.DEV/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Plan – Forge DEV</title>
-  <meta name="description" content="Forge DEV plan This canonical plan on main contains only unfinished work.
-Current work Step0000 / step0001 Create a separate change proposal for repository/tooling bootstrap and the one-box frontend-only implementation. Review it before implementing. Inspect template.cad.library for the minimal reusable CI path; configure Python coding standards, isolated tests, generated API inventory/reference/concept overview and IR evidence. Prove the example runs without any backend. Review all source and evidence before S2." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
+  <meta name="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
+Current work Step0002 infrastructure closeout (#16) The S2 library is qualified on dev. Complete the shared PR evidence lane (build/pr, Pages /pr/), including live ownership, candidate qualification publication, release/conflict behavior and synchronization to dev. Keep the stable library lane unchanged until a reviewed grouped promotion." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
 
 <meta property="og:title" content="Plan">
 <meta
   property="og:description"
   content="
     
-      Forge DEV planThis canonical plan on main contains only unfinished work.
+      Forge DEV planThis canonical plan on main contains only unfinished work. Completed
+qualification history belongs in log.md; live status belongs in GitHub.
 Current work
-    Step0000 / step0001
-    Create a separate change proposal for repository/tooling bootstrap and the one-box frontend-only implementation. Review it before implementing. Inspect template.cad.library for the minimal reusable CI path; configure Python coding standards, isolated tests, generated API inventory/reference/concept overview and IR evidence. Prove the example runs without any backend. Review all source and evidence before S2.
+    Step0002 infrastructure closeout (#16)
+    The S2 library is qualified on dev. Complete the shared PR evidence lane
+(build/pr, Pages /pr/), including live ownership, candidate qualification
+publication, release/conflict behavior and synchronization to dev.
+Keep the stable library lane unchanged until a reviewed grouped promotion.
     
   ">
 <meta
@@ -34,13 +38,13 @@ Current work
 
 
 	<meta itemprop="name" content="Plan">
-	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work.
-Current work Step0000 / step0001 Create a separate change proposal for repository/tooling bootstrap and the one-box frontend-only implementation. Review it before implementing. Inspect template.cad.library for the minimal reusable CI path; configure Python coding standards, isolated tests, generated API inventory/reference/concept overview and IR evidence. Prove the example runs without any backend. Review all source and evidence before S2.">
-	<meta itemprop="wordCount" content="170">
+	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
+Current work Step0002 infrastructure closeout (#16) The S2 library is qualified on dev. Complete the shared PR evidence lane (build/pr, Pages /pr/), including live ownership, candidate qualification publication, release/conflict behavior and synchronization to dev. Keep the stable library lane unchanged until a reviewed grouped promotion.">
+	<meta itemprop="wordCount" content="203">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
-	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work.
-Current work Step0000 / step0001 Create a separate change proposal for repository/tooling bootstrap and the one-box frontend-only implementation. Review it before implementing. Inspect template.cad.library for the minimal reusable CI path; configure Python coding standards, isolated tests, generated API inventory/reference/concept overview and IR evidence. Prove the example runs without any backend. Review all source and evidence before S2.">
+	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
+Current work Step0002 infrastructure closeout (#16) The S2 library is qualified on dev. Complete the shared PR evidence lane (build/pr, Pages /pr/), including live ownership, candidate qualification publication, release/conflict behavior and synchronization to dev. Keep the stable library lane unchanged until a reviewed grouped promotion.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -79,6 +83,12 @@ Current work Step0000 / step0001 Create a separate change proposal for repositor
   
   class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
 ><span class="hx:text-center">Development</span>
+</a><a
+  title=""
+  href="/lib.py.cad.forge.DEV/pr"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">PR preview</span>
 </a><a
   title=""
   href="https://github.com/brainboxemb/lib.py.cad.forge.DEV"
@@ -325,12 +335,6 @@ Current work Step0000 / step0001 Create a separate change proposal for repositor
                 class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
               >Ordering</a>
             </li>
-          <li>
-              <a
-                href="#open-decisions"
-                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
-              >Open decisions</a>
-            </li>
           </ul>
   
               
@@ -341,6 +345,29 @@ Current work Step0000 / step0001 Create a separate change proposal for repositor
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Requirements</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/pr/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">PR preview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/pr/steps/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">PR steps</span>
     </a>
   </div>
               
@@ -488,6 +515,28 @@ Current work Step0000 / step0001 Create a separate change proposal for repositor
   </div>
               
             </li></ul>
+      </div></li>
+              <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/pr/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">PR preview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/pr/steps/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">PR steps</span>
+    </a>
+  </div>
+              
+            </li></ul>
       </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
@@ -574,23 +623,23 @@ Current work Step0000 / step0001 Create a separate change proposal for repositor
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0000--step0001">Step0000 / step0001
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0002-infrastructure-closeout-16">Step0002 infrastructure closeout (#16)
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0002">Step0002
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0003--selectable-stub-backend-17">Step0003 — selectable stub backend (#17)
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0003">Step0003
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0004--multiple-independent-objects">Step0004 — multiple independent objects
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0005--multiple-objects-on-a-backend">Step0005 — multiple objects on a backend
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#ordering">Ordering
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#open-decisions">Open decisions
         </a>
       </li></ul>
       <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
@@ -614,18 +663,30 @@ Current work Step0000 / step0001 Create a separate change proposal for repositor
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <h1 data-hextra-search-id="forge-dev-plan">Forge DEV plan</h1><p>This canonical plan on main contains only unfinished work.</p>
+          <h1 data-hextra-search-id="forge-dev-plan">Forge DEV plan</h1><p>This canonical plan on main contains only unfinished work. Completed
+qualification history belongs in log.md; live status belongs in GitHub.</p>
 <h2 data-hextra-search-id="current-work">Current work<span class="hx:absolute hx:-mt-20" id="current-work"></span>
-    <a href="#current-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="step0000--step0001">Step0000 / step0001<span class="hx:absolute hx:-mt-20" id="step0000--step0001"></span>
-    <a href="#step0000--step0001" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create a separate change proposal for repository/tooling bootstrap and the one-box frontend-only implementation. Review it before implementing. Inspect template.cad.library for the minimal reusable CI path; configure Python coding standards, isolated tests, generated API inventory/reference/concept overview and IR evidence. Prove the example runs without any backend. Review all source and evidence before S2.</p>
-<h3 data-hextra-search-id="step0002">Step0002<span class="hx:absolute hx:-mt-20" id="step0002"></span>
-    <a href="#step0002" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Add one real backend interaction without changing the user example unnecessarily. Define the execution contract, separate runtime setup, trace and geometry verification. Review before S3.</p>
-<h3 data-hextra-search-id="step0003">Step0003<span class="hx:absolute hx:-mt-20" id="step0003"></span>
-    <a href="#step0003" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Propose explicit representation of two independent boxes. Prove frontend-only operation without backend runtime. Retain the prior step as an independent snapshot.</p>
+    <a href="#current-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="step0002-infrastructure-closeout-16">Step0002 infrastructure closeout (#16)<span class="hx:absolute hx:-mt-20" id="step0002-infrastructure-closeout-16"></span>
+    <a href="#step0002-infrastructure-closeout-16" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The S2 library is qualified on dev. Complete the shared PR evidence lane
+(build/pr, Pages /pr/), including live ownership, candidate qualification
+publication, release/conflict behavior and synchronization to dev.
+Keep the stable library lane unchanged until a reviewed grouped promotion.</p>
+<h3 data-hextra-search-id="step0003--selectable-stub-backend-17">Step0003 — selectable stub backend (#17)<span class="hx:absolute hx:-mt-20" id="step0003--selectable-stub-backend-17"></span>
+    <a href="#step0003--selectable-stub-backend-17" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Prepare the change proposal for a separately installable snapshot based on
+the accepted S2 source. Preserve Forge().configure_backend(backend) and
+the explicit session lifecycle. Select a stub or SolidCraft through the
+same library contract and thin CLI. Prove deterministic stub operations
+without any CAD runtime, and clearly distinguish simulated results from
+observed CAD geometry. Review the proposal before implementation.</p>
+<h3 data-hextra-search-id="step0004--multiple-independent-objects">Step0004 — multiple independent objects<span class="hx:absolute hx:-mt-20" id="step0004--multiple-independent-objects"></span>
+    <a href="#step0004--multiple-independent-objects" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>After S3 acceptance, propose two independent boxes in one neutral model.
+Prove frontend-only operation without CAD runtime or implicit union.</p>
+<h3 data-hextra-search-id="step0005--multiple-objects-on-a-backend">Step0005 — multiple objects on a backend<span class="hx:absolute hx:-mt-20" id="step0005--multiple-objects-on-a-backend"></span>
+    <a href="#step0005--multiple-objects-on-a-backend" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>After S4 acceptance, propose actual multi-object execution and identity
+handling. Later feature ordering remains governed by requirements.md.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S0/S1 acceptance -&gt; S2 acceptance -&gt; S3 acceptance. Later phase order belongs to requirements.md until selected for implementation.</p>
-<h2 data-hextra-search-id="open-decisions">Open decisions<span class="hx:absolute hx:-mt-20" id="open-decisions"></span>
-    <a href="#open-decisions" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1: package names, IR and geometry conventions, tool selection and minimal shared CI adoption. S2: actual backend protocol and version/setup. Build override schema and publication mechanism must be proven rather than assumed.</p>
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S2 infrastructure closeout -&gt; S3 acceptance -&gt; S4 acceptance -&gt; S5.
+Promote dev to main only at an explicitly reviewed meaningful boundary.</p>
 
           
         </div>
@@ -747,7 +808,7 @@ Current work Step0000 / step0001 Create a separate change proposal for repositor
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.73508e02d09145df90496b1b58568c7ed20f97218bf97125ae761cab2dd49c02.js" integrity="sha256-c1COAtCRRd&#43;QSWsbWFaMftIPlyGL&#43;XElrnYcqy3UnAI="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.87c41e48336ff3813a3dc8ed9ae7a5a27e8b280b4ca96c956888e85bcbd788b7.js" integrity="sha256-h8QeSDNv84E6Pcjtmuelon6LKAtMqWyVaIjoW8vXiLc="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
