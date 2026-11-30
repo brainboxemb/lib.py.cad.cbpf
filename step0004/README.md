@@ -1,17 +1,20 @@
 # Step 0004 — Boolean Join intent
 
-Use the existing model contract and the production Forge meaning of +:
+Use the production Forge meaning of + and return the shape directly:
 
 ```python
-from forge import Box, Model
+from forge import Box
 
-model = Model(Box(60, 40, 10) + Box(20, 10, 15))
+model = Box(60, 40, 10) + Box(20, 10, 15)
 ```
 
 The | operator is an equivalent alias. Both operators create BooleanShape
 with two operands. The resulting immutable BooleanIR retains the operand
 tree and the join operation. No geometry is calculated in the frontend.
-The model is one joined intent, not two independent objects.
+The model is one joined intent, not two independent objects. A single Box
+is also a valid script result. Forge normalizes a Shape into ModelIR
+without constructing a frontend Model. Explicit Model input remains
+accepted for compatibility, but is not required for these examples.
 
 ```sh
 python -m pip install ./step0004

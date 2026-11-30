@@ -26,6 +26,7 @@ def test_layer_dependencies() -> None:
             "types",
             "pathlib",
             "forge.frontend.model",
+            "forge.frontend.shapes.shape",
             "forge.backend",
             "forge.ir.model",
             "forge.diagnostics",

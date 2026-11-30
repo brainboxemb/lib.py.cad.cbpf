@@ -6,7 +6,7 @@ from forge.ir import ModelIR
 
 
 class Model:
-    """A collection of geometry objects defining one model."""
+    """An explicit collection of geometry objects; optional for a single Shape."""
 
     def __init__(self, *objects: Shape) -> None:
         """Create a model containing at least one geometry object.

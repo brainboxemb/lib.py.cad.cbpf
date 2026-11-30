@@ -55,9 +55,11 @@ Classes own real behavior or data invariants. Use composition first: Box owns a 
 
 ## Generic model loading and diagnostics
 
-The engine loads the frontend Model contract and returns ModelIR, without
-knowledge of concrete geometry. Model owns Shape objects and converts them
-polymorphically into ShapeIR values. ForgeError is a shared diagnostic
+S1–S3 load the frontend Model contract and return ModelIR. From S4,
+the engine also accepts a direct Shape result and wraps its polymorphic
+ShapeIR in ModelIR without constructing a frontend Model. Neither path
+requires knowledge of concrete geometry. Explicit Model remains accepted
+for existing callers. ForgeError is a shared diagnostic
 contract with stable codes, source context and exception chaining. The CLI
 renders the same error object consumed by future MCP integrations.
 
@@ -101,7 +103,8 @@ native geometry. REQ-015 still requires a second real CAD adapter.
 Shape defines the + and | join operators. BooleanShape owns its two
 operands and converts them polymorphically to an immutable BooleanIR.
 The ordered nested IR retains operation and operands without calculating
-geometry. Model remains an explicit collection of top-level intents;
-Forge and the concrete adapters are unchanged. Join is unsupported on
+geometry. The public example returns a Shape directly. Forge only changes
+at the model loading boundary; its lifecycle, ModelIR and concrete
+adapters are unchanged. Join is unsupported on
 both backends until S5. Independent objects and assemblies are separate
 concerns and are not represented by +.

@@ -1,3 +1,3 @@
-from forge import Box, Model
+from forge import Box
 
-model = Model(Box(60, 40, 10) + Box(20, 10, 15))
+model = Box(60, 40, 10) + Box(20, 10, 15)

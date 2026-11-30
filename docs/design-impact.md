@@ -28,3 +28,8 @@ S1: choose package names, units/origin and validation, simplest typed IR, public
 S1 model-file loading: keep Python execution and model-result selection in the engine, not the frontend or test tooling. Engine imports the public library; no reverse dependency. S2 adds active backend execution.
 
 One distribution per step: preserve separation through module dependencies, not separate installations. The top-level Forge object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.
+
+S4 correction: the script result can be a direct Shape, matching Forge
+modeling syntax. The loader normalizes it into existing ModelIR directly;
+no frontend Model wrapper or new type is required. Existing explicit
+Model input remains accepted, but independent object semantics are deferred.
