@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translation import SolidCraftTranslator
 from forge.diagnostics import ForgeError
@@ -24,10 +25,12 @@ class SolidCraftBackend(Backend):
         command: tuple[str, ...] = ("solidcraft-cli",),
         *,
         workspace: Path | None = None,
+        connector: Connector | None = None,
     ) -> None:
         """Configure the executable and native filesystem permission boundary."""
-        self._command = command
-        self._workspace = (workspace or Path.cwd()).resolve()
+        self._connector = connector if connector is not None else SolidCraftConnector(
+            command, (workspace or Path.cwd()).resolve()
+        )
         self._translator = SolidCraftTranslator()
         self._session: SolidCraftSession | None = None
         self._active = False
@@ -51,7 +54,7 @@ class SolidCraftBackend(Backend):
     def open(self) -> None:
         """Start a new native design session if not already active."""
         if not self._active:
-            self._session = SolidCraftSession(self._command, self._workspace)
+            self._session = SolidCraftSession(self._connector)
             self._last_commands = ()
             self._session.open()
             self._active = True
@@ -82,7 +85,9 @@ class SolidCraftBackend(Backend):
                 target = self._result_body(response, target)
             if target is None:
                 raise self._invalid("No model result.")
-            return ExecutionResult(execution_id, "solidcraft", (target,))
+            return ExecutionResult(
+                execution_id, "solidcraft", (target,), self._connector.simulated
+            )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
             raise

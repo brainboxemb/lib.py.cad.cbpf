@@ -1,57 +1,29 @@
 """Native SolidCraft stdio JSON-RPC session."""
 
 import json
-import subprocess
-import tempfile
-from pathlib import Path
-from queue import Empty, Queue
-from threading import Thread
-from typing import IO, Any
+from typing import Any
 
+from forge.backend.solidcraft.connector import Connector
 from forge.diagnostics import ForgeError
 
 
 class SolidCraftSession:
-    """Own one native process and its request/response history."""
+    """Own protocol negotiation, validation and request/response history."""
 
-    def __init__(
-        self, command: tuple[str, ...], workspace: Path, timeout: float = 60.0
-    ) -> None:
-        """Configure the executable and allowed workspace."""
-        self._command = command
-        self._workspace = workspace
-        self._timeout = timeout
-        self._process: subprocess.Popen[str] | None = None
-        self._responses: Queue[str | None] = Queue()
+    def __init__(self, connector: Connector) -> None:
+        """Use the selected line transport."""
+        self._connector = connector
         self._id = 0
         self.trace: list[dict[str, Any]] = []
-        self.stderr = ""
-        self._stderr: IO[str] | None = None
+
+    @property
+    def stderr(self) -> str:
+        """Return diagnostics from the transport."""
+        return self._connector.stderr
 
     def open(self) -> None:
-        """Start the process and negotiate the documented protocol."""
-        try:
-            self._stderr = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")
-            self._process = subprocess.Popen(
-                [
-                    *self._command,
-                    "mcp",
-                    "--headless",
-                    "--allow-path",
-                    str(self._workspace),
-                ],
-                stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,
-                stderr=self._stderr,
-                text=True,
-                encoding="utf-8",
-            )
-        except OSError as error:
-            self.close()
-            raise ForgeError(
-                "BACKEND_UNAVAILABLE", str(error), "backend_execution"
-            ) from error
-        Thread(target=self._read, daemon=True).start()
+        """Open the transport and negotiate the protocol."""
+        self._connector.open()
         try:
             result = self._request(
                 "initialize",
@@ -85,47 +57,12 @@ class SolidCraftSession:
         return result
 
     def close(self) -> None:
-        """Close stdin and stop the process within a bounded interval."""
-        process = self._process
-        if process is not None:
-            try:
-                if process.stdin:
-                    process.stdin.close()
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait(timeout=5)
-            finally:
-                if process.stdout:
-                    process.stdout.close()
-                self._process = None
-        if self._stderr is not None:
-            self._stderr.seek(0)
-            self.stderr = self._stderr.read()
-            self._stderr.close()
-            self._stderr = None
-
-    def _read(self) -> None:
-        process = self._process
-        assert process is not None and process.stdout is not None
-        try:
-            for line in process.stdout:
-                self._responses.put(line)
-        finally:
-            self._responses.put(None)
+        """Release the selected connector."""
+        self._connector.close()
 
     def _send(self, message: dict[str, Any]) -> None:
-        process = self._process
-        assert process is not None and process.stdin is not None
         self.trace.append({"request": message})
-        try:
-            process.stdin.write(json.dumps(message) + "\n")
-            process.stdin.flush()
-        except OSError as error:
-            raise ForgeError(
-                "BACKEND_UNAVAILABLE", str(error), "backend_execution"
-            ) from error
+        self._connector.send(json.dumps(message))
 
     def _request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
         self._id += 1
@@ -133,20 +70,7 @@ class SolidCraftSession:
             {"jsonrpc": "2.0", "id": self._id, "method": method, "params": params}
         )
         try:
-            line = self._responses.get(timeout=self._timeout)
-            if line is None:
-                raise ForgeError(
-                    "BACKEND_UNAVAILABLE",
-                    "SolidCraft closed the session before replying.",
-                    "backend_execution",
-                )
-            response = json.loads(line)
-        except Empty as error:
-            raise ForgeError(
-                "BACKEND_TIMEOUT",
-                f"No SolidCraft response to {method}.",
-                "backend_execution",
-            ) from error
+            response = json.loads(self._connector.receive())
         except ValueError as error:
             raise ForgeError(
                 "BACKEND_INVALID_RESPONSE", str(error), "backend_execution"

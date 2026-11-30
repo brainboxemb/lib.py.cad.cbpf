@@ -25,6 +25,7 @@ class ExecutionResult:
     execution_id: str
     backend: str  # Identifies real or simulated execution.
     created_bodies: tuple[str, ...]
+    simulated: bool = False
 
 
 class Backend(ABC):

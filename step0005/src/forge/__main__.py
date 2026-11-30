@@ -17,15 +17,18 @@ def main() -> None:
     parser.add_argument("model", type=Path)
     parser.add_argument("--error-format", choices=("text", "json"), default="text")
     parser.add_argument("--debug", action="store_true")
-    parser.add_argument("--backend", choices=("solidcraft", "stub"))
+    parser.add_argument("--backend", choices=("solidcraft",))
+    parser.add_argument("--connector-fixture", type=Path)
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--save", type=Path)
     parser.add_argument("--screenshot", type=Path)
     args = parser.parse_args()
-    if not args.backend and (args.workspace or args.save or args.screenshot):
+    if not args.backend and (
+        args.workspace or args.save or args.screenshot or args.connector_fixture
+    ):
         parser.error("Backend options require --backend")
-    if args.backend == "stub" and args.workspace:
-        parser.error("--workspace is only supported by SolidCraft")
+    if args.connector_fixture and (args.save or args.screenshot):
+        parser.error("Scripted connector cannot produce native artifacts")
     try:
         # Keep user script output away from the machine-readable IR stream.
         with redirect_stdout(sys.stderr):
@@ -34,11 +37,22 @@ def main() -> None:
             if args.backend == "solidcraft":
                 from forge.backend.solidcraft import SolidCraftBackend
 
-                forge.configure_backend(SolidCraftBackend(workspace=args.workspace))
-            elif args.backend == "stub":
-                from forge.backend.stub import StubBackend
+                connector = None
+                if args.connector_fixture:
+                    from forge.backend.solidcraft import StubConnector
 
-                forge.configure_backend(StubBackend())
+                    try:
+                        exchanges = json.loads(
+                            args.connector_fixture.read_text(encoding="utf-8")
+                        )
+                    except (OSError, ValueError) as error:
+                        raise ForgeError(
+                            "CONNECTOR_FIXTURE_INVALID", str(error), "backend_configuration"
+                        ) from error
+                    connector = StubConnector(exchanges)
+                forge.configure_backend(
+                    SolidCraftBackend(workspace=args.workspace, connector=connector)
+                )
             if args.backend:
                 with forge as active:
                     result = active.execute(ir)
