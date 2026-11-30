@@ -257,6 +257,15 @@ def _checks(
                 ),
             ]
         )
+    if "integration" in layers and (step / "api/modeling").is_dir():
+        checks.append(
+            Check(
+                "api_examples",
+                "integration",
+                (host, "-m", "forge_dev_tools.contract_examples", str(step), str(output), _python(clean)),
+                ("clean_install",),
+            )
+        )
     if "backend" in layers:
         checks.extend(
             [
