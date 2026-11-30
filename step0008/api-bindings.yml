@@ -20,7 +20,8 @@ operations:
     evidence_case: absolute_box
   transformations.move:
     symbols: [forge.frontend.shapes.shape.Shape.move]
-    evidence: forge.ir.ShapeIR
+    evidence: forge.ir.BodyMoveIR
+    evidence_case: moved_join
   booleans.union:
     symbols: [forge.frontend.shapes.shape.Shape.__add__, forge.frontend.shapes.shape.Shape.__or__]
     evidence: forge.frontend.shapes.shape.Shape

@@ -16,7 +16,7 @@ description: |
   create b, join c, then join a. The completed right union is the native
   target in the latter case; the IR retains the authored operand order.
 
-  Current implementation limitation: the S7 Forge SolidCraft backend
+  Current implementation limitation: the S8 Forge SolidCraft backend
   supports connected unions with one surviving native body. Review of
   empty and multi-body results is tracked in design issue #44. This is not a group
   of independent objects or an assembly.
@@ -56,7 +56,7 @@ examples:
   - name: Chain three boxes
     file: examples/triple_join/model.py
     expected_file: examples/triple_join/expected-ir.yml
-  - name: Right-nested union with placement
+  - name: Right-nested union followed by a native body move
     file: examples/moved_join/model.py
     expected_file: examples/moved_join/expected-ir.yml
   - name: round boss

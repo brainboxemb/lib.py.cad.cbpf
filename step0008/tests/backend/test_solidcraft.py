@@ -395,7 +395,11 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
             }
     if case == "move_cut_move":
         assert [item["command"] for item in sent] == [
-            "solid.box", "solid.box", "solid.move", "solid.box", "solid.move"
+            "solid.box",
+            "solid.box",
+            "solid.move",
+            "solid.box",
+            "solid.move",
         ]
         assert sent[2]["params"]["bodies"] == sent[3]["params"]["targets"]
         assert sent[4]["params"]["bodies"] == sent[3]["params"]["targets"]

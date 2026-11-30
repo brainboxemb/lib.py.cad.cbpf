@@ -29,7 +29,9 @@ def test_nested_placement() -> None:
     right = translator.translate_shape((a + (b + c)).move(x=2).to_ir())
     for commands in (left, right):
         assert [step.command.operation for step in commands[:3]] == [
-            "new", "join", "join"
+            "new",
+            "join",
+            "join",
         ]
         assert [step.command.body_name for step in commands[:3]] == ["Box", None, None]
         assert [step.target for step in commands] == [None, 0, 1, 2]
@@ -49,9 +51,7 @@ def test_nested_placement() -> None:
 
 def test_repeated_body_moves_preserve_history() -> None:
     a, b = Box(30, 30, 5), Box(20, 20, 5)
-    plan = SolidCraftTranslator().translate_shape(
-        (a + b).move(x=2).move(y=3).to_ir()
-    )
+    plan = SolidCraftTranslator().translate_shape((a + b).move(x=2).move(y=3).to_ir())
     assert [step.target for step in plan] == [None, 0, 1, 2]
     assert plan[2].bind(["Actual", "Actual"]).to_dict()["params"] == {
         "bodies": ["Actual"],

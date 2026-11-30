@@ -16,7 +16,18 @@ model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
 ~~~
 
 The selected bounds datum is the local origin. Move is relative; at is
-absolute and defaults to that origin. The existing engine, connector and
-ordered Boolean operations remain unchanged. No attach or align yet.
+absolute and defaults to that origin. Primitive move changes initial placement; moving a composite authors a native
+body Move after its Boolean history. The engine and connector remain unchanged.
+No attach or align yet.
+
+~~~python
+from forge import Box
+
+a = Box(60, 40, 10)
+b = Box(20, 20, 10).move(z=10)
+model = (a + b).move(x=20)
+~~~
+
+SolidCraft executes NEW, JOIN, MOVE. The MOVE targets the observed JOIN result.
 
 Install independently with `python -m pip install ./step0008`.
