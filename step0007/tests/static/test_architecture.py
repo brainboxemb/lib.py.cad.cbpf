@@ -40,19 +40,27 @@ def test_layer_dependencies() -> None:
         "frontend/shapes/box.py": {"forge.ir", "forge.frontend.shapes.shape"},
         "frontend/shapes/shape.py": {"__future__", "forge.ir.shape"},
         "frontend/shapes/cylinder.py": {
-            "forge.frontend.shapes.shape", "forge.geometry", "forge.ir",
+            "forge.frontend.shapes.shape",
+            "forge.geometry",
+            "forge.ir",
         },
         "frontend/shapes/sphere.py": {"forge.frontend.shapes.shape", "forge.ir"},
         "geometry/__init__.py": {"forge.geometry.axis", "forge.geometry.vector"},
         "geometry/axis.py": {"enum"},
         "geometry/vector.py": {"math", "dataclasses", "forge.diagnostics"},
         "ir/__init__.py": {
-            "forge.ir.box", "forge.ir.model", "forge.ir.shape",
-            "forge.ir.cylinder", "forge.ir.sphere",
+            "forge.ir.box",
+            "forge.ir.model",
+            "forge.ir.shape",
+            "forge.ir.cylinder",
+            "forge.ir.sphere",
         },
         "ir/dimensions.py": {"math", "forge.diagnostics"},
         "ir/cylinder.py": {
-            "dataclasses", "forge.diagnostics", "forge.geometry", "forge.ir.dimensions",
+            "dataclasses",
+            "forge.diagnostics",
+            "forge.geometry",
+            "forge.ir.dimensions",
         },
         "ir/sphere.py": {"dataclasses", "forge.ir.dimensions"},
         "ir/box.py": {"dataclasses", "forge.ir.dimensions"},
@@ -129,10 +137,12 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/cylinder.py": {
-            "dataclasses", "forge.backend.solidcraft.commands.command",
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/sphere.py": {
-            "dataclasses", "forge.backend.solidcraft.commands.command",
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translation.py": {
             "forge.geometry",
@@ -178,6 +188,19 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
         tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
         assert not any(
             isinstance(node, ast.Name)
-            and node.id in {"Box", "BoxIR", "BoxCommand", "BooleanShape", "BooleanIR", "Cylinder", "CylinderIR", "Sphere", "SphereIR", "CylinderCommand", "SphereCommand"}
+            and node.id
+            in {
+                "Box",
+                "BoxIR",
+                "BoxCommand",
+                "BooleanShape",
+                "BooleanIR",
+                "Cylinder",
+                "CylinderIR",
+                "Sphere",
+                "SphereIR",
+                "CylinderCommand",
+                "SphereCommand",
+            }
             for node in ast.walk(tree)
         )

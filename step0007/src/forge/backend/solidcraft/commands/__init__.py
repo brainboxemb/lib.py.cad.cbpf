@@ -6,4 +6,10 @@ from forge.backend.solidcraft.commands.command import Command
 from forge.backend.solidcraft.commands.cylinder import CylinderCommand
 from forge.backend.solidcraft.commands.sphere import SphereCommand
 
-__all__ = ["BoxCommand", "CombineCommand", "Command", "CylinderCommand", "SphereCommand"]
+__all__ = [
+    "BoxCommand",
+    "CombineCommand",
+    "Command",
+    "CylinderCommand",
+    "SphereCommand",
+]

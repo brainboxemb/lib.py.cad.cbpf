@@ -68,8 +68,10 @@ class SolidCraftTranslator:
         geometry = shape.geometry
         if not isinstance(geometry, BooleanIR):
             name = (
-                "Box" if isinstance(geometry, BoxIR)
-                else "Cylinder" if isinstance(geometry, CylinderIR)
+                "Box"
+                if isinstance(geometry, BoxIR)
+                else "Cylinder"
+                if isinstance(geometry, CylinderIR)
                 else "Sphere"
             )
             if commands:

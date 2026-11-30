@@ -10,17 +10,20 @@ from forge.ir import CylinderIR, ShapeIR, SphereIR
 
 def test_neutral_primitives() -> None:
     assert Cylinder(d=10, h=20).to_ir() == ShapeIR(CylinderIR(10, 20))
-    assert Cylinder(d=10, h=20, axis="X").to_ir() == ShapeIR(
-        CylinderIR(10, 20, Axis.X)
-    )
+    assert Cylinder(d=10, h=20, axis="X").to_ir() == ShapeIR(CylinderIR(10, 20, Axis.X))
     assert Sphere(10).to_ir() == ShapeIR(SphereIR(10))
     assert Sphere(10).move(x=3).to_ir() == ShapeIR(SphereIR(10), (3, 0, 0))
     assert Axis.X.value == "X"
     vector = Vector(2, 2, 0)
-    assert vector.unit_vector() == pytest.approx((1 / math.sqrt(2), 1 / math.sqrt(2), 0))
+    assert vector.unit_vector() == pytest.approx(
+        (1 / math.sqrt(2), 1 / math.sqrt(2), 0)
+    )
     assert (vector.x, vector.y, vector.z) == (2, 2, 0)
     assert Cylinder(d=10, h=20, axis=vector).to_ir().to_dict()["geometry"] == {
-        "type": "cylinder", "diameter": 10, "height": 20, "axis": [2, 2, 0],
+        "type": "cylinder",
+        "diameter": 10,
+        "height": 20,
+        "axis": [2, 2, 0],
     }
     with pytest.raises(FrozenInstanceError):
         setattr(vector, "x", 5)
@@ -64,5 +67,7 @@ def test_diagonal_cylinder_center_and_direction() -> None:
     shape = Cylinder(d=10, h=20, axis=Vector(1, 1, 0)).move(x=4, z=2)
     command = SolidCraftTranslator().translate_shape(shape.to_ir())[0].command
     params = command.to_dict()["params"]
-    assert params["base"] == pytest.approx((4 - 10 / math.sqrt(2), -10 / math.sqrt(2), 2))
+    assert params["base"] == pytest.approx(
+        (4 - 10 / math.sqrt(2), -10 / math.sqrt(2), 2)
+    )
     assert params["axis"] == pytest.approx((1 / math.sqrt(2), 1 / math.sqrt(2), 0))

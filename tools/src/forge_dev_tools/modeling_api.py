@@ -288,7 +288,9 @@ def _syntax(op: dict[str, Any]) -> str:
         default = ""
         if "default" in p:
             value = p["default"]
-            default = f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
+            default = (
+                f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
+            )
         params.append(p["name"] + default)
     prefix = "shape." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"
