@@ -42,8 +42,14 @@ def test_layer_dependencies() -> None:
             "abc",
             "forge.ir.boolean",
             "forge.ir.shape",
+            "forge.ir.translation",
         },
-        "ir/__init__.py": {"forge.ir.boolean", "forge.ir.box", "forge.ir.model"},
+        "ir/__init__.py": {
+            "forge.ir.boolean",
+            "forge.ir.box",
+            "forge.ir.model",
+            "forge.ir.translation",
+        },
         "ir/boolean.py": {
             "dataclasses",
             "typing",
@@ -53,6 +59,12 @@ def test_layer_dependencies() -> None:
         "ir/box.py": {"math", "dataclasses", "forge.ir.shape", "forge.diagnostics"},
         "ir/model.py": {"dataclasses", "forge.ir.shape"},
         "ir/shape.py": {"abc"},
+        "ir/translation.py": {
+            "math",
+            "dataclasses",
+            "forge.diagnostics",
+            "forge.ir.shape",
+        },
         "backend/__init__.py": {"abc", "dataclasses", "pathlib", "forge.ir.model"},
         "backend/stub/__init__.py": {"forge.backend.stub.backend"},
         "backend/stub/backend.py": {

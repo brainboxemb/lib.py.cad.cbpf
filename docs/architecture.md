@@ -106,3 +106,10 @@ geometry. The public example returns a Shape directly. S4 retains the corrected 
 adapters unchanged. Join is unsupported on
 both backends until S5. Independent objects and assemblies are separate
 concerns and are not represented by +.
+
+## S4 relative translation
+
+Shape.move(x=0, y=0, z=0) constructs TranslationShape with immutable
+TranslationIR. The operand tree preserves relative placement and Boolean
+ordering without runtime work. No origin change, rotation or anchoring
+is introduced. S5 executes translation and Join together.

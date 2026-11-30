@@ -167,8 +167,19 @@ def test_join_model_without_runtime() -> None:
             {
                 "type": "boolean",
                 "operation": "join",
-                "left": {"type": "box", "length": 60.0, "width": 40.0, "height": 10.0},
-                "right": {"type": "box", "length": 20.0, "width": 10.0, "height": 15.0},
+                "left": {"type": "box", "length": 10.0, "width": 10.0, "height": 5.0},
+                "right": {
+                    "type": "translation",
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 5.0,
+                    "shape": {
+                        "type": "box",
+                        "length": 20.0,
+                        "width": 20.0,
+                        "height": 8.0,
+                    },
+                },
             }
         ],
     }
@@ -180,5 +191,34 @@ def test_join_model_without_runtime() -> None:
     )
     subprocess.run([python, "-I", "-c", code, str(example)], check=True)
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/join/ir.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(result.stdout, encoding="utf-8")
+
+
+def test_overlapping_join_intent() -> None:
+    result = subprocess.run(
+        [
+            os.environ["FORGE_CLEAN_PYTHON"],
+            "-I",
+            "-m",
+            "forge",
+            str(STEP / "examples/overlapping_join/model.py"),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert json.loads(result.stdout) == {
+        "type": "model",
+        "objects": [
+            {
+                "type": "boolean",
+                "operation": "join",
+                "left": {"type": "box", "length": 60.0, "width": 40.0, "height": 10.0},
+                "right": {"type": "box", "length": 20.0, "width": 10.0, "height": 15.0},
+            }
+        ],
+    }
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/overlapping_join/ir.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(result.stdout, encoding="utf-8")

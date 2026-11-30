@@ -5,10 +5,16 @@ Use the production Forge meaning of + and return the shape directly:
 ```python
 from forge import Box
 
-model = Box(60, 40, 10) + Box(20, 10, 15)
+lower = Box(10, 10, 5)
+upper = Box(20, 20, 8).move(z=5)
+model = lower | upper
 ```
 
-The | operator is an equivalent alias. Both operators create BooleanShape
+The | operator is equivalent to +. move(x=0, y=0, z=0) records a relative
+translation in mm. Boxes in these snapshots start at Z=0, so z=5 places
+the upper box on the lower one. Production Forge instead defaults to a
+fully centered box; its equivalent offset would be 6.5. That origin
+contract is pending separate review. Both operators create BooleanShape
 with two operands. The resulting immutable BooleanIR retains the operand
 tree and the join operation. No geometry is calculated in the frontend.
 The model is one joined intent, not two independent objects. A single Box
@@ -23,7 +29,7 @@ python -m forge step0004/examples/join/model.py
 
 Both inherited backends explicitly reject this new intent in S4. The
 single-box example and both backends remain available and are regression
-tested. S5 will execute the join; S6 will add cut and intersection. No
+tested. S5 will execute translation and join; S6 will add cut and intersection. No
 optional edge rounding or function aliases are introduced.
 
 ## Retained S3 contracts

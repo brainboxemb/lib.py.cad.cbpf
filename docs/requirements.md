@@ -13,7 +13,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-007 | Independent backend setup | S2 | Document pinned runtime, installation, health check and separate runtime test invocation. |
 | REQ-008 | API-to-execution traceability | S2 | Link example API call, IR operation and observed backend action/result through an execution ID. |
 | REQ-009 | Multiple independent objects | Later | Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. |
-| REQ-010 | Transformations | S5+ | Verify intended coordinate transform and actual geometry. |
+| REQ-010 | Transformations | S4/S5+ | Verify intended coordinate transform and actual geometry. |
 | REQ-011 | Boolean operations | S4–S6 | Verify union/difference semantics and resulting geometry. |
 | REQ-012 | Geometric queries and references | Later | Query actual backend topology and resolve a reference or report ambiguity. |
 | REQ-013 | Parametric modeling | Later | Change a parameter and verify dependent geometry. |
@@ -39,8 +39,8 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 - S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
 - S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract in S1–S4 to return a Shape directly, without a public Model wrapper.
-- S4 / step0004: Boolean Join (+ and |), frontend and typed IR.
-- S5 / step0005: execute Join on the stub and SolidCraft backends.
+- S4 / step0004: Boolean Join (+ and |) and relative move, frontend and typed IR.
+- S5 / step0005: execute relative move and Join on the stub and SolidCraft backends.
 - S6 / step0006: Boolean Cut (-) and Intersect (&) end to end.
 - Later: order independent objects, transforms, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.
 

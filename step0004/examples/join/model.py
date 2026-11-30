@@ -1,3 +1,5 @@
 from forge import Box
 
-model = Box(60, 40, 10) + Box(20, 10, 15)
+lower = Box(10, 10, 5)
+upper = Box(20, 20, 8).move(z=5)
+model = lower | upper

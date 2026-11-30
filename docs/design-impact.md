@@ -33,3 +33,7 @@ Change 0012 corrects S1–S4: the script result is a direct Shape,
 matching Forge modeling syntax. The loader normalizes it into existing
 ModelIR directly. The public Model class is removed, with no compatibility
 path; independent object semantics remain deferred. The feature scope of each snapshot remains unchanged.
+
+Change 0013 brings relative XYZ translation intent into S4, with native
+execution in S5. Current Box base-at-zero and production CENTER default
+differ; do not silently change the already accepted origin convention.
