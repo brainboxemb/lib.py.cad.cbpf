@@ -20,7 +20,7 @@ Forge Engine (top-level execution subsystem)
 Backend adapter <--> CAD runtime
 ~~~
 
-The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. No class named ForgeEngine is required.
+The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
 
 | Owner | Responsibility | Must not own |
 | --- | --- | --- |
@@ -43,8 +43,20 @@ A Python script can create model intent alone. IR is an in-memory representation
 
 Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
 
-S1 introduces only frontend and IR. S2 adds execution and backend modules. S3 retains S2 code but proves multi-object frontend behavior without runtime. Do not create empty packages for future layers.
+S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution and orchestration. S3 retains S2 code but proves multi-object frontend behavior without runtime. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
 
 ## Design review per step
 
 Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.
+
+## Object-oriented design
+
+Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and ForgeEngine consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.
+
+## Generic model loading and diagnostics
+
+The engine loads the frontend Model contract and returns ModelIR, without
+knowledge of concrete geometry. Model owns Shape objects and converts them
+polymorphically into ShapeIR values. ForgeError is a shared diagnostic
+contract with stable codes, source context and exception chaining. The CLI
+renders the same error object consumed by future MCP integrations.

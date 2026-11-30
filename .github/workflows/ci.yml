@@ -1,0 +1,90 @@
+name: Step qualification
+
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Qualification or read-only all-step regression
+        type: choice
+        options: [all-steps, qualification]
+        default: all-steps
+      run_strategy:
+        description: Failure strategy override
+        type: choice
+        options: [default, continue-on-error, fail-fast]
+        default: default
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step-qualification-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  qualify-read-only:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all-steps' || (github.ref_name != 'main' && github.ref_name != 'dev')))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/qualify
+        with:
+          mode: ${{ inputs.mode || 'qualification' }}
+          run_strategy: ${{ inputs.run_strategy || 'default' }}
+
+  qualify-and-publish:
+    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'qualification')) && (github.ref_name == 'main' || github.ref_name == 'dev')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/qualify
+        with:
+          run_strategy: ${{ inputs.run_strategy || 'default' }}
+      - name: Publish qualified evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_ref="refs/heads/$GITHUB_REF_NAME"
+          target_ref="refs/heads/build/$GITHUB_REF_NAME"
+          test "$(git ls-remote origin "$source_ref" | cut -f1)" = "$GITHUB_SHA"
+          target="$(git ls-remote origin "$target_ref" | cut -f1)"
+          work="$RUNNER_TEMP/publish"
+          if [[ -n "$target" ]]; then
+            git fetch --no-tags origin "$target_ref"
+            git worktree add --detach "$work" FETCH_HEAD
+          else
+            git worktree add --detach "$work" HEAD
+            git -C "$work" switch --orphan "publish-$GITHUB_RUN_ID"
+          fi
+          python -c 'import json; s=json.load(open("build/summary.json")); assert s["mode"]=="qualification" and s["result"]=="passed"'
+          for step in build/step*; do
+            test -f "$step/manifest.json"
+            python -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"] == sys.argv[2] and not m["exploratory"] and m["result"]=="passed" and all(v=="passed" for v in m["gates"].values())' "$step/manifest.json" "$GITHUB_SHA"
+            name="$(basename "$step")"
+            rm -rf "$work/$name"
+            cp -R "$step" "$work/$name"
+          done
+          git -C "$work" config user.name "github-actions[bot]"
+          git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$work" add -A
+          if git -C "$work" diff --cached --quiet; then exit 0; fi
+          git -C "$work" commit -m "build: qualify $GITHUB_REF_NAME at $GITHUB_SHA"
+          test "$(git ls-remote origin "$source_ref" | cut -f1)" = "$GITHUB_SHA"
+          git -C "$work" push origin "HEAD:$target_ref"
+      - name: Request independent Pages publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
+            echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
+          fi

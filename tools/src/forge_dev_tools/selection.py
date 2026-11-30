@@ -1,0 +1,93 @@
+"""Validate independent step selection and failure strategy."""
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+STRATEGIES = ("fail-fast", "continue-on-error")
+LAYERS = ("static", "unit", "integration", "docs")
+
+
+@dataclass(frozen=True)
+class RunSelection:
+    """Resolved selection and run strategy for one qualification."""
+
+    steps: dict[str, list[str]]
+    strategy: str
+    strategy_source: str
+    mode: str
+
+
+def select(
+    root: Path,
+    branch: str,
+    focus: bool,
+    *,
+    all_steps: bool = False,
+    strategy: str | None = None,
+) -> RunSelection:
+    """Resolve all selection and strategy inputs before running checks."""
+    if focus and all_steps:
+        raise ValueError("Focus and all-steps are mutually exclusive")
+    config = yaml.safe_load((root / "ci.yml").read_text(encoding="utf-8"))
+    if config["schema"] != 1:
+        raise ValueError("Unsupported CI schema")
+    steps = config["steps"]
+    if not isinstance(steps, dict) or not steps:
+        raise ValueError("No configured steps")
+    discovered = {
+        path.name
+        for path in root.iterdir()
+        if re.fullmatch(r"step[0-9]{4}", path.name)
+        and (path / "pyproject.toml").is_file()
+    }
+    if set(steps) != discovered:
+        raise ValueError(f"Step owner mismatch: {set(steps) ^ discovered}")
+    for layers in steps.values():
+        _validate(layers, LAYERS)
+    selected_strategy = config.get("run_strategy", "continue-on-error")
+    _validate_strategy(selected_strategy)
+    source = "ci.yml"
+    override = root / "build.yml"
+    if all_steps:
+        selected_strategy = "continue-on-error"
+        source = "all-steps default"
+    elif branch not in {"main", "dev"} and override.exists():
+        data = yaml.safe_load(override.read_text(encoding="utf-8"))
+        required = {"schema", "branch", "steps", "layers"}
+        if not required <= set(data) <= required | {"run_strategy"}:
+            raise ValueError("Unknown or missing override keys")
+        if data["schema"] != 1 or data["branch"] != branch:
+            raise ValueError("Override schema or branch mismatch")
+        _validate(data["steps"], tuple(steps))
+        for step in data["steps"]:
+            _validate(data["layers"], tuple(steps[step]))
+        if "run_strategy" in data:
+            selected_strategy = data["run_strategy"]
+            _validate_strategy(selected_strategy)
+            source = "build.yml"
+        if focus:
+            steps = {step: data["layers"] for step in data["steps"]}
+    if strategy is not None:
+        _validate_strategy(strategy)
+        selected_strategy = strategy
+        source = "explicit"
+    mode = "all-steps" if all_steps else "focused" if focus else "qualification"
+    return RunSelection(steps, selected_strategy, source, mode)
+
+
+def _validate(values: list[str], allowed: tuple[str, ...]) -> None:
+    if (
+        not isinstance(values, list)
+        or not values
+        or any(not isinstance(value, str) or value not in allowed for value in values)
+        or len(set(values)) != len(values)
+    ):
+        raise ValueError(f"Invalid selection: {values!r}")
+
+
+def _validate_strategy(value: str) -> None:
+    if value not in STRATEGIES:
+        raise ValueError(f"Invalid run strategy: {value!r}")
