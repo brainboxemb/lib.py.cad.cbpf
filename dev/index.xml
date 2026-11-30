@@ -167,6 +167,16 @@ records the earlier snapshot, not the S5 architecture.&lt;/p&gt;
 native and scripted tests. Only the line-oriented Connector is injected.
 See &lt;a href=&#34;changes/0018-connector-substitution.md&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
 StubBackend is historical, not the current testing architecture.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;s6-ordered-boolean-execution&#34;&gt;S6 ordered Boolean execution&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s6-ordered-boolean-execution&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;changes/0020-ordered-booleans.md&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
+with cut/intersect, preserve the dependency tree, and bind typed native
+commands to earlier observed results. Composite tools can be realized
+before native combine; no new public geometry layer.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;snapshot-design-logs&#34;&gt;Snapshot design logs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;snapshot-design-logs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#snapshot-design-logs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each step has a &lt;code&gt;design-log.md&lt;/code&gt; recording accepted decisions, limitations,
+open questions and review triggers. Carry unresolved design items into
+subsequent snapshots by issue reference. A temporary qualification boundary
+must not silently become a permanent API or IR invariant.&lt;/p&gt;
 
       </description>
     </item>
@@ -182,7 +192,7 @@ StubBackend is historical, not the current testing architecture.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0005&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9f393774c684a17e205e9b335053f00f72ce4274&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -301,7 +311,7 @@ StubBackend is historical, not the current testing architecture.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0001&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9f393774c684a17e205e9b335053f00f72ce4274&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -352,7 +362,7 @@ StubBackend is historical, not the current testing architecture.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0002&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9f393774c684a17e205e9b335053f00f72ce4274&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -403,7 +413,7 @@ StubBackend is historical, not the current testing architecture.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0003&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9f393774c684a17e205e9b335053f00f72ce4274&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -454,7 +464,7 @@ StubBackend is historical, not the current testing architecture.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0004&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9f393774c684a17e205e9b335053f00f72ce4274&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -575,7 +585,7 @@ StubBackend is historical, not the current testing architecture.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0005&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9f393774c684a17e205e9b335053f00f72ce4274&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -810,6 +820,15 @@ remain distinct. No change to public modeling or earlier snapshots.&lt;/p&gt;
     &lt;a href=&#34;#change-0021&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;REQ-008/011/025: clearer triple-join demonstration and consistent
 independent expected IR, scripted requests and native verification.
 No change to the modeling API, library behavior or other snapshots.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;change-0020&#34;&gt;Change 0020&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;change-0020&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#change-0020&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;REQ-010/011/012/024/027: ordered mixed Boolean execution and observed
+identity dependencies through the same session and connector. Single
+surviving body scope; no component or multi-body public contract.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;per-step-design-logs&#34;&gt;Per-step design logs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;per-step-design-logs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#per-step-design-logs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Record accepted choices and temporary constraints separately. S6&amp;rsquo;s
+single surviving native body and preserved identity requirement is a
+qualification boundary, not a permanent Shape invariant. Revisit empty
+and multi-body results before independent objects and Components (#44).&lt;/p&gt;
 
       </description>
     </item>
