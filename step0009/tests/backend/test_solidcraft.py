@@ -443,6 +443,22 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
                 "translate": [12, 0, 22.5],
             },
         }
+    if case in {"attach_side", "attach_top", "attach_cut"}:
+        params = sent[1]["params"]
+        expected = {
+            "attach_side": ([30, 0, 0], [1, 0, 0], "join"),
+            "attach_top": ([3, 4, 10], [0, 0, 1], "join"),
+            "attach_cut": ([0, 0, 20], [0, 0, -1], "cut"),
+        }[case]
+        assert params["base"] == pytest.approx(expected[0])
+        assert params["axis"] == pytest.approx(expected[1])
+        assert params["operation"] == expected[2]
+        response = next(
+            item["response"] for item in trace
+            if item.get("response", {}).get("id") == 2
+        )
+        observed = json.loads(response["result"]["content"][0]["text"])
+        assert params["targets"] == observed["created_bodies"]
     if case == "move_cut_move":
         assert [item["command"] for item in sent] == [
             "solid.box",
