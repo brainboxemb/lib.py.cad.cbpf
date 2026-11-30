@@ -12,9 +12,9 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-006 | Active backend communication | S2 | Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. |
 | REQ-007 | Independent backend setup | S2 | Document pinned runtime, installation, health check and separate runtime test invocation. |
 | REQ-008 | API-to-execution traceability | S2 | Link example API call, IR operation and observed backend action/result through an execution ID. |
-| REQ-009 | Multiple independent objects | S3 | Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. |
-| REQ-010 | Transformations | S4+ | Verify intended coordinate transform and actual geometry. |
-| REQ-011 | Boolean operations | S4+ | Verify union/difference semantics and resulting geometry. |
+| REQ-009 | Multiple independent objects | S4 | Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. |
+| REQ-010 | Transformations | S5+ | Verify intended coordinate transform and actual geometry. |
+| REQ-011 | Boolean operations | S5+ | Verify union/difference semantics and resulting geometry. |
 | REQ-012 | Geometric queries and references | Later | Query actual backend topology and resolve a reference or report ambiguity. |
 | REQ-013 | Parametric modeling | Later | Change a parameter and verify dependent geometry. |
 | REQ-014 | Feature history | Later | Preserve ordered model intent and distinguish feature identity from backend handles. |
@@ -29,16 +29,18 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-023 | Efficient, centralized CI | S0/S1 | One shared test entrypoint with validated step/layer selection; build evidence separated from source. |
 | REQ-024 | Readable object-oriented source and architecture | S0/S1 | Shared style rules configured and dependency boundaries checked; step review explains new owners. |
 | REQ-025 | Concept overview and backend support | S1/S2 | Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. |
-
 | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |
+| REQ-027 | Selectable test backend | S3 | Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly. |
+| REQ-028 | Shared PR evidence | S2 closeout | One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes. |
 
 ## Phase gates
 
 - S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.
 - S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
-- S3 / step0003: two independent boxes, frontend-only proof; retain the S2 backend code but do not require it for this test.
-- S4 / step0004: two boxes with backend, proposed follow-up.
+- S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.
+- S4 / step0004: two independent boxes, frontend-only proof.
+- S5 / step0005: two boxes with backend, proposed follow-up.
 - Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.
 
 No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.

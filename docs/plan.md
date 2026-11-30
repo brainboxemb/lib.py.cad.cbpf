@@ -1,22 +1,37 @@
 # Forge DEV plan
 
-This canonical plan on main contains only unfinished work.
+This canonical plan on main contains only unfinished work. Completed
+qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0000 / step0001
-Create a separate change proposal for repository/tooling bootstrap and the one-box frontend-only implementation. Review it before implementing. Inspect template.cad.library for the minimal reusable CI path; configure Python coding standards, isolated tests, generated API inventory/reference/concept overview and IR evidence. Prove the example runs without any backend. Review all source and evidence before S2.
+### Step0002 infrastructure closeout (#16)
 
-### Step0002
-Add one real backend interaction without changing the user example unnecessarily. Define the execution contract, separate runtime setup, trace and geometry verification. Review before S3.
+The S2 library is qualified on dev. Complete the shared PR evidence lane
+(build/pr, Pages /pr/), including live ownership, candidate qualification
+publication, release/conflict behavior and synchronization to dev.
+Keep the stable library lane unchanged until a reviewed grouped promotion.
 
-### Step0003
-Propose explicit representation of two independent boxes. Prove frontend-only operation without backend runtime. Retain the prior step as an independent snapshot.
+### Step0003 — selectable stub backend (#17)
+
+Prepare the change proposal for a separately installable snapshot based on
+the accepted S2 source. Preserve Forge().configure_backend(backend) and
+the explicit session lifecycle. Select a stub or SolidCraft through the
+same library contract and thin CLI. Prove deterministic stub operations
+without any CAD runtime, and clearly distinguish simulated results from
+observed CAD geometry. Review the proposal before implementation.
+
+### Step0004 — multiple independent objects
+
+After S3 acceptance, propose two independent boxes in one neutral model.
+Prove frontend-only operation without CAD runtime or implicit union.
+
+### Step0005 — multiple objects on a backend
+
+After S4 acceptance, propose actual multi-object execution and identity
+handling. Later feature ordering remains governed by requirements.md.
 
 ## Ordering
 
-S0/S1 acceptance -> S2 acceptance -> S3 acceptance. Later phase order belongs to requirements.md until selected for implementation.
-
-## Open decisions
-
-S1: package names, IR and geometry conventions, tool selection and minimal shared CI adoption. S2: actual backend protocol and version/setup. Build override schema and publication mechanism must be proven rather than assumed.
+S2 infrastructure closeout -> S3 acceptance -> S4 acceptance -> S5.
+Promote dev to main only at an explicitly reviewed meaningful boundary.

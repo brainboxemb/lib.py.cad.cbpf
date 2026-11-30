@@ -18,10 +18,10 @@ def main() -> None:
 
 def publish(repo: Path, site: Path) -> None:
     """Publish an atomic site snapshot, rejecting moved source/evidence refs."""
-    for required in ("index.html", "dev/index.html"):
+    for required in ("index.html", "dev/index.html", "pr/index.html"):
         if not (site / required).is_file():
             raise ValueError(f"Missing generated page: {required}")
-    refs = ("main", "dev", "build/main", "build/dev")
+    refs = ("main", "dev", "build/main", "build/dev", "build/pr")
     expected = {}
     for ref in refs:
         result = subprocess.run(
@@ -65,7 +65,7 @@ def publish(repo: Path, site: Path) -> None:
                     work,
                     "commit",
                     "-m",
-                    "pages: publish stable and development evidence",
+                    "pages: publish evidence lanes",
                 )
                 _require_fresh(repo, expected)
                 _git(work, "push", "origin", "HEAD:refs/heads/gh-pages")
