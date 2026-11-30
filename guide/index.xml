@@ -335,21 +335,24 @@ vector components. Approved scope excludes angle constructors/rotation.&lt;/p&gt
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0007--heterogeneous-primitives-48&#34;&gt;Step0007 — Heterogeneous primitives (#48)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0007--heterogeneous-primitives-48&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0007--heterogeneous-primitives-48&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S6 passed full candidate qualification and was merged into dev.
-Permanent dev qualification 46448170837 passed.
-Review &lt;a href=&#34;changes/0023-heterogeneous-primitives.md&#34;&gt;change 0023&lt;/a&gt;: Cylinder
-and Sphere, centered origins and principal and arbitrary vector cylinder axes, mixed Boolean
-geometry, same typed path. Axis and Vector scope approved; angle constructors and rotations deferred.
-No code generation or interpreted mappings; no changes to older snapshots.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;next-conceptual-reviews-after-the-basic-boolean-proof&#34;&gt;Next conceptual reviews after the basic Boolean proof&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;next-conceptual-reviews-after-the-basic-boolean-proof&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#next-conceptual-reviews-after-the-basic-boolean-proof&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
-After S7, review semantic
-anchors and alignment, topology-dependent face references, and
-components/independent bodies followed by reusable occurrences. Develop
-each through API, neutral IR, Engine, backend, scripted connector and
-native evidence, with separate approval before implementation. Exact
-snapshot boundaries and public signatures remain open.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0009--oriented-object-references-and-attachment-56&#34;&gt;Step0009 — Oriented object references and attachment (#56)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0009--oriented-object-references-and-attachment-56&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0009--oriented-object-references-and-attachment-56&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S8 passed full candidate qualification and was merged into dev at
+97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification
+46479576859 passed. See the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/97d9db66fd603cc7e5ebfc27fafbff14d6130274/step0008/design-log.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;accepted S8 design log&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The approved candidate is PR #58: named object references and oriented
+attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its
+object-local datums as it turns; Anchor still selects world bounds.
+Attachment and Boolean operations remain separate. Full qualification
+and permanent publication are required. Persistent native attachment
+constraints are not established; review them with native topology and
+parametric dependencies. Geometry source layout and Pages fixes are
+tracked in #53 (PRs #59 and #60).&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
+Topology-dependent faces, explicit composite bounds anchors, independent
+bodies/Components, alignment and reusable occurrences remain separate reviews.
+Develop each through API, neutral IR, Engine, backend, scripted connector
+and native evidence with explicit approval.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;Deferred Boolean result cardinality (#44)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-boolean-result-cardinality-44&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review zero, one and multiple realized bodies, disconnected solids,
 replacement native identities and empty results before independent
@@ -373,9 +376,9 @@ dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S6 permanent qualification -&amp;gt; S7 heterogeneous primitives -&amp;gt; anchor and face references -&amp;gt; independent objects and Components, with qualification and review at each boundary.
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S9 attachment qualification -&amp;gt; face references -&amp;gt; independent objects and Components, with qualification and review at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S5 are qualified on dev; stable CAD source promotion remains a separately reviewed boundary.&lt;/p&gt;
+only at an explicitly reviewed meaningful boundary. S1–S8 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.&lt;/p&gt;
 
       </description>
     </item>
