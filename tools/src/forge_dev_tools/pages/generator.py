@@ -419,7 +419,9 @@ class SiteGenerator:
                     "https://github.com/", "https://raw.githubusercontent.com/"
                 ).removesuffix("/blob")
                 url = f"{raw}/{build}/{quote(artifacts['preview.png'], safe='/')}"
-                lines.extend([f"[![{_cell(title)} — native preview]({url})]({url})", ""])
+                lines.extend(
+                    [f"[![{_cell(title)} — native preview]({url})]({url})", ""]
+                )
             if build and "verification.json" in artifacts:
                 verification = json.loads(
                     self._source.read(build, artifacts["verification.json"])
@@ -451,11 +453,15 @@ class SiteGenerator:
                     ("stub/execution.json", "Simulated execution"),
                 ):
                     if artifact in artifacts:
-                        links.append(f"[{label}]({self._link(build, artifacts[artifact])})")
+                        links.append(
+                            f"[{label}]({self._link(build, artifacts[artifact])})"
+                        )
             if links:
                 lines.extend([" · ".join(links), ""])
             if source and case in sources:
-                lines.extend([_code(self._source.read(source, sources[case]), "python"), ""])
+                lines.extend(
+                    [_code(self._source.read(source, sources[case]), "python"), ""]
+                )
         return lines
 
     def _modeling_data(

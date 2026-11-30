@@ -79,12 +79,20 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
     assert page.count("### Join") == 1
     assert "### Stub join" not in page
     assert "### [examples/" not in page
-    preview = f"https://raw.githubusercontent.com/owner/repo/{build}/{prefix}join/preview.png"
+    preview = (
+        f"https://raw.githubusercontent.com/owner/repo/{build}/{prefix}join/preview.png"
+    )
     assert f"[![Join — native preview]({preview})]({preview})" in page
     assert page.index(preview) < page.index("Geometry verification: **passed**")
     assert "Volume: 3700 mm³. Bodies: 1." in page
-    assert f"[Model source](https://github.com/owner/repo/blob/{source}/{prefix}join/model.py)" in page
-    assert f"[Simulated execution](https://github.com/owner/repo/blob/{build}/{prefix}stub_join/execution.json)" in page
+    assert (
+        f"[Model source](https://github.com/owner/repo/blob/{source}/{prefix}join/model.py)"
+        in page
+    )
+    assert (
+        f"[Simulated execution](https://github.com/owner/repo/blob/{build}/{prefix}stub_join/execution.json)"
+        in page
+    )
     assert page.count(" — native preview]") == 2
     assert "[Diagnostic]" in page
     assert "## Raw evidence" in page
@@ -94,8 +102,6 @@ def test_candidate_model_results_use_candidate_evidence(tmp_path: Path) -> None:
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
     build = "b" * 40
     evidence = {"step0005/examples/join/preview.png"}
-    text = "\n".join(
-        generator._model_results("step0005", None, set(), build, evidence)
-    )
+    text = "\n".join(generator._model_results("step0005", None, set(), build, evidence))
     assert f"/{build}/step0005/examples/join/preview.png" in text
     assert "[Model source]" not in text
