@@ -59,3 +59,9 @@ REQ-027 now exercises actual backend lowering, identity binding and
 JSON-RPC response handling with a substituted connector. REQ-015 still
 requires a second real backend. Native geometry and simulated evidence
 remain distinct. No change to public modeling or earlier snapshots.
+
+## Change 0019
+
+REQ-008/025: image-first model result groups link the same immutable
+source and build artifacts. No change to qualification, model code or
+runtime evidence. Native previews and simulated traces remain distinct.

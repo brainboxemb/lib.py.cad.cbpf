@@ -232,24 +232,13 @@ class SiteGenerator:
                 [
                     f"[Step design and README]({self._link(source, readme)})",
                     "",
-                    "## Model source",
-                    "",
-                    "Source at qualified revision."
-                    if qualified
-                    else "Current unqualified source.",
-                    "",
                 ]
             )
-            for path in sorted(files):
-                if path.startswith(f"{step}/examples/") and path.endswith("/model.py"):
-                    lines.extend(
-                        [
-                            f"### [{path.removeprefix(step + '/')} ]({self._link(source, path)})",
-                            "",
-                            _code(self._source.read(source, path), "python"),
-                            "",
-                        ]
-                    )
+        lines.extend(
+            self._model_results(
+                step, source, files, build if manifest else None, evidence
+            )
+        )
         counts = [0, 0, 0]
         if build and manifest:
             lines.extend(
@@ -262,50 +251,6 @@ class SiteGenerator:
                 lines.append(
                     f"| {_cell(name)} | {_cell(result['status'] + ' ' + reason)} |"
                 )
-            lines.extend(["", "## Model results", ""])
-            for path in sorted(evidence):
-                if path.startswith(f"{step}/examples/") and path.endswith(
-                    (
-                        "/ir.json",
-                        "/diagnostic.json",
-                        "/exit_status.json",
-                        "/execution.json",
-                        "/verification.json",
-                    )
-                ):
-                    lines.extend(
-                        [
-                            f"### [{path.removeprefix(step + '/')} ]({self._link(build, path)})",
-                            "",
-                            _code(self._source.read(build, path), "json"),
-                            "",
-                        ]
-                    )
-            for path in sorted(evidence):
-                if not path.startswith(f"{step}/examples/"):
-                    continue
-                if path.endswith("/preview.png"):
-                    raw = self._repo.replace(
-                        "https://github.com/", "https://raw.githubusercontent.com/"
-                    ).removesuffix("/blob")
-                    lines.extend(
-                        [
-                            "## Actual backend preview",
-                            "",
-                            f"![Backend preview]({raw}/{build}/{quote(path, safe='/')})",
-                            "",
-                        ]
-                    )
-                elif path.endswith("/session.md"):
-                    name = path.removeprefix(step + "/")
-                    lines.extend(
-                        [
-                            f"## [{name}]({self._link(build, path)})",
-                            "",
-                            _code(self._source.read(build, path), "text"),
-                            "",
-                        ]
-                    )
             lines.extend(["## API documentation", ""])
             data = self._modeling_data(
                 build, step, evidence, head=head, candidate=candidate
@@ -425,6 +370,93 @@ class SiteGenerator:
         _page(folder / "steps" / step / "_index.md", step, "\n".join(lines))
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         return f"{status} | {totals}"
+
+    def _model_results(
+        self,
+        step: str,
+        source: str | None,
+        files: set[str],
+        build: str | None,
+        evidence: set[str],
+    ) -> list[str]:
+        prefix = f"{step}/examples/"
+        models: dict[str, dict[str, str]] = {}
+        for path in sorted(evidence) if build else []:
+            if path.startswith(prefix):
+                case, separator, artifact = path.removeprefix(prefix).rpartition("/")
+                if separator:
+                    if case.startswith("stub_"):
+                        case = case.removeprefix("stub_")
+                        artifact = f"stub/{artifact}"
+                    models.setdefault(case, {})[artifact] = path
+
+        sources: dict[str, str] = {}
+        for path in sorted(files) if source else []:
+            if path.startswith(prefix) and path.endswith("/model.py"):
+                case = path.removeprefix(prefix).removesuffix("model.py").rstrip("/")
+                case = case or "single_box"
+                sources[case] = path
+                models.setdefault(case, {})
+
+        if not models:
+            return []
+        lines = ["## Model results" if build else "## Model source", ""]
+        if source and not build:
+            lines.extend(["Current unqualified source.", ""])
+        for case in sorted(
+            models,
+            key=lambda name: (
+                "preview.png" not in models[name],
+                name != "single_box",
+                name,
+            ),
+        ):
+            artifacts = models[case]
+            title = case.replace("_", " ").replace("-", " ").capitalize()
+            lines.extend([f"### {_cell(title)}", ""])
+            if build and "preview.png" in artifacts:
+                raw = self._repo.replace(
+                    "https://github.com/", "https://raw.githubusercontent.com/"
+                ).removesuffix("/blob")
+                url = f"{raw}/{build}/{quote(artifacts['preview.png'], safe='/')}"
+                lines.extend([f"[![{_cell(title)} — native preview]({url})]({url})", ""])
+            if build and "verification.json" in artifacts:
+                verification = json.loads(
+                    self._source.read(build, artifacts["verification.json"])
+                )
+                status = _cell(str(verification.get("result", "unavailable")))
+                observed = verification.get("observed", {})
+                summary = f"Geometry verification: **{status}**."
+                if "volume_mm3" in observed:
+                    summary += f" Volume: {_cell(str(observed['volume_mm3']))} mm³."
+                if "body_count" in observed:
+                    summary += f" Bodies: {_cell(str(observed['body_count']))}."
+                lines.extend([summary, ""])
+            elif build:
+                lines.extend(["No native geometry verification available.", ""])
+
+            links = []
+            if source and case in sources:
+                links.append(f"[Model source]({self._link(source, sources[case])})")
+            if build:
+                for artifact, label in (
+                    ("model.sc", "Native model"),
+                    ("verification.json", "Verification"),
+                    ("ir.json", "IR"),
+                    ("execution.json", "Execution"),
+                    ("session.md", "Session log"),
+                    ("session.json", "Session JSON"),
+                    ("diagnostic.json", "Diagnostic"),
+                    ("exit_status.json", "Exit status"),
+                    ("stub/execution.json", "Simulated execution"),
+                ):
+                    if artifact in artifacts:
+                        links.append(f"[{label}]({self._link(build, artifacts[artifact])})")
+            if links:
+                lines.extend([" · ".join(links), ""])
+            if source and case in sources:
+                lines.extend([_code(self._source.read(source, sources[case]), "python"), ""])
+        return lines
 
     def _modeling_data(
         self,
