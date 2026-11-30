@@ -6,10 +6,9 @@ import pytest
 
 from forge_dev_tools.modeling_api import (
     load_contract,
-    render_cheatsheet,
-    render_reference,
     validate_bindings,
 )
+from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 
 ROOT = Path(__file__).resolve().parents[2]
 

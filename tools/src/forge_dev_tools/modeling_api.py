@@ -2,11 +2,12 @@
 
 import ast
 import json
-import re
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+from forge_dev_tools.modeling_render import operation_anchor, render_cheatsheet, render_reference
 
 
 def load_contract(step: Path) -> list[dict[str, Any]]:
@@ -20,7 +21,7 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
         relative = path.relative_to(root).with_suffix("")
         if op["id"] != ".".join(relative.parts):
             raise ValueError(f"Operation ID does not match path: {path}")
-        _anchor(op["id"])
+        operation_anchor(op["id"])
         categories = []
         for parent in reversed(relative.parents):
             if parent == Path("."):
@@ -172,71 +173,6 @@ def generate_modeling(
     (output / "cheatsheet.md").write_text(render_cheatsheet(data), encoding="utf-8")
 
 
-def render_reference(data: dict[str, Any]) -> str:
-    """Render the public CAD API from normalized contract data."""
-    lines = ["# Modeling API", "", f"Snapshot: **{_text(data['step'])}**", ""]
-    current = None
-    for op in data["operations"]:
-        category = " / ".join(c["title"] for c in op["categories"])
-        if category != current:
-            lines.extend([f"## {_text(category)}", ""])
-            current = category
-        lines.extend(
-            [
-                f"### {_text(op['name'])} {{#{_anchor(op['id'])}}}",
-                "",
-                _text(op["description"]),
-                "",
-                _code(op["syntax"]),
-                "",
-                "| Parameter | Type | Unit | Default | Description |",
-                "| --- | --- | --- | --- | --- |",
-            ]
-        )
-        for param in op["parameters"]:
-            default = str(param["default"]) if "default" in param else "Required"
-            description = param["description"] + " " + param.get("constraint", "")
-            lines.append(
-                "| " + " | ".join(
-                    _text(v) for v in (param["name"], param["type"], param.get("unit", "—"), default, description)
-                ) + " |"
-            )
-        lines.extend(["", f"**Returns:** {_text(op['returns'])}. {_text(op['return_description'])}", ""])
-        for example in op["examples"]:
-            lines.extend([f"**{_text(example['name'])}**", "", _code(example["code"]), ""])
-        lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
-        for name, status in op["support"].items():
-            lines.append(f"| {_text(name)} | {_text(status)} |")
-        lines.append("")
-        for label, path in op["evidence"].items():
-            lines.append(f"- [{_text(label.replace('_', ' ').title())}]({path})")
-        lines.append("")
-    return "\n".join(lines)
-
-
-def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> str:
-    """Render one compact row per operation, using the same category hierarchy."""
-    lines = ["# Modeling cheatsheet", "", f"Snapshot: **{_text(data['step'])}**", ""]
-    current = None
-    for op in data["operations"]:
-        category = " / ".join(c["title"] for c in op["categories"])
-        if category != current:
-            lines.extend(["", f"## {_text(category)}", "", "| Operation | Syntax | Description |", "| --- | --- | --- |"])
-            current = category
-        syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
-        if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/() \\-]+", syntax):
-            raise ValueError(f"Invalid operation syntax: {op['id']}")
-        lines.append(
-            f"| [{_text(op['name'])}]({reference}#{_anchor(op['id'])}) | "
-            f"`{syntax}` | {_text(op['description'])} |"
-        )
-    lines.extend(["", "## Examples", ""])
-    for op in data["operations"]:
-        example = op["examples"][0]
-        lines.extend([f"**{_text(example['name'])}**", "", _code(example["code"]), ""])
-    return "\n".join(lines)
-
-
 def _syntax(op: dict[str, Any]) -> str:
     names = [p["name"] for p in op["parameters"]]
     if op["form"] == "binary":
@@ -248,22 +184,3 @@ def _syntax(op: dict[str, Any]) -> str:
     prefix = "shape." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"
 
-
-def _anchor(value: str) -> str:
-    if not re.fullmatch(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+", value):
-        raise ValueError(f"Invalid operation ID: {value}")
-    return value.replace(".", "-")
-
-
-def _text(value: str) -> str:
-    return (
-        value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        .replace("|", "&#124;").replace("{", "&#123;").replace("}", "&#125;")
-        .replace("[", "&#91;").replace("]", "&#93;").replace("\n", " ")
-    )
-
-
-def _code(value: str) -> str:
-    value = value.replace("{{", "{\u200b{")
-    fence = "`" * max(3, max((len(run) for run in re.findall(r"`+", value)), default=0) + 1)
-    return f"{fence}python\n{value.rstrip()}\n{fence}"

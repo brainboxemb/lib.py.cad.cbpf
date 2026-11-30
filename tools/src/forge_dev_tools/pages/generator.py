@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from forge_dev_tools.modeling_api import render_cheatsheet, render_reference
+from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
 
