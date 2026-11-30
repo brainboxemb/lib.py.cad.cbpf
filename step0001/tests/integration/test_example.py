@@ -7,21 +7,29 @@ STEP = Path(__file__).resolve().parents[2]
 
 
 def test_real_user_script() -> None:
-    # The runner supplies a separate library-only interpreter.
     python = os.environ["FORGE_CLEAN_PYTHON"]
-    example = STEP / "examples/single_box.py"
-    code = (
-        "import json, runpy; from dataclasses import asdict; "
-        "from importlib.metadata import requires; "
-        "assert not requires('forge-dev-step0001'); "
-        "model = runpy.run_path(" + repr(str(example)) + ")['model']; "
-        "print(json.dumps({'type': 'box', **asdict(model.to_ir())}))"
-    )
+    example = STEP / "examples/model.py"
     result = subprocess.run(
-        [python, "-I", "-c", code], check=True, capture_output=True, text=True
+        [python, "-I", "-m", "forge_engine", str(example)],
+        check=True,
+        capture_output=True,
+        text=True,
     )
     actual = json.loads(result.stdout)
     assert actual == {"type": "box", "length": 60.0, "width": 40.0, "height": 10.0}
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/single_box/ir.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(actual, indent=2) + "\n", encoding="utf-8")
+    output.write_text(result.stdout, encoding="utf-8")
+
+
+def test_library_without_engine() -> None:
+    python = os.environ["FORGE_LIBRARY_PYTHON"]
+    code = (
+        "from importlib.metadata import requires; "
+        "from importlib.util import find_spec; "
+        "from forge import Box; "
+        "assert not requires('forge-dev-step0001'); "
+        "assert find_spec('forge_engine') is None; "
+        "assert Box(1, 2, 3).to_ir().length == 1"
+    )
+    subprocess.run([python, "-I", "-c", code], check=True)
