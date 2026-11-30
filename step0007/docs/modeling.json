@@ -1,0 +1,1537 @@
+{
+  "schema": 1,
+  "step": "step0007",
+  "operations": [
+    {
+      "id": "primitives.box",
+      "name": "Box",
+      "form": "constructor",
+      "summary": "Create a centered rectangular solid.",
+      "description": "Create a rectangular solid with length along X, width along Y\nand height along Z. All dimensions are in millimeters.\n\nThe origin is at the center in all three axes. Dimensions must\nbe finite and strictly positive.\n",
+      "usage": [
+        {
+          "description": "Create a 60 by 40 mm plate, 10 mm thick.",
+          "code": "from forge import Box\n\nmodel = Box(60, 40, 10)\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "length",
+          "type": "float",
+          "unit": "mm",
+          "description": "Dimension along X.",
+          "constraint": "Finite and positive."
+        },
+        {
+          "name": "width",
+          "type": "float",
+          "unit": "mm",
+          "description": "Dimension along Y.",
+          "constraint": "Finite and positive."
+        },
+        {
+          "name": "height",
+          "type": "float",
+          "unit": "mm",
+          "description": "Dimension along Z.",
+          "constraint": "Finite and positive."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new solid shape; no backend is executed during construction.",
+      "examples": [
+        {
+          "name": "Simple box",
+          "file": "examples/model.py",
+          "expected_file": "examples/expected-ir.yml",
+          "code": "from forge import Box\n\nmodel = Box(60, 40, 10)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "box",
+                  "length": 60,
+                  "width": 40,
+                  "height": 10
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "primitives",
+          "title": "Primitives",
+          "description": "Basic geometric shapes.",
+          "order": 10
+        }
+      ],
+      "syntax": "Box(length, width, height)",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/single_box/ir.json",
+        "execution_evidence": "../examples/single_box/execution.json",
+        "verification_evidence": "../examples/single_box/verification.json",
+        "stub_evidence": "../examples/stub_single_box/execution.json",
+        "example_1_ir": "../api-examples/primitives.box/1.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.Box.__init__",
+          "source": "src/forge/frontend/shapes/box.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "primitives.cylinder",
+      "name": "Cylinder",
+      "form": "constructor",
+      "summary": "Create a centered cylindrical solid.",
+      "description": "Create a cylinder centered on its local XYZ origin. The height is along\nits axis, not necessarily Z. Axis.X, Axis.Y and Axis.Z select principal\ndirections; Vector(x, y, z) selects an arbitrary direction.\n\nA Vector contains Cartesian components, not angles. Its magnitude does\nnot affect the cylinder height; a zero vector is not a valid axis.\nUppercase string tokens X, Y and Z retain production Forge compatibility.\nExplicit anchors and angle constructors are deferred.\n",
+      "usage": [
+        {
+          "description": "Create a 10 mm diameter, 20 mm high cylinder along Z.",
+          "code": "from forge import Cylinder\n\nmodel = Cylinder(d=10, h=20)\n"
+        },
+        {
+          "description": "Create a diagonal cylinder in the XY plane.",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "d",
+          "type": "float",
+          "kind": "keyword-only",
+          "unit": "mm",
+          "description": "Diameter, finite and positive."
+        },
+        {
+          "name": "h",
+          "type": "float",
+          "kind": "keyword-only",
+          "unit": "mm",
+          "description": "Height along the axis, finite and positive."
+        },
+        {
+          "name": "axis",
+          "type": "Axis | Vector | str",
+          "kind": "keyword-only",
+          "default": "Axis.Z",
+          "default_kind": "symbol",
+          "description": "Principal axis or nonzero Cartesian direction."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new solid shape without backend execution.",
+      "examples": [
+        {
+          "name": "Cylinder Z",
+          "file": "examples/cylinder_z/model.py",
+          "expected_file": "examples/cylinder_z/expected-ir.yml",
+          "code": "from forge import Cylinder\n\nmodel = Cylinder(d=10, h=20)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10,
+                  "height": 20,
+                  "axis": "Z"
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Cylinder X",
+          "file": "examples/cylinder_x/model.py",
+          "expected_file": "examples/cylinder_x/expected-ir.yml",
+          "code": "from forge import Axis, Cylinder\n\nmodel = Cylinder(d=10, h=20, axis=Axis.X)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10,
+                  "height": 20,
+                  "axis": "X"
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Cylinder Y",
+          "file": "examples/cylinder_y/model.py",
+          "expected_file": "examples/cylinder_y/expected-ir.yml",
+          "code": "from forge import Axis, Cylinder\n\nmodel = Cylinder(d=10, h=20, axis=Axis.Y)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10,
+                  "height": 20,
+                  "axis": "Y"
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Diagonal cylinder",
+          "file": "examples/cylinder_diagonal/model.py",
+          "expected_file": "examples/cylinder_diagonal/expected-ir.yml",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10,
+                  "height": 20,
+                  "axis": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Scaled vector",
+          "file": "examples/cylinder_scaled/model.py",
+          "expected_file": "examples/cylinder_scaled/expected-ir.yml",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(2, 2, 0))\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10,
+                  "height": 20,
+                  "axis": [
+                    2,
+                    2,
+                    0
+                  ]
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Arbitrary direction",
+          "file": "examples/cylinder_arbitrary/model.py",
+          "expected_file": "examples/cylinder_arbitrary/expected-ir.yml",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(1, 2, 3))\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10,
+                  "height": 20,
+                  "axis": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Negative direction",
+          "file": "examples/cylinder_negative/model.py",
+          "expected_file": "examples/cylinder_negative/expected-ir.yml",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(0, 0, -1))\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10,
+                  "height": 20,
+                  "axis": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "primitives",
+          "title": "Primitives",
+          "description": "Basic geometric shapes.",
+          "order": 10
+        }
+      ],
+      "syntax": "Cylinder(*, d, h, axis=Axis.Z)",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/cylinder_diagonal/ir.json",
+        "execution_evidence": "../examples/cylinder_diagonal/execution.json",
+        "verification_evidence": "../examples/cylinder_diagonal/verification.json",
+        "stub_evidence": "../examples/stub_cylinder_diagonal/execution.json",
+        "example_1_ir": "../api-examples/primitives.cylinder/1.json",
+        "example_2_ir": "../api-examples/primitives.cylinder/2.json",
+        "example_3_ir": "../api-examples/primitives.cylinder/3.json",
+        "example_4_ir": "../api-examples/primitives.cylinder/4.json",
+        "example_5_ir": "../api-examples/primitives.cylinder/5.json",
+        "example_6_ir": "../api-examples/primitives.cylinder/6.json",
+        "example_7_ir": "../api-examples/primitives.cylinder/7.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.Cylinder.__init__",
+          "source": "src/forge/frontend/shapes/cylinder.py",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "primitives.sphere",
+      "name": "Sphere",
+      "form": "constructor",
+      "summary": "Create a centered spherical solid.",
+      "description": "Create a sphere centered on the local XYZ origin with a finite positive\nradius in millimeters. The sphere has no orientation axis.\n",
+      "usage": [
+        {
+          "description": "Create a sphere with radius 10 mm.",
+          "code": "from forge import Sphere\n\nmodel = Sphere(10)\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "radius",
+          "type": "float",
+          "unit": "mm",
+          "description": "Radius, finite and positive."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new solid shape without backend execution.",
+      "examples": [
+        {
+          "name": "Sphere",
+          "file": "examples/sphere/model.py",
+          "expected_file": "examples/sphere/expected-ir.yml",
+          "code": "from forge import Sphere\n\nmodel = Sphere(10)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "sphere",
+                  "radius": 10
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Moved sphere",
+          "file": "examples/moved_sphere/model.py",
+          "expected_file": "examples/moved_sphere/expected-ir.yml",
+          "code": "from forge import Sphere\n\nmodel = Sphere(10).move(x=3, y=-2, z=6)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "sphere",
+                  "radius": 10
+                },
+                "position": [
+                  3,
+                  -2,
+                  6
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "primitives",
+          "title": "Primitives",
+          "description": "Basic geometric shapes.",
+          "order": 10
+        }
+      ],
+      "syntax": "Sphere(radius)",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/sphere/ir.json",
+        "execution_evidence": "../examples/sphere/execution.json",
+        "verification_evidence": "../examples/sphere/verification.json",
+        "stub_evidence": "../examples/stub_sphere/execution.json",
+        "example_1_ir": "../api-examples/primitives.sphere/1.json",
+        "example_2_ir": "../api-examples/primitives.sphere/2.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.Sphere.__init__",
+          "source": "src/forge/frontend/shapes/sphere.py",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "transformations.move",
+      "name": "move",
+      "form": "method",
+      "summary": "Move a shape by relative XYZ offsets.",
+      "description": "Translate any primitive or composite shape in millimeters.\nEach offset defaults to zero. Repeated moves add their offsets.\n\nThe original shape is unchanged. Moving a composite moves all\nits geometry together. This operation describes placement,\nnot a separate native move feature.\n",
+      "usage": [
+        {
+          "description": "Move a box 6.5 mm upwards along Z.",
+          "code": "from forge import Box\n\nmodel = Box(20, 20, 8).move(z=6.5)\n"
+        },
+        {
+          "description": "Move in all three axes, including a negative Y offset.",
+          "code": "from forge import Box\n\nmodel = Box(10, 10, 5).move(x=3, y=-2, z=6.5)\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "type": "float",
+          "default": 0,
+          "unit": "mm",
+          "description": "Relative X displacement.",
+          "constraint": "Finite."
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "default": 0,
+          "unit": "mm",
+          "description": "Relative Y displacement.",
+          "constraint": "Finite."
+        },
+        {
+          "name": "z",
+          "type": "float",
+          "default": 0,
+          "unit": "mm",
+          "description": "Relative Z displacement.",
+          "constraint": "Finite."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A translated shape preserving the original geometry intent.",
+      "examples": [
+        {
+          "name": "Move a box",
+          "file": "examples/move/model.py",
+          "expected_file": "examples/move/expected-ir.yml",
+          "code": "from forge import Box\n\nmodel = Box(10, 10, 5).move(x=3, y=-2, z=6.5)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "box",
+                  "length": 10,
+                  "width": 10,
+                  "height": 5
+                },
+                "position": [
+                  3,
+                  -2,
+                  6.5
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "transformations",
+          "title": "Transformations",
+          "description": "Relative placement of geometry.",
+          "order": 20
+        }
+      ],
+      "syntax": "shape.move(x=0, y=0, z=0)",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/move/ir.json",
+        "execution_evidence": "../examples/move/execution.json",
+        "verification_evidence": "../examples/move/verification.json",
+        "stub_evidence": "../examples/stub_move/execution.json",
+        "example_1_ir": "../api-examples/transformations.move/1.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.move",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "booleans.cut",
+      "name": "Cut",
+      "form": "binary",
+      "operators": [
+        "-"
+      ],
+      "summary": "Subtract the right shape from the left shape.",
+      "description": "Subtract the right shape from the left shape.\nThe operands remain unchanged; the result is a composite Shape.\nUse parentheses to control the order of mixed Boolean operations.\n\nCurrent implementation limitation: the S6 Forge SolidCraft backend\nsupports results with one surviving native body and preserved target\nidentity. Empty and split results are outside this step's scope.\nThis is not a permanent API restriction; see design issue #44.\n",
+      "usage": [
+        {
+          "description": "Cut a rectangular through-hole.",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 10, 20)\nmodel = a - b\n"
+        },
+        {
+          "description": "Cut a previously joined shape.",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 20, 5).move(z=7.5)\nc = Box(10, 10, 30)\nmodel = (a + b) - c\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "a",
+          "type": "Shape",
+          "description": "Left geometry operand."
+        },
+        {
+          "name": "b",
+          "type": "Shape",
+          "description": "Right geometry operand."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new composite shape preserving operand order and nesting.",
+      "examples": [
+        {
+          "name": "cut",
+          "file": "examples/cut/model.py",
+          "expected_file": "examples/cut/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 10, 20)\nmodel = a - b\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "cut",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 10,
+                      "height": 20
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "moved cut",
+          "file": "examples/moved_cut/model.py",
+          "expected_file": "examples/moved_cut/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 10, 20).move(x=15)\nmodel = a - b\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "cut",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 10,
+                      "height": 20
+                    },
+                    "position": [
+                      15,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "nested cut",
+          "file": "examples/nested_cut/model.py",
+          "expected_file": "examples/nested_cut/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 20, 5).move(z=7.5)\nc = Box(10, 10, 30)\nmodel = (a + b) - c\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "cut",
+                  "left": {
+                    "geometry": {
+                      "type": "boolean",
+                      "operation": "join",
+                      "left": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 60,
+                          "width": 40,
+                          "height": 10
+                        },
+                        "position": [
+                          0,
+                          0,
+                          0
+                        ]
+                      },
+                      "right": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 20,
+                          "width": 20,
+                          "height": 5
+                        },
+                        "position": [
+                          0,
+                          0,
+                          7.5
+                        ]
+                      }
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 10,
+                      "width": 10,
+                      "height": 30
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "unchanged cut",
+          "file": "examples/unchanged_cut/model.py",
+          "expected_file": "examples/unchanged_cut/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 10, 20).move(x=100)\nmodel = a - b\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "cut",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 10,
+                      "height": 20
+                    },
+                    "position": [
+                      100,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round through hole",
+          "file": "examples/round_through_hole/model.py",
+          "expected_file": "examples/round_through_hole/expected-ir.yml",
+          "code": "from forge import Box, Cylinder\n\nmodel = Box(60, 40, 10) - Cylinder(d=10, h=20)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "cut",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "cylinder",
+                      "diameter": 10,
+                      "height": 20,
+                      "axis": "Z"
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "booleans",
+          "title": "Boolean operations",
+          "description": "Combine solid geometry.",
+          "order": 30
+        }
+      ],
+      "syntax": "a - b",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/cut/ir.json",
+        "execution_evidence": "../examples/cut/execution.json",
+        "verification_evidence": "../examples/cut/verification.json",
+        "stub_evidence": "../examples/stub_cut/execution.json",
+        "example_1_ir": "../api-examples/booleans.cut/1.json",
+        "example_2_ir": "../api-examples/booleans.cut/2.json",
+        "example_3_ir": "../api-examples/booleans.cut/3.json",
+        "example_4_ir": "../api-examples/booleans.cut/4.json",
+        "example_5_ir": "../api-examples/booleans.cut/5.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.__sub__",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "booleans.intersect",
+      "name": "Intersect",
+      "form": "binary",
+      "operators": [
+        "&"
+      ],
+      "summary": "Keep only the geometry shared by both shapes.",
+      "description": "Keep only the geometry shared by both shapes.\nThe operands remain unchanged; the result is a composite Shape.\nUse parentheses to control the order of mixed Boolean operations.\n\nCurrent implementation limitation: the S6 Forge SolidCraft backend\nsupports results with one surviving native body and preserved target\nidentity. Empty and split results are outside this step's scope.\nThis is not a permanent API restriction; see design issue #44.\n",
+      "usage": [
+        {
+          "description": "Keep the overlap of two boxes.",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 10, 20)\nmodel = a & b\n"
+        },
+        {
+          "description": "Intersect with a composite tool.",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 20, 20).move(x=-5)\nc = Box(20, 20, 20).move(x=5)\nmodel = a & (b + c)\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "a",
+          "type": "Shape",
+          "description": "Left geometry operand."
+        },
+        {
+          "name": "b",
+          "type": "Shape",
+          "description": "Right geometry operand."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new composite shape preserving operand order and nesting.",
+      "examples": [
+        {
+          "name": "intersect",
+          "file": "examples/intersect/model.py",
+          "expected_file": "examples/intersect/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 10, 20)\nmodel = a & b\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "intersect",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 10,
+                      "height": 20
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "composite intersect",
+          "file": "examples/composite_intersect/model.py",
+          "expected_file": "examples/composite_intersect/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(20, 20, 20).move(x=-5)\nc = Box(20, 20, 20).move(x=5)\nmodel = a & (b + c)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "intersect",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "boolean",
+                      "operation": "join",
+                      "left": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 20,
+                          "width": 20,
+                          "height": 20
+                        },
+                        "position": [
+                          -5,
+                          0,
+                          0
+                        ]
+                      },
+                      "right": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 20,
+                          "width": 20,
+                          "height": 20
+                        },
+                        "position": [
+                          5,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "containing intersect",
+          "file": "examples/containing_intersect/model.py",
+          "expected_file": "examples/containing_intersect/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(60, 40, 10)\nb = Box(100, 100, 100)\nmodel = a & b\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "intersect",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 100,
+                      "width": 100,
+                      "height": 100
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "curved intersect",
+          "file": "examples/curved_intersect/model.py",
+          "expected_file": "examples/curved_intersect/expected-ir.yml",
+          "code": "from forge import Cylinder, Sphere\n\nmodel = Cylinder(d=30, h=10) & Sphere(10)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "intersect",
+                  "left": {
+                    "geometry": {
+                      "type": "cylinder",
+                      "diameter": 30,
+                      "height": 10,
+                      "axis": "Z"
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "sphere",
+                      "radius": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "booleans",
+          "title": "Boolean operations",
+          "description": "Combine solid geometry.",
+          "order": 30
+        }
+      ],
+      "syntax": "a & b",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/intersect/ir.json",
+        "execution_evidence": "../examples/intersect/execution.json",
+        "verification_evidence": "../examples/intersect/verification.json",
+        "stub_evidence": "../examples/stub_intersect/execution.json",
+        "example_1_ir": "../api-examples/booleans.intersect/1.json",
+        "example_2_ir": "../api-examples/booleans.intersect/2.json",
+        "example_3_ir": "../api-examples/booleans.intersect/3.json",
+        "example_4_ir": "../api-examples/booleans.intersect/4.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.__and__",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "booleans.union",
+      "name": "Union",
+      "form": "binary",
+      "operators": [
+        "+",
+        "|"
+      ],
+      "summary": "Combine shapes into a single geometry.",
+      "description": "Use + or | between two Shapes to form a Boolean union.\nBoth operators have the same meaning. The result is a new\ncomposite Shape; neither original operand is changed.\n\nChain multiple unions to build one part. Parentheses specify\nthe composition order. The result can be moved like a primitive.\n\nComposite operands retain their Boolean relationships in the native plan.\nFor a + b + c, create a, then join b, then c. For a + (b + c),\ncreate b, join c, then join a. The completed right union is the native\ntarget in the latter case; the IR retains the authored operand order.\n\nCurrent implementation limitation: the S7 Forge SolidCraft backend\nsupports connected unions with one surviving native body. Review of\nempty and multi-body results is tracked in design issue #44. This is not a group\nof independent objects or an assembly.\n",
+      "usage": [
+        {
+          "description": "Combine two overlapping boxes.",
+          "code": "from forge import Box\n\nmodel = Box(20, 20, 10) + Box(10, 10, 20)\n"
+        },
+        {
+          "description": "Stack two boxes using a relative placement.",
+          "code": "from forge import Box\n\nlower = Box(10, 10, 5)\nupper = Box(20, 20, 8).move(z=6.5)\nmodel = lower + upper\n"
+        },
+        {
+          "description": "Chain three shapes.",
+          "code": "from forge import Box\n\na = Box(30, 30, 5)\nb = Box(20, 20, 8).move(z=6.5)\nc = Box(10, 10, 5).move(z=13)\nmodel = a + b + c\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "a",
+          "type": "Shape",
+          "description": "Left geometry operand."
+        },
+        {
+          "name": "b",
+          "type": "Shape",
+          "description": "Right geometry operand."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new joined shape preserving operand order and nesting.",
+      "examples": [
+        {
+          "name": "Stack two boxes",
+          "file": "examples/join/model.py",
+          "expected_file": "examples/join/expected-ir.yml",
+          "code": "from forge import Box\n\nlower = Box(10, 10, 5)\nupper = Box(20, 20, 8).move(z=6.5)\nmodel = lower | upper\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 10,
+                      "width": 10,
+                      "height": 5
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 20,
+                      "height": 8
+                    },
+                    "position": [
+                      0,
+                      0,
+                      6.5
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Overlapping boxes",
+          "file": "examples/overlapping_join/model.py",
+          "expected_file": "examples/overlapping_join/expected-ir.yml",
+          "code": "from forge import Box\n\nmodel = Box(60, 40, 10) + Box(20, 10, 15)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 10,
+                      "height": 15
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Chain three boxes",
+          "file": "examples/triple_join/model.py",
+          "expected_file": "examples/triple_join/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(30, 30, 5)\nb = Box(20, 20, 8).move(z=6.5)\nc = Box(10, 10, 5).move(z=13)\nmodel = a + b + c\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "boolean",
+                      "operation": "join",
+                      "left": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 30,
+                          "width": 30,
+                          "height": 5
+                        },
+                        "position": [
+                          0,
+                          0,
+                          0
+                        ]
+                      },
+                      "right": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 20,
+                          "width": 20,
+                          "height": 8
+                        },
+                        "position": [
+                          0,
+                          0,
+                          6.5
+                        ]
+                      }
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 10,
+                      "width": 10,
+                      "height": 5
+                    },
+                    "position": [
+                      0,
+                      0,
+                      13
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Right-nested union with placement",
+          "file": "examples/moved_join/model.py",
+          "expected_file": "examples/moved_join/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(30, 30, 5)\nb = Box(20, 20, 8).move(z=6.5)\nc = Box(10, 10, 5).move(z=13)\nmodel = (a + (b + c)).move(x=2)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 30,
+                      "width": 30,
+                      "height": 5
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "boolean",
+                      "operation": "join",
+                      "left": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 20,
+                          "width": 20,
+                          "height": 8
+                        },
+                        "position": [
+                          0,
+                          0,
+                          6.5
+                        ]
+                      },
+                      "right": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 10,
+                          "width": 10,
+                          "height": 5
+                        },
+                        "position": [
+                          0,
+                          0,
+                          13
+                        ]
+                      }
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  2,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round boss",
+          "file": "examples/round_boss/model.py",
+          "expected_file": "examples/round_boss/expected-ir.yml",
+          "code": "from forge import Box, Cylinder\n\nmodel = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "cylinder",
+                      "diameter": 10,
+                      "height": 20,
+                      "axis": "Z"
+                    },
+                    "position": [
+                      0,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "booleans",
+          "title": "Boolean operations",
+          "description": "Combine solid geometry.",
+          "order": 30
+        }
+      ],
+      "syntax": "a + b\na | b",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/join/ir.json",
+        "execution_evidence": "../examples/join/execution.json",
+        "verification_evidence": "../examples/join/verification.json",
+        "stub_evidence": "../examples/stub_join/execution.json",
+        "example_1_ir": "../api-examples/booleans.union/1.json",
+        "example_2_ir": "../api-examples/booleans.union/2.json",
+        "example_3_ir": "../api-examples/booleans.union/3.json",
+        "example_4_ir": "../api-examples/booleans.union/4.json",
+        "example_5_ir": "../api-examples/booleans.union/5.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.__add__",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 17
+        },
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.__or__",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 23
+        }
+      ]
+    }
+  ]
+}
