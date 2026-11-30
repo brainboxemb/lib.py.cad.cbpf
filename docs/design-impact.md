@@ -46,3 +46,9 @@ S5 replaces the parallel frontend/IR hierarchy with common ShapeIR
 composition. REQ-001/002/003/006/008/010/011/024 receive end-to-end
 proof. REQ-009/014/016 remain deferred; no implicit public components
 or history features. S1–S4 stay frozen.
+
+## Change 0017
+
+Documentation-only refinement of REQ-005/018/021/025. Usage and summary
+improve discovery; full expected IR stays in independent fixtures.
+No runtime or modeling contract change.

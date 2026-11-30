@@ -30,3 +30,10 @@ S1 generates API JSON, Markdown reference and concept overview, with links to so
 Forge owns API metadata and modeling guidance. An MCP adapter consumes version-compatible public discovery and execution contracts. Skills provide modeling strategy and tested examples; generate/check symbol references from the same API inventory. No MCP server or skill framework is introduced in S1.
 
 S1 examples are user-owned model.py files executed by the engine's public loader. The generated IR evidence comes from the actual engine CLI. The engine entry point is documented separately from the modeling API.
+
+## Readable operation definitions (change 0017)
+
+S5 adds summary, detailed paragraph description and concrete usage snippets.
+Full executable examples and independent expected-ir.yml fixtures remain
+separate. Reference renders usage; cheatsheet uses summary and first usage.
+Historical inline examples and expectations remain supported.

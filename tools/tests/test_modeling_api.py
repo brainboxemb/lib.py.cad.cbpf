@@ -76,3 +76,24 @@ def test_contract_signature_mismatch() -> None:
     )
     with pytest.raises(ValueError, match="Parameter contract mismatch"):
         validate_bindings(step, package, operations)
+
+
+def test_s5_readable_contract() -> None:
+    step = ROOT / "step0005"
+    if not (step / "api/modeling").is_dir():
+        pytest.skip("S5 not present")
+    operations = load_contract(step)
+    for op in operations:
+        assert op["summary"] and op["usage"]
+        for example in op["examples"]:
+            assert example["expected_file"].endswith("expected-ir.yml")
+            assert example["expected"]["type"] == "model"
+        op["support"] = {"Frontend": "available"}
+        op["evidence"] = {}
+    data = {"schema": 1, "step": step.name, "operations": operations}
+    reference = render_reference(data)
+    cheatsheet = render_cheatsheet(data)
+    assert "**Usage**" in reference
+    assert "model = a + b + c" in reference
+    assert "Combine shapes into a single geometry." in cheatsheet
+    assert "This is not a group" not in cheatsheet

@@ -1,7 +1,19 @@
 id: primitives.box
 name: Box
 form: constructor
-description: Create a rectangular solid centered on the origin in X, Y and Z.
+summary: Create a centered rectangular solid.
+description: |
+  Create a rectangular solid with length along X, width along Y
+  and height along Z. All dimensions are in millimeters.
+
+  The origin is at the center in all three axes. Dimensions must
+  be finite and strictly positive.
+usage:
+  - description: Create a 60 by 40 mm plate, 10 mm thick.
+    code: |
+      from forge import Box
+
+      model = Box(60, 40, 10)
 parameters:
   - name: length
     type: float
@@ -22,12 +34,5 @@ returns: Shape
 return_description: A new solid shape; no backend is executed during construction.
 examples:
   - name: Simple box
-    code: |
-      from forge import Box
-
-      model = Box(12, 8, 4)
-    expected:
-      type: model
-      objects:
-        - geometry: {type: box, length: 12, width: 8, height: 4}
-          position: [0, 0, 0]
+    file: examples/model.py
+    expected_file: examples/expected-ir.yml
