@@ -43,7 +43,9 @@ def run_step(
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
         try:
             python = _environment(Path(directory) / "dev")
-            _run(python, "-m", "pip", "install", str(step / "cadlib"), str(root / "tools"))
+            _run(
+                python, "-m", "pip", "install", str(step / "cadlib"), str(root / "tools")
+            )
             versions = subprocess.check_output(
                 [str(python), "-m", "pip", "freeze"], text=True
             )
@@ -58,37 +60,65 @@ def run_step(
             for layer in layers:
                 status[layer] = "failed"
                 if layer == "static":
-                    paths = [str(step), str(root / "tools/src"), str(root / "tools/tests")]
+                    paths = [
+                        str(step),
+                        str(root / "tools/src"),
+                        str(root / "tools/tests"),
+                    ]
                     _run(python, "-m", "ruff", "check", *paths)
                     _run(python, "-m", "ruff", "format", "--check", *paths)
                     _run(
-                        python, "-m", "mypy",
-                        str(step / "cadlib/src"), str(root / "tools/src")
+                        python,
+                        "-m",
+                        "mypy",
+                        str(step / "cadlib/src"),
+                        str(root / "tools/src"),
                     )
                     _run(
-                        python, "-m", "pytest", str(step / "tests/static"),
+                        python,
+                        "-m",
+                        "pytest",
+                        str(step / "tests/static"),
                         str(root / "tools/tests"),
-                        f"--junitxml={tests / 'static.xml'}", env=env
+                        f"--junitxml={tests / 'static.xml'}",
+                        env=env,
                     )
                 elif layer == "unit":
                     _run(
-                        python, "-m", "pytest", str(step / "tests/unit"),
-                        "--cov=forge", f"--cov-report=xml:{tests / 'coverage.xml'}",
-                        f"--junitxml={tests / 'unit.xml'}", env=env
+                        python,
+                        "-m",
+                        "pytest",
+                        str(step / "tests/unit"),
+                        "--cov=forge",
+                        f"--cov-report=xml:{tests / 'coverage.xml'}",
+                        f"--junitxml={tests / 'unit.xml'}",
+                        env=env,
                     )
                 elif layer == "integration":
                     _run(
-                        python, "-m", "pytest", str(step / "tests/integration/test_example.py"),
-                        f"--junitxml={tests / 'integration.xml'}", env=env
+                        python,
+                        "-m",
+                        "pytest",
+                        str(step / "tests/integration/test_example.py"),
+                        f"--junitxml={tests / 'integration.xml'}",
+                        env=env,
                     )
                 elif layer == "docs":
                     _run(
-                        python, "-m", "forge_dev_tools.docs_cli", str(step),
-                        str(output / "docs"), env=env
+                        python,
+                        "-m",
+                        "forge_dev_tools.docs_cli",
+                        str(step),
+                        str(output / "docs"),
+                        env=env,
                     )
                     _run(
-                        python, "-m", "pytest", str(step / "tests/integration/test_docs.py"),
-                        f"--junitxml={tests / 'docs.xml'}", env=env
+                        python,
+                        "-m",
+                        "pytest",
+                        str(step / "tests/integration/test_docs.py"),
+                        f"--junitxml={tests / 'docs.xml'}",
+                        env=env,
                     )
                 status[layer] = "passed"
         finally:
