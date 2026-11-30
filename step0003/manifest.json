@@ -1,6 +1,6 @@
 {
   "step": "step0003",
-  "source_sha": "f13926b792b314b55570fd607d6782c609703c70",
+  "source_sha": "1922e30734a73c1f0c7b618acbb271ba3759adc2",
   "branch": "dev",
   "exploratory": false,
   "run_strategy": "continue-on-error",
@@ -65,6 +65,10 @@
       "status": "passed",
       "reason": ""
     },
+    "api_examples": {
+      "status": "passed",
+      "reason": ""
+    },
     "runtime_health": {
       "status": "passed",
       "reason": ""
@@ -102,8 +106,12 @@
     "typing_extensions==4.16.0"
   ],
   "artifacts": [
+    "api-examples/primitives.box/1.json",
     "docs/api.json",
+    "docs/cheatsheet.md",
     "docs/concepts.md",
+    "docs/modeling.json",
+    "docs/modeling.md",
     "docs/reference.md",
     "examples/single_box/execution.json",
     "examples/single_box/ir.json",
@@ -116,6 +124,7 @@
     "examples/stub_single_box/execution.json",
     "examples/unsupported_sphere/diagnostic.json",
     "examples/unsupported_sphere/exit_status.json",
+    "logs/api_examples.log",
     "logs/api_generate.log",
     "logs/api_validate.log",
     "logs/architecture.log",
