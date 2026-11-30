@@ -218,27 +218,28 @@ renders the same error object consumed by future MCP integrations.&lt;/p&gt;
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0002-infrastructure-closeout-16&#34;&gt;Step0002 infrastructure closeout (#16)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0002-infrastructure-closeout-16&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0002-infrastructure-closeout-16&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The S2 library is qualified on dev. Complete the shared PR evidence lane
-(build/pr, Pages /pr/), including live ownership, candidate qualification
-publication, release/conflict behavior and synchronization to dev.
-Keep the stable library lane unchanged until a reviewed grouped promotion.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;step0003--selectable-stub-backend-17&#34;&gt;Step0003 — selectable stub backend (#17)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0003--selectable-stub-backend-17&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0003--selectable-stub-backend-17&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Prepare the change proposal for a separately installable snapshot based on
-the accepted S2 source. Preserve Forge().configure_backend(backend) and
-the explicit session lifecycle. Select a stub or SolidCraft through the
-same library contract and thin CLI. Prove deterministic stub operations
-without any CAD runtime, and clearly distinguish simulated results from
-observed CAD geometry. Review the proposal before implementation.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;step0004--multiple-independent-objects&#34;&gt;Step0004 — multiple independent objects&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0004--multiple-independent-objects&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0004--multiple-independent-objects&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;After S3 acceptance, propose two independent boxes in one neutral model.
-Prove frontend-only operation without CAD runtime or implicit union.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0004--multiple-independent-objects-23&#34;&gt;Step0004 — multiple independent objects (#23)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0004--multiple-independent-objects-23&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0004--multiple-independent-objects-23&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review change 0011 before implementation. Create an independent snapshot
+from the S3 integration on dev. Prove two separate ordered boxes in
+frontend/IR using the existing Model(*objects) contract, without a CAD
+runtime or implicit union. Retain the single-box backend regression;
+multi-object backend execution remains unsupported until S5.&lt;/p&gt;
+&lt;p&gt;Use branch-local build.yml for focused development. Review the source,
+generated concepts and evidence, then require full qualification before
+integration. No implementation until explicit change approval.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;step0005--multiple-objects-on-a-backend&#34;&gt;Step0005 — multiple objects on a backend&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0005--multiple-objects-on-a-backend&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#step0005--multiple-objects-on-a-backend&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;After S4 acceptance, propose actual multi-object execution and identity
 handling. Later feature ordering remains governed by requirements.md.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;focused-ci-follow-up-22&#34;&gt;Focused CI follow-up (#22)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;focused-ci-follow-up-22&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#focused-ci-follow-up-22&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Draft-PR focus has passed live qualification. Verify manual Actions
+dispatch step/layer inputs after the workflow is available on main.
+The shared PR preview remains full-qualification-only; any extension
+to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S2 infrastructure closeout -&amp;gt; S3 acceptance -&amp;gt; S4 acceptance -&amp;gt; S5.
-Promote dev to main only at an explicitly reviewed meaningful boundary.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S4 review and acceptance -&amp;gt; S5. Promote dev to main only at an explicitly
+reviewed meaningful boundary. S2/S3 source and focused CI are integrated
+on dev, not yet promoted to the stable source lane. Confirm permanent
+dev publication before further implementation.&lt;/p&gt;
 
       </description>
     </item>
