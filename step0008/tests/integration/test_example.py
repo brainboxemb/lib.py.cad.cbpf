@@ -141,6 +141,8 @@ def test_scripted_connector_evidence() -> None:
         "overlapping_join",
         "triple_join",
         "moved_join",
+        "move_cut_move",
+        "moved_composite_tool",
         "cut",
         "intersect",
         "moved_cut",
@@ -178,6 +180,8 @@ def test_scripted_connector_evidence() -> None:
         expected_ir = folder / "expected-ir.yml"
         if expected_ir.is_file() and case in {
             "moved_join",
+            "move_cut_move",
+            "moved_composite_tool",
             "cylinder_z",
             "cylinder_x",
             "cylinder_y",

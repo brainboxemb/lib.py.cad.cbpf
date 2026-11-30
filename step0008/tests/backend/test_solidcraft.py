@@ -40,7 +40,23 @@ STEP = Path(__file__).resolve().parents[2]
             8200,
             (-13, -15, -2.5),
             (17, 15, 15.5),
-            3,
+            4,
+        ),
+        (
+            "move_cut_move",
+            "move_cut_move/model.py",
+            24500,
+            (-20, -16, -5),
+            (40, 24, 10),
+            5,
+        ),
+        (
+            "moved_composite_tool",
+            "moved_composite_tool/model.py",
+            6000,
+            (-10, -10, -5),
+            (20, 10, 5),
+            5,
         ),
         (
             "cut",
@@ -336,6 +352,21 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         "curved_intersect": ["CylinderCommand", "SphereCommand"],
         "anchored_cylinder": ["CylinderCommand"],
         "absolute_sphere": ["SphereCommand"],
+        "moved_join": ["BoxCommand", "BoxCommand", "BoxCommand", "MoveCommand"],
+        "move_cut_move": [
+            "BoxCommand",
+            "BoxCommand",
+            "MoveCommand",
+            "BoxCommand",
+            "MoveCommand",
+        ],
+        "moved_composite_tool": [
+            "BoxCommand",
+            "BoxCommand",
+            "BoxCommand",
+            "MoveCommand",
+            "CombineCommand",
+        ],
     }.get(case, ["BoxCommand"] * count)
     if case == "composite_intersect":
         expected_types[-1] = "CombineCommand"
@@ -348,16 +379,28 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
     ]
     assert sent == execution["translated_commands"]
     if case in {"triple_join", "moved_join"}:
-        params = [item["params"] for item in sent]
+        params = [item["params"] for item in sent[:3]]
         assert [p["operation"] for p in params] == ["new", "join", "join"]
         expected_lengths = [30, 20, 10] if case == "triple_join" else [20, 10, 30]
         assert [p["length"] for p in params] == expected_lengths
         if case == "moved_join":
             assert [p["corner"] for p in params] == [
-                [-8, -10, 2.5],
-                [-3, -5, 10.5],
-                [-13, -15, -2.5],
+                [-10, -10, 2.5],
+                [-5, -5, 10.5],
+                [-15, -15, -2.5],
             ]
+            assert sent[3] == {
+                "command": "solid.move",
+                "params": {"bodies": params[2]["targets"], "translate": [2, 0, 0]},
+            }
+    if case == "move_cut_move":
+        assert [item["command"] for item in sent] == [
+            "solid.box", "solid.box", "solid.move", "solid.box", "solid.move"
+        ]
+        assert sent[2]["params"]["bodies"] == sent[3]["params"]["targets"]
+        assert sent[4]["params"]["bodies"] == sent[3]["params"]["targets"]
+    if case == "moved_composite_tool":
+        assert sent[3]["params"]["bodies"] == sent[4]["params"]["tools"]
     requests = [item["request"] for item in trace if "request" in item]
     responses = [item["response"] for item in trace if "response" in item]
     assert [item["id"] for item in requests if "id" in item] == [

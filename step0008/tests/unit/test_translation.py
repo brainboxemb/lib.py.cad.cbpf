@@ -28,16 +28,39 @@ def test_nested_placement() -> None:
     left = translator.translate_shape((a + b + c).move(x=2).to_ir())
     right = translator.translate_shape((a + (b + c)).move(x=2).to_ir())
     for commands in (left, right):
-        assert [step.command.operation for step in commands] == ["new", "join", "join"]
-        assert [step.command.body_name for step in commands] == ["Box", None, None]
-        assert [step.target for step in commands] == [None, 0, 1]
-    assert [step.command.length for step in left] == [30, 20, 10]
-    assert [step.command.length for step in right] == [20, 10, 30]
-    assert [step.command.corner for step in right] == [
-        (-8, -10, 2.5),
-        (-3, -5, 10.5),
-        (-13, -15, -2.5),
+        assert [step.command.operation for step in commands[:3]] == [
+            "new", "join", "join"
+        ]
+        assert [step.command.body_name for step in commands[:3]] == ["Box", None, None]
+        assert [step.target for step in commands] == [None, 0, 1, 2]
+    assert [step.command.length for step in left[:3]] == [30, 20, 10]
+    assert [step.command.length for step in right[:3]] == [20, 10, 30]
+    assert [step.command.corner for step in right[:3]] == [
+        (-10, -10, 2.5),
+        (-5, -5, 10.5),
+        (-15, -15, -2.5),
     ]
+
+    assert right[-1].bind(["A", "A", "A"]).to_dict() == {
+        "command": "solid.move",
+        "params": {"bodies": ["A"], "translate": [2, 0, 0]},
+    }
+
+
+def test_repeated_body_moves_preserve_history() -> None:
+    a, b = Box(30, 30, 5), Box(20, 20, 5)
+    plan = SolidCraftTranslator().translate_shape(
+        (a + b).move(x=2).move(y=3).to_ir()
+    )
+    assert [step.target for step in plan] == [None, 0, 1, 2]
+    assert plan[2].bind(["Actual", "Actual"]).to_dict()["params"] == {
+        "bodies": ["Actual"],
+        "translate": [2, 0, 0],
+    }
+    assert plan[3].bind(["Actual", "Actual", "Actual"]).to_dict()["params"] == {
+        "bodies": ["Actual"],
+        "translate": [0, 3, 0],
+    }
 
 
 def test_two_composite_unions_are_not_flattened() -> None:
