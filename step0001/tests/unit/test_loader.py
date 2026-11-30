@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
+from forge.engine import ForgeEngine
 from forge.ir import BoxIR
-from forge_engine import load_model
 
 
 def test_load_user_dimensions(tmp_path: Path) -> None:
@@ -11,7 +11,7 @@ def test_load_user_dimensions(tmp_path: Path) -> None:
     script.write_text(
         "from forge import Box\nmodel = Box(7 * 2, 4, 3)\n", encoding="utf-8"
     )
-    assert load_model(script) == BoxIR(14, 4, 3)
+    assert ForgeEngine().load_model(script) == BoxIR(14, 4, 3)
 
 
 @pytest.mark.parametrize(
@@ -22,4 +22,4 @@ def test_invalid_result(tmp_path: Path, source: str, error: type[Exception]) -> 
     script = tmp_path / "model.py"
     script.write_text(source, encoding="utf-8")
     with pytest.raises(error):
-        load_model(script)
+        ForgeEngine().load_model(script)

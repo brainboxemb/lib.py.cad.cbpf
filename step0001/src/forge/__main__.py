@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from forge_engine import load_model
+from forge.engine import ForgeEngine
 
 
 def main() -> None:
@@ -13,7 +13,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     args = parser.parse_args()
-    ir = load_model(args.model)
+    ir = ForgeEngine().load_model(args.model)
     print(json.dumps({"type": "box", **asdict(ir)}, indent=2))
 
 

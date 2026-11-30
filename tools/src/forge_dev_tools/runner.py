@@ -41,21 +41,16 @@ def run_step(
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
         try:
             python = _environment(Path(directory) / "dev")
-            library = str(step / "cadlib")
             tools = str(root / "tools")
-            engine = str(step / "engine")
-            _run(python, "-m", "pip", "install", library, engine, tools)
+            _run(python, "-m", "pip", "install", str(step), tools)
             versions = subprocess.check_output(
                 [str(python), "-m", "pip", "freeze"], text=True
             )
             clean = _environment(Path(directory) / "clean")
-            _run(clean, "-m", "pip", "install", library, engine)
-            library_only = _environment(Path(directory) / "library")
-            _run(library_only, "-m", "pip", "install", "--no-deps", library)
+            _run(clean, "-m", "pip", "install", str(step))
             env = {
                 **os.environ,
                 "FORGE_CLEAN_PYTHON": str(clean),
-                "FORGE_LIBRARY_PYTHON": str(library_only),
                 "FORGE_EVIDENCE": str(output),
                 "FORGE_STEP": str(step),
             }
@@ -73,8 +68,7 @@ def run_step(
                         python,
                         "-m",
                         "mypy",
-                        str(step / "cadlib/src"),
-                        str(step / "engine/src"),
+                        str(step / "src"),
                         str(root / "tools/src"),
                     )
                     _run(

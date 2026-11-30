@@ -14,7 +14,7 @@ def select(root: Path, branch: str, focus: bool) -> dict[str, list[str]]:
     if not isinstance(steps, dict) or not steps:
         raise ValueError("No configured steps")
     for step, layers in steps.items():
-        if not (root / step / "cadlib/pyproject.toml").is_file():
+        if not (root / step / "pyproject.toml").is_file():
             raise ValueError(f"Unknown step owner: {step}")
         _validate(layers, ["static", "unit", "integration", "docs"])
     override = root / "build.yml"

@@ -10,7 +10,7 @@ def test_real_user_script() -> None:
     python = os.environ["FORGE_CLEAN_PYTHON"]
     example = STEP / "examples/model.py"
     result = subprocess.run(
-        [python, "-I", "-m", "forge_engine", str(example)],
+        [python, "-I", "-m", "forge", str(example)],
         check=True,
         capture_output=True,
         text=True,
@@ -22,14 +22,15 @@ def test_real_user_script() -> None:
     output.write_text(result.stdout, encoding="utf-8")
 
 
-def test_library_without_engine() -> None:
-    python = os.environ["FORGE_LIBRARY_PYTHON"]
+def test_frontend_import_is_independent() -> None:
+    python = os.environ["FORGE_CLEAN_PYTHON"]
     code = (
         "from importlib.metadata import requires; "
-        "from importlib.util import find_spec; "
+        "import sys; "
         "from forge import Box; "
         "assert not requires('forge-dev-step0001'); "
-        "assert find_spec('forge_engine') is None; "
+        "assert 'forge.engine' not in sys.modules; "
+        "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().length == 1"
     )
     subprocess.run([python, "-I", "-c", code], check=True)

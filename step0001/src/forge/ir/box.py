@@ -32,5 +32,3 @@ class BoxIR:
                 raise ValueError(f"{name} must be finite and positive")
             object.__setattr__(self, name, dimension)
 
-
-__all__ = ["BoxIR"]

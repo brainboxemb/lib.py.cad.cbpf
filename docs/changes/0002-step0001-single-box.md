@@ -129,8 +129,8 @@ This supersedes earlier S1 statements excluding the engine: S1 adds only the loa
 
 ## Proposed layout revision — one Forge package (2026-11-30)
 
-Status: proposed for maintainer review; this supersedes the earlier source
-layout and separate engine distribution if accepted. The owner boundaries
+Status: accepted in maintainer chat on 2026-11-30; supersedes the earlier source
+layout and separate engine distribution. The owner boundaries
 remain, but do not require separate Python installations. Each step has one
 pyproject.toml and one src/forge package. Forge is the overall system, not a
 second package alongside its own frontend and IR.
@@ -141,7 +141,7 @@ step0001/
   src/forge/
     __init__.py
     __main__.py
-    loader.py
+    engine.py
     frontend/
       __init__.py
       box.py
@@ -165,7 +165,7 @@ backend registry, base class or runtime adapter before it has a concrete use.
 Add orchestrator.py at package level when active execution needs coordination.
 
 Public modeling import remains from forge import Box. The public CLI becomes
-python -m forge path/to/model.py. loader.load_model is the small model-file
+python -m forge path/to/model.py. ForgeEngine.load_model is the small model-file
 entry point; it executes trusted Python and returns typed IR. The frontend
 depends on IR, not on the loader, orchestrator or backend. IR has no internal
 Forge dependencies. Backend-specific dependencies must remain optional and
@@ -179,3 +179,7 @@ test with a backend-free install and proof that importing the modeling API
 does not load execution/backend modules. Retain the actual model.py CLI test.
 Keep one standalone distribution per step. No behavior changes to Box or IR
 are needed for this layout revision.
+
+## Object-oriented implementation (2026-11-30)
+
+The maintainer explicitly requests OO from the first step. Use a high-level ForgeEngine object in forge.engine, with load_model implemented directly as its method. No separate loader object or forwarding layer. The engine is stateless in S1; do not invent session state. Box owns its immutable BoxIR value by composition. Add inheritance only with a real shared contract, not simply because more shape types are expected. The backend namespace is reserved, but no backend class is implemented. In S2 backend objects will own active communication and state. Public API inventory includes the engine entry point separately from modeling primitives and IR inspection types. CLI: python -m forge examples/model.py. One installed distribution per step; importing Box must not load engine/backend modules.

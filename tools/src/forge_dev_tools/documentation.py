@@ -10,7 +10,7 @@ import yaml
 
 def generate(step: Path, output: Path) -> None:
     """Extract explicit public symbols and link their concepts and examples."""
-    source = step / "cadlib/src"
+    source = step / "src"
     package: Any = griffe.load(
         "forge",
         search_paths=[source],
@@ -21,7 +21,10 @@ def generate(step: Path, output: Path) -> None:
     concept_source = (step / "api-concepts.yml").read_text(encoding="utf-8")
     concepts = yaml.safe_load(concept_source)["symbols"]
     symbols = {f"forge.{name}" for name in package.exports or []}
-    symbols.update(f"forge.ir.{name}" for name in package["ir"].exports or [])
+    for module in ("ir", "engine"):
+        symbols.update(
+            f"forge.{module}.{name}" for name in package[module].exports or []
+        )
     if set(concepts) != symbols:
         raise ValueError("Concept mapping does not match public exports")
     inventory = []

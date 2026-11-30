@@ -6,7 +6,7 @@ from forge_dev_tools.selection import select
 
 
 def test_selection(tmp_path: Path) -> None:
-    owner = tmp_path / "step0001/cadlib"
+    owner = tmp_path / "step0001"
     owner.mkdir(parents=True)
     (owner / "pyproject.toml").touch()
     (tmp_path / "ci.yml").write_text(
