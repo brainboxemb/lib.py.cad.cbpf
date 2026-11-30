@@ -476,13 +476,11 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
             categories.setdefault(key, []).append(op)
             titles[key] = category["title"]
     links = [
-        f"- [{_cell(titles[key])}]({key}/)"
-        for key in categories
-        if "/" not in key
+        f"- [{_cell(titles[key])}]({key}/)" for key in categories if "/" not in key
     ]
     reference = render_reference(data)
     navigation = "\n".join(["## Categories", "", *links, ""])
-    _page(folder / "api/_index.md", "API Reference", navigation + reference)
+    _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     for key, operations in categories.items():
         subset = {**data, "operations": operations}
         children = [
