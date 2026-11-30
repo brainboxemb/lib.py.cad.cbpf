@@ -10,8 +10,8 @@ from forge.ir.shape import ShapeIR
 @pytest.mark.parametrize(
     ("dimensions", "corner"),
     [
-        ((60, 40, 10), (-30, -20, 0)),
-        ((7, 3, 5), (-3.5, -1.5, 0)),
+        ((60, 40, 10), (-30, -20, -5)),
+        ((7, 3, 5), (-3.5, -1.5, -2.5)),
     ],
 )
 def test_box_translation(

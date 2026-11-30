@@ -12,6 +12,8 @@ model = Box(60, 40, 10)
 
 Forge loads the Shape into ModelIR. There is no public Model wrapper.
 
+The default Box origin is its center in all three axes (change 0014).
+
 Install independently: `python -m pip install ./step0003`.
 
 ```python
@@ -101,7 +103,7 @@ preview, independently verify geometry and persist evidence.
 
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
-[-30,-20,0] to [30,20,10]. The SolidCraft backend translates exactly one BoxIR per
+[-30,-20,-5] to [30,20,5]. The SolidCraft backend translates exactly one BoxIR per
 execution. The native backend is unchanged by change 0012.
 
 ## Session evidence

@@ -172,7 +172,7 @@ def test_join_model_without_runtime() -> None:
                     "type": "translation",
                     "x": 0.0,
                     "y": 0.0,
-                    "z": 5.0,
+                    "z": 6.5,
                     "shape": {
                         "type": "box",
                         "length": 20.0,

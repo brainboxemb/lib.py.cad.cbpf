@@ -8,6 +8,8 @@ from forge import Box
 model = Box(60, 40, 10)
 ```
 
+The default Box origin is its center in all three axes (change 0014).
+
 Install independently: `python -m pip install ./step0002`.
 The original `python -m forge step0002/examples/model.py` loads IR
 without a CAD runtime.
@@ -58,7 +60,7 @@ preview, independently verify geometry and persist evidence.
 
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
-[-30,-20,0] to [30,20,10]. Step0002 translates exactly one BoxIR per
+[-30,-20,-5] to [30,20,5]. Step0002 translates exactly one BoxIR per
 execution. Change 0012 corrects the public script contract in both S1 and S2.
 
 ## Session evidence

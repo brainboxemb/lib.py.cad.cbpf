@@ -17,8 +17,8 @@ def test_relative_move_is_immutable(offsets: tuple[float, float, float]) -> None
 def test_move_preserves_composition_order() -> None:
     lower = Box(10, 10, 5)
     upper = Box(20, 20, 8)
-    stacked = lower | upper.move(z=5)
-    expected = BooleanIR(lower.to_ir(), TranslationIR(upper.to_ir(), 0, 0, 5))
+    stacked = lower | upper.move(z=6.5)
+    expected = BooleanIR(lower.to_ir(), TranslationIR(upper.to_ir(), 0, 0, 6.5))
     assert stacked.to_ir() == expected
     assert stacked.move(x=2).to_ir() == TranslationIR(expected, 2, 0, 0)
     assert upper.move(z=5).move(z=-1).to_ir() == TranslationIR(

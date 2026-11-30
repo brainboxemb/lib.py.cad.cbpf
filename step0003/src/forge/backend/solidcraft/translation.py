@@ -38,7 +38,7 @@ class SolidCraftTranslator:
                     length=shape.length,
                     width=shape.width,
                     height=shape.height,
-                    corner=(-shape.length / 2, -shape.width / 2, 0.0),
+                    corner=(-shape.length / 2, -shape.width / 2, -shape.height / 2),
                     body_name="Box",
                 )
             ]

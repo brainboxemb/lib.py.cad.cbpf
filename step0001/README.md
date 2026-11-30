@@ -1,6 +1,7 @@
 # Step 0001 — Generic model loading without a backend
 
-The user owns [model.py](examples/model.py).
+The user owns [model.py](examples/model.py). Box is centered at the origin
+in X, Y and Z (change 0014).
 
 ```python
 from forge import Box

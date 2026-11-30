@@ -9,7 +9,7 @@ from forge.ir.shape import ShapeIR
 
 @dataclass(frozen=True)
 class BoxIR(ShapeIR):
-    """Immutable box definition in millimeters.
+    """Immutable box centered on the XYZ origin, in millimeters.
 
     Attributes:
         length: Positive X dimension.

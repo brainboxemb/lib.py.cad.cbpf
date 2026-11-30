@@ -6,15 +6,14 @@ Use the production Forge meaning of + and return the shape directly:
 from forge import Box
 
 lower = Box(10, 10, 5)
-upper = Box(20, 20, 8).move(z=5)
+upper = Box(20, 20, 8).move(z=6.5)
 model = lower | upper
 ```
 
 The | operator is equivalent to +. move(x=0, y=0, z=0) records a relative
-translation in mm. Boxes in these snapshots start at Z=0, so z=5 places
-the upper box on the lower one. Production Forge instead defaults to a
-fully centered box; its equivalent offset would be 6.5. That origin
-contract is pending separate review. Both operators create BooleanShape
+translation in mm. Boxes are centered on the origin in all three axes,
+matching production Forge (change 0014). Moving the upper box by
+5/2 + 8/2 = 6.5 mm places its lower face on the lower box's upper face. Both operators create BooleanShape
 with two operands. The resulting immutable BooleanIR retains the operand
 tree and the join operation. No geometry is calculated in the frontend.
 The model is one joined intent, not two independent objects. A single Box
@@ -126,7 +125,7 @@ preview, independently verify geometry and persist evidence.
 
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
-[-30,-20,0] to [30,20,10]. The SolidCraft backend translates exactly one BoxIR per
+[-30,-20,-5] to [30,20,5]. The SolidCraft backend translates exactly one BoxIR per
 execution. The native backend is unchanged by change 0012.
 
 ## Session evidence
