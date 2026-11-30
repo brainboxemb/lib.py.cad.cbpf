@@ -9,7 +9,7 @@ from types import TracebackType
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.diagnostics import ForgeError
 from forge.frontend.shapes.shape import Shape
-from forge.frontend.sketch import Sketch
+from forge.frontend.sketch import Shape2D, Sketch
 from forge.ir.model import ModelIR
 
 
@@ -72,7 +72,7 @@ class Forge:
                 self._active = False
 
     def load_model(self, path: Path) -> ModelIR:
-        """Execute a trusted Python file defining a Shape or Sketch named model.
+        """Execute a trusted Python file defining a Shape, Shape2D or Sketch named model.
 
         Args:
             path: Path to the Python model script.
@@ -100,14 +100,14 @@ class Forge:
             if "model" not in namespace:
                 raise ForgeError(
                     "MODEL_MISSING",
-                    "Define a variable named model containing a Shape or Sketch object.",
+                    "Define a variable named model containing a Shape, Shape2D or Sketch object.",
                     "model_load",
                 )
             model = namespace["model"]
-            if not isinstance(model, (Shape, Sketch)):
+            if not isinstance(model, (Shape, Shape2D, Sketch)):
                 raise ForgeError(
                     "MODEL_INVALID_TYPE",
-                    "The variable model must contain a Shape or Sketch object.",
+                    "The variable model must contain a Shape, Shape2D or Sketch object.",
                     "model_load",
                     details={"actual_type": type(model).__name__},
                 )

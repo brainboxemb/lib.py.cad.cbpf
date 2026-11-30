@@ -1,5 +1,7 @@
 """Immutable authored 2D entities and their sketch owner."""
 
+from __future__ import annotations
+
 import math
 from dataclasses import dataclass
 
@@ -8,8 +10,16 @@ from forge.geometry.plane import Plane
 from forge.ir.dimensions import positive_dimension
 
 
+class ProfileIR:
+    """Base for immutable planar material expressions."""
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the authored expression."""
+        raise NotImplementedError
+
+
 @dataclass(frozen=True)
-class Rectangle2DIR:
+class Rectangle2DIR(ProfileIR):
     """Centered rectangle in sketch-local coordinates."""
 
     length: float
@@ -33,7 +43,7 @@ class Rectangle2DIR:
 
 
 @dataclass(frozen=True)
-class Circle2DIR:
+class Circle2DIR(ProfileIR):
     """Circle in sketch-local coordinates."""
 
     diameter: float
@@ -52,6 +62,53 @@ class Circle2DIR:
             "type": "circle2d",
             "diameter": self.diameter,
             "position": list(self.position),
+        }
+
+
+@dataclass(frozen=True)
+class Boolean2DIR(ProfileIR):
+    """Planar set operation, distinct from a collection of sketch contours."""
+
+    operation: str
+    left: ProfileIR
+    right: ProfileIR
+
+    def __post_init__(self) -> None:
+        """Reject invalid operations and non-planar operands."""
+        if self.operation not in {"join", "cut", "intersect"} or not all(
+            isinstance(operand, ProfileIR) for operand in (self.left, self.right)
+        ):
+            raise ForgeError(
+                "INVALID_BOOLEAN", "Expected two planar profiles.", "model_definition"
+            )
+
+    def to_dict(self) -> dict[str, object]:
+        """Preserve both operands and the authored operation."""
+        return {
+            "type": "boolean2d",
+            "operation": self.operation,
+            "left": self.left.to_dict(),
+            "right": self.right.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
+class ProfileMoveIR(ProfileIR):
+    """Translate a planar expression without changing either operand."""
+
+    source: ProfileIR
+    offset: tuple[float, float]
+
+    def __post_init__(self) -> None:
+        """Validate local displacement."""
+        _validate_position(self.offset)
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the independent placement."""
+        return {
+            "type": "profile_move",
+            "source": self.source.to_dict(),
+            "offset": list(self.offset),
         }
 
 

@@ -30,8 +30,7 @@ def test_context_restored_on_error() -> None:
             raise RuntimeError("abort")
     with pytest.raises(ForgeError, match="Complete"):
         broken.to_ir()
-    with pytest.raises(ForgeError, match="inside"):
-        Circle2D(d=2)
+    assert Circle2D(d=2).to_ir() == Circle2DIR(2)
     with Sketch() as clean:
         with pytest.raises(ForgeError, match="Nested"):
             with Sketch():

@@ -38,6 +38,7 @@ def test_layer_dependencies() -> None:
         "diagnostics.py": {"pathlib"},
         "frontend/__init__.py": {"forge.frontend.shapes", "forge.frontend.sketch"},
         "frontend/sketch.py": {
+            "copy",
             "__future__",
             "contextvars",
             "dataclasses",
@@ -104,6 +105,7 @@ def test_layer_dependencies() -> None:
         "ir/box.py": {"dataclasses", "forge.ir.dimensions"},
         "ir/model.py": {"dataclasses", "forge.ir.shape", "forge.ir.sketch"},
         "ir/sketch.py": {
+            "__future__",
             "math",
             "dataclasses",
             "forge.diagnostics",
