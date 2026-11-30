@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/qualify
         with:
-          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'qualification' }}
+          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'active-step' }}
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
@@ -60,6 +60,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/qualify
         with:
+          mode: ${{ inputs.mode || 'active-step' }}
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
