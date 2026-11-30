@@ -1,12 +1,20 @@
-# Step0006 — Ordered Boolean operations
+# Step0007 — Heterogeneous primitive geometry
 
-Adds cut (-) and intersection (&) to the immutable ShapeIR geometry
-tree. Direct native box operations cover primitive tools; independently
-realized composite tools are combined using observed identities.
-Engine, session and selectable connector are unchanged. The proof
-covers one surviving solid, not arbitrary multi-body CSG.
+Adds centered Cylinder and Sphere with principal and arbitrary axis directions.
+See [approved change 0023](../docs/changes/0023-heterogeneous-primitives.md)
+and [design log](design-log.md).
 
-See [change 0020](../docs/changes/0020-ordered-booleans.md).
-Earlier snapshots remain standalone.
+~~~python
+from forge import Box, Cylinder
 
-See the [design log](design-log.md) for temporary limitations and open decisions.
+model = Box(60, 40, 10) - Cylinder(d=10, h=20)
+~~~
+
+~~~python
+from forge import Cylinder, Vector
+
+model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
+~~~
+
+Install independently with `python -m pip install ./step0007`.
+The engine, session and connector remain unchanged from S6.
