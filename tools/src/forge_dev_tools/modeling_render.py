@@ -3,6 +3,7 @@
 import re
 from typing import Any
 
+
 def render_reference(data: dict[str, Any]) -> str:
     """Render the public CAD API from normalized contract data."""
     lines = ["# Modeling API", "", f"Snapshot: **{_text(data['step'])}**", ""]
@@ -28,13 +29,30 @@ def render_reference(data: dict[str, Any]) -> str:
             default = str(param["default"]) if "default" in param else "Required"
             description = param["description"] + " " + param.get("constraint", "")
             lines.append(
-                "| " + " | ".join(
-                    _text(v) for v in (param["name"], param["type"], param.get("unit", "—"), default, description)
-                ) + " |"
+                "| "
+                + " | ".join(
+                    _text(v)
+                    for v in (
+                        param["name"],
+                        param["type"],
+                        param.get("unit", "—"),
+                        default,
+                        description,
+                    )
+                )
+                + " |"
             )
-        lines.extend(["", f"**Returns:** {_text(op['returns'])}. {_text(op['return_description'])}", ""])
+        lines.extend(
+            [
+                "",
+                f"**Returns:** {_text(op['returns'])}. {_text(op['return_description'])}",
+                "",
+            ]
+        )
         for example in op["examples"]:
-            lines.extend([f"**{_text(example['name'])}**", "", _code(example["code"]), ""])
+            lines.extend(
+                [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
+            )
         lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
         for name, status in op["support"].items():
             lines.append(f"| {_text(name)} | {_text(status)} |")
@@ -52,7 +70,15 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
         if category != current:
-            lines.extend(["", f"## {_text(category)}", "", "| Operation | Syntax | Description |", "| --- | --- | --- |"])
+            lines.extend(
+                [
+                    "",
+                    f"## {_text(category)}",
+                    "",
+                    "| Operation | Syntax | Description |",
+                    "| --- | --- | --- |",
+                ]
+            )
             current = category
         syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
         if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/() \\-]+", syntax):
@@ -76,13 +102,21 @@ def operation_anchor(value: str) -> str:
 
 def _text(value: str) -> str:
     return (
-        value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        .replace("|", "&#124;").replace("{", "&#123;").replace("}", "&#125;")
-        .replace("[", "&#91;").replace("]", "&#93;").replace("\n", " ")
+        value.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("|", "&#124;")
+        .replace("{", "&#123;")
+        .replace("}", "&#125;")
+        .replace("[", "&#91;")
+        .replace("]", "&#93;")
+        .replace("\n", " ")
     )
 
 
 def _code(value: str) -> str:
     value = value.replace("{{", "{\u200b{")
-    fence = "`" * max(3, max((len(run) for run in re.findall(r"`+", value)), default=0) + 1)
+    fence = "`" * max(
+        3, max((len(run) for run in re.findall(r"`+", value)), default=0) + 1
+    )
     return f"{fence}python\n{value.rstrip()}\n{fence}"

@@ -7,7 +7,11 @@ from typing import Any
 
 import yaml
 
-from forge_dev_tools.modeling_render import operation_anchor, render_cheatsheet, render_reference
+from forge_dev_tools.modeling_render import (
+    operation_anchor,
+    render_cheatsheet,
+    render_reference,
+)
 
 
 def load_contract(step: Path) -> list[dict[str, Any]]:
@@ -75,7 +79,10 @@ def validate_bindings(
         f"{shape_path}.{name}"
         for name, member in shape.members.items()
         if member.is_function
-        and (not name.startswith("_") or name in {"__add__", "__or__", "__sub__", "__and__"})
+        and (
+            not name.startswith("_")
+            or name in {"__add__", "__or__", "__sub__", "__and__"}
+        )
         and name != "to_ir"
     }
     # Geometry exports are the constructors; diagnostics are not modeling.
@@ -88,21 +95,30 @@ def validate_bindings(
         constructor = package[name.removeprefix("forge.")]
         for method, member in constructor.members.items():
             if member.is_function and not method.startswith("_") and method != "to_ir":
-                raise ValueError(f"Unbound primitive-specific operation: {name}.{method}")
+                raise ValueError(
+                    f"Unbound primitive-specific operation: {name}.{method}"
+                )
     actual = [name for binding in bindings.values() for name in binding["symbols"]]
     if len(actual) != len(set(actual)) or set(actual) != expected:
         raise ValueError("Missing or duplicate public implementation binding")
     for op in operations:
         symbols = bindings[op["id"]]["symbols"]
         if op["form"] == "binary":
-            operator_names = {"+": "__add__", "|": "__or__", "-": "__sub__", "&": "__and__"}
+            operator_names = {
+                "+": "__add__",
+                "|": "__or__",
+                "-": "__sub__",
+                "&": "__and__",
+            }
             if {s.rsplit(".", 1)[1] for s in symbols} != {
                 operator_names[o] for o in op["operators"]
             }:
                 raise ValueError(f"Operator binding mismatch: {op['id']}")
         elif len(symbols) != 1:
             raise ValueError(f"Expected one implementation: {op['id']}")
-        elif op["form"] == "constructor" and symbols[0] != f"forge.{op['name']}.__init__":
+        elif (
+            op["form"] == "constructor" and symbols[0] != f"forge.{op['name']}.__init__"
+        ):
             raise ValueError(f"Constructor name mismatch: {op['id']}")
         elif op["form"] == "method" and symbols[0] != f"{shape_path}.{op['name']}":
             raise ValueError(f"Method name mismatch: {op['id']}")
@@ -125,7 +141,9 @@ def validate_bindings(
                         and ast.literal_eval(str(param.default)) != spec["default"]
                     )
                 ):
-                    raise ValueError(f"Parameter contract mismatch: {symbol}.{param.name}")
+                    raise ValueError(
+                        f"Parameter contract mismatch: {symbol}.{param.name}"
+                    )
             if op["returns"] != "Shape":
                 raise ValueError(f"Unsupported return contract: {op['id']}")
             if op["form"] == "constructor":
@@ -156,19 +174,30 @@ def generate_modeling(
         }
         op["evidence"] = {
             key: entry[key]
-            for key in ("ir_evidence", "execution_evidence", "verification_evidence", "stub_evidence")
+            for key in (
+                "ir_evidence",
+                "execution_evidence",
+                "verification_evidence",
+                "stub_evidence",
+            )
             if key in entry and (output / entry[key]).is_file()
         }
         op["implementation"] = [
             {
                 "symbol": symbol,
-                "source": str(Path(package[symbol.removeprefix("forge.")].filepath).relative_to(step)),
+                "source": str(
+                    Path(package[symbol.removeprefix("forge.")].filepath).relative_to(
+                        step
+                    )
+                ),
                 "line": package[symbol.removeprefix("forge.")].lineno,
             }
             for symbol in binding["symbols"]
         ]
     data = {"schema": 1, "step": step.name, "operations": operations}
-    (output / "modeling.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    (output / "modeling.json").write_text(
+        json.dumps(data, indent=2) + "\n", encoding="utf-8"
+    )
     (output / "modeling.md").write_text(render_reference(data), encoding="utf-8")
     (output / "cheatsheet.md").write_text(render_cheatsheet(data), encoding="utf-8")
 
@@ -176,11 +205,12 @@ def generate_modeling(
 def _syntax(op: dict[str, Any]) -> str:
     names = [p["name"] for p in op["parameters"]]
     if op["form"] == "binary":
-        return "\n".join(f"{names[0]} {operator} {names[1]}" for operator in op["operators"])
+        return "\n".join(
+            f"{names[0]} {operator} {names[1]}" for operator in op["operators"]
+        )
     params = [
         p["name"] + (f"={p['default']!r}" if "default" in p else "")
         for p in op["parameters"]
     ]
     prefix = "shape." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"
-

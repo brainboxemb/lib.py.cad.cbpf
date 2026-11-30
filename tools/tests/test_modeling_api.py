@@ -4,10 +4,7 @@ from pathlib import Path
 import griffe
 import pytest
 
-from forge_dev_tools.modeling_api import (
-    load_contract,
-    validate_bindings,
-)
+from forge_dev_tools.modeling_api import load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,7 +16,9 @@ def test_real_contracts_and_bindings() -> None:
             continue
         operations = load_contract(step)
         package = griffe.load(
-            "forge", search_paths=[step / "src"], allow_inspection=False,
+            "forge",
+            search_paths=[step / "src"],
+            allow_inspection=False,
             resolve_aliases=True,
         )
         validate_bindings(step, package, operations)
@@ -33,7 +32,9 @@ def test_s4_contract_outputs() -> None:
         pytest.skip("S4 not present")
     operations = load_contract(step)
     assert [op["id"] for op in operations] == [
-        "primitives.box", "transformations.move", "booleans.union"
+        "primitives.box",
+        "transformations.move",
+        "booleans.union",
     ]
     for op in operations:
         op["support"] = {"Frontend": "available", "SolidCraft": "not verified"}
@@ -59,7 +60,9 @@ def test_contract_signature_mismatch() -> None:
     operations = load_contract(step)
     operations[1]["parameters"][0]["default"] = 42
     package = griffe.load(
-        "forge", search_paths=[step / "src"], allow_inspection=False,
+        "forge",
+        search_paths=[step / "src"],
+        allow_inspection=False,
         resolve_aliases=True,
     )
     with pytest.raises(ValueError, match="Parameter contract mismatch"):

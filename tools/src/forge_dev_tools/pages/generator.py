@@ -138,7 +138,11 @@ class SiteGenerator:
             ]
         )
         latest = next(
-            (step for step in reversed(steps) if f"{step}/docs/modeling.json" in evidence),
+            (
+                step
+                for step in reversed(steps)
+                if f"{step}/docs/modeling.json" in evidence
+            ),
             None,
         )
         if latest and build:
@@ -347,10 +351,16 @@ class SiteGenerator:
                         )
                     _page(
                         folder / "steps" / step / name / "index.md",
-                        "Developer Reference" if name == "reference" else "Developer Concepts",
+                        "Developer Reference"
+                        if name == "reference"
+                        else "Developer Concepts",
                         text,
                     )
-                    label = "Developer Reference" if name == "reference" else "Developer Concepts"
+                    label = (
+                        "Developer Reference"
+                        if name == "reference"
+                        else "Developer Concepts"
+                    )
                     lines.append(f"- [{label}]({name}/)")
             lines.extend(["", "## Test results", ""])
             reports = []
