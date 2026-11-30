@@ -1,0 +1,52 @@
+id: booleans.union
+name: Union
+form: binary
+operators: ["+", "|"]
+summary: Combine shapes into a single geometry.
+description: |
+  Use + or | between two Shapes to form a Boolean union.
+  Both operators have the same meaning. The result is a new
+  composite Shape; neither original operand is changed.
+
+  Chain multiple unions to build one part. Parentheses specify
+  the composition order. The result can be moved like a primitive.
+
+  In S5, SolidCraft supports connected primitive unions that
+  join successfully in traversal order. This is not a group
+  of independent objects or an assembly.
+usage:
+  - description: Combine two overlapping boxes.
+    code: |
+      from forge import Box
+
+      model = Box(20, 20, 10) + Box(10, 10, 20)
+  - description: Stack two boxes using a relative placement.
+    code: |
+      from forge import Box
+
+      lower = Box(10, 10, 5)
+      upper = Box(20, 20, 8).move(z=6.5)
+      model = lower + upper
+  - description: Chain three shapes.
+    code: |
+      from forge import Box
+
+      a = Box(10, 10, 5)
+      b = Box(20, 20, 8).move(z=6.5)
+      c = Box(10, 10, 5).move(z=13)
+      model = a + b + c
+parameters:
+  - {name: a, type: Shape, description: Left geometry operand.}
+  - {name: b, type: Shape, description: Right geometry operand.}
+returns: Shape
+return_description: A new joined shape preserving operand order and nesting.
+examples:
+  - name: Stack two boxes
+    file: examples/join/model.py
+    expected_file: examples/join/expected-ir.yml
+  - name: Overlapping boxes
+    file: examples/overlapping_join/model.py
+    expected_file: examples/overlapping_join/expected-ir.yml
+  - name: Chain three boxes
+    file: examples/triple_join/model.py
+    expected_file: examples/triple_join/expected-ir.yml

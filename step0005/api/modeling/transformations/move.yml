@@ -1,0 +1,32 @@
+id: transformations.move
+name: move
+form: method
+summary: Move a shape by relative XYZ offsets.
+description: |
+  Translate any primitive or composite shape in millimeters.
+  Each offset defaults to zero. Repeated moves add their offsets.
+
+  The original shape is unchanged. Moving a composite moves all
+  its geometry together. This operation describes placement,
+  not a separate native move feature.
+usage:
+  - description: Move a box 6.5 mm upwards along Z.
+    code: |
+      from forge import Box
+
+      model = Box(20, 20, 8).move(z=6.5)
+  - description: Move in all three axes, including a negative Y offset.
+    code: |
+      from forge import Box
+
+      model = Box(10, 10, 5).move(x=3, y=-2, z=6.5)
+parameters:
+  - {name: x, type: float, default: 0, unit: mm, description: Relative X displacement., constraint: Finite.}
+  - {name: y, type: float, default: 0, unit: mm, description: Relative Y displacement., constraint: Finite.}
+  - {name: z, type: float, default: 0, unit: mm, description: Relative Z displacement., constraint: Finite.}
+returns: Shape
+return_description: A translated shape preserving the original geometry intent.
+examples:
+  - name: Move a box
+    file: examples/move/model.py
+    expected_file: examples/move/expected-ir.yml

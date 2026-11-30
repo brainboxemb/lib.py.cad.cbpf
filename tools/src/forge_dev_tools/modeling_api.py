@@ -40,6 +40,15 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
         op["syntax"] = _syntax(op)
         if not op["examples"] or not op["description"] or not op["return_description"]:
             raise ValueError(f"Incomplete public contract: {path}")
+        if "summary" in op or "usage" in op:
+            if not isinstance(op.get("summary"), str) or not op["summary"].strip():
+                raise ValueError(f"Missing operation summary: {path}")
+            if not op.get("usage"):
+                raise ValueError(f"Missing operation usage: {path}")
+            for usage in op["usage"]:
+                if not usage["description"].strip() or not usage["code"].strip():
+                    raise ValueError(f"Incomplete usage: {path}")
+                ast.parse(usage["code"])
         for example in op["examples"]:
             if ("code" in example) == ("file" in example):
                 raise ValueError(f"Example must have exactly one code or file: {path}")
@@ -48,8 +57,22 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
                 if not source.is_relative_to((step / "examples").resolve()):
                     raise ValueError(f"Example file outside examples: {source}")
                 example["code"] = source.read_text(encoding="utf-8")
-            if not example["code"] or "expected" not in example:
-                raise ValueError(f"Example lacks code or expected result: {path}")
+            if ("expected" in example) == ("expected_file" in example):
+                raise ValueError(f"Expected exactly one IR fixture: {path}")
+            if "expected_file" in example:
+                fixture = (step / example["expected_file"]).resolve()
+                if not fixture.is_relative_to((step / "examples").resolve()):
+                    raise ValueError(f"Expected IR outside examples: {fixture}")
+                example["expected"] = yaml.safe_load(
+                    fixture.read_text(encoding="utf-8")
+                )
+            if (
+                not example["code"]
+                or not isinstance(example["expected"], dict)
+                or example["expected"].get("type") != "model"
+                or not isinstance(example["expected"].get("objects"), list)
+            ):
+                raise ValueError(f"Example lacks code or valid expected IR: {path}")
         for param in op["parameters"]:
             if not param["description"] or not param["type"]:
                 raise ValueError(f"Undocumented parameter: {path}")

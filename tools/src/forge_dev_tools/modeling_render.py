@@ -17,10 +17,20 @@ def render_reference(data: dict[str, Any]) -> str:
             [
                 f"### {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
                 "",
-                _text(op["description"]),
+                *_paragraphs(op["description"]),
                 "",
                 _code(op["syntax"]),
                 "",
+            ]
+        )
+        if op.get("usage"):
+            lines.extend(["**Usage**", ""])
+            for usage in op["usage"]:
+                lines.extend(
+                    [_text(usage["description"]), "", _code(usage["code"]), ""]
+                )
+        lines.extend(
+            [
                 "| Parameter | Type | Unit | Default | Description |",
                 "| --- | --- | --- | --- | --- |",
             ]
@@ -49,6 +59,7 @@ def render_reference(data: dict[str, Any]) -> str:
                 "",
             ]
         )
+        lines.extend(["**Complete examples**", ""])
         for example in op["examples"]:
             lines.extend(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
@@ -85,12 +96,18 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
             raise ValueError(f"Invalid operation syntax: {op['id']}")
         lines.append(
             f"| [{_text(op['name'])}]({reference}#{operation_anchor(op['id'])}) | "
-            f"`{syntax}` | {_text(op['description'])} |"
+            f"`{syntax}` | {_text(op.get('summary', op['description']))} |"
         )
     lines.extend(["", "## Examples", ""])
     for op in data["operations"]:
-        example = op["examples"][0]
-        lines.extend([f"**{_text(example['name'])}**", "", _code(example["code"]), ""])
+        if op.get("usage"):
+            usage = op["usage"][0]
+            lines.extend([f"**{_text(op['name'])}**", "", _code(usage["code"]), ""])
+        else:
+            example = op["examples"][0]
+            lines.extend(
+                [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
+            )
     return "\n".join(lines)
 
 
@@ -108,6 +125,14 @@ def _provenance(data: dict[str, Any]) -> list[str]:
     if "qualification" in data:
         lines.extend([f"Qualification: **{_text(data['qualification'])}**", ""])
     return lines
+
+
+def _paragraphs(value: str) -> list[str]:
+    return [
+        line
+        for paragraph in re.split(r"\n\s*\n", value.strip())
+        for line in (_text(paragraph), "")
+    ]
 
 
 def _text(value: str) -> str:

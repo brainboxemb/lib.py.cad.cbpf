@@ -39,3 +39,23 @@ execution in S5. Change 0014 explicitly corrects the Box origin in S1–S4
 to the production CENTER default. The native adapter owns conversion to
 corner coordinates; the IR schema is unchanged. Anchor selection remains
 deferred.
+
+## Change 0016
+
+S5 replaces the parallel frontend/IR hierarchy with common ShapeIR
+composition. REQ-001/002/003/006/008/010/011/024 receive end-to-end
+proof. REQ-009/014/016 remain deferred; no implicit public components
+or history features. S1–S4 stay frozen.
+
+## Change 0017
+
+Documentation-only refinement of REQ-005/018/021/025. Usage and summary
+improve discovery; full expected IR stays in independent fixtures.
+No runtime or modeling contract change.
+
+## Change 0018
+
+REQ-027 now exercises actual backend lowering, identity binding and
+JSON-RPC response handling with a substituted connector. REQ-015 still
+requires a second real backend. Native geometry and simulated evidence
+remain distinct. No change to public modeling or earlier snapshots.
