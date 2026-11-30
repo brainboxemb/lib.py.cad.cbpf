@@ -3,9 +3,12 @@
 import math
 from dataclasses import dataclass
 
+from forge.diagnostics import invalid_dimension
+from forge.ir.shape import ShapeIR
+
 
 @dataclass(frozen=True)
-class BoxIR:
+class BoxIR(ShapeIR):
     """Immutable box definition in millimeters.
 
     Attributes:
@@ -23,11 +26,20 @@ class BoxIR:
         for name in ("length", "width", "height"):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, (int, float)):
-                raise TypeError(f"{name} must be an int or float")
+                raise invalid_dimension(name, "an int or float (not bool)")
             try:
                 dimension = float(value)
             except OverflowError as error:
-                raise ValueError(f"{name} must be finite") from error
+                raise invalid_dimension(name, "finite") from error
             if not math.isfinite(dimension) or dimension <= 0:
-                raise ValueError(f"{name} must be finite and positive")
+                raise invalid_dimension(name, "finite and positive")
             object.__setattr__(self, name, dimension)
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the box inspection representation."""
+        return {
+            "type": "box",
+            "length": self.length,
+            "width": self.width,
+            "height": self.height,
+        }

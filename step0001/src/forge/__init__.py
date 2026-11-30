@@ -1,5 +1,6 @@
 """Backend-independent Python CAD interface."""
 
-from forge.frontend import Box
+from forge.diagnostics import ForgeError
+from forge.frontend import Box, Model
 
-__all__ = ["Box"]
+__all__ = ["Box", "ForgeError", "Model"]
