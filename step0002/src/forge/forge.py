@@ -4,15 +4,49 @@ import re
 import runpy
 import traceback
 from pathlib import Path
+from types import TracebackType
 
-from forge.backend import Backend, ExecutionResult
+from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.diagnostics import ForgeError
 from forge.frontend.model import Model
 from forge.ir.model import ModelIR
 
 
 class Forge:
-    """Load CAD model files independently of concrete geometry or backend."""
+    """Load model intent and control an optional configured CAD backend."""
+
+    def __init__(self, backend: Backend | None = None) -> None:
+        """Configure the optional backend without starting a runtime."""
+        self._backend = backend
+        self._active = False
+
+    def __enter__(self) -> "Forge":
+        """Open the configured backend for the lifetime of the context."""
+        self.open()
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        """Release the backend when leaving the context."""
+        self.close()
+
+    def open(self) -> None:
+        """Start the configured backend once; no backend is also valid."""
+        if not self._active and self._backend is not None:
+            self._backend.open()
+            self._active = True
+
+    def close(self) -> None:
+        """Close the active backend, if any."""
+        if self._active and self._backend is not None:
+            try:
+                self._backend.close()
+            finally:
+                self._active = False
 
     def load_model(self, path: Path) -> ModelIR:
         """Execute a trusted Python file defining a Model named model.
@@ -62,11 +96,51 @@ class Forge:
             diagnostic = self._diagnostic(path, error)
             raise diagnostic from error
 
-    def execute(
-        self, model: ModelIR, backend: Backend, output: Path
-    ) -> ExecutionResult:
-        """Execute model intent with an explicitly selected backend."""
-        return backend.execute(model, output)
+    def execute(self, model: ModelIR) -> ExecutionResult:
+        """Execute model intent without implicit output or measurement."""
+        return self._require_backend().execute(model)
+
+    def measure(self) -> tuple[BodyMeasurement, ...]:
+        """Measure geometry in the active design."""
+        return self._require_backend().measure()
+
+    def save(self, path: Path | str) -> None:
+        """Save the active native design to an explicitly chosen path."""
+        self._require_backend().save(Path(path))
+
+    def screenshot(
+        self,
+        path: Path | str,
+        *,
+        view: str = "iso",
+        width: int = 800,
+        height: int = 600,
+        grid: bool = False,
+        axes: bool = False,
+    ) -> None:
+        """Capture an image with caller-selected settings and destination."""
+        png = self._require_backend().screenshot(
+            view=view, width=width, height=height, grid=grid, axes=axes
+        )
+        try:
+            Path(path).write_bytes(png)
+        except OSError as error:
+            raise ForgeError(
+                "OUTPUT_WRITE_ERROR", str(error), "screenshot"
+            ) from error
+
+    def _require_backend(self) -> Backend:
+        if self._backend is None:
+            raise ForgeError(
+                "BACKEND_NOT_CONFIGURED", "Select a backend first.", "backend_execution"
+            )
+        if not self._active:
+            raise ForgeError(
+                "BACKEND_NOT_OPEN",
+                "Open Forge or use its context manager.",
+                "backend_execution",
+            )
+        return self._backend
 
     def _diagnostic(self, path: Path, error: Exception) -> ForgeError:
         line = self._source_line(path, error)

@@ -199,3 +199,21 @@ execution evidence. Tests prove Box -> BoxIR -> BoxCommand, independent
 payload serialization, unsupported IR diagnostics and actual transmitted
 commands. The real runtime test still verifies measured geometry. Preserve
 step0001 and the public user model. Qualify on dev without promoting main.
+
+## Library lifecycle and independent operations (approved)
+
+The maintainer approved the correction in PR #15. Forge(backend=...) owns
+open/close and context management. Forge() remains backend-free.
+execute(model) returns actual created identities and execution ID. It
+does not measure, save, screenshot, create output directories or write
+evidence. The session remains active until explicitly closed.
+measure(), save(path), and screenshot(path, view, width, height, grid, axes)
+are independent Forge methods. Screenshot defaults belong to Forge.
+The backend returns PNG bytes; Forge writes only the requested file.
+The SolidCraft workspace is a filesystem permission boundary, not a
+mandatory evidence destination. Transport retains request/response history
+in memory. The qualification client writes evidence and checks geometry.
+No artifact paths are required in ExecutionResult. A failed screenshot
+cannot change an already returned execution result. Preserve the typed
+Box/BoxIR/BoxCommand chain. No additional orchestrator or configuration
+framework for this slice.

@@ -18,10 +18,12 @@ def main() -> None:
     parser.add_argument("--error-format", choices=("text", "json"), default="text")
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--backend", choices=("solidcraft",))
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--save", type=Path)
+    parser.add_argument("--screenshot", type=Path)
     args = parser.parse_args()
-    if args.backend and args.output is None:
-        parser.error("--backend requires --output")
+    if not args.backend and (args.workspace or args.save or args.screenshot):
+        parser.error("Backend options require --backend")
     try:
         # Keep user script output away from the machine-readable IR stream.
         with redirect_stdout(sys.stderr):
@@ -30,7 +32,14 @@ def main() -> None:
             if args.backend:
                 from forge.backend.solidcraft import SolidCraftBackend
 
-                result = forge.execute(ir, SolidCraftBackend(), args.output)
+                with Forge(
+                    backend=SolidCraftBackend(workspace=args.workspace)
+                ) as active:
+                    result = active.execute(ir)
+                    if args.save:
+                        active.save(args.save)
+                    if args.screenshot:
+                        active.screenshot(args.screenshot)
                 data = asdict(result)
             else:
                 data = ir.to_dict()

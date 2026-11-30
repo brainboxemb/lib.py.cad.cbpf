@@ -70,3 +70,13 @@ chain. SolidCraftTranslator maps model and shape IR to Command objects;
 the execution coordinator uses their shared contract, and only the
 native transport boundary needs command dictionaries. The IR must not
 import backend commands. Runtime responses remain execution data.
+
+## S2 library lifecycle
+
+Forge is configured with an optional backend and owns its explicit
+lifecycle. Execute returns observed created identities and does not
+implicitly measure, save, render or write evidence. The active backend
+remains available for subsequent operations. Forge exposes independent
+measurement, save and screenshot operations, with caller-configured
+output and view settings. The backend implements native mechanisms.
+Qualification is a client of this library, not a workflow inside it.

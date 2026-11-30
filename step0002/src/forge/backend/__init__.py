@@ -20,18 +20,38 @@ class BodyMeasurement:
 
 @dataclass(frozen=True)
 class ExecutionResult:
-    """Observed backend result and locations of generated artifacts."""
+    """Actual execution identity and created body references."""
 
     execution_id: str
     backend: str
-    bodies: tuple[BodyMeasurement, ...]
-    design: Path
-    preview: Path
+    created_bodies: tuple[str, ...]
 
 
 class Backend(ABC):
-    """Execute neutral model intent and return actual measured geometry."""
+    """Provide independent operations on an active CAD session."""
 
     @abstractmethod
-    def execute(self, model: ModelIR, output: Path) -> ExecutionResult:
-        """Execute a model and store the resulting evidence in output."""
+    def open(self) -> None:
+        """Open a new CAD session."""
+
+    @abstractmethod
+    def close(self) -> None:
+        """Release the CAD session."""
+
+    @abstractmethod
+    def execute(self, model: ModelIR) -> ExecutionResult:
+        """Execute model intent without implicit queries or file output."""
+
+    @abstractmethod
+    def measure(self) -> tuple[BodyMeasurement, ...]:
+        """Measure the bodies currently present in the active design."""
+
+    @abstractmethod
+    def save(self, path: Path) -> None:
+        """Save the active native design to the requested path."""
+
+    @abstractmethod
+    def screenshot(
+        self, *, view: str, width: int, height: int, grid: bool, axes: bool
+    ) -> bytes:
+        """Capture a PNG using the supplied caller options."""

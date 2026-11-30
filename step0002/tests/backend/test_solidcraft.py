@@ -37,11 +37,41 @@ def test_real_solidcraft_box() -> None:
     (output / "ir.json").write_text(
         json.dumps(ir.to_dict(), indent=2), encoding="utf-8"
     )
-    result = forge.execute(ir, SolidCraftBackend(command), output)
-    body = result.bodies[0]
+    backend = SolidCraftBackend(command, workspace=output)
+    design = output / "model.sc"
+    preview = output / "preview.png"
+    execution = {"status": "failed", "backend": "solidcraft", "ir_object_index": 0}
+    try:
+        with Forge(backend=backend) as active:
+            result = active.execute(ir)
+            execution.update(execution_id=result.execution_id, status="passed")
+            assert not design.exists()
+            assert not preview.exists()
+            assert not (output / "execution.json").exists()
+            names = [
+                item["request"]["params"]["name"]
+                for item in backend.trace
+                if item.get("request", {}).get("method") == "tools/call"
+            ]
+            assert names == ["execute"]
+            bodies = active.measure()
+            active.save(design)
+            active.screenshot(preview, width=720, height=540)
+    finally:
+        execution.update(
+            translated_commands=[item.to_dict() for item in backend.last_commands],
+            command_types=[type(item).__name__ for item in backend.last_commands],
+            trace=backend.trace,
+        )
+        (output / "execution.json").write_text(
+            json.dumps(execution, indent=2), encoding="utf-8"
+        )
+        (output / "solidcraft.stderr.log").write_text(backend.stderr, encoding="utf-8")
+    body = bodies[0]
     checks = {
-        "body_count": len(result.bodies) == 1,
+        "body_count": len(bodies) == 1,
         "closed": body.closed,
+        "created_identity": result.created_bodies == (body.name,),
         "volume_mm3": body.volume_mm3 == pytest.approx(24000.0, abs=1e-5),
         "minimum": body.minimum == pytest.approx((-30.0, -20.0, 0.0), abs=1e-6),
         "maximum": body.maximum == pytest.approx((30.0, 20.0, 10.0), abs=1e-6),
@@ -55,7 +85,7 @@ def test_real_solidcraft_box() -> None:
             "minimum": [-30, -20, 0],
             "maximum": [30, 20, 10],
         },
-        "observed": {"body_count": len(result.bodies), **asdict(body)},
+        "observed": {"body_count": len(bodies), **asdict(body)},
         "tolerances": {"volume_mm3": 1e-5, "coordinates_mm": 1e-6},
         "checks": checks,
         "result": "passed" if all(checks.values()) else "failed",
@@ -72,5 +102,5 @@ def test_real_solidcraft_box() -> None:
     ]
     assert sent == execution["translated_commands"]
     assert all(checks.values()), verification
-    assert result.design.stat().st_size > 0
-    assert result.preview.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert design.stat().st_size > 0
+    assert preview.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

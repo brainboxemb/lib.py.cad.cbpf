@@ -8,17 +8,11 @@ from forge import Box, Model
 model = Model(Box(60, 40, 10))
 ```
 
-Install this snapshot independently: `python -m pip install ./step0002`.
-The original `python -m forge step0002/examples/model.py` still loads IR
+Install independently: `python -m pip install ./step0002`.
+The original `python -m forge step0002/examples/model.py` loads IR
 without a CAD runtime.
 
-With a compatible native solidcraft-cli on PATH:
-
-```sh
-python -m forge step0002/examples/model.py --backend solidcraft --output build/manual
-```
-
-Programmatic API:
+## Library API
 
 ```python
 from pathlib import Path
@@ -26,31 +20,38 @@ from pathlib import Path
 from forge.forge import Forge
 from forge.backend.solidcraft import SolidCraftBackend
 
-forge = Forge()
-ir = forge.load_model(Path("step0002/examples/model.py"))
-result = forge.execute(ir, SolidCraftBackend(), Path("build/manual"))
+with Forge(backend=SolidCraftBackend()) as forge:
+    ir = forge.load_model(Path("step0002/examples/model.py"))
+    result = forge.execute(ir)
+    bodies = forge.measure()
+    forge.save("model.sc")
+    forge.screenshot("preview.png", view="iso", width=800, height=600)
 ```
 
-Forge owns the application entry point. Backend defines the execution contract.
-SolidCraftTranslator maps ModelIR to native Command objects without a runtime.
-For a box the chain is Box -> BoxIR -> BoxCommand. BoxCommand owns native
-parameters and serialization; the translator owns the IR-to-command mapping.
-SolidCraftBackend executes Command objects polymorphically and interprets
-returned geometry without knowing concrete command classes.
-SolidCraftSession owns the native process and JSON-RPC communication.
-The backend uses one persistent headless SolidCraft session for create,
-measure, save and screenshot. No AI or external MCP service is needed.
+Only execute is needed to create geometry. Measurement, save and screenshot
+are independent optional operations on the same live design. Context exit
+releases the native session; explicit open/close is also supported.
+The backend workspace defaults to the current directory and limits native
+file access. It does not create an output directory or write test artifacts.
 
-CI uses the immutable runtime in runtime.yml, verifies its CLI version and
-records the pulled image digest. Backend-only setup does not affect frontend
-qualification. See change 0006. Expected geometry: one closed solid,
-24000 mm³, bounds [-30,-20,0] to [30,20,10]. Backend tests compare actual
-measurements to these independent expectations.
+The CLI is an optional consumer of these methods. With solidcraft-cli on PATH:
 
-All modeling, translation and execution behavior belongs to the importable
-forge Python package. The model.py example and the optional CLI are consumers,
-not alternative implementations. Library methods never require running a
-separate Python script to translate or execute geometry.
+```sh
+python -m forge step0002/examples/model.py --backend solidcraft
+python -m forge step0002/examples/model.py --backend solidcraft --save model.sc
+```
 
-The current scope is exactly one supported BoxIR; other backend operations
-are rejected explicitly. No change to step0001.
+## Responsibilities
+
+Forge owns backend selection, lifecycle and screenshot options.
+SolidCraftTranslator maps ModelIR to typed Command objects.
+Box -> BoxIR -> BoxCommand is the first geometry chain.
+SolidCraftBackend implements native operations; SolidCraftSession owns
+persistent JSON-RPC transport. Neither creates verification artifacts.
+Tests are library clients that explicitly request measurement, save and
+preview, independently verify geometry and persist evidence.
+
+CI uses the runtime in runtime.yml and verifies its CLI version, recording
+the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
+[-30,-20,0] to [30,20,10]. Step0002 translates exactly one BoxIR per
+execution. No change to step0001.
