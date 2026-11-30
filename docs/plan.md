@@ -5,24 +5,28 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0007 — Heterogeneous primitives (#48)
+### Step0009 — Oriented object references and attachment (#56)
 
-S6 passed full candidate qualification and was merged into dev.
-Permanent dev qualification 46448170837 passed.
-Review [change 0023](changes/0023-heterogeneous-primitives.md): Cylinder
-and Sphere, centered origins and principal and arbitrary vector cylinder axes, mixed Boolean
-geometry, same typed path. Axis and Vector scope approved; angle constructors and rotations deferred.
-No code generation or interpreted mappings; no changes to older snapshots.
+S8 passed full candidate qualification and was merged into dev at
+97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification
+46479576859 passed. See the [accepted S8 design log](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/97d9db66fd603cc7e5ebfc27fafbff14d6130274/step0008/design-log.md).
 
-### Next conceptual reviews after the basic Boolean proof
+The approved candidate is PR #58: named object references and oriented
+attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its
+object-local datums as it turns; Anchor still selects world bounds.
+Attachment and Boolean operations remain separate. Full qualification
+and permanent publication are required. Persistent native attachment
+constraints are not established; review them with native topology and
+parametric dependencies. Geometry source layout and Pages fixes are
+tracked in #53 (PRs #59 and #60).
+
+### Subsequent conceptual reviews
 
 See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
-After S7, review semantic
-anchors and alignment, topology-dependent face references, and
-components/independent bodies followed by reusable occurrences. Develop
-each through API, neutral IR, Engine, backend, scripted connector and
-native evidence, with separate approval before implementation. Exact
-snapshot boundaries and public signatures remain open.
+Topology-dependent faces, explicit composite bounds anchors, independent
+bodies/Components, alignment and reusable occurrences remain separate reviews.
+Develop each through API, neutral IR, Engine, backend, scripted connector
+and native evidence with explicit approval.
 
 ### Deferred Boolean result cardinality (#44)
 
@@ -56,6 +60,6 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S6 permanent qualification -> S7 heterogeneous primitives -> anchor and face references -> independent objects and Components, with qualification and review at each boundary.
+S9 attachment qualification -> face references -> independent objects and Components, with qualification and review at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S5 are qualified on dev; stable CAD source promotion remains a separately reviewed boundary.
+only at an explicitly reviewed meaningful boundary. S1–S8 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.

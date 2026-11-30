@@ -71,3 +71,23 @@ source promotion. S7 design review begins in #48.
 
 S7 public Axis and Vector direction design approved 2026-11-30. Record
 production compatibility differences in the per-step design log.
+
+## 2026-11-30 — S7 and S8 candidate acceptance
+
+S7 PR #50 merged to dev at f1b6f703; permanent qualification 46459121192
+passed. Geometry API reference PR #54 merged at c6fc4f1e; permanent dev
+qualification 46468677008 passed. S8 PR #55 passed full candidate run
+46472694566 and merged at 97d9db66fd603cc7e5ebfc27fafbff14d6130274.
+S8: 31 static/tool tests, 129 unit tests, 6 integration tests, 32 native
+SolidCraft model tests and 1 documentation test passed. All S1–S8 gates
+passed. Permanent dev qualification 46479576859 passed.
+The S8 design log records approved anchors, inherited left-operand origin,
+absolute at and ordered body moves, plus deliberate differences from
+production Forge. No stable source promotion. S9 design review #56 opened;
+explicit composite bounds anchors, rotation and result cardinality #44 remain
+outside the accepted S8 proof.
+
+Geometry Pages renderer PR #60 merged to main after candidate qualification
+46489925090 and Pages preview 46489925126 passed. It preserves tested source
+and model-result rendering. Source contract layout PR #59 and S9 PR #58
+remain separate development qualification boundaries.
