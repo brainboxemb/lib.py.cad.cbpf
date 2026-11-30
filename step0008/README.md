@@ -1,20 +1,22 @@
-# Step0007 — Heterogeneous primitive geometry
+# Step0008 — Primitive origins and absolute placement
 
-Adds centered Cylinder and Sphere with principal and arbitrary axis directions.
-See [approved change 0023](../docs/changes/0023-heterogeneous-primitives.md)
+See [change 0026](../docs/changes/0026-primitive-origin-and-placement.md)
 and [design log](design-log.md).
 
 ~~~python
-from forge import Box, Cylinder
+from forge import Anchor, Box
 
-model = Box(60, 40, 10) - Cylinder(d=10, h=20)
+model = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)
 ~~~
 
 ~~~python
-from forge import Cylinder, Vector
+from forge import Anchor, Box
 
-model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
+model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
 ~~~
 
-Install independently with `python -m pip install ./step0007`.
-The engine, session and connector remain unchanged from S6.
+The selected bounds datum is the local origin. Move is relative; at is
+absolute and defaults to that origin. The existing engine, connector and
+ordered Boolean operations remain unchanged. No attach or align yet.
+
+Install independently with `python -m pip install ./step0008`.

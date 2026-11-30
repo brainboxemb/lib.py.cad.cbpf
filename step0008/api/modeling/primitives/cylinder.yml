@@ -1,7 +1,7 @@
 id: primitives.cylinder
 name: Cylinder
 form: constructor
-summary: Create a centered cylindrical solid.
+summary: Create an oriented cylindrical solid with a selectable origin.
 description: |
   Create a cylinder centered on its local XYZ origin. The height is along
   its axis, not necessarily Z. Axis.X, Axis.Y and Axis.Z select principal
@@ -10,7 +10,7 @@ description: |
   A Vector contains Cartesian components, not angles. Its magnitude does
   not affect the cylinder height; a zero vector is not a valid axis.
   Uppercase string tokens X, Y and Z retain production Forge compatibility.
-  Explicit anchors and angle constructors are deferred.
+  Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred.
 usage:
   - description: Create a 10 mm diameter, 20 mm high cylinder along Z.
     code: |
@@ -39,6 +39,12 @@ parameters:
     default: Axis.Z
     default_kind: symbol
     description: Principal axis or nonzero Cartesian direction.
+  - name: anchor
+    type: Anchor | str
+    kind: keyword-only
+    default: Anchor.CENTER
+    default_kind: symbol
+    description: Bounds datum after applying the axis direction.
 returns: Shape
 return_description: A new solid shape without backend execution.
 examples:
@@ -63,3 +69,6 @@ examples:
   - name: Negative direction
     file: examples/cylinder_negative/model.py
     expected_file: examples/cylinder_negative/expected-ir.yml
+  - name: Horizontal cylinder resting on Z zero
+    file: examples/anchored_cylinder/model.py
+    expected_file: examples/anchored_cylinder/expected-ir.yml

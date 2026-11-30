@@ -1,0 +1,34 @@
+id: transformations.at
+name: at
+form: method
+summary: Place a primitive at absolute XYZ coordinates.
+description: |
+  Place the constructor datum (local origin) at the requested XYZ position.
+  An explicit anchor selects another bounds datum without changing the local
+  origin. Previous moves and absolute positions do not accumulate. Unspecified
+  coordinates are zero. Composite placement and shape-to-shape alignment are
+  deferred.
+usage:
+  - description: Put the bottom origin at Z=20, ignoring the previous move.
+    code: |
+      from forge import Anchor, Box
+
+      model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
+parameters:
+  - {name: x, type: float, default: 0, unit: mm, description: Absolute X coordinate.}
+  - {name: y, type: float, default: 0, unit: mm, description: Absolute Y coordinate.}
+  - {name: z, type: float, default: 0, unit: mm, description: Absolute Z coordinate.}
+  - name: anchor
+    type: Anchor | str | None
+    kind: keyword-only
+    default: null
+    description: Datum to position; None uses the constructor origin.
+returns: Shape
+return_description: A positioned primitive preserving its local datum.
+examples:
+  - name: Absolute box
+    file: examples/absolute_box/model.py
+    expected_file: examples/absolute_box/expected-ir.yml
+  - name: Explicit sphere datum
+    file: examples/absolute_sphere/model.py
+    expected_file: examples/absolute_sphere/expected-ir.yml

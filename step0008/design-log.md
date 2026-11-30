@@ -1,57 +1,47 @@
-# Step0007 design log — Heterogeneous primitives
+# Step0008 design log — Primitive origins and absolute placement
 
-Status: candidate. [Approved change 0023](../docs/changes/0023-heterogeneous-primitives.md).
+Status: candidate. [Change 0026](../docs/changes/0026-primitive-origin-and-placement.md), #52.
 
-## Accepted decisions
+## Decisions
 
-- Axis and Vector are shared neutral geometric values. Axis retains
-  uppercase tokens; Vector retains authored magnitude and normalizes
-  only for direction use. Zero is a valid vector, not a valid axis.
-- Common ShapeIR and ordered Boolean plan remain. CylinderIR and SphereIR
-  carry specific dimensions; direct typed commands map native geometry.
-- Engine, session and connector remain unchanged.
-- Approved S7-only correction: preserve authored union grouping during
-  native lowering. For a + (b + c), realize b, join c, then join a;
-  a + b + c still realizes a, joins b, then c. Two composite operands
-  are realized separately before combining. Union is commutative, so a
-  completed right subtree can serve as native target when the left
-  operand is primitive. Cut and intersection keep their operand order.
-  The native target/history may differ from S6; public API and IR do not
-  change. This correction is not applied retroactively to S0–S6.
+- All 27 oriented bounds datums have names. CENTER is neutral and the default.
+  Duplicate or conflicting selector axes are model-definition errors.
+- ShapeIR retains the constructor datum and its world position. Center
+  resolution is backend-neutral, analytic and uses literal dimensions.
+- at() replaces position, move() accumulates. The proposed default of at()
+  is the constructor datum; explicit anchor selects another datum for this
+  placement without redefining local origin.
+- attach describes a dependency; Boolean operators determine how to use
+  positioned geometry. Attach and align are separate future proofs.
 
-## Temporary limitations and follow-up
+## Temporary limitations
 
 | ID | Limitation | Review trigger |
 | --- | --- | --- |
 | S6-L01 | Single surviving native body and preserved target identity | [#44](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/44), before independent objects and Components |
-| S6-L03 | Placement is geometric, not an authored history feature | Anchor/face/history proofs |
+| S6-L03 | Placement is geometric, not an authored history feature | Attachment, face and history proofs |
 | S7-L01 | No angle constructors, rotation, AxisLine or topology-selected axes | Concrete transform, revolve or pattern use case |
-| S7-L02 | No explicit anchors; centered origin only | Anchor review |
-
-S6-L02 (Box only) is addressed by this candidate; closure requires qualification.
-
-## Qualification observations
-
-Native and scripted qualification pending. No claim of production parity.
+| S8-L01 | Composite at and composite anchors not defined; combined curved anchors are bounds datums, not surface points | Composite origin and topology review |
+| S8-L02 | No attach, align, parameters or native dependencies | Separate approved design steps |
 
 ## Compatibility with production Forge
 
-Source baseline: brainboxemb/lib.py.solidcraft.forge main at
+Pinned source: brainboxemb/lib.py.solidcraft.forge main at
 b115b13ae7164dcbda48ee6910bd019b5c330fa3, frontend/primitives.py,
-frontend/selectors.py and public __init__.py.
+frontend/selectors.py, frontend/shape.py and frontend/placement.py.
 
-| Contract | S7 vs production | Status |
-| --- | --- | --- |
-| Cylinder(d=, h=), Sphere(radius), centered default | Same usage and geometry | Preserve |
-| Axis.X/Y/Z and uppercase string axis | Same values and meanings | Preserve |
-| Cylinder axis=Vector(x,y,z) | New public Vector and arbitrary primitive direction; old Cylinder only accepts principal axes | Extension |
-| Cylinder/Sphere/Box anchor= | Old Forge supports it; S7 does not | Deferred compatibility gap, anchor review |
-| Box(thickness=...) | Old keyword is thickness, DEV uses height since S1 | Existing signature incompatibility, not introduced in S7; review before migration |
-| AxisLine, patterns, revolve, transform, occurrence rotation | Old APIs exist; DEV does not yet expose them | Deferred, not removed from production |
-| Vector angle constructors, rotate, Euler angles | Not selected | Deferred until actual use case |
+| Contract | S8 comparison |
+| --- | --- |
+| Default centered Box/Cylinder/Sphere, principal axes, move and Boolean operators | Preserved |
+| Constructor anchors, cardinal and named corner values, UP/DOWN aliases, lower-case value strings | Preserved |
+| All 12 named edge anchors, arbitrary vector cylinder direction | Extended |
+| Composite anchor selector addition | Same intent; returns Anchor rather than old private selector |
+| at(x,y,z,anchor=...) on primitives | Preserved explicit datum placement |
+| at() default after noncenter constructor | Deliberate difference: constructor datum, not CENTER. Explicit Anchor.CENTER reproduces old placement |
+| at(target) and child= | Deferred/replaced by separate relational API; source incompatibility |
+| INNER_BOTTOM, attach, on, assembly relationships | Deferred; topology/ownership not proven |
+| Box(thickness=...) | Existing incompatibility (DEV uses height); not introduced in S8 |
+| AxisLine, patterns, revolve, rotation | Deferred |
 
-Do not claim full source compatibility. Package name differs (forge vs
-scpf), and production remains untouched. S7 preserves S6's accepted
-public contracts and extends them. Record the comparison in each new
-snapshot's design log, distinguishing additions, preserved contracts,
-deferred gaps and actual breaking changes.
+Production is untouched. No full source compatibility claim. Earlier snapshots
+remain frozen. Native qualification pending.
