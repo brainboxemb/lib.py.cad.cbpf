@@ -120,3 +120,9 @@ REQ-001–005: pure public modeling/IR and script-based evidence. REQ-018/021/02
 - [ ] Review source and evidence with maintainer before starting S2.
 
 Open decisions: exact tool pins and implementation details after approval; first real backend protocol/setup reserved for S2. Proposed geometry origin, API inspection method and package/module names are reviewable decisions in this change.
+
+## Maintainer correction — model file loading (2026-11-30)
+
+S1 must accept a user-owned model.py. Introduce a separate installable Forge Engine package for loading only. It executes a trusted Python file, retrieves its explicitly named model (a Box), and returns typed IR in memory. The CLI prints inspection JSON; JSON is not the engine communication protocol. No backend, session, orchestrator or compiler is required. The library remains independently installable. Missing or unsupported model results fail explicitly. This is Python execution, not a sandbox or static parser. The integration test calls the engine CLI rather than implementing model loading in test code.
+
+This supersedes earlier S1 statements excluding the engine: S1 adds only the loader; S2 adds active backend execution. REQ-001/003/021 include the engine entry point; REQ-006–008 remain S2. The public modeling API remains unchanged.
