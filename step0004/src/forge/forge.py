@@ -94,14 +94,14 @@ class Forge:
             if "model" not in namespace:
                 raise ForgeError(
                     "MODEL_MISSING",
-                    "Define a variable named model containing a Shape or Model object.",
+                    "Define a variable named model containing a Shape object.",
                     "model_load",
                 )
             model = namespace["model"]
             if not isinstance(model, Shape):
                 raise ForgeError(
                     "MODEL_INVALID_TYPE",
-                    "The variable model must contain a Shape or Model object.",
+                    "The variable model must contain a Shape object.",
                     "model_load",
                     details={"actual_type": type(model).__name__},
                 )
