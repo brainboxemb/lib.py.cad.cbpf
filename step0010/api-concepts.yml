@@ -1,0 +1,95 @@
+modules: [backend.solidcraft, frontend.shapes.shape]
+symbols:
+  forge.Box:
+    concept: primitives.box
+    group: Primitives
+    example: examples/model.py
+    ir_evidence: ../examples/single_box/ir.json
+    execution_evidence: ../examples/single_box/execution.json
+    verification_evidence: ../examples/single_box/verification.json
+    stub_evidence: ../examples/stub_single_box/execution.json
+  forge.ir.BoxIR:
+    concept: inspection.box-ir
+    group: IR inspection
+  forge.forge.Forge:
+    concept: execution.load-model
+    group: Engine
+  forge.ir.ModelIR:
+    concept: inspection.model-ir
+    group: IR inspection
+  forge.ForgeError:
+    concept: diagnostics.errors
+    group: Diagnostics
+  forge.backend.solidcraft.Connector:
+    concept: execution.connector
+    group: Transport
+  forge.backend.solidcraft.SolidCraftConnector:
+    concept: execution.native-connector
+    group: Transport
+  forge.backend.solidcraft.StubConnector:
+    concept: execution.scripted-connector
+    group: Transport
+    stub_evidence: ../examples/stub_single_box/execution.json
+  forge.backend.solidcraft.SolidCraftBackend:
+    concept: execution.solidcraft-backend
+    group: Backends
+  forge.frontend.shapes.shape.Shape:
+    concept: modeling.boolean-join
+    group: Boolean operations
+    example: examples/join/model.py
+    ir_evidence: ../examples/join/ir.json
+    execution_evidence: ../examples/join/execution.json
+    verification_evidence: ../examples/join/verification.json
+    stub_evidence: ../examples/stub_join/execution.json
+  forge.ir.AlignmentIR:
+    concept: inspection.alignment-ir
+    group: IR inspection
+  forge.ir.AttachmentIR:
+    concept: inspection.attachment-ir
+    group: IR inspection
+    example: examples/attach_side/model.py
+    ir_evidence: ../examples/attach_side/ir.json
+    execution_evidence: ../examples/attach_side/execution.json
+    verification_evidence: ../examples/attach_side/verification.json
+    stub_evidence: ../examples/stub_attach_side/execution.json
+  forge.ir.BodyMoveIR:
+    concept: inspection.body-move-ir
+    group: IR inspection
+    example: examples/moved_join/model.py
+    ir_evidence: ../examples/moved_join/ir.json
+    execution_evidence: ../examples/moved_join/execution.json
+    verification_evidence: ../examples/moved_join/verification.json
+    stub_evidence: ../examples/stub_moved_join/execution.json
+  forge.ir.BooleanIR:
+    concept: inspection.boolean-ir
+    group: IR inspection
+  forge.ir.ShapeIR:
+    concept: inspection.placed-shape
+    group: IR inspection
+    example: examples/move/model.py
+    ir_evidence: ../examples/move/ir.json
+    execution_evidence: ../examples/move/execution.json
+    verification_evidence: ../examples/move/verification.json
+    stub_evidence: ../examples/stub_move/execution.json
+  forge.Cylinder:
+    concept: primitives.cylinder
+    group: Primitives
+    example: examples/cylinder_diagonal/model.py
+    ir_evidence: ../examples/cylinder_diagonal/ir.json
+    execution_evidence: ../examples/cylinder_diagonal/execution.json
+    verification_evidence: ../examples/cylinder_diagonal/verification.json
+    stub_evidence: ../examples/stub_cylinder_diagonal/execution.json
+  forge.Sphere:
+    concept: primitives.sphere
+    group: Primitives
+    example: examples/sphere/model.py
+    ir_evidence: ../examples/sphere/ir.json
+    execution_evidence: ../examples/sphere/execution.json
+    verification_evidence: ../examples/sphere/verification.json
+    stub_evidence: ../examples/stub_sphere/execution.json
+  forge.ir.CylinderIR:
+    concept: inspection.cylinder-ir
+    group: IR inspection
+  forge.ir.SphereIR:
+    concept: inspection.sphere-ir
+    group: IR inspection
