@@ -71,6 +71,21 @@ def generate(step: Path, output: Path) -> None:
                 raise ValueError(f"Missing example: {example}")
             entry["example"] = concept["example"]
             entry["ir_evidence"] = concept["ir_evidence"]
+        if "execution_evidence" in concept:
+            entry["execution_evidence"] = concept["execution_evidence"]
+            entry["verification_evidence"] = concept["verification_evidence"]
+            entry["backend_execution"] = "not verified"
+            verification = output / entry["verification_evidence"]
+            execution = output / entry["execution_evidence"]
+            if verification.is_file() and execution.is_file():
+                verified = json.loads(verification.read_text(encoding="utf-8"))
+                trace = json.loads(execution.read_text(encoding="utf-8"))
+                if (
+                    verified.get("result") == "passed"
+                    and trace.get("status") == "passed"
+                    and verified.get("execution_id") == trace.get("execution_id")
+                ):
+                    entry["backend_execution"] = "observed"
         inventory.append(entry)
         reference.extend([f"## {name}", "", entry["description"], ""])
         for member in entry["members"]:
@@ -85,7 +100,7 @@ def generate(step: Path, output: Path) -> None:
                 "",
                 entry["description"],
                 "",
-                "Backend execution: not present in this step.",
+                f"Backend execution: {entry['backend_execution']}.",
                 "",
             ]
         )
@@ -97,6 +112,14 @@ def generate(step: Path, output: Path) -> None:
                     "```",
                     "",
                     f"[IR evidence]({entry['ir_evidence']})",
+                    "",
+                ]
+            )
+        if entry["backend_execution"] == "observed":
+            overview.extend(
+                [
+                    f"[Execution trace]({entry['execution_evidence']})",
+                    f"[Geometry verification]({entry['verification_evidence']})",
                     "",
                 ]
             )

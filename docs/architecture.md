@@ -60,3 +60,24 @@ knowledge of concrete geometry. Model owns Shape objects and converts them
 polymorphically into ShapeIR values. ForgeError is a shared diagnostic
 contract with stable codes, source context and exception chaining. The CLI
 renders the same error object consumed by future MCP integrations.
+
+## S2 object-oriented backend translation
+
+Forge is an importable library. Examples and the optional CLI are clients.
+The backend adapter owns the concrete translator and command objects.
+For the first primitive, Box -> BoxIR -> BoxCommand is a typed object
+chain. SolidCraftTranslator maps model and shape IR to Command objects;
+the execution coordinator uses their shared contract, and only the
+native transport boundary needs command dictionaries. The IR must not
+import backend commands. Runtime responses remain execution data.
+
+## S2 library lifecycle
+
+Forge() starts backend-free. configure_backend(backend) selects an explicit
+backend without opening it; Forge owns the separate open/close lifecycle.
+Reconfiguration is rejected while a backend session is active. Execute returns observed created identities and does not
+implicitly measure, save, render or write evidence. The active backend
+remains available for subsequent operations. Forge exposes independent
+measurement, save and screenshot operations, with caller-configured
+output and view settings. The backend implements native mechanisms.
+Qualification is a client of this library, not a workflow inside it.

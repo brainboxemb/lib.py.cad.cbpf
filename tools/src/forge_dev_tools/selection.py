@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 
 STRATEGIES = ("fail-fast", "continue-on-error")
-LAYERS = ("static", "unit", "integration", "docs")
+LAYERS = ("static", "unit", "integration", "docs", "backend")
 
 
 @dataclass(frozen=True)
