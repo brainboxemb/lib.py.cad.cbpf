@@ -5,22 +5,9 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0005 — Common Shape and connector substitution (#33, #36)
-
-Implement the approved [three-use-case design](design/shape-ir-backend.md)
-in a new independently installable S5 snapshot (PR #35). Changes 0016,
-0017 and 0018 cover common immutable ShapeIR, geometric placement,
-ordered composites, readable API usage and the real SolidCraft backend
-with native or scripted line connector. Preserve S1–S4. Qualify centered
-and translated boxes, overlapping and touching unions, chained and
-translated composites; compare independent wire fixtures and observed
-native geometry. Distinguish simulated and native evidence. Complete
-candidate and permanent Pages verification before S6. No public
-Component, explicit history move, or generic CSG expansion yet.
-
 ### Step0006 — Boolean Cut and Intersect
 
-After S5 acceptance, add both remaining basic CSG operations in one
+S5 is qualified and published on dev. Add both remaining basic CSG operations in one
 coherent step: A - B (cut/difference) and A & B (intersection).
 Reuse the proven frontend/IR/backend path. Test operand order,
 nested expressions, native geometry and explicit failure behavior.
@@ -58,7 +45,6 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S5 composition and connector qualification -> S6, with qualification at each boundary.
+S6 Boolean qualification -> heterogeneous primitives and reference cases, with qualification at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S4 corrections and S4 geometry intent are qualified on dev; stable
-CAD source promotion remains a separately reviewed boundary.
+only at an explicitly reviewed meaningful boundary. S1–S5 are qualified on dev; stable CAD source promotion remains a separately reviewed boundary.
