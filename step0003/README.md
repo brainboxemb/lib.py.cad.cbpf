@@ -48,8 +48,6 @@ The stub does not claim observed CAD geometry. No changes to previous snapshots.
 
 ## Real CAD execution (retained from S2)
 
-
-
 ```python
 from pathlib import Path
 
@@ -94,7 +92,7 @@ preview, independently verify geometry and persist evidence.
 
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
-[-30,-20,0] to [30,20,10]. Step0002 translates exactly one BoxIR per
+[-30,-20,0] to [30,20,10]. The SolidCraft backend translates exactly one BoxIR per
 execution. No change to earlier snapshots.
 
 ## Session evidence

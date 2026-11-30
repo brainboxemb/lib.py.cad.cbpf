@@ -18,3 +18,24 @@ bounds [-30,-20,0] to [30,20,10]. Native design, preview, session.json,
 session.md and verification.json are published. The S2 library has not
 been promoted to main. The maintainer chose selectable StubBackend as S3;
 shared PR evidence is tracked separately in #16.
+
+
+## 2026-11-30 — S2 shared PR evidence closeout
+
+Issue #16 closed; infrastructure PR #18 merged to main and #20 to dev.
+Run 46396854179 verified claimed publication and corrected observed API
+evidence. The shared slot was released after merge. Simultaneous claims
+and failed-candidate publication have contract tests but no independent
+live exercise.
+
+## 2026-11-30 — S3 candidate and focused development proof
+
+PR #21 initial full qualification 46401628377 passed S1–S3, with separate
+simulated stub and real SolidCraft evidence in build/pr. Issue #22 corrected
+the missing draft-PR focus wiring. Run 46402685940 passed at 328110f:
+only step0003, 23 static/tool tests, 73 unit, 5 integration and 1 docs test;
+no CAD runtime or earlier snapshots. Review verified byte-identical
+S2/S3 frontend, IR, Forge and SolidCraft adapter source. Only CLI and shared
+backend contract documentation differ among copied source files; the stub
+is the new adapter. Remove the branch-local override before integration,
+and require full qualification of the final candidate.

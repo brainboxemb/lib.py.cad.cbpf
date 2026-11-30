@@ -34,3 +34,16 @@ that static/unit/integration-only runs never start the native runtime.
 Prove a real draft PR focused run using step0003/build.yml selection
 (root build.yml), inspect its manifest, then remove the override and
 request full qualification at the review boundary.
+
+
+## Observed draft-PR proof
+
+Run 46402685940 at 328110f passed with root build.yml selecting only
+step0003, layers static, unit, integration and docs. Logs show
+23 structural/tool tests, 73 unit, 5 integration and 1 docs test passed.
+Backend was not selected; no native runtime health check or earlier
+snapshot ran. Artifact 15371266287 retains the results. The previous
+focused run exposed three Ruff formatting differences; these were fixed.
+Manual workflow dispatch remains to be verified against the default
+branch after reviewed promotion. The available GitHub connector cannot
+dispatch new workflow runs.

@@ -33,17 +33,17 @@ The engine is the overall execution subsystem, not a compiler between files. An 
 
 ## Dependency direction
 
-Frontend may depend on IR. Engine may depend on IR and an explicit backend communication boundary. A backend implementation may use the agreed boundary and neutral operation types; it must not import frontend internals or orchestrator implementation. IR does not depend on other Forge layers. Composition/startup chooses a backend outside the frontend. Documentation and MCP consume public contracts. Exact package placement of the backend contract is deferred to S2.
+Frontend may depend on IR. Engine may depend on IR and an explicit backend communication boundary. A backend implementation may use the agreed boundary and neutral operation types; it must not import frontend internals or orchestrator implementation. IR does not depend on other Forge layers. Composition/startup chooses a backend outside the frontend. Documentation and MCP consume public contracts. The S2/S3 shared Backend contract is in forge/backend/__init__.py.
 
 ## Runtime interaction
 
-A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, the orchestrator invokes the backend and consumes its result. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. The exact synchronous/asynchronous protocol, lifecycle and resource ownership are S2 design decisions.
+A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, Forge invokes the configured backend and consumes its result. A separate orchestrator is not needed for S2/S3. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. S2 uses synchronous library calls and a persistent native session; S3 additionally supports in-process simulated execution.
 
 ## Incremental snapshots
 
 Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
 
-S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution and orchestration. S3 retains S2 code but proves multi-object frontend behavior without runtime. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
+S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 will prove multi-object frontend behavior without runtime. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
 
 ## Design review per step
 
@@ -81,3 +81,16 @@ remains available for subsequent operations. Forge exposes independent
 measurement, save and screenshot operations, with caller-configured
 output and view settings. The backend implements native mechanisms.
 Qualification is a client of this library, not a workflow inside it.
+
+
+## S3 backend substitution
+
+StubBackend implements the existing Backend ABC and owns its session state
+and deterministic trace. It consumes ModelIR, without importing frontend
+or native SolidCraft code. Forge and the public model remain unchanged.
+Backend choice is made by the client, not the model or the IR. Execution
+returns backend-scoped identities; stub identities are simulated, not
+geometry handles. Measure, save and screenshot are explicitly unsupported
+by the stub. There is no capability registry or second engine.
+Documentation distinguishes successful simulated execution from verified
+native geometry. REQ-015 still requires a second real CAD adapter.
