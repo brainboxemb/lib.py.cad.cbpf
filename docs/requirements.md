@@ -4,7 +4,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |
-| REQ-001 | Public Python CAD API works without backend | S1 | Run single-box example in environment without CAD runtime. |
+| REQ-001 | Public Python CAD API works without backend | S1 | Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. |
 | REQ-002 | Backend-neutral IR | S1 | Assert typed representation of box dimensions; no engine/backend imports. |
 | REQ-003 | Inspectable IR | S1 | Produce deterministic JSON evidence of the example; serialization is not required for execution. |
 | REQ-004 | Layered verification | S1 | Static, unit and script integration gates run independently. |
@@ -27,13 +27,13 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-021 | Executable examples | S1 | Documentation includes the same example source exercised in integration tests. |
 | REQ-022 | Independent snapshots | S1 | Install and test one step without importing another step. |
 | REQ-023 | Efficient, centralized CI | S0/S1 | One shared test entrypoint with validated step/layer selection; build evidence separated from source. |
-| REQ-024 | Readable source and architecture | S0/S1 | Shared style rules configured and dependency boundaries checked; step review explains new owners. |
+| REQ-024 | Readable object-oriented source and architecture | S0/S1 | Shared style rules configured and dependency boundaries checked; step review explains new owners. |
 | REQ-025 | Concept overview and backend support | S1/S2 | Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. |
 
 ## Phase gates
 
 - S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.
-- S1 / step0001: one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
+- S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
 - S3 / step0003: two independent boxes, frontend-only proof; retain the S2 backend code but do not require it for this test.
 - S4 / step0004: two boxes with backend, proposed follow-up.

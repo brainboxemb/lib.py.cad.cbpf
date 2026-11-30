@@ -22,3 +22,7 @@ Does a new abstraction have a real responsibility? Can the public entry point an
 ## Open decisions
 
 S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: decide how multiple objects are explicitly represented. No claim is made that the production Forge API or its IR will remain compatible with this experiment.
+
+S1 model-file loading: keep Python execution and model-result selection in the engine, not the frontend or test tooling. Engine imports the public library; no reverse dependency. S2 adds active backend execution.
+
+One distribution per step: preserve separation through module dependencies, not separate installations. The top-level ForgeEngine object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.

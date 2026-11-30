@@ -1,0 +1,21 @@
+import json
+import os
+from pathlib import Path
+
+
+def test_generated_public_inventory() -> None:
+    root = Path(os.environ["FORGE_EVIDENCE"])
+    docs = root / "docs"
+    inventory = json.loads((docs / "api.json").read_text(encoding="utf-8"))
+    symbols = {item["symbol"]: item for item in inventory["symbols"]}
+    assert set(symbols) == {"forge.Box", "forge.ir.BoxIR", "forge.engine.ForgeEngine"}
+    engine = symbols["forge.engine.ForgeEngine"]
+    assert any("load_model(" in m["signature"] for m in engine["members"])
+    box = symbols["forge.Box"]
+    assert box["concept"] == "primitives.box"
+    assert box["backend_execution"] == "not present"
+    assert any("to_ir() -> BoxIR" in item["signature"] for item in box["members"])
+    assert "length: float" in (docs / "reference.md").read_text(encoding="utf-8")
+    assert "Box(60, 40, 10)" in (docs / "concepts.md").read_text(encoding="utf-8")
+    if (root / "examples").exists():
+        assert (docs / box["ir_evidence"]).is_file()

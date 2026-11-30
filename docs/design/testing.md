@@ -33,3 +33,7 @@ One centrally owned workflow/entrypoint dispatches selected steps and layers. Re
 Source branches: main, dev and short-lived issue branches. Generated output: build/main and build/dev, created by successful publication when infrastructure is proven. No Pages requirement for S1; publishing Markdown evidence can precede a site. Documentation-only changes should not launch expensive runtime tests.
 
 Backend setup (S2): record version/pin, installation, health check, invocation, cleanup and evidence. No automatic external runtime startup on import. Document how to run each layer locally.
+
+## Runner policy
+
+Use one active GitHub Actions runner per CI run. Keep qualification, evidence generation and permanent publication in the same job/workspace. Do not chain a separate publishing runner or upload/download artifacts as an internal handoff. The PR and permanent jobs are mutually exclusive to keep PR credentials read-only; a shared composite action owns qualification. Upload evidence for user inspection, including failed runs. Publish to build/dev or build/main only after successful full qualification of the corresponding permanent source head; never from PRs. Cancel superseded PR runs. Split work across runners only for a demonstrated technical constraint and a reviewed design decision.

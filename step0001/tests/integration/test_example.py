@@ -1,0 +1,36 @@
+import json
+import os
+import subprocess
+from pathlib import Path
+
+STEP = Path(__file__).resolve().parents[2]
+
+
+def test_real_user_script() -> None:
+    python = os.environ["FORGE_CLEAN_PYTHON"]
+    example = STEP / "examples/model.py"
+    result = subprocess.run(
+        [python, "-I", "-m", "forge", str(example)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    actual = json.loads(result.stdout)
+    assert actual == {"type": "box", "length": 60.0, "width": 40.0, "height": 10.0}
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/single_box/ir.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(result.stdout, encoding="utf-8")
+
+
+def test_frontend_import_is_independent() -> None:
+    python = os.environ["FORGE_CLEAN_PYTHON"]
+    code = (
+        "from importlib.metadata import requires; "
+        "import sys; "
+        "from forge import Box; "
+        "assert not requires('forge-dev-step0001'); "
+        "assert 'forge.engine' not in sys.modules; "
+        "assert 'forge.backend' not in sys.modules; "
+        "assert Box(1, 2, 3).to_ir().length == 1"
+    )
+    subprocess.run([python, "-I", "-c", code], check=True)
