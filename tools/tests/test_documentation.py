@@ -58,3 +58,58 @@ def test_backend_evidence_before_docs_directory_exists(
     assert f"Backend execution: {expected}." in (output / "concepts.md").read_text(
         encoding="utf-8"
     )
+
+
+@pytest.mark.parametrize(
+    ("trace_id", "simulated", "expected"),
+    [
+        ("stub-1", True, "simulated"),
+        ("other", True, "not verified"),
+        ("stub-1", False, "not verified"),
+    ],
+)
+def test_stub_evidence_is_not_geometry_verification(
+    tmp_path: Path, trace_id: str, simulated: bool, expected: str
+) -> None:
+    step = tmp_path / "step"
+    package = step / "src/forge"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text(
+        'class Box:\n    """A box."""\n\n__all__ = ["Box"]\n',
+        encoding="utf-8",
+    )
+    (package / "ir.py").write_text("__all__ = []\n", encoding="utf-8")
+    (package / "forge.py").write_text("__all__ = []\n", encoding="utf-8")
+    (step / "api-concepts.yml").write_text(
+        "symbols:\n"
+        "  forge.Box:\n"
+        "    concept: primitives.box\n"
+        "    group: Primitives\n"
+        "    stub_evidence: ../examples/execution.json\n",
+        encoding="utf-8",
+    )
+    output = tmp_path / "build/docs"
+    evidence = output.parent / "examples"
+    evidence.mkdir(parents=True)
+    (evidence / "execution.json").write_text(
+        json.dumps(
+            {
+                "backend": "stub",
+                "status": "passed",
+                "execution_id": "stub-1",
+                "simulated": simulated,
+                "trace": [
+                    {
+                        "operation": "execute",
+                        "simulated": True,
+                        "result": {"execution_id": trace_id, "backend": "stub"},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    generate(step, output)
+    inventory = json.loads((output / "api.json").read_text(encoding="utf-8"))
+    assert inventory["symbols"][0]["stub_execution"] == expected
+    assert inventory["symbols"][0]["backend_execution"] == "not present"
