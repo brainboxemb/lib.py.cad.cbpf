@@ -1,0 +1,32 @@
+id: primitives.box
+name: Box
+form: constructor
+description: Create a rectangular solid centered on the origin in X, Y and Z.
+parameters:
+  - name: length
+    type: float
+    unit: mm
+    description: Dimension along X.
+    constraint: Finite and positive.
+  - name: width
+    type: float
+    unit: mm
+    description: Dimension along Y.
+    constraint: Finite and positive.
+  - name: height
+    type: float
+    unit: mm
+    description: Dimension along Z.
+    constraint: Finite and positive.
+returns: Shape
+return_description: A new solid shape; no backend is executed during construction.
+examples:
+  - name: Simple box
+    code: |
+      from forge import Box
+
+      model = Box(60, 40, 10)
+    expected:
+      type: model
+      objects:
+        - {type: box, length: 60, width: 40, height: 10}
