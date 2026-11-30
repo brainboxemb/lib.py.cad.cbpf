@@ -30,22 +30,23 @@ Model wrapper is required. Forge.load_model accepts a Shape and normalizes
 its to_ir() result directly into the existing internal ModelIR envelope.
 This preserves the backend contract and does not introduce another class.
 Change 0012 supersedes the earlier compatibility decision: remove public
-Model entirely in S3/S4. Frozen S1/S2 remain unchanged. The
+Model entirely in S1–S4. The
 second box protrudes above the first so that S5 has a meaningful union
 verification (expected volume 25000 mm³, one closed solid).
 Shape implements + and |; BooleanShape owns the two shapes and converts
 them polymorphically to one immutable BooleanIR(operation="join", left,
 right). Preserve nested operands and order; no backend references, no
-flattening, no geometry calculation, no implicit union of Model objects.
+flattening, no geometry calculation, no implicit union of independent objects.
 No speculative cut/intersect implementation in S4.
 
 ## Acceptance
 
-New independent step0004 snapshot; the approved S3 correction is tracked
+New independent step0004 snapshot; the approved S1–S3 correction is tracked
 separately in change 0012. Unit tests
 prove ordered/nested intent, alias, invalid operands and no mutation.
 Both the direct Box and direct BooleanShape script results must load
-without Model construction, and the removed Model import is rejected. Generated examples must show the direct shape syntax.
+without Model construction, and the removed Model import is rejected. Generated examples must show
+the direct shape syntax.
 Clean installed script integration proves the same example without a CAD
 runtime and records examples/join/ir.json. The two existing adapters
 reject Join before issuing any geometry commands; retain S3 single-box

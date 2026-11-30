@@ -4,7 +4,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |
-| REQ-001 | Public Python CAD API works without backend | S1 | Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. |
+| REQ-001 | Public Python CAD API works without backend | S1 | Load a single-box Python model file returning a Shape directly using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. |
 | REQ-002 | Backend-neutral IR | S1 | Assert typed representation of box dimensions; no engine/backend imports. |
 | REQ-003 | Inspectable IR | S1 | Produce deterministic JSON evidence of the example; serialization is not required for execution. |
 | REQ-004 | Layered verification | S1 | Static, unit and script integration gates run independently. |
@@ -38,7 +38,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 - S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.
 - S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
-- S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract to return a Shape directly, without a public Model wrapper.
+- S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract in S1–S4 to return a Shape directly, without a public Model wrapper.
 - S4 / step0004: Boolean Join (+ and |), frontend and typed IR.
 - S5 / step0005: execute Join on the stub and SolidCraft backends.
 - S6 / step0006: Boolean Cut (-) and Intersect (&) end to end.

@@ -40,8 +40,7 @@ backend contract documentation differ among copied source files; the stub
 is the new adapter. Remove the branch-local override before integration,
 and require full qualification of the final candidate.
 
-## 2026-11-30 — Approved S3/S4 API correction
+## 2026-11-30 — Approved S1–S4 API correction
 
-Change 0012 (#27) removes the redundant public Model class from S3 and S4.
-S1/S2 remain historical snapshots. The corrected loader consumes Shape
+Change 0012 (#27) removes the redundant public Model class from all four snapshots. Each retains its original feature scope. The corrected loader consumes Shape
 and returns existing ModelIR; adapters and execution are unchanged.

@@ -62,4 +62,3 @@ def test_shape_substitution(tmp_path: Path) -> None:
         "type": "model",
         "objects": [{"type": "test-only"}],
     }
-

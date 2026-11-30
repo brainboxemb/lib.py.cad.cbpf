@@ -55,8 +55,7 @@ Classes own real behavior or data invariants. Use composition first: Box owns a 
 
 ## Generic model loading and diagnostics
 
-S1/S2 retain their historical frontend Model contract. Corrected S3 and
-all subsequent snapshots load a Shape directly and wrap its polymorphic
+All corrected snapshots load a Shape directly and wrap its polymorphic
 ShapeIR in ModelIR. There is no public Model wrapper or compatibility
 path. The loader does not know concrete geometry. ForgeError is a shared diagnostic
 contract with stable codes, source context and exception chaining. The CLI
@@ -88,7 +87,7 @@ Qualification is a client of this library, not a workflow inside it.
 
 StubBackend implements the existing Backend ABC and owns its session state
 and deterministic trace. It consumes ModelIR, without importing frontend
-or native SolidCraft code. The S3 correction removes the public Model wrapper; execution and
+or native SolidCraft code. Change 0012 removes the public Model wrapper from S1–S4; execution and
 backend contracts remain unchanged.
 Backend choice is made by the client, not the model or the IR. Execution
 returns backend-scoped identities; stub identities are simulated, not
@@ -103,7 +102,7 @@ native geometry. REQ-015 still requires a second real CAD adapter.
 Shape defines the + and | join operators. BooleanShape owns its two
 operands and converts them polymorphically to an immutable BooleanIR.
 The ordered nested IR retains operation and operands without calculating
-geometry. The public example returns a Shape directly. S4 retains the corrected S3 loader, lifecycle, ModelIR and concrete
+geometry. The public example returns a Shape directly. S4 retains the corrected loader, lifecycle, ModelIR and concrete
 adapters unchanged. Join is unsupported on
 both backends until S5. Independent objects and assemblies are separate
 concerns and are not represented by +.

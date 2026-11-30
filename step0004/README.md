@@ -14,7 +14,7 @@ tree and the join operation. No geometry is calculated in the frontend.
 The model is one joined intent, not two independent objects. A single Box
 is also a valid script result. Forge normalizes a Shape into ModelIR
 directly, without a frontend Model wrapper. There is no public Model
-class from corrected S3 onward.
+class in any corrected snapshot.
 
 ```sh
 python -m pip install ./step0004
@@ -27,7 +27,6 @@ tested. S5 will execute the join; S6 will add cut and intersection. No
 optional edge rounding or function aliases are introduced.
 
 ## Retained S3 contracts
-
 
 This snapshot retains the corrected S3 public shape contract, the stub
 and the SolidCraft backend.
@@ -73,7 +72,7 @@ implicitly created. The CLI's --workspace option applies only to SolidCraft.
 Qualification records simulated execution in
 examples/stub_single_box/execution.json and actual SolidCraft execution,
 geometry verification, native session and preview in examples/single_box/.
-The stub does not claim observed CAD geometry. No changes to previous snapshots.
+The stub does not claim observed CAD geometry. Change 0012 also corrects the public script contract in S1–S3.
 
 ## Real CAD execution (retained from S2)
 
@@ -122,7 +121,7 @@ preview, independently verify geometry and persist evidence.
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
 [-30,-20,0] to [30,20,10]. The SolidCraft backend translates exactly one BoxIR per
-execution. No change to earlier snapshots.
+execution. The native backend is unchanged by change 0012.
 
 ## Session evidence
 
