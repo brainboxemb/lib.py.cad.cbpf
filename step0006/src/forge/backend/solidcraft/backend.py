@@ -76,15 +76,24 @@ class SolidCraftBackend(Backend):
         try:
             plan = self._translator.translate(model)
             results: list[str] = []
+            live: set[str] = set()
             for step in plan:
                 command = step.bind(results)
                 target = results[step.target] if step.target is not None else None
                 tool = results[step.tool] if step.tool is not None else None
                 self._last_commands += (command,)
                 response = self._payload(session.call("execute", command.to_dict()))
-                results.append(self._result_body(response, target, tool))
-            if not results:
-                raise self._invalid("No model result.")
+                identity = self._result_body(response, target, tool)
+                if target is None and identity in live:
+                    raise self._invalid("New body reused a live identity.")
+                if tool is not None:
+                    live.remove(tool)
+                live.add(identity)
+                if not live.issubset(response["bodies"]):
+                    raise self._invalid("A live result body disappeared.")
+                results.append(identity)
+            if not results or live != {results[-1]}:
+                raise self._invalid("Expected exactly one surviving model result.")
             return ExecutionResult(
                 execution_id, "solidcraft", (results[-1],), self._connector.simulated
             )

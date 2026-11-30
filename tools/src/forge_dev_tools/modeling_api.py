@@ -7,6 +7,7 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
 from forge_dev_tools.modeling_render import (
     operation_anchor,
     render_cheatsheet,
@@ -190,6 +191,18 @@ def generate_modeling(
     for op in operations:
         binding = bindings[op["id"]]
         entry = evidence[binding["evidence"]]
+        if "evidence_case" in binding:
+            case = binding["evidence_case"]
+            if (
+                not isinstance(case, str)
+                or not case.isidentifier()
+                or not any(
+                    example.get("file") == f"examples/{case}/model.py"
+                    for example in op["examples"]
+                )
+            ):
+                raise ValueError(f"Unbound operation evidence case: {case}")
+            entry = _case_evidence(output, case)
         op["support"] = {
             "Frontend": "available",
             "SolidCraft": binding.get("native", entry["backend_execution"]),
@@ -227,6 +240,23 @@ def generate_modeling(
     )
     (output / "modeling.md").write_text(render_reference(data), encoding="utf-8")
     (output / "cheatsheet.md").write_text(render_cheatsheet(data), encoding="utf-8")
+
+
+def _case_evidence(output: Path, case: str) -> dict[str, Any]:
+    prefix = f"../examples/{case}"
+    stub = f"../examples/stub_{case}/execution.json"
+    native = valid_native_evidence(
+        output / f"{prefix}/execution.json", output / f"{prefix}/verification.json"
+    )
+    simulated = (output / stub).is_file() and valid_stub_evidence(output / stub)
+    return {
+        "backend_execution": "observed" if native else "not verified",
+        "stub_execution": "simulated" if simulated else "not verified",
+        "ir_evidence": f"{prefix}/ir.json",
+        "execution_evidence": f"{prefix}/execution.json",
+        "verification_evidence": f"{prefix}/verification.json",
+        "stub_evidence": stub,
+    }
 
 
 def _syntax(op: dict[str, Any]) -> str:

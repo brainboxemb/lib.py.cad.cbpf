@@ -7,6 +7,7 @@ from typing import Any
 import griffe
 import yaml
 
+from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
 from forge_dev_tools.modeling_api import generate_modeling
 
 
@@ -53,6 +54,8 @@ def generate(step: Path, output: Path) -> None:
                 "__init__",
                 "__add__",
                 "__or__",
+                "__sub__",
+                "__and__",
             }:
                 continue
             if member.is_function:
@@ -85,23 +88,13 @@ def generate(step: Path, output: Path) -> None:
             entry["backend_execution"] = "not verified"
             verification = output / entry["verification_evidence"]
             execution = output / entry["execution_evidence"]
-            if verification.is_file() and execution.is_file():
-                verified = json.loads(verification.read_text(encoding="utf-8"))
-                trace = json.loads(execution.read_text(encoding="utf-8"))
-                if (
-                    verified.get("result") == "passed"
-                    and trace.get("status") == "passed"
-                    and trace.get("simulated", False) is False
-                    and isinstance(trace.get("execution_id"), str)
-                    and bool(trace["execution_id"])
-                    and verified.get("execution_id") == trace["execution_id"]
-                ):
-                    entry["backend_execution"] = "observed"
+            if valid_native_evidence(execution, verification):
+                entry["backend_execution"] = "observed"
         if "stub_evidence" in concept:
             entry["stub_evidence"] = concept["stub_evidence"]
             entry["stub_execution"] = "not verified"
             stub = output / entry["stub_evidence"]
-            if stub.is_file() and _valid_stub_evidence(stub):
+            if stub.is_file() and valid_stub_evidence(stub):
                 entry["stub_execution"] = "simulated"
         inventory.append(entry)
         reference.extend([f"## {name}", "", entry["description"], ""])
@@ -163,36 +156,3 @@ def _signature(member: Any) -> str:
     ]
     signature = f"{member.name}({', '.join(parameters)})"
     return f"{signature} -> {member.returns}" if member.returns else signature
-
-
-def _valid_stub_evidence(path: Path) -> bool:
-    evidence = json.loads(path.read_text(encoding="utf-8"))
-    identity = evidence.get("execution_id")
-    if evidence.get("connector") == "stub":
-        return bool(
-            evidence.get("backend") == "solidcraft"
-            and evidence.get("status") == "passed"
-            and evidence.get("simulated") is True
-            and isinstance(identity, str)
-            and identity
-            and evidence.get("translated_commands")
-            and any(
-                item.get("request", {}).get("method") == "tools/call"
-                for item in evidence.get("trace", [])
-            )
-            and any("response" in item for item in evidence.get("trace", []))
-        )
-    return bool(
-        evidence.get("backend") == "stub"
-        and evidence.get("status") == "passed"
-        and evidence.get("simulated") is True
-        and isinstance(identity, str)
-        and identity
-        and any(
-            item.get("operation") == "execute"
-            and item.get("simulated") is True
-            and item.get("result", {}).get("execution_id") == identity
-            and item.get("result", {}).get("backend") == "stub"
-            for item in evidence.get("trace", [])
-        )
-    )

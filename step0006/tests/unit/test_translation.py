@@ -14,9 +14,7 @@ def test_box_translation(dimensions, corner) -> None:
     ir = Box(*dimensions).to_ir()
     translator = SolidCraftTranslator()
     commands = translator.translate(ModelIR((ir,)))
-    assert [step.command for step in commands] == [
-        BoxCommand(*dimensions, corner, "Box")
-    ]
+    assert [step.command for step in commands] == [BoxCommand(*dimensions, corner, "Box")]
     assert translator.translate_shape(ir) == commands
 
 
@@ -48,10 +46,16 @@ def test_composite_tool_is_not_flattened() -> None:
     c = Box(20, 20, 20).move(x=5)
     plan = SolidCraftTranslator().translate_shape((a & (b + c)).to_ir())
     assert [step.command.operation for step in plan] == [
-        "new", "new", "join", "intersect"
+        "new",
+        "new",
+        "join",
+        "intersect",
     ]
     assert [(step.target, step.tool) for step in plan] == [
-        (None, None), (None, None), (1, None), (0, 2)
+        (None, None),
+        (None, None),
+        (1, None),
+        (0, 2),
     ]
     assert plan[-1].bind(["A", "B", "B"]).to_dict() == {
         "command": "solid.combine",
