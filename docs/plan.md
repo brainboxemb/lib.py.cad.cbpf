@@ -23,6 +23,16 @@ each through API, neutral IR, Engine, backend, scripted connector and
 native evidence, with separate approval before implementation. Exact
 snapshot boundaries and public signatures remain open.
 
+### Deferred Boolean result cardinality (#44)
+
+Review zero, one and multiple realized bodies, disconnected solids,
+replacement native identities and empty results before independent
+objects and Components, or earlier when an example needs them.
+S6's single surviving native body constraint is temporary, not a
+permanent Shape/IR invariant. See issue #44 and S6 design-log.md.
+Each subsequent step's design log must carry this item forward until
+resolved or explicitly superseded.
+
 ### Deferred catalog implementation strategy
 
 Keep direct typed code for now. Compare handwritten code, generation,
