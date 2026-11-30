@@ -20,6 +20,7 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
         relative = path.relative_to(root).with_suffix("")
         if op["id"] != ".".join(relative.parts):
             raise ValueError(f"Operation ID does not match path: {path}")
+        _anchor(op["id"])
         categories = []
         for parent in reversed(relative.parents):
             if parent == Path("."):
@@ -27,15 +28,23 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
             category = yaml.safe_load(
                 (root / parent / "_category.yml").read_text(encoding="utf-8")
             )
-            categories.append(
-                {"id": parent.as_posix(), **category}
-            )
+            categories.append({"id": parent.as_posix(), **category})
         if not categories:
             raise ValueError(f"Uncategorized operation: {path}")
         op["categories"] = categories
         op["syntax"] = _syntax(op)
         if not op["examples"] or not op["description"] or not op["return_description"]:
             raise ValueError(f"Incomplete public contract: {path}")
+        for example in op["examples"]:
+            if ("code" in example) == ("file" in example):
+                raise ValueError(f"Example must have exactly one code or file: {path}")
+            if "file" in example:
+                source = (step / example["file"]).resolve()
+                if not source.is_relative_to((step / "examples").resolve()):
+                    raise ValueError(f"Example file outside examples: {source}")
+                example["code"] = source.read_text(encoding="utf-8")
+            if not example["code"] or "expected" not in example:
+                raise ValueError(f"Example lacks code or expected result: {path}")
         for param in op["parameters"]:
             if not param["description"] or not param["type"]:
                 raise ValueError(f"Undocumented parameter: {path}")
@@ -74,6 +83,11 @@ def validate_bindings(
     if constructors != exported - {"forge.ForgeError"}:
         raise ValueError("Unbound public modeling export")
     expected.update(f"{name}.__init__" for name in constructors)
+    for name in constructors:
+        constructor = package[name.removeprefix("forge.")]
+        for method, member in constructor.members.items():
+            if member.is_function and not method.startswith("_") and method != "to_ir":
+                raise ValueError(f"Unbound primitive-specific operation: {name}.{method}")
     actual = [name for binding in bindings.values() for name in binding["symbols"]]
     if len(actual) != len(set(actual)) or set(actual) != expected:
         raise ValueError("Missing or duplicate public implementation binding")
@@ -87,6 +101,10 @@ def validate_bindings(
                 raise ValueError(f"Operator binding mismatch: {op['id']}")
         elif len(symbols) != 1:
             raise ValueError(f"Expected one implementation: {op['id']}")
+        elif op["form"] == "constructor" and symbols[0] != f"forge.{op['name']}.__init__":
+            raise ValueError(f"Constructor name mismatch: {op['id']}")
+        elif op["form"] == "method" and symbols[0] != f"{shape_path}.{op['name']}":
+            raise ValueError(f"Method name mismatch: {op['id']}")
         for symbol in symbols:
             member = package[symbol.removeprefix("forge.")]
             params = [p for p in member.parameters if p.name != "self"]
@@ -205,7 +223,9 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
         if category != current:
             lines.extend(["", f"## {_text(category)}", "", "| Operation | Syntax | Description |", "| --- | --- | --- |"])
             current = category
-        syntax = _text(op["syntax"].replace("\n", " / "))
+        syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
+        if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/() \\-]+", syntax):
+            raise ValueError(f"Invalid operation syntax: {op['id']}")
         lines.append(
             f"| [{_text(op['name'])}]({reference}#{_anchor(op['id'])}) | "
             f"`{syntax}` | {_text(op['description'])} |"
@@ -230,6 +250,8 @@ def _syntax(op: dict[str, Any]) -> str:
 
 
 def _anchor(value: str) -> str:
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+", value):
+        raise ValueError(f"Invalid operation ID: {value}")
     return value.replace(".", "-")
 
 

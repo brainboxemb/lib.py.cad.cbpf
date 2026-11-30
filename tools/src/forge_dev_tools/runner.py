@@ -262,7 +262,14 @@ def _checks(
             Check(
                 "api_examples",
                 "integration",
-                (host, "-m", "forge_dev_tools.contract_examples", str(step), str(output), _python(clean)),
+                (
+                    host,
+                    "-m",
+                    "forge_dev_tools.contract_examples",
+                    str(step),
+                    str(output),
+                    _python(clean),
+                ),
                 ("clean_install",),
             )
         )

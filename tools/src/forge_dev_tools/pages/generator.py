@@ -431,6 +431,8 @@ class SiteGenerator:
         if path not in evidence:
             return None
         data = json.loads(self._source.read(build, path))
+        if data.get("schema") != 1 or data.get("step") != step:
+            raise ValueError("Invalid modeling evidence metadata")
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():

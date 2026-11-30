@@ -25,7 +25,9 @@ def main() -> None:
                 )
             actual = json.loads(result.stdout)
             if actual != example["expected"]:
-                raise ValueError(f"Example result differs: {op['id']} / {example['name']}")
+                raise ValueError(
+                    f"Example result differs: {op['id']} / {example['name']}"
+                )
             target = output / "api-examples" / op["id"] / f"{index + 1}.json"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(result.stdout, encoding="utf-8")
