@@ -6,13 +6,34 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "__init__.py": {"forge.frontend"},
-        "__main__.py": {"argparse", "json", "dataclasses", "pathlib", "forge.engine"},
-        "engine.py": {"runpy", "pathlib", "forge", "forge.ir"},
-        "frontend/__init__.py": {"forge.frontend.box"},
-        "frontend/box.py": {"forge.ir"},
-        "ir/__init__.py": {"forge.ir.box"},
-        "ir/box.py": {"math", "dataclasses"},
+        "__init__.py": {"forge.frontend", "forge.diagnostics"},
+        "__main__.py": {
+            "argparse",
+            "json",
+            "sys",
+            "contextlib",
+            "pathlib",
+            "forge.engine",
+            "forge.diagnostics",
+        },
+        "engine.py": {
+            "re",
+            "runpy",
+            "traceback",
+            "pathlib",
+            "forge.frontend.model",
+            "forge.ir.model",
+            "forge.diagnostics",
+        },
+        "diagnostics.py": {"pathlib"},
+        "frontend/__init__.py": {"forge.frontend.box", "forge.frontend.model"},
+        "frontend/box.py": {"forge.ir", "forge.frontend.shape"},
+        "frontend/model.py": {"forge.frontend.shape", "forge.ir", "forge.diagnostics"},
+        "frontend/shape.py": {"abc", "forge.ir.shape"},
+        "ir/__init__.py": {"forge.ir.box", "forge.ir.model"},
+        "ir/box.py": {"math", "dataclasses", "forge.ir.shape", "forge.diagnostics"},
+        "ir/model.py": {"dataclasses", "forge.ir.shape"},
+        "ir/shape.py": {"abc"},
         "backend/__init__.py": set(),
     }
     assert {str(p.relative_to(SOURCE)) for p in SOURCE.rglob("*.py")} == set(allowed)
@@ -40,3 +61,12 @@ def test_public_definitions_precede_private_helpers() -> None:
                         private_seen = True
                     elif not node.name.startswith("_"):
                         assert not private_seen, (path, node.name)
+
+
+def test_engine_has_no_concrete_geometry_dependency() -> None:
+    for name in ("engine.py", "__main__.py"):
+        tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
+        assert not any(
+            isinstance(node, ast.Name) and node.id in {"Box", "BoxIR"}
+            for node in ast.walk(tree)
+        )

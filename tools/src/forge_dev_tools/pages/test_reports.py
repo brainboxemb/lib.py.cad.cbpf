@@ -45,9 +45,7 @@ class TestReport:
                 totals[field] += int(suite.get(field, "0"))
             seconds += float(suite.get("time", "0"))
             for case in suite.findall("testcase"):
-                name = ".".join(
-                    filter(None, (case.get("classname"), case.get("name")))
-                )
+                name = ".".join(filter(None, (case.get("classname"), case.get("name"))))
                 status = "passed"
                 detail = ""
                 for tag, outcome in (
@@ -58,7 +56,7 @@ class TestReport:
                     node = case.find(tag)
                     if node is not None:
                         status = outcome
-                        detail = node.text or node.get("message", "")
+                        detail = node.text or node.get("message") or ""
                         break
                 cases.append(TestCase(name, status, case.get("time", "0"), detail))
         report = cls(

@@ -2,7 +2,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from forge import Box
+from forge import Box, ForgeError
 from forge.ir import BoxIR
 
 
@@ -17,20 +17,21 @@ def test_box_intent() -> None:
 @pytest.mark.parametrize("owner", [Box, BoxIR])
 @pytest.mark.parametrize("index", [0, 1, 2])
 @pytest.mark.parametrize(
-    ("bad", "error"),
+    "bad",
     [
-        (True, TypeError),
-        ("10", TypeError),
-        (None, TypeError),
-        (0, ValueError),
-        (-1, ValueError),
-        (float("nan"), ValueError),
-        (float("inf"), ValueError),
-        (10**1000, ValueError),
+        True,
+        "10",
+        None,
+        0,
+        -1,
+        float("nan"),
+        float("inf"),
+        10**1000,
     ],
 )
-def test_invalid_dimensions(owner, index, bad, error) -> None:
+def test_invalid_dimensions(owner, index, bad) -> None:
     dimensions = [1, 2, 3]
     dimensions[index] = bad
-    with pytest.raises(error):
+    with pytest.raises(ForgeError) as caught:
         owner(*dimensions)
+    assert caught.value.code == "INVALID_DIMENSION"
