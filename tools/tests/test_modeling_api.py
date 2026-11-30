@@ -138,6 +138,11 @@ def test_s7_geometry_reference(tmp_path: Path) -> None:
     step = ROOT / "step0007"
     if not step.is_dir():
         pytest.skip("S7 not present")
+    assert {path.stem for path in (step / "api/modeling/geometry").glob("*.yml")} == {
+        "_category",
+        "axis",
+        "vector",
+    }
     generate(step, tmp_path)
     data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
     axis, vector = data["geometry_types"]
@@ -168,6 +173,7 @@ def test_s8_geometry_reference(tmp_path: Path) -> None:
         pytest.skip("S8 not present")
     generate(step, tmp_path)
     data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
+    assert (step / "api/modeling/geometry/anchor.yml").is_file()
     anchor = next(item for item in data["geometry_types"] if item["name"] == "Anchor")
     names = {member["name"] for member in anchor["values"]}
     assert {"CENTER", "BOTTOM", "FRONT_BOTTOM_LEFT", "TOP_RIGHT"} <= names

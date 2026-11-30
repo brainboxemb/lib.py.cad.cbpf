@@ -20,7 +20,7 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
     root = step / "api/modeling"
     operations = []
     for path in sorted(root.rglob("*.yml")):
-        if path.name == "_category.yml":
+        if path.name == "_category.yml" or path.parent == root / "geometry":
             continue
         op = yaml.safe_load(path.read_text(encoding="utf-8"))
         relative = path.relative_to(root).with_suffix("")
@@ -87,6 +87,34 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
             op["id"],
         ),
     )
+
+
+def load_geometry_contract(step: Path) -> dict[str, dict[str, Any]]:
+    """Read the public value-type contracts alongside modeling operations."""
+    root = step / "api/modeling/geometry"
+    if not root.is_dir():
+        return {}
+    category = yaml.safe_load((root / "_category.yml").read_text(encoding="utf-8"))
+    if category["title"] != "Geometry":
+        raise ValueError("Invalid Geometry category")
+    concepts = {}
+    for path in sorted(root.glob("*.yml")):
+        if path.name == "_category.yml":
+            continue
+        spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+        symbol = spec.pop("symbol")
+        identifier = spec.pop("id")
+        if (
+            identifier != f"geometry.{path.stem}"
+            or symbol != f"forge.{symbol.rsplit('.', 1)[-1]}"
+            or symbol.rsplit(".", 1)[-1].lower() != path.stem
+            or symbol in concepts
+            or spec.get("value_type") not in {"enum", "dataclass"}
+            or not spec.get("usage")
+        ):
+            raise ValueError(f"Invalid geometry contract: {path}")
+        concepts[symbol] = {"concept": identifier, **spec}
+    return concepts
 
 
 def validate_bindings(
