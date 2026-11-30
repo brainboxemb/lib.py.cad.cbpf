@@ -20,12 +20,17 @@ Boolean join, - as cut, & as intersect, and | as a join alias.
 ## Public example
 
 ~~~python
-from forge import Box, Model
+from forge import Box
 
-model = Model(Box(60, 40, 10) + Box(20, 10, 15))
+model = Box(60, 40, 10) + Box(20, 10, 15)
 ~~~
 
-Retain the existing Model root contract; do not change the loader. The
+Maintainer correction: a Shape is itself a valid script result; no public
+Model wrapper is required. Forge.load_model accepts a Shape and normalizes
+its to_ir() result directly into the existing internal ModelIR envelope.
+This preserves the backend contract and does not introduce another class.
+Retain explicit Model acceptance for the existing API only; do not use it
+in single-shape examples. Frozen S1–S3 remain unchanged. The
 second box protrudes above the first so that S5 has a meaningful union
 verification (expected volume 25000 mm³, one closed solid).
 Shape implements + and |; BooleanShape owns the two shapes and converts
@@ -38,6 +43,9 @@ No speculative cut/intersect implementation in S4.
 
 New independent step0004 snapshot; prior snapshots frozen. Unit tests
 prove ordered/nested intent, alias, invalid operands and no mutation.
+Both the direct Box and direct BooleanShape script results must load
+without Model construction, and existing explicit Model input remains
+accepted. Generated examples must show the direct shape syntax.
 Clean installed script integration proves the same example without a CAD
 runtime and records examples/join/ir.json. The two existing adapters
 reject Join before issuing any geometry commands; retain S3 single-box
