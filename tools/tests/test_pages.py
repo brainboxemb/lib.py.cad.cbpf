@@ -108,7 +108,9 @@ def test_candidate_model_results_use_candidate_evidence(tmp_path: Path) -> None:
     assert "[Model source]" not in text
 
 
-def test_candidate_model_source_matches_tested_merge(tmp_path: Path, monkeypatch) -> None:
+def test_candidate_model_source_matches_tested_merge(
+    tmp_path: Path, monkeypatch
+) -> None:
     step = "step0006"
     merge = "a" * 40
     build = "b" * 40
@@ -130,9 +132,7 @@ def test_candidate_model_source_matches_tested_merge(tmp_path: Path, monkeypatch
     )
     generator = SiteGenerator(reader, "owner/repo")
     page_path = tmp_path / "steps" / step / "_index.md"
-    generator._step(
-        step, merge, build, set(), set(artifacts), tmp_path, candidate=True
-    )
+    generator._step(step, merge, build, set(), set(artifacts), tmp_path, candidate=True)
     page = page_path.read_text(encoding="utf-8")
     assert page.index("preview.png") < page.index("model = Box(60, 40, 10)")
     assert f"/{merge}/{prefix}cut/model.py" in page
@@ -145,9 +145,7 @@ def test_candidate_model_source_matches_tested_merge(tmp_path: Path, monkeypatch
     assert "Tested source is unavailable" in page
     assert "model = Box" not in page
     monkeypatch.setattr(reader, "revision", lambda ref: None)
-    generator._step(
-        step, merge, build, set(), set(artifacts), tmp_path, candidate=True
-    )
+    generator._step(step, merge, build, set(), set(artifacts), tmp_path, candidate=True)
     assert "Tested source is unavailable" in page_path.read_text(encoding="utf-8")
 
 
@@ -164,16 +162,12 @@ def test_candidate_fetch_does_not_change_checkout(tmp_path: Path) -> None:
     )
     (origin / "model.py").write_text("trusted", encoding="utf-8")
     subprocess.run(["git", "-C", str(origin), "add", "."], check=True)
-    subprocess.run(
-        ["git", "-C", str(origin), "commit", "-m", "trusted"], check=True
-    )
+    subprocess.run(["git", "-C", str(origin), "commit", "-m", "trusted"], check=True)
     subprocess.run(["git", "clone", str(origin), str(checkout)], check=True)
     reader = GitSource(checkout)
     head = reader.revision("HEAD")
     (origin / "model.py").write_text("candidate", encoding="utf-8")
-    subprocess.run(
-        ["git", "-C", str(origin), "commit", "-am", "candidate"], check=True
-    )
+    subprocess.run(["git", "-C", str(origin), "commit", "-am", "candidate"], check=True)
     merge = GitSource(origin).revision("HEAD")
     assert merge is not None
     subprocess.run(
