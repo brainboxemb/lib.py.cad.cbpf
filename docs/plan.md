@@ -5,18 +5,20 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0009 — Anchor-relative attachment (#56)
+### Step0009 — Oriented object references and attachment (#56)
 
 S8 passed full candidate qualification and was merged into dev at
 97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification
-46479576859 is pending. See the [accepted S8 design log](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/97d9db66fd603cc7e5ebfc27fafbff14d6130274/step0008/design-log.md).
+46479576859 passed. See the [accepted S8 design log](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/97d9db66fd603cc7e5ebfc27fafbff14d6130274/step0008/design-log.md).
 
-Review the S9 attach API and native dependency semantics in #56. Attachment
-defines relative placement; Boolean operations independently choose join,
-cut or intersect. Confirm the parent/child anchors, offset contract,
-neutral IR reference ownership and native reference proof before implementing.
-Begin from the independently qualified S8 snapshot. Preserve authored
-left-operand origin and observed native body identity as separate concepts.
+The approved candidate is PR #58: named object references and oriented
+attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its
+object-local datums as it turns; Anchor still selects world bounds.
+Attachment and Boolean operations remain separate. Full qualification
+and permanent publication are required. Persistent native attachment
+constraints are not established; review them with native topology and
+parametric dependencies. Geometry source layout and Pages fixes are
+tracked in #53 (PRs #59 and #60).
 
 ### Subsequent conceptual reviews
 
@@ -58,6 +60,6 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S8 permanent qualification -> S9 attachment -> face references -> independent objects and Components, with qualification and review at each boundary.
+S9 attachment qualification -> face references -> independent objects and Components, with qualification and review at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
 only at an explicitly reviewed meaningful boundary. S1–S8 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.
