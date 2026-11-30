@@ -120,3 +120,11 @@ centered on the origin in X, Y and Z. BoxIR dimensions retain the same
 schema; the SolidCraft translator maps the centered definition to its
 corner-based command. Explicit anchor selection is deferred until a
 concrete use case. No frontend geometry evaluation is required.
+
+## S5 Shape composition (approved direction)
+
+See [three end-to-end use cases](design/shape-ir-backend.md) and
+[change 0016](changes/0016-shape-composition.md). The latest snapshot
+will use common immutable ShapeIR with geometry and position, with
+Boolean payloads retaining the operand tree. The S4 section above
+records the earlier snapshot, not the S5 architecture.
