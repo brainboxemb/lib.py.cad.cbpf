@@ -9,12 +9,19 @@ from forge.backend.solidcraft.commands import (
     MoveCommand,
     SphereCommand,
 )
+from forge.backend.solidcraft.commands.sketch import (
+    SketchCircleCommand,
+    SketchCreateCommand,
+    SketchFinishCommand,
+    SketchRectangleCommand,
+)
 from forge.diagnostics import ForgeError
 from forge.geometry import Axis
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.model import ModelIR
 from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
+from forge.ir.sketch import Rectangle2DIR, SketchIR
 from forge.ir.sphere import SphereIR
 
 NativeCommand = (
@@ -60,6 +67,32 @@ class SolidCraftTranslator:
         commands: list[PlannedCommand] = []
         self._realize(shape, (0, 0, 0), commands)
         return commands
+
+    def translate_sketch(
+        self, sketch: SketchIR
+    ) -> tuple[
+        SketchCreateCommand,
+        tuple[SketchRectangleCommand | SketchCircleCommand, ...],
+        SketchFinishCommand,
+    ]:
+        """Translate the authored entities in order, without native identities."""
+        entities: list[SketchRectangleCommand | SketchCircleCommand] = []
+        for entity in sketch.entities:
+            x, y = entity.position
+            if isinstance(entity, Rectangle2DIR):
+                entities.append(
+                    SketchRectangleCommand(
+                        entity.position,
+                        (x + entity.length / 2, y + entity.width / 2),
+                    )
+                )
+            else:
+                entities.append(SketchCircleCommand(entity.position, entity.diameter))
+        return (
+            SketchCreateCommand(sketch.name, sketch.plane.value),
+            tuple(entities),
+            SketchFinishCommand(),
+        )
 
     def _realize(
         self,

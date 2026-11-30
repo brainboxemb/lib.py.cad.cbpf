@@ -9,11 +9,13 @@ from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.commands.sketch import SketchRectangleCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translation import SolidCraftTranslator
 from forge.diagnostics import ForgeError
 from forge.ir.model import ModelIR
+from forge.ir.sketch import SketchIR
 
 
 class SolidCraftBackend(Backend):
@@ -74,6 +76,8 @@ class SolidCraftBackend(Backend):
         execution_id = str(uuid4())
         self._last_commands = ()
         try:
+            if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
+                return self._execute_sketch(model.objects[0], execution_id)
             plan = self._translator.translate(model)
             results: list[str] = []
             live: set[str] = set()
@@ -148,6 +152,38 @@ class SolidCraftBackend(Backend):
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise self._invalid("Invalid PNG response.")
         return png
+
+    def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
+        session = self._require_session()
+        create, entities, finish = self._translator.translate_sketch(sketch)
+        self._last_commands += (create,)
+        created = self._payload(session.call("execute", create.to_dict()))
+        identity = created.get("sketch")
+        if type(identity) is not int or identity < 0 or created.get("name") != sketch.name:
+            raise self._invalid("Invalid sketch identity or name.")
+        curves: set[str] = set()
+        for command in entities:
+            self._last_commands += (command,)
+            result = self._payload(session.call("execute", command.to_dict()))
+            ids = result.get("curves")
+            expected = 4 if isinstance(command, SketchRectangleCommand) else 1
+            if (
+                not isinstance(ids, list)
+                or len(ids) != expected
+                or not all(isinstance(item, str) and item for item in ids)
+                or len(set(ids)) != expected
+                or curves.intersection(ids)
+            ):
+                raise self._invalid("Invalid or reused sketch curve identities.")
+            curves.update(ids)
+        self._last_commands += (finish,)
+        finished = self._payload(session.call("execute", finish.to_dict()))
+        profiles = finished.get("profiles")
+        if finished.get("sketch") != identity or type(profiles) is not int or profiles < 0:
+            raise self._invalid("Invalid finished sketch identity or profiles.")
+        return ExecutionResult(
+            execution_id, "solidcraft", (), self._connector.simulated, (identity,)
+        )
 
     @staticmethod
     def _result_body(
