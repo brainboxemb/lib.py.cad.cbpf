@@ -6,20 +6,39 @@ from forge_dev_tools.selection import select
 
 
 def test_selection(tmp_path: Path) -> None:
-    owner = tmp_path / "step0001"
-    owner.mkdir(parents=True)
-    (owner / "pyproject.toml").touch()
+    for name in ("step0001", "step0002"):
+        owner = tmp_path / name
+        owner.mkdir()
+        (owner / "pyproject.toml").touch()
     (tmp_path / "ci.yml").write_text(
-        "schema: 1\nsteps: {step0001: [static, unit]}\n", encoding="utf-8"
+        "schema: 1\nrun_strategy: continue-on-error\n"
+        "steps: {step0001: [static, unit], step0002: [unit]}\n",
+        encoding="utf-8",
     )
     override = tmp_path / "build.yml"
     override.write_text(
-        "schema: 1\nbranch: issue/3\nsteps: [step0001]\nlayers: [unit]\n",
+        "schema: 1\nbranch: issue/3\nsteps: [step0001]\nlayers: [unit]\n"
+        "run_strategy: fail-fast\n",
         encoding="utf-8",
     )
-    assert select(tmp_path, "issue/3", True) == {"step0001": ["unit"]}
-    assert select(tmp_path, "issue/3", False) == {"step0001": ["static", "unit"]}
-    assert select(tmp_path, "dev", True) == {"step0001": ["static", "unit"]}
+    full = {"step0001": ["static", "unit"], "step0002": ["unit"]}
+    focused = select(tmp_path, "issue/3", True)
+    assert focused.steps == {"step0001": ["unit"]}
+    assert focused.strategy == "fail-fast"
+    assert focused.strategy_source == "build.yml"
+    normal = select(tmp_path, "issue/3", False)
+    assert normal.steps == full
+    assert normal.strategy == "fail-fast"
+    permanent = select(tmp_path, "dev", False)
+    assert permanent.steps == full
+    assert permanent.strategy == "continue-on-error"
+    regression = select(tmp_path, "issue/4", False, all_steps=True)
+    assert regression.steps == full
+    assert regression.strategy == "continue-on-error"
+    assert regression.mode == "all-steps"
+    explicit = select(tmp_path, "issue/3", True, strategy="continue-on-error")
+    assert explicit.strategy_source == "explicit"
+    assert explicit.strategy == "continue-on-error"
     with pytest.raises(ValueError):
         select(tmp_path, "issue/4", True)
     override.write_text(
@@ -28,3 +47,8 @@ def test_selection(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError):
         select(tmp_path, "issue/3", True)
+    with pytest.raises(ValueError):
+        select(tmp_path, "dev", False, strategy="invalid")
+    (tmp_path / "step0002/pyproject.toml").unlink()
+    with pytest.raises(ValueError, match="Step owner mismatch"):
+        select(tmp_path, "dev", False)

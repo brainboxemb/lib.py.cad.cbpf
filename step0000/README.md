@@ -21,6 +21,26 @@ schema: 1
 branch: issue/3
 steps: [step0001]
 layers: [unit]
+run_strategy: fail-fast
 ```
 
 Partial runs cannot qualify publication. Permanent branches ignore overrides.
+
+## Failure strategy and maintenance
+
+The default is continue-on-error, which retains evidence from independent
+checks after a failure. Use fail-fast to stop at the first failed required
+check. Both modes return nonzero for failed or incomplete qualification.
+
+```sh
+python -m forge_dev_tools --branch dev --run-strategy fail-fast
+python -m forge_dev_tools --branch dev --all-steps
+python -m forge_dev_tools --branch issue/3 --focus --run-strategy continue-on-error
+```
+
+All-step mode ignores build.yml. Each step runs in isolated environments on
+the same CI runner. A failed prerequisite blocks only dependent checks.
+Inspect build/<step>/manifest.json, build/<step>/logs/ and
+build/regression-summary.json (all-step mode) or build/summary.json.
+Manual GitHub Actions all-steps mode is read-only and uploads artifacts.
+Ordinary green permanent qualification alone publishes build branches.

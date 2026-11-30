@@ -7,141 +7,270 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import venv
+from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
-from forge_dev_tools.selection import select
+from forge_dev_tools.checks import Check, CheckResult, CheckRunner
+from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 
 
 def main() -> None:
-    """Run full qualification or explicitly selected exploratory checks."""
+    """Run qualification, focused work or all-step maintenance."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--branch", required=True)
-    parser.add_argument("--focus", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--focus", action="store_true")
+    mode.add_argument("--all-steps", action="store_true")
+    parser.add_argument("--run-strategy", choices=STRATEGIES)
     args = parser.parse_args()
     root = Path.cwd()
-    selected = select(root, args.branch, args.focus)
+    selection = select(
+        root,
+        args.branch,
+        args.focus,
+        all_steps=args.all_steps,
+        strategy=args.run_strategy,
+    )
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    for name, layers in selected.items():
-        run_step(root, name, layers, source, args.branch, args.focus)
+    if not run(root, selection, source, args.branch):
+        raise SystemExit(1)
+
+
+def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
+    """Run selected snapshots and report success only for complete green evidence."""
+    build = root / "build"
+    build.mkdir(exist_ok=True)
+    manifests = []
+    stopped = False
+    for name, layers in selection.steps.items():
+        manifest = run_step(root, name, layers, selection, source, branch, stopped)
+        manifests.append(manifest)
+        if manifest["result"] != "passed" and selection.strategy == "fail-fast":
+            stopped = True
+    success = bool(manifests) and all(m["result"] == "passed" for m in manifests)
+    summary = {
+        "source_sha": source,
+        "mode": selection.mode,
+        "run_strategy": selection.strategy,
+        "strategy_source": selection.strategy_source,
+        "result": "passed" if success else "failed",
+        "steps": manifests,
+    }
+    name = "regression-summary.json" if selection.mode == "all-steps" else "summary.json"
+    _write_json(build / name, summary)
+    _job_summary(summary)
+    return success
 
 
 def run_step(
-    root: Path, name: str, layers: list[str], source: str, branch: str, focus: bool
-) -> None:
-    """Build and test one independent step in isolated Python environments."""
+    root: Path,
+    name: str,
+    layers: list[str],
+    selection: RunSelection,
+    source: str,
+    branch: str,
+    stopped: bool,
+) -> dict[str, Any]:
+    """Qualify one step without importing another step's installed package."""
     step = root / name
     output = root / "build" / name
     if output.exists():
         shutil.rmtree(output)
-    tests = output / "tests"
-    tests.mkdir(parents=True)
-    status = dict.fromkeys(layers, "not_run")
-    versions = ""
+    (output / "tests").mkdir(parents=True)
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
-        try:
-            python = _environment(Path(directory) / "dev")
-            tools = str(root / "tools")
-            _run(python, "-m", "pip", "install", str(step), tools)
-            versions = subprocess.check_output(
-                [str(python), "-m", "pip", "freeze"], text=True
+        dev = Path(directory) / "dev"
+        clean = Path(directory) / "clean"
+        env = {
+            **os.environ,
+            "FORGE_CLEAN_PYTHON": _python(clean),
+            "FORGE_EVIDENCE": str(output),
+            "FORGE_STEP": str(step),
+        }
+        checks = _checks(root, step, output, layers, dev, clean, selection.strategy)
+        results = CheckRunner(selection.strategy, output / "logs", env).run(
+            checks, stopped
+        )
+        gates = {
+            layer: _status([results[c.name] for c in checks if c.layer == layer])
+            for layer in LAYERS
+        }
+        selected = [gates[layer] for layer in layers]
+        setup = [results[c.name].status for c in checks if c.layer == "setup"]
+        if stopped:
+            status = "not_run"
+        elif all(value == "passed" for value in selected + setup):
+            status = "passed"
+        else:
+            status = "failed"
+        manifest = {
+            "step": name,
+            "source_sha": source,
+            "branch": branch,
+            "exploratory": selection.mode != "qualification",
+            "run_strategy": selection.strategy,
+            "strategy_source": selection.strategy_source,
+            "result": status,
+            "gates": {layer: gates[layer] for layer in layers},
+            "layer_status": gates,
+            "checks": {key: asdict(value) for key, value in results.items()},
+            "python": sys.version.split()[0],
+            "dependencies": _dependencies(output),
+            "artifacts": sorted(
+                str(path.relative_to(output))
+                for path in output.rglob("*")
+                if path.is_file()
+            ),
+        }
+        _write_json(output / "manifest.json", manifest)
+        return manifest
+
+
+def _checks(
+    root: Path,
+    step: Path,
+    output: Path,
+    layers: list[str],
+    dev: Path,
+    clean: Path,
+    strategy: str,
+) -> list[Check]:
+    host = sys.executable
+    python = _python(dev)
+    tests = output / "tests"
+    checks: list[Check] = []
+    stop = ("-x",) if strategy == "fail-fast" else ()
+    if "static" in layers:
+        paths = (str(step / "src"), str(step / "tests"), str(step / "examples"))
+        paths += (str(root / "tools/src"), str(root / "tools/tests"))
+        checks.extend(
+            [
+                Check("lint", "static", (host, "-m", "ruff", "check", *paths)),
+                Check("format", "static", (host, "-m", "ruff", "format", "--diff", *paths)),
+            ]
+        )
+    if set(layers) & {"static", "unit", "integration"}:
+        checks.extend(
+            [
+                Check("dev_env", "setup", (host, "-m", "venv", str(dev))),
+                Check(
+                    "dev_install",
+                    "setup",
+                    (python, "-m", "pip", "install", str(step), str(root / "tools")),
+                    ("dev_env",),
+                ),
+                Check("versions", "setup", (python, "-m", "pip", "freeze"), ("dev_install",)),
+            ]
+        )
+    if "static" in layers:
+        checks.extend(
+            [
+                Check(
+                    "types",
+                    "static",
+                    (python, "-m", "mypy", str(step / "src"), str(root / "tools/src")),
+                    ("dev_install",),
+                ),
+                Check(
+                    "architecture",
+                    "static",
+                    (
+                        host, "-m", "pytest", *stop, str(step / "tests/static"),
+                        str(root / "tools/tests"), f"--junitxml={tests / 'static.xml'}",
+                    ),
+                ),
+            ]
+        )
+    if "unit" in layers:
+        checks.append(
+            Check(
+                "unit", "unit",
+                (
+                    python, "-m", "pytest", *stop, str(step / "tests/unit"),
+                    "--cov=forge", f"--cov-report=xml:{tests / 'coverage.xml'}",
+                    f"--junitxml={tests / 'unit.xml'}",
+                ),
+                ("dev_install",),
             )
-            clean = _environment(Path(directory) / "clean")
-            _run(clean, "-m", "pip", "install", str(step))
-            env = {
-                **os.environ,
-                "FORGE_CLEAN_PYTHON": str(clean),
-                "FORGE_EVIDENCE": str(output),
-                "FORGE_STEP": str(step),
-            }
-            for layer in layers:
-                status[layer] = "failed"
-                if layer == "static":
-                    paths = [
-                        str(step),
-                        str(root / "tools/src"),
-                        str(root / "tools/tests"),
-                    ]
-                    _run(python, "-m", "ruff", "check", *paths)
-                    _run(python, "-m", "ruff", "format", "--diff", *paths)
-                    _run(
-                        python,
-                        "-m",
-                        "mypy",
-                        str(step / "src"),
-                        str(root / "tools/src"),
-                    )
-                    _run(
-                        python,
-                        "-m",
-                        "pytest",
-                        str(step / "tests/static"),
-                        str(root / "tools/tests"),
-                        f"--junitxml={tests / 'static.xml'}",
-                        env=env,
-                    )
-                elif layer == "unit":
-                    _run(
-                        python,
-                        "-m",
-                        "pytest",
-                        str(step / "tests/unit"),
-                        "--cov=forge",
-                        f"--cov-report=xml:{tests / 'coverage.xml'}",
-                        f"--junitxml={tests / 'unit.xml'}",
-                        env=env,
-                    )
-                elif layer == "integration":
-                    _run(
-                        python,
-                        "-m",
-                        "pytest",
+        )
+    if "integration" in layers:
+        checks.extend(
+            [
+                Check("clean_env", "setup", (host, "-m", "venv", str(clean))),
+                Check(
+                    "clean_install", "setup",
+                    (_python(clean), "-m", "pip", "install", str(step)),
+                    ("clean_env",),
+                ),
+                Check(
+                    "integration", "integration",
+                    (
+                        python, "-m", "pytest", *stop,
                         str(step / "tests/integration/test_example.py"),
                         f"--junitxml={tests / 'integration.xml'}",
-                        env=env,
-                    )
-                elif layer == "docs":
-                    _run(
-                        python,
-                        "-m",
-                        "forge_dev_tools.docs_cli",
-                        str(step),
-                        str(output / "docs"),
-                        env=env,
-                    )
-                    _run(
-                        python,
-                        "-m",
-                        "pytest",
+                    ),
+                    ("dev_install", "clean_install"),
+                ),
+            ]
+        )
+    if "docs" in layers:
+        checks.extend(
+            [
+                Check(
+                    "api_generate", "docs",
+                    (host, "-m", "forge_dev_tools.docs_cli", str(step), str(output / "docs")),
+                ),
+                Check(
+                    "api_validate", "docs",
+                    (
+                        host, "-m", "pytest", *stop,
                         str(step / "tests/integration/test_docs.py"),
                         f"--junitxml={tests / 'docs.xml'}",
-                        env=env,
-                    )
-                status[layer] = "passed"
-        finally:
-            manifest = {
-                "step": name,
-                "source_sha": source,
-                "branch": branch,
-                "exploratory": focus,
-                "gates": status,
-                "python": sys.version.split()[0],
-                "dependencies": versions.splitlines(),
-                "artifacts": sorted(
-                    str(path.relative_to(output))
-                    for path in output.rglob("*")
-                    if path.is_file()
+                    ),
+                    ("api_generate",),
                 ),
-            }
-            (output / "manifest.json").write_text(
-                json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
-            )
+            ]
+        )
+    return checks
 
 
-def _environment(path: Path) -> Path:
-    venv.EnvBuilder(with_pip=True).create(path)
-    return path / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+def _status(results: list[CheckResult]) -> str:
+    if not results:
+        return "not_applicable"
+    for status in ("failed", "blocked", "not_run"):
+        if any(result.status == status for result in results):
+            return status
+    return "passed"
 
 
-def _run(python: Path, *args: str, env: dict[str, str] | None = None) -> None:
-    subprocess.run([str(python), *args], check=True, env=env)
+def _python(path: Path) -> str:
+    return str(path / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+
+
+def _dependencies(output: Path) -> list[str]:
+    path = output / "logs/versions.log"
+    if not path.is_file():
+        return []
+    return path.read_text(encoding="utf-8", errors="replace").splitlines()[1:]
+
+
+def _write_json(path: Path, value: dict[str, Any]) -> None:
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+def _job_summary(summary: dict[str, Any]) -> None:
+    lines = [
+        f"## Forge {summary['mode']}: {summary['result']}",
+        f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
+        "",
+        "| Step | Static | Unit | Integration | Docs | Result |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for step in summary["steps"]:
+        values = [step["step"], *step["layer_status"].values(), step["result"]]
+        lines.append("| " + " | ".join(values) + " |")
+    text = "\n".join(lines) + "\n"
+    print(text)
+    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(path).open("a", encoding="utf-8") as stream:
+            stream.write(text)
