@@ -157,7 +157,7 @@ def _checks(
                 ),
             ]
         )
-    if set(layers) & {"static", "unit", "integration"}:
+    if set(layers) & {"static", "unit", "integration", "backend"}:
         checks.extend(
             [
                 Check("dev_env", "setup", (host, "-m", "venv", str(dev))),
@@ -242,6 +242,29 @@ def _checks(
                 ),
             ]
         )
+    if "backend" in layers:
+        checks.extend(
+            [
+                Check(
+                    "runtime_health",
+                    "setup",
+                    (host, "-m", "forge_dev_tools.runtime", str(step), str(output)),
+                ),
+                Check(
+                    "backend",
+                    "backend",
+                    (
+                        python,
+                        "-m",
+                        "pytest",
+                        *stop,
+                        str(step / "tests/backend"),
+                        f"--junitxml={tests / 'backend.xml'}",
+                    ),
+                    ("dev_install", "runtime_health"),
+                ),
+            ]
+        )
     if "docs" in layers:
         checks.extend(
             [
@@ -303,11 +326,15 @@ def _job_summary(summary: dict[str, Any]) -> None:
         f"## Forge {summary['mode']}: {summary['result']}",
         f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
         "",
-        "| Step | Static | Unit | Integration | Docs | Result |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| Step | Static | Unit | Integration | Docs | Backend | Result |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for step in summary["steps"]:
-        values = [step["step"], *step["layer_status"].values(), step["result"]]
+        values = [
+            step["step"],
+            *(step["layer_status"].get(layer, "not_applicable") for layer in LAYERS),
+            step["result"],
+        ]
         lines.append("| " + " | ".join(values) + " |")
     text = "\n".join(lines) + "\n"
     print(text)

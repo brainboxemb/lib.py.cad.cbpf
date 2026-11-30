@@ -1,7 +1,7 @@
 # Change 0006 — Step0002: first real backend
 
-Status: proposed for maintainer review. Issue #12. S1 code and evidence
-are on main and dev; source/evidence review remains the phase gate.
+Status: implementation approved in maintainer chat on 2026-11-30 after
+S1 naming correction. Issue #12. Qualification pending.
 
 ## Goal
 
@@ -29,7 +29,7 @@ step0002/
   pyproject.toml
   runtime.yml
   src/forge/
-    engine.py
+    forge.py
     frontend/
     ir/
     backend/
@@ -42,7 +42,7 @@ step0002/
   tests/backend/
 ~~~
 
-The ForgeEngine.load_model(path) -> ModelIR contract is unchanged. Add
+The Forge.load_model(path) -> ModelIR contract is unchanged. Add
 a separate execution entry point that accepts a ModelIR and a backend
 object, and returns a typed execution result. The backend is injected;
 loading remains usable without backend installation. A single concrete
@@ -133,3 +133,21 @@ Open decisions: exact immutable runtime release and digest, supported
 transport and query contract, execution result shape, CLI syntax and
 numeric tolerances. No backend code or runtime dependency is authorized
 until this change is accepted.
+
+## Concrete implementation decision
+
+The S1 naming correction is integrated and qualified on dev. Use the existing
+qualified runtime v0.3.8 / SolidCraft 0.50.0 as initial baseline: the runtime
+owner main now declares v0.3.9 / 0.52.0 but v0.3.9 is not yet a resolvable tag.
+v0.3.8 resolves to f17443bd0e38745ec4f0b5106439270749b00469; the production
+Forge reference capture identifies this image and CLI version. Actual image
+pull, digest and CLI version remain required evidence.
+
+Upstream v0.50.0 docs/mcp.md documents persistent headless stdio JSON-RPC:
+initialize, tools/call, execute, measure(summary=true), save and screenshot.
+Use the native SolidCraft process directly as a stateful backend transport,
+not a Forge MCP server or extra proxy. The registered solid.box supports
+corner placement; use [-length/2,-width/2,0]. Query actual measured geometry
+after creation in the same process, using the returned created body identity.
+Keep the wire protocol inside backend/solidcraft/. The public model script
+is unchanged. Verify with a real runtime before acceptance.
