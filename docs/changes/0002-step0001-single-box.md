@@ -1,6 +1,6 @@
 # Change 0002 — Step 0000 / step 0001: one backend-free box
 
-Status: proposed for explicit maintainer approval. Issue #3. This document proposes code, not implemented behavior.
+Status: implementation authorized by maintainer in chat on 2026-11-30. Issue #3. Qualification and final review remain open.
 
 ## Goal and scope
 
@@ -111,7 +111,7 @@ REQ-001–005: pure public modeling/IR and script-based evidence. REQ-018/021/02
 
 ## Acceptance checklist
 
-- [ ] Review and accept this change before coding.
+- [x] Review and accept this change before coding.
 - [ ] Readable complete source with actual module/class/line overview and dependency diagram.
 - [ ] Fresh install and executable single-box example with no backend.
 - [ ] All required static/unit/integration/documentation gates green locally and in PR CI.
