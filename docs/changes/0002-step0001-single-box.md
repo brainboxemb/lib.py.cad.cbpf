@@ -126,3 +126,56 @@ Open decisions: exact tool pins and implementation details after approval; first
 S1 must accept a user-owned model.py. Introduce a separate installable Forge Engine package for loading only. It executes a trusted Python file, retrieves its explicitly named model (a Box), and returns typed IR in memory. The CLI prints inspection JSON; JSON is not the engine communication protocol. No backend, session, orchestrator or compiler is required. The library remains independently installable. Missing or unsupported model results fail explicitly. This is Python execution, not a sandbox or static parser. The integration test calls the engine CLI rather than implementing model loading in test code.
 
 This supersedes earlier S1 statements excluding the engine: S1 adds only the loader; S2 adds active backend execution. REQ-001/003/021 include the engine entry point; REQ-006–008 remain S2. The public modeling API remains unchanged.
+
+## Proposed layout revision — one Forge package (2026-11-30)
+
+Status: proposed for maintainer review; this supersedes the earlier source
+layout and separate engine distribution if accepted. The owner boundaries
+remain, but do not require separate Python installations. Each step has one
+pyproject.toml and one src/forge package. Forge is the overall system, not a
+second package alongside its own frontend and IR.
+
+~~~text
+step0001/
+  pyproject.toml
+  src/forge/
+    __init__.py
+    __main__.py
+    loader.py
+    frontend/
+      __init__.py
+      box.py
+    ir/
+      __init__.py
+      box.py
+    backend/
+      __init__.py
+  examples/
+    model.py
+  tests/
+    static/
+    unit/
+    integration/
+~~~
+
+The backend namespace is deliberately empty in S1. In S2, add
+backend/solidcraft/ with its own implementation and setup documentation.
+Future backend types each receive their own subpackage. Do not introduce a
+backend registry, base class or runtime adapter before it has a concrete use.
+Add orchestrator.py at package level when active execution needs coordination.
+
+Public modeling import remains from forge import Box. The public CLI becomes
+python -m forge path/to/model.py. loader.load_model is the small model-file
+entry point; it executes trusted Python and returns typed IR. The frontend
+depends on IR, not on the loader, orchestrator or backend. IR has no internal
+Forge dependencies. Backend-specific dependencies must remain optional and
+are not imported by the frontend or top-level modeling API. Separate source
+ownership is enforced by import-direction tests, not by distributing the
+engine and modeling API as separate packages.
+
+Impact: simplify step installation, CI source discovery, documentation
+extraction, and integration tests. Replace separate library/engine install
+test with a backend-free install and proof that importing the modeling API
+does not load execution/backend modules. Retain the actual model.py CLI test.
+Keep one standalone distribution per step. No behavior changes to Box or IR
+are needed for this layout revision.
