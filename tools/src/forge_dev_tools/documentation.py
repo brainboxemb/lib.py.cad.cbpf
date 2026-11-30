@@ -7,6 +7,8 @@ from typing import Any
 import griffe
 import yaml
 
+from forge_dev_tools.modeling_api import generate_modeling
+
 
 def generate(step: Path, output: Path) -> None:
     """Extract explicit public symbols and link their concepts and examples."""
@@ -148,6 +150,8 @@ def generate(step: Path, output: Path) -> None:
     )
     (output / "reference.md").write_text("\n".join(reference), encoding="utf-8")
     (output / "concepts.md").write_text("\n".join(overview), encoding="utf-8")
+    if (step / "api/modeling").is_dir():
+        generate_modeling(step, output, package, inventory)
 
 
 def _signature(member: Any) -> str:

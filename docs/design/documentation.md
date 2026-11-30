@@ -1,12 +1,12 @@
 # API documentation and discovery design
 
-Status: accepted direction; first implementation/selection at S1.
+Status: change 0015 supersedes the original source-only modeling reference direction.
 
-Use Google-style docstrings, typed signatures and explicit public exports. Public API documentation describes semantics, units, defaults, errors, side effects and examples when relevant. Public method signatures are extracted rather than transcribed. Group symbols by meaningful CAD concepts, initially Primitives.
+The normative modeling API lives in each snapshot's api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract.
 
 ## Tool selection
 
-[Griffe](https://mkdocstrings.github.io/griffe/) is the first candidate for source-based API extraction and JSON serialization. Test source-only mode with runtime dependencies absent. [Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html), [Napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) and autosummary are an alternative; conventional autodoc imports modules, which is a consideration for backend-free generation.
+[Griffe](https://mkdocstrings.github.io/griffe/) is used for source-based implementation validation and developer reference extraction. Test source-only mode with runtime dependencies absent. [Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html), [Napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) and autosummary are an alternative; conventional autodoc imports modules, which is a consideration for backend-free generation.
 
 Do not pick a second website system solely to extract API data. Render Markdown for later Hugo/Hextra presentation, following shared site conventions. Generated output belongs in build evidence, not manually edited source.
 
@@ -14,9 +14,9 @@ Do not pick a second website system solely to extract API data. Render Markdown 
 
 | Data | Authoritative source |
 | --- | --- |
-| Public names, signatures, types, descriptions | Python exports, definitions, docstrings |
-| Concept membership | Minimal explicit metadata near owning API, or module grouping if sufficient |
-| Example source | Executable integration example |
+| Public modeling names, signatures, types, descriptions | Hierarchical API contract |
+| Concept membership | Category hierarchy in API contract |
+| Example source | Inline contract code or referenced executable example |
 | IR operation | Actual generated IR evidence |
 | Backend execution | Actual instrumented request/result from backend test |
 | Supported backend/step | Observed capability with provenance; distinguish not tested, not supported, failed and verified |
