@@ -1,6 +1,6 @@
 # Testing, CI and evidence design
 
-Status: proposed. Select concrete tools/configuration during S0/S1, after review.
+Status: accepted direction. Select concrete tools/configuration during S0/S1, after review.
 
 | Layer | Scope | Runtime |
 | --- | --- | --- |

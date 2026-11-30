@@ -1,6 +1,6 @@
 # Design impact analysis
 
-Status: proposed. This records present constraints and deferred decisions. It does not duplicate the requirement list.
+Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.
 
 | Requirements | Impact now | Risk / future trigger | Deferred design |
 | --- | --- | --- | --- |

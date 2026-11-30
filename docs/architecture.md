@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed. The architecture establishes ownership boundaries, not a prescribed set of classes.
+Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
 
 ## System context
 

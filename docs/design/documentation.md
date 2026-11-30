@@ -1,6 +1,6 @@
 # API documentation and discovery design
 
-Status: proposed; first implementation/selection at S1.
+Status: accepted direction; first implementation/selection at S1.
 
 Use Google-style docstrings, typed signatures and explicit public exports. Public API documentation describes semantics, units, defaults, errors, side effects and examples when relevant. Public method signatures are extracted rather than transcribed. Group symbols by meaningful CAD concepts, initially Primitives.
 
