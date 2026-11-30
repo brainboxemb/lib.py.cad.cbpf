@@ -32,26 +32,25 @@ jobs:
           name: pages-preview
           path: build/site/public/
 
-  deploy:
+  publish:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
       - uses: ./.github/actions/render-pages
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: build/site/public
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish generated gh-pages branch
+        env:
+          PYTHONPATH: tools/src
+        run: python -m forge_dev_tools.pages.publish --repo . --site build/site/public
+      - name: Request Pages hosting refresh if enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
+            echo "::warning::Hosting refresh unavailable. The gh-pages branch is published; enable branch-based Pages or check Pages permissions."
+          fi

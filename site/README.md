@@ -16,7 +16,12 @@ The stable landing is /; development is /dev/. Raw evidence links target
 the exact build commit, and source examples target the qualified commit.
 If a build branch is absent, the page says so.
 
-Pages workflow is independent of CI. Configure repository Settings → Pages
-→ Build and deployment → Source = GitHub Actions. After pages.yml is on
-main, use Actions → Pages → Run workflow (main) to rebuild/deploy. CI sends
-a dispatch after durable publication but does not wait for deployment.
+Pages workflow is independent of CI. It publishes the generated site to
+`gh-pages`, including `.nojekyll`, even before hosting is enabled. Configure
+Settings → Pages → Build and deployment → Source = Deploy from a branch,
+branch = gh-pages, folder = /(root). After pages.yml is on main, use
+Actions → Pages → Run workflow (main) to rebuild the branch. CI sends a
+dispatch after durable publication but does not wait for Pages. A separate
+REST build request refreshes hosting when enabled, because GITHUB_TOKEN
+branch pushes do not automatically trigger Pages. The branch remains
+available if that hosting request is rejected.

@@ -12,14 +12,18 @@ build revision. Missing and stale evidence must be explicitly labelled.
 The source shown with a result is read at the qualified source commit.
 No model execution, CAD backend or qualification commands in Pages.
 
-A separate pages.yml workflow renders both lanes on one runner and deploys
-through GitHub Pages Actions. PR validation is read-only and uploads a
+A separate pages.yml workflow renders both lanes on one runner and publishes
+the generated gh-pages branch, including .nojekyll. PR validation is read-only and uploads a
 rendered candidate; production deployment is manual dispatch on main.
 The permanent CI job dispatches Pages after successful publication, using
 actions:write on that job only. It never waits for Pages. A failed dispatch
 is a warning with manual recovery. A docs-only Pages rebuild can be manually
-dispatched without running CAD CI. The repository must enable GitHub
-Actions as the Pages source; access to that setting is not assumed.
+dispatched without running CAD CI. The maintainer explicitly requests a gh-pages branch before enabling hosting.
+Publish the branch independently of Pages settings, then request a Pages
+hosting refresh through the REST API when enabled. A GITHUB_TOKEN push alone
+does not trigger branch-based Pages. Hosting refresh failure is a warning,
+not a failure to publish the generated branch. The maintainer selects
+Deploy from a branch, gh-pages, /(root).
 
 Source Markdown is maintained in docs/; site/ owns the theme/config;
 tools/src/forge_dev_tools/pages/ owns evidence presentation. Generated
