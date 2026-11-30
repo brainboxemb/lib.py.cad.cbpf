@@ -20,9 +20,10 @@ def generate(step: Path, output: Path) -> None:
         docstring_parser=griffe.Parser.google,
     )
     concept_source = (step / "api-concepts.yml").read_text(encoding="utf-8")
-    concepts = yaml.safe_load(concept_source)["symbols"]
+    config = yaml.safe_load(concept_source)
+    concepts = config["symbols"]
     symbols = {f"forge.{name}" for name in package.exports or []}
-    for module in ("ir", "forge"):
+    for module in ("ir", "forge", *config.get("modules", [])):
         symbols.update(
             f"forge.{module}.{name}" for name in package[module].exports or []
         )
@@ -89,6 +90,12 @@ def generate(step: Path, output: Path) -> None:
                     and verified.get("execution_id") == trace["execution_id"]
                 ):
                     entry["backend_execution"] = "observed"
+        if "stub_evidence" in concept:
+            entry["stub_evidence"] = concept["stub_evidence"]
+            entry["stub_execution"] = "not verified"
+            stub = output / entry["stub_evidence"]
+            if stub.is_file() and _valid_stub_evidence(stub):
+                entry["stub_execution"] = "simulated"
         inventory.append(entry)
         reference.extend([f"## {name}", "", entry["description"], ""])
         for member in entry["members"]:
@@ -118,6 +125,10 @@ def generate(step: Path, output: Path) -> None:
                     "",
                 ]
             )
+        if "stub_execution" in entry:
+            overview.extend([f"Stub execution: {entry['stub_execution']}.", ""])
+            if entry["stub_execution"] == "simulated":
+                overview.extend([f"[Simulated trace]({entry['stub_evidence']})", ""])
         if entry["backend_execution"] == "observed":
             overview.extend(
                 [
@@ -143,3 +154,22 @@ def _signature(member: Any) -> str:
     ]
     signature = f"{member.name}({', '.join(parameters)})"
     return f"{signature} -> {member.returns}" if member.returns else signature
+
+
+def _valid_stub_evidence(path: Path) -> bool:
+    evidence = json.loads(path.read_text(encoding="utf-8"))
+    identity = evidence.get("execution_id")
+    return bool(
+        evidence.get("backend") == "stub"
+        and evidence.get("status") == "passed"
+        and evidence.get("simulated") is True
+        and isinstance(identity, str)
+        and identity
+        and any(
+            item.get("operation") == "execute"
+            and item.get("simulated") is True
+            and item.get("result", {}).get("execution_id") == identity
+            and item.get("result", {}).get("backend") == "stub"
+            for item in evidence.get("trace", [])
+        )
+    )

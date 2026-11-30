@@ -13,18 +13,38 @@ python -m forge_dev_tools --branch dev
 ```
 
 The runner creates isolated temporary environments for each selected step and
-writes results to build/. The default run is full qualification. For local
-exploration only, pass --focus and use the optional build.yml contract:
+writes results to build/. The default run is full qualification. For focused
+local or draft-PR development, use the branch-local build.yml contract:
 
 ```yaml
 schema: 1
-branch: issue/3
-steps: [step0001]
-layers: [unit]
+branch: issue/17
+steps: [step0003]
+layers: [unit, integration]
 run_strategy: fail-fast
 ```
 
-Partial runs cannot qualify publication. Permanent branches ignore overrides.
+A draft PR automatically uses build.yml if present. A ready-for-review PR
+always runs full qualification (including all frozen snapshots). Remove
+build.yml before integration. Focused runs are exploratory and their artifacts
+are available in Actions, not promoted to the shared qualified PR preview.
+Permanent qualification ignores branch-local selection.
+
+From the repository root, explicit selection needs no build.yml edit:
+
+```sh
+python -m forge_dev_tools --step step0003
+python -m forge_dev_tools --step step0003 --layer unit
+python -m forge_dev_tools --step step0003 --layer integration
+python -m forge_dev_tools --step step0003 --layer unit --layer integration
+python -m forge_dev_tools --focus
+```
+
+The current Git branch is inferred unless --branch is supplied (required
+in a detached checkout). Explicit selection overrides branch focus. A layer
+must be applicable to every selected step; no layer means all configured
+layers for that step. Manual Actions runs use mode focused and optional
+step/layer inputs. A focused run is read-only on every branch.
 
 ## Failure strategy and maintenance
 

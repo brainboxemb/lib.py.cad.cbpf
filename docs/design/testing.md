@@ -60,3 +60,17 @@ candidate code. It replaces only build/pr, including failed evidence or
 status-only unclaimed/conflict/waiting state. Pages renders /pr/ and
 records the PR, head, merge revision, run and conclusion. Main/dev retain
 their existing success-only publication. No separate CAD run for Pages.
+
+
+## Focused development (#22)
+
+Draft PRs use the validated branch-local build.yml if present; ready-for-review
+PRs use all configured steps and layers. The transition to ready triggers a
+new full qualification. Remove the branch-local file before integration.
+The local runner also accepts explicit repeated --step and --layer selection;
+manual Actions offers focused mode with optional step and layer. Explicit
+selection is always exploratory, including on main/dev. A missing focus
+selection is rejected, and an invalid build.yml never silently falls back.
+Focused results stay in Actions; the trusted shared PR publisher continues
+to require full qualification. No native runtime is started unless the
+backend layer is selected. Full acceptance remains mandatory.

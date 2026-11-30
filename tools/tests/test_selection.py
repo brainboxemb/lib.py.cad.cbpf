@@ -52,3 +52,53 @@ def test_selection(tmp_path: Path) -> None:
     (tmp_path / "step0002/pyproject.toml").unlink()
     with pytest.raises(ValueError, match="Step owner mismatch"):
         select(tmp_path, "dev", False)
+
+
+def test_explicit_and_missing_focus(tmp_path: Path) -> None:
+    for name in ("step0001", "step0003"):
+        owner = tmp_path / name
+        owner.mkdir()
+        (owner / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nsteps: {step0001: [unit, integration], "
+        "step0003: [static, unit, integration, docs, backend]}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="requires"):
+        select(tmp_path, "issue/17", True)
+    full_step = select(tmp_path, "issue/17", False, selected_steps=["step0003"])
+    assert full_step.mode == "focused"
+    assert full_step.steps == {
+        "step0003": ["static", "unit", "integration", "docs", "backend"]
+    }
+    (tmp_path / "build.yml").write_text(
+        "schema: 1\nbranch: issue/17\nsteps: [step0003]\nlayers: [backend]\n",
+        encoding="utf-8",
+    )
+    direct = select(
+        tmp_path,
+        "issue/17",
+        False,
+        selected_steps=["step0003"],
+        selected_layers=["unit", "integration"],
+    )
+    assert direct.steps == {"step0003": ["unit", "integration"]}
+    assert direct.mode == "focused"
+    manual = select(
+        tmp_path, "dev", False, selected_steps=["step0003"], selected_layers=["unit"]
+    )
+    assert manual.steps == {"step0003": ["unit"]}
+    assert manual.mode == "focused"
+    assert "step0001" in select(tmp_path, "dev", False).steps
+    with pytest.raises(ValueError):
+        select(tmp_path, "dev", False, selected_steps=["unknown"])
+    with pytest.raises(ValueError):
+        select(
+            tmp_path,
+            "dev",
+            False,
+            selected_steps=["step0001"],
+            selected_layers=["backend"],
+        )
+    with pytest.raises(ValueError):
+        select(tmp_path, "dev", False, all_steps=True, selected_steps=["step0003"])
