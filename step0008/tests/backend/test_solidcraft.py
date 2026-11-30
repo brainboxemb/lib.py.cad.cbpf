@@ -43,6 +43,14 @@ STEP = Path(__file__).resolve().parents[2]
             4,
         ),
         (
+            "absolute_composite",
+            "absolute_composite/model.py",
+            8200,
+            (-3, -15, 20),
+            (27, 15, 38),
+            4,
+        ),
+        (
             "move_cut_move",
             "move_cut_move/model.py",
             24500,
@@ -353,6 +361,12 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         "anchored_cylinder": ["CylinderCommand"],
         "absolute_sphere": ["SphereCommand"],
         "moved_join": ["BoxCommand", "BoxCommand", "BoxCommand", "MoveCommand"],
+        "absolute_composite": [
+            "BoxCommand",
+            "BoxCommand",
+            "BoxCommand",
+            "MoveCommand",
+        ],
         "move_cut_move": [
             "BoxCommand",
             "BoxCommand",
@@ -393,6 +407,15 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
                 "command": "solid.move",
                 "params": {"bodies": params[2]["targets"], "translate": [2, 0, 0]},
             }
+    if case == "absolute_composite":
+        assert [item["params"]["length"] for item in sent[:3]] == [20, 10, 30]
+        assert sent[3] == {
+            "command": "solid.move",
+            "params": {
+                "bodies": sent[2]["params"]["targets"],
+                "translate": [12, 0, 22.5],
+            },
+        }
     if case == "move_cut_move":
         assert [item["command"] for item in sent] == [
             "solid.box",

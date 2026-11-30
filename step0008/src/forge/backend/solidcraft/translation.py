@@ -17,7 +17,6 @@ from forge.ir.model import ModelIR
 from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
 from forge.ir.sphere import SphereIR
 
-
 NativeCommand = (
     BoxCommand | CylinderCommand | SphereCommand | CombineCommand | MoveCommand
 )
