@@ -26,6 +26,13 @@ def generate(step: Path, output: Path) -> None:
     concept_source = (step / "api-concepts.yml").read_text(encoding="utf-8")
     config = yaml.safe_load(concept_source)
     concepts = config["symbols"]
+    bindings_path = step / "api-bindings.yml"
+    bindings = (
+        yaml.safe_load(bindings_path.read_text(encoding="utf-8"))
+        if bindings_path.is_file()
+        else {}
+    )
+    explicit_enums = bindings.get("explicit_enum_values", False)
     for symbol, concept in load_geometry_contract(step).items():
         if symbol in concepts:
             raise ValueError(f"Duplicate geometry concept: {symbol}")
@@ -91,13 +98,17 @@ def generate(step: Path, output: Path) -> None:
             if entry["value_type"] == "enum":
                 if not any(str(base).split(".")[-1] == "Enum" for base in obj.bases):
                     raise ValueError(f"Expected an Enum: {name}")
-                entry["values"] = [
-                    {"name": key, "value": str(value.value)}
-                    for key, value in obj.members.items()
-                    if not key.startswith("_")
-                    and value.is_attribute
-                    and value.value is not None
-                ]
+                if explicit_enums or "values" in concept:
+                    entry["values"] = _enum_values(obj, concept)
+                    entry["description"] = concept["description"]
+                else:
+                    entry["values"] = [
+                        {"name": key, "value": str(value.value)}
+                        for key, value in obj.members.items()
+                        if not key.startswith("_")
+                        and value.is_attribute
+                        and value.value is not None
+                    ]
             elif entry["value_type"] == "dataclass":
                 if not fields or not any(
                     "dataclass" in str(item.value) for item in obj.decorators
@@ -189,3 +200,33 @@ def _signature(member: Any) -> str:
     ]
     signature = f"{member.name}({', '.join(parameters)})"
     return f"{signature} -> {member.returns}" if member.returns else signature
+
+
+def _enum_values(obj: Any, concept: dict[str, Any]) -> list[dict[str, Any]]:
+    """Check declared enum members and aliases against source without importing it."""
+    declared = concept.get("values")
+    if not isinstance(declared, list) or not concept.get("description"):
+        raise ValueError(f"Missing explicit enum contract: {obj.name}")
+    observed: dict[str, tuple[Any, str | None]] = {}
+    for key, member in obj.members.items():
+        if key.startswith("_") or not member.is_attribute or member.value is None:
+            continue
+        expression = str(member.value)
+        alias = expression if expression in observed else None
+        value = observed[alias][0] if alias else ast.literal_eval(expression)
+        observed[key] = (value, alias)
+    names = [entry["name"] for entry in declared]
+    if len(names) != len(set(names)) or set(names) != set(observed):
+        raise ValueError(f"Enum members differ from source: {obj.name}")
+    for entry in declared:
+        expected = observed[entry["name"]]
+        if (
+            (entry["value"], entry.get("alias_of")) != expected
+            or type(entry["value"]) is not type(expected[0])
+            or not isinstance(entry.get("description"), str)
+            or not entry["description"].strip()
+        ):
+            raise ValueError(
+                f"Enum member differs from source: {obj.name}.{entry['name']}"
+            )
+    return declared

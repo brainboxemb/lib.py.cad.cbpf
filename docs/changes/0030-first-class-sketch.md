@@ -171,3 +171,11 @@ not the proposed independent 2D Boolean-to-Extrude public contract.
 SolidCraft sketch.cut is clipboard deletion and sketch.intersect creates
 section curves, not planar Boolean operators. Native profile selection
 must be qualified separately with authored/observed curve identities.
+
+## Explicit enum contracts
+
+S11 declares every enum member, scalar value and semantic description in
+geometry YAML. Aliases explicitly name their canonical member. Source-only
+validation checks member coverage and values; generated machine-readable
+contracts and reference pages retain the descriptions. Historic steps use
+their previous extraction behavior; new steps inherit explicit contracts.
