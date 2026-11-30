@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from forge.geometry import Anchor
-from forge.ir.shape import BooleanIR, ShapeIR
+from forge.diagnostics import ForgeError
+from forge.ir.shape import AttachmentIR, BooleanIR, Reference, ShapeIR
 
 __all__ = ["Shape"]
 
@@ -76,6 +77,66 @@ class Shape:
             ForgeError: Invalid coordinates or an explicit composite anchor.
         """
         return Shape(self._intent.positioned(x, y, z, anchor))
+
+    def attach(self, target: Reference, child: Reference) -> Shape:
+        """Mate two object-owned datums, returning a new positioned child.
+
+        Args:
+            target: Reference on the target primitive.
+            child: Reference on this exact immutable shape.
+
+        Returns:
+            A new shape with coincident points and opposed outward normals.
+
+        Raises:
+            ForgeError: Invalid ownership or unsupported attachment.
+        """
+        if not isinstance(child, Reference) or child.owner is not self._intent:
+            raise ForgeError(
+                "INVALID_REFERENCE", "Child reference must belong to this shape.",
+                "model_definition",
+            )
+        return Shape(ShapeIR(AttachmentIR(target, child)))
+
+    @property
+    def origin(self) -> Reference:
+        """The authored local origin."""
+        return Reference(self._intent, "origin")
+
+    @property
+    def center(self) -> Reference:
+        """The primitive's local center."""
+        return Reference(self._intent, "center")
+
+    @property
+    def top(self) -> Reference:
+        """The local +Z datum."""
+        return Reference(self._intent, "top")
+
+    @property
+    def bottom(self) -> Reference:
+        """The local -Z datum."""
+        return Reference(self._intent, "bottom")
+
+    @property
+    def left(self) -> Reference:
+        """The local -X datum."""
+        return Reference(self._intent, "left")
+
+    @property
+    def right(self) -> Reference:
+        """The local +X datum."""
+        return Reference(self._intent, "right")
+
+    @property
+    def front(self) -> Reference:
+        """The local -Y datum."""
+        return Reference(self._intent, "front")
+
+    @property
+    def back(self) -> Reference:
+        """The local +Y datum."""
+        return Reference(self._intent, "back")
 
     def to_ir(self) -> ShapeIR:
         """Return the immutable intent; no second tree is built."""
