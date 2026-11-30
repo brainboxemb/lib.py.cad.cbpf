@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Requirements – Forge DEV</title>
   <meta name="description" content="Requirements and phases Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in design-impact.md.
-ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API works without backend S1 Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. REQ-002 Backend-neutral IR S1 Assert typed representation of box dimensions; no engine/backend imports. REQ-003 Inspectable IR S1 Produce deterministic JSON evidence of the example; serialization is not required for execution. REQ-004 Layered verification S1 Static, unit and script integration gates run independently. REQ-005 Generated API reference S1 Generate Markdown reference with public signature, types and docstring from source. REQ-006 Active backend communication S2 Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. REQ-007 Independent backend setup S2 Document pinned runtime, installation, health check and separate runtime test invocation. REQ-008 API-to-execution traceability S2 Link example API call, IR operation and observed backend action/result through an execution ID. REQ-009 Multiple independent objects S3 Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. REQ-010 Transformations S4&#43; Verify intended coordinate transform and actual geometry. REQ-011 Boolean operations S4&#43; Verify union/difference semantics and resulting geometry. REQ-012 Geometric queries and references Later Query actual backend topology and resolve a reference or report ambiguity. REQ-013 Parametric modeling Later Change a parameter and verify dependent geometry. REQ-014 Feature history Later Preserve ordered model intent and distinguish feature identity from backend handles. REQ-015 Multiple backends Later Same supported public example executes on two backends; capability gaps explicit. REQ-016 Assemblies Later Distinguish reusable definitions, occurrences and placement. REQ-017 Configurations Later Verify selected configuration changes behavior with explicit defaults. REQ-018 Machine-readable API discovery S1 Export version/step-specific public API inventory, concept and source references without runtime. REQ-019 MCP integration Later MCP consumer obtains compatible discovery data and executes supported operations through public boundaries. REQ-020 Modeling skills Later Maintained skills link to current API and validated examples; unresolved symbols fail validation. REQ-021 Executable examples S1 Documentation includes the same example source exercised in integration tests. REQ-022 Independent snapshots S1 Install and test one step without importing another step. REQ-023 Efficient, centralized CI S0/S1 One shared test entrypoint with validated step/layer selection; build evidence separated from source. REQ-024 Readable object-oriented source and architecture S0/S1 Shared style rules configured and dependency boundaries checked; step review explains new owners. REQ-025 Concept overview and backend support S1/S2 Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/requirements/" itemprop="url" />
+ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API works without backend S1 Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. REQ-002 Backend-neutral IR S1 Assert typed representation of box dimensions; no engine/backend imports. REQ-003 Inspectable IR S1 Produce deterministic JSON evidence of the example; serialization is not required for execution. REQ-004 Layered verification S1 Static, unit and script integration gates run independently. REQ-005 Generated API reference S1 Generate Markdown reference with public signature, types and docstring from source. REQ-006 Active backend communication S2 Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. REQ-007 Independent backend setup S2 Document pinned runtime, installation, health check and separate runtime test invocation. REQ-008 API-to-execution traceability S2 Link example API call, IR operation and observed backend action/result through an execution ID. REQ-009 Multiple independent objects S4 Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. REQ-010 Transformations S5&#43; Verify intended coordinate transform and actual geometry. REQ-011 Boolean operations S5&#43; Verify union/difference semantics and resulting geometry. REQ-012 Geometric queries and references Later Query actual backend topology and resolve a reference or report ambiguity. REQ-013 Parametric modeling Later Change a parameter and verify dependent geometry. REQ-014 Feature history Later Preserve ordered model intent and distinguish feature identity from backend handles. REQ-015 Multiple backends Later Same supported public example executes on two backends; capability gaps explicit. REQ-016 Assemblies Later Distinguish reusable definitions, occurrences and placement. REQ-017 Configurations Later Verify selected configuration changes behavior with explicit defaults. REQ-018 Machine-readable API discovery S1 Export version/step-specific public API inventory, concept and source references without runtime. REQ-019 MCP integration Later MCP consumer obtains compatible discovery data and executes supported operations through public boundaries. REQ-020 Modeling skills Later Maintained skills link to current API and validated examples; unresolved symbols fail validation. REQ-021 Executable examples S1 Documentation includes the same example source exercised in integration tests. REQ-022 Independent snapshots S1 Install and test one step without importing another step. REQ-023 Efficient, centralized CI S0/S1 One shared test entrypoint with validated step/layer selection; build evidence separated from source. REQ-024 Readable object-oriented source and architecture S0/S1 Shared style rules configured and dependency boundaries checked; step review explains new owners. REQ-025 Concept overview and backend support S1/S2 Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. REQ-026 Structured actionable diagnostics S1 Stable codes, source context when known, and actual unsupported Sphere rejection evidence. REQ-027 Selectable test backend S3 Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly. REQ-028 Shared PR evidence S2 closeout One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes. Phase gates S0 / step0000: bootstrap and prove only the necessary tooling alongside S1. S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing. S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review. S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently. S4 / step0004: two independent boxes, frontend-only proof. S5 / step0005: two boxes with backend, proposed follow-up. Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases. No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/requirements/" itemprop="url" />
 
 <meta property="og:title" content="Requirements">
 <meta
@@ -79,19 +79,19 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
 			
 					REQ-009
 					Multiple independent objects
-					S3
+					S4
 					Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime.
 			
 			
 					REQ-010
 					Transformations
-					S4&#43;
+					S5&#43;
 					Verify intended coordinate transform and actual geometry.
 			
 			
 					REQ-011
 					Boolean operations
-					S4&#43;
+					S5&#43;
 					Verify union/difference semantics and resulting geometry.
 			
 			
@@ -178,9 +178,37 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
 					S1/S2
 					Generate concept overview from API inventory; distinguish untested, unsupported and observed execution.
 			
+			
+					REQ-026
+					Structured actionable diagnostics
+					S1
+					Stable codes, source context when known, and actual unsupported Sphere rejection evidence.
+			
+			
+					REQ-027
+					Selectable test backend
+					S3
+					Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly.
+			
+			
+					REQ-028
+					Shared PR evidence
+					S2 closeout
+					One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes.
+			
 	
 
-| REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |
+Phase gates
+    
+S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.
+S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
+S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
+S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.
+S4 / step0004: two independent boxes, frontend-only proof.
+S5 / step0005: two boxes with backend, proposed follow-up.
+Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.
+
+No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.
     
   ">
 <meta
@@ -195,12 +223,12 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
 
 	<meta itemprop="name" content="Requirements">
 	<meta itemprop="description" content="Requirements and phases Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in design-impact.md.
-ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API works without backend S1 Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. REQ-002 Backend-neutral IR S1 Assert typed representation of box dimensions; no engine/backend imports. REQ-003 Inspectable IR S1 Produce deterministic JSON evidence of the example; serialization is not required for execution. REQ-004 Layered verification S1 Static, unit and script integration gates run independently. REQ-005 Generated API reference S1 Generate Markdown reference with public signature, types and docstring from source. REQ-006 Active backend communication S2 Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. REQ-007 Independent backend setup S2 Document pinned runtime, installation, health check and separate runtime test invocation. REQ-008 API-to-execution traceability S2 Link example API call, IR operation and observed backend action/result through an execution ID. REQ-009 Multiple independent objects S3 Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. REQ-010 Transformations S4&#43; Verify intended coordinate transform and actual geometry. REQ-011 Boolean operations S4&#43; Verify union/difference semantics and resulting geometry. REQ-012 Geometric queries and references Later Query actual backend topology and resolve a reference or report ambiguity. REQ-013 Parametric modeling Later Change a parameter and verify dependent geometry. REQ-014 Feature history Later Preserve ordered model intent and distinguish feature identity from backend handles. REQ-015 Multiple backends Later Same supported public example executes on two backends; capability gaps explicit. REQ-016 Assemblies Later Distinguish reusable definitions, occurrences and placement. REQ-017 Configurations Later Verify selected configuration changes behavior with explicit defaults. REQ-018 Machine-readable API discovery S1 Export version/step-specific public API inventory, concept and source references without runtime. REQ-019 MCP integration Later MCP consumer obtains compatible discovery data and executes supported operations through public boundaries. REQ-020 Modeling skills Later Maintained skills link to current API and validated examples; unresolved symbols fail validation. REQ-021 Executable examples S1 Documentation includes the same example source exercised in integration tests. REQ-022 Independent snapshots S1 Install and test one step without importing another step. REQ-023 Efficient, centralized CI S0/S1 One shared test entrypoint with validated step/layer selection; build evidence separated from source. REQ-024 Readable object-oriented source and architecture S0/S1 Shared style rules configured and dependency boundaries checked; step review explains new owners. REQ-025 Concept overview and backend support S1/S2 Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |">
-	<meta itemprop="wordCount" content="587">
+ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API works without backend S1 Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. REQ-002 Backend-neutral IR S1 Assert typed representation of box dimensions; no engine/backend imports. REQ-003 Inspectable IR S1 Produce deterministic JSON evidence of the example; serialization is not required for execution. REQ-004 Layered verification S1 Static, unit and script integration gates run independently. REQ-005 Generated API reference S1 Generate Markdown reference with public signature, types and docstring from source. REQ-006 Active backend communication S2 Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. REQ-007 Independent backend setup S2 Document pinned runtime, installation, health check and separate runtime test invocation. REQ-008 API-to-execution traceability S2 Link example API call, IR operation and observed backend action/result through an execution ID. REQ-009 Multiple independent objects S4 Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. REQ-010 Transformations S5&#43; Verify intended coordinate transform and actual geometry. REQ-011 Boolean operations S5&#43; Verify union/difference semantics and resulting geometry. REQ-012 Geometric queries and references Later Query actual backend topology and resolve a reference or report ambiguity. REQ-013 Parametric modeling Later Change a parameter and verify dependent geometry. REQ-014 Feature history Later Preserve ordered model intent and distinguish feature identity from backend handles. REQ-015 Multiple backends Later Same supported public example executes on two backends; capability gaps explicit. REQ-016 Assemblies Later Distinguish reusable definitions, occurrences and placement. REQ-017 Configurations Later Verify selected configuration changes behavior with explicit defaults. REQ-018 Machine-readable API discovery S1 Export version/step-specific public API inventory, concept and source references without runtime. REQ-019 MCP integration Later MCP consumer obtains compatible discovery data and executes supported operations through public boundaries. REQ-020 Modeling skills Later Maintained skills link to current API and validated examples; unresolved symbols fail validation. REQ-021 Executable examples S1 Documentation includes the same example source exercised in integration tests. REQ-022 Independent snapshots S1 Install and test one step without importing another step. REQ-023 Efficient, centralized CI S0/S1 One shared test entrypoint with validated step/layer selection; build evidence separated from source. REQ-024 Readable object-oriented source and architecture S0/S1 Shared style rules configured and dependency boundaries checked; step review explains new owners. REQ-025 Concept overview and backend support S1/S2 Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. REQ-026 Structured actionable diagnostics S1 Stable codes, source context when known, and actual unsupported Sphere rejection evidence. REQ-027 Selectable test backend S3 Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly. REQ-028 Shared PR evidence S2 closeout One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes. Phase gates S0 / step0000: bootstrap and prove only the necessary tooling alongside S1. S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing. S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review. S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently. S4 / step0004: two independent boxes, frontend-only proof. S5 / step0005: two boxes with backend, proposed follow-up. Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases. No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.">
+	<meta itemprop="wordCount" content="637">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Requirements">
 	<meta name="twitter:description" content="Requirements and phases Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in design-impact.md.
-ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API works without backend S1 Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. REQ-002 Backend-neutral IR S1 Assert typed representation of box dimensions; no engine/backend imports. REQ-003 Inspectable IR S1 Produce deterministic JSON evidence of the example; serialization is not required for execution. REQ-004 Layered verification S1 Static, unit and script integration gates run independently. REQ-005 Generated API reference S1 Generate Markdown reference with public signature, types and docstring from source. REQ-006 Active backend communication S2 Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. REQ-007 Independent backend setup S2 Document pinned runtime, installation, health check and separate runtime test invocation. REQ-008 API-to-execution traceability S2 Link example API call, IR operation and observed backend action/result through an execution ID. REQ-009 Multiple independent objects S3 Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. REQ-010 Transformations S4&#43; Verify intended coordinate transform and actual geometry. REQ-011 Boolean operations S4&#43; Verify union/difference semantics and resulting geometry. REQ-012 Geometric queries and references Later Query actual backend topology and resolve a reference or report ambiguity. REQ-013 Parametric modeling Later Change a parameter and verify dependent geometry. REQ-014 Feature history Later Preserve ordered model intent and distinguish feature identity from backend handles. REQ-015 Multiple backends Later Same supported public example executes on two backends; capability gaps explicit. REQ-016 Assemblies Later Distinguish reusable definitions, occurrences and placement. REQ-017 Configurations Later Verify selected configuration changes behavior with explicit defaults. REQ-018 Machine-readable API discovery S1 Export version/step-specific public API inventory, concept and source references without runtime. REQ-019 MCP integration Later MCP consumer obtains compatible discovery data and executes supported operations through public boundaries. REQ-020 Modeling skills Later Maintained skills link to current API and validated examples; unresolved symbols fail validation. REQ-021 Executable examples S1 Documentation includes the same example source exercised in integration tests. REQ-022 Independent snapshots S1 Install and test one step without importing another step. REQ-023 Efficient, centralized CI S0/S1 One shared test entrypoint with validated step/layer selection; build evidence separated from source. REQ-024 Readable object-oriented source and architecture S0/S1 Shared style rules configured and dependency boundaries checked; step review explains new owners. REQ-025 Concept overview and backend support S1/S2 Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |">
+ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API works without backend S1 Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. REQ-002 Backend-neutral IR S1 Assert typed representation of box dimensions; no engine/backend imports. REQ-003 Inspectable IR S1 Produce deterministic JSON evidence of the example; serialization is not required for execution. REQ-004 Layered verification S1 Static, unit and script integration gates run independently. REQ-005 Generated API reference S1 Generate Markdown reference with public signature, types and docstring from source. REQ-006 Active backend communication S2 Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. REQ-007 Independent backend setup S2 Document pinned runtime, installation, health check and separate runtime test invocation. REQ-008 API-to-execution traceability S2 Link example API call, IR operation and observed backend action/result through an execution ID. REQ-009 Multiple independent objects S4 Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. REQ-010 Transformations S5&#43; Verify intended coordinate transform and actual geometry. REQ-011 Boolean operations S5&#43; Verify union/difference semantics and resulting geometry. REQ-012 Geometric queries and references Later Query actual backend topology and resolve a reference or report ambiguity. REQ-013 Parametric modeling Later Change a parameter and verify dependent geometry. REQ-014 Feature history Later Preserve ordered model intent and distinguish feature identity from backend handles. REQ-015 Multiple backends Later Same supported public example executes on two backends; capability gaps explicit. REQ-016 Assemblies Later Distinguish reusable definitions, occurrences and placement. REQ-017 Configurations Later Verify selected configuration changes behavior with explicit defaults. REQ-018 Machine-readable API discovery S1 Export version/step-specific public API inventory, concept and source references without runtime. REQ-019 MCP integration Later MCP consumer obtains compatible discovery data and executes supported operations through public boundaries. REQ-020 Modeling skills Later Maintained skills link to current API and validated examples; unresolved symbols fail validation. REQ-021 Executable examples S1 Documentation includes the same example source exercised in integration tests. REQ-022 Independent snapshots S1 Install and test one step without importing another step. REQ-023 Efficient, centralized CI S0/S1 One shared test entrypoint with validated step/layer selection; build evidence separated from source. REQ-024 Readable object-oriented source and architecture S0/S1 Shared style rules configured and dependency boundaries checked; step review explains new owners. REQ-025 Concept overview and backend support S1/S2 Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. REQ-026 Structured actionable diagnostics S1 Stable codes, source context when known, and actual unsupported Sphere rejection evidence. REQ-027 Selectable test backend S3 Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly. REQ-028 Shared PR evidence S2 closeout One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes. Phase gates S0 / step0000: bootstrap and prove only the necessary tooling alongside S1. S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing. S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review. S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently. S4 / step0004: two independent boxes, frontend-only proof. S5 / step0005: two boxes with backend, proposed follow-up. Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases. No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -513,39 +541,14 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
               <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/pr/steps/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">PR steps</span>
     </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0001/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">step0001</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0002/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">step0002</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              
-            </li></ul>
-      </div>
             </li></ul>
       </div>
             </li></ul>
@@ -716,83 +719,14 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
   </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/pr/steps/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">PR steps</span>
     </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0001/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">step0001</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0001/concepts/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Concepts</span>
-    </a>
   </div>
               
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0001/reference/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Reference</span>
-    </a>
-  </div>
-              
-            </li></ul>
-      </div>
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0002/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">step0002</span>
-    </a>
-      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
-  </div>
-              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0002/concepts/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Concepts</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/pr/steps/step0002/reference/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Reference</span>
-    </a>
-  </div>
-              
-            </li></ul>
-      </div>
-            </li></ul>
-      </div>
             </li></ul>
       </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
@@ -962,19 +896,19 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
 			<tr>
 					<td>REQ-009</td>
 					<td>Multiple independent objects</td>
-					<td>S3</td>
+					<td>S4</td>
 					<td>Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime.</td>
 			</tr>
 			<tr>
 					<td>REQ-010</td>
 					<td>Transformations</td>
-					<td>S4+</td>
+					<td>S5+</td>
 					<td>Verify intended coordinate transform and actual geometry.</td>
 			</tr>
 			<tr>
 					<td>REQ-011</td>
 					<td>Boolean operations</td>
-					<td>S4+</td>
+					<td>S5+</td>
 					<td>Verify union/difference semantics and resulting geometry.</td>
 			</tr>
 			<tr>
@@ -1061,16 +995,34 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
 					<td>S1/S2</td>
 					<td>Generate concept overview from API inventory; distinguish untested, unsupported and observed execution.</td>
 			</tr>
+			<tr>
+					<td>REQ-026</td>
+					<td>Structured actionable diagnostics</td>
+					<td>S1</td>
+					<td>Stable codes, source context when known, and actual unsupported Sphere rejection evidence.</td>
+			</tr>
+			<tr>
+					<td>REQ-027</td>
+					<td>Selectable test backend</td>
+					<td>S3</td>
+					<td>Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly.</td>
+			</tr>
+			<tr>
+					<td>REQ-028</td>
+					<td>Shared PR evidence</td>
+					<td>S2 closeout</td>
+					<td>One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes.</td>
+			</tr>
 	</tbody>
 </table>
-<p>| REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |</p>
 <h2 data-hextra-search-id="phase-gates">Phase gates<span class="hx:absolute hx:-mt-20" id="phase-gates"></span>
     <a href="#phase-gates" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li>S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.</li>
 <li>S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.</li>
 <li>S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.</li>
-<li>S3 / step0003: two independent boxes, frontend-only proof; retain the S2 backend code but do not require it for this test.</li>
-<li>S4 / step0004: two boxes with backend, proposed follow-up.</li>
+<li>S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.</li>
+<li>S4 / step0004: two independent boxes, frontend-only proof.</li>
+<li>S5 / step0005: two boxes with backend, proposed follow-up.</li>
 <li>Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.</li>
 </ul>
 <p>No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.</p>
@@ -1195,7 +1147,7 @@ ID Requirement First proof Acceptance criterion REQ-001 Public Python CAD API wo
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.499e13bee59ee0be3faffb6b55765ef2d91930c5ea575840e4e6607b3eb49514.js" integrity="sha256-SZ4TvuWe4L4/r/trVXZe8tkZMMXqV1hA5OZgez60lRQ="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.df5eb5f2c36298e7a140fbae0d1055b896ba184c3fb25a9d4830a11e6cf39767.js" integrity="sha256-31618sNimOehQPuuDRBVuJa6GEw/slqdSDChHmzzl2c="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
