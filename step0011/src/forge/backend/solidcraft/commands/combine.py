@@ -1,6 +1,6 @@
 """Native operation on two already realized body identities."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from forge.backend.solidcraft.commands.command import Command
 
@@ -12,6 +12,12 @@ class CombineCommand(Command):
     operation: str
     target: str | None = None
     tool: str | None = None
+
+    def bind(self, target: str | None, tool: str | None) -> Command:
+        """Bind both observed operands of the Boolean operation."""
+        if target is None or tool is None:
+            raise ValueError("Combine requires two body dependencies.")
+        return replace(self, target=target, tool=tool)
 
     def to_dict(self) -> dict[str, object]:
         """Return the native solid.combine command."""

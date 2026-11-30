@@ -9,10 +9,10 @@ from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.backend.solidcraft.commands import Command
-from forge.backend.solidcraft.commands.sketch import SketchRectangleCommand
+from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
-from forge.backend.solidcraft.translation import SolidCraftTranslator
+from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from forge.diagnostics import ForgeError
 from forge.ir.model import ModelIR
 from forge.ir.sketch import SketchIR
@@ -34,7 +34,8 @@ class SolidCraftBackend(Backend):
             if connector is not None
             else SolidCraftConnector(command, (workspace or Path.cwd()).resolve())
         )
-        self._translator = SolidCraftTranslator()
+        self._shape_translator = ShapeTranslator()
+        self._sketch_translator = SketchTranslator()
         self._session: SolidCraftSession | None = None
         self._active = False
         self._last_commands: tuple[Command, ...] = ()
@@ -78,7 +79,7 @@ class SolidCraftBackend(Backend):
         try:
             if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
                 return self._execute_sketch(model.objects[0], execution_id)
-            plan = self._translator.translate(model)
+            plan = self._shape_translator.translate(model)
             results: list[str] = []
             live: set[str] = set()
             for step in plan:
@@ -155,18 +156,21 @@ class SolidCraftBackend(Backend):
 
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
         session = self._require_session()
-        create, entities, finish = self._translator.translate_sketch(sketch)
+        commands = self._sketch_translator.translate(sketch)
+        create, finish = commands[0], commands[-1]
         self._last_commands += (create,)
         created = self._payload(session.call("execute", create.to_dict()))
         identity = created.get("sketch")
         if type(identity) is not int or identity < 0 or created.get("name") != sketch.name:
             raise self._invalid("Invalid sketch identity or name.")
         curves: set[str] = set()
-        for command in entities:
+        for command in commands[1:-1]:
+            if not isinstance(command, SketchEntityCommand):
+                raise self._invalid("Expected a sketch entity command.")
             self._last_commands += (command,)
             result = self._payload(session.call("execute", command.to_dict()))
             ids = result.get("curves")
-            expected = 4 if isinstance(command, SketchRectangleCommand) else 1
+            expected = command.curve_count
             if (
                 not isinstance(ids, list)
                 or len(ids) != expected

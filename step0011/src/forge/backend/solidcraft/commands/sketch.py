@@ -1,6 +1,7 @@
 """Native commands for authoring one sketch."""
 
 from dataclasses import dataclass
+from typing import ClassVar
 
 from forge.backend.solidcraft.commands.command import Command
 
@@ -17,10 +18,17 @@ class SketchCreateCommand(Command):
         return {"command": "sketch.create", "params": {"name": self.name, "plane": self.plane}}
 
 
+class SketchEntityCommand(Command):
+    """Command that creates a known number of native sketch curves."""
+
+    curve_count: ClassVar[int]
+
+
 @dataclass(frozen=True)
-class SketchRectangleCommand(Command):
+class SketchRectangleCommand(SketchEntityCommand):
     """Draw a centered rectangle in the active sketch."""
 
+    curve_count = 4
     center: tuple[float, float]
     corner: tuple[float, float]
 
@@ -33,9 +41,10 @@ class SketchRectangleCommand(Command):
 
 
 @dataclass(frozen=True)
-class SketchCircleCommand(Command):
+class SketchCircleCommand(SketchEntityCommand):
     """Draw a circle in the active sketch."""
 
+    curve_count = 1
     center: tuple[float, float]
     diameter: float
 

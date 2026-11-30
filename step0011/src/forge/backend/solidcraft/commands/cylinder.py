@@ -2,11 +2,11 @@
 
 from dataclasses import dataclass
 
-from forge.backend.solidcraft.commands.command import Command
+from forge.backend.solidcraft.commands.command import BodyCommand
 
 
 @dataclass(frozen=True)
-class CylinderCommand(Command):
+class CylinderCommand(BodyCommand):
     """Create or combine a native cylinder using millimeter coordinates."""
 
     diameter: float

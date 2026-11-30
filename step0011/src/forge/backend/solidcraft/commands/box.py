@@ -2,11 +2,11 @@
 
 from dataclasses import dataclass
 
-from forge.backend.solidcraft.commands.command import Command
+from forge.backend.solidcraft.commands.command import BodyCommand
 
 
 @dataclass(frozen=True)
-class BoxCommand(Command):
+class BoxCommand(BodyCommand):
     """Create a new SolidCraft box at its native corner position.
 
     Dimensions and corner coordinates use millimeters. Unlike BoxIR,

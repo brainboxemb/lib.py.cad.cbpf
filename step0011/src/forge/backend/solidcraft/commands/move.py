@@ -2,11 +2,11 @@
 
 from dataclasses import dataclass
 
-from forge.backend.solidcraft.commands.command import Command
+from forge.backend.solidcraft.commands.command import BodyCommand
 
 
 @dataclass(frozen=True)
-class MoveCommand(Command):
+class MoveCommand(BodyCommand):
     """Translate a body identified by the preceding observed result."""
 
     offset: tuple[float, float, float]
