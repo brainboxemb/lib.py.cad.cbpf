@@ -37,3 +37,14 @@ Backend setup (S2): record version/pin, installation, health check, invocation, 
 ## Runner policy
 
 Use one active GitHub Actions runner per CI run. Keep qualification, evidence generation and permanent publication in the same job/workspace. Do not chain a separate publishing runner or upload/download artifacts as an internal handoff. The PR and permanent jobs are mutually exclusive to keep PR credentials read-only; a shared composite action owns qualification. Upload evidence for user inspection, including failed runs. Publish to build/dev or build/main only after successful full qualification of the corresponding permanent source head; never from PRs. Cancel superseded PR runs. Split work across runners only for a demonstrated technical constraint and a reviewed design decision.
+
+## Run strategy
+
+Selection and failure strategy are independent. ci.yml defines the default;
+build.yml may override it on work branches and CLI/dispatch may override
+explicitly. All-step maintenance ignores build.yml. Continue-on-error runs
+independent checks and steps, while fail-fast stops at the first failure.
+Only actual prerequisites block a check; unrelated source checks and evidence
+generation remain available. Manifests distinguish passed, failed, blocked,
+not_run and not_applicable; raw command logs and aggregate summaries are
+retained. A failed or incomplete run never qualifies publication.
