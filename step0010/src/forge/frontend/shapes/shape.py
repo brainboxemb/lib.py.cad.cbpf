@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from forge.diagnostics import ForgeError
 from forge.geometry import Anchor
-from forge.ir.shape import AttachmentIR, BooleanIR, Reference, ShapeIR
+from forge.ir.shape import AlignmentIR, AttachmentIR, BooleanIR, Reference, ShapeIR
 
 __all__ = ["Shape"]
 
@@ -98,6 +98,40 @@ class Shape:
                 "model_definition",
             )
         return Shape(ShapeIR(AttachmentIR(target, child)))
+
+    def on(self, target: Reference, *, x: float = 0, y: float = 0) -> Shape:
+        """Place the local bottom on a target datum with local XY offsets.
+
+        Args:
+            target: Cardinal datum on the target primitive.
+            x: Offset along the target's local X tangent in mm.
+            y: Offset along the target's local Y tangent in mm.
+
+        Returns:
+            A new oriented child, without an implicit Boolean.
+        """
+        return Shape(ShapeIR(AttachmentIR(target, self.bottom, (x, y))))
+
+    def align(self, target: Reference, child: Reference) -> Shape:
+        """Align parallel datum planes while retaining child orientation.
+
+        Args:
+            target: Cardinal reference on the target primitive.
+            child: Cardinal reference on this exact immutable shape.
+
+        Returns:
+            A new child translated only along the target normal.
+
+        Raises:
+            ForgeError: Invalid ownership or nonparallel datum planes.
+        """
+        if not isinstance(child, Reference) or child.owner is not self._intent:
+            raise ForgeError(
+                "INVALID_REFERENCE",
+                "Child reference must belong to this shape.",
+                "model_definition",
+            )
+        return Shape(ShapeIR(AlignmentIR(target, child)))
 
     @property
     def origin(self) -> Reference:

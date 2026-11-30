@@ -8,7 +8,7 @@ from typing import Literal
 
 from forge.diagnostics import ForgeError
 from forge.geometry import Anchor, Axis, Vector
-from forge.geometry.frame import XYZ, Frame, add, cross, sub
+from forge.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.sphere import SphereIR
@@ -18,7 +18,9 @@ from forge.ir.sphere import SphereIR
 class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
 
-    geometry: BoxIR | CylinderIR | SphereIR | BooleanIR | BodyMoveIR | AttachmentIR
+    geometry: (
+        BoxIR | CylinderIR | SphereIR | BooleanIR | BodyMoveIR | AttachmentIR | AlignmentIR
+    )
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
 
@@ -26,14 +28,14 @@ class ShapeIR:
         """Validate geometry and normalize placement."""
         if not isinstance(
             self.geometry,
-            (BoxIR, CylinderIR, SphereIR, BooleanIR, BodyMoveIR, AttachmentIR),
+            (BoxIR, CylinderIR, SphereIR, BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR),
         ):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
         anchor = _anchor(self.anchor)
         if (
-            isinstance(self.geometry, (BooleanIR, BodyMoveIR, AttachmentIR))
+            isinstance(self.geometry, (BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR))
             and anchor is not Anchor.CENTER
         ):
             raise ForgeError(
@@ -82,7 +84,7 @@ class ShapeIR:
                 )
             ox, oy, oz = self.origin_position()
             return self.translated(point[0] - ox, point[1] - oy, point[2] - oz)
-        if isinstance(self.geometry, AttachmentIR):
+        if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
             datum = self.origin_position()
             if anchor is not None:
                 datum = add(
@@ -108,7 +110,7 @@ class ShapeIR:
         """Resolve the authored local origin, independent of native identity."""
         x, y, z = self.position
         geometry = self.geometry
-        if isinstance(geometry, AttachmentIR):
+        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return add(geometry.origin_position(), self.position)
         if isinstance(geometry, BooleanIR):
             ox, oy, oz = geometry.left.origin_position()
@@ -121,7 +123,7 @@ class ShapeIR:
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
-        if isinstance(self.geometry, AttachmentIR):
+        if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
             return self.local_frame().point
         if (
             isinstance(self.geometry, (BooleanIR, BodyMoveIR))
@@ -135,7 +137,7 @@ class ShapeIR:
     def local_frame(self) -> Frame:
         """Return the primitive's canonical center frame in model coordinates."""
         geometry = self.geometry
-        if isinstance(geometry, AttachmentIR):
+        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.center_frame().translated(self.position)
         if isinstance(geometry, (BooleanIR, BodyMoveIR)):
             raise ForgeError(
@@ -153,7 +155,7 @@ class ShapeIR:
     def primitive_geometry(self) -> BoxIR | CylinderIR | SphereIR:
         """Resolve the primitive dimensions and orientation for lowering."""
         geometry = self.geometry
-        if isinstance(geometry, AttachmentIR):
+        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.effective_geometry()
         if isinstance(geometry, (BoxIR, CylinderIR, SphereIR)):
             return geometry
@@ -273,7 +275,7 @@ class Reference:
         if self.name == "center":
             return center
         geometry = self.owner.geometry
-        if isinstance(geometry, AttachmentIR):
+        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             geometry = geometry.child.owner.geometry
         if isinstance(geometry, BoxIR):
             half = (geometry.length / 2, geometry.width / 2, geometry.height / 2)
@@ -316,6 +318,7 @@ class AttachmentIR:
 
     target: Reference
     child: Reference
+    surface_offset: tuple[float, float] | None = None
 
     def __post_init__(self) -> None:
         """Reject self-attachment and unsupported repeated attachment."""
@@ -333,24 +336,35 @@ class AttachmentIR:
                 "Cannot attach an object to itself.",
                 "model_definition",
             )
-        if isinstance(self.child.owner.geometry, AttachmentIR):
+        if isinstance(self.child.owner.geometry, (AttachmentIR, AlignmentIR)):
             raise ForgeError(
                 "UNSUPPORTED_ATTACHMENT",
                 "Reattachment is deferred.",
                 "model_definition",
+            )
+        if self.surface_offset is not None:
+            if self.target.name in {"origin", "center"} or self.child.name != "bottom":
+                raise ForgeError(
+                    "INVALID_SURFACE",
+                    "On requires a cardinal target and the local bottom.",
+                    "model_definition",
+                )
+            x, y = self.surface_offset
+            object.__setattr__(
+                self, "surface_offset", (_coordinate(x, "x"), _coordinate(y, "y"))
             )
         self.effective_geometry()
 
     def center_frame(self) -> Frame:
         """Map the canonical child frame to the mating target frame."""
         return self.child.owner.local_frame().mapped(
-            self.child.frame(), self.target.frame().mated()
+            self.child.frame(), self._target_frame()
         )
 
     def origin_position(self) -> XYZ:
         """Move the child's authored constructor origin with its geometry."""
         origin = Frame(self.child.owner.origin_position())
-        return origin.mapped(self.child.frame(), self.target.frame().mated()).point
+        return origin.mapped(self.child.frame(), self._target_frame()).point
 
     def effective_geometry(self) -> BoxIR | CylinderIR | SphereIR:
         """Return the transformed primitive supported by the current proof."""
@@ -378,8 +392,83 @@ class AttachmentIR:
 
     def to_dict(self) -> dict[str, object]:
         """Preserve both reference dependencies, not just resolved coordinates."""
-        return {
+        result: dict[str, object] = {
             "type": "attachment",
+            "target": self.target.to_dict(),
+            "child": self.child.to_dict(),
+        }
+        if self.surface_offset is not None:
+            result["surface_offset"] = list(self.surface_offset)
+        return result
+
+    def _target_frame(self) -> Frame:
+        frame = self.target.frame()
+        if self.surface_offset is not None:
+            x, y = self.surface_offset
+            frame = frame.translated(frame.vector((x, y, 0)))
+        return frame.mated()
+
+
+@dataclass(frozen=True)
+class AlignmentIR:
+    """Align two parallel datum planes without rotating the child."""
+
+    target: Reference
+    child: Reference
+
+    def __post_init__(self) -> None:
+        """Validate ownership, primitive scope and parallel normals."""
+        if (
+            not isinstance(self.target, Reference)
+            or not isinstance(self.child, Reference)
+            or self.target.owner is self.child.owner
+            or self.target.name in {"origin", "center"}
+            or self.child.name in {"origin", "center"}
+        ):
+            raise ForgeError(
+                "INVALID_REFERENCE",
+                "Alignment requires two cardinal datums on distinct objects.",
+                "model_definition",
+            )
+        if isinstance(self.child.owner.geometry, (AttachmentIR, AlignmentIR)):
+            raise ForgeError(
+                "UNSUPPORTED_ALIGNMENT",
+                "Repeated relative placement is deferred.",
+                "model_definition",
+            )
+        if not math.isclose(
+            abs(dot(self.target.frame().z, self.child.frame().z)),
+            1.0,
+            rel_tol=0.0,
+            abs_tol=1e-12,
+        ):
+            raise ForgeError(
+                "INVALID_ALIGNMENT",
+                "Alignment requires parallel datum normals.",
+                "model_definition",
+            )
+
+    def center_frame(self) -> Frame:
+        """Translate the canonical child frame along the target normal."""
+        return self.child.owner.local_frame().translated(self.displacement())
+
+    def origin_position(self) -> XYZ:
+        """Preserve the authored origin relative to the child."""
+        return add(self.child.owner.origin_position(), self.displacement())
+
+    def effective_geometry(self) -> BoxIR | CylinderIR | SphereIR:
+        """Retain the original primitive geometry and orientation."""
+        return self.child.owner.primitive_geometry()
+
+    def displacement(self) -> XYZ:
+        """Project the reference-point difference onto the target normal."""
+        target, child = self.target.frame(), self.child.frame()
+        return scale(target.z, dot(sub(target.point, child.point), target.z))
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain both authored reference snapshots."""
+        return {
+            "type": "alignment",
             "target": self.target.to_dict(),
             "child": self.child.to_dict(),
         }
