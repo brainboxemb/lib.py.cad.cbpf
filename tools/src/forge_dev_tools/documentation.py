@@ -9,7 +9,7 @@ import griffe
 import yaml
 
 from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
-from forge_dev_tools.modeling_api import generate_modeling
+from forge_dev_tools.modeling_api import generate_modeling, load_geometry_contract
 
 
 def generate(step: Path, output: Path) -> None:
@@ -26,6 +26,10 @@ def generate(step: Path, output: Path) -> None:
     concept_source = (step / "api-concepts.yml").read_text(encoding="utf-8")
     config = yaml.safe_load(concept_source)
     concepts = config["symbols"]
+    for symbol, concept in load_geometry_contract(step).items():
+        if symbol in concepts:
+            raise ValueError(f"Duplicate geometry concept: {symbol}")
+        concepts[symbol] = concept
     symbols = {f"forge.{name}" for name in package.exports or []}
     for module in ("ir", "forge", *config.get("modules", [])):
         symbols.update(
