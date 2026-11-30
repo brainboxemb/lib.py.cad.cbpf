@@ -49,3 +49,34 @@ errors, absolute/relative order, retained constructor origin, explicit override,
 curved/principal/arbitrary orientations and backend command positions. Add
 executable API examples, independent IR and connector fixtures, native volume and
 bounds checks. Run shared CI. No native evidence claimed before qualification.
+
+
+## Approved follow-up: ordered body move (2026-11-30)
+
+The user approved keeping this in S8 and recording the history/migration
+difference. Primitive move remains initial placement (no native body move).
+Once a Boolean or body move exists, each nonzero move becomes a typed
+BodyMoveIR with the previous ShapeIR as source and an XYZ displacement.
+Do not push that displacement down into earlier primitives or collapse
+successive body moves. A zero move is a no-op. Use the same public move()
+signature; do not introduce transform() as a second translation API.
+
+SolidCraft realizes the source first, then emits solid.move with bodies
+bound to the actual preceding result identity and translate XYZ. If the
+moved result is a Boolean tool, realize it independently and combine it.
+Subsequent operations consume the observed move result. Native move must
+retain its body identity; #44 still covers replacement/multiple results.
+No speculative name resolution or engine API change. Native command and
+response proof, independent fixtures and tests for move after join, later
+cut, repeated moves and moved composite tool. Existing primitives and
+prior snapshots unchanged. Absolute at on composite results stays
+deferred until the composite local-origin contract is defined.
+
+Production comparison: main e9ed359ca5721873094f18cb392045ade419d4c1
+frontend/placement.py, ir/normalizers/body.py and
+backends/solidcraft/operations.py: move pushes down primitive/CSG positions,
+whereas transform(translate=...) authors SolidTransformIR -> solid.move.
+S8 changes composite move history, not its final geometry; transform is
+not required for this use case. Rotation and topology features remain
+future work. REQ-010/014 receive ordered translation evidence; no claim
+of arbitrary feature history support.
