@@ -51,7 +51,7 @@
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.&lt;/p&gt;
+&lt;p&gt;The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -103,7 +103,7 @@
 &lt;h2 data-hextra-search-id=&#34;design-review-per-step&#34;&gt;Design review per step&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;design-review-per-step&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#design-review-per-step&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;object-oriented-design&#34;&gt;Object-oriented design&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;object-oriented-design&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#object-oriented-design&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and ForgeEngine consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.&lt;/p&gt;
+    &lt;a href=&#34;#object-oriented-design&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and Forge consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;generic-model-loading-and-diagnostics&#34;&gt;Generic model loading and diagnostics&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;generic-model-loading-and-diagnostics&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#generic-model-loading-and-diagnostics&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The engine loads the frontend Model contract and returns ModelIR, without
 knowledge of concrete geometry. Model owns Shape objects and converts them
@@ -143,15 +143,15 @@ renders the same error object consumed by future MCP integrations.&lt;/p&gt;
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/77aa3f0b32559b1edda6ce800c3fae3b7c5d0ea9/step0001/examples/single_box/ir.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;IR evidence&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0bc795de524e451f7feafc70616de564ca40db6a/step0001/examples/single_box/ir.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;IR evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;diagnostics-forgeforgeerror&#34;&gt;Diagnostics: &lt;code&gt;forge.ForgeError&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;diagnostics-forgeforgeerror&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#diagnostics-forgeforgeerror&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A failure with a stable code and optional model source location.&lt;/p&gt;
 &lt;p&gt;Backend execution: not present in this step.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;models-forgemodel&#34;&gt;Models: &lt;code&gt;forge.Model&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;models-forgemodel&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#models-forgemodel&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A collection of geometry objects defining one model.&lt;/p&gt;
 &lt;p&gt;Backend execution: not present in this step.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;engine-forgeengineforgeengine&#34;&gt;Engine: &lt;code&gt;forge.engine.ForgeEngine&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;engine-forgeengineforgeengine&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#engine-forgeengineforgeengine&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load CAD model files independently of concrete geometry or backend.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;engine-forgeforgeforge&#34;&gt;Engine: &lt;code&gt;forge.forge.Forge&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;engine-forgeforgeforge&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#engine-forgeforgeforge&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load CAD model files independently of concrete geometry or backend.&lt;/p&gt;
 &lt;p&gt;Backend execution: not present in this step.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ir-inspection-forgeirboxir&#34;&gt;IR inspection: &lt;code&gt;forge.ir.BoxIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ir-inspection-forgeirboxir&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#ir-inspection-forgeirboxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Immutable box definition in millimeters.&lt;/p&gt;
@@ -256,7 +256,7 @@ objects: Geometry definitions in declaration order.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;open-decisions&#34;&gt;Open decisions&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;open-decisions&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#open-decisions&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: decide how multiple objects are explicitly represented. No claim is made that the production Forge API or its IR will remain compatible with this experiment.&lt;/p&gt;
 &lt;p&gt;S1 model-file loading: keep Python execution and model-result selection in the engine, not the frontend or test tooling. Engine imports the public library; no reverse dependency. S2 adds active backend execution.&lt;/p&gt;
-&lt;p&gt;One distribution per step: preserve separation through module dependencies, not separate installations. The top-level ForgeEngine object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.&lt;/p&gt;
+&lt;p&gt;One distribution per step: preserve separation through module dependencies, not separate installations. The top-level Forge object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.&lt;/p&gt;
 
       </description>
     </item>
@@ -336,8 +336,8 @@ details: Additional structured context.&lt;/p&gt;
 ForgeError: The model has no shapes or contains an invalid object.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;to_ir---modelir&#34;&gt;&lt;code&gt;to_ir() -&amp;gt; ModelIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_ir---modelir&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#to_ir---modelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Convert each geometry object through its own IR contract.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;forgeengineforgeengine&#34;&gt;forge.engine.ForgeEngine&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeengineforgeengine&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#forgeengineforgeengine&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load CAD model files independently of concrete geometry or backend.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;forgeforgeforge&#34;&gt;forge.forge.Forge&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeforgeforge&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgeforgeforge&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load CAD model files independently of concrete geometry or backend.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;load_modelpath-path---modelir&#34;&gt;&lt;code&gt;load_model(path: Path) -&amp;gt; ModelIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;load_modelpath-path---modelir&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#load_modelpath-path---modelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Execute a trusted Python file defining a Model named model.&lt;/p&gt;
 &lt;p&gt;Args:

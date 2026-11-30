@@ -716,7 +716,7 @@ Requirements Impact now Risk / future trigger Deferred design REQ-001/002/003 Pu
 <h2 data-hextra-search-id="open-decisions">Open decisions<span class="hx:absolute hx:-mt-20" id="open-decisions"></span>
     <a href="#open-decisions" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: decide how multiple objects are explicitly represented. No claim is made that the production Forge API or its IR will remain compatible with this experiment.</p>
 <p>S1 model-file loading: keep Python execution and model-result selection in the engine, not the frontend or test tooling. Engine imports the public library; no reverse dependency. S2 adds active backend execution.</p>
-<p>One distribution per step: preserve separation through module dependencies, not separate installations. The top-level ForgeEngine object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.</p>
+<p>One distribution per step: preserve separation through module dependencies, not separate installations. The top-level Forge object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.</p>
 
           
         </div>
@@ -838,7 +838,7 @@ Requirements Impact now Risk / future trigger Deferred design REQ-001/002/003 Pu
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.c47bb17799b325f77ef6106d2dd2ee74e5fc3dc5899b35a52c5198b9213b4fd5.js" integrity="sha256-xHuxd5mzJfd&#43;9hBtLdLudOX8PcWJmzWlLFGYuSE7T9U="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.2428f5778eff56ddd53d355fe62d6d5957c55d20e5c56432da6ba0da9b5887dd.js" integrity="sha256-JCj1d47/Vt3VPTVf5i1tWVfFXSDlxWQy2mug2ptYh90="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

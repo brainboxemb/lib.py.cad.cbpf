@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Architecture – Forge DEV</title>
   <meta name="description" content="Architecture Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
-System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/architecture/" itemprop="url" />
+System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/architecture/" itemprop="url" />
 
 <meta property="og:title" content="Architecture">
 <meta
@@ -40,7 +40,7 @@ Backend adapter &lt;--&gt; CAD runtime
   
 
 
-The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
+The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
     
   ">
 <meta
@@ -55,12 +55,12 @@ The engine is the overall execution subsystem, not a compiler between files. An 
 
 	<meta itemprop="name" content="Architecture">
 	<meta itemprop="description" content="Architecture Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
-System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.">
-	<meta itemprop="wordCount" content="656">
+System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.">
+	<meta itemprop="wordCount" content="657">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Architecture">
 	<meta name="twitter:description" content="Architecture Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
-System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.">
+System context Python user / future MCP adapter | v Forge CAD Library Public frontend --&gt; backend-neutral IR | v Forge Engine (top-level execution subsystem) Orchestrator, processing modules as needed | | request / result / query / error v Backend adapter &lt;--&gt; CAD runtime The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -695,7 +695,7 @@ System context Python user / future MCP adapter | v Forge CAD Library Public fro
   </button>
 </div>
 </div>
-<p>The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.</p>
+<p>The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.</p>
 <table>
 	<thead>
 			<tr>
@@ -747,7 +747,7 @@ System context Python user / future MCP adapter | v Forge CAD Library Public fro
 <h2 data-hextra-search-id="design-review-per-step">Design review per step<span class="hx:absolute hx:-mt-20" id="design-review-per-step"></span>
     <a href="#design-review-per-step" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.</p>
 <h2 data-hextra-search-id="object-oriented-design">Object-oriented design<span class="hx:absolute hx:-mt-20" id="object-oriented-design"></span>
-    <a href="#object-oriented-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and ForgeEngine consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.</p>
+    <a href="#object-oriented-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and Forge consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.</p>
 <h2 data-hextra-search-id="generic-model-loading-and-diagnostics">Generic model loading and diagnostics<span class="hx:absolute hx:-mt-20" id="generic-model-loading-and-diagnostics"></span>
     <a href="#generic-model-loading-and-diagnostics" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The engine loads the frontend Model contract and returns ModelIR, without
 knowledge of concrete geometry. Model owns Shape objects and converts them
@@ -875,7 +875,7 @@ renders the same error object consumed by future MCP integrations.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.c47bb17799b325f77ef6106d2dd2ee74e5fc3dc5899b35a52c5198b9213b4fd5.js" integrity="sha256-xHuxd5mzJfd&#43;9hBtLdLudOX8PcWJmzWlLFGYuSE7T9U="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.2428f5778eff56ddd53d355fe62d6d5957c55d20e5c56432da6ba0da9b5887dd.js" integrity="sha256-JCj1d47/Vt3VPTVf5i1tWVfFXSDlxWQy2mug2ptYh90="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
