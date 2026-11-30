@@ -1,4 +1,4 @@
-"""Translate neutral model intent and consume real SolidCraft results."""
+"""Execute native SolidCraft commands and consume observed results."""
 
 import base64
 import json
@@ -9,27 +9,21 @@ from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.backend.solidcraft.session import SolidCraftSession
+from forge.backend.solidcraft.translation import translate
 from forge.diagnostics import ForgeError
-from forge.ir.box import BoxIR
 from forge.ir.model import ModelIR
 
 
 class SolidCraftBackend(Backend):
-    """Execute the supported single-box model in one native session."""
+    """Coordinate translated model execution in one native session."""
 
     def __init__(self, command: tuple[str, ...] = ("solidcraft-cli",)) -> None:
         """Select the native CLI or an explicit container command prefix."""
         self._command = command
 
     def execute(self, model: ModelIR, output: Path) -> ExecutionResult:
-        """Create, measure and save a box, returning observed geometry."""
-        if len(model.objects) != 1 or not isinstance(model.objects[0], BoxIR):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0002 supports exactly one BoxIR in SolidCraft.",
-                "backend_execution",
-            )
-        box = model.objects[0]
+        """Translate, execute, measure and save, returning observed geometry."""
+        commands = translate(model)
         output = output.resolve()
         output.mkdir(parents=True, exist_ok=True)
         execution_id = str(uuid4())
@@ -39,24 +33,14 @@ class SolidCraftBackend(Backend):
         status = "failed"
         try:
             with session:
-                created = self._payload(
-                    session.call(
-                        "execute",
-                        {
-                            "command": "solid.box",
-                            "params": {
-                                "length": box.length,
-                                "width": box.width,
-                                "height": box.height,
-                                "corner": [-box.length / 2, -box.width / 2, 0],
-                                "operation": "new",
-                                "body_name": "Box",
-                            },
-                        },
-                    )
-                )
-                names = created.get("created_bodies")
-                if not isinstance(names, list) or len(names) != 1:
+                names: list[Any] = []
+                for command in commands:
+                    created = self._payload(session.call("execute", command))
+                    created_names = created.get("created_bodies")
+                    if not isinstance(created_names, list):
+                        raise self._invalid("Missing created body identities.")
+                    names.extend(created_names)
+                if len(names) != 1:
                     raise self._invalid("Expected one created body.")
                 measured = self._payload(session.call("measure", {"summary": True}))
                 body = self._measurement(measured, names[0])
@@ -98,7 +82,7 @@ class SolidCraftBackend(Backend):
                         "execution_id": execution_id,
                         "backend": "solidcraft",
                         "status": status,
-                        "concept": "primitives.box",
+                        "translated_commands": commands,
                         "ir_object_index": 0,
                         "trace": session.trace,
                     },

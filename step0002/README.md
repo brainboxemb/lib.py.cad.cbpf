@@ -32,7 +32,8 @@ result = forge.execute(ir, SolidCraftBackend(), Path("build/manual"))
 ```
 
 Forge owns the application entry point. Backend defines the execution contract.
-SolidCraftBackend owns geometry mapping and result interpretation.
+translation.py maps ModelIR to native SolidCraft commands without a runtime.
+SolidCraftBackend executes those commands and interprets returned geometry.
 SolidCraftSession owns the native process and JSON-RPC communication.
 The backend uses one persistent headless SolidCraft session for create,
 measure, save and screenshot. No AI or external MCP service is needed.

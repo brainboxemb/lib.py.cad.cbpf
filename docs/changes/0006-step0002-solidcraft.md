@@ -161,3 +161,16 @@ implementation move to frontend/shapes/shape.py and box.py. Future geometry
 classes belong in this package; do not add placeholders. Public imports
 from forge remain unchanged. Preserve step0001 as a frozen snapshot.
 No IR restructuring is included in this change.
+
+## Explicit IR-to-command translation
+
+The maintainer clarified that backend geometry mapping must be identifiable
+as its own responsibility. Implement backend/solidcraft/translation.py as a
+pure mapping from ModelIR to native command dictionaries. It owns supported
+IR types and their native command parameters. SolidCraftBackend consumes
+the translated command sequence and actual responses; it must not import
+BoxIR or hard-code solid.box. SolidCraftSession owns transport and process
+lifecycle only. Test translation directly without a runtime, including
+unsupported IR and the coordinate convention. Keep actual execution
+evidence and record the translated commands alongside the session trace.
+No generic command DSL, registry, compiler hierarchy or frontend change.

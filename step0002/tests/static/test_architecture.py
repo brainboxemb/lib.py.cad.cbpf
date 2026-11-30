@@ -67,6 +67,11 @@ def test_layer_dependencies() -> None:
             "forge.backend",
             "forge.backend.solidcraft.session",
             "forge.diagnostics",
+            "forge.backend.solidcraft.translation",
+            "forge.ir.model",
+        },
+        "backend/solidcraft/translation.py": {
+            "forge.diagnostics",
             "forge.ir.box",
             "forge.ir.model",
         },
@@ -99,7 +104,7 @@ def test_public_definitions_precede_private_helpers() -> None:
 
 
 def test_engine_has_no_concrete_geometry_dependency() -> None:
-    for name in ("forge.py", "__main__.py"):
+    for name in ("forge.py", "__main__.py", "backend/solidcraft/backend.py"):
         tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
         assert not any(
             isinstance(node, ast.Name) and node.id in {"Box", "BoxIR"}
