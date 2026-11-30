@@ -70,7 +70,18 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translation",
             "forge.ir.model",
         },
+        "backend/solidcraft/commands/__init__.py": {
+            "forge.backend.solidcraft.commands.box",
+            "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/commands/command.py": {"abc"},
+        "backend/solidcraft/commands/box.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
         "backend/solidcraft/translation.py": {
+            "forge.backend.solidcraft.commands",
+            "forge.ir.shape",
             "forge.diagnostics",
             "forge.ir.box",
             "forge.ir.model",
@@ -107,6 +118,6 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
     for name in ("forge.py", "__main__.py", "backend/solidcraft/backend.py"):
         tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
         assert not any(
-            isinstance(node, ast.Name) and node.id in {"Box", "BoxIR"}
+            isinstance(node, ast.Name) and node.id in {"Box", "BoxIR", "BoxCommand"}
             for node in ast.walk(tree)
         )

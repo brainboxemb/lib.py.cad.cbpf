@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.backend.solidcraft.session import SolidCraftSession
-from forge.backend.solidcraft.translation import translate
+from forge.backend.solidcraft.translation import SolidCraftTranslator
 from forge.diagnostics import ForgeError
 from forge.ir.model import ModelIR
 
@@ -20,10 +20,11 @@ class SolidCraftBackend(Backend):
     def __init__(self, command: tuple[str, ...] = ("solidcraft-cli",)) -> None:
         """Select the native CLI or an explicit container command prefix."""
         self._command = command
+        self._translator = SolidCraftTranslator()
 
     def execute(self, model: ModelIR, output: Path) -> ExecutionResult:
         """Translate, execute, measure and save, returning observed geometry."""
-        commands = translate(model)
+        commands = self._translator.translate(model)
         output = output.resolve()
         output.mkdir(parents=True, exist_ok=True)
         execution_id = str(uuid4())
@@ -35,7 +36,7 @@ class SolidCraftBackend(Backend):
             with session:
                 names: list[Any] = []
                 for command in commands:
-                    created = self._payload(session.call("execute", command))
+                    created = self._payload(session.call("execute", command.to_dict()))
                     created_names = created.get("created_bodies")
                     if not isinstance(created_names, list):
                         raise self._invalid("Missing created body identities.")
@@ -82,7 +83,10 @@ class SolidCraftBackend(Backend):
                         "execution_id": execution_id,
                         "backend": "solidcraft",
                         "status": status,
-                        "translated_commands": commands,
+                        "translated_commands": [
+                            command.to_dict() for command in commands
+                        ],
+                        "command_types": [type(command).__name__ for command in commands],
                         "ir_object_index": 0,
                         "trace": session.trace,
                     },

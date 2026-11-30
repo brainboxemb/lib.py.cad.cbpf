@@ -63,6 +63,14 @@ def test_real_solidcraft_box() -> None:
     (output / "verification.json").write_text(
         json.dumps(verification, indent=2), encoding="utf-8"
     )
+    execution = json.loads((output / "execution.json").read_text(encoding="utf-8"))
+    assert execution["command_types"] == ["BoxCommand"]
+    sent = [
+        item["request"]["params"]["arguments"]
+        for item in execution["trace"]
+        if item.get("request", {}).get("params", {}).get("name") == "execute"
+    ]
+    assert sent == execution["translated_commands"]
     assert all(checks.values()), verification
     assert result.design.stat().st_size > 0
     assert result.preview.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

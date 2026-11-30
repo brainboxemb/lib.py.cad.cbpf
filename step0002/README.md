@@ -32,8 +32,11 @@ result = forge.execute(ir, SolidCraftBackend(), Path("build/manual"))
 ```
 
 Forge owns the application entry point. Backend defines the execution contract.
-translation.py maps ModelIR to native SolidCraft commands without a runtime.
-SolidCraftBackend executes those commands and interprets returned geometry.
+SolidCraftTranslator maps ModelIR to native Command objects without a runtime.
+For a box the chain is Box -> BoxIR -> BoxCommand. BoxCommand owns native
+parameters and serialization; the translator owns the IR-to-command mapping.
+SolidCraftBackend executes Command objects polymorphically and interprets
+returned geometry without knowing concrete command classes.
 SolidCraftSession owns the native process and JSON-RPC communication.
 The backend uses one persistent headless SolidCraft session for create,
 measure, save and screenshot. No AI or external MCP service is needed.
@@ -43,6 +46,11 @@ records the pulled image digest. Backend-only setup does not affect frontend
 qualification. See change 0006. Expected geometry: one closed solid,
 24000 mm³, bounds [-30,-20,0] to [30,20,10]. Backend tests compare actual
 measurements to these independent expectations.
+
+All modeling, translation and execution behavior belongs to the importable
+forge Python package. The model.py example and the optional CLI are consumers,
+not alternative implementations. Library methods never require running a
+separate Python script to translate or execute geometry.
 
 The current scope is exactly one supported BoxIR; other backend operations
 are rejected explicitly. No change to step0001.

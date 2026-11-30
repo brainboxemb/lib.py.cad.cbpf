@@ -174,3 +174,28 @@ lifecycle only. Test translation directly without a runtime, including
 unsupported IR and the coordinate convention. Keep actual execution
 evidence and record the translated commands alongside the session trace.
 No generic command DSL, registry, compiler hierarchy or frontend change.
+
+## Object-oriented library and native commands
+
+The maintainer requests an identifiable OO chain: Box (public frontend),
+BoxIR (neutral intent), BoxCommand (native operation). Supersedes the
+dictionary-valued translation design above. Keep all functionality in the
+importable forge library. Example scripts and the CLI consume its API;
+they do not implement modeling, translation or backend behavior.
+
+Use immutable backend-specific command objects in
+backend/solidcraft/commands/. The Command contract defines to_dict(),
+used polymorphically by the execution coordinator. BoxCommand owns typed
+native parameters and the solid.box payload. SolidCraftTranslator owns the
+model scope and selection/conversion of supported IR types. It provides
+model and individual shape translation through its public methods.
+SolidCraftBackend composes the translator and session; neither it nor
+the session knows concrete shape or command classes. No standalone
+translation script, generic command DSL, registry or extra factory.
+The JSON representation is created at the native communication boundary.
+
+Record concrete command types and the corresponding native payload in
+execution evidence. Tests prove Box -> BoxIR -> BoxCommand, independent
+payload serialization, unsupported IR diagnostics and actual transmitted
+commands. The real runtime test still verifies measured geometry. Preserve
+step0001 and the public user model. Qualify on dev without promoting main.

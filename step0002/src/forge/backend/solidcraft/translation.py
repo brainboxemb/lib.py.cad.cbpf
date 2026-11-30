@@ -1,42 +1,49 @@
-"""Translate neutral model intent into native SolidCraft commands."""
+"""Translate neutral model intent into native SolidCraft command objects."""
 
+from forge.backend.solidcraft.commands import BoxCommand, Command
 from forge.diagnostics import ForgeError
 from forge.ir.box import BoxIR
 from forge.ir.model import ModelIR
+from forge.ir.shape import ShapeIR
 
 
-def translate(model: ModelIR) -> list[dict[str, object]]:
-    """Return native creation commands without starting a runtime.
+class SolidCraftTranslator:
+    """Map neutral model and shape contracts to native CAD operations."""
 
-    Step0002 supports exactly one box. Geometry semantics and native command
-    parameters are owned here, not by the session or execution coordinator.
+    def translate(self, model: ModelIR) -> list[Command]:
+        """Translate a model without starting a runtime.
 
-    Args:
-        model: Backend-neutral model intent.
+        Step0002 supports exactly one geometry object.
 
-    Returns:
-        Native SolidCraft command dictionaries in execution order.
+        Raises:
+            ForgeError: The model exceeds the supported step scope.
+        """
+        if len(model.objects) != 1:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Step0002 supports exactly one geometry object.",
+                "backend_translation",
+            )
+        return self.translate_shape(model.objects[0])
 
-    Raises:
-        ForgeError: The model is outside the supported step scope.
-    """
-    if len(model.objects) != 1 or not isinstance(model.objects[0], BoxIR):
+    def translate_shape(self, shape: ShapeIR) -> list[Command]:
+        """Convert one geometry object into native command objects.
+
+        Raises:
+            ForgeError: This backend does not support the IR type.
+        """
+        if isinstance(shape, BoxIR):
+            return [
+                BoxCommand(
+                    length=shape.length,
+                    width=shape.width,
+                    height=shape.height,
+                    corner=(-shape.length / 2, -shape.width / 2, 0.0),
+                    body_name="Box",
+                )
+            ]
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION",
-            "Step0002 supports exactly one BoxIR in SolidCraft.",
+            f"Unsupported SolidCraft geometry: {type(shape).__name__}.",
             "backend_translation",
         )
-    box = model.objects[0]
-    return [
-        {
-            "command": "solid.box",
-            "params": {
-                "length": box.length,
-                "width": box.width,
-                "height": box.height,
-                "corner": [-box.length / 2, -box.width / 2, 0],
-                "operation": "new",
-                "body_name": "Box",
-            },
-        }
-    ]
