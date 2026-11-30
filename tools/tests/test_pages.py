@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 
 from forge_dev_tools.pages.generator import SiteGenerator
@@ -105,3 +106,76 @@ def test_candidate_model_results_use_candidate_evidence(tmp_path: Path) -> None:
     text = "\n".join(generator._model_results("step0005", None, set(), build, evidence))
     assert f"/{build}/step0005/examples/join/preview.png" in text
     assert "[Model source]" not in text
+
+
+def test_candidate_model_source_matches_tested_merge(
+    tmp_path: Path, monkeypatch
+) -> None:
+    step = "step0006"
+    merge = "a" * 40
+    build = "b" * 40
+    prefix = f"{step}/examples/"
+    models = {
+        f"{prefix}cut/model.py": "from forge import Box\nmodel = Box(60, 40, 10) - Box(20, 10, 20)",
+        f"{step}/design-log.md": "# Design log",
+    }
+    manifest_path = f"{step}/manifest.json"
+    artifacts = {
+        manifest_path: json.dumps({"source_sha": merge, "result": "passed"}),
+        f"{prefix}cut/preview.png": "",
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "files", lambda ref: list(models))
+    monkeypatch.setattr(
+        reader, "read", lambda ref, path: (models if ref == merge else artifacts)[path]
+    )
+    generator = SiteGenerator(reader, "owner/repo")
+    page_path = tmp_path / "steps" / step / "_index.md"
+    generator._step(step, merge, build, set(), set(artifacts), tmp_path, candidate=True)
+    page = page_path.read_text(encoding="utf-8")
+    assert page.index("preview.png") < page.index("model = Box(60, 40, 10)")
+    assert f"/{merge}/{prefix}cut/model.py" in page
+    assert f"/{merge}/{step}/design-log.md" in page
+    generator._step(
+        step, "c" * 40, build, set(), set(artifacts), tmp_path, candidate=True
+    )
+    page = page_path.read_text(encoding="utf-8")
+    assert "preview.png" in page
+    assert "Tested source is unavailable" in page
+    assert "model = Box" not in page
+    monkeypatch.setattr(reader, "revision", lambda ref: None)
+    generator._step(step, merge, build, set(), set(artifacts), tmp_path, candidate=True)
+    assert "Tested source is unavailable" in page_path.read_text(encoding="utf-8")
+
+
+def test_candidate_fetch_does_not_change_checkout(tmp_path: Path) -> None:
+    origin = tmp_path / "origin"
+    checkout = tmp_path / "checkout"
+    subprocess.run(["git", "init", "-b", "main", str(origin)], check=True)
+    subprocess.run(
+        ["git", "-C", str(origin), "config", "user.name", "Test"], check=True
+    )
+    subprocess.run(
+        ["git", "-C", str(origin), "config", "user.email", "test@example.invalid"],
+        check=True,
+    )
+    (origin / "model.py").write_text("trusted", encoding="utf-8")
+    subprocess.run(["git", "-C", str(origin), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(origin), "commit", "-m", "trusted"], check=True)
+    subprocess.run(["git", "clone", str(origin), str(checkout)], check=True)
+    reader = GitSource(checkout)
+    head = reader.revision("HEAD")
+    (origin / "model.py").write_text("candidate", encoding="utf-8")
+    subprocess.run(["git", "-C", str(origin), "commit", "-am", "candidate"], check=True)
+    merge = GitSource(origin).revision("HEAD")
+    assert merge is not None
+    subprocess.run(
+        ["git", "-C", str(origin), "update-ref", "refs/pull/7/merge", merge],
+        check=True,
+    )
+    assert reader.candidate_revision(7, "f" * 40) is None
+    assert reader.candidate_revision(7, merge) == merge
+    assert reader.read(merge, "model.py") == "candidate"
+    assert reader.revision("HEAD") == head
+    assert (checkout / "model.py").read_text(encoding="utf-8") == "trusted"

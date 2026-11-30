@@ -80,6 +80,7 @@ class SiteGenerator:
                         "| --- | --- | ---: | ---: | ---: |",
                     ]
                 )
+                self._source.candidate_revision(int(owner["pr"]), owner["merge_sha"])
                 for step in sorted(
                     {
                         path.split("/")[0]
@@ -217,14 +218,17 @@ class SiteGenerator:
                 "",
             ]
         )
-        source = None if candidate else qualified or (head if not manifest else None)
+        if candidate:
+            source = qualified if qualified == head else None
+        else:
+            source = qualified or (head if not manifest else None)
         files = set(self._source.files(source)) if source else set()
         if candidate:
             if head:
                 lines.extend([f"[Tested source]({self._link(head, step)})", ""])
-        elif not qualified and manifest:
-            lines.append(
-                "Qualified source is unavailable; current source is not substituted."
+        if manifest and not source:
+            lines.extend(
+                ["Tested source is unavailable; current source is not substituted.", ""]
             )
         readme = f"{step}/README.md"
         if source and readme in files:
@@ -234,6 +238,9 @@ class SiteGenerator:
                     "",
                 ]
             )
+        design_log = f"{step}/design-log.md"
+        if source and design_log in files:
+            lines.extend([f"[Design log]({self._link(source, design_log)})", ""])
         lines.extend(
             self._model_results(
                 step, source, files, build if manifest else None, evidence
