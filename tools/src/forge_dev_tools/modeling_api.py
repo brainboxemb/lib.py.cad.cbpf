@@ -238,6 +238,19 @@ def generate_modeling(
             for symbol in binding["symbols"]
         ]
     data = {"schema": 1, "step": step.name, "operations": operations}
+    config = yaml.safe_load((step / "api-bindings.yml").read_text(encoding="utf-8"))
+    auxiliary = set(config.get("auxiliary_types", []))
+    types = [entry for entry in inventory if "value_type" in entry]
+    if {entry["symbol"] for entry in types} != auxiliary:
+        raise ValueError("Geometry type documentation must match auxiliary exports")
+    if types:
+        data["geometry_types"] = [
+            {
+                **entry,
+                "name": entry["symbol"].rsplit(".", 1)[-1],
+            }
+            for entry in types
+        ]
     (output / "modeling.json").write_text(
         json.dumps(data, indent=2) + "\n", encoding="utf-8"
     )

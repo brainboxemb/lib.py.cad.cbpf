@@ -55,9 +55,23 @@ symbols:
   forge.Axis:
     concept: geometry.axis
     group: Geometric values
+    value_type: enum
+    usage:
+      - description: Select the positive X direction for a cylinder.
+        code: |
+          from forge import Axis, Cylinder
+
+          model = Cylinder(d=10, h=20, axis=Axis.X)
   forge.Vector:
     concept: geometry.vector
     group: Geometric values
+    value_type: dataclass
+    usage:
+      - description: Select a diagonal direction; magnitude does not set the cylinder height.
+        code: |
+          from forge import Cylinder, Vector
+
+          model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
   forge.Cylinder:
     concept: primitives.cylinder
     group: Primitives

@@ -1,5 +1,6 @@
 """Generate a source-only API inventory and human-readable Markdown."""
 
+import ast
 import json
 from pathlib import Path
 from typing import Any
@@ -76,6 +77,34 @@ def generate(step: Path, output: Path) -> None:
         ]
         if fields:
             entry["fields"] = fields
+        if "value_type" in concept:
+            entry["value_type"] = concept["value_type"]
+            entry["usage"] = concept["usage"]
+            for usage in entry["usage"]:
+                if not usage["description"].strip():
+                    raise ValueError(f"Missing value-type usage description: {name}")
+                ast.parse(usage["code"])
+            if entry["value_type"] == "enum":
+                if not any(str(base).split(".")[-1] == "Enum" for base in obj.bases):
+                    raise ValueError(f"Expected an Enum: {name}")
+                entry["values"] = [
+                    {"name": key, "value": str(value.value)}
+                    for key, value in obj.members.items()
+                    if not key.startswith("_")
+                    and value.is_attribute
+                    and value.value is not None
+                ]
+            elif entry["value_type"] == "dataclass":
+                if not fields or not any(
+                    "dataclass" in str(item.value) for item in obj.decorators
+                ):
+                    raise ValueError(f"Expected an annotated dataclass: {name}")
+                parameters = [f"{field['name']}: {field['type']}" for field in fields]
+                entry["constructor"] = (
+                    f"{name.rsplit('.', 1)[-1]}({', '.join(parameters)})"
+                )
+            else:
+                raise ValueError(f"Unknown value type: {name}")
         if "example" in concept:
             example = step / concept["example"]
             if not example.is_file():
