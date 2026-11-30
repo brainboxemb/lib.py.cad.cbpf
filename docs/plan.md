@@ -5,24 +5,18 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Public modeling API and cheatsheet (#30)
+### Step0005 — Common Shape and connector substitution (#33, #36)
 
-S4 geometry and corrections are qualified on dev (PR #25). Complete
-the independently defined, categorized modeling contracts in S1–S4
-(change 0015), source binding validation and executable contract
-examples. Publish readable API Reference and Cheatsheet, separate from
-developer internals. Verify candidate and permanent Pages output before
-S5. The stable CAD source lane is not being promoted by this tooling
-change.
-
-### Step0005 — Relative move and Boolean Join backend execution
-
-After the public API review, document and review move and Join execution
-using the existing contract examples on StubBackend and SolidCraft. Prove result identity,
-actual native geometry and trace; keep simulated evidence separate.
-Prove both overlapping and face-touching stacked boxes, centered XYZ
-origin, native body identity, and real geometry. No other Boolean
-operation is required in S5.
+Implement the approved [three-use-case design](design/shape-ir-backend.md)
+in a new independently installable S5 snapshot (PR #35). Changes 0016,
+0017 and 0018 cover common immutable ShapeIR, geometric placement,
+ordered composites, readable API usage and the real SolidCraft backend
+with native or scripted line connector. Preserve S1–S4. Qualify centered
+and translated boxes, overlapping and touching unions, chained and
+translated composites; compare independent wire fixtures and observed
+native geometry. Distinguish simulated and native evidence. Complete
+candidate and permanent Pages verification before S6. No public
+Component, explicit history move, or generic CSG expansion yet.
 
 ### Step0006 — Boolean Cut and Intersect
 
@@ -32,9 +26,26 @@ Reuse the proven frontend/IR/backend path. Test operand order,
 nested expressions, native geometry and explicit failure behavior.
 No optional fillet radius/segments or new public function aliases.
 
+### Next conceptual reviews after the basic Boolean proof
+
+See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
+Review heterogeneous primitives (e.g. cylinder and sphere), semantic
+anchors and alignment, topology-dependent face references, and
+components/independent bodies followed by reusable occurrences. Develop
+each through API, neutral IR, Engine, backend, scripted connector and
+native evidence, with separate approval before implementation. Exact
+snapshot boundaries and public signatures remain open.
+
+### Deferred catalog implementation strategy
+
+Keep direct typed code for now. Compare handwritten code, generation,
+interpreted declarative mappings and hybrid approaches when the basic
+modeling semantics are clear and a catalog of roughly ten shapes makes
+repetition measurable. No generator or mapping interpreter yet.
+
 ### Later
 
-Independent objects (REQ-009), transforms, assemblies and other
+Further transforms, parameters, configurations, assemblies and other
 requirements retain separate proofs. PythonSCAD is a semantic reference,
 not a replacement for the existing Forge operator API.
 
@@ -47,7 +58,7 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S4 public API review -> S5 -> S6, with qualification at each boundary.
+S5 composition and connector qualification -> S6, with qualification at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
 only at an explicitly reviewed meaningful boundary. S1–S4 corrections and S4 geometry intent are qualified on dev; stable
 CAD source promotion remains a separately reviewed boundary.

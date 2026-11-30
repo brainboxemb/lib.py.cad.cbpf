@@ -4,8 +4,8 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |
-| REQ-001 | Public Python CAD API works without backend | S1 | Load a single-box Python model file using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. |
-| REQ-002 | Backend-neutral IR | S1 | Assert typed representation of box dimensions; no engine/backend imports. |
+| REQ-001 | Public Python CAD API works without backend | S1 | Load a single-box Python model file returning a Shape directly using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. |
+| REQ-002 | Backend-neutral IR | S1 | Assert typed representation of centered box dimensions; no engine/backend imports. |
 | REQ-003 | Inspectable IR | S1 | Produce deterministic JSON evidence of the example; serialization is not required for execution. |
 | REQ-004 | Layered verification | S1 | Static, unit and script integration gates run independently. |
 | REQ-005 | Generated API reference | S1 | Generate Markdown reference with public signature, types and docstring from source. |
@@ -13,7 +13,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-007 | Independent backend setup | S2 | Document pinned runtime, installation, health check and separate runtime test invocation. |
 | REQ-008 | API-to-execution traceability | S2 | Link example API call, IR operation and observed backend action/result through an execution ID. |
 | REQ-009 | Multiple independent objects | Later | Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. |
-| REQ-010 | Transformations | S5+ | Verify intended coordinate transform and actual geometry. |
+| REQ-010 | Transformations | S4/S5+ | Verify relative translation intent and actual geometry; Box defaults to centered XYZ. |
 | REQ-011 | Boolean operations | S4–S6 | Verify union/difference semantics and resulting geometry. |
 | REQ-012 | Geometric queries and references | Later | Query actual backend topology and resolve a reference or report ambiguity. |
 | REQ-013 | Parametric modeling | Later | Change a parameter and verify dependent geometry. |
@@ -30,7 +30,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-024 | Readable object-oriented source and architecture | S0/S1 | Shared style rules configured and dependency boundaries checked; step review explains new owners. |
 | REQ-025 | Concept overview and backend support | S1/S2 | Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. |
 | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |
-| REQ-027 | Selectable test backend | S3 | Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly. |
+| REQ-027 | Selectable test connector | S3/S5 | Historical S3 uses StubBackend. S5 substitutes only the final connector while executing real backend translation and protocol/result handling; simulated evidence is labeled. |
 | REQ-028 | Shared PR evidence | S2 closeout | One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes. |
 
 ## Phase gates
@@ -38,9 +38,9 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 - S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.
 - S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
-- S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.
-- S4 / step0004: Boolean Join (+ and |), frontend and typed IR.
-- S5 / step0005: execute Join on the stub and SolidCraft backends.
+- S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract in S1–S4 to return a Shape directly, without a public Model wrapper.
+- S4 / step0004: Boolean Join (+ and |) and relative move, frontend and typed IR.
+- S5 / step0005: execute relative move and Join through SolidCraftBackend with both native and scripted connectors.
 - S6 / step0006: Boolean Cut (-) and Intersect (&) end to end.
 - Later: order independent objects, transforms, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.
 
