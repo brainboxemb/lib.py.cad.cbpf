@@ -5,26 +5,19 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0009 — Oriented object references and attachment (#56)
+### Step0010 — On and Align (#61)
 
-S8 passed full candidate qualification and was merged into dev at
-97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification
-46479576859 passed. See the [accepted S8 design log](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/97d9db66fd603cc7e5ebfc27fafbff14d6130274/step0008/design-log.md).
-
-The approved candidate is PR #58: named object references and oriented
-attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its
-object-local datums as it turns; Anchor still selects world bounds.
-Attachment and Boolean operations remain separate. Full qualification
-and permanent publication are required. Persistent native attachment
-constraints are not established; review them with native topology and
-parametric dependencies. Geometry source layout and Pages fixes are
-tracked in #53 (PRs #59 and #60).
+S9 merged to dev at 1b774c82; permanent qualification 46495124522 passed.
+The maintainer selected on and align together as the next placement slice.
+Review [change 0029](changes/0029-on-and-align.md) and approve the exact
+surface-relative positioning contract before implementing an independent
+S10 snapshot. Preserve the existing S9 named reference and attach semantics.
 
 ### Subsequent conceptual reviews
 
 See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
 Topology-dependent faces, explicit composite bounds anchors, independent
-bodies/Components, alignment and reusable occurrences remain separate reviews.
+bodies/Components and reusable occurrences remain separate reviews.
 Develop each through API, neutral IR, Engine, backend, scripted connector
 and native evidence with explicit approval.
 
@@ -60,6 +53,6 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S9 attachment qualification -> face references -> independent objects and Components, with qualification and review at each boundary.
+S10 on/align -> face references -> independent objects and Components, with qualification and review at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S8 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.
+only at an explicitly reviewed meaningful boundary. S1–S9 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.
