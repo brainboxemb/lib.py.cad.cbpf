@@ -98,7 +98,9 @@ def _inspect(backend, identity):
 
 
 def _geometry_matches(sketch):
-    curves = sketch["curves"]
+    # SolidCraft may add construction diagonals to a centered rectangle.
+    # Verify material-boundary curves, not auxiliary construction geometry.
+    curves = [curve for curve in sketch["curves"] if not curve["construction"]]
     lines = [curve for curve in curves if curve["type"] == "line"]
     circles = sorted(
         (curve for curve in curves if curve["type"] == "circle"),

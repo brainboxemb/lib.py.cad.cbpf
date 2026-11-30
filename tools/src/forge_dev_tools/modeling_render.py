@@ -106,7 +106,7 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
             )
             current = category
         syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
-        if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\-'\"]+", syntax):
+        if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\'\"-]+", syntax):
             raise ValueError(f"Invalid operation syntax: {op['id']}")
         lines.append(
             f"| [{_text(op['name'])}]({reference}#{operation_anchor(op['id'])}) | "
