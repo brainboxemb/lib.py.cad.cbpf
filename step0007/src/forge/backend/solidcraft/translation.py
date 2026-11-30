@@ -25,7 +25,9 @@ class PlannedCommand:
     target: int | None = None
     tool: int | None = None
 
-    def bind(self, results: list[str]) -> BoxCommand | CylinderCommand | SphereCommand | CombineCommand:
+    def bind(
+        self, results: list[str]
+    ) -> BoxCommand | CylinderCommand | SphereCommand | CombineCommand:
         """Bind native identities without predicting body names."""
         if isinstance(self.command, CombineCommand):
             assert self.target is not None and self.tool is not None
@@ -65,7 +67,11 @@ class SolidCraftTranslator:
         position = _position(shape, parent)
         geometry = shape.geometry
         if not isinstance(geometry, BooleanIR):
-            name = type(geometry).__name__.removesuffix("IR")
+            name = (
+                "Box" if isinstance(geometry, BoxIR)
+                else "Cylinder" if isinstance(geometry, CylinderIR)
+                else "Sphere"
+            )
             if commands:
                 name += str(len(commands) + 1)
             commands.append(PlannedCommand(_primitive(geometry, position, "new", name)))

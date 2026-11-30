@@ -52,3 +52,31 @@ symbols:
     execution_evidence: ../examples/move/execution.json
     verification_evidence: ../examples/move/verification.json
     stub_evidence: ../examples/stub_move/execution.json
+  forge.Axis:
+    concept: geometry.axis
+    group: Geometric values
+  forge.Vector:
+    concept: geometry.vector
+    group: Geometric values
+  forge.Cylinder:
+    concept: primitives.cylinder
+    group: Primitives
+    example: examples/cylinder_diagonal/model.py
+    ir_evidence: ../examples/cylinder_diagonal/ir.json
+    execution_evidence: ../examples/cylinder_diagonal/execution.json
+    verification_evidence: ../examples/cylinder_diagonal/verification.json
+    stub_evidence: ../examples/stub_cylinder_diagonal/execution.json
+  forge.Sphere:
+    concept: primitives.sphere
+    group: Primitives
+    example: examples/sphere/model.py
+    ir_evidence: ../examples/sphere/ir.json
+    execution_evidence: ../examples/sphere/execution.json
+    verification_evidence: ../examples/sphere/verification.json
+    stub_evidence: ../examples/stub_sphere/execution.json
+  forge.ir.CylinderIR:
+    concept: inspection.cylinder-ir
+    group: IR inspection
+  forge.ir.SphereIR:
+    concept: inspection.sphere-ir
+    group: IR inspection

@@ -6,7 +6,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "__init__.py": {"forge.frontend", "forge.diagnostics"},
+        "__init__.py": {"forge.frontend", "forge.diagnostics", "forge.geometry"},
         "__main__.py": {
             "argparse",
             "json",
@@ -33,12 +33,29 @@ def test_layer_dependencies() -> None:
         "frontend/__init__.py": {"forge.frontend.shapes"},
         "frontend/shapes/__init__.py": {
             "forge.frontend.shapes.box",
+            "forge.frontend.shapes.cylinder",
+            "forge.frontend.shapes.sphere",
             "forge.frontend.shapes.shape",
         },
         "frontend/shapes/box.py": {"forge.ir", "forge.frontend.shapes.shape"},
         "frontend/shapes/shape.py": {"__future__", "forge.ir.shape"},
-        "ir/__init__.py": {"forge.ir.box", "forge.ir.model", "forge.ir.shape"},
-        "ir/box.py": {"math", "dataclasses", "forge.diagnostics"},
+        "frontend/shapes/cylinder.py": {
+            "forge.frontend.shapes.shape", "forge.geometry", "forge.ir",
+        },
+        "frontend/shapes/sphere.py": {"forge.frontend.shapes.shape", "forge.ir"},
+        "geometry/__init__.py": {"forge.geometry.axis", "forge.geometry.vector"},
+        "geometry/axis.py": {"enum"},
+        "geometry/vector.py": {"math", "dataclasses", "forge.diagnostics"},
+        "ir/__init__.py": {
+            "forge.ir.box", "forge.ir.model", "forge.ir.shape",
+            "forge.ir.cylinder", "forge.ir.sphere",
+        },
+        "ir/dimensions.py": {"math", "forge.diagnostics"},
+        "ir/cylinder.py": {
+            "dataclasses", "forge.diagnostics", "forge.geometry", "forge.ir.dimensions",
+        },
+        "ir/sphere.py": {"dataclasses", "forge.ir.dimensions"},
+        "ir/box.py": {"dataclasses", "forge.ir.dimensions"},
         "ir/model.py": {"dataclasses", "forge.ir.shape"},
         "ir/shape.py": {
             "__future__",
@@ -47,6 +64,8 @@ def test_layer_dependencies() -> None:
             "typing",
             "forge.diagnostics",
             "forge.ir.box",
+            "forge.ir.cylinder",
+            "forge.ir.sphere",
         },
         "backend/__init__.py": {"abc", "dataclasses", "pathlib", "forge.ir.model"},
         "backend/solidcraft/__init__.py": {
@@ -96,6 +115,8 @@ def test_layer_dependencies() -> None:
         "backend/solidcraft/commands/__init__.py": {
             "forge.backend.solidcraft.commands.box",
             "forge.backend.solidcraft.commands.combine",
+            "forge.backend.solidcraft.commands.cylinder",
+            "forge.backend.solidcraft.commands.sphere",
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/command.py": {"abc"},
@@ -107,12 +128,21 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
+        "backend/solidcraft/commands/cylinder.py": {
+            "dataclasses", "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/commands/sphere.py": {
+            "dataclasses", "forge.backend.solidcraft.commands.command",
+        },
         "backend/solidcraft/translation.py": {
+            "forge.geometry",
             "dataclasses",
             "forge.backend.solidcraft.commands",
             "forge.ir.shape",
             "forge.diagnostics",
             "forge.ir.box",
+            "forge.ir.cylinder",
+            "forge.ir.sphere",
             "forge.ir.model",
         },
     }
@@ -148,6 +178,6 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
         tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
         assert not any(
             isinstance(node, ast.Name)
-            and node.id in {"Box", "BoxIR", "BoxCommand", "BooleanShape", "BooleanIR"}
+            and node.id in {"Box", "BoxIR", "BoxCommand", "BooleanShape", "BooleanIR", "Cylinder", "CylinderIR", "Sphere", "SphereIR", "CylinderCommand", "SphereCommand"}
             for node in ast.walk(tree)
         )
