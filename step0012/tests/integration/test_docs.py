@@ -14,6 +14,8 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives3d.cylinder",
         "primitives3d.sphere",
         "sketch.sketch",
+        "features.extrude",
+        "features.extrude-sketch",
         "transformations.align",
         "transformations.at",
         "transformations.attach",
@@ -45,10 +47,13 @@ def test_public_api_and_qualified_evidence() -> None:
     assert {item["name"] for item in data["geometry_types"]} == {
         "Anchor",
         "Axis",
+        "Direction",
         "Plane",
         "Reference",
         "Vector",
     }
+    assert "profile.extrude(distance, *, dir=None)" in reference
+    assert "sketch.extrude(distance, *, dir=None)" in reference
     assert "entity.move(x=0, y=0)" in reference
     assert "BooleanIR" not in reference
 

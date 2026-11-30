@@ -1,6 +1,6 @@
 explicit_enum_values: true
 shape: forge.frontend.shapes.shape.Shape
-method_owners: [forge.frontend.sketch.Shape2D]
+method_owners: [forge.frontend.sketch.Shape2D, forge.Sketch]
 constructors:
   - forge.Sketch
   - forge.Circle2D
@@ -8,7 +8,7 @@ constructors:
   - forge.Box
   - forge.Cylinder
   - forge.Sphere
-auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane]
+auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction]
 operations:
   primitives3d.box:
     symbols: [forge.Box.__init__]
@@ -95,3 +95,13 @@ operations:
     evidence_case: union2d
     native: not verified
     stub: not verified
+  features.extrude:
+    symbols: [forge.frontend.sketch.Shape2D.extrude]
+    owner: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: extrude_positive
+  features.extrude-sketch:
+    symbols: [forge.Sketch.extrude]
+    owner: forge.Sketch
+    evidence: forge.Sketch
+    evidence_case: extrude_tube

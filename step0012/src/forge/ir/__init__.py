@@ -2,6 +2,7 @@
 
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
+from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.shape import AlignmentIR, AttachmentIR, BodyMoveIR, BooleanIR, ShapeIR
 from forge.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
@@ -15,6 +16,7 @@ __all__ = [
     "BoxIR",
     "Circle2DIR",
     "CylinderIR",
+    "ExtrudeIR",
     "ModelIR",
     "Rectangle2DIR",
     "ShapeIR",

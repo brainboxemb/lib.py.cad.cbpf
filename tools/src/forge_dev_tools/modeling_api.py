@@ -150,6 +150,8 @@ def validate_bindings(
     expected.update(f"{name}.__init__" for name in constructors)
     for name in constructors:
         constructor = package[name.removeprefix("forge.")]
+        if name in owners:
+            continue
         for method, member in constructor.members.items():
             if member.is_function and not method.startswith("_") and method != "to_ir":
                 raise ValueError(
@@ -216,7 +218,10 @@ def validate_bindings(
             elif str(member.returns) == "Self":
                 returned = owners[owner_path]
             else:
-                returned = owners[owner_path].parent[str(member.returns)]
+                canonical_owner = package[
+                    owners[owner_path].canonical_path.removeprefix("forge.")
+                ]
+                returned = canonical_owner.parent[str(member.returns)]
             if returned.canonical_path != expected_return.canonical_path and not any(
                 base.canonical_path == expected_return.canonical_path
                 for base in returned.mro()
