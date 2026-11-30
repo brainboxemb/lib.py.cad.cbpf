@@ -8,9 +8,19 @@ def test_generated_public_inventory() -> None:
     docs = root / "docs"
     inventory = json.loads((docs / "api.json").read_text(encoding="utf-8"))
     symbols = {item["symbol"]: item for item in inventory["symbols"]}
-    assert set(symbols) == {"forge.Box", "forge.ir.BoxIR", "forge.engine.ForgeEngine"}
+    assert set(symbols) == {
+        "forge.Box",
+        "forge.Model",
+        "forge.ForgeError",
+        "forge.ir.BoxIR",
+        "forge.ir.ModelIR",
+        "forge.engine.ForgeEngine",
+    }
     engine = symbols["forge.engine.ForgeEngine"]
-    assert any("load_model(" in m["signature"] for m in engine["members"])
+    assert any(
+        "load_model(path: Path) -> ModelIR" == m["signature"]
+        for m in engine["members"]
+    )
     box = symbols["forge.Box"]
     assert box["concept"] == "primitives.box"
     assert box["backend_execution"] == "not present"

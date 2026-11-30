@@ -1,6 +1,6 @@
 # Change 0003 — Generic model loading and diagnostics
 
-Status: proposed for review before implementation. Issue #5. Correct the
+Status: implementation authorized in maintainer chat on 2026-11-30; qualification pending. Issue #5. Correct the
 unaccepted step0001 architecture on dev; do not extend backend scope.
 
 ## Problem

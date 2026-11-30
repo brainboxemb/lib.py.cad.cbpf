@@ -30,6 +30,8 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-024 | Readable object-oriented source and architecture | S0/S1 | Shared style rules configured and dependency boundaries checked; step review explains new owners. |
 | REQ-025 | Concept overview and backend support | S1/S2 | Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. |
 
+| REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |
+
 ## Phase gates
 
 - S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.

@@ -52,3 +52,11 @@ Explain the change in responsibilities, API, dependency graph, requirement impac
 ## Object-oriented design
 
 Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and ForgeEngine consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.
+
+## Generic model loading and diagnostics
+
+The engine loads the frontend Model contract and returns ModelIR, without
+knowledge of concrete geometry. Model owns Shape objects and converts them
+polymorphically into ShapeIR values. ForgeError is a shared diagnostic
+contract with stable codes, source context and exception chaining. The CLI
+renders the same error object consumed by future MCP integrations.

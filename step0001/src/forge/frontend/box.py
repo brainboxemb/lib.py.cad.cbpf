@@ -1,9 +1,10 @@
 """Public CAD primitives."""
 
+from forge.frontend.shape import Shape
 from forge.ir import BoxIR
 
 
-class Box:
+class Box(Shape):
     """A rectangular solid intent, centered in XY with its base at Z=0.
 
     Dimensions are in millimeters. Construction does not execute geometry.
@@ -18,8 +19,7 @@ class Box:
             height: Positive dimension along Z.
 
         Raises:
-            TypeError: A dimension is not an int or float, or is a bool.
-            ValueError: A dimension is not finite and strictly positive.
+            ForgeError: A dimension is not a finite positive number.
         """
         self._ir = BoxIR(length, width, height)
 

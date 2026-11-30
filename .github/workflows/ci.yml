@@ -6,6 +6,17 @@ on:
   push:
     branches: [main, dev]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Qualification or read-only all-step regression
+        type: choice
+        options: [all-steps, qualification]
+        default: all-steps
+      run_strategy:
+        description: Failure strategy override
+        type: choice
+        options: [default, continue-on-error, fail-fast]
+        default: default
 
 permissions:
   contents: read
@@ -15,23 +26,28 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  qualify-pr:
-    if: github.event_name == 'pull_request'
+  qualify-read-only:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all-steps' || (github.ref_name != 'main' && github.ref_name != 'dev')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: ./.github/actions/qualify
+        with:
+          mode: ${{ inputs.mode || 'qualification' }}
+          run_strategy: ${{ inputs.run_strategy || 'default' }}
 
   qualify-and-publish:
-    if: github.event_name != 'pull_request' && (github.ref_name == 'main' || github.ref_name == 'dev')
+    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'qualification')) && (github.ref_name == 'main' || github.ref_name == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/qualify
+        with:
+          run_strategy: ${{ inputs.run_strategy || 'default' }}
       - name: Publish qualified evidence
         shell: bash
         run: |
@@ -48,9 +64,10 @@ jobs:
             git worktree add --detach "$work" HEAD
             git -C "$work" switch --orphan "publish-$GITHUB_RUN_ID"
           fi
+          python -c 'import json; s=json.load(open("build/summary.json")); assert s["mode"]=="qualification" and s["result"]=="passed"'
           for step in build/step*; do
             test -f "$step/manifest.json"
-            python -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"] == sys.argv[2] and not m["exploratory"] and all(v=="passed" for v in m["gates"].values())' "$step/manifest.json" "$GITHUB_SHA"
+            python -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"] == sys.argv[2] and not m["exploratory"] and m["result"]=="passed" and all(v=="passed" for v in m["gates"].values())' "$step/manifest.json" "$GITHUB_SHA"
             name="$(basename "$step")"
             rm -rf "$work/$name"
             cp -R "$step" "$work/$name"
