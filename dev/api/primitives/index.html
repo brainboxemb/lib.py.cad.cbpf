@@ -9,12 +9,12 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.forge.DEV/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Primitives – Forge DEV</title>
-  <meta name="description" content="Modeling API Snapshot: step0007
-Qualified source: c6fc4f1eb70e3b1a949cf6c5166af1a233cce48c
-Qualification: passed (stale)
+  <meta name="description" content="Modeling API Snapshot: step0008
+Qualified source: 97d9db66fd603cc7e5ebfc27fafbff14d6130274
+Qualification: passed
 Primitives Box Create a rectangular solid with length along X, width along Y and height along Z. All dimensions are in millimeters.
-The origin is at the center in all three axes. Dimensions must be finite and strictly positive.
-Box(length, width, height) Usage" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/api/primitives/" itemprop="url" />
+The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must be finite and strictly positive.
+Box(length, width, height, *, anchor=Anchor.CENTER) Usage" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/api/primitives/" itemprop="url" />
 
 <meta property="og:title" content="Primitives">
 <meta
@@ -33,21 +33,21 @@ Box(length, width, height) Usage" /><link rel="canonical" href="https://brainbox
 
 
 	<meta itemprop="name" content="Primitives">
-	<meta itemprop="description" content="Modeling API Snapshot: step0007
-Qualified source: c6fc4f1eb70e3b1a949cf6c5166af1a233cce48c
-Qualification: passed (stale)
+	<meta itemprop="description" content="Modeling API Snapshot: step0008
+Qualified source: 97d9db66fd603cc7e5ebfc27fafbff14d6130274
+Qualification: passed
 Primitives Box Create a rectangular solid with length along X, width along Y and height along Z. All dimensions are in millimeters.
-The origin is at the center in all three axes. Dimensions must be finite and strictly positive.
-Box(length, width, height) Usage">
-	<meta itemprop="wordCount" content="552">
+The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must be finite and strictly positive.
+Box(length, width, height, *, anchor=Anchor.CENTER) Usage">
+	<meta itemprop="wordCount" content="672">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Primitives">
-	<meta name="twitter:description" content="Modeling API Snapshot: step0007
-Qualified source: c6fc4f1eb70e3b1a949cf6c5166af1a233cce48c
-Qualification: passed (stale)
+	<meta name="twitter:description" content="Modeling API Snapshot: step0008
+Qualified source: 97d9db66fd603cc7e5ebfc27fafbff14d6130274
+Qualification: passed
 Primitives Box Create a rectangular solid with length along X, width along Y and height along Z. All dimensions are in millimeters.
-The origin is at the center in all three axes. Dimensions must be finite and strictly positive.
-Box(length, width, height) Usage">
+The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must be finite and strictly positive.
+Box(length, width, height, *, anchor=Anchor.CENTER) Usage">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -324,12 +324,13 @@ Box(length, width, height) Usage">
               
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0008/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">step0008</span>
     </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
             </li></ul>
@@ -987,14 +988,58 @@ Box(length, width, height) Usage">
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0008/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">step0008</span>
     </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -1686,14 +1731,90 @@ Box(length, width, height) Usage">
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0008/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">step0008</span>
     </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/api/booleans/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Boolean operations</span>
+    </a>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/api/primitives/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Primitives</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/api/transformations/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Transformations</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0008/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div></li>
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -1821,16 +1942,16 @@ Box(length, width, height) Usage">
         <div class="content">
           <h1>Primitives</h1>
           
-          <h1 data-hextra-search-id="modeling-api">Modeling API</h1><p>Snapshot: <strong>step0007</strong></p>
-<p>Qualified source: <code>c6fc4f1eb70e3b1a949cf6c5166af1a233cce48c</code></p>
-<p>Qualification: <strong>passed (stale)</strong></p>
+          <h1 data-hextra-search-id="modeling-api">Modeling API</h1><p>Snapshot: <strong>step0008</strong></p>
+<p>Qualified source: <code>97d9db66fd603cc7e5ebfc27fafbff14d6130274</code></p>
+<p>Qualification: <strong>passed</strong></p>
 <h2 data-hextra-search-id="primitives">Primitives<span class="hx:absolute hx:-mt-20" id="primitives"></span>
     <a href="#primitives" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="primitives-box">Box<span class="hx:absolute hx:-mt-20" id="primitives-box"></span>
     <a href="#primitives-box" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create a rectangular solid with length along X, width along Y and height along Z. All dimensions are in millimeters.</p>
-<p>The origin is at the center in all three axes. Dimensions must be finite and strictly positive.</p>
+<p>The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must be finite and strictly positive.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
-<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Box</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Box</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
   <button
     class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
     title="Copy code"
@@ -1892,6 +2013,13 @@ Box(length, width, height) Usage">
 					<td>Required</td>
 					<td>Dimension along Z. Finite and positive.</td>
 			</tr>
+			<tr>
+					<td>anchor</td>
+					<td>Anchor | str</td>
+					<td>—</td>
+					<td>Anchor.CENTER</td>
+					<td>Bounds datum placed at the local origin.</td>
+			</tr>
 	</tbody>
 </table>
 <p><strong>Returns:</strong> Shape. A new solid shape; no backend is executed during construction.</p>
@@ -1902,6 +2030,23 @@ Box(length, width, height) Usage">
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Box with corner origin</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">FRONT_BOTTOM_LEFT</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
   <button
     class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
     title="Copy code"
@@ -1937,18 +2082,19 @@ Box(length, width, height) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/single_box/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/single_box/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/single_box/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/stub_single_box/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.box/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/single_box/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/single_box/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/single_box/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/stub_single_box/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.box/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.box/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="primitives-cylinder">Cylinder<span class="hx:absolute hx:-mt-20" id="primitives-cylinder"></span>
     <a href="#primitives-cylinder" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create a cylinder centered on its local XYZ origin. The height is along its axis, not necessarily Z. Axis.X, Axis.Y and Axis.Z select principal directions; Vector(x, y, z) selects an arbitrary direction.</p>
-<p>A Vector contains Cartesian components, not angles. Its magnitude does not affect the cylinder height; a zero vector is not a valid axis. Uppercase string tokens X, Y and Z retain production Forge compatibility. Explicit anchors and angle constructors are deferred.</p>
+<p>A Vector contains Cartesian components, not angles. Its magnitude does not affect the cylinder height; a zero vector is not a valid axis. Uppercase string tokens X, Y and Z retain production Forge compatibility. Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
-<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Cylinder</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Axis</span><span class="o">.</span><span class="n">Z</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Cylinder</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Axis</span><span class="o">.</span><span class="n">Z</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
   <button
     class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
     title="Copy code"
@@ -2026,6 +2172,13 @@ Box(length, width, height) Usage">
 					<td>—</td>
 					<td>Axis.Z</td>
 					<td>Principal axis or nonzero Cartesian direction.</td>
+			</tr>
+			<tr>
+					<td>anchor</td>
+					<td>Anchor | str</td>
+					<td>—</td>
+					<td>Anchor.CENTER</td>
+					<td>Bounds datum after applying the axis direction.</td>
 			</tr>
 	</tbody>
 </table>
@@ -2150,6 +2303,23 @@ Box(length, width, height) Usage">
   </button>
 </div>
 </div>
+<p><strong>Horizontal cylinder resting on Z zero</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Cylinder</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Axis</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p><strong>Support</strong></p>
 <table>
 	<thead>
@@ -2174,23 +2344,24 @@ Box(length, width, height) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/cylinder_diagonal/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/cylinder_diagonal/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/cylinder_diagonal/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/stub_cylinder_diagonal/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.cylinder/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.cylinder/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.cylinder/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.cylinder/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.cylinder/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.cylinder/6.json" target="_blank" rel="noopener">Example 6 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.cylinder/7.json" target="_blank" rel="noopener">Example 7 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/cylinder_diagonal/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/cylinder_diagonal/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/cylinder_diagonal/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/stub_cylinder_diagonal/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/4.json" target="_blank" rel="noopener">Example 4 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/5.json" target="_blank" rel="noopener">Example 5 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/6.json" target="_blank" rel="noopener">Example 6 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/7.json" target="_blank" rel="noopener">Example 7 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.cylinder/8.json" target="_blank" rel="noopener">Example 8 Ir</a></li>
 </ul>
 <h3 data-hextra-search-id="primitives-sphere">Sphere<span class="hx:absolute hx:-mt-20" id="primitives-sphere"></span>
-    <a href="#primitives-sphere" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. The sphere has no orientation axis.</p>
+    <a href="#primitives-sphere" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
-<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Sphere</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Sphere</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
   <button
     class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
     title="Copy code"
@@ -2238,6 +2409,13 @@ Box(length, width, height) Usage">
 					<td>Required</td>
 					<td>Radius, finite and positive.</td>
 			</tr>
+			<tr>
+					<td>anchor</td>
+					<td>Anchor | str</td>
+					<td>—</td>
+					<td>Anchor.CENTER</td>
+					<td>Bounds datum placed at the local origin.</td>
+			</tr>
 	</tbody>
 </table>
 <p><strong>Returns:</strong> Shape. A new solid shape without backend execution.</p>
@@ -2276,6 +2454,23 @@ Box(length, width, height) Usage">
   </button>
 </div>
 </div>
+<p><strong>Absolute sphere with explicit anchor</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Sphere</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p><strong>Support</strong></p>
 <table>
 	<thead>
@@ -2300,12 +2495,13 @@ Box(length, width, height) Usage">
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/sphere/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/sphere/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/sphere/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/examples/stub_sphere/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.sphere/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/eb46cb4bac9f77114a1ec4463b84e152f827c6e4/step0007/api-examples/primitives.sphere/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/sphere/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/sphere/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/sphere/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/examples/stub_sphere/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.sphere/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.sphere/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/52037d52153326b7259bcb01468a108dd18840d6/step0008/api-examples/primitives.sphere/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
 </ul>
 
           
@@ -2366,7 +2562,7 @@ Box(length, width, height) Usage">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.9ae8a33948989b62f5274b68183ccc2a9437b4099241f51bef85f207ddcb8f65.js" integrity="sha256-muijOUiYm2L1J0toGDzMKpQ3tAmSQfUb74XyB93Lj2U="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.0c4f4dcfaeef776857f5840b7609ed5ad22ce463c3371cf21d4f0c60b243facf.js" integrity="sha256-DE9Nz67vd2hX9YQLdgntWtIs5GPDNxzyHU8MYLJD&#43;s8="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
