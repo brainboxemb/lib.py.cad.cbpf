@@ -29,7 +29,7 @@ S1 model-file loading: keep Python execution and model-result selection in the e
 
 One distribution per step: preserve separation through module dependencies, not separate installations. The top-level Forge object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.
 
-S4 correction: the script result can be a direct Shape, matching Forge
-modeling syntax. The loader normalizes it into existing ModelIR directly;
-no frontend Model wrapper or new type is required. Existing explicit
-Model input remains accepted, but independent object semantics are deferred.
+Change 0012 corrects S3 and S4: the script result is a direct Shape,
+matching Forge modeling syntax. The loader normalizes it into existing
+ModelIR directly. The public Model class is removed, with no compatibility
+path; independent object semantics remain deferred. S1/S2 remain unchanged.

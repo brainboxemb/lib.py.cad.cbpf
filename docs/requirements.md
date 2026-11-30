@@ -38,7 +38,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 - S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.
 - S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
-- S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.
+- S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract to return a Shape directly, without a public Model wrapper.
 - S4 / step0004: Boolean Join (+ and |), frontend and typed IR.
 - S5 / step0005: execute Join on the stub and SolidCraft backends.
 - S6 / step0006: Boolean Cut (-) and Intersect (&) end to end.

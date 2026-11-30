@@ -55,11 +55,10 @@ Classes own real behavior or data invariants. Use composition first: Box owns a 
 
 ## Generic model loading and diagnostics
 
-S1–S3 load the frontend Model contract and return ModelIR. From S4,
-the engine also accepts a direct Shape result and wraps its polymorphic
-ShapeIR in ModelIR without constructing a frontend Model. Neither path
-requires knowledge of concrete geometry. Explicit Model remains accepted
-for existing callers. ForgeError is a shared diagnostic
+S1/S2 retain their historical frontend Model contract. Corrected S3 and
+all subsequent snapshots load a Shape directly and wrap its polymorphic
+ShapeIR in ModelIR. There is no public Model wrapper or compatibility
+path. The loader does not know concrete geometry. ForgeError is a shared diagnostic
 contract with stable codes, source context and exception chaining. The CLI
 renders the same error object consumed by future MCP integrations.
 
@@ -89,7 +88,8 @@ Qualification is a client of this library, not a workflow inside it.
 
 StubBackend implements the existing Backend ABC and owns its session state
 and deterministic trace. It consumes ModelIR, without importing frontend
-or native SolidCraft code. Forge and the public model remain unchanged.
+or native SolidCraft code. The S3 correction removes the public Model wrapper; execution and
+backend contracts remain unchanged.
 Backend choice is made by the client, not the model or the IR. Execution
 returns backend-scoped identities; stub identities are simulated, not
 geometry handles. Measure, save and screenshot are explicitly unsupported
@@ -103,8 +103,7 @@ native geometry. REQ-015 still requires a second real CAD adapter.
 Shape defines the + and | join operators. BooleanShape owns its two
 operands and converts them polymorphically to an immutable BooleanIR.
 The ordered nested IR retains operation and operands without calculating
-geometry. The public example returns a Shape directly. Forge only changes
-at the model loading boundary; its lifecycle, ModelIR and concrete
-adapters are unchanged. Join is unsupported on
+geometry. The public example returns a Shape directly. S4 retains the corrected S3 loader, lifecycle, ModelIR and concrete
+adapters unchanged. Join is unsupported on
 both backends until S5. Independent objects and assemblies are separate
 concerns and are not represented by +.
