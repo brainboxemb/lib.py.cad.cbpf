@@ -61,19 +61,19 @@ class Shape:
         *,
         anchor: Anchor | str | None = None,
     ) -> Shape:
-        """Return a primitive positioned at absolute XYZ coordinates in mm.
+        """Return a shape positioned at absolute XYZ coordinates in mm.
 
         Args:
             x: Absolute X coordinate.
             y: Absolute Y coordinate.
             z: Absolute Z coordinate.
-            anchor: Selected bounds datum; None uses the constructor origin.
+            anchor: Primitive bounds datum; None uses the inherited local origin.
 
         Returns:
             A new positioned shape, preserving its original local datum.
 
         Raises:
-            ForgeError: Invalid coordinates, anchor or composite geometry.
+            ForgeError: Invalid coordinates or an explicit composite anchor.
         """
         return Shape(self._intent.positioned(x, y, z, anchor))
 

@@ -70,13 +70,16 @@ class ShapeIR:
         self, x: float, y: float, z: float, anchor: Anchor | str | None = None
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
-        if isinstance(self.geometry, (BooleanIR, BodyMoveIR)):
-            raise ForgeError(
-                "UNSUPPORTED_PLACEMENT",
-                "Absolute placement of composites is deferred.",
-                "model_definition",
-            )
         point = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        if isinstance(self.geometry, (BooleanIR, BodyMoveIR)):
+            if anchor is not None:
+                raise ForgeError(
+                    "UNSUPPORTED_PLACEMENT",
+                    "Explicit composite anchors are deferred.",
+                    "model_definition",
+                )
+            ox, oy, oz = self.origin_position()
+            return self.translated(point[0] - ox, point[1] - oy, point[2] - oz)
         selected = self.anchor if anchor is None else _anchor(anchor)
         if selected is self.anchor:
             return replace(self, position=point)
@@ -90,6 +93,19 @@ class ShapeIR:
                 point[2] + own[2] - chosen[2],
             ),
         )
+
+    def origin_position(self) -> tuple[float, float, float]:
+        """Resolve the authored local origin, independent of native identity."""
+        x, y, z = self.position
+        geometry = self.geometry
+        if isinstance(geometry, BooleanIR):
+            ox, oy, oz = geometry.left.origin_position()
+            return (x + ox, y + oy, z + oz)
+        if isinstance(geometry, BodyMoveIR):
+            ox, oy, oz = geometry.source.origin_position()
+            dx, dy, dz = geometry.offset
+            return (x + ox + dx, y + oy + dy, z + oz + dz)
+        return self.position
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""

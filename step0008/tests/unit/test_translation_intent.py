@@ -23,9 +23,7 @@ def test_move_preserves_composition_order() -> None:
     assert stacked.to_ir() == ShapeIR(expected)
     moved = ShapeIR(BodyMoveIR(ShapeIR(expected), (2, 0, 0)))
     assert stacked.move(x=2).to_ir() == moved
-    assert stacked.move(x=2).move(y=4).to_ir() == ShapeIR(
-        BodyMoveIR(moved, (0, 4, 0))
-    )
+    assert stacked.move(x=2).move(y=4).to_ir() == ShapeIR(BodyMoveIR(moved, (0, 4, 0)))
     assert stacked.move().to_ir() == stacked.to_ir()
     assert upper.move(z=5).move(z=-1).to_ir() == ShapeIR(BoxIR(20, 20, 8), (0, 0, 4))
 

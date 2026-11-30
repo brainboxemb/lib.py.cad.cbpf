@@ -79,7 +79,29 @@ def test_invalid_anchor(value) -> None:
 def test_invalid_absolute_placement() -> None:
     with pytest.raises(ForgeError, match="finite int or float"):
         Box(1, 2, 3).at(z=float("nan"))
-    with pytest.raises(ForgeError, match="composites is deferred"):
-        (Box(1, 2, 3) + Box(1, 2, 3)).at(z=2)
+    with pytest.raises(ForgeError, match="Explicit composite anchors"):
+        (Box(1, 2, 3) + Box(1, 2, 3)).at(z=2, anchor=Anchor.TOP)
+    with pytest.raises(ForgeError, match="Explicit composite anchors"):
+        (Box(1, 2, 3) + Box(1, 2, 3)).at(anchor=Anchor.CENTER)
     with pytest.raises(ForgeError, match="finite int or float"):
         Box(1, 2, 3).at(Box(1, 2, 3))
+
+
+def test_composite_inherits_authored_left_origin() -> None:
+    a = Box(60, 40, 10, anchor=Anchor.BOTTOM).at(3, 4, 5)
+    b = Box(20, 20, 10).at(3, 4, 20)
+    c = Box(10, 10, 10).at(3, 4, 30)
+    for shape in (a + b, a - b, a & b, a + b + c, a + (b + c)):
+        ir = shape.to_ir()
+        assert ir.origin_position() == (3, 4, 5)
+        placed = shape.at(10, 20, 30)
+        assert placed.to_ir().origin_position() == (10, 20, 30)
+        assert placed.to_ir().geometry.offset == (7, 16, 25)
+        assert placed.at(10, 20, 30).to_ir() == placed.to_ir()
+        moved = placed.move(x=2, z=4).at(z=12)
+        assert moved.to_ir().origin_position() == (0, 0, 12)
+        assert moved.to_ir().geometry.offset == (-12, -20, -22)
+        assert ir.origin_position() == (3, 4, 5)
+    assert (b + a).to_ir().origin_position() == (3, 4, 20)
+    assert (a.move(z=2) + b).to_ir().origin_position() == (3, 4, 7)
+    assert (a + b.move(z=2)).to_ir().origin_position() == (3, 4, 5)

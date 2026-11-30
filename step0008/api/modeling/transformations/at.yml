@@ -1,19 +1,27 @@
 id: transformations.at
 name: at
 form: method
-summary: Place a primitive at absolute XYZ coordinates.
+summary: Place a shape at absolute XYZ coordinates.
 description: |
-  Place the constructor datum (local origin) at the requested XYZ position.
-  An explicit anchor selects another bounds datum without changing the local
-  origin. Previous moves and absolute positions do not accumulate. Unspecified
-  coordinates are zero. Composite placement and shape-to-shape alignment are
-  deferred.
+  Place the local origin at the requested XYZ position. For a primitive an
+  explicit anchor selects another bounds datum without changing the local
+  origin. A Boolean result inherits the authored left operand's origin,
+  regardless of the native target body. Composite at emits a body move from
+  that origin; explicit composite anchors are deferred. Unspecified
+  coordinates are zero. Shape-to-shape alignment is deferred.
 usage:
   - description: Put the bottom origin at Z=20, ignoring the previous move.
     code: |
       from forge import Anchor, Box
 
       model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
+  - description: Place the inherited origin of a joined body at Z=20.
+    code: |
+      from forge import Anchor, Box
+
+      a = Box(60, 40, 10, anchor=Anchor.BOTTOM)
+      b = Box(20, 20, 10).at(z=15)
+      model = (a + b).at(z=20)
 parameters:
   - {name: x, type: float, default: 0, unit: mm, description: Absolute X coordinate.}
   - {name: y, type: float, default: 0, unit: mm, description: Absolute Y coordinate.}
@@ -22,9 +30,9 @@ parameters:
     type: Anchor | str | None
     kind: keyword-only
     default: null
-    description: Datum to position; None uses the constructor origin.
+    description: Primitive datum; None uses the inherited local origin.
 returns: Shape
-return_description: A positioned primitive preserving its local datum.
+return_description: A positioned shape preserving its local datum.
 examples:
   - name: Absolute box
     file: examples/absolute_box/model.py
@@ -32,3 +40,6 @@ examples:
   - name: Explicit sphere datum
     file: examples/absolute_sphere/model.py
     expected_file: examples/absolute_sphere/expected-ir.yml
+  - name: Absolute placement of a right-nested union
+    file: examples/absolute_composite/model.py
+    expected_file: examples/absolute_composite/expected-ir.yml
