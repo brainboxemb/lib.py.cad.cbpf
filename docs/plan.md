@@ -5,18 +5,19 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0006 — Boolean Cut and Intersect
+### Step0007 — Heterogeneous primitives (#48)
 
-S5 is qualified and published on dev. Add both remaining basic CSG operations in one
-coherent step: A - B (cut/difference) and A & B (intersection).
-Reuse the proven frontend/IR/backend path. Test operand order,
-nested expressions, native geometry and explicit failure behavior.
-No optional fillet radius/segments or new public function aliases.
+S6 passed full candidate qualification and was merged into dev.
+Permanent dev qualification 46448170837 passed.
+Review [change 0023](changes/0023-heterogeneous-primitives.md): Cylinder
+and Sphere, centered origins and principal and arbitrary vector cylinder axes, mixed Boolean
+geometry, same typed path. Axis and Vector scope approved; angle constructors and rotations deferred.
+No code generation or interpreted mappings; no changes to older snapshots.
 
 ### Next conceptual reviews after the basic Boolean proof
 
 See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
-Review heterogeneous primitives (e.g. cylinder and sphere), semantic
+After S7, review semantic
 anchors and alignment, topology-dependent face references, and
 components/independent bodies followed by reusable occurrences. Develop
 each through API, neutral IR, Engine, backend, scripted connector and
@@ -55,6 +56,6 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S6 Boolean qualification -> heterogeneous primitives and reference cases, with qualification at each boundary.
+S6 permanent qualification -> S7 heterogeneous primitives -> anchor and face references -> independent objects and Components, with qualification and review at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
 only at an explicitly reviewed meaningful boundary. S1–S5 are qualified on dev; stable CAD source promotion remains a separately reviewed boundary.

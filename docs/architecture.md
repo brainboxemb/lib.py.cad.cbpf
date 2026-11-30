@@ -150,3 +150,10 @@ Each step has a `design-log.md` recording accepted decisions, limitations,
 open questions and review triggers. Carry unresolved design items into
 subsequent snapshots by issue reference. A temporary qualification boundary
 must not silently become a permanent API or IR invariant.
+
+## Proposed S7 heterogeneous primitives
+
+See [change 0023](changes/0023-heterogeneous-primitives.md) for the next
+use-case design. Common ShapeIR and ordered Boolean execution remain;
+primitive-specific typed payloads and native commands are extended only.
+This section records a proposal, not accepted API signatures.
