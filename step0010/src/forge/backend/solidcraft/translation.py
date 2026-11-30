@@ -50,7 +50,7 @@ class SolidCraftTranslator:
         if len(model.objects) != 1:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0009 supports exactly one geometry root.",
+                "Step0010 supports exactly one geometry root.",
                 "backend_translation",
             )
         return self.translate_shape(model.objects[0])
