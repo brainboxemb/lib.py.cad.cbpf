@@ -11,7 +11,7 @@ from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
 
 
 class SiteGenerator:
-    """Present stable and development evidence without executing models."""
+    """Present stable, development and shared PR evidence without executing models."""
 
     def __init__(self, source: GitSource, repository: str) -> None:
         """Configure the source reader and raw artifact link owner."""
@@ -19,9 +19,87 @@ class SiteGenerator:
         self._repo = f"https://github.com/{repository}/blob"
 
     def generate(self, output: Path) -> None:
-        """Write both site lanes using their own source and evidence revisions."""
+        """Write each site lane using its own source and evidence revisions."""
         for lane, folder in (("main", output), ("dev", output / "dev")):
             self._lane(lane, folder)
+        self._pr_lane(output / "pr")
+
+    def _pr_lane(self, folder: Path) -> None:
+        build = self._source.revision("refs/remotes/origin/build/pr")
+        evidence = set(self._source.files(build)) if build else set()
+        lines = [
+            "# Shared PR preview",
+            "",
+            "Claim this single slot using the pr-output label on an open PR.",
+            "",
+        ]
+        if build and "owner.json" in evidence:
+            owner = json.loads(self._source.read(build, "owner.json"))
+            status = owner.get("status", "unavailable")
+            lines.extend(
+                [
+                    f"Claim status: **{_cell(status)}**",
+                    "",
+                    f"Evidence revision: `{build}`",
+                    "",
+                ]
+            )
+            if "pr" in owner:
+                number = int(owner["pr"])
+                lines.extend(
+                    [
+                        f"Owner: [PR #{number}]({self._repo.removesuffix('/blob')}/pull/{number})",
+                        "",
+                        f"Head: `{_cell(owner.get('head_sha', ''))}`",
+                        "",
+                        f"Tested merge revision: `{_cell(owner.get('merge_sha', ''))}`",
+                        "",
+                    ]
+                )
+            if status == "published":
+                base = owner["base"]
+                current_base = self._source.revision(f"refs/remotes/origin/{base}")
+                if current_base != owner.get("base_sha"):
+                    lines.extend(["**Stale: the target branch has changed.**", ""])
+                conclusion = _cell(owner.get("conclusion", "unavailable"))
+                run = int(owner["run_id"])
+                lines.extend(
+                    [
+                        f"Qualification: **{conclusion}**",
+                        "",
+                        f"[Actions run {run}]({self._repo.removesuffix('/blob')}/actions/runs/{run})",
+                        "",
+                        "Candidate evidence only; not a qualified main/dev release.",
+                        "",
+                        "| Step | Qualification | Passed | Failed/errors | Skipped |",
+                        "| --- | --- | ---: | ---: | ---: |",
+                    ]
+                )
+                for step in sorted(
+                    {
+                        path.split("/")[0]
+                        for path in evidence
+                        if re.match(r"^step[0-9]{4}/manifest\.json$", path)
+                    }
+                ):
+                    result = self._step(
+                        step,
+                        owner["merge_sha"],
+                        build,
+                        set(),
+                        evidence,
+                        folder,
+                        candidate=True,
+                    )
+                    lines.append(f"| [{step}](steps/{step}/) | {result} |")
+            else:
+                lines.append("No current candidate evidence is published.")
+        else:
+            lines.append("No PR output has been published.")
+        _page(folder / "_index.md", "PR preview", "\n".join(lines))
+        _page(
+            folder / "steps/_index.md", "PR steps", "Candidate qualification evidence."
+        )
 
     def _lane(self, lane: str, folder: Path) -> None:
         head = self._source.revision(f"refs/remotes/origin/{lane}")
@@ -90,6 +168,8 @@ class SiteGenerator:
         source_files: set[str],
         evidence: set[str],
         folder: Path,
+        *,
+        candidate: bool = False,
     ) -> str:
         manifest_path = f"{step}/manifest.json"
         lines: list[str] = []
@@ -110,15 +190,18 @@ class SiteGenerator:
             status = f"{status} (stale)"
         lines.extend(
             [
-                f"Qualification: **{status}**",
+                f"Qualification: **{_cell(status)}**",
                 "",
-                f"Qualified source: `{manifest.get('source_sha', 'Unavailable')}`",
+                f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
                 "",
             ]
         )
-        source = qualified or (head if not manifest else None)
+        source = None if candidate else qualified or (head if not manifest else None)
         files = set(self._source.files(source)) if source else set()
-        if not qualified and manifest:
+        if candidate:
+            if head:
+                lines.extend([f"[Tested source]({self._link(head, step)})", ""])
+        elif not qualified and manifest:
             lines.append(
                 "Qualified source is unavailable; current source is not substituted."
             )
@@ -161,7 +244,13 @@ class SiteGenerator:
             lines.extend(["", "## Model results", ""])
             for path in sorted(evidence):
                 if path.startswith(f"{step}/examples/") and path.endswith(
-                    ("/ir.json", "/diagnostic.json", "/exit_status.json")
+                    (
+                        "/ir.json",
+                        "/diagnostic.json",
+                        "/exit_status.json",
+                        "/execution.json",
+                        "/verification.json",
+                    )
                 ):
                     lines.extend(
                         [
@@ -171,15 +260,50 @@ class SiteGenerator:
                             "",
                         ]
                     )
+            for path in sorted(evidence):
+                if not path.startswith(f"{step}/examples/"):
+                    continue
+                if path.endswith("/preview.png"):
+                    raw = self._repo.replace(
+                        "https://github.com/", "https://raw.githubusercontent.com/"
+                    ).removesuffix("/blob")
+                    lines.extend(
+                        [
+                            "## Actual backend preview",
+                            "",
+                            f"![Backend preview]({raw}/{build}/{quote(path, safe='/')})",
+                            "",
+                        ]
+                    )
+                elif path.endswith("/session.md"):
+                    name = path.removeprefix(step + "/")
+                    lines.extend(
+                        [
+                            f"## [{name}]({self._link(build, path)})",
+                            "",
+                            _code(self._source.read(build, path), "text"),
+                            "",
+                        ]
+                    )
             lines.extend(["## API documentation", ""])
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
                 if path in evidence:
                     text = self._source.read(build, path)
-                    text = text.replace(
-                        "../examples/single_box/ir.json",
-                        self._link(build, f"{step}/examples/single_box/ir.json"),
-                    )
+                    if candidate:
+                        text = _code(text, "text")
+                    else:
+                        for artifact in (
+                            "ir.json",
+                            "execution.json",
+                            "verification.json",
+                        ):
+                            text = text.replace(
+                                f"../examples/single_box/{artifact}",
+                                self._link(
+                                    build, f"{step}/examples/single_box/{artifact}"
+                                ),
+                            )
                     _page(
                         folder / "steps" / step / name / "index.md", name.title(), text
                     )
@@ -273,12 +397,16 @@ def _cell(value: str) -> str:
         .replace("<", "&lt;")
         .replace(">", "&gt;")
         .replace("|", "&#124;")
+        .replace("[", "&#91;")
+        .replace("]", "&#93;")
+        .replace("`", "&#96;")
         .replace("\n", " ")
         .replace("{{", "&#123;&#123;")
     )
 
 
 def _code(text: str, language: str) -> str:
+    text = text.replace("{{", "{\u200b{")
     longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
     fence = "`" * max(3, longest + 1)
     return f"{fence}{language}\n{text.rstrip()}\n{fence}"

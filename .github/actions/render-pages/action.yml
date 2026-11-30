@@ -19,10 +19,11 @@ runs:
       env:
         PYTHONPATH: tools/src
       run: python -m forge_dev_tools.pages --root . --out build/site/content
-    - name: Render stable and development pages
+    - name: Render all evidence lanes
       shell: bash
       run: |
         hugo --source site --contentDir "$GITHUB_WORKSPACE/build/site/content" --destination "$GITHUB_WORKSPACE/build/site/public"
         test -f build/site/public/index.html
         test -f build/site/public/dev/index.html
+        test -f build/site/public/pr/index.html
         grep -Fq 'Development' build/site/public/dev/index.html
