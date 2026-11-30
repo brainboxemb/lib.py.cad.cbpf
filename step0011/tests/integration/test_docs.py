@@ -52,7 +52,6 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "entity.move(x=0, y=0)" in reference
     assert "BooleanIR" not in reference
 
-
     geometry = {item["name"]: item for item in data["geometry_types"]}
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
     anchor = {item["name"]: item for item in geometry["Anchor"]["values"]}
