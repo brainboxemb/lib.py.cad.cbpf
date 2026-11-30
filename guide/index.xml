@@ -218,28 +218,40 @@ renders the same error object consumed by future MCP integrations.&lt;/p&gt;
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0004--multiple-independent-objects-23&#34;&gt;Step0004 — multiple independent objects (#23)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0004--multiple-independent-objects-23&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0004--multiple-independent-objects-23&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review change 0011 before implementation. Create an independent snapshot
-from the S3 integration on dev. Prove two separate ordered boxes in
-frontend/IR using the existing Model(*objects) contract, without a CAD
-runtime or implicit union. Retain the single-box backend regression;
-multi-object backend execution remains unsupported until S5.&lt;/p&gt;
-&lt;p&gt;Use branch-local build.yml for focused development. Review the source,
-generated concepts and evidence, then require full qualification before
-integration. No implementation until explicit change approval.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;step0005--multiple-objects-on-a-backend&#34;&gt;Step0005 — multiple objects on a backend&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0005--multiple-objects-on-a-backend&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0005--multiple-objects-on-a-backend&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;After S4 acceptance, propose actual multi-object execution and identity
-handling. Later feature ordering remains governed by requirements.md.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0004--boolean-join-frontend-and-ir-23&#34;&gt;Step0004 — Boolean Join frontend and IR (#23)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0004--boolean-join-frontend-and-ir-23&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0004--boolean-join-frontend-and-ir-23&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Approved revised change 0011: retain production Forge semantics. A + B
+(or A | B) creates one Boolean Join intent with ordered nested operands,
+not a group of independent objects. Prove the existing Model root,
+operator API, typed IR and clean installed example without CAD runtime.
+Both backends must reject the new intent explicitly until S5; retain
+single-box regression. Review generated API and evidence before S5.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;step0005--boolean-join-backend-execution&#34;&gt;Step0005 — Boolean Join backend execution&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0005--boolean-join-backend-execution&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0005--boolean-join-backend-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;After S4 acceptance, document and review real Join execution using the
+same example on StubBackend and SolidCraft. Prove result identity,
+actual native geometry and trace; keep simulated evidence separate.
+Use an overlapping, non-contained box pair so the result differs
+from each operand. No other Boolean operation is required in S5.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;step0006--boolean-cut-and-intersect&#34;&gt;Step0006 — Boolean Cut and Intersect&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0006--boolean-cut-and-intersect&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0006--boolean-cut-and-intersect&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;After S5 acceptance, add both remaining basic CSG operations in one
+coherent step: A - B (cut/difference) and A &amp;amp; B (intersection).
+Reuse the proven frontend/IR/backend path. Test operand order,
+nested expressions, native geometry and explicit failure behavior.
+No optional fillet radius/segments or new public function aliases.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;later&#34;&gt;Later&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;later&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#later&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Independent objects (REQ-009), transforms, assemblies and other
+requirements retain separate proofs. PythonSCAD is a semantic reference,
+not a replacement for the existing Forge operator API.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;focused-ci-follow-up-22&#34;&gt;Focused CI follow-up (#22)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;focused-ci-follow-up-22&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#focused-ci-follow-up-22&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Draft-PR focus has passed live qualification. Verify manual Actions
 dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S4 review and acceptance -&amp;gt; S5. Promote dev to main only at an explicitly
-reviewed meaningful boundary. S2/S3 source and focused CI are integrated
-on dev, not yet promoted to the stable source lane. Confirm permanent
-dev publication before further implementation.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S4 -&amp;gt; S5 -&amp;gt; S6, with a review and qualification at each snapshot boundary.
+Work in coherent slices, not one PR per operator. Promote dev to main
+only at an explicitly reviewed meaningful boundary. S2/S3 source and
+focused CI are integrated and qualified on dev, not yet promoted to
+the stable source lane.&lt;/p&gt;
 
       </description>
     </item>
@@ -315,7 +327,7 @@ dev publication before further implementation.&lt;/p&gt;
 			&lt;tr&gt;
 					&lt;td&gt;REQ-009&lt;/td&gt;
 					&lt;td&gt;Multiple independent objects&lt;/td&gt;
-					&lt;td&gt;S4&lt;/td&gt;
+					&lt;td&gt;Later&lt;/td&gt;
 					&lt;td&gt;Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
@@ -327,7 +339,7 @@ dev publication before further implementation.&lt;/p&gt;
 			&lt;tr&gt;
 					&lt;td&gt;REQ-011&lt;/td&gt;
 					&lt;td&gt;Boolean operations&lt;/td&gt;
-					&lt;td&gt;S5+&lt;/td&gt;
+					&lt;td&gt;S4–S6&lt;/td&gt;
 					&lt;td&gt;Verify union/difference semantics and resulting geometry.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
@@ -440,9 +452,10 @@ dev publication before further implementation.&lt;/p&gt;
 &lt;li&gt;S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.&lt;/li&gt;
 &lt;li&gt;S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.&lt;/li&gt;
 &lt;li&gt;S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.&lt;/li&gt;
-&lt;li&gt;S4 / step0004: two independent boxes, frontend-only proof.&lt;/li&gt;
-&lt;li&gt;S5 / step0005: two boxes with backend, proposed follow-up.&lt;/li&gt;
-&lt;li&gt;Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.&lt;/li&gt;
+&lt;li&gt;S4 / step0004: Boolean Join (+ and |), frontend and typed IR.&lt;/li&gt;
+&lt;li&gt;S5 / step0005: execute Join on the stub and SolidCraft backends.&lt;/li&gt;
+&lt;li&gt;S6 / step0006: Boolean Cut (-) and Intersect (&amp;amp;) end to end.&lt;/li&gt;
+&lt;li&gt;Later: order independent objects, transforms, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.&lt;/p&gt;
 
