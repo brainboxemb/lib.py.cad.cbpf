@@ -1,4 +1,5 @@
 import json
+import math
 import os
 from dataclasses import asdict
 from pathlib import Path
@@ -88,6 +89,102 @@ STEP = Path(__file__).resolve().parents[2]
             24000,
             (-30, -20, -5),
             (30, 20, 5),
+            2,
+        ),
+        (
+            "cylinder_z",
+            "cylinder_z/model.py",
+            500 * math.pi,
+            (-5, -5, -10),
+            (5, 5, 10),
+            1,
+        ),
+        (
+            "cylinder_x",
+            "cylinder_x/model.py",
+            500 * math.pi,
+            (-10, -5, -5),
+            (10, 5, 5),
+            1,
+        ),
+        (
+            "cylinder_y",
+            "cylinder_y/model.py",
+            500 * math.pi,
+            (-5, -10, -5),
+            (5, 10, 5),
+            1,
+        ),
+        (
+            "cylinder_diagonal",
+            "cylinder_diagonal/model.py",
+            500 * math.pi,
+            (-10.606601717798213, -10.606601717798213, -5),
+            (10.606601717798213, 10.606601717798213, 5),
+            1,
+        ),
+        (
+            "cylinder_scaled",
+            "cylinder_scaled/model.py",
+            500 * math.pi,
+            (-10.606601717798213, -10.606601717798213, -5),
+            (10.606601717798213, 10.606601717798213, 5),
+            1,
+        ),
+        (
+            "cylinder_arbitrary",
+            "cylinder_arbitrary/model.py",
+            500 * math.pi,
+            (-7.490732977421401, -9.57099611189107, -11.005908780708715),
+            (7.490732977421401, 9.57099611189107, 11.005908780708715),
+            1,
+        ),
+        (
+            "cylinder_negative",
+            "cylinder_negative/model.py",
+            500 * math.pi,
+            (-5, -5, -10),
+            (5, 5, 10),
+            1,
+        ),
+        (
+            "sphere",
+            "sphere/model.py",
+            4000 * math.pi / 3,
+            (-10, -10, -10),
+            (10, 10, 10),
+            1,
+        ),
+        (
+            "moved_sphere",
+            "moved_sphere/model.py",
+            4000 * math.pi / 3,
+            (-7, -12, -4),
+            (13, 8, 16),
+            1,
+        ),
+        (
+            "round_through_hole",
+            "round_through_hole/model.py",
+            24000 - 250 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 5),
+            2,
+        ),
+        (
+            "round_boss",
+            "round_boss/model.py",
+            24000 + 375 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 20),
+            2,
+        ),
+        (
+            "curved_intersect",
+            "curved_intersect/model.py",
+            2750 * math.pi / 3,
+            (-10, -10, -5),
+            (10, 10, 5),
             2,
         ),
     ],
@@ -185,7 +282,20 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         json.dumps(verification, indent=2), encoding="utf-8"
     )
     execution = json.loads((output / "execution.json").read_text(encoding="utf-8"))
-    expected_types = ["BoxCommand"] * count
+    expected_types = {
+        "cylinder_z": ["CylinderCommand"],
+        "cylinder_x": ["CylinderCommand"],
+        "cylinder_y": ["CylinderCommand"],
+        "cylinder_diagonal": ["CylinderCommand"],
+        "cylinder_scaled": ["CylinderCommand"],
+        "cylinder_arbitrary": ["CylinderCommand"],
+        "cylinder_negative": ["CylinderCommand"],
+        "sphere": ["SphereCommand"],
+        "moved_sphere": ["SphereCommand"],
+        "round_through_hole": ["BoxCommand", "CylinderCommand"],
+        "round_boss": ["BoxCommand", "CylinderCommand"],
+        "curved_intersect": ["CylinderCommand", "SphereCommand"],
+    }.get(case, ["BoxCommand"] * count)
     if case == "composite_intersect":
         expected_types[-1] = "CombineCommand"
     assert execution["command_types"] == expected_types
