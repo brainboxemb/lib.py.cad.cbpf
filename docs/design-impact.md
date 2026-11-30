@@ -26,3 +26,12 @@ S1: choose package names, units/origin and validation, simplest typed IR, public
 S1 model-file loading: keep Python execution and model-result selection in the engine, not the frontend or test tooling. Engine imports the public library; no reverse dependency. S2 adds active backend execution.
 
 One distribution per step: preserve separation through module dependencies, not separate installations. The top-level ForgeEngine object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.
+
+## Proposed review #33
+
+The [three-use-case design](design/shape-ir-backend.md) evaluates a
+common ShapeIR with geometric payload and placement property, plus
+ordered Boolean operands. It addresses REQ-001/002/003/006/008/010/011/024
+without introducing a Component or history framework. REQ-009/014/016
+remain separate proofs. Snapshot migration and the distinction between
+placement and authored history require explicit approval before code.

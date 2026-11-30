@@ -60,3 +60,10 @@ knowledge of concrete geometry. Model owns Shape objects and converts them
 polymorphically into ShapeIR values. ForgeError is a shared diagnostic
 contract with stable codes, source context and exception chaining. The CLI
 renders the same error object consumed by future MCP integrations.
+
+## Proposed Shape / IR / backend design review
+
+See [three end-to-end use cases](design/shape-ir-backend.md) (#33) for
+the proposed incremental frontend, neutral IR and backend design,
+including placement and composition. This is a review proposal, not
+an accepted replacement for the architecture above.
