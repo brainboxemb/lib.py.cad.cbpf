@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "step": "step0005",
+  "operations": [
+    {
+      "id": "primitives.box",
+      "name": "Box",
+      "form": "constructor",
+      "summary": "Create a centered rectangular solid.",
+      "description": "Create a rectangular solid with length along X, width along Y\nand height along Z. All dimensions are in millimeters.\n\nThe origin is at the center in all three axes. Dimensions must\nbe finite and strictly positive.\n",
+      "usage": [
+        {
+          "description": "Create a 60 by 40 mm plate, 10 mm thick.",
+          "code": "from forge import Box\n\nmodel = Box(60, 40, 10)\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "length",
+          "type": "float",
+          "unit": "mm",
+          "description": "Dimension along X.",
+          "constraint": "Finite and positive."
+        },
+        {
+          "name": "width",
+          "type": "float",
+          "unit": "mm",
+          "description": "Dimension along Y.",
+          "constraint": "Finite and positive."
+        },
+        {
+          "name": "height",
+          "type": "float",
+          "unit": "mm",
+          "description": "Dimension along Z.",
+          "constraint": "Finite and positive."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new solid shape; no backend is executed during construction.",
+      "examples": [
+        {
+          "name": "Simple box",
+          "file": "examples/model.py",
+          "expected_file": "examples/expected-ir.yml",
+          "code": "from forge import Box\n\nmodel = Box(60, 40, 10)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "box",
+                  "length": 60,
+                  "width": 40,
+                  "height": 10
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "primitives",
+          "title": "Primitives",
+          "description": "Basic geometric shapes.",
+          "order": 10
+        }
+      ],
+      "syntax": "Box(length, width, height)",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/single_box/ir.json",
+        "execution_evidence": "../examples/single_box/execution.json",
+        "verification_evidence": "../examples/single_box/verification.json",
+        "stub_evidence": "../examples/stub_single_box/execution.json",
+        "example_1_ir": "../api-examples/primitives.box/1.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.Box.__init__",
+          "source": "src/forge/frontend/shapes/box.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "transformations.move",
+      "name": "move",
+      "form": "method",
+      "summary": "Move a shape by relative XYZ offsets.",
+      "description": "Translate any primitive or composite shape in millimeters.\nEach offset defaults to zero. Repeated moves add their offsets.\n\nThe original shape is unchanged. Moving a composite moves all\nits geometry together. This operation describes placement,\nnot a separate native move feature.\n",
+      "usage": [
+        {
+          "description": "Move a box 6.5 mm upwards along Z.",
+          "code": "from forge import Box\n\nmodel = Box(20, 20, 8).move(z=6.5)\n"
+        },
+        {
+          "description": "Move in all three axes, including a negative Y offset.",
+          "code": "from forge import Box\n\nmodel = Box(10, 10, 5).move(x=3, y=-2, z=6.5)\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "type": "float",
+          "default": 0,
+          "unit": "mm",
+          "description": "Relative X displacement.",
+          "constraint": "Finite."
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "default": 0,
+          "unit": "mm",
+          "description": "Relative Y displacement.",
+          "constraint": "Finite."
+        },
+        {
+          "name": "z",
+          "type": "float",
+          "default": 0,
+          "unit": "mm",
+          "description": "Relative Z displacement.",
+          "constraint": "Finite."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A translated shape preserving the original geometry intent.",
+      "examples": [
+        {
+          "name": "Move a box",
+          "file": "examples/move/model.py",
+          "expected_file": "examples/move/expected-ir.yml",
+          "code": "from forge import Box\n\nmodel = Box(10, 10, 5).move(x=3, y=-2, z=6.5)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "box",
+                  "length": 10,
+                  "width": 10,
+                  "height": 5
+                },
+                "position": [
+                  3,
+                  -2,
+                  6.5
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "transformations",
+          "title": "Transformations",
+          "description": "Relative placement of geometry.",
+          "order": 20
+        }
+      ],
+      "syntax": "shape.move(x=0, y=0, z=0)",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/move/ir.json",
+        "execution_evidence": "../examples/move/execution.json",
+        "verification_evidence": "../examples/move/verification.json",
+        "stub_evidence": "../examples/stub_move/execution.json",
+        "example_1_ir": "../api-examples/transformations.move/1.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.move",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "booleans.union",
+      "name": "Union",
+      "form": "binary",
+      "operators": [
+        "+",
+        "|"
+      ],
+      "summary": "Combine shapes into a single geometry.",
+      "description": "Use + or | between two Shapes to form a Boolean union.\nBoth operators have the same meaning. The result is a new\ncomposite Shape; neither original operand is changed.\n\nChain multiple unions to build one part. Parentheses specify\nthe composition order. The result can be moved like a primitive.\n\nIn S5, SolidCraft supports connected primitive unions that\njoin successfully in traversal order. This is not a group\nof independent objects or an assembly.\n",
+      "usage": [
+        {
+          "description": "Combine two overlapping boxes.",
+          "code": "from forge import Box\n\nmodel = Box(20, 20, 10) + Box(10, 10, 20)\n"
+        },
+        {
+          "description": "Stack two boxes using a relative placement.",
+          "code": "from forge import Box\n\nlower = Box(10, 10, 5)\nupper = Box(20, 20, 8).move(z=6.5)\nmodel = lower + upper\n"
+        },
+        {
+          "description": "Chain three shapes.",
+          "code": "from forge import Box\n\na = Box(10, 10, 5)\nb = Box(20, 20, 8).move(z=6.5)\nc = Box(10, 10, 5).move(z=13)\nmodel = a + b + c\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "a",
+          "type": "Shape",
+          "description": "Left geometry operand."
+        },
+        {
+          "name": "b",
+          "type": "Shape",
+          "description": "Right geometry operand."
+        }
+      ],
+      "returns": "Shape",
+      "return_description": "A new joined shape preserving operand order and nesting.",
+      "examples": [
+        {
+          "name": "Stack two boxes",
+          "file": "examples/join/model.py",
+          "expected_file": "examples/join/expected-ir.yml",
+          "code": "from forge import Box\n\nlower = Box(10, 10, 5)\nupper = Box(20, 20, 8).move(z=6.5)\nmodel = lower | upper\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 10,
+                      "width": 10,
+                      "height": 5
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 20,
+                      "height": 8
+                    },
+                    "position": [
+                      0,
+                      0,
+                      6.5
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Overlapping boxes",
+          "file": "examples/overlapping_join/model.py",
+          "expected_file": "examples/overlapping_join/expected-ir.yml",
+          "code": "from forge import Box\n\nmodel = Box(60, 40, 10) + Box(20, 10, 15)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 20,
+                      "width": 10,
+                      "height": 15
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Chain three boxes",
+          "file": "examples/triple_join/model.py",
+          "expected_file": "examples/triple_join/expected-ir.yml",
+          "code": "from forge import Box\n\na = Box(10, 10, 5)\nb = Box(20, 20, 8).move(z=6.5)\nc = Box(10, 10, 5).move(z=13)\nmodel = a + b + c\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "join",
+                  "left": {
+                    "geometry": {
+                      "type": "boolean",
+                      "operation": "join",
+                      "left": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 10,
+                          "width": 10,
+                          "height": 5
+                        },
+                        "position": [
+                          0,
+                          0,
+                          0
+                        ]
+                      },
+                      "right": {
+                        "geometry": {
+                          "type": "box",
+                          "length": 20,
+                          "width": 20,
+                          "height": 8
+                        },
+                        "position": [
+                          0,
+                          0,
+                          6.5
+                        ]
+                      }
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 10,
+                      "width": 10,
+                      "height": 5
+                    },
+                    "position": [
+                      0,
+                      0,
+                      13
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "booleans",
+          "title": "Boolean operations",
+          "description": "Combine solid geometry.",
+          "order": 30
+        }
+      ],
+      "syntax": "a + b\na | b",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "simulated"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/join/ir.json",
+        "execution_evidence": "../examples/join/execution.json",
+        "verification_evidence": "../examples/join/verification.json",
+        "stub_evidence": "../examples/stub_join/execution.json",
+        "example_1_ir": "../api-examples/booleans.union/1.json",
+        "example_2_ir": "../api-examples/booleans.union/2.json",
+        "example_3_ir": "../api-examples/booleans.union/3.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.__add__",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 17
+        },
+        {
+          "symbol": "forge.frontend.shapes.shape.Shape.__or__",
+          "source": "src/forge/frontend/shapes/shape.py",
+          "line": 23
+        }
+      ]
+    }
+  ]
+}

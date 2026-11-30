@@ -8,6 +8,7 @@ Snapshot: **step0004**
 
 Create a rectangular solid centered on the origin in X, Y and Z.
 
+
 ```python
 Box(length, width, height)
 ```
@@ -19,6 +20,8 @@ Box(length, width, height)
 | height | float | mm | Required | Dimension along Z. Finite and positive. |
 
 **Returns:** Shape. A new solid shape; no backend is executed during construction.
+
+**Complete examples**
 
 **Simple box**
 
@@ -48,6 +51,7 @@ model = Box(12, 8, 4)
 
 Translate a shape by relative XYZ offsets without modifying the original.
 
+
 ```python
 shape.move(x=0, y=0, z=0)
 ```
@@ -59,6 +63,8 @@ shape.move(x=0, y=0, z=0)
 | z | float | mm | 0 | Relative Z displacement. Finite. |
 
 **Returns:** Shape. A translated shape preserving the original geometry intent.
+
+**Complete examples**
 
 **Move a box**
 
@@ -85,6 +91,7 @@ model = Box(20, 20, 8).move(z=6.5)
 
 Join two shapes into one Boolean union intent, not a group of independent objects.
 
+
 ```python
 a + b
 a | b
@@ -96,6 +103,8 @@ a | b
 | b | Shape | — | Required | Right geometry operand.  |
 
 **Returns:** Shape. A new joined shape preserving operand order and nesting.
+
+**Complete examples**
 
 **Stack two boxes**
 

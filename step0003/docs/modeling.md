@@ -8,6 +8,7 @@ Snapshot: **step0003**
 
 Create a rectangular solid centered on the origin in X, Y and Z.
 
+
 ```python
 Box(length, width, height)
 ```
@@ -19,6 +20,8 @@ Box(length, width, height)
 | height | float | mm | Required | Dimension along Z. Finite and positive. |
 
 **Returns:** Shape. A new solid shape; no backend is executed during construction.
+
+**Complete examples**
 
 **Simple box**
 

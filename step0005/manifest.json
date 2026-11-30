@@ -1,0 +1,200 @@
+{
+  "step": "step0005",
+  "source_sha": "4711ca5ac0430119d70d7f73ef2c7ae3b767d150",
+  "branch": "dev",
+  "exploratory": false,
+  "run_strategy": "continue-on-error",
+  "strategy_source": "ci.yml",
+  "result": "passed",
+  "gates": {
+    "static": "passed",
+    "unit": "passed",
+    "integration": "passed",
+    "docs": "passed",
+    "backend": "passed"
+  },
+  "layer_status": {
+    "static": "passed",
+    "unit": "passed",
+    "integration": "passed",
+    "docs": "passed",
+    "backend": "passed"
+  },
+  "checks": {
+    "lint": {
+      "status": "passed",
+      "reason": ""
+    },
+    "format": {
+      "status": "passed",
+      "reason": ""
+    },
+    "dev_env": {
+      "status": "passed",
+      "reason": ""
+    },
+    "dev_install": {
+      "status": "passed",
+      "reason": ""
+    },
+    "versions": {
+      "status": "passed",
+      "reason": ""
+    },
+    "types": {
+      "status": "passed",
+      "reason": ""
+    },
+    "architecture": {
+      "status": "passed",
+      "reason": ""
+    },
+    "unit": {
+      "status": "passed",
+      "reason": ""
+    },
+    "clean_env": {
+      "status": "passed",
+      "reason": ""
+    },
+    "clean_install": {
+      "status": "passed",
+      "reason": ""
+    },
+    "integration": {
+      "status": "passed",
+      "reason": ""
+    },
+    "api_examples": {
+      "status": "passed",
+      "reason": ""
+    },
+    "runtime_health": {
+      "status": "passed",
+      "reason": ""
+    },
+    "backend": {
+      "status": "passed",
+      "reason": ""
+    },
+    "api_generate": {
+      "status": "passed",
+      "reason": ""
+    },
+    "api_validate": {
+      "status": "passed",
+      "reason": ""
+    }
+  },
+  "python": "3.12.16",
+  "dependencies": [
+    "colorama==0.4.6",
+    "coverage==7.18.0",
+    "forge-dev-step0005 @ file:///home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/step0005",
+    "forge-dev-tools @ file:///home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/tools",
+    "griffe==1.7.3",
+    "iniconfig==2.3.1",
+    "mypy==1.15.0",
+    "mypy_extensions==1.2.0",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "pytest==8.3.5",
+    "pytest-cov==6.1.1",
+    "PyYAML==6.0.2",
+    "ruff==0.11.13",
+    "types-PyYAML==6.0.12.20250516",
+    "typing_extensions==4.16.0"
+  ],
+  "artifacts": [
+    "api-examples/booleans.union/1.json",
+    "api-examples/booleans.union/2.json",
+    "api-examples/booleans.union/3.json",
+    "api-examples/primitives.box/1.json",
+    "api-examples/transformations.move/1.json",
+    "docs/api.json",
+    "docs/cheatsheet.md",
+    "docs/concepts.md",
+    "docs/modeling.json",
+    "docs/modeling.md",
+    "docs/reference.md",
+    "examples/join/execution.json",
+    "examples/join/ir.json",
+    "examples/join/model.sc",
+    "examples/join/preview.png",
+    "examples/join/session.json",
+    "examples/join/session.md",
+    "examples/join/solidcraft.stderr.log",
+    "examples/join/verification.json",
+    "examples/move/execution.json",
+    "examples/move/ir.json",
+    "examples/move/model.sc",
+    "examples/move/preview.png",
+    "examples/move/session.json",
+    "examples/move/session.md",
+    "examples/move/solidcraft.stderr.log",
+    "examples/move/verification.json",
+    "examples/moved_join/execution.json",
+    "examples/moved_join/ir.json",
+    "examples/moved_join/model.sc",
+    "examples/moved_join/preview.png",
+    "examples/moved_join/session.json",
+    "examples/moved_join/session.md",
+    "examples/moved_join/solidcraft.stderr.log",
+    "examples/moved_join/verification.json",
+    "examples/overlapping_join/execution.json",
+    "examples/overlapping_join/ir.json",
+    "examples/overlapping_join/model.sc",
+    "examples/overlapping_join/preview.png",
+    "examples/overlapping_join/session.json",
+    "examples/overlapping_join/session.md",
+    "examples/overlapping_join/solidcraft.stderr.log",
+    "examples/overlapping_join/verification.json",
+    "examples/single_box/execution.json",
+    "examples/single_box/ir.json",
+    "examples/single_box/model.sc",
+    "examples/single_box/preview.png",
+    "examples/single_box/session.json",
+    "examples/single_box/session.md",
+    "examples/single_box/solidcraft.stderr.log",
+    "examples/single_box/verification.json",
+    "examples/stub_join/execution.json",
+    "examples/stub_move/execution.json",
+    "examples/stub_moved_join/execution.json",
+    "examples/stub_overlapping_join/execution.json",
+    "examples/stub_single_box/execution.json",
+    "examples/stub_triple_join/execution.json",
+    "examples/triple_join/execution.json",
+    "examples/triple_join/ir.json",
+    "examples/triple_join/model.sc",
+    "examples/triple_join/preview.png",
+    "examples/triple_join/session.json",
+    "examples/triple_join/session.md",
+    "examples/triple_join/solidcraft.stderr.log",
+    "examples/triple_join/verification.json",
+    "examples/unsupported_sphere/diagnostic.json",
+    "examples/unsupported_sphere/exit_status.json",
+    "logs/api_examples.log",
+    "logs/api_generate.log",
+    "logs/api_validate.log",
+    "logs/architecture.log",
+    "logs/backend.log",
+    "logs/clean_env.log",
+    "logs/clean_install.log",
+    "logs/dev_env.log",
+    "logs/dev_install.log",
+    "logs/format.log",
+    "logs/integration.log",
+    "logs/lint.log",
+    "logs/runtime_health.log",
+    "logs/types.log",
+    "logs/unit.log",
+    "logs/versions.log",
+    "runtime.json",
+    "tests/backend.xml",
+    "tests/coverage.xml",
+    "tests/docs.xml",
+    "tests/integration.xml",
+    "tests/static.xml",
+    "tests/unit.xml"
+  ]
+}
