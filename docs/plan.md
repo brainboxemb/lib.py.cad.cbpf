@@ -5,22 +5,36 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0004 — multiple independent objects (#23)
+### Step0004 — Boolean Join frontend and IR (#23)
 
-Review change 0011 before implementation. Create an independent snapshot
-from the S3 integration on dev. Prove two separate ordered boxes in
-frontend/IR using the existing Model(*objects) contract, without a CAD
-runtime or implicit union. Retain the single-box backend regression;
-multi-object backend execution remains unsupported until S5.
+Approved revised change 0011: retain production Forge semantics. A + B
+(or A | B) creates one Boolean Join intent with ordered nested operands,
+not a group of independent objects. Prove the existing Model root,
+operator API, typed IR and clean installed example without CAD runtime.
+Both backends must reject the new intent explicitly until S5; retain
+single-box regression. Review generated API and evidence before S5.
 
-Use branch-local build.yml for focused development. Review the source,
-generated concepts and evidence, then require full qualification before
-integration. No implementation until explicit change approval.
+### Step0005 — Boolean Join backend execution
 
-### Step0005 — multiple objects on a backend
+After S4 acceptance, document and review real Join execution using the
+same example on StubBackend and SolidCraft. Prove result identity,
+actual native geometry and trace; keep simulated evidence separate.
+Use an overlapping, non-contained box pair so the result differs
+from each operand. No other Boolean operation is required in S5.
 
-After S4 acceptance, propose actual multi-object execution and identity
-handling. Later feature ordering remains governed by requirements.md.
+### Step0006 — Boolean Cut and Intersect
+
+After S5 acceptance, add both remaining basic CSG operations in one
+coherent step: A - B (cut/difference) and A & B (intersection).
+Reuse the proven frontend/IR/backend path. Test operand order,
+nested expressions, native geometry and explicit failure behavior.
+No optional fillet radius/segments or new public function aliases.
+
+### Later
+
+Independent objects (REQ-009), transforms, assemblies and other
+requirements retain separate proofs. PythonSCAD is a semantic reference,
+not a replacement for the existing Forge operator API.
 
 ### Focused CI follow-up (#22)
 
@@ -31,7 +45,8 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S4 review and acceptance -> S5. Promote dev to main only at an explicitly
-reviewed meaningful boundary. S2/S3 source and focused CI are integrated
-on dev, not yet promoted to the stable source lane. Confirm permanent
-dev publication before further implementation.
+S4 -> S5 -> S6, with a review and qualification at each snapshot boundary.
+Work in coherent slices, not one PR per operator. Promote dev to main
+only at an explicitly reviewed meaningful boundary. S2/S3 source and
+focused CI are integrated and qualified on dev, not yet promoted to
+the stable source lane.
