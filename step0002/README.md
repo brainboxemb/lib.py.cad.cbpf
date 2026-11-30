@@ -20,7 +20,10 @@ from pathlib import Path
 from forge.forge import Forge
 from forge.backend.solidcraft import SolidCraftBackend
 
-with Forge(backend=SolidCraftBackend()) as forge:
+forge = Forge()
+forge.configure_backend(SolidCraftBackend())
+
+with forge:
     ir = forge.load_model(Path("step0002/examples/model.py"))
     result = forge.execute(ir)
     bodies = forge.measure()
@@ -31,6 +34,8 @@ with Forge(backend=SolidCraftBackend()) as forge:
 Only execute is needed to create geometry. Measurement, save and screenshot
 are independent optional operations on the same live design. Context exit
 releases the native session; explicit open/close is also supported.
+Backend selection is explicit and does not start a session. Close an active
+session before replacing its backend. Forge() remains backend-free.
 The backend workspace defaults to the current directory and limits native
 file access. It does not create an output directory or write test artifacts.
 

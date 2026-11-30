@@ -229,3 +229,14 @@ real runtime test. Correct the three Ruff formatting failures from run
 46389945876. Shared PR evidence publication is tracked in #16; the
 maintainer-selected next phase is selectable StubBackend (#17), replacing
 the previous S3 ordering. No S3 implementation in this change.
+
+## Explicit backend configuration (approved)
+
+The maintainer approved replacing constructor injection through
+Forge(backend=...) with Forge() and configure_backend(backend).
+Configuration does not start a runtime. Open/close and the optional context
+manager remain separate lifecycle operations. An active backend cannot
+be replaced: report BACKEND_ALREADY_OPEN and preserve the current session.
+After close, another backend can be configured. Backend-free loading
+remains unchanged. Update the CLI, examples, API inventory and tests.
+Do not add a backend registry or start step0003 in this correction.

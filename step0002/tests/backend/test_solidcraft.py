@@ -41,8 +41,9 @@ def test_real_solidcraft_box() -> None:
     design = output / "model.sc"
     preview = output / "preview.png"
     execution = {"status": "failed", "backend": "solidcraft", "ir_object_index": 0}
+    forge.configure_backend(backend)
     try:
-        with Forge(backend=backend) as active:
+        with forge as active:
             result = active.execute(ir)
             execution.update(execution_id=result.execution_id, status="passed")
             assert not design.exists()

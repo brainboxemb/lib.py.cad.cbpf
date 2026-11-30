@@ -73,8 +73,9 @@ import backend commands. Runtime responses remain execution data.
 
 ## S2 library lifecycle
 
-Forge is configured with an optional backend and owns its explicit
-lifecycle. Execute returns observed created identities and does not
+Forge() starts backend-free. configure_backend(backend) selects an explicit
+backend without opening it; Forge owns the separate open/close lifecycle.
+Reconfiguration is rejected while a backend session is active. Execute returns observed created identities and does not
 implicitly measure, save, render or write evidence. The active backend
 remains available for subsequent operations. Forge exposes independent
 measurement, save and screenshot operations, with caller-configured

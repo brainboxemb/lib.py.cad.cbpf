@@ -15,9 +15,9 @@ from forge.ir.model import ModelIR
 class Forge:
     """Load model intent and control an optional configured CAD backend."""
 
-    def __init__(self, backend: Backend | None = None) -> None:
-        """Configure the optional backend without starting a runtime."""
-        self._backend = backend
+    def __init__(self) -> None:
+        """Create a backend-free Forge instance."""
+        self._backend: Backend | None = None
         self._active = False
 
     def __enter__(self) -> "Forge":
@@ -33,6 +33,23 @@ class Forge:
     ) -> None:
         """Release the backend when leaving the context."""
         self.close()
+
+    def configure_backend(self, backend: Backend) -> None:
+        """Select a backend without opening its runtime.
+
+        Args:
+            backend: Backend implementation to use for subsequent operations.
+
+        Raises:
+            ForgeError: A backend session is already active.
+        """
+        if self._active:
+            raise ForgeError(
+                "BACKEND_ALREADY_OPEN",
+                "Close the active backend before changing configuration.",
+                "backend_configuration",
+            )
+        self._backend = backend
 
     def open(self) -> None:
         """Start the configured backend once; no backend is also valid."""

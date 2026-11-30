@@ -24,9 +24,19 @@ def test_generated_public_inventory() -> None:
     assert box["concept"] == "primitives.box"
     assert box["backend_execution"] in {"not verified", "observed"}
     assert box["execution_evidence"].endswith("execution.json")
-    assert {"open", "close", "execute", "measure", "save", "screenshot"} <= {
-        m["name"] for m in engine["members"]
-    }
+    assert {
+        "configure_backend",
+        "open",
+        "close",
+        "execute",
+        "measure",
+        "save",
+        "screenshot",
+    } <= {m["name"] for m in engine["members"]}
+    assert any(
+        m["signature"] == "configure_backend(backend: Backend) -> None"
+        for m in engine["members"]
+    )
     assert any("to_ir() -> BoxIR" in item["signature"] for item in box["members"])
     assert "length: float" in (docs / "reference.md").read_text(encoding="utf-8")
     assert "Box(60, 40, 10)" in (docs / "concepts.md").read_text(encoding="utf-8")

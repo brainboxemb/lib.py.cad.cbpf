@@ -32,9 +32,8 @@ def main() -> None:
             if args.backend:
                 from forge.backend.solidcraft import SolidCraftBackend
 
-                with Forge(
-                    backend=SolidCraftBackend(workspace=args.workspace)
-                ) as active:
+                forge.configure_backend(SolidCraftBackend(workspace=args.workspace))
+                with forge as active:
                     result = active.execute(ir)
                     if args.save:
                         active.save(args.save)

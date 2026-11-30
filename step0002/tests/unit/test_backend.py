@@ -72,7 +72,10 @@ def recording(monkeypatch, tmp_path):
 
 def test_independent_operations(recording, tmp_path: Path) -> None:
     backend = SolidCraftBackend(workspace=tmp_path)
-    with Forge(backend=backend) as forge:
+    forge = Forge()
+    forge.configure_backend(backend)
+    assert not recording.active
+    with forge:
         result = forge.execute(Model(Box(1, 2, 3)).to_ir())
         assert result.created_bodies == ("ObservedBody",)
         assert [name for name, _ in recording.calls] == ["execute"]
@@ -104,7 +107,9 @@ def test_independent_operations(recording, tmp_path: Path) -> None:
 
 
 def test_optional_output_failure_is_independent(recording, tmp_path: Path) -> None:
-    with Forge(backend=SolidCraftBackend(workspace=tmp_path)) as forge:
+    forge = Forge()
+    forge.configure_backend(SolidCraftBackend(workspace=tmp_path))
+    with forge:
         result = forge.execute(Model(Box(1, 2, 3)).to_ir())
         recording.fail_screenshot = True
         with pytest.raises(ForgeError) as caught:
@@ -121,11 +126,24 @@ def test_backend_configuration_and_lifecycle(recording, tmp_path: Path) -> None:
     with pytest.raises(ForgeError) as caught:
         Forge().execute(model)
     assert caught.value.code == "BACKEND_NOT_CONFIGURED"
-    forge = Forge(backend=SolidCraftBackend(workspace=tmp_path))
+    forge = Forge()
+    forge.configure_backend(SolidCraftBackend(workspace=tmp_path))
+    assert not recording.active
     with pytest.raises(ForgeError) as caught:
         forge.execute(model)
     assert caught.value.code == "BACKEND_NOT_OPEN"
     forge.open()
+    forge.open()
+    assert recording.active
+    replacement = SolidCraftBackend(workspace=tmp_path)
+    with pytest.raises(ForgeError) as caught:
+        forge.configure_backend(replacement)
+    assert caught.value.code == "BACKEND_ALREADY_OPEN"
+    assert caught.value.phase == "backend_configuration"
+    assert forge.execute(model).created_bodies == ("ObservedBody",)
+    forge.close()
+    forge.configure_backend(replacement)
+    assert not recording.active
     forge.open()
     assert recording.active
     forge.close()
@@ -134,7 +152,9 @@ def test_backend_configuration_and_lifecycle(recording, tmp_path: Path) -> None:
 
 
 def test_unsupported_geometry(recording, tmp_path: Path) -> None:
-    with Forge(backend=SolidCraftBackend(workspace=tmp_path)) as forge:
+    forge = Forge()
+    forge.configure_backend(SolidCraftBackend(workspace=tmp_path))
+    with forge:
         with pytest.raises(ForgeError) as caught:
             forge.execute(ModelIR(()))
         assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
@@ -143,8 +163,10 @@ def test_unsupported_geometry(recording, tmp_path: Path) -> None:
 
 def test_missing_runtime(tmp_path: Path) -> None:
     backend = SolidCraftBackend((str(tmp_path / "not-installed"),), workspace=tmp_path)
+    forge = Forge()
+    forge.configure_backend(backend)
     with pytest.raises(ForgeError) as caught:
-        with Forge(backend=backend):
+        with forge:
             pytest.fail("Missing runtime must not open")
     assert caught.value.code == "BACKEND_UNAVAILABLE"
     assert not list(tmp_path.iterdir())
