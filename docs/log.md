@@ -61,10 +61,13 @@ stable source promotion is separate. Next: S6 (#37).
 ## 2026-11-30 — S6 candidate acceptance and Pages source fix
 
 PR #43 passed full candidate qualification 46444428111 and was merged
-to dev at cfca2845. Permanent dev qualification 46448170837 is pending.
+to dev at cfca2845. Permanent dev qualification 46448170837 passed.
 PR #45 published the per-step design-log rule and retained #44 in the
 canonical plan. PR #47 passed qualification 46446777506 and Pages
 preview 46446777655, merged to main at e036ec31. It reads the exact
 tested candidate source without executing it. Shared PR slot released
 on S6 merge; verify permanent S6 HTML after publication. No stable CAD
 source promotion. S7 design review begins in #48.
+
+S7 public Axis and Vector direction design approved 2026-11-30. Record
+production compatibility differences in the per-step design log.

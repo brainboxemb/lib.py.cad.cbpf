@@ -1,9 +1,9 @@
 # Change 0023 — Heterogeneous primitive geometry (S7)
 
-Status: PROPOSED, 2026-11-30, issue #48. Await approval of public
-signatures and scope before implementation. This is UC4 from
+Status: APPROVED, 2026-11-30, issue #48. Maintainer approved Axis and
+Vector(x, y, z) with arbitrary cylinder directions; no angle constructors. This is UC4 from
 [modeling-next-use-cases.md](../design/modeling-next-use-cases.md).
-S6 is merged to dev; its permanent qualification is the entry gate.
+S6 permanent dev qualification 46448170837 passed.
 Preserve all earlier snapshots. No new architecture layer.
 
 ## Public API
@@ -12,20 +12,21 @@ Proposed centered primitives, following the production Forge constructor
 names and default origin:
 
 ~~~python
-from forge import Axis, Box, Cylinder, Sphere
+from forge import Axis, Box, Cylinder, Sphere, Vector
 
 cylinder = Cylinder(d=10, h=20)
 horizontal = Cylinder(d=10, h=20, axis=Axis.X)
+diagonal = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
 sphere = Sphere(10)
 
 model = Box(60, 40, 10) - cylinder
 ~~~
 
 Cylinder accepts keyword-only d (diameter in mm), h (axial height
-in mm), axis (Axis.X/Y/Z, default Z). Sphere accepts radius in mm,
-not diameter. Axis is an auxiliary value type, not a shape constructor.
-Both are centered in all three axes. Explicit anchor, arbitrary direction,
-rotation, taper and rounding remain outside S7. The old Box signature
+in mm), axis (Axis.X/Y/Z or Vector, default Z). Sphere accepts radius in mm,
+not diameter. Axis and Vector are auxiliary value types, not shape constructors.
+Both are centered in all three axes. Explicit anchors, angle-based vector constructors, rotation, taper and
+rounding remain outside S7. The old Box signature
 and every existing Shape operation remain unchanged.
 
 Source inspection: production Forge main frontend/primitives.py defines
@@ -37,22 +38,28 @@ a subset, not the complete production contract.
 
 ~~~python
 class Axis(str, Enum):
-    X = "x"
-    Y = "y"
-    Z = "z"
+    X = "X"
+    Y = "Y"
+    Z = "Z"
+
+@dataclass(frozen=True)
+class Vector:
+    x: float
+    y: float
+    z: float
 
 @dataclass(frozen=True)
 class CylinderIR:
     diameter: float
     height: float
-    axis: Axis = Axis.Z
+    axis: Axis | Vector = Axis.Z
 
 @dataclass(frozen=True)
 class SphereIR:
     radius: float
 
 class Cylinder(Shape):
-    def __init__(self, *, d: float, h: float, axis: Axis = Axis.Z):
+    def __init__(self, *, d: float, h: float, axis: Axis | Vector = Axis.Z):
         super().__init__(ShapeIR(CylinderIR(d, h, axis)))
 
 class Sphere(Shape):
@@ -60,8 +67,13 @@ class Sphere(Shape):
         super().__init__(ShapeIR(SphereIR(radius)))
 ~~~
 
-Pseudocode omits validation and serialization for brevity. Axis is
-backend-neutral. IR validates positive finite dimensions (reject bool)
+Pseudocode omits validation and serialization for brevity. Axis and Vector
+live in a shared backend-neutral geometry package. Vector preserves its
+finite Cartesian components and magnitude. Zero vectors are valid values,
+but cannot be cylinder axes. Normalize only when a direction is needed;
+use robust scaling for very large or small nonzero vectors. Accept the old
+uppercase string axis tokens X/Y/Z as well. Serialize axes as uppercase
+strings or authored XYZ lists. IR validates positive finite dimensions (reject bool)
 and valid axes, even for direct IR construction. Share only proven
 repeated validation if useful; do not introduce a general GeometryIR
 base, registry or generated code. Extend the existing ShapeIR geometry
@@ -81,7 +93,7 @@ objects:
         geometry: {type: box, length: 60, width: 40, height: 10}
       right:
         position: [0, 0, 0]
-        geometry: {type: cylinder, diameter: 10, height: 20, axis: z}
+        geometry: {type: cylinder, diameter: 10, height: 20, axis: Z}
 ~~~
 
 ## Native lowering
@@ -101,7 +113,8 @@ solid.cylinder.json and solid.sphere.json. These are command schemas,
 not runtime qualification.
 
 Cylinder base is world center minus half the height along the selected
-axis. Sphere center is the accumulated position. For the example cut:
+unit direction. For a Vector, pass the normalized direction to SolidCraft;
+retain the original components in IR. Sphere center is the accumulated position. For the example cut:
 
 ~~~text
 solid.box(length=60, width=40, height=10,
@@ -128,6 +141,10 @@ are independent expected values, not captured from the backend.
 | Cylinder Z | Cylinder(d=10,h=20) | 500π | (-5,-5,-10) -> (5,5,10) |
 | Cylinder X | Cylinder(d=10,h=20,axis=Axis.X) | 500π | (-10,-5,-5) -> (10,5,5) |
 | Cylinder Y | Cylinder(d=10,h=20,axis=Axis.Y) | 500π | (-5,-10,-5) -> (5,10,5) |
+| Cylinder diagonal | Cylinder(d=10,h=20,axis=Vector(1,1,0)) | 500π | ±(15/√2,15/√2,5) |
+| Cylinder scaled axis | axis=Vector(2,2,0), same dimensions | 500π | same as diagonal |
+| Cylinder arbitrary | axis=Vector(1,2,3), same dimensions | 500π | ±(10 abs(uᵢ)+5√(1-uᵢ²)), u=(1,2,3)/√14 |
+| Cylinder negative | axis=Vector(0,0,-1), same dimensions | 500π | (-5,-5,-10) -> (5,5,10) |
 | Sphere | Sphere(10) | 4000π/3 | (-10,-10,-10) -> (10,10,10) |
 | Moved sphere | Sphere(10).move(x=3,y=-2,z=6) | 4000π/3 | (-7,-12,-4) -> (13,8,16) |
 | Round through-hole | Box(60,40,10) - Cylinder(d=10,h=20) | 24000 - 250π | (-30,-20,-5) -> (30,20,5) |
@@ -145,8 +162,8 @@ measurement precision before choosing a justified tolerance; keep
 existing box regression tolerances. Test invalid dimensions/axis and
 immutable placement/composition. Replace the unsupported Sphere example
 in S7 with Cone or another actually unavailable primitive; keep earlier
-steps unchanged. The public API reference should expose Axis values as
-an auxiliary type, not a constructor; validate the real signatures and
+steps unchanged. The public API reference should expose Axis and Vector as
+auxiliary types, not Shape constructors; validate the real signatures and
 examples. Do not create a general type metadata system.
 
 ## Impact and deferred review
@@ -158,4 +175,27 @@ design log. S6-L02's Box-only constraint is resolved only on successful
 S7 qualification. Anchors are the next proposed conceptual case; faces
 and Components remain separate reviews. Reconsider code generation or
 declarative mappings only when repetition is demonstrated across a
-larger primitive catalog. No implementation authorized by this proposal.
+larger primitive catalog. Implementation authorized within this scope; angle-based direction and
+rotation API remain separate design questions.
+
+## Compatibility with production Forge
+
+Source baseline: brainboxemb/lib.py.solidcraft.forge main at
+b115b13ae7164dcbda48ee6910bd019b5c330fa3, frontend/primitives.py,
+frontend/selectors.py and public __init__.py.
+
+| Contract | S7 vs production | Status |
+| --- | --- | --- |
+| Cylinder(d=, h=), Sphere(radius), centered default | Same usage and geometry | Preserve |
+| Axis.X/Y/Z and uppercase string axis | Same values and meanings | Preserve |
+| Cylinder axis=Vector(x,y,z) | New public Vector and arbitrary primitive direction; old Cylinder only accepts principal axes | Extension |
+| Cylinder/Sphere/Box anchor= | Old Forge supports it; S7 does not | Deferred compatibility gap, anchor review |
+| Box(thickness=...) | Old keyword is thickness, DEV uses height since S1 | Existing signature incompatibility, not introduced in S7; review before migration |
+| AxisLine, patterns, revolve, transform, occurrence rotation | Old APIs exist; DEV does not yet expose them | Deferred, not removed from production |
+| Vector angle constructors, rotate, Euler angles | Not selected | Deferred until actual use case |
+
+Do not claim full source compatibility. Package name differs (forge vs
+scpf), and production remains untouched. S7 preserves S6's accepted
+public contracts and extends them. Record the comparison in each new
+snapshot's design log, distinguishing additions, preserved contracts,
+deferred gaps and actual breaking changes.

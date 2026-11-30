@@ -8,10 +8,10 @@ qualification history belongs in log.md; live status belongs in GitHub.
 ### Step0007 — Heterogeneous primitives (#48)
 
 S6 passed full candidate qualification and was merged into dev.
-Confirm permanent dev qualification before implementing S7.
+Permanent dev qualification 46448170837 passed.
 Review [change 0023](changes/0023-heterogeneous-primitives.md): Cylinder
-and Sphere, centered origins and cardinal cylinder axes, mixed Boolean
-geometry, same typed path. Public signatures and scope await approval.
+and Sphere, centered origins and principal and arbitrary vector cylinder axes, mixed Boolean
+geometry, same typed path. Axis and Vector scope approved; angle constructors and rotations deferred.
 No code generation or interpreted mappings; no changes to older snapshots.
 
 ### Next conceptual reviews after the basic Boolean proof
