@@ -3,9 +3,9 @@
 The public model remains unchanged:
 
 ```python
-from forge import Box, Model
+from forge import Box
 
-model = Model(Box(60, 40, 10))
+model = Box(60, 40, 10)
 ```
 
 Install independently: `python -m pip install ./step0002`.
@@ -59,7 +59,7 @@ preview, independently verify geometry and persist evidence.
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
 [-30,-20,0] to [30,20,10]. Step0002 translates exactly one BoxIR per
-execution. No change to step0001.
+execution. Change 0012 corrects the public script contract in both S1 and S2.
 
 ## Session evidence
 
