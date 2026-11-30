@@ -72,10 +72,17 @@ class Sketch:
     def _move(self, index: int, x: float, y: float) -> None:
         if _ACTIVE.get() is not self:
             raise _scope_error("Entity can only move in its active owner Sketch.")
-        if isinstance(x, bool) or isinstance(y, bool) or not isinstance(
-            x, (int, float)
-        ) or not isinstance(y, (int, float)):
-            raise ForgeError("INVALID_TRANSLATION", "Expected numeric XY offsets.", "model_definition")
+        if (
+            isinstance(x, bool)
+            or isinstance(y, bool)
+            or not isinstance(x, (int, float))
+            or not isinstance(y, (int, float))
+        ):
+            raise ForgeError(
+                "INVALID_TRANSLATION",
+                "Expected numeric XY offsets.",
+                "model_definition",
+            )
         entity = self._entities[index]
         px, py = entity.position
         self._entities[index] = replace(entity, position=(px + x, py + y))

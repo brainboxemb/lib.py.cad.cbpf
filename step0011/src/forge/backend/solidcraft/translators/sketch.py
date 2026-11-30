@@ -3,10 +3,15 @@
 from typing import Any
 
 from forge.backend.solidcraft.commands import Command
-from forge.backend.solidcraft.commands.sketch import SketchCreateCommand, SketchFinishCommand
+from forge.backend.solidcraft.commands.sketch import (
+    SketchCreateCommand,
+    SketchFinishCommand,
+)
 from forge.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
-from forge.backend.solidcraft.translators.primitives2d.rectangle import RectangleTranslator
+from forge.backend.solidcraft.translators.primitives2d.rectangle import (
+    RectangleTranslator,
+)
 from forge.diagnostics import ForgeError
 from forge.ir.sketch import SketchIR
 

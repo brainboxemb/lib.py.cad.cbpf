@@ -5,8 +5,12 @@ from typing import Any
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
-from forge.backend.solidcraft.translators.primitives3d.cylinder import CylinderTranslator
-from forge.backend.solidcraft.translators.primitives3d.primitive import PrimitiveTranslator
+from forge.backend.solidcraft.translators.primitives3d.cylinder import (
+    CylinderTranslator,
+)
+from forge.backend.solidcraft.translators.primitives3d.primitive import (
+    PrimitiveTranslator,
+)
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.diagnostics import ForgeError
 from forge.ir.model import ModelIR

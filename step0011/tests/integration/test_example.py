@@ -264,8 +264,17 @@ def test_sketch_ir_and_scripted_connector() -> None:
     ]
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/stub_sketch_plate"
     output.mkdir(parents=True, exist_ok=True)
-    (output / "execution.json").write_text(json.dumps({
-        **asdict(result), "status": "passed", "connector": "stub",
-        "trace": backend.trace,
-        "translated_commands": [command.to_dict() for command in backend.last_commands],
-    }, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [
+                    command.to_dict() for command in backend.last_commands
+                ],
+            },
+            indent=2,
+        )
+    )

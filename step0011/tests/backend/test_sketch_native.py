@@ -16,9 +16,20 @@ def test_standalone_sketch_native_history() -> None:
     output = evidence / "examples/sketch_plate"
     output.mkdir(parents=True, exist_ok=True)
     command = (
-        "docker", "run", "--rm", "-i", "--network", "none", "--user",
-        f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-v",
-        f"{output}:{output}", runtime["image_id"], "solidcraft-cli",
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
     )
     forge = Forge()
     ir = forge.load_model(STEP / "examples/sketch_plate/model.py")
@@ -46,13 +57,18 @@ def test_standalone_sketch_native_history() -> None:
         with with_reopen:
             _query(reopened, "doc.open", {"path": str(design.resolve())})
             after = _inspect(reopened, identity)
-            after_history = _query(reopened, "document.inspect", {"timeline": "summary"})
+            after_history = _query(
+                reopened, "document.inspect", {"timeline": "summary"}
+            )
             assert with_reopen.measure() == ()
-        (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+        (output / "reopen-session.json").write_text(
+            json.dumps(reopened.trace, indent=2)
+        )
         checks = {
             "one_sketch": len(history["sketches"]) == 1,
             "one_history_item": len(history["timeline"]) == 1,
-            "name_and_identity": observed["name"] == "Plate" and observed["id"] == identity,
+            "name_and_identity": observed["name"] == "Plate"
+            and observed["id"] == identity,
             "plane": observed["world_plane"]["origin"] == [0, 0, 0]
             and observed["world_plane"]["x_dir"] == [1, 0, 0]
             and observed["world_plane"]["y_dir"] == [0, 1, 0],
@@ -66,9 +82,16 @@ def test_standalone_sketch_native_history() -> None:
         verification = {
             "execution_id": result.execution_id,
             "expected": {
-                "sketch_count": 1, "history_count": 1, "body_count": 0,
-                "name": "Plate", "plane": "XY", "rectangle": [60, 40],
-                "circles": [{"center": [-20, 0], "radius": 4}, {"center": [20, 0], "radius": 4}],
+                "sketch_count": 1,
+                "history_count": 1,
+                "body_count": 0,
+                "name": "Plate",
+                "plane": "XY",
+                "rectangle": [60, 40],
+                "circles": [
+                    {"center": [-20, 0], "radius": 4},
+                    {"center": [20, 0], "radius": 4},
+                ],
             },
             "observed": observed,
             "reopened": after,
@@ -89,7 +112,9 @@ def test_standalone_sketch_native_history() -> None:
 def _query(backend, command, params):
     # Qualification uses the native query contract, not a new public Forge API.
     return backend._payload(
-        backend._require_session().call("execute", {"command": command, "params": params})
+        backend._require_session().call(
+            "execute", {"command": command, "params": params}
+        )
     )
 
 
@@ -109,11 +134,17 @@ def _geometry_matches(sketch):
     if len(curves) != 6 or len(lines) != 4 or len(circles) != 2:
         return False
     expected_edges = {
-        ((-30, -20), (-30, 20)), ((-30, -20), (30, -20)),
-        ((-30, 20), (30, 20)), ((30, -20), (30, 20)),
+        ((-30, -20), (-30, 20)),
+        ((-30, -20), (30, -20)),
+        ((-30, 20), (30, 20)),
+        ((30, -20), (30, 20)),
     }
     edges = {
-        tuple(sorted(tuple(round(v, 6) for v in curve[key]) for key in ("start_at", "end_at")))
+        tuple(
+            sorted(
+                tuple(round(v, 6) for v in curve[key]) for key in ("start_at", "end_at")
+            )
+        )
         for curve in lines
     }
     return edges == expected_edges and all(

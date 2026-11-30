@@ -29,7 +29,10 @@ def test_sketch_translation_is_an_ordered_command_list() -> None:
     assert all(isinstance(command, Command) for command in plan)
     assert [command.to_dict() for command in plan] == [
         {"command": "sketch.create", "params": {"name": "Plate", "plane": "XY"}},
-        {"command": "sketch.circle.center", "params": {"center": [10, 5], "diameter": 8}},
+        {
+            "command": "sketch.circle.center",
+            "params": {"center": [10, 5], "diameter": 8},
+        },
         {
             "command": "sketch.rectangle.center",
             "params": {"center": [0, 0], "corner": [30, 20]},

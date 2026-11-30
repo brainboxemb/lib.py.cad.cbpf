@@ -161,7 +161,11 @@ class SolidCraftBackend(Backend):
         self._last_commands += (create,)
         created = self._payload(session.call("execute", create.to_dict()))
         identity = created.get("sketch")
-        if type(identity) is not int or identity < 0 or created.get("name") != sketch.name:
+        if (
+            type(identity) is not int
+            or identity < 0
+            or created.get("name") != sketch.name
+        ):
             raise self._invalid("Invalid sketch identity or name.")
         curves: set[str] = set()
         for command in commands[1:-1]:
@@ -183,7 +187,11 @@ class SolidCraftBackend(Backend):
         self._last_commands += (finish,)
         finished = self._payload(session.call("execute", finish.to_dict()))
         profiles = finished.get("profiles")
-        if finished.get("sketch") != identity or type(profiles) is not int or profiles < 0:
+        if (
+            finished.get("sketch") != identity
+            or type(profiles) is not int
+            or profiles < 0
+        ):
             raise self._invalid("Invalid finished sketch identity or profiles.")
         return ExecutionResult(
             execution_id, "solidcraft", (), self._connector.simulated, (identity,)

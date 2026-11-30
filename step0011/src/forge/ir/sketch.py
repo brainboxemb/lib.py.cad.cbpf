@@ -69,13 +69,17 @@ class SketchIR:
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
         if not isinstance(self.name, str) or not self.name.strip():
-            raise ForgeError("INVALID_SKETCH", "Expected a sketch name.", "model_definition")
+            raise ForgeError(
+                "INVALID_SKETCH", "Expected a sketch name.", "model_definition"
+            )
         if not isinstance(self.plane, Plane):
             raise ForgeError("INVALID_SKETCH", "Expected a Plane.", "model_definition")
         if not isinstance(self.entities, tuple) or not all(
             isinstance(entity, (Rectangle2DIR, Circle2DIR)) for entity in self.entities
         ):
-            raise ForgeError("INVALID_SKETCH", "Expected typed entities.", "model_definition")
+            raise ForgeError(
+                "INVALID_SKETCH", "Expected typed entities.", "model_definition"
+            )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize independently of any solid or extrusion."""
@@ -98,4 +102,6 @@ def _validate_position(position: tuple[float, float]) -> None:
             for value in position
         )
     ):
-        raise ForgeError("INVALID_TRANSLATION", "Expected finite XY position.", "model_definition")
+        raise ForgeError(
+            "INVALID_TRANSLATION", "Expected finite XY position.", "model_definition"
+        )

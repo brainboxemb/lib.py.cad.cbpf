@@ -15,7 +15,10 @@ class SketchCreateCommand(Command):
 
     def to_dict(self) -> dict[str, object]:
         """Return the native sketch creation request."""
-        return {"command": "sketch.create", "params": {"name": self.name, "plane": self.plane}}
+        return {
+            "command": "sketch.create",
+            "params": {"name": self.name, "plane": self.plane},
+        }
 
 
 class SketchEntityCommand(Command):
