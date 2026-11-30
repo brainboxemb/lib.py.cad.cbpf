@@ -143,3 +143,10 @@ Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
 not current implementation tasks.
+
+## Snapshot design logs
+
+Each step has a `design-log.md` recording accepted decisions, limitations,
+open questions and review triggers. Carry unresolved design items into
+subsequent snapshots by issue reference. A temporary qualification boundary
+must not silently become a permanent API or IR invariant.
