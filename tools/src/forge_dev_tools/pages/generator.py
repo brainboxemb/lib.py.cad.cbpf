@@ -97,7 +97,9 @@ class SiteGenerator:
         else:
             lines.append("No PR output has been published.")
         _page(folder / "_index.md", "PR preview", "\n".join(lines))
-        _page(folder / "steps/_index.md", "PR steps", "Candidate qualification evidence.")
+        _page(
+            folder / "steps/_index.md", "PR steps", "Candidate qualification evidence."
+        )
 
     def _lane(self, lane: str, folder: Path) -> None:
         head = self._source.revision(f"refs/remotes/origin/{lane}")
@@ -291,7 +293,11 @@ class SiteGenerator:
                     if candidate:
                         text = _code(text, "text")
                     else:
-                        for artifact in ("ir.json", "execution.json", "verification.json"):
+                        for artifact in (
+                            "ir.json",
+                            "execution.json",
+                            "verification.json",
+                        ):
                             text = text.replace(
                                 f"../examples/single_box/{artifact}",
                                 self._link(

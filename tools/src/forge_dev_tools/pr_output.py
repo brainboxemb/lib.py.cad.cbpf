@@ -120,7 +120,12 @@ class PROutput:
                 if existing:
                     self._git(self.root, "fetch", "--no-tags", "origin", target)
                     self._git(
-                        self.root, "worktree", "add", "--detach", str(work), "FETCH_HEAD"
+                        self.root,
+                        "worktree",
+                        "add",
+                        "--detach",
+                        str(work),
+                        "FETCH_HEAD",
                     )
                 else:
                     self._git(
@@ -158,9 +163,7 @@ class PROutput:
                 )
 
     def _merge_ref(self, number: int) -> str:
-        value = self._git(
-            self.root, "ls-remote", "origin", f"refs/pull/{number}/merge"
-        )
+        value = self._git(self.root, "ls-remote", "origin", f"refs/pull/{number}/merge")
         return value.split()[0] if value else ""
 
     def _api(self, path: str, *, paginate: bool = False) -> Any:
@@ -228,9 +231,9 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
         summary = json.loads(bundle.read("summary.json"))
         if summary["source_sha"] != source or summary["mode"] != "qualification":
             raise StaleEvidence("Different tested revision.")
-        for path in names:
-            if path.endswith("/manifest.json"):
-                manifest = json.loads(bundle.read(path))
+        for name in names:
+            if name.endswith("/manifest.json"):
+                manifest = json.loads(bundle.read(name))
                 if manifest["source_sha"] != source:
                     raise StaleEvidence("Mixed evidence revisions.")
         for item in members:
