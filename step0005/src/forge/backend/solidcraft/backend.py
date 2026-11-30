@@ -3,6 +3,7 @@
 import base64
 import json
 import math
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -69,17 +70,19 @@ class SolidCraftBackend(Backend):
         execution_id = str(uuid4())
         self._last_commands = ()
         try:
-            self._last_commands = tuple(self._translator.translate(model))
-            names: list[str] = []
-            for command in self._last_commands:
-                created = self._payload(session.call("execute", command.to_dict()))
-                identities = created.get("created_bodies")
-                if not isinstance(identities, list) or not all(
-                    isinstance(name, str) for name in identities
-                ):
-                    raise self._invalid("Missing created body identities.")
-                names.extend(identities)
-            return ExecutionResult(execution_id, "solidcraft", tuple(names))
+            plan = self._translator.translate(model)
+            target: str | None = None
+            for command in plan:
+                if command.operation == "join":
+                    if target is None:
+                        raise self._invalid("Join requires an observed target.")
+                    command = replace(command, body_name=target)
+                self._last_commands += (command,)
+                response = self._payload(session.call("execute", command.to_dict()))
+                target = self._result_body(response, target)
+            if target is None:
+                raise self._invalid("No model result.")
+            return ExecutionResult(execution_id, "solidcraft", (target,))
         except ForgeError as error:
             error.details["execution_id"] = execution_id
             raise
@@ -131,6 +134,32 @@ class SolidCraftBackend(Backend):
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise self._invalid("Invalid PNG response.")
         return png
+
+    @staticmethod
+    def _result_body(response: dict[str, Any], target: str | None) -> str:
+        created = response.get("created_bodies")
+        if not isinstance(created, list) or not all(
+            isinstance(name, str) and name for name in created
+        ):
+            raise SolidCraftBackend._invalid("Missing created body identities.")
+        if target is None:
+            if len(created) != 1:
+                raise SolidCraftBackend._invalid("Expected exactly one new body.")
+            return created[0]
+        changed = response.get("changed_bodies")
+        removed = response.get("removed_bodies")
+        bodies = response.get("bodies")
+        if (
+            created
+            or changed != [target]
+            or removed != []
+            or not isinstance(bodies, list)
+            or target not in bodies
+        ):
+            raise SolidCraftBackend._invalid(
+                "Join did not report the same modified target without new bodies."
+            )
+        return target
 
     def _require_session(self) -> SolidCraftSession:
         if not self._active or self._session is None:

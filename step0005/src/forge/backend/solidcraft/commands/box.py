@@ -24,18 +24,24 @@ class BoxCommand(Command):
     width: float
     height: float
     corner: tuple[float, float, float]
-    body_name: str
+    body_name: str | None
+    operation: str = "new"
 
     def to_dict(self) -> dict[str, object]:
         """Return the native solid.box command and its parameters."""
-        return {
-            "command": "solid.box",
-            "params": {
-                "length": self.length,
-                "width": self.width,
-                "height": self.height,
-                "corner": list(self.corner),
-                "operation": "new",
-                "body_name": self.body_name,
-            },
+        if not self.body_name:
+            raise ValueError("Native box target has not been bound.")
+        params: dict[str, object] = {
+            "length": self.length,
+            "width": self.width,
+            "height": self.height,
+            "corner": list(self.corner),
+            "operation": self.operation,
         }
+        if self.operation == "new":
+            params["body_name"] = self.body_name
+        elif self.operation == "join":
+            params["targets"] = [self.body_name]
+        else:
+            raise ValueError(f"Unsupported box operation: {self.operation}")
+        return {"command": "solid.box", "params": params}

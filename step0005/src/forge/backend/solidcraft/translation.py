@@ -1,6 +1,6 @@
-"""Translate neutral model intent into native SolidCraft command objects."""
+"""Lower an ordered primitive union to SolidCraft box operations."""
 
-from forge.backend.solidcraft.commands import BoxCommand, Command
+from forge.backend.solidcraft.commands import BoxCommand
 from forge.diagnostics import ForgeError
 from forge.ir.box import BoxIR
 from forge.ir.model import ModelIR
@@ -8,42 +8,56 @@ from forge.ir.shape import ShapeIR
 
 
 class SolidCraftTranslator:
-    """Map neutral model and shape contracts to native CAD operations."""
+    """Map placed primitive leaves to new/join operations, without native handles."""
 
-    def translate(self, model: ModelIR) -> list[Command]:
-        """Translate a model without starting a runtime.
-
-        Step0002 supports exactly one geometry object.
-
-        Raises:
-            ForgeError: The model exceeds the supported step scope.
-        """
+    def translate(self, model: ModelIR) -> list[BoxCommand]:
+        """Translate one model root before starting native execution."""
         if len(model.objects) != 1:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0002 supports exactly one geometry object.",
+                "Step0005 supports exactly one geometry root.",
                 "backend_translation",
             )
         return self.translate_shape(model.objects[0])
 
-    def translate_shape(self, shape: ShapeIR) -> list[Command]:
-        """Convert one geometry object into native command objects.
+    def translate_shape(self, shape: ShapeIR) -> list[BoxCommand]:
+        """Traverse the composite; leave additive targets unbound."""
+        commands: list[BoxCommand] = []
+        self._append(shape, (0, 0, 0), commands)
+        return commands
 
-        Raises:
-            ForgeError: This backend does not support the IR type.
-        """
-        if isinstance(shape, BoxIR):
-            return [
+    def _append(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        commands: list[BoxCommand],
+    ) -> None:
+        if not isinstance(shape, ShapeIR):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Expected a typed ShapeIR.",
+                "backend_translation",
+            )
+        x, y, z = parent
+        px, py, pz = shape.position
+        position = (x + px, y + py, z + pz)
+        geometry = shape.geometry
+        if isinstance(geometry, BoxIR):
+            x, y, z = position
+            commands.append(
                 BoxCommand(
-                    length=shape.length,
-                    width=shape.width,
-                    height=shape.height,
-                    corner=(-shape.length / 2, -shape.width / 2, -shape.height / 2),
-                    body_name="Box",
+                    geometry.length,
+                    geometry.width,
+                    geometry.height,
+                    (
+                        x - geometry.length / 2,
+                        y - geometry.width / 2,
+                        z - geometry.height / 2,
+                    ),
+                    None if commands else "Box",
+                    "join" if commands else "new",
                 )
-            ]
-        raise ForgeError(
-            "BACKEND_UNSUPPORTED_OPERATION",
-            f"Unsupported SolidCraft geometry: {type(shape).__name__}.",
-            "backend_translation",
-        )
+            )
+        else:
+            self._append(geometry.left, position, commands)
+            self._append(geometry.right, position, commands)

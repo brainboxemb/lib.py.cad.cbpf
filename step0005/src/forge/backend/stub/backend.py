@@ -6,8 +6,8 @@ from pathlib import Path
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.diagnostics import ForgeError
-from forge.ir.box import BoxIR
 from forge.ir.model import ModelIR
+from forge.ir.shape import ShapeIR
 
 
 class StubBackend(Backend):
@@ -38,10 +38,10 @@ class StubBackend(Backend):
             self._active = False
 
     def execute(self, model: ModelIR) -> ExecutionResult:
-        """Record a single box and return simulated, session-local identities."""
+        """Record a typed model and return a simulated, session-local identity."""
         self._require_active("execute")
-        if len(model.objects) != 1 or not isinstance(model.objects[0], BoxIR):
-            raise self._unsupported("execute", "Expected exactly one BoxIR.")
+        if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
+            raise self._unsupported("execute", "Expected exactly one ShapeIR.")
         self._sequence += 1
         result = ExecutionResult(
             f"stub-execution-{self._sequence}",
