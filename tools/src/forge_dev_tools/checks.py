@@ -32,9 +32,7 @@ class CheckRunner:
         self._logs = logs
         self._env = env
 
-    def run(
-        self, checks: list[Check], stopped: bool = False
-    ) -> dict[str, CheckResult]:
+    def run(self, checks: list[Check], stopped: bool = False) -> dict[str, CheckResult]:
         """Run checks in dependency order, preserving every selected outcome."""
         self._logs.mkdir(parents=True, exist_ok=True)
         results: dict[str, CheckResult] = {}

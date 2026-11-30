@@ -57,7 +57,9 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
         "result": "passed" if success else "failed",
         "steps": manifests,
     }
-    name = "regression-summary.json" if selection.mode == "all-steps" else "summary.json"
+    name = (
+        "regression-summary.json" if selection.mode == "all-steps" else "summary.json"
+    )
     _write_json(build / name, summary)
     _job_summary(summary)
     return success
@@ -141,12 +143,18 @@ def _checks(
     checks: list[Check] = []
     stop = ("-x",) if strategy == "fail-fast" else ()
     if "static" in layers:
-        paths = (str(step / "src"), str(step / "tests"), str(step / "examples"))
+        paths: tuple[str, ...] = (
+            str(step / "src"),
+            str(step / "tests"),
+            str(step / "examples"),
+        )
         paths += (str(root / "tools/src"), str(root / "tools/tests"))
         checks.extend(
             [
                 Check("lint", "static", (host, "-m", "ruff", "check", *paths)),
-                Check("format", "static", (host, "-m", "ruff", "format", "--diff", *paths)),
+                Check(
+                    "format", "static", (host, "-m", "ruff", "format", "--diff", *paths)
+                ),
             ]
         )
     if set(layers) & {"static", "unit", "integration"}:
@@ -159,7 +167,12 @@ def _checks(
                     (python, "-m", "pip", "install", str(step), str(root / "tools")),
                     ("dev_env",),
                 ),
-                Check("versions", "setup", (python, "-m", "pip", "freeze"), ("dev_install",)),
+                Check(
+                    "versions",
+                    "setup",
+                    (python, "-m", "pip", "freeze"),
+                    ("dev_install",),
+                ),
             ]
         )
     if "static" in layers:
@@ -175,8 +188,13 @@ def _checks(
                     "architecture",
                     "static",
                     (
-                        host, "-m", "pytest", *stop, str(step / "tests/static"),
-                        str(root / "tools/tests"), f"--junitxml={tests / 'static.xml'}",
+                        host,
+                        "-m",
+                        "pytest",
+                        *stop,
+                        str(step / "tests/static"),
+                        str(root / "tools/tests"),
+                        f"--junitxml={tests / 'static.xml'}",
                     ),
                 ),
             ]
@@ -184,10 +202,16 @@ def _checks(
     if "unit" in layers:
         checks.append(
             Check(
-                "unit", "unit",
+                "unit",
+                "unit",
                 (
-                    python, "-m", "pytest", *stop, str(step / "tests/unit"),
-                    "--cov=forge", f"--cov-report=xml:{tests / 'coverage.xml'}",
+                    python,
+                    "-m",
+                    "pytest",
+                    *stop,
+                    str(step / "tests/unit"),
+                    "--cov=forge",
+                    f"--cov-report=xml:{tests / 'coverage.xml'}",
                     f"--junitxml={tests / 'unit.xml'}",
                 ),
                 ("dev_install",),
@@ -198,14 +222,19 @@ def _checks(
             [
                 Check("clean_env", "setup", (host, "-m", "venv", str(clean))),
                 Check(
-                    "clean_install", "setup",
+                    "clean_install",
+                    "setup",
                     (_python(clean), "-m", "pip", "install", str(step)),
                     ("clean_env",),
                 ),
                 Check(
-                    "integration", "integration",
+                    "integration",
+                    "integration",
                     (
-                        python, "-m", "pytest", *stop,
+                        python,
+                        "-m",
+                        "pytest",
+                        *stop,
                         str(step / "tests/integration/test_example.py"),
                         f"--junitxml={tests / 'integration.xml'}",
                     ),
@@ -217,13 +246,24 @@ def _checks(
         checks.extend(
             [
                 Check(
-                    "api_generate", "docs",
-                    (host, "-m", "forge_dev_tools.docs_cli", str(step), str(output / "docs")),
+                    "api_generate",
+                    "docs",
+                    (
+                        host,
+                        "-m",
+                        "forge_dev_tools.docs_cli",
+                        str(step),
+                        str(output / "docs"),
+                    ),
                 ),
                 Check(
-                    "api_validate", "docs",
+                    "api_validate",
+                    "docs",
                     (
-                        host, "-m", "pytest", *stop,
+                        host,
+                        "-m",
+                        "pytest",
+                        *stop,
                         str(step / "tests/integration/test_docs.py"),
                         f"--junitxml={tests / 'docs.xml'}",
                     ),
