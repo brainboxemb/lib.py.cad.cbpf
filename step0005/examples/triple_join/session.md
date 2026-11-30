@@ -67,12 +67,12 @@ Complete payloads: session.json.
     "arguments": {
       "command": "solid.box",
       "params": {
-        "length": 10.0,
-        "width": 10.0,
+        "length": 30.0,
+        "width": 30.0,
         "height": 5.0,
         "corner": [
-          -5.0,
-          -5.0,
+          -15.0,
+          -15.0,
           -2.5
         ],
         "operation": "new",
@@ -92,7 +92,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 8.645361000000001,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 9.017867,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -139,7 +139,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 8.332188,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 11.281925,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -186,7 +186,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 8.509201,\n  \"name\": \"Box3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 12.371859,\n  \"name\": \"Box3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -219,7 +219,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          10.0,\n          10.0,\n          15.5\n        ],\n        \"min\": [\n          -10.0,\n          -10.0,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 16,\n      \"name\": \"Box\",\n      \"volume_mm3\": 4200.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 4200.0\n  }\n}",
+        "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          15.0,\n          15.0,\n          15.5\n        ],\n        \"min\": [\n          -15.0,\n          -15.0,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 16,\n      \"name\": \"Box\",\n      \"volume_mm3\": 8200.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 8200.0\n  }\n}",
         "type": "text"
       }
     ]
@@ -253,7 +253,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bytes\": 12024,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0005/examples/triple_join/model.sc\"\n}",
+        "text": "{\n  \"bytes\": 12253,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0005/examples/triple_join/model.sc\"\n}",
         "type": "text"
       }
     ]
@@ -295,7 +295,7 @@ Complete payloads: session.json.
         "type": "image"
       },
       {
-        "text": "{\"bytes\":36437,\"height\":540,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":720}",
+        "text": "{\"bytes\":45003,\"height\":540,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":720}",
         "type": "text"
       }
     ]

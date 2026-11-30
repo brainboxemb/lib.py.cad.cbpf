@@ -161,7 +161,7 @@ Chain three shapes.
 ```python
 from forge import Box
 
-a = Box(10, 10, 5)
+a = Box(30, 30, 5)
 b = Box(20, 20, 8).move(z=6.5)
 c = Box(10, 10, 5).move(z=13)
 model = a + b + c
@@ -199,7 +199,7 @@ model = Box(60, 40, 10) + Box(20, 10, 15)
 ```python
 from forge import Box
 
-a = Box(10, 10, 5)
+a = Box(30, 30, 5)
 b = Box(20, 20, 8).move(z=6.5)
 c = Box(10, 10, 5).move(z=13)
 model = a + b + c
