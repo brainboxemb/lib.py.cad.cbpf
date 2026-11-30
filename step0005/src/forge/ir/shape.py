@@ -29,7 +29,9 @@ class ShapeIR:
             )
         x, y, z = self.position
         object.__setattr__(
-            self, "position", (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+            self,
+            "position",
+            (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z")),
         )
 
     def translated(self, x: float, y: float, z: float) -> ShapeIR:
