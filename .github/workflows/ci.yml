@@ -3,15 +3,25 @@ name: Step qualification
 on:
   pull_request:
     branches: [main, dev]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   push:
     branches: [main, dev]
   workflow_dispatch:
     inputs:
       mode:
-        description: Qualification or read-only all-step regression
+        description: Full qualification, focused work or all-step regression
         type: choice
-        options: [all-steps, qualification]
+        options: [all-steps, focused, qualification]
         default: all-steps
+      step:
+        description: Focused step (e.g. step0003); empty uses build.yml or all steps with a layer
+        type: string
+        default: ""
+      layer:
+        description: Focused test layer
+        type: choice
+        options: [all, static, unit, integration, docs, backend]
+        default: all
       run_strategy:
         description: Failure strategy override
         type: choice
@@ -27,7 +37,7 @@ concurrency:
 
 jobs:
   qualify-read-only:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all-steps' || (github.ref_name != 'main' && github.ref_name != 'dev')))
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode != 'qualification' || (github.ref_name != 'main' && github.ref_name != 'dev')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +45,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/qualify
         with:
-          mode: ${{ inputs.mode || 'qualification' }}
+          mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'qualification' }}
+          step: ${{ inputs.step || '' }}
+          layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
 
   qualify-and-publish:
@@ -48,6 +60,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/qualify
         with:
+          step: ${{ inputs.step || '' }}
+          layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
       - name: Publish qualified evidence
         shell: bash

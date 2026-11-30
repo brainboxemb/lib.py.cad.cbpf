@@ -27,9 +27,12 @@ def select(
     *,
     all_steps: bool = False,
     strategy: str | None = None,
+    selected_steps: list[str] | None = None,
+    selected_layers: list[str] | None = None,
 ) -> RunSelection:
     """Resolve all selection and strategy inputs before running checks."""
-    if focus and all_steps:
+    explicit = selected_steps is not None or selected_layers is not None
+    if all_steps and (focus or explicit):
         raise ValueError("Focus and all-steps are mutually exclusive")
     config = yaml.safe_load((root / "ci.yml").read_text(encoding="utf-8"))
     if config["schema"] != 1:
@@ -68,13 +71,29 @@ def select(
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
             source = "build.yml"
-        if focus:
+        if focus and not explicit:
             steps = {step: data["layers"] for step in data["steps"]}
+    elif focus and not explicit:
+        raise ValueError(
+            "Focused selection requires a branch-local build.yml or explicit selection"
+        )
+    if explicit:
+        names = selected_steps if selected_steps is not None else list(steps)
+        _validate(names, tuple(steps))
+        if selected_layers is not None:
+            for name in names:
+                _validate(selected_layers, tuple(steps[name]))
+        steps = {
+            name: selected_layers if selected_layers is not None else steps[name]
+            for name in names
+        }
     if strategy is not None:
         _validate_strategy(strategy)
         selected_strategy = strategy
         source = "explicit"
-    mode = "all-steps" if all_steps else "focused" if focus else "qualification"
+    mode = (
+        "all-steps" if all_steps else "focused" if focus or explicit else "qualification"
+    )
     return RunSelection(steps, selected_strategy, source, mode)
 
 

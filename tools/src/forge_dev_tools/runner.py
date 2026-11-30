@@ -18,22 +18,34 @@ from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 def main() -> None:
     """Run qualification, focused work or all-step maintenance."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--branch", required=True)
+    parser.add_argument("--branch", help="Defaults to the current Git branch")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--focus", action="store_true")
     mode.add_argument("--all-steps", action="store_true")
     parser.add_argument("--run-strategy", choices=STRATEGIES)
+    parser.add_argument("--step", action="append", help="Select a step (repeatable)")
+    parser.add_argument("--layer", action="append", choices=LAYERS)
     args = parser.parse_args()
     root = Path.cwd()
-    selection = select(
-        root,
-        args.branch,
-        args.focus,
-        all_steps=args.all_steps,
-        strategy=args.run_strategy,
-    )
+    branch = args.branch or subprocess.check_output(
+        ["git", "branch", "--show-current"], text=True
+    ).strip()
+    if not branch:
+        parser.error("--branch is required for a detached Git checkout")
+    try:
+        selection = select(
+            root,
+            branch,
+            args.focus,
+            all_steps=args.all_steps,
+            strategy=args.run_strategy,
+            selected_steps=args.step,
+            selected_layers=args.layer,
+        )
+    except ValueError as error:
+        parser.error(str(error))
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    if not run(root, selection, source, args.branch):
+    if not run(root, selection, source, branch):
         raise SystemExit(1)
 
 
