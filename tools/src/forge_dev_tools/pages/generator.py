@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from forge_dev_tools.modeling_api import render_cheatsheet, render_reference
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
 
@@ -136,6 +137,23 @@ class SiteGenerator:
                 "| --- | --- | ---: | ---: | ---: |",
             ]
         )
+        latest = next(
+            (step for step in reversed(steps) if f"{step}/docs/modeling.json" in evidence),
+            None,
+        )
+        if latest and build:
+            data = self._modeling_data(build, latest, evidence)
+            if data is not None:
+                _page(folder / "api/index.md", "API Reference", render_reference(data))
+                _page(
+                    folder / "cheatsheet/index.md",
+                    "Cheatsheet",
+                    render_cheatsheet(data, "../api/"),
+                )
+                lines[2:2] = [
+                    "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
+                    "",
+                ]
         for step in steps:
             result = self._step(step, head, build, source_files, evidence, folder)
             lines.append(f"| [{step}](steps/{step}/) | {result} |")
@@ -286,6 +304,19 @@ class SiteGenerator:
                         ]
                     )
             lines.extend(["## API documentation", ""])
+            data = self._modeling_data(build, step, evidence)
+            if data is not None:
+                _page(
+                    folder / "steps" / step / "api/index.md",
+                    "API Reference",
+                    render_reference(data),
+                )
+                _page(
+                    folder / "steps" / step / "cheatsheet/index.md",
+                    "Cheatsheet",
+                    render_cheatsheet(data, "../api/"),
+                )
+                lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
                 if path in evidence:
@@ -315,9 +346,12 @@ class SiteGenerator:
                             self._link(build, f"{step}/examples/join/ir.json"),
                         )
                     _page(
-                        folder / "steps" / step / name / "index.md", name.title(), text
+                        folder / "steps" / step / name / "index.md",
+                        "Developer Reference" if name == "reference" else "Developer Concepts",
+                        text,
                     )
-                    lines.append(f"- [{name.title()}]({name}/)")
+                    label = "Developer Reference" if name == "reference" else "Developer Concepts"
+                    lines.append(f"- [{label}]({name}/)")
             lines.extend(["", "## Test results", ""])
             reports = []
             for path in sorted(evidence):
@@ -389,6 +423,22 @@ class SiteGenerator:
         _page(folder / "steps" / step / "_index.md", step, "\n".join(lines))
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         return f"{status} | {totals}"
+
+    def _modeling_data(
+        self, build: str, step: str, evidence: set[str]
+    ) -> dict[str, Any] | None:
+        path = f"{step}/docs/modeling.json"
+        if path not in evidence:
+            return None
+        data = json.loads(self._source.read(build, path))
+        for op in data["operations"]:
+            links = {}
+            for name, relative in op["evidence"].items():
+                target = f"{step}/{relative.removeprefix('../')}"
+                if target in evidence:
+                    links[name] = self._link(build, target)
+            op["evidence"] = links
+        return data
 
     def _link(self, revision: str, path: str) -> str:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"
