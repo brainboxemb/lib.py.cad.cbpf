@@ -1,0 +1,60 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from forge_dev_tools.documentation import generate
+
+
+@pytest.mark.parametrize(
+    ("execution_id", "verification_id", "verification_result", "expected"),
+    [
+        ("execution-1", "execution-1", "passed", "observed"),
+        ("execution-1", "execution-2", "passed", "not verified"),
+        ("execution-1", "execution-1", "failed", "not verified"),
+        (None, None, "passed", "not verified"),
+    ],
+)
+def test_backend_evidence_before_docs_directory_exists(
+    tmp_path: Path,
+    execution_id: str | None,
+    verification_id: str | None,
+    verification_result: str,
+    expected: str,
+) -> None:
+    step = tmp_path / "step"
+    package = step / "src/forge"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text(
+        'class Box:\n    """A box."""\n\n__all__ = ["Box"]\n',
+        encoding="utf-8",
+    )
+    (package / "ir.py").write_text("__all__ = []\n", encoding="utf-8")
+    (package / "forge.py").write_text("__all__ = []\n", encoding="utf-8")
+    (step / "api-concepts.yml").write_text(
+        "symbols:\n"
+        "  forge.Box:\n"
+        "    concept: primitives.box\n"
+        "    group: Primitives\n"
+        "    execution_evidence: ../examples/execution.json\n"
+        "    verification_evidence: ../examples/verification.json\n",
+        encoding="utf-8",
+    )
+    output = tmp_path / "build/docs"
+    evidence = output.parent / "examples"
+    evidence.mkdir(parents=True)
+    (evidence / "execution.json").write_text(
+        json.dumps({"status": "passed", "execution_id": execution_id}),
+        encoding="utf-8",
+    )
+    (evidence / "verification.json").write_text(
+        json.dumps({"result": verification_result, "execution_id": verification_id}),
+        encoding="utf-8",
+    )
+    assert not output.exists()
+    generate(step, output)
+    inventory = json.loads((output / "api.json").read_text(encoding="utf-8"))
+    assert inventory["symbols"][0]["backend_execution"] == expected
+    assert f"Backend execution: {expected}." in (output / "concepts.md").read_text(
+        encoding="utf-8"
+    )

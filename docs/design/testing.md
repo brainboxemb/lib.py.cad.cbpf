@@ -48,3 +48,15 @@ Only actual prerequisites block a check; unrelated source checks and evidence
 generation remain available. Manifests distinguish passed, failed, blocked,
 not_run and not_applicable; raw command logs and aggregate summaries are
 retained. A failed or incomplete run never qualifies publication.
+
+## Shared PR evidence slot (#16)
+
+The shared build/pr output is not permanent qualification. The exclusive
+pr-output label claims the slot; conflict blocks candidate publication.
+A separate trusted default-branch workflow is the explicit security
+exception to the same-runner publication policy: candidate CI stays
+read-only, and the publisher consumes its data artifact without executing
+candidate code. It replaces only build/pr, including failed evidence or
+status-only unclaimed/conflict/waiting state. Pages renders /pr/ and
+records the PR, head, merge revision, run and conclusion. Main/dev retain
+their existing success-only publication. No separate CAD run for Pages.

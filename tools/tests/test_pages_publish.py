@@ -22,12 +22,15 @@ def test_publish_generated_branch(tmp_path: Path) -> None:
     _git(repo, "push", "origin", "HEAD:dev")
     _git(repo, "fetch", "origin")
     (site / "dev").mkdir(parents=True)
+    (site / "pr").mkdir()
+    (site / "pr/index.html").write_text("PR preview", encoding="utf-8")
     (site / "index.html").write_text("Stable", encoding="utf-8")
     (site / "dev/index.html").write_text("Development", encoding="utf-8")
     (site / "old.html").touch()
 
     publish(repo, site)
     assert _git(origin, "show", "gh-pages:dev/index.html") == "Development"
+    assert _git(origin, "show", "gh-pages:pr/index.html") == "PR preview"
     assert ".nojekyll" in _git(origin, "ls-tree", "--name-only", "gh-pages")
     assert "source.txt" not in _git(origin, "ls-tree", "--name-only", "gh-pages")
 

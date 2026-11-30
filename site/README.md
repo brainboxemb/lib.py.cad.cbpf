@@ -25,3 +25,16 @@ dispatch after durable publication but does not wait for Pages. A separate
 REST build request refreshes hosting when enabled, because GITHUB_TOKEN
 branch pushes do not automatically trigger Pages. The branch remains
 available if that hosting request is rejected.
+
+## Shared PR preview
+
+There is one shared /pr/ lane backed by build/pr. Apply the pr-output label
+to one open same-repository PR targeting main or dev. Remove it or close
+the PR to release the slot. Two claims cause a conflict rather than
+choosing a winner. The trusted Shared PR output workflow publishes the
+current claimant's latest completed matching qualification (including
+failure), or a status-only snapshot if no current evidence exists. Other
+PRs retain their normal Actions artifacts. The publisher runs only main
+code and does not execute candidate artifacts. Pages independently renders
+candidate evidence, including session logs and native preview, with source
+and run provenance. Never use PR evidence as a permanent qualification.
