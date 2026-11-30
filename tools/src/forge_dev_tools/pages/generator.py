@@ -9,6 +9,7 @@ from urllib.parse import quote
 from forge_dev_tools.modeling_render import (
     operation_anchor,
     render_cheatsheet,
+    render_geometry,
     render_reference,
 )
 from forge_dev_tools.pages.git_source import GitSource
@@ -478,7 +479,27 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     links = [
         f"- [{_cell(titles[key])}]({key}/)" for key in categories if "/" not in key
     ]
-    reference = render_reference(data)
+    geometry = data.get("geometry_types", [])
+    if geometry:
+        links.append("- [Geometry](geometry/)")
+        geometry_links = []
+        for entry in geometry:
+            name = entry["name"]
+            slug = name.lower()
+            if not slug.isidentifier():
+                raise ValueError(f"Invalid geometry type: {name}")
+            geometry_links.append(f"- [{name}]({slug}/)")
+            _page(
+                folder / "api" / "geometry" / slug / "index.md",
+                name,
+                render_geometry(entry),
+            )
+        _page(
+            folder / "api/geometry/_index.md",
+            "Geometry",
+            "Backend-neutral geometric value types.\n\n" + "\n".join(geometry_links),
+        )
+    reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
     _page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
     for key, operations in categories.items():
@@ -488,7 +509,16 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
             for child in categories
             if child.rpartition("/")[0] == key
         ]
-        body = "\n".join([*children, "", render_reference(subset)])
+        geometry_path = "../" * len(key.split("/")) + "geometry/"
+        body = "\n".join(
+            [
+                *children,
+                "",
+                render_reference(
+                    subset, geometry_path=geometry_path, include_geometry=False
+                ),
+            ]
+        )
         _page(folder / "api" / key / "_index.md", titles[key], body)
     _page(
         folder / "cheatsheet/index.md",

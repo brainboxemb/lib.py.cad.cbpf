@@ -4,6 +4,7 @@ from pathlib import Path
 import griffe
 import pytest
 
+from forge_dev_tools.documentation import generate
 from forge_dev_tools.modeling_api import load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import _modeling_pages
@@ -126,3 +127,31 @@ def test_invalid_expected_fixture(tmp_path: Path, expected_line, message) -> Non
     )
     with pytest.raises(ValueError, match=message):
         load_contract(tmp_path)
+
+
+def test_s7_geometry_reference(tmp_path: Path) -> None:
+    step = ROOT / "step0007"
+    if not step.is_dir():
+        pytest.skip("S7 not present")
+    generate(step, tmp_path)
+    data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
+    axis, vector = data["geometry_types"]
+    assert axis["name"] == "Axis"
+    assert [member["name"] for member in axis["values"]] == ["X", "Y", "Z"]
+    assert vector["constructor"] == "Vector(x: float, y: float, z: float)"
+    assert [field["name"] for field in vector["fields"]] == ["x", "y", "z"]
+    assert "unit_vector" in {member["name"] for member in vector["members"]}
+    _modeling_pages(tmp_path, data)
+    api = tmp_path / "api"
+    root = (api / "_index.md").read_text(encoding="utf-8")
+    assert "[Geometry](geometry/)" in root
+    assert "[Axis](geometry/axis/)" in root
+    primitives = (api / "primitives/_index.md").read_text(encoding="utf-8")
+    assert "[Vector](../geometry/vector/)" in primitives
+    axis_page = (api / "geometry/axis/index.md").read_text(encoding="utf-8")
+    assert "Axis.X" in axis_page and "Axis.unit_vector" in axis_page
+    vector_page = (api / "geometry/vector/index.md").read_text(encoding="utf-8")
+    assert "Vector(x: float, y: float, z: float)" in vector_page
+    assert "not angles" in vector_page
+    cheat = (tmp_path / "cheatsheet/index.md").read_text(encoding="utf-8")
+    assert "../api/#geometry-axis" in cheat
