@@ -29,7 +29,16 @@ class RecordingSession:
         assert self.active
         self.calls.append((name, arguments))
         if name == "execute":
-            value = {"created_bodies": ["ObservedBody"]}
+            if arguments["params"]["operation"] == "new":
+                value = {"created_bodies": ["ObservedBody"]}
+            else:
+                assert arguments["params"]["targets"] == ["ObservedBody"]
+                value = {
+                    "created_bodies": [],
+                    "changed_bodies": ["ObservedBody"],
+                    "removed_bodies": [],
+                    "bodies": ["ObservedBody"],
+                }
         elif name == "measure":
             value = {
                 "body_count": 1,
@@ -175,21 +184,38 @@ def test_missing_runtime(tmp_path: Path) -> None:
     assert not list(tmp_path.iterdir())
 
 
-@pytest.mark.parametrize(
-    "intent",
-    [
-        Box(1, 2, 3) + Box(2, 3, 4),
-        Box(1, 2, 3).move(z=5),
-        Box(1, 2, 3) | Box(2, 3, 4).move(z=3),
-    ],
-)
-def test_new_intent_rejected_before_native_command(
-    recording, tmp_path: Path, intent
-) -> None:
+def test_composite_binds_observed_target(recording, tmp_path: Path) -> None:
+    model = Box(10, 10, 5) + Box(20, 20, 8).move(z=6.5)
+    model = (model + Box(10, 10, 5).move(z=13)).move(x=2)
+    forge = Forge()
+    backend = SolidCraftBackend(workspace=tmp_path)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ModelIR((model.to_ir(),)))
+    assert result.created_bodies == ("ObservedBody",)
+    params = [arguments["params"] for _, arguments in recording.calls]
+    assert [p["operation"] for p in params] == ["new", "join", "join"]
+    assert params[1]["targets"] == params[2]["targets"] == ["ObservedBody"]
+    assert [p["corner"] for p in params] == [
+        [-3, -5, -2.5],
+        [-8, -10, 2.5],
+        [-3, -5, 10.5],
+    ]
+    assert [cmd.to_dict() for cmd in backend.last_commands] == [
+        arguments for _, arguments in recording.calls
+    ]
+
+
+def test_reject_join_that_creates_another_body(recording, tmp_path: Path) -> None:
+    original = recording.call
+
+    def unexpected(name, arguments):
+        if name == "execute" and arguments["params"]["operation"] == "join":
+            return {"content": [{"type": "text", "text": '{"created_bodies":["Other"]}'}]}
+        return original(name, arguments)
+
+    recording.call = unexpected
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(workspace=tmp_path))
-    with forge:
-        with pytest.raises(ForgeError) as caught:
-            forge.execute(ModelIR((intent.to_ir(),)))
-        assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-        assert not recording.calls
+    with forge, pytest.raises(ForgeError, match="Join did not report"):
+        forge.execute(ModelIR(((Box(1, 2, 3) + Box(2, 3, 4)).to_ir(),)))

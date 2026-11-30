@@ -11,10 +11,21 @@ from forge.forge import Forge
 STEP = Path(__file__).resolve().parents[2]
 
 
-def test_real_solidcraft_box() -> None:
+@pytest.mark.parametrize(
+    ("case", "example", "volume", "minimum", "maximum", "count"),
+    [
+        ("single_box", "model.py", 24000, (-30, -20, -5), (30, 20, 5), 1),
+        ("move", "move/model.py", 500, (-2, -7, 4), (8, 3, 9), 1),
+        ("join", "join/model.py", 3700, (-10, -10, -2.5), (10, 10, 10.5), 2),
+        ("overlapping_join", "overlapping_join/model.py", 25000, (-30, -20, -7.5), (30, 20, 7.5), 2),
+        ("triple_join", "triple_join/model.py", 4200, (-10, -10, -2.5), (10, 10, 15.5), 3),
+        ("moved_join", "moved_join/model.py", 4200, (-8, -10, -2.5), (12, 10, 15.5), 3),
+    ],
+)
+def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -> None:
     evidence = Path(os.environ["FORGE_EVIDENCE"])
     runtime = json.loads((evidence / "runtime.json").read_text(encoding="utf-8"))
-    output = evidence / "examples/single_box"
+    output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
     command = (
         "docker",
@@ -33,7 +44,7 @@ def test_real_solidcraft_box() -> None:
         "solidcraft-cli",
     )
     forge = Forge()
-    ir = forge.load_model(STEP / "examples/model.py")
+    ir = forge.load_model(STEP / "examples" / example)
     (output / "ir.json").write_text(
         json.dumps(ir.to_dict(), indent=2), encoding="utf-8"
     )
@@ -54,7 +65,7 @@ def test_real_solidcraft_box() -> None:
                 for item in backend.trace
                 if item.get("request", {}).get("method") == "tools/call"
             ]
-            assert names == ["execute"]
+            assert names == ["execute"] * count
             bodies = active.measure()
             active.save(design)
             active.screenshot(preview, width=720, height=540)
@@ -79,18 +90,18 @@ def test_real_solidcraft_box() -> None:
         "body_count": len(bodies) == 1,
         "closed": body.closed,
         "created_identity": result.created_bodies == (body.name,),
-        "volume_mm3": body.volume_mm3 == pytest.approx(24000.0, abs=1e-5),
-        "minimum": body.minimum == pytest.approx((-30.0, -20.0, -5.0), abs=1e-6),
-        "maximum": body.maximum == pytest.approx((30.0, 20.0, 5.0), abs=1e-6),
+        "volume_mm3": body.volume_mm3 == pytest.approx(volume, abs=1e-5),
+        "minimum": body.minimum == pytest.approx(minimum, abs=1e-6),
+        "maximum": body.maximum == pytest.approx(maximum, abs=1e-6),
     }
     verification = {
         "execution_id": result.execution_id,
         "expected": {
             "body_count": 1,
             "closed": True,
-            "volume_mm3": 24000.0,
-            "minimum": [-30, -20, -5],
-            "maximum": [30, 20, 5],
+            "volume_mm3": volume,
+            "minimum": list(minimum),
+            "maximum": list(maximum),
         },
         "observed": {"body_count": len(bodies), **asdict(body)},
         "tolerances": {"volume_mm3": 1e-5, "coordinates_mm": 1e-6},
@@ -101,7 +112,7 @@ def test_real_solidcraft_box() -> None:
         json.dumps(verification, indent=2), encoding="utf-8"
     )
     execution = json.loads((output / "execution.json").read_text(encoding="utf-8"))
-    assert execution["command_types"] == ["BoxCommand"]
+    assert execution["command_types"] == ["BoxCommand"] * count
     trace = json.loads((output / "session.json").read_text(encoding="utf-8"))
     sent = [
         item["request"]["params"]["arguments"]
@@ -116,7 +127,7 @@ def test_real_solidcraft_box() -> None:
     ]
     assert [
         item["params"]["name"] for item in requests if item["method"] == "tools/call"
-    ] == ["execute", "measure", "save", "screenshot"]
+    ] == ["execute"] * count + ["measure", "save", "screenshot"]
     assert all(checks.values()), verification
     assert design.stat().st_size > 0
     assert preview.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

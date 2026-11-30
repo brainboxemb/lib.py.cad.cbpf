@@ -94,11 +94,12 @@ def test_direct_backend_requires_open_session() -> None:
         Box(1, 2, 3) | Box(2, 3, 4).move(z=3),
     ],
 )
-def test_new_intent_rejected_without_simulated_result(intent) -> None:
+def test_new_intent_simulates_one_result(intent) -> None:
     backend = StubBackend()
     backend.open()
-    with pytest.raises(ForgeError) as caught:
-        backend.execute(ModelIR((intent.to_ir(),)))
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-    assert "result" not in backend.trace[-1]
+    model = ModelIR((intent.to_ir(),))
+    result = backend.execute(model)
+    assert result.created_bodies == ("stub-body-1",)
+    assert backend.trace[-1]["model"] == model.to_dict()
+    assert backend.trace[-1]["simulated"] is True
     backend.close()
