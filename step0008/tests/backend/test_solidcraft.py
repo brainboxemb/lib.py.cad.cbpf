@@ -194,6 +194,38 @@ STEP = Path(__file__).resolve().parents[2]
             (10, 10, 5),
             2,
         ),
+        (
+            "anchor_corner",
+            "anchor_corner/model.py",
+            24000,
+            (0, 0, 0),
+            (60, 40, 10),
+            1,
+        ),
+        (
+            "anchored_cylinder",
+            "anchored_cylinder/model.py",
+            500 * math.pi,
+            (-10, -5, 0),
+            (10, 5, 10),
+            1,
+        ),
+        (
+            "absolute_box",
+            "absolute_box/model.py",
+            24000,
+            (-30, -20, 20),
+            (30, 20, 30),
+            1,
+        ),
+        (
+            "absolute_sphere",
+            "absolute_sphere/model.py",
+            4000 * math.pi / 3,
+            (-5, -4, 0),
+            (15, 16, 20),
+            1,
+        ),
     ],
 )
 def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -> None:
@@ -302,6 +334,8 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         "round_through_hole": ["BoxCommand", "CylinderCommand"],
         "round_boss": ["BoxCommand", "CylinderCommand"],
         "curved_intersect": ["CylinderCommand", "SphereCommand"],
+        "anchored_cylinder": ["CylinderCommand"],
+        "absolute_sphere": ["SphereCommand"],
     }.get(case, ["BoxCommand"] * count)
     if case == "composite_intersect":
         expected_types[-1] = "CombineCommand"

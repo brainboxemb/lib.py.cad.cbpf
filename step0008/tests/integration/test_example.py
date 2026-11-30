@@ -44,8 +44,8 @@ def test_frontend_import_is_independent() -> None:
     code = (
         "from importlib.metadata import requires; "
         "import sys; "
-        "from forge import Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0007'); "
+        "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
+        "assert not requires('forge-dev-step0008'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -133,6 +133,10 @@ def test_scripted_connector_evidence() -> None:
         "round_through_hole",
         "round_boss",
         "curved_intersect",
+        "anchor_corner",
+        "anchored_cylinder",
+        "absolute_box",
+        "absolute_sphere",
     ):
         folder = STEP / "examples"
         if case != "single_box":
@@ -159,6 +163,10 @@ def test_scripted_connector_evidence() -> None:
             "round_through_hole",
             "round_boss",
             "curved_intersect",
+            "anchor_corner",
+            "anchored_cylinder",
+            "absolute_box",
+            "absolute_sphere",
         }:
             assert ir.to_dict() == json.loads(expected_ir.read_text(encoding="utf-8"))
         with forge:
