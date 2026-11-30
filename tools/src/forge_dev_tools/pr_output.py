@@ -54,7 +54,10 @@ class PROutput:
             if "pull_request" in entry
         ]
         if len(numbers) != 1:
-            return {"status": "unclaimed" if not numbers else "conflict", "claims": numbers}
+            return {
+                "status": "unclaimed" if not numbers else "conflict",
+                "claims": numbers,
+            }
         pr = self._api(f"repos/{self.repository}/pulls/{numbers[0]}")
         return resolve_claim(pr, self.repository, self._merge_ref(numbers[0]))
 
@@ -68,7 +71,8 @@ class PROutput:
             if (
                 run["status"] != "completed"
                 or run["conclusion"] not in {"success", "failure"}
-                or run.get("head_repository", {}).get("full_name") != self.repository
+                or (run.get("head_repository") or {}).get("full_name")
+                != self.repository
                 or not any(
                     pr["number"] == claim["pr"] for pr in run.get("pull_requests", [])
                 )
@@ -78,7 +82,8 @@ class PROutput:
                 f"repos/{self.repository}/actions/runs/{run['id']}/artifacts"
             )["artifacts"]
             candidates = [
-                artifact for artifact in artifacts
+                artifact
+                for artifact in artifacts
                 if artifact["name"] == "step-evidence" and not artifact["expired"]
             ]
             if len(candidates) != 1:
@@ -88,7 +93,8 @@ class PROutput:
                 raise ValueError("PR evidence exceeds size limit.")
             archive = subprocess.check_output(
                 [
-                    "gh", "api",
+                    "gh",
+                    "api",
                     f"repos/{self.repository}/actions/artifacts/{artifact['id']}/zip",
                 ],
                 cwd=self.root,
@@ -113,9 +119,13 @@ class PROutput:
             try:
                 if existing:
                     self._git(self.root, "fetch", "--no-tags", "origin", target)
-                    self._git(self.root, "worktree", "add", "--detach", str(work), "FETCH_HEAD")
+                    self._git(
+                        self.root, "worktree", "add", "--detach", str(work), "FETCH_HEAD"
+                    )
                 else:
-                    self._git(self.root, "worktree", "add", "--detach", str(work), "HEAD")
+                    self._git(
+                        self.root, "worktree", "add", "--detach", str(work), "HEAD"
+                    )
                     self._git(work, "switch", "--orphan", "pr-output-bootstrap")
                 for child in work.iterdir():
                     if child.name == ".git":
@@ -127,7 +137,9 @@ class PROutput:
                 shutil.copytree(output, work, dirs_exist_ok=True)
                 self._git(work, "config", "user.name", "github-actions[bot]")
                 self._git(
-                    work, "config", "user.email",
+                    work,
+                    "config",
+                    "user.email",
                     "41898282+github-actions[bot]@users.noreply.github.com",
                 )
                 self._git(work, "add", "-A")
@@ -159,9 +171,7 @@ class PROutput:
 
     @staticmethod
     def _git(root: Path, *args: str) -> str:
-        return subprocess.check_output(
-            ["git", *args], cwd=root, text=True
-        ).strip()
+        return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
 
 
 class StaleEvidence(ValueError):
@@ -186,6 +196,7 @@ def resolve_claim(
         "head_sha": pr["head"]["sha"],
         "merge_sha": merge_sha,
         "base": pr["base"]["ref"],
+        "base_sha": pr["base"]["sha"],
     }
 
 

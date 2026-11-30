@@ -6,8 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.pr_output import PROutput, StaleEvidence, extract_evidence
-from forge_dev_tools.pr_output import resolve_claim
+from forge_dev_tools.pr_output import (
+    PROutput,
+    StaleEvidence,
+    extract_evidence,
+    resolve_claim,
+)
 
 REPO = "owner/repo"
 SHA = "a" * 40
@@ -37,10 +41,12 @@ def test_exclusive_claim(monkeypatch, tmp_path: Path) -> None:
     monkeypatch.setattr(
         publisher,
         "_api",
-        lambda *a, **k: [[
-            {"number": 1, "pull_request": {}},
-            {"number": 2, "pull_request": {}},
-        ]],
+        lambda *a, **k: [
+            [
+                {"number": 1, "pull_request": {}},
+                {"number": 2, "pull_request": {}},
+            ]
+        ],
     )
     assert publisher.claim() == {"status": "conflict", "claims": [1, 2]}
 

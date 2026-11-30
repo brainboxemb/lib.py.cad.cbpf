@@ -79,11 +79,16 @@ class SiteGenerator:
                     {
                         path.split("/")[0]
                         for path in evidence
-                        if re.match(r"^step[0-9]{4}/manifest.json$", path)
+                        if re.match(r"^step[0-9]{4}/manifest\.json$", path)
                     }
                 ):
                     result = self._step(
-                        step, owner["merge_sha"], build, set(), evidence, folder,
+                        step,
+                        owner["merge_sha"],
+                        build,
+                        set(),
+                        evidence,
+                        folder,
                         candidate=True,
                     )
                     lines.append(f"| [{step}](steps/{step}/) | {result} |")
