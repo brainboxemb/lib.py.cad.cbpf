@@ -192,7 +192,9 @@ def test_keyword_only_signature_with_enum_default() -> None:
                 "categories": [{"title": "Primitives"}],
                 "syntax": "Cylinder(*, d, h, axis=Axis.Z)",
                 "description": "Centered cylinder.",
-                "examples": [{"name": "Cylinder", "code": "model = Cylinder(d=10, h=20)"}],
+                "examples": [
+                    {"name": "Cylinder", "code": "model = Cylinder(d=10, h=20)"}
+                ],
             }
         ],
     }
