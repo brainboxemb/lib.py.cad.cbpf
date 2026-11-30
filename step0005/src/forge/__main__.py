@@ -47,7 +47,9 @@ def main() -> None:
                         )
                     except (OSError, ValueError) as error:
                         raise ForgeError(
-                            "CONNECTOR_FIXTURE_INVALID", str(error), "backend_configuration"
+                            "CONNECTOR_FIXTURE_INVALID",
+                            str(error),
+                            "backend_configuration",
                         ) from error
                     connector = StubConnector(exchanges)
                 forge.configure_backend(

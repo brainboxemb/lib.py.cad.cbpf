@@ -97,3 +97,32 @@ def test_s5_readable_contract() -> None:
     assert "model = a + b + c" in reference
     assert "Combine shapes into a single geometry." in cheatsheet
     assert "This is not a group" not in cheatsheet
+
+
+@pytest.mark.parametrize(
+    ("expected_line", "message"),
+    [
+        ("expected_file: ../outside.yml", "Expected IR outside examples"),
+        (
+            "expected: {type: model, objects: []}\n"
+            "    expected_file: examples/expected-ir.yml",
+            "Expected exactly one IR fixture",
+        ),
+    ],
+)
+def test_invalid_expected_fixture(tmp_path: Path, expected_line, message) -> None:
+    category = tmp_path / "api/modeling/primitives"
+    category.mkdir(parents=True)
+    (category / "_category.yml").write_text(
+        "title: Primitives\norder: 10\n", encoding="utf-8"
+    )
+    (category / "box.yml").write_text(
+        "id: primitives.box\nname: Box\nform: constructor\n"
+        "description: Box.\nreturn_description: Shape.\n"
+        "parameters: []\nexamples:\n  - name: Example\n"
+        "    code: model = Box(1, 2, 3)\n"
+        f"    {expected_line}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match=message):
+        load_contract(tmp_path)

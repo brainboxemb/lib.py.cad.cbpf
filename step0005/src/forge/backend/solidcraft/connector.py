@@ -73,7 +73,9 @@ class SolidCraftConnector(Connector):
             raise ForgeError(
                 "BACKEND_UNAVAILABLE", str(error), "backend_execution"
             ) from error
-        Thread(target=self._read, daemon=True).start()
+        Thread(
+            target=self._read, args=(self._process, self._responses), daemon=True
+        ).start()
 
     def send(self, line: str) -> None:
         """Send one line to the active native process."""
@@ -125,11 +127,13 @@ class SolidCraftConnector(Connector):
             self._stderr.close()
             self._stderr = None
 
-    def _read(self) -> None:
-        process = self._process
-        assert process is not None and process.stdout is not None
+    @staticmethod
+    def _read(
+        process: subprocess.Popen[str], responses: Queue[str | None]
+    ) -> None:
+        assert process.stdout is not None
         try:
             for line in process.stdout:
-                self._responses.put(line)
+                responses.put(line)
         finally:
-            self._responses.put(None)
+            responses.put(None)

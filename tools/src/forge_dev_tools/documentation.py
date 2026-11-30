@@ -91,6 +91,7 @@ def generate(step: Path, output: Path) -> None:
                 if (
                     verified.get("result") == "passed"
                     and trace.get("status") == "passed"
+                    and trace.get("simulated", False) is False
                     and isinstance(trace.get("execution_id"), str)
                     and bool(trace["execution_id"])
                     and verified.get("execution_id") == trace["execution_id"]
