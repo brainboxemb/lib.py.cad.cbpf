@@ -17,8 +17,22 @@ STEP = Path(__file__).resolve().parents[2]
         ("single_box", "model.py", 24000, (-30, -20, -5), (30, 20, 5), 1),
         ("move", "move/model.py", 500, (-2, -7, 4), (8, 3, 9), 1),
         ("join", "join/model.py", 3700, (-10, -10, -2.5), (10, 10, 10.5), 2),
-        ("overlapping_join", "overlapping_join/model.py", 25000, (-30, -20, -7.5), (30, 20, 7.5), 2),
-        ("triple_join", "triple_join/model.py", 4200, (-10, -10, -2.5), (10, 10, 15.5), 3),
+        (
+            "overlapping_join",
+            "overlapping_join/model.py",
+            25000,
+            (-30, -20, -7.5),
+            (30, 20, 7.5),
+            2,
+        ),
+        (
+            "triple_join",
+            "triple_join/model.py",
+            4200,
+            (-10, -10, -2.5),
+            (10, 10, 15.5),
+            3,
+        ),
         ("moved_join", "moved_join/model.py", 4200, (-8, -10, -2.5), (12, 10, 15.5), 3),
     ],
 )
@@ -56,7 +70,10 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
     try:
         with forge as active:
             result = active.execute(ir)
-            execution.update(execution_id=result.execution_id, status="passed")
+            assert not result.simulated
+            execution.update(
+                execution_id=result.execution_id, status="passed", simulated=False
+            )
             assert not design.exists()
             assert not preview.exists()
             assert not (output / "execution.json").exists()

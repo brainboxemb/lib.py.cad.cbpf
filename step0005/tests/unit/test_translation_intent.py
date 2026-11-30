@@ -22,9 +22,7 @@ def test_move_preserves_composition_order() -> None:
     expected = BooleanIR(lower.to_ir(), upper.move(z=6.5).to_ir())
     assert stacked.to_ir() == ShapeIR(expected)
     assert stacked.move(x=2).to_ir() == ShapeIR(expected, (2, 0, 0))
-    assert upper.move(z=5).move(z=-1).to_ir() == ShapeIR(
-        BoxIR(20, 20, 8), (0, 0, 4)
-    )
+    assert upper.move(z=5).move(z=-1).to_ir() == ShapeIR(BoxIR(20, 20, 8), (0, 0, 4))
 
 
 @pytest.mark.parametrize("value", [float("inf"), float("nan"), True, "2", 10**400])

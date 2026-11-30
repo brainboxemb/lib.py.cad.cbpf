@@ -15,6 +15,15 @@ class StubConnector(Connector):
 
     def __init__(self, exchanges: list[dict[str, Any]]) -> None:
         """Copy the expected wire messages without inspecting CAD intent."""
+        if not isinstance(exchanges, list) or not all(
+            isinstance(item, dict) and isinstance(item.get("request"), dict)
+            for item in exchanges
+        ):
+            raise ForgeError(
+                "CONNECTOR_FIXTURE_INVALID",
+                "Expected a list of request/response exchanges.",
+                "backend_configuration",
+            )
         self._exchanges = deepcopy(exchanges)
         self._index = 0
         self._active = False

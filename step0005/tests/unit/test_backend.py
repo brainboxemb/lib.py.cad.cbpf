@@ -45,8 +45,9 @@ def test_lifecycle_and_reopen() -> None:
     backend = SolidCraftBackend(connector=StubConnector(exchanges))
     model = ModelIR((Box(60, 40, 10).to_ir(),))
     forge = Forge()
-    with pytest.raises(ForgeError, match="backend"):
+    with pytest.raises(ForgeError) as caught:
         forge.execute(model)
+    assert caught.value.code == "BACKEND_NOT_CONFIGURED"
     forge.configure_backend(backend)
     with pytest.raises(ForgeError) as caught:
         forge.execute(model)

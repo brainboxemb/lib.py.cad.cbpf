@@ -41,7 +41,11 @@ def test_layer_dependencies() -> None:
         "ir/box.py": {"math", "dataclasses", "forge.diagnostics"},
         "ir/model.py": {"dataclasses", "forge.ir.shape"},
         "ir/shape.py": {
-            "__future__", "math", "dataclasses", "typing", "forge.diagnostics",
+            "__future__",
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.diagnostics",
             "forge.ir.box",
         },
         "backend/__init__.py": {"abc", "dataclasses", "pathlib", "forge.ir.model"},

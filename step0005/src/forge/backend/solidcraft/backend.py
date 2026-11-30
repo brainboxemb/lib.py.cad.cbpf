@@ -28,8 +28,10 @@ class SolidCraftBackend(Backend):
         connector: Connector | None = None,
     ) -> None:
         """Configure the executable and native filesystem permission boundary."""
-        self._connector = connector if connector is not None else SolidCraftConnector(
-            command, (workspace or Path.cwd()).resolve()
+        self._connector = (
+            connector
+            if connector is not None
+            else SolidCraftConnector(command, (workspace or Path.cwd()).resolve())
         )
         self._translator = SolidCraftTranslator()
         self._session: SolidCraftSession | None = None

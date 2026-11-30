@@ -59,5 +59,10 @@ def test_shape_substitution(tmp_path: Path) -> None:
     )
     assert Forge().load_model(script).to_dict() == {
         "type": "model",
-        "objects": [{"geometry": {"type": "box", "length": 2, "width": 3, "height": 4}, "position": [0, 0, 0]}],
+        "objects": [
+            {
+                "geometry": {"type": "box", "length": 2, "width": 3, "height": 4},
+                "position": [0, 0, 0],
+            }
+        ],
     }

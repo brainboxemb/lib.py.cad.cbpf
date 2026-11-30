@@ -40,8 +40,11 @@ class SolidCraftSession:
                     "backend_execution",
                 )
             self._send({"jsonrpc": "2.0", "method": "notifications/initialized"})
-        except Exception:
-            self.close()
+        except Exception as error:
+            try:
+                self.close()
+            except ForgeError as cleanup_error:
+                error.add_note(str(cleanup_error))
             raise
 
     def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:

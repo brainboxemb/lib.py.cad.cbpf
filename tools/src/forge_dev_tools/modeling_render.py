@@ -102,9 +102,7 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
     for op in data["operations"]:
         if op.get("usage"):
             usage = op["usage"][0]
-            lines.extend(
-                [f"**{_text(op['name'])}**", "", _code(usage["code"]), ""]
-            )
+            lines.extend([f"**{_text(op['name'])}**", "", _code(usage["code"]), ""])
         else:
             example = op["examples"][0]
             lines.extend(

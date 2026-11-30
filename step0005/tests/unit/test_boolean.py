@@ -13,9 +13,7 @@ def test_composite_preserves_order() -> None:
     assert (a | b).to_ir() == joined.to_ir()
     assert a.to_ir() == ShapeIR(BoxIR(1, 2, 3))
     assert (a + b + c).to_ir() == ShapeIR(BooleanIR(joined.to_ir(), c.to_ir()))
-    assert (a + (b + c)).to_ir() == ShapeIR(
-        BooleanIR(a.to_ir(), (b + c).to_ir())
-    )
+    assert (a + (b + c)).to_ir() == ShapeIR(BooleanIR(a.to_ir(), (b + c).to_ir()))
     assert (b + a).to_ir() != joined.to_ir()
 
 

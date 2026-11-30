@@ -22,7 +22,17 @@ def test_real_user_script() -> None:
     actual = json.loads(result.stdout)
     assert actual == {
         "type": "model",
-        "objects": [{"geometry": {"type": "box", "length": 60.0, "width": 40.0, "height": 10.0}, "position": [0, 0, 0]}],
+        "objects": [
+            {
+                "geometry": {
+                    "type": "box",
+                    "length": 60.0,
+                    "width": 40.0,
+                    "height": 10.0,
+                },
+                "position": [0, 0, 0],
+            }
+        ],
     }
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/single_box/ir.json"
     output.parent.mkdir(parents=True, exist_ok=True)
