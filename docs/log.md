@@ -45,3 +45,15 @@ including the real SolidCraft regression and separate simulated evidence.
 PR #21 squash-merged to dev at 2e2df1a; permanent dev run 46403907429 was
 started. The shared PR slot was released. Manual workflow-dispatch input
 verification remains open in #22. No stable source promotion.
+
+## 2026-11-30 — S4/S5 and Pages closeout
+
+S4 PR #25, public API contracts #31, and S5 PR #35 are merged to dev.
+Approved architecture and future use-case plan: PR #34. S5 full regression
+46421853648 and dev qualification 46424314774 passed at 4711ca5a.
+Six native previews and measured geometry, six scripted connector fixtures,
+and public API usage are published. Shared renderer PR #39 is merged to
+main; candidate run 46438624344 and Pages render passed. Confirmed all six
+images and grouped model results in generated dev S5 HTML. Earlier
+snapshots remain unchanged. The S5 development boundary is complete;
+stable source promotion is separate. Next: S6 (#37).
