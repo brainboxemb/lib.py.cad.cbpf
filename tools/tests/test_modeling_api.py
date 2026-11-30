@@ -6,6 +6,7 @@ import pytest
 
 from forge_dev_tools.modeling_api import load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
+from forge_dev_tools.pages.generator import _modeling_pages
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,7 +27,7 @@ def test_real_contracts_and_bindings() -> None:
         assert operations[0]["syntax"] == "Box(length, width, height)"
 
 
-def test_s4_contract_outputs() -> None:
+def test_s4_contract_outputs(tmp_path: Path) -> None:
     step = ROOT / "step0004"
     if not (step / "api/modeling").is_dir():
         pytest.skip("S4 not present")
@@ -51,6 +52,14 @@ def test_s4_contract_outputs() -> None:
     for private in ("BoxIR", "__init__", "__add__", "to_ir", "ForgeError"):
         assert private not in reference + cheatsheet
     assert json.loads(json.dumps(data)) == data
+    _modeling_pages(tmp_path, data)
+    for category in ("primitives", "transformations", "booleans"):
+        assert (tmp_path / "api" / category / "_index.md").is_file()
+    root = (tmp_path / "api/_index.md").read_text(encoding="utf-8")
+    assert "[Primitives](primitives/)" in root
+    assert "shape.move(x=0, y=0, z=0)" in root
+    cheat = (tmp_path / "cheatsheet/index.md").read_text(encoding="utf-8")
+    assert "../api/#transformations-move" in cheat
 
 
 def test_contract_signature_mismatch() -> None:

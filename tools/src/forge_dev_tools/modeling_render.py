@@ -6,7 +6,7 @@ from typing import Any
 
 def render_reference(data: dict[str, Any]) -> str:
     """Render the public CAD API from normalized contract data."""
-    lines = ["# Modeling API", "", f"Snapshot: **{_text(data['step'])}**", ""]
+    lines = ["# Modeling API", "", *_provenance(data)]
     current = None
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
@@ -65,7 +65,7 @@ def render_reference(data: dict[str, Any]) -> str:
 
 def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> str:
     """Render one compact row per operation, using the same category hierarchy."""
-    lines = ["# Modeling cheatsheet", "", f"Snapshot: **{_text(data['step'])}**", ""]
+    lines = ["# Modeling cheatsheet", "", *_provenance(data)]
     current = None
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
@@ -101,6 +101,15 @@ def operation_anchor(value: str) -> str:
     return value.replace(".", "-")
 
 
+def _provenance(data: dict[str, Any]) -> list[str]:
+    lines = [f"Snapshot: **{_text(data['step'])}**", ""]
+    if "source_sha" in data:
+        lines.extend([f"Qualified source: `{_text(data['source_sha'])}`", ""])
+    if "qualification" in data:
+        lines.extend([f"Qualification: **{_text(data['qualification'])}**", ""])
+    return lines
+
+
 def _text(value: str) -> str:
     return (
         value.replace("&", "&amp;")
@@ -109,6 +118,7 @@ def _text(value: str) -> str:
         .replace("|", "&#124;")
         .replace("{", "&#123;")
         .replace("}", "&#125;")
+        .replace("`", "&#96;")
         .replace("[", "&#91;")
         .replace("]", "&#93;")
         .replace("\n", " ")

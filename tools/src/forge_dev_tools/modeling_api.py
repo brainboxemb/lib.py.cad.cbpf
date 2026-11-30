@@ -182,6 +182,10 @@ def generate_modeling(
             )
             if key in entry and (output / entry[key]).is_file()
         }
+        for index, example in enumerate(op["examples"], start=1):
+            path = f"../api-examples/{op['id']}/{index}.json"
+            if (output / path).is_file():
+                op["evidence"][f"example_{index}_ir"] = path
         op["implementation"] = [
             {
                 "symbol": symbol,

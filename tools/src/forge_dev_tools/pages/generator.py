@@ -6,7 +6,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
+from forge_dev_tools.modeling_render import (
+    operation_anchor,
+    render_cheatsheet,
+    render_reference,
+)
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
 
@@ -146,14 +150,9 @@ class SiteGenerator:
             None,
         )
         if latest and build:
-            data = self._modeling_data(build, latest, evidence)
+            data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
-                _page(folder / "api/index.md", "API Reference", render_reference(data))
-                _page(
-                    folder / "cheatsheet/index.md",
-                    "Cheatsheet",
-                    render_cheatsheet(data, "../api/"),
-                )
+                _modeling_pages(folder, data)
                 lines[2:2] = [
                     "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
                     "",
@@ -308,18 +307,11 @@ class SiteGenerator:
                         ]
                     )
             lines.extend(["## API documentation", ""])
-            data = self._modeling_data(build, step, evidence)
+            data = self._modeling_data(
+                build, step, evidence, head=head, candidate=candidate
+            )
             if data is not None:
-                _page(
-                    folder / "steps" / step / "api/index.md",
-                    "API Reference",
-                    render_reference(data),
-                )
-                _page(
-                    folder / "steps" / step / "cheatsheet/index.md",
-                    "Cheatsheet",
-                    render_cheatsheet(data, "../api/"),
-                )
+                _modeling_pages(folder / "steps" / step, data)
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
@@ -435,7 +427,13 @@ class SiteGenerator:
         return f"{status} | {totals}"
 
     def _modeling_data(
-        self, build: str, step: str, evidence: set[str]
+        self,
+        build: str,
+        step: str,
+        evidence: set[str],
+        *,
+        head: str | None,
+        candidate: bool = False,
     ) -> dict[str, Any] | None:
         path = f"{step}/docs/modeling.json"
         if path not in evidence:
@@ -443,6 +441,15 @@ class SiteGenerator:
         data = json.loads(self._source.read(build, path))
         if data.get("schema") != 1 or data.get("step") != step:
             raise ValueError("Invalid modeling evidence metadata")
+        manifest = json.loads(self._source.read(build, f"{step}/manifest.json"))
+        revision = manifest.get("source_sha", "")
+        data["source_sha"] = revision
+        result = manifest.get("result", "unavailable")
+        if candidate:
+            result = f"Candidate — {result}; not an accepted release"
+        elif revision != head:
+            result = f"{result} (stale)"
+        data["qualification"] = result
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
@@ -454,6 +461,42 @@ class SiteGenerator:
 
     def _link(self, revision: str, path: str) -> str:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"
+
+
+def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
+    categories: dict[str, list[dict[str, Any]]] = {}
+    titles = {}
+    for op in data["operations"]:
+        operation_anchor(op["id"])
+        parts = op["id"].split(".")[:-1]
+        for depth, category in enumerate(op["categories"], start=1):
+            key = "/".join(parts[:depth])
+            if key != category["id"]:
+                raise ValueError(f"Invalid category path: {key}")
+            categories.setdefault(key, []).append(op)
+            titles[key] = category["title"]
+    links = [
+        f"- [{_cell(titles[key])}]({key}/)"
+        for key in categories
+        if "/" not in key
+    ]
+    reference = render_reference(data)
+    navigation = "\n".join(["## Categories", "", *links, ""])
+    _page(folder / "api/_index.md", "API Reference", navigation + reference)
+    for key, operations in categories.items():
+        subset = {**data, "operations": operations}
+        children = [
+            f"- [{_cell(titles[child])}]({child.rsplit('/', 1)[-1]}/)"
+            for child in categories
+            if child.rpartition("/")[0] == key
+        ]
+        body = "\n".join([*children, "", render_reference(subset)])
+        _page(folder / "api" / key / "_index.md", titles[key], body)
+    _page(
+        folder / "cheatsheet/index.md",
+        "Cheatsheet",
+        render_cheatsheet(data, "../api/"),
+    )
 
 
 def _page(path: Path, title: str, body: str) -> None:
