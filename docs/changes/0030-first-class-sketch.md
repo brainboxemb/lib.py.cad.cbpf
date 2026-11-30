@@ -136,3 +136,38 @@ validates native results; avoid a forwarding-only root translator class.
 No API, IR, command ordering or wire fixture change. Preserve S1–S10.
 Add unit proofs of specialized dispatch and list ordering, fail closed for
 unsupported types, and document input/output/ownership of each translator.
+
+## Approved refinement — independent 2D objects (2026-11-30)
+
+The maintainer approved independent 2D authoring and explicit Boolean
+expressions, in addition to the existing named Sketch context. Target:
+
+```python
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+profile = rectangle - circle
+# S12: model = profile.extrude(40)
+```
+
+Also support union (+ or |) and intersection (&) as 2D set operations.
+Do not confuse collecting sketch contours with material union: nested
+contours have default hole semantics, whereas union with a contained
+circle is the rectangle. Standalone 2D objects must be reusable values;
+retain explicit Sketch context collection and local handle semantics.
+Reject mixed 2D/3D operands. Retain the Boolean expression tree in neutral
+IR rather than converting it into independent 3D extrusions or discarding
+operands. S11 owns the 2D frontend/IR and explicit Sketch proof; S12 owns
+extrusion and verification of actual selected material. Do not claim
+arbitrary overlapping 2D CSG native support until region mapping is proven.
+No coordinate-based public region selector in this slice.
+
+Production comparison: main's frontend/profiles.py ProfileShape extends
+Shape; register_profile returns it even outside a Sketch. Shape operators
+construct BooleanShape, but Sketch.add accepts concrete ProfileShape or
+ConnectedProfileShape, and _profile_ir_from_shape has no BooleanShape
+case. Sketch.extrude accepts point picks and exact_regions; RegionIR can
+hold boundary membership internally. This is partial authoring support,
+not the proposed independent 2D Boolean-to-Extrude public contract.
+SolidCraft sketch.cut is clipboard deletion and sketch.intersect creates
+section curves, not planar Boolean operators. Native profile selection
+must be qualified separately with authored/observed curve identities.
