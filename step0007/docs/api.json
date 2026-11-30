@@ -17,6 +17,27 @@
           "signature": "unit_vector() -> tuple[float, float, float]",
           "description": "Return the unit Cartesian direction."
         }
+      ],
+      "value_type": "enum",
+      "usage": [
+        {
+          "description": "Select the positive X direction for a cylinder.",
+          "code": "from forge import Axis, Cylinder\n\nmodel = Cylinder(d=10, h=20, axis=Axis.X)\n"
+        }
+      ],
+      "values": [
+        {
+          "name": "X",
+          "value": "'X'"
+        },
+        {
+          "name": "Y",
+          "value": "'Y'"
+        },
+        {
+          "name": "Z",
+          "value": "'Z'"
+        }
       ]
     },
     {
@@ -160,7 +181,15 @@
           "name": "z",
           "type": "float"
         }
-      ]
+      ],
+      "value_type": "dataclass",
+      "usage": [
+        {
+          "description": "Select a diagonal direction; magnitude does not set the cylinder height.",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))\n"
+        }
+      ],
+      "constructor": "Vector(x: float, y: float, z: float)"
     },
     {
       "symbol": "forge.backend.solidcraft.Connector",

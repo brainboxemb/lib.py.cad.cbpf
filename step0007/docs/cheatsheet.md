@@ -25,6 +25,13 @@ Snapshot: **step0007**
 | [Intersect](modeling.md#booleans-intersect) | `a & b` | Keep only the geometry shared by both shapes. |
 | [Union](modeling.md#booleans-union) | `a + b / a \| b` | Combine shapes into a single geometry. |
 
+## Geometry
+
+| Type | Usage |
+| --- | --- |
+| [Axis](modeling.md#geometry-axis) | `Axis.X` |
+| [Vector](modeling.md#geometry-vector) | `Vector(x: float, y: float, z: float)` |
+
 ## Examples
 
 **Box**

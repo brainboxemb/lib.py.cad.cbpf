@@ -1533,5 +1533,91 @@
         }
       ]
     }
+  ],
+  "geometry_types": [
+    {
+      "symbol": "forge.Axis",
+      "canonical_symbol": "forge.geometry.axis.Axis",
+      "source": "src/forge/geometry/axis.py",
+      "line": 6,
+      "description": "Select the positive X, Y or Z direction in the applicable frame.",
+      "concept": "geometry.axis",
+      "group": "Geometric values",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "unit_vector",
+          "signature": "unit_vector() -> tuple[float, float, float]",
+          "description": "Return the unit Cartesian direction."
+        }
+      ],
+      "value_type": "enum",
+      "usage": [
+        {
+          "description": "Select the positive X direction for a cylinder.",
+          "code": "from forge import Axis, Cylinder\n\nmodel = Cylinder(d=10, h=20, axis=Axis.X)\n"
+        }
+      ],
+      "values": [
+        {
+          "name": "X",
+          "value": "'X'"
+        },
+        {
+          "name": "Y",
+          "value": "'Y'"
+        },
+        {
+          "name": "Z",
+          "value": "'Z'"
+        }
+      ],
+      "name": "Axis"
+    },
+    {
+      "symbol": "forge.Vector",
+      "canonical_symbol": "forge.geometry.vector.Vector",
+      "source": "src/forge/geometry/vector.py",
+      "line": 9,
+      "description": "A finite Cartesian vector retaining its original magnitude.\n\nComponents are not angles. A zero vector is valid, but not a direction.",
+      "concept": "geometry.vector",
+      "group": "Geometric values",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "unit_vector",
+          "signature": "unit_vector() -> tuple[float, float, float]",
+          "description": "Return the unit direction without changing this vector."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(x: float, y: float, z: float) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "type": "float"
+        },
+        {
+          "name": "z",
+          "type": "float"
+        }
+      ],
+      "value_type": "dataclass",
+      "usage": [
+        {
+          "description": "Select a diagonal direction; magnitude does not set the cylinder height.",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))\n"
+        }
+      ],
+      "constructor": "Vector(x: float, y: float, z: float)",
+      "name": "Vector"
+    }
   ]
 }

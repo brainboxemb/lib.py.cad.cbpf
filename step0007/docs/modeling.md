@@ -90,7 +90,7 @@ model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
 | --- | --- | --- | --- | --- |
 | d | float | mm | Required | Diameter, finite and positive.  |
 | h | float | mm | Required | Height along the axis, finite and positive.  |
-| axis | Axis &#124; Vector &#124; str | — | Axis.Z | Principal axis or nonzero Cartesian direction.  |
+| axis | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; str | — | Axis.Z | Principal axis or nonzero Cartesian direction.  |
 
 **Returns:** Shape. A new solid shape without backend execution.
 
@@ -625,3 +625,63 @@ model = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)
 - [Example 3 Ir](../api-examples/booleans.union/3.json)
 - [Example 4 Ir](../api-examples/booleans.union/4.json)
 - [Example 5 Ir](../api-examples/booleans.union/5.json)
+
+## Geometry
+
+### Axis {#geometry-axis}
+
+**Type:** Enum
+
+Select the positive X, Y or Z direction in the applicable frame.
+
+| Member | Value |
+| --- | --- |
+| `Axis.X` | 'X' |
+| `Axis.Y` | 'Y' |
+| `Axis.Z` | 'Z' |
+
+```python
+Axis.unit_vector() -> tuple[float, float, float]
+```
+
+Return the unit Cartesian direction.
+
+Select the positive X direction for a cylinder.
+
+```python
+from forge import Axis, Cylinder
+
+model = Cylinder(d=10, h=20, axis=Axis.X)
+```
+
+### Vector {#geometry-vector}
+
+**Type:** Value object
+
+A finite Cartesian vector retaining its original magnitude.
+
+Components are not angles. A zero vector is valid, but not a direction.
+
+```python
+Vector(x: float, y: float, z: float)
+```
+
+| Field | Type |
+| --- | --- |
+| `x` | float |
+| `y` | float |
+| `z` | float |
+
+```python
+Vector.unit_vector() -> tuple[float, float, float]
+```
+
+Return the unit direction without changing this vector.
+
+Select a diagonal direction; magnitude does not set the cylinder height.
+
+```python
+from forge import Cylinder, Vector
+
+model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
+```
