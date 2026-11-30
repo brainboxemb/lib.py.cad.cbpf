@@ -173,6 +173,11 @@ Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
 not current implementation tasks.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;snapshot-design-logs&#34;&gt;Snapshot design logs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;snapshot-design-logs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#snapshot-design-logs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each step has a &lt;code&gt;design-log.md&lt;/code&gt; recording accepted decisions, limitations,
+open questions and review triggers. Carry unresolved design items into
+subsequent snapshots by issue reference. A temporary qualification boundary
+must not silently become a permanent API or IR invariant.&lt;/p&gt;
 
       </description>
     </item>
@@ -334,6 +339,14 @@ components/independent bodies followed by reusable occurrences. Develop
 each through API, neutral IR, Engine, backend, scripted connector and
 native evidence, with separate approval before implementation. Exact
 snapshot boundaries and public signatures remain open.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;Deferred Boolean result cardinality (#44)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#deferred-boolean-result-cardinality-44&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review zero, one and multiple realized bodies, disconnected solids,
+replacement native identities and empty results before independent
+objects and Components, or earlier when an example needs them.
+S6&amp;rsquo;s single surviving native body constraint is temporary, not a
+permanent Shape/IR invariant. See issue #44 and S6 design-log.md.
+Each subsequent step&amp;rsquo;s design log must carry this item forward until
+resolved or explicitly superseded.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-catalog-implementation-strategy&#34;&gt;Deferred catalog implementation strategy&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-catalog-implementation-strategy&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-catalog-implementation-strategy&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Keep direct typed code for now. Compare handwritten code, generation,
 interpreted declarative mappings and hybrid approaches when the basic
