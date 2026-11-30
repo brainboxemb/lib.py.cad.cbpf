@@ -135,3 +135,11 @@ The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
 See [change 0018](changes/0018-connector-substitution.md). S3's separate
 StubBackend is historical, not the current testing architecture.
+
+## Next modeling cases and catalog-scale decision
+
+See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
+Keep the current typed path while proving heterogeneous primitives,
+anchors, topology-dependent faces and component ownership/reuse.
+Code generation and interpreted mappings remain deferred alternatives,
+not current implementation tasks.
