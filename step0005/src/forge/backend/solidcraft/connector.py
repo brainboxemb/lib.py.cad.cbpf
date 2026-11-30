@@ -128,9 +128,7 @@ class SolidCraftConnector(Connector):
             self._stderr = None
 
     @staticmethod
-    def _read(
-        process: subprocess.Popen[str], responses: Queue[str | None]
-    ) -> None:
+    def _read(process: subprocess.Popen[str], responses: Queue[str | None]) -> None:
         assert process.stdout is not None
         try:
             for line in process.stdout:
