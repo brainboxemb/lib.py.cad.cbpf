@@ -183,3 +183,7 @@ are needed for this layout revision.
 ## Object-oriented implementation (2026-11-30)
 
 The maintainer explicitly requests OO from the first step. Use a high-level ForgeEngine object in forge.engine, with load_model implemented directly as its method. No separate loader object or forwarding layer. The engine is stateless in S1; do not invent session state. Box owns its immutable BoxIR value by composition. Add inheritance only with a real shared contract, not simply because more shape types are expected. The backend namespace is reserved, but no backend class is implemented. In S2 backend objects will own active communication and state. Public API inventory includes the engine entry point separately from modeling primitives and IR inspection types. CLI: python -m forge examples/model.py. One installed distribution per step; importing Box must not load engine/backend modules.
+
+## CI runner correction (2026-11-30)
+
+The maintainer requests a single runner per workflow execution. Replace the sequential qualification/publication jobs with mutually exclusive PR and permanent jobs sharing one composite qualification action. Permanent publication runs as the final step of the same job, consuming build/ directly. PRs retain read-only permissions and downloadable evidence; permanent lanes have write permission and publish only green evidence. No second checkout, runner allocation or artifact download is needed. Superseded PR runs are cancelled. Build branches are created by the first successful permanent publication, not by a PR run.

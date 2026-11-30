@@ -31,4 +31,3 @@ class BoxIR:
             if not math.isfinite(dimension) or dimension <= 0:
                 raise ValueError(f"{name} must be finite and positive")
             object.__setattr__(self, name, dimension)
-
