@@ -9,7 +9,11 @@ from types import TracebackType
 from typing import Self
 
 from forge.diagnostics import ForgeError
+from forge.frontend.shapes.shape import Shape
+from forge.geometry.direction import Direction
 from forge.geometry.plane import Plane
+from forge.ir.extrude import ExtrudeIR
+from forge.ir.shape import ShapeIR
 from forge.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
@@ -72,6 +76,20 @@ class Sketch:
         if self._intent is None:
             raise _scope_error("Complete the Sketch context first.")
         return self._intent
+
+    def extrude(
+        self, distance: float | tuple[float, float], *, dir: Direction | None = None
+    ) -> Shape:
+        """Extrude this completed planar source into a solid.
+
+        Args:
+            distance: Signed length or independent signed extent bounds in mm.
+            dir: Optional explicit direction; BOTH means total thickness.
+
+        Returns:
+            A new solid preserving the authored extrusion intent.
+        """
+        return Shape(ShapeIR(ExtrudeIR(self.to_ir(), distance, dir)))
 
     def _append(self, entity: Rectangle2DIR | Circle2DIR) -> int:
         self._entities.append(entity)
@@ -146,6 +164,20 @@ class Shape2D:
     def __and__(self, other: Shape2D) -> Shape2D:
         """Retain only material shared by both profiles."""
         return self._boolean("intersect", other)
+
+    def extrude(
+        self, distance: float | tuple[float, float], *, dir: Direction | None = None
+    ) -> Shape:
+        """Extrude this completed planar source into a solid.
+
+        Args:
+            distance: Signed length or independent signed extent bounds in mm.
+            dir: Optional explicit direction; BOTH means total thickness.
+
+        Returns:
+            A new solid preserving the authored extrusion intent.
+        """
+        return Shape(ShapeIR(ExtrudeIR(self.to_ir(), distance, dir)))
 
     def _boolean(self, operation: str, other: Shape2D) -> Shape2D:
         """Keep material expressions separate from contour collection."""

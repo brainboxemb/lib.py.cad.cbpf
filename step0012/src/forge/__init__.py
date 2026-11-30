@@ -2,7 +2,7 @@
 
 from forge.diagnostics import ForgeError
 from forge.frontend import Box, Circle2D, Cylinder, Rectangle2D, Sketch, Sphere
-from forge.geometry import Anchor, Axis, Plane, Vector
+from forge.geometry import Anchor, Axis, Direction, Plane, Vector
 from forge.ir.shape import Reference
 
 __all__ = [
@@ -11,6 +11,7 @@ __all__ = [
     "Box",
     "Circle2D",
     "Cylinder",
+    "Direction",
     "ForgeError",
     "Plane",
     "Rectangle2D",
