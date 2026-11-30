@@ -3,7 +3,7 @@ import subprocess
 from pathlib import Path
 
 from forge_dev_tools.modeling_render import render_cheatsheet
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
 from forge_dev_tools.pages.test_reports import coverage_percent
@@ -199,3 +199,36 @@ def test_keyword_only_signature_with_enum_default() -> None:
         ],
     }
     assert "`Cylinder(*, d, h, axis=Axis.Z)`" in render_cheatsheet(data)
+
+
+def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
+    data = {
+        "step": "step0008",
+        "operations": [],
+        "geometry_types": [
+            {
+                "name": "Axis",
+                "value_type": "enum",
+                "description": "Cartesian direction.",
+                "members": [],
+                "values": [{"name": "X", "value": "X"}],
+                "usage": [],
+            },
+            {
+                "name": "Vector",
+                "value_type": "dataclass",
+                "description": "Cartesian vector.",
+                "members": [],
+                "fields": [{"name": "x", "type": "float"}],
+                "constructor": "Vector(x: float, y: float, z: float)",
+                "usage": [],
+            },
+        ],
+    }
+    _modeling_pages(tmp_path, data)
+    api = tmp_path / "api"
+    assert "[Geometry](geometry/)" in (api / "_index.md").read_text()
+    assert "Axis.X" in (api / "geometry/axis/index.md").read_text()
+    assert "Vector(x: float, y: float, z: float)" in (
+        api / "geometry/vector/index.md"
+    ).read_text()
