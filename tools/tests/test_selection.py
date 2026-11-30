@@ -52,3 +52,28 @@ def test_selection(tmp_path: Path) -> None:
     (tmp_path / "step0002/pyproject.toml").unlink()
     with pytest.raises(ValueError, match="Step owner mismatch"):
         select(tmp_path, "dev", False)
+
+
+def test_active_step_is_complete_qualification(tmp_path: Path) -> None:
+    for name in ("step0001", "step0012"):
+        owner = tmp_path / name
+        owner.mkdir()
+        (owner / "pyproject.toml").touch()
+    config = tmp_path / "ci.yml"
+    content = "schema: 1\nsteps: {step0001: [unit], step0012: [static, unit, docs]}\n"
+    config.write_text(content, encoding="utf-8")
+    active = select(tmp_path, "issue/69", False, active_step=True)
+    assert active.steps == {"step0012": ["static", "unit", "docs"]}
+    assert active.mode == "qualification"
+    assert active.scope == "active-step"
+    config.write_text(content + "active_step: step0001\n", encoding="utf-8")
+    assert select(tmp_path, "dev", False, active_step=True).steps == {
+        "step0001": ["unit"]
+    }
+    assert len(select(tmp_path, "dev", False, all_steps=True).steps) == 2
+    assert len(select(tmp_path, "dev", False).steps) == 2
+    with pytest.raises(ValueError, match="cannot be combined"):
+        select(tmp_path, "dev", False, active_step=True, all_steps=True)
+    config.write_text(content + "active_step: step9999\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="Unknown active step"):
+        select(tmp_path, "dev", False, active_step=True)
