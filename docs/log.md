@@ -101,3 +101,15 @@ Verified S9 Pages HTML and Reference API page in gh-pages 34f6b135;
 attach_side/top/cut previews and verification JSON exist in build/dev
 33cbf8ad. No stable CAD source promotion. S10 review #61 covers on and
 align before topology-dependent references. Exact API approval pending.
+
+## 2026-11-30 — S10 candidate acceptance and S11 direction
+
+PR #63 initial run 46502347336 passed unit, integration and native tests
+but failed static/docs due to YAML 1.1 on key value and Ruff formatting.
+Corrected at 5a818fff; candidate runs 46504290719 and 46504295781 passed.
+Merged to dev at 03dae5f5160bbb2a9825a98f1fdefa6424c143cf; permanent run
+46505816904 pending at this observation. S11 selected as Sketch, using
+authored references rather than speculative topology selection. Approved
+API layout separates 2D primitives, 3D primitives and Sketch as peers.
+History grouping, extrusion, patterns and constraints remain separate.
+No stable CAD source promotion.

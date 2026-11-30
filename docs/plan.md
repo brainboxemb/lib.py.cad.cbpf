@@ -5,19 +5,24 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0010 — On and Align (#61)
+### Step0011 — Sketch (#64)
 
-S9 merged to dev at 1b774c82; permanent qualification 46495124522 passed.
-The maintainer selected on and align together as the next placement slice.
-Review [change 0029](changes/0029-on-and-align.md) and approve the exact
-surface-relative positioning contract before implementing an independent
-S10 snapshot. Preserve the existing S9 named reference and attach semantics.
+S10 candidate qualification passed and PR #63 merged to dev at 03dae5f5.
+Permanent run 46505816904 and publication still require confirmation.
+Review [change 0030](changes/0030-first-class-sketch.md): standalone
+Sketch, 2D primitives, separate typed intent and native sketch evidence.
+The maintainer approved peer API categories Primitives 2D, Primitives 3D
+and Sketch, plus Geometry, Transformations and Booleans. Exact authoring
+and execution details require review before implementation.
 
 ### Subsequent conceptual reviews
 
 See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
-Topology-dependent faces, explicit composite bounds anchors, independent
-bodies/Components and reusable occurrences remain separate reviews.
+Extrude and region selection follow standalone Sketch. General topology
+queries are deferred until an authored-reference gap is demonstrated.
+Constraints, patterns/mirror, History folders, explicit composite bounds
+anchors, independent bodies/Components and reusable occurrences remain
+separate reviews.
 Develop each through API, neutral IR, Engine, backend, scripted connector
 and native evidence with explicit approval.
 
@@ -53,6 +58,6 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S10 on/align -> face references -> independent objects and Components, with qualification and review at each boundary.
+S10 qualification -> S11 Sketch -> Extrude/region review -> independent objects and Components, with qualification and review at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S9 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.
+only at an explicitly reviewed meaningful boundary. S1–S10 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.
