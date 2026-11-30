@@ -91,3 +91,13 @@ Geometry Pages renderer PR #60 merged to main after candidate qualification
 46489925090 and Pages preview 46489925126 passed. It preserves tested source
 and model-result rendering. Source contract layout PR #59 and S9 PR #58
 remain separate development qualification boundaries.
+
+## 2026-11-30 — S9 acceptance and S10 scope
+
+PR #59 Geometry source layout passed 46489900046 and merged to dev
+65cd8fd0; permanent 46491700596 passed. PR #58 passed candidate
+46491779618 and merged to dev 1b774c82; permanent 46495124522 passed.
+Verified S9 Pages HTML and Reference API page in gh-pages 34f6b135;
+attach_side/top/cut previews and verification JSON exist in build/dev
+33cbf8ad. No stable CAD source promotion. S10 review #61 covers on and
+align before topology-dependent references. Exact API approval pending.
