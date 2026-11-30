@@ -1,0 +1,27 @@
+id: primitives2d.circle
+name: Circle2D
+form: constructor
+summary: Create a centered circle in the active sketch.
+description: |
+  Create a centered circle in the active sketch. Sketch coordinates are local to the selected plane.
+  Entities can be changed only inside their active owner; the sketch freezes on exit.
+  No solid is produced.
+usage:
+  - description: Author one plate sketch.
+    code: |
+      from forge import Circle2D, Plane, Rectangle2D, Sketch
+      
+      with Sketch(name="Plate", plane=Plane.XY) as sketch:
+          Rectangle2D(60, 40)
+          Circle2D(d=8).move(x=-20)
+          Circle2D(d=8).move(x=20)
+      
+      model = sketch
+parameters:
+  - {name: d, type: float, kind: keyword-only, unit: mm, description: Positive diameter.}
+returns: Circle2D
+return_description: The authored object.
+examples:
+  - name: Plate sketch
+    file: examples/sketch_plate/model.py
+    expected_file: examples/sketch_plate/expected-ir.yml

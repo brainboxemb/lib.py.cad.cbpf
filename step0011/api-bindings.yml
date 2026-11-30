@@ -1,17 +1,21 @@
 shape: forge.frontend.shapes.shape.Shape
+method_owners: [forge.frontend.sketch.Shape2D]
 constructors:
+  - forge.Sketch
+  - forge.Circle2D
+  - forge.Rectangle2D
   - forge.Box
   - forge.Cylinder
   - forge.Sphere
-auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference]
+auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane]
 operations:
-  primitives.box:
+  primitives3d.box:
     symbols: [forge.Box.__init__]
     evidence: forge.Box
-  primitives.cylinder:
+  primitives3d.cylinder:
     symbols: [forge.Cylinder.__init__]
     evidence: forge.Cylinder
-  primitives.sphere:
+  primitives3d.sphere:
     symbols: [forge.Sphere.__init__]
     evidence: forge.Sphere
   transformations.align:
@@ -45,3 +49,24 @@ operations:
     symbols: [forge.frontend.shapes.shape.Shape.__and__]
     evidence: forge.ir.BooleanIR
     evidence_case: intersect
+  primitives2d.circle:
+    symbols: [forge.Circle2D.__init__]
+    return_type: forge.Circle2D
+    evidence: forge.Sketch
+    evidence_case: sketch_plate
+  primitives2d.rectangle:
+    symbols: [forge.Rectangle2D.__init__]
+    return_type: forge.Rectangle2D
+    evidence: forge.Sketch
+    evidence_case: sketch_plate
+  primitives2d.move:
+    symbols: [forge.frontend.sketch.Shape2D.move]
+    return_type: forge.frontend.sketch.Shape2D
+    owner: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: sketch_plate
+  sketch.sketch:
+    symbols: [forge.Sketch.__init__]
+    return_type: forge.Sketch
+    evidence: forge.Sketch
+    evidence_case: sketch_plate

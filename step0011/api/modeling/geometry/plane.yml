@@ -1,0 +1,11 @@
+id: geometry.plane
+symbol: forge.Plane
+group: Geometric values
+value_type: enum
+usage:
+  - description: Use a standard right-handed sketch plane.
+    code: |
+      from forge import Plane, Sketch
+
+      with Sketch(plane=Plane.XZ) as sketch:
+          pass
