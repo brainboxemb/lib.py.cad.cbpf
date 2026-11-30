@@ -19,7 +19,13 @@ class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
 
     geometry: (
-        BoxIR | CylinderIR | SphereIR | BooleanIR | BodyMoveIR | AttachmentIR | AlignmentIR
+        BoxIR
+        | CylinderIR
+        | SphereIR
+        | BooleanIR
+        | BodyMoveIR
+        | AttachmentIR
+        | AlignmentIR
     )
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
@@ -28,7 +34,15 @@ class ShapeIR:
         """Validate geometry and normalize placement."""
         if not isinstance(
             self.geometry,
-            (BoxIR, CylinderIR, SphereIR, BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR),
+            (
+                BoxIR,
+                CylinderIR,
+                SphereIR,
+                BooleanIR,
+                BodyMoveIR,
+                AttachmentIR,
+                AlignmentIR,
+            ),
         ):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
@@ -347,6 +361,15 @@ class AttachmentIR:
                 raise ForgeError(
                     "INVALID_SURFACE",
                     "On requires a cardinal target and the local bottom.",
+                    "model_definition",
+                )
+            if (
+                not isinstance(self.surface_offset, tuple)
+                or len(self.surface_offset) != 2
+            ):
+                raise ForgeError(
+                    "INVALID_TRANSLATION",
+                    "Expected a local XY offset.",
                     "model_definition",
                 )
             x, y = self.surface_offset

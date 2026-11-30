@@ -1,28 +1,29 @@
-# Step0009 — Oriented object references and attachment
+# Step0010 — On and Align
 
-See [change 0027](../docs/changes/0027-oriented-object-references.md)
-and [design log](design-log.md).
+See [change 0029](../docs/changes/0029-on-and-align.md) and
+[design log](design-log.md).
 
 ~~~python
 from forge import Box, Cylinder
 
-box = Box(60, 40, 10)
-cyl = Cylinder(d=8, h=20)
-
-model = box + cyl.attach(box.right, cyl.bottom)
+plate = Box(60, 40, 10)
+pin = Cylinder(d=8, h=20)
+model = plate + pin.on(plate.top, x=10, y=5)
 ~~~
 
-The cylinder's local bottom meets the box's right datum. The cylinder
-turns to point out of the side. Neither source object is modified.
-The + operator performs the Boolean; attach only positions and orients.
+On mates the local bottom and applies XY offsets in the target datum frame.
+Align translates along the common plane normal without rotation.
 
-Standard references are origin, center, top, bottom, left, right, front
-and back. A cylinder's named bottom follows its original axis, while
-Anchor.BOTTOM remains the world-bounds placement selector. For a cutter,
-attach its center to the selected surface to straddle it, then subtract.
+~~~python
+from forge import Box
 
-The IR retains both owner snapshots and named references. SolidCraft
-currently receives resolved placement/axis, not a persistent native
-reference constraint. See the design log for the qualification scope.
+a = Box(60, 40, 10)
+b = Box(20, 40, 20).move(x=40, y=5)
+model = b.align(a.top, b.top)
+~~~
 
-Install independently with `python -m pip install ./step0009`.
+The second example realizes only the aligned child. The target is an
+immutable construction reference, not an implicit body. Both methods
+remain independent of Boolean operations and actual native face queries.
+
+Install independently with `python -m pip install ./step0010`.

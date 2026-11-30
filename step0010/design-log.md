@@ -1,49 +1,41 @@
-# Step0009 design log — Oriented object references
+# Step0010 design log — On and Align
 
-Status: candidate. [Change 0027](../docs/changes/0027-oriented-object-references.md), #56.
-Base: S8 dev 97d9db66fd603cc7e5ebfc27fafbff14d6130274, qualification 46479576859.
+Status: candidate. [Change 0029](../docs/changes/0029-on-and-align.md), #61.
+Base: S9 dev 1b774c82, permanent qualification 46495124522.
 
 ## Decisions
 
-- User approved named owner references and automatic direction matching,
-  including the original cylinder bottom following its turned axis.
-  Shape exposes eight shared properties; no per-primitive registry.
-- Reference contains an immutable owner snapshot and selector; its frame
-  resolves the point and orientation. Local named datums differ from
-  world-oriented Anchor selectors. Cylinder canonical frame rotates +Z to
-  the authored axis using the shortest rotation.
-- Mating aligns X tangents and opposes outward Z normals. A center/origin
-  uses the canonical +Z normal. Attach returns a new child; no implicit
-  Boolean. A cutter with a center datum can straddle the parent surface.
-- AttachmentIR retains target and child references. A child datum must
-  belong to the exact source intent. Native lowering computes effective
-  primitive geometry and uses the existing result binding; no Engine or
-  connector changes. A parent snapshot can be used as a construction
-  reference without independently creating its geometry.
-- Move and at preserve the attached primitive's local frame and transformed
-  constructor origin. Composite origin remains the authored left origin.
+- User approved on and align as one surface-relative placement slice.
+  No separate public Placement abstraction; revisit with assemblies.
+- On uses the child's local bottom, target cardinal datum and local XY
+  offsets. AttachmentIR retains surface_offset (including zero offsets);
+  ordinary attach omits it. The same rigid frame mapping is reused.
+- AlignmentIR preserves both owner snapshots and projects the reference
+  difference onto the target normal. No rotation or implicit Boolean.
+- Existing native primitive translation is reused; no Engine, transport,
+  or additional CAD runtime dependency. Align can use a target as a
+  construction reference without creating it.
+- Independent fixtures cover on_top, on_side, on_center and align_top.
+  Actual face selection is a separate topology-dependent requirement.
 
-## Temporary limitations
+## Temporary limitations carried forward
 
 | ID | Limitation | Review trigger |
 | --- | --- | --- |
-| S6-L01 | Single surviving native body and preserved target identity | [#44](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/44), before independent objects and Components |
-| S6-L03 | Primitive placement/attachment is resolved before native history; composite move authors history | Native reference and feature proofs |
-| S7-L01 | No general rotate or AxisLine API | Concrete transform, revolve or pattern use case |
-| S8-L01 | Explicit composite bounds anchors deferred; curved bounds datums may be virtual | Result bounds and topology review |
-| S8-L02 | No independent align, parameters or native dependencies | Separate approved design steps |
-| S9-L01 | Named references on primitives only; six local cardinal datums plus origin/center; no oriented corners/edges, custom handles or offsets | Concrete mounting and composite use cases |
-| S9-L02 | Attachment child box must resolve to Cartesian axes; no reattachment | Arbitrary rigid-body history proof |
-| S9-L03 | Immutable snapshot references, not native persistent references or topology selections | Native reference/parameter edit proof; REQ-012/013 remain deferred |
+| S6-L01 | Single surviving native body | #44 before independent objects and Components |
+| S6-L03 | Primitive placement resolved before native history | Native feature reference proof |
+| S7-L01 | No general rotate or AxisLine API | Transform/pattern use case |
+| S8-L01 | Explicit composite bounds anchors deferred | Result bounds/topology |
+| S8-L02 | No parameter or persistent native dependency | Parametric proof |
+| S9-L01 | Primitive datums only; no custom handles, oriented corners/edges or attach offsets | Mounting use cases |
+| S9-L02 | Box rotation Cartesian only; repeated relative placement as child deferred | Rigid transform proof |
+| S9-L03 | Immutable snapshot references, not topology handles | REQ-012/013 |
+| S10-L01 | On and align use cardinal construction datums; curved datums may be virtual | Actual topology queries |
+| S10-L02 | Align requires parallel or antiparallel normals; no axis mask | Alignment use case |
 
 ## Compatibility
 
-Production Forge main e9ed359ca5721873094f18cb392045ade419d4c1 uses
-child.attach(target, parent=Anchor.TOP, child=Anchor.BOTTOM, offset=(0,0))
-and limited native edge-reference lowering. S9 uses
-child.attach(target.right, child.bottom), an intentional source API change.
-No legacy overload or offset alias is provided. S8 Anchor, at, move and
-Boolean contracts remain unchanged; named references add local orientation.
-Native attachment geometry is resolved from the IR rather than claiming
-the production native edge-reference behavior. Previous snapshots remain
-frozen. Native qualification pending.
+Production Forge on uses target shape, face and offset tuple. DEV uses
+an object-owned reference and local x/y keywords. No production assembly
+alignment equivalence claimed. No separate public Placement type added.
+Previous snapshots remain frozen. Candidate qualification pending.
