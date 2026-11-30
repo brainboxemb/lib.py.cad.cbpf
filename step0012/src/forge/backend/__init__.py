@@ -27,6 +27,7 @@ class ExecutionResult:
     created_bodies: tuple[str, ...]
     simulated: bool = False
     created_sketches: tuple[int, ...] = ()
+    created_features: tuple[int, ...] = ()
 
 
 class Backend(ABC):

@@ -53,7 +53,8 @@ class ShapeIR:
         anchor = _anchor(self.anchor)
         if (
             isinstance(
-                self.geometry, (BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR, ExtrudeIR)
+                self.geometry,
+                (BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR, ExtrudeIR),
             )
             and anchor is not Anchor.CENTER
         ):
