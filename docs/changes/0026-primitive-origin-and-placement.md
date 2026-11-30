@@ -80,3 +80,18 @@ S8 changes composite move history, not its final geometry; transform is
 not required for this use case. Rotation and topology features remain
 future work. REQ-010/014 receive ordered translation evidence; no claim
 of arbitrary feature history support.
+
+
+## Approved follow-up: composite origin and at (2026-11-30)
+
+The authored left operand of every Boolean supplies its result's local
+origin, recursively. BodyMoveIR translates that origin by its offset.
+This is independent of native target identity (including right-nested
+union). Current axes remain world-aligned; rotation is not in S8.
+Composite at(x,y,z) computes the displacement from that inherited
+origin and uses the existing ordered body move. Explicit composite
+anchor selection is rejected, including CENTER: it would require
+result bounds semantics. No-op at generates no move. Primitive at and
+anchor semantics are unchanged. No backend changes are needed.
+Test left/right nesting, cut/intersect, repeated at/move and a native
+right-nested union whose left origin differs from the native target.
