@@ -1,0 +1,19 @@
+id: booleans.cut2d
+name: Cut 2D
+form: binary
+operators: ["-"]
+summary: Remove the right planar material from the left.
+description: |
+  Remove the right planar material from the left.
+  Use independent 2D values, not an active Sketch context.
+  The operands remain unchanged. S11 preserves the authored Boolean tree;
+  native material realization is deferred to S12 extrusion.
+parameters:
+  - {name: a, type: Shape2D, description: Left planar operand.}
+  - {name: b, type: Shape2D, description: Right planar operand.}
+returns: Shape2D
+return_description: An independent planar material expression.
+examples:
+  - name: Cut 2D
+    file: examples/cut2d/model.py
+    expected_file: examples/cut2d/expected-ir.yml

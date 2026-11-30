@@ -18,3 +18,15 @@ One standalone named Sketch owns three authored 2D entities. They
 are not solid shapes. The context freezes immutable SketchIR on exit.
 No extrusion, implicit Boolean or native topology selection.
 Install independently with `python -m pip install ./step0011`.
+
+Independent planar authoring (IR inspection in S11):
+
+~~~python
+from forge import Rectangle2D, Circle2D
+
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle - circle
+~~~
+
+Native material realization and extrusion are deferred to S12.

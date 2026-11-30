@@ -15,7 +15,7 @@ from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from forge.diagnostics import ForgeError
 from forge.ir.model import ModelIR
-from forge.ir.sketch import SketchIR
+from forge.ir.sketch import ProfileIR, SketchIR
 
 
 class SolidCraftBackend(Backend):
@@ -79,6 +79,12 @@ class SolidCraftBackend(Backend):
         try:
             if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
                 return self._execute_sketch(model.objects[0], execution_id)
+            if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Independent planar material realization is deferred to S12.",
+                    "backend_translation",
+                )
             plan = self._shape_translator.translate(model)
             results: list[str] = []
             live: set[str] = set()

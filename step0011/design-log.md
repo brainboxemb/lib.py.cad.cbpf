@@ -30,6 +30,18 @@ commands own expected curve counts. The backend chooses the execution
 path without a pass-through root translator. No global registry,
 frontend/backend dependency or public API change.
 
+## Independent planar values
+
+Outside an explicit sketch, 2D primitives are independent values; move
+returns a new value. The active sketch continues to collect mutable
+entity handles and freezes the successful result. Boolean operators
+preserve planar material intent in Boolean2DIR, not a contour list.
+Mixed-dimensional operands are invalid. Boolean expressions are
+authored outside an active Sketch; native material realization and
+extrude are S12. A planar expression is loadable for IR inspection;
+attempting native execution reports an explicit unsupported operation.
+No coordinate-based public selection is added.
+
 ## Carried limitations
 
 | ID | Limitation | Trigger |

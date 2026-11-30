@@ -20,8 +20,11 @@ def test_public_api_and_qualified_evidence() -> None:
         "transformations.move",
         "transformations.on",
         "booleans.cut",
+        "booleans.cut2d",
         "booleans.intersect",
+        "booleans.intersect2d",
         "booleans.union",
+        "booleans.union2d",
     ]
     for item in data["operations"]:
         assert item["support"]["Frontend"] == "available"

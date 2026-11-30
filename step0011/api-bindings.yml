@@ -70,3 +70,27 @@ operations:
     return_type: forge.Sketch
     evidence: forge.Sketch
     evidence_case: sketch_plate
+  booleans.cut2d:
+    symbols: [forge.frontend.sketch.Shape2D.__sub__]
+    owner: forge.frontend.sketch.Shape2D
+    return_type: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: cut2d
+    native: not verified
+    stub: not verified
+  booleans.intersect2d:
+    symbols: [forge.frontend.sketch.Shape2D.__and__]
+    owner: forge.frontend.sketch.Shape2D
+    return_type: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: intersect2d
+    native: not verified
+    stub: not verified
+  booleans.union2d:
+    symbols: [forge.frontend.sketch.Shape2D.__add__, forge.frontend.sketch.Shape2D.__or__]
+    owner: forge.frontend.sketch.Shape2D
+    return_type: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: union2d
+    native: not verified
+    stub: not verified
