@@ -1,41 +1,48 @@
-# Step0010 design log — On and Align
+# Step0011 design log — Sketch
 
-Status: candidate. [Change 0029](../docs/changes/0029-on-and-align.md), #61.
-Base: S9 dev 1b774c82, permanent qualification 46495124522.
+Status: candidate. Change 0030, #64, approved 2026-11-30.
+Base S10 dev 03dae5f5; permanent run 46505816904 passed.
 
 ## Decisions
 
-- User approved on and align as one surface-relative placement slice.
-  No separate public Placement abstraction; revisit with assemblies.
-- On uses the child's local bottom, target cardinal datum and local XY
-  offsets. AttachmentIR retains surface_offset (including zero offsets);
-  ordinary attach omits it. The same rigid frame mapping is reused.
-- AlignmentIR preserves both owner snapshots and projects the reference
-  difference onto the target normal. No rotation or implicit Boolean.
-- Existing native primitive translation is reused; no Engine, transport,
-  or additional CAD runtime dependency. Align can use a target as a
-  construction reference without creating it.
-- Independent fixtures cover on_top, on_side, on_center and align_top.
-  Actual face selection is a separate topology-dependent requirement.
+- A standalone sketch is a valid model result independently of a solid.
+- Sketch is a scoped authoring context; 2D entity handles modify only
+  their active owner; frozen SketchIR holds immutable ordered entities.
+- Plane XY/XZ/YZ matches the SolidCraft named right-handed frames.
+- Native rectangle/circle commands are separate from sketch creation and
+  finish. Execution retains the observed sketch identity; curve
+  identities are checked without predicting them.
+- API metadata uses peer categories Primitives 2D, Primitives 3D,
+  Sketch, Geometry, Transformations and Booleans. Historic snapshots
+  remain unchanged. Shared validator recognizes separate method owners
+  and checks declared return types.
+- Native verification uses read-only sketch inspection, document history
+  and a fresh session reopen. No body-volume proxy for sketch geometry.
+  Native qualification pending.
 
-## Temporary limitations carried forward
+## Carried limitations
 
-| ID | Limitation | Review trigger |
+| ID | Limitation | Trigger |
 | --- | --- | --- |
-| S6-L01 | Single surviving native body | #44 before independent objects and Components |
-| S6-L03 | Primitive placement resolved before native history | Native feature reference proof |
-| S7-L01 | No general rotate or AxisLine API | Transform/pattern use case |
-| S8-L01 | Explicit composite bounds anchors deferred | Result bounds/topology |
+| S6-L01 | Single surviving native body for solid roots | #44 before independent objects and Components |
+| S6-L03 | Primitive placement resolved before native history | Feature reference proof |
+| S7-L01 | No general rotate or AxisLine | Transform/pattern use case |
+| S8-L01 | Composite bounds anchors deferred | Result bounds/topology |
 | S8-L02 | No parameter or persistent native dependency | Parametric proof |
-| S9-L01 | Primitive datums only; no custom handles, oriented corners/edges or attach offsets | Mounting use cases |
-| S9-L02 | Box rotation Cartesian only; repeated relative placement as child deferred | Rigid transform proof |
+| S9-L01 | Primitive datums; no custom handles/corners/edges | Mounting use cases |
+| S9-L02 | Cartesian box rotation; repeated relative placement deferred | Rigid transform proof |
 | S9-L03 | Immutable snapshot references, not topology handles | REQ-012/013 |
-| S10-L01 | On and align use cardinal construction datums; curved datums may be virtual | Actual topology queries |
-| S10-L02 | Align requires parallel or antiparallel normals; no axis mask | Alignment use case |
+| S10-L01 | On and align use cardinal construction datums | Actual topology queries |
+| S10-L02 | Align requires parallel normals; no axis mask | Alignment use case |
+| S11-L01 | Standalone named planes; no attached sketch | Attached sketch proof |
+| S11-L02 | Rectangle/circle only, no region selector or extrusion | S12 review |
+| S11-L03 | No user constraints, profile chains or associative patterns | Dedicated proof |
+| S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
-## Compatibility
+## Production comparison
 
-Production Forge on uses target shape, face and offset tuple. DEV uses
-an object-owned reference and local x/y keywords. No production assembly
-alignment equivalence claimed. No separate public Placement type added.
-Previous snapshots remain frozen. Candidate qualification pending.
+The with Sketch syntax is familiar, but the standalone result is a
+first-class model root. Scoped mutable entity handles differ from
+immutable 3D Shape transformations. No production API compatibility
+claim. Production issues #61, #267, #282, #561, #678 and #698 guide
+future region/feature identity, constraints and pattern proofs.
