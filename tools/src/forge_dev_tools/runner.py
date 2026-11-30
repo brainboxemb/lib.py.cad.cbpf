@@ -43,15 +43,19 @@ def run_step(
             python = _environment(Path(directory) / "dev")
             library = str(step / "cadlib")
             tools = str(root / "tools")
-            _run(python, "-m", "pip", "install", library, tools)
+            engine = str(step / "engine")
+            _run(python, "-m", "pip", "install", library, engine, tools)
             versions = subprocess.check_output(
                 [str(python), "-m", "pip", "freeze"], text=True
             )
             clean = _environment(Path(directory) / "clean")
-            _run(clean, "-m", "pip", "install", "--no-deps", str(step / "cadlib"))
+            _run(clean, "-m", "pip", "install", library, engine)
+            library_only = _environment(Path(directory) / "library")
+            _run(library_only, "-m", "pip", "install", "--no-deps", library)
             env = {
                 **os.environ,
                 "FORGE_CLEAN_PYTHON": str(clean),
+                "FORGE_LIBRARY_PYTHON": str(library_only),
                 "FORGE_EVIDENCE": str(output),
                 "FORGE_STEP": str(step),
             }
@@ -70,6 +74,7 @@ def run_step(
                         "-m",
                         "mypy",
                         str(step / "cadlib/src"),
+                        str(step / "engine/src"),
                         str(root / "tools/src"),
                     )
                     _run(
