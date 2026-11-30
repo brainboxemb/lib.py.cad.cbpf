@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from typing import Literal
 
 from forge.diagnostics import ForgeError
-from forge.geometry import Anchor
+from forge.geometry import Anchor, Axis
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.sphere import SphereIR
@@ -91,7 +91,10 @@ class ShapeIR:
 
     def to_dict(self) -> dict[str, object]:
         """Return inspectable geometry, datum and local placement."""
-        result = {"geometry": self.geometry.to_dict(), "position": list(self.position)}
+        result: dict[str, object] = {
+            "geometry": self.geometry.to_dict(),
+            "position": list(self.position),
+        }
         if self.anchor is not Anchor.CENTER:
             result["anchor"] = _anchor(self.anchor).value
         return result
@@ -145,7 +148,10 @@ def _anchor_offset(
     elif isinstance(geometry, SphereIR):
         extents = (geometry.radius, geometry.radius, geometry.radius)
     else:
-        ux, uy, uz = geometry.axis.unit_vector()
+        axis = geometry.axis
+        if isinstance(axis, str):
+            axis = Axis(axis)
+        ux, uy, uz = axis.unit_vector()
         radius = geometry.diameter / 2
         half = geometry.height / 2
         extents = (

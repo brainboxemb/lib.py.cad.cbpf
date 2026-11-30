@@ -63,7 +63,9 @@ def test_curved_bounds_after_orientation() -> None:
     horizontal = Cylinder(d=10, h=20, axis=Axis.X, anchor=Anchor.BOTTOM)
     assert horizontal.to_ir().center_position() == (0, 0, 5)
     cylinder = Cylinder(d=10, h=20, axis=Vector(1, 0, 1), anchor=Anchor.BOTTOM)
-    assert cylinder.to_ir().center_position() == pytest.approx((0, 0, 15 / math.sqrt(2)))
+    assert cylinder.to_ir().center_position() == pytest.approx(
+        (0, 0, 15 / math.sqrt(2))
+    )
     sphere = Sphere(10, anchor=Anchor.FRONT_BOTTOM_LEFT)
     assert sphere.to_ir().center_position() == (10, 10, 10)
 

@@ -50,7 +50,7 @@ class Anchor(str, Enum):
             int("TOP" in parts) - int("BOTTOM" in parts),
         )
 
-    def __add__(self, other: Anchor) -> Anchor:
+    def __add__(self, other: object) -> Anchor:
         """Combine selectors on distinct axes, rejecting repeated selections."""
         if not isinstance(other, Anchor):
             raise ForgeError(
@@ -58,7 +58,7 @@ class Anchor(str, Enum):
             )
         ax, ay, az = self.vector
         bx, by, bz = other.vector
-        if ax and bx or ay and by or az and bz:
+        if (ax and bx) or (ay and by) or (az and bz):
             raise ForgeError(
                 "INVALID_ANCHOR",
                 "Cannot select the same anchor axis twice.",

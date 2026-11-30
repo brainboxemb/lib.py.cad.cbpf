@@ -82,6 +82,33 @@ def test_unsupported_cone() -> None:
     assert "Traceback" not in human.stderr
 
 
+def test_conflicting_anchor_is_compile_error() -> None:
+    result = subprocess.run(
+        [
+            os.environ["FORGE_CLEAN_PYTHON"],
+            "-I",
+            "-m",
+            "forge",
+            str(STEP / "examples/invalid_anchor/model.py"),
+            "--error-format",
+            "json",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 1
+    assert not result.stdout
+    diagnostic = json.loads(result.stderr)
+    assert diagnostic["code"] == "INVALID_ANCHOR"
+    assert diagnostic["phase"] == "model_definition"
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/invalid_anchor"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "diagnostic.json").write_text(result.stderr, encoding="utf-8")
+    (output / "exit_status.json").write_text(
+        json.dumps({"exit_status": result.returncode}) + "\n", encoding="utf-8"
+    )
+
+
 def test_connector_cli_uses_same_backend() -> None:
     result = subprocess.run(
         [
