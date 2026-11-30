@@ -31,13 +31,14 @@ its to_ir() result directly into the existing internal ModelIR envelope.
 This preserves the backend contract and does not introduce another class.
 Change 0012 supersedes the earlier compatibility decision: remove public
 Model entirely in S1–S4. The
-second box protrudes above the first so that S5 has a meaningful union
+second box protrudes beyond the first in Z so that S5 has a meaningful union
 verification (expected volume 25000 mm³, one closed solid).
 Shape implements + and |; BooleanShape owns the two shapes and converts
 them polymorphically to one immutable BooleanIR(operation="join", left,
 right). Preserve nested operands and order; no backend references, no
 flattening, no geometry calculation, no implicit union of independent objects.
-No speculative cut/intersect implementation in S4.
+No speculative cut/intersect implementation in S4. Changes 0013 and
+0014 extend S4 with relative translation and correct the Box origin.
 
 ## Acceptance
 

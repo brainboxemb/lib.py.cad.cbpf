@@ -43,7 +43,7 @@ A Python script can create model intent alone. IR is an in-memory representation
 
 Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
 
-S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed Boolean Join intent without runtime execution. S5 executes Join, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
+S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
 
 ## Design review per step
 
@@ -111,5 +111,12 @@ concerns and are not represented by +.
 
 Shape.move(x=0, y=0, z=0) constructs TranslationShape with immutable
 TranslationIR. The operand tree preserves relative placement and Boolean
-ordering without runtime work. No origin change, rotation or anchoring
-is introduced. S5 executes translation and Join together.
+ordering without runtime work. No rotation or anchoring is introduced. S5 executes translation and Join together.
+
+## Default primitive origin
+
+Change 0014 corrects Box in every snapshot to match production Forge:
+centered on the origin in X, Y and Z. BoxIR dimensions retain the same
+schema; the SolidCraft translator maps the centered definition to its
+corner-based command. Explicit anchor selection is deferred until a
+concrete use case. No frontend geometry evaluation is required.

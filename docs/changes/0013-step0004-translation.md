@@ -10,15 +10,13 @@ Do not add an OpenSCAD up() alias or general rotation/anchor/assembly API.
 from forge import Box
 
 lower = Box(10, 10, 5)
-upper = Box(20, 20, 8).move(z=5)
+upper = Box(20, 20, 8).move(z=6.5)
 model = lower | upper
 ~~~
 
-Current experiment boxes have their XY center and bottom at the origin,
-so z=5 places the upper base exactly on the lower top. Production Forge
-defaults to a fully centered Box (there the equivalent offset is 6.5).
-This is an identified existing discrepancy, not an authorized origin
-change. Retain the current origin convention pending maintainer review.
+Change 0014 approves the fully centered Box origin in all snapshots,
+matching production Forge. The offset 6.5 places the upper base exactly
+on the lower top. Native execution and verification remain S5.
 
 ## Design
 
@@ -26,7 +24,8 @@ Shape.move returns TranslationShape, with an immutable TranslationIR
 containing the operand ShapeIR and finite XYZ offsets in mm. Preserve
 operation order for nested moves and composite operands; no geometry
 evaluation or flattening. Do not mutate the source shape. No changes
-to Forge, ModelIR or backend implementations. S4 both adapters reject
+to Forge or ModelIR. The separate origin correction updates native Box
+lowering only. S4 both adapters reject
 translation/Join explicitly; S5 executes both together and retains an
 overlapping example as well as a face-touching stacked case for proof.
 

@@ -35,5 +35,7 @@ ModelIR directly. The public Model class is removed, with no compatibility
 path; independent object semantics remain deferred. The feature scope of each snapshot remains unchanged.
 
 Change 0013 brings relative XYZ translation intent into S4, with native
-execution in S5. Current Box base-at-zero and production CENTER default
-differ; do not silently change the already accepted origin convention.
+execution in S5. Change 0014 explicitly corrects the Box origin in S1–S4
+to the production CENTER default. The native adapter owns conversion to
+corner coordinates; the IR schema is unchanged. Anchor selection remains
+deferred.

@@ -5,7 +5,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |
 | REQ-001 | Public Python CAD API works without backend | S1 | Load a single-box Python model file returning a Shape directly using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules. |
-| REQ-002 | Backend-neutral IR | S1 | Assert typed representation of box dimensions; no engine/backend imports. |
+| REQ-002 | Backend-neutral IR | S1 | Assert typed representation of centered box dimensions; no engine/backend imports. |
 | REQ-003 | Inspectable IR | S1 | Produce deterministic JSON evidence of the example; serialization is not required for execution. |
 | REQ-004 | Layered verification | S1 | Static, unit and script integration gates run independently. |
 | REQ-005 | Generated API reference | S1 | Generate Markdown reference with public signature, types and docstring from source. |
@@ -13,7 +13,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-007 | Independent backend setup | S2 | Document pinned runtime, installation, health check and separate runtime test invocation. |
 | REQ-008 | API-to-execution traceability | S2 | Link example API call, IR operation and observed backend action/result through an execution ID. |
 | REQ-009 | Multiple independent objects | Later | Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. |
-| REQ-010 | Transformations | S4/S5+ | Verify intended coordinate transform and actual geometry. |
+| REQ-010 | Transformations | S4/S5+ | Verify relative translation intent and actual geometry; Box defaults to centered XYZ. |
 | REQ-011 | Boolean operations | S4–S6 | Verify union/difference semantics and resulting geometry. |
 | REQ-012 | Geometric queries and references | Later | Query actual backend topology and resolve a reference or report ambiguity. |
 | REQ-013 | Parametric modeling | Later | Change a parameter and verify dependent geometry. |

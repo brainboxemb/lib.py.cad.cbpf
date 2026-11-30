@@ -44,3 +44,12 @@ and require full qualification of the final candidate.
 
 Change 0012 (#27) removes the redundant public Model class from all four snapshots. Each retains its original feature scope. The corrected loader consumes Shape
 and returns existing ModelIR; adapters and execution are unchanged.
+
+## 2026-11-30 — Approved centered Box correction
+
+Change 0014 (#29) corrects the default primitive origin in S1–S4 to
+production Forge CENTER. Earlier measured base-at-zero bounds above
+are historical evidence of the original implementation, not the new
+acceptance contract. New expected bounds for the 60x40x10 box are
+[-30,-20,-5] to [30,20,5]. S4 adds typed relative move and a stacked
+Join example; native execution of both is deferred to S5.
