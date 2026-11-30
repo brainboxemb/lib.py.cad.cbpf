@@ -1,3 +1,3 @@
-from forge import Model, Sphere
+from forge import Sphere
 
-model = Model(Sphere(10))
+model = Sphere(10)

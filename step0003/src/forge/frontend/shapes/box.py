@@ -5,7 +5,7 @@ from forge.ir import BoxIR
 
 
 class Box(Shape):
-    """A rectangular solid intent, centered in XY with its base at Z=0.
+    """A rectangular solid intent, centered at the origin in X, Y and Z.
 
     Dimensions are in millimeters. Construction does not execute geometry.
     """

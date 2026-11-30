@@ -43,7 +43,7 @@ A Python script can create model intent alone. IR is an in-memory representation
 
 Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
 
-S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 will prove multi-object frontend behavior without runtime. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
+S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
 
 ## Design review per step
 
@@ -55,9 +55,9 @@ Classes own real behavior or data invariants. Use composition first: Box owns a 
 
 ## Generic model loading and diagnostics
 
-The engine loads the frontend Model contract and returns ModelIR, without
-knowledge of concrete geometry. Model owns Shape objects and converts them
-polymorphically into ShapeIR values. ForgeError is a shared diagnostic
+All corrected snapshots load a Shape directly and wrap its polymorphic
+ShapeIR in ModelIR. There is no public Model wrapper or compatibility
+path. The loader does not know concrete geometry. ForgeError is a shared diagnostic
 contract with stable codes, source context and exception chaining. The CLI
 renders the same error object consumed by future MCP integrations.
 
@@ -87,10 +87,36 @@ Qualification is a client of this library, not a workflow inside it.
 
 StubBackend implements the existing Backend ABC and owns its session state
 and deterministic trace. It consumes ModelIR, without importing frontend
-or native SolidCraft code. Forge and the public model remain unchanged.
+or native SolidCraft code. Change 0012 removes the public Model wrapper from S1–S4; execution and
+backend contracts remain unchanged.
 Backend choice is made by the client, not the model or the IR. Execution
 returns backend-scoped identities; stub identities are simulated, not
 geometry handles. Measure, save and screenshot are explicitly unsupported
 by the stub. There is no capability registry or second engine.
 Documentation distinguishes successful simulated execution from verified
 native geometry. REQ-015 still requires a second real CAD adapter.
+
+
+## S4 Boolean intent
+
+Shape defines the + and | join operators. BooleanShape owns its two
+operands and converts them polymorphically to an immutable BooleanIR.
+The ordered nested IR retains operation and operands without calculating
+geometry. The public example returns a Shape directly. S4 retains the corrected loader, lifecycle, ModelIR and concrete
+adapters unchanged. Join is unsupported on
+both backends until S5. Independent objects and assemblies are separate
+concerns and are not represented by +.
+
+## S4 relative translation
+
+Shape.move(x=0, y=0, z=0) constructs TranslationShape with immutable
+TranslationIR. The operand tree preserves relative placement and Boolean
+ordering without runtime work. No rotation or anchoring is introduced. S5 executes translation and Join together.
+
+## Default primitive origin
+
+Change 0014 corrects Box in every snapshot to match production Forge:
+centered on the origin in X, Y and Z. BoxIR dimensions retain the same
+schema; the SolidCraft translator maps the centered definition to its
+corner-based command. Explicit anchor selection is deferred until a
+concrete use case. No frontend geometry evaluation is required.

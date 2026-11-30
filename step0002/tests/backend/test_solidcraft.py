@@ -80,8 +80,8 @@ def test_real_solidcraft_box() -> None:
         "closed": body.closed,
         "created_identity": result.created_bodies == (body.name,),
         "volume_mm3": body.volume_mm3 == pytest.approx(24000.0, abs=1e-5),
-        "minimum": body.minimum == pytest.approx((-30.0, -20.0, 0.0), abs=1e-6),
-        "maximum": body.maximum == pytest.approx((30.0, 20.0, 10.0), abs=1e-6),
+        "minimum": body.minimum == pytest.approx((-30.0, -20.0, -5.0), abs=1e-6),
+        "maximum": body.maximum == pytest.approx((30.0, 20.0, 5.0), abs=1e-6),
     }
     verification = {
         "execution_id": result.execution_id,
@@ -89,8 +89,8 @@ def test_real_solidcraft_box() -> None:
             "body_count": 1,
             "closed": True,
             "volume_mm3": 24000.0,
-            "minimum": [-30, -20, 0],
-            "maximum": [30, 20, 10],
+            "minimum": [-30, -20, -5],
+            "maximum": [30, 20, 5],
         },
         "observed": {"body_count": len(bodies), **asdict(body)},
         "tolerances": {"volume_mm3": 1e-5, "coordinates_mm": 1e-6},

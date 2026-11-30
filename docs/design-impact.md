@@ -6,7 +6,7 @@ Status: accepted baseline. This records present constraints and deferred decisio
 | --- | --- | --- | --- |
 | REQ-001/002/003 | Pure frontend and IR; inspect intent independently | Backend types would prevent portable models | IR schema/versioning beyond first evidence |
 | REQ-006/007/008 | Plan active request/result boundary and separate runtime setup | File-only pipeline cannot resolve runtime queries | Transport, session lifecycle, errors, batching at S2 |
-| REQ-009/016 | Avoid assuming one global body; distinguish objects in S4 | Accidental union, ambiguous identity | Model root and occurrence types when needed |
+| REQ-009/016 | Avoid assuming one global body; distinguish independent objects in a later step | Accidental union, ambiguous identity | Model root and occurrence types when needed |
 | REQ-010/011 | Preserve geometric semantics and coordinate conventions | Inconsistent transforms or operand ordering | Actual operations and alignment API |
 | REQ-012/014 | Keep model intent separate from runtime identities | Topology changes can invalidate handles | Stable feature identity and resolution strategy |
 | REQ-013/017 | Do not hard-code that all future values must be literals | Expressions/configurations may require IR evolution | Parameter expression and configuration system |
@@ -23,8 +23,19 @@ Does a new abstraction have a real responsibility? Can the public entry point an
 
 ## Open decisions
 
-S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: prove the backend substitution contract; S4: decide how multiple objects are explicitly represented. No claim is made that the production Forge API or its IR will remain compatible with this experiment.
+S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: prove the backend substitution contract; S4: prove typed Boolean Join intent; S5 executes it, S6 adds Cut and Intersect. Independent objects remain a later proof. No claim is made that the production Forge API or its IR will remain compatible with this experiment.
 
 S1 model-file loading: keep Python execution and model-result selection in the engine, not the frontend or test tooling. Engine imports the public library; no reverse dependency. S2 adds active backend execution.
 
 One distribution per step: preserve separation through module dependencies, not separate installations. The top-level Forge object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.
+
+Change 0012 corrects S1–S4: the script result is a direct Shape,
+matching Forge modeling syntax. The loader normalizes it into existing
+ModelIR directly. The public Model class is removed, with no compatibility
+path; independent object semantics remain deferred. The feature scope of each snapshot remains unchanged.
+
+Change 0013 brings relative XYZ translation intent into S4, with native
+execution in S5. Change 0014 explicitly corrects the Box origin in S1–S4
+to the production CENTER default. The native adapter owns conversion to
+corner coordinates; the IR schema is unchanged. Anchor selection remains
+deferred.

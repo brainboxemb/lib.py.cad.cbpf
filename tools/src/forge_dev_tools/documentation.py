@@ -47,7 +47,11 @@ def generate(step: Path, output: Path) -> None:
             "members": [],
         }
         for member_name, member in obj.members.items():
-            if member_name != "__init__" and member_name.startswith("_"):
+            if member_name.startswith("_") and member_name not in {
+                "__init__",
+                "__add__",
+                "__or__",
+            }:
                 continue
             if member.is_function:
                 entry["members"].append(

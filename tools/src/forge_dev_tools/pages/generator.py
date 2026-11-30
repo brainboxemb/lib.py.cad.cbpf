@@ -310,6 +310,10 @@ class SiteGenerator:
                                 build, f"{step}/examples/stub_single_box/execution.json"
                             ),
                         )
+                        text = text.replace(
+                            "../examples/join/ir.json",
+                            self._link(build, f"{step}/examples/join/ir.json"),
+                        )
                     _page(
                         folder / "steps" / step / name / "index.md", name.title(), text
                     )

@@ -1,7 +1,18 @@
 # Step 0003 — Select a stub or a real backend
 
-This snapshot retains the public model and the SolidCraft implementation of
-step0002. It adds an in-process test backend, not a geometry engine.
+This snapshot retains the SolidCraft implementation of step0002 and adds
+an in-process test backend, not a geometry engine. Change 0012 corrects the
+public model contract: the script returns a Shape directly.
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10)
+```
+
+Forge loads the Shape into ModelIR. There is no public Model wrapper.
+
+The default Box origin is its center in all three axes (change 0014).
 
 Install independently: `python -m pip install ./step0003`.
 
@@ -44,7 +55,7 @@ implicitly created. The CLI's --workspace option applies only to SolidCraft.
 Qualification records simulated execution in
 examples/stub_single_box/execution.json and actual SolidCraft execution,
 geometry verification, native session and preview in examples/single_box/.
-The stub does not claim observed CAD geometry. No changes to previous snapshots.
+The stub does not claim observed CAD geometry. Change 0012 also corrects the public script contract in S1 and S2.
 
 ## Real CAD execution (retained from S2)
 
@@ -92,8 +103,8 @@ preview, independently verify geometry and persist evidence.
 
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
-[-30,-20,0] to [30,20,10]. The SolidCraft backend translates exactly one BoxIR per
-execution. No change to earlier snapshots.
+[-30,-20,-5] to [30,20,5]. The SolidCraft backend translates exactly one BoxIR per
+execution. The native backend is unchanged by change 0012.
 
 ## Session evidence
 
