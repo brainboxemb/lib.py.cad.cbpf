@@ -85,7 +85,11 @@ def select(
     if active_step:
         steps = {active: steps[active]}
     scope = (
-        "active-step" if active_step else "selected" if mode == "focused" else "all-steps"
+        "active-step"
+        if active_step
+        else "selected"
+        if mode == "focused"
+        else "all-steps"
     )
     return RunSelection(steps, selected_strategy, source, mode, scope)
 
