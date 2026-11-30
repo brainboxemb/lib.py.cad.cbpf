@@ -7,7 +7,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 from forge.diagnostics import ForgeError
-from forge.engine import ForgeEngine
+from forge.forge import Forge
 
 
 def main() -> None:
@@ -20,7 +20,7 @@ def main() -> None:
     try:
         # Keep user script output away from the machine-readable IR stream.
         with redirect_stdout(sys.stderr):
-            ir = ForgeEngine().load_model(args.model)
+            ir = Forge().load_model(args.model)
     except ForgeError as error:
         if args.debug:
             raise

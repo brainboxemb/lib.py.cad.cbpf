@@ -1,4 +1,4 @@
-"""High-level Forge Engine entry point."""
+"""Top-level Forge application."""
 
 import re
 import runpy
@@ -10,7 +10,7 @@ from forge.frontend.model import Model
 from forge.ir.model import ModelIR
 
 
-class ForgeEngine:
+class Forge:
     """Load CAD model files independently of concrete geometry or backend."""
 
     def load_model(self, path: Path) -> ModelIR:
@@ -93,4 +93,4 @@ class ForgeEngine:
         return None
 
 
-__all__ = ["ForgeEngine"]
+__all__ = ["Forge"]
