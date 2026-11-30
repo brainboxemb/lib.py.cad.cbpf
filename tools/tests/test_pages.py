@@ -229,6 +229,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     api = tmp_path / "api"
     assert "[Geometry](geometry/)" in (api / "_index.md").read_text()
     assert "Axis.X" in (api / "geometry/axis/index.md").read_text()
-    assert "Vector(x: float, y: float, z: float)" in (
-        api / "geometry/vector/index.md"
-    ).read_text()
+    assert (
+        "Vector(x: float, y: float, z: float)"
+        in (api / "geometry/vector/index.md").read_text()
+    )
