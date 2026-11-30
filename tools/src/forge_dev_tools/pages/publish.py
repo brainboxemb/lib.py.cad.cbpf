@@ -61,7 +61,12 @@ def publish(repo: Path, site: Path) -> None:
             )
             _git(work, "add", "-A")
             if _git(work, "diff", "--cached", "--name-only"):
-                _git(work, "commit", "-m", "pages: publish stable and development evidence")
+                _git(
+                    work,
+                    "commit",
+                    "-m",
+                    "pages: publish stable and development evidence",
+                )
                 _require_fresh(repo, expected)
                 _git(work, "push", "origin", "HEAD:refs/heads/gh-pages")
         finally:
@@ -82,7 +87,9 @@ def _require_fresh(repo: Path, expected: dict[str, str]) -> None:
         sha, ref = line.split()
         actual[ref.removeprefix("refs/heads/")] = sha
     if any(actual.get(ref, "") != sha for ref, sha in expected.items()):
-        raise RuntimeError("Source or evidence moved during Pages generation; rerun Pages.")
+        raise RuntimeError(
+            "Source or evidence moved during Pages generation; rerun Pages."
+        )
 
 
 def _git(repo: Path, *args: str) -> str:
