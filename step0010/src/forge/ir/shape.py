@@ -49,7 +49,9 @@ class ShapeIR:
             )
         anchor = _anchor(self.anchor)
         if (
-            isinstance(self.geometry, (BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR))
+            isinstance(
+                self.geometry, (BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR)
+            )
             and anchor is not Anchor.CENTER
         ):
             raise ForgeError(
