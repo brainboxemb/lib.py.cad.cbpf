@@ -35,3 +35,13 @@ def test_public_definitions_precede_private_helpers() -> None:
                         private_seen = True
                     elif not node.name.startswith("_"):
                         assert not private_seen, (path, node.name)
+
+
+def test_engine_dependency_direction() -> None:
+    engine = SOURCE.parents[2] / "engine/src/forge_engine"
+    assert engine.is_dir()
+    for path in engine.glob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module:
+                assert not node.module.startswith("forge.frontend")
