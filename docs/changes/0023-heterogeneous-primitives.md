@@ -199,3 +199,20 @@ scpf), and production remains untouched. S7 preserves S6's accepted
 public contracts and extends them. Record the comparison in each new
 snapshot's design log, distinguishing additions, preserved contracts,
 deferred gaps and actual breaking changes.
+
+## Approved S7-only union history correction (2026-11-30)
+
+The maintainer approved preserving native union grouping in S7 only.
+Earlier snapshots and production Forge remain unchanged. Compare the same
+three stacked boxes, 30 x 30 x 5, 20 x 20 x 8, 10 x 10 x 5 at Z=0, 6.5, 13.
+Left-associated union uses NEW A, JOIN B, JOIN C. Right-associated union
+uses NEW B, JOIN C, JOIN A, with the overall X=2 placement accumulated
+in each command. A completed right subtree may be the native target of
+union; never flatten a composite operand into another target. Two
+composite operands use independent results and a native combine. Cut
+and intersection keep their authored operand order. This changes native
+history/target identity relative to S6, not the public signature or IR.
+Both examples must measure 8200 mm3 and have one closed body. The moved
+example bounds are (-13,-15,-2.5) to (17,15,15.5). Verify independent IR,
+scripted connector, native command sequence and actual geometry. Existing
+single-result limitation and tolerances remain in force.

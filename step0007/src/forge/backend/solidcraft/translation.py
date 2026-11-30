@@ -78,6 +78,15 @@ class SolidCraftTranslator:
                 name += str(len(commands) + 1)
             commands.append(PlannedCommand(_primitive(geometry, position, "new", name)))
             return len(commands) - 1
+        # A union can use its completed right subtree as the native target.
+        # This preserves the authored grouping without a temporary primitive body.
+        if (
+            geometry.operation == "join"
+            and not isinstance(geometry.left.geometry, BooleanIR)
+            and isinstance(geometry.right.geometry, BooleanIR)
+        ):
+            right = self._realize(geometry.right, position, commands)
+            return self._apply(geometry.left, position, "join", right, commands)
         left = self._realize(geometry.left, position, commands)
         return self._apply(geometry.right, position, geometry.operation, left, commands)
 
@@ -95,9 +104,6 @@ class SolidCraftTranslator:
             commands.append(
                 PlannedCommand(_primitive(geometry, position, operation, None), target)
             )
-        elif operation == "join" and _all_join(shape):
-            target = self._apply(geometry.left, position, "join", target, commands)
-            return self._apply(geometry.right, position, "join", target, commands)
         else:
             tool = self._realize(shape, parent, commands)
             commands.append(PlannedCommand(CombineCommand(operation), target, tool))
@@ -116,15 +122,6 @@ def _position(
     x, y, z = parent
     px, py, pz = shape.position
     return (x + px, y + py, z + pz)
-
-
-def _all_join(shape: ShapeIR) -> bool:
-    geometry = shape.geometry
-    return not isinstance(geometry, BooleanIR) or (
-        geometry.operation == "join"
-        and _all_join(geometry.left)
-        and _all_join(geometry.right)
-    )
 
 
 def _primitive(

@@ -146,6 +146,7 @@ def test_scripted_connector_evidence() -> None:
         ir = forge.load_model(folder / "model.py")
         expected_ir = folder / "expected-ir.yml"
         if expected_ir.is_file() and case in {
+            "moved_join",
             "cylinder_z",
             "cylinder_x",
             "cylinder_y",

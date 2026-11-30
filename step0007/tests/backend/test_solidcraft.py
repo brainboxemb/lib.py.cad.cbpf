@@ -34,7 +34,14 @@ STEP = Path(__file__).resolve().parents[2]
             (15, 15, 15.5),
             3,
         ),
-        ("moved_join", "moved_join/model.py", 4200, (-8, -10, -2.5), (12, 10, 15.5), 3),
+        (
+            "moved_join",
+            "moved_join/model.py",
+            8200,
+            (-13, -15, -2.5),
+            (17, 15, 15.5),
+            3,
+        ),
         (
             "cut",
             "cut/model.py",
@@ -306,6 +313,17 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         if item.get("request", {}).get("params", {}).get("name") == "execute"
     ]
     assert sent == execution["translated_commands"]
+    if case in {"triple_join", "moved_join"}:
+        params = [item["params"] for item in sent]
+        assert [p["operation"] for p in params] == ["new", "join", "join"]
+        expected_lengths = [30, 20, 10] if case == "triple_join" else [20, 10, 30]
+        assert [p["length"] for p in params] == expected_lengths
+        if case == "moved_join":
+            assert [p["corner"] for p in params] == [
+                [-8, -10, 2.5],
+                [-3, -5, 10.5],
+                [-13, -15, -2.5],
+            ]
     requests = [item["request"] for item in trace if "request" in item]
     responses = [item["response"] for item in trace if "response" in item]
     assert [item["id"] for item in requests if "id" in item] == [

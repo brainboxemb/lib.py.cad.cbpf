@@ -10,6 +10,14 @@ Status: candidate. [Approved change 0023](../docs/changes/0023-heterogeneous-pri
 - Common ShapeIR and ordered Boolean plan remain. CylinderIR and SphereIR
   carry specific dimensions; direct typed commands map native geometry.
 - Engine, session and connector remain unchanged.
+- Approved S7-only correction: preserve authored union grouping during
+  native lowering. For a + (b + c), realize b, join c, then join a;
+  a + b + c still realizes a, joins b, then c. Two composite operands
+  are realized separately before combining. Union is commutative, so a
+  completed right subtree can serve as native target when the left
+  operand is primitive. Cut and intersection keep their operand order.
+  The native target/history may differ from S6; public API and IR do not
+  change. This correction is not applied retroactively to S0–S6.
 
 ## Temporary limitations and follow-up
 
