@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, ForgeError, Model
+from forge import Box, ForgeError
 from forge.backend.stub import StubBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
@@ -12,7 +12,7 @@ def test_session_and_identity_sequence() -> None:
     backend = StubBackend()
     forge = Forge()
     forge.configure_backend(backend)
-    model = Model(Box(1, 2, 3)).to_ir()
+    model = ModelIR((Box(1, 2, 3).to_ir(),))
     assert backend.trace == ()
     with pytest.raises(ForgeError, match="Open"):
         forge.execute(model)
@@ -46,7 +46,7 @@ def test_rejections_do_not_create_output_or_end_session(tmp_path: Path) -> None:
     backend = StubBackend()
     forge = Forge()
     forge.configure_backend(backend)
-    model = Model(Box(1, 2, 3)).to_ir()
+    model = ModelIR((Box(1, 2, 3).to_ir(),))
     with forge:
         with pytest.raises(ForgeError) as caught:
             forge.execute(ModelIR(()))
@@ -77,7 +77,7 @@ def test_rejections_do_not_create_output_or_end_session(tmp_path: Path) -> None:
 def test_direct_backend_requires_open_session() -> None:
     backend = StubBackend()
     with pytest.raises(ForgeError) as caught:
-        backend.execute(Model(Box(1, 2, 3)).to_ir())
+        backend.execute(ModelIR((Box(1, 2, 3).to_ir(),)))
     assert caught.value.code == "BACKEND_NOT_OPEN"
     backend.open()
     backend.close()

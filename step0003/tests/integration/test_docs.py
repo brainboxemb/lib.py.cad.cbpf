@@ -10,7 +10,6 @@ def test_generated_public_inventory() -> None:
     symbols = {item["symbol"]: item for item in inventory["symbols"]}
     assert set(symbols) == {
         "forge.Box",
-        "forge.Model",
         "forge.ForgeError",
         "forge.ir.BoxIR",
         "forge.ir.ModelIR",

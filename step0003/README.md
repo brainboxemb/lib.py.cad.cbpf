@@ -1,7 +1,16 @@
 # Step 0003 — Select a stub or a real backend
 
-This snapshot retains the public model and the SolidCraft implementation of
-step0002. It adds an in-process test backend, not a geometry engine.
+This snapshot retains the SolidCraft implementation of step0002 and adds
+an in-process test backend, not a geometry engine. Change 0012 corrects the
+public model contract: the script returns a Shape directly.
+
+```python
+from forge import Box
+
+model = Box(60, 40, 10)
+```
+
+Forge loads the Shape into ModelIR. There is no public Model wrapper.
 
 Install independently: `python -m pip install ./step0003`.
 
