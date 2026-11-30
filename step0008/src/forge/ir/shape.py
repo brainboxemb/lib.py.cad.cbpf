@@ -17,18 +17,23 @@ from forge.ir.sphere import SphereIR
 class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
 
-    geometry: BoxIR | CylinderIR | SphereIR | BooleanIR
+    geometry: BoxIR | CylinderIR | SphereIR | BooleanIR | BodyMoveIR
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
-        if not isinstance(self.geometry, (BoxIR, CylinderIR, SphereIR, BooleanIR)):
+        if not isinstance(
+            self.geometry, (BoxIR, CylinderIR, SphereIR, BooleanIR, BodyMoveIR)
+        ):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
         anchor = _anchor(self.anchor)
-        if isinstance(self.geometry, BooleanIR) and anchor is not Anchor.CENTER:
+        if (
+            isinstance(self.geometry, (BooleanIR, BodyMoveIR))
+            and anchor is not Anchor.CENTER
+        ):
             raise ForgeError(
                 "INVALID_ANCHOR", "Composite anchors are deferred.", "model_definition"
             )
@@ -46,13 +51,18 @@ class ShapeIR:
 
     def translated(self, x: float, y: float, z: float) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
+        offset = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        if isinstance(self.geometry, (BooleanIR, BodyMoveIR)):
+            if offset == (0, 0, 0):
+                return self
+            return ShapeIR(BodyMoveIR(self, offset))
         px, py, pz = self.position
         return replace(
             self,
             position=(
-                px + _coordinate(x, "x"),
-                py + _coordinate(y, "y"),
-                pz + _coordinate(z, "z"),
+                px + offset[0],
+                py + offset[1],
+                pz + offset[2],
             ),
         )
 
@@ -60,7 +70,7 @@ class ShapeIR:
         self, x: float, y: float, z: float, anchor: Anchor | str | None = None
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
-        if isinstance(self.geometry, BooleanIR):
+        if isinstance(self.geometry, (BooleanIR, BodyMoveIR)):
             raise ForgeError(
                 "UNSUPPORTED_PLACEMENT",
                 "Absolute placement of composites is deferred.",
@@ -83,7 +93,10 @@ class ShapeIR:
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
-        if isinstance(self.geometry, BooleanIR) or self.anchor is Anchor.CENTER:
+        if (
+            isinstance(self.geometry, (BooleanIR, BodyMoveIR))
+            or self.anchor is Anchor.CENTER
+        ):
             return self.position
         x, y, z = self.position
         dx, dy, dz = _anchor_offset(self.geometry, _anchor(self.anchor))
@@ -128,6 +141,42 @@ class BooleanIR:
             "operation": self.operation,
             "left": self.left.to_dict(),
             "right": self.right.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
+class BodyMoveIR:
+    """An ordered relative translation of a previously constructed body."""
+
+    source: ShapeIR
+    offset: tuple[float, float, float]
+
+    def __post_init__(self) -> None:
+        """Validate one composite source and nonzero finite displacement."""
+        if not isinstance(self.source, ShapeIR) or not isinstance(
+            self.source.geometry, (BooleanIR, BodyMoveIR)
+        ):
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
+            )
+        if not isinstance(self.offset, tuple) or len(self.offset) != 3:
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected XYZ offset.", "model_definition"
+            )
+        x, y, z = self.offset
+        offset = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        if offset == (0, 0, 0):
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected nonzero offset.", "model_definition"
+            )
+        object.__setattr__(self, "offset", offset)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the source history and relative displacement."""
+        return {
+            "type": "body_move",
+            "source": self.source.to_dict(),
+            "offset": list(self.offset),
         }
 
 

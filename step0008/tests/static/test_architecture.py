@@ -139,6 +139,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.combine",
             "forge.backend.solidcraft.commands.cylinder",
             "forge.backend.solidcraft.commands.sphere",
+            "forge.backend.solidcraft.commands.move",
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/command.py": {"abc"},
@@ -151,6 +152,10 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/cylinder.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/commands/move.py": {
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
@@ -209,6 +214,8 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
                 "BoxCommand",
                 "BooleanShape",
                 "BooleanIR",
+                "BodyMoveIR",
+                "MoveCommand",
                 "Cylinder",
                 "CylinderIR",
                 "Sphere",

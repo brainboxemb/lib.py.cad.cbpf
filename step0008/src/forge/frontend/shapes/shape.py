@@ -40,6 +40,9 @@ class Shape:
     def move(self, x: float = 0, y: float = 0, z: float = 0) -> Shape:
         """Return a new Shape at a relative XYZ displacement in mm.
 
+        Primitive moves set initial placement; composite moves preserve
+        an ordered body operation in history.
+
         Args:
             x: Relative displacement along X.
             y: Relative displacement along Y.

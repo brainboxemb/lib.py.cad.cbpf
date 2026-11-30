@@ -6,6 +6,7 @@ from forge.backend.solidcraft.commands import (
     BoxCommand,
     CombineCommand,
     CylinderCommand,
+    MoveCommand,
     SphereCommand,
 )
 from forge.diagnostics import ForgeError
@@ -13,21 +14,24 @@ from forge.geometry import Axis
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.model import ModelIR
-from forge.ir.shape import BooleanIR, ShapeIR
+from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
 from forge.ir.sphere import SphereIR
+
+
+NativeCommand = (
+    BoxCommand | CylinderCommand | SphereCommand | CombineCommand | MoveCommand
+)
 
 
 @dataclass(frozen=True)
 class PlannedCommand:
     """One native command with indices of prior observed body results."""
 
-    command: BoxCommand | CylinderCommand | SphereCommand | CombineCommand
+    command: NativeCommand
     target: int | None = None
     tool: int | None = None
 
-    def bind(
-        self, results: list[str]
-    ) -> BoxCommand | CylinderCommand | SphereCommand | CombineCommand:
+    def bind(self, results: list[str]) -> NativeCommand:
         """Bind native identities without predicting body names."""
         if isinstance(self.command, CombineCommand):
             assert self.target is not None and self.tool is not None
@@ -66,6 +70,10 @@ class SolidCraftTranslator:
     ) -> int:
         position = _position(shape, parent)
         geometry = shape.geometry
+        if isinstance(geometry, BodyMoveIR):
+            source = self._realize(geometry.source, position, commands)
+            commands.append(PlannedCommand(MoveCommand(geometry.offset, None), source))
+            return len(commands) - 1
         if not isinstance(geometry, BooleanIR):
             name = (
                 "Box"
@@ -82,7 +90,7 @@ class SolidCraftTranslator:
         # This preserves the authored grouping without a temporary primitive body.
         if (
             geometry.operation == "join"
-            and not isinstance(geometry.left.geometry, BooleanIR)
+            and not isinstance(geometry.left.geometry, (BooleanIR, BodyMoveIR))
             and isinstance(geometry.right.geometry, BooleanIR)
         ):
             right = self._realize(geometry.right, position, commands)
@@ -100,7 +108,7 @@ class SolidCraftTranslator:
     ) -> int:
         position = _position(shape, parent)
         geometry = shape.geometry
-        if not isinstance(geometry, BooleanIR):
+        if not isinstance(geometry, (BooleanIR, BodyMoveIR)):
             commands.append(
                 PlannedCommand(_primitive(geometry, position, operation, None), target)
             )
