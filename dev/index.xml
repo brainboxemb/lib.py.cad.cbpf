@@ -156,6 +156,17 @@ centered on the origin in X, Y and Z. BoxIR dimensions retain the same
 schema; the SolidCraft translator maps the centered definition to its
 corner-based command. Explicit anchor selection is deferred until a
 concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;s5-shape-composition-approved-direction&#34;&gt;S5 Shape composition (approved direction)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-shape-composition-approved-direction&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;design/shape-ir-backend.md&#34;&gt;three end-to-end use cases&lt;/a&gt; and
+&lt;a href=&#34;changes/0016-shape-composition.md&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
+will use common immutable ShapeIR with geometry and position, with
+Boolean payloads retaining the operand tree. The S4 section above
+records the earlier snapshot, not the S5 architecture.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;s5-connector-substitution-change-0018&#34;&gt;S5 connector substitution (change 0018)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-connector-substitution-change-0018&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#s5-connector-substitution-change-0018&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The SolidCraft backend and its protocol session run unchanged in both
+native and scripted tests. Only the line-oriented Connector is injected.
+See &lt;a href=&#34;changes/0018-connector-substitution.md&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
+StubBackend is historical, not the current testing architecture.&lt;/p&gt;
 
       </description>
     </item>
@@ -171,7 +182,7 @@ concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0004&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;1922e30734a73c1f0c7b618acbb271ba3759adc2&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -292,7 +303,7 @@ concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0001&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;1922e30734a73c1f0c7b618acbb271ba3759adc2&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -343,7 +354,7 @@ concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0002&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;1922e30734a73c1f0c7b618acbb271ba3759adc2&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -394,7 +405,7 @@ concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0003&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;1922e30734a73c1f0c7b618acbb271ba3759adc2&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -445,7 +456,7 @@ concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0004&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;1922e30734a73c1f0c7b618acbb271ba3759adc2&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives&#34;&gt;Primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -664,6 +675,20 @@ execution in S5. Change 0014 explicitly corrects the Box origin in S1–S4
 to the production CENTER default. The native adapter owns conversion to
 corner coordinates; the IR schema is unchanged. Anchor selection remains
 deferred.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;change-0016&#34;&gt;Change 0016&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;change-0016&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#change-0016&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S5 replaces the parallel frontend/IR hierarchy with common ShapeIR
+composition. REQ-001/002/003/006/008/010/011/024 receive end-to-end
+proof. REQ-009/014/016 remain deferred; no implicit public components
+or history features. S1–S4 stay frozen.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;change-0017&#34;&gt;Change 0017&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;change-0017&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#change-0017&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Documentation-only refinement of REQ-005/018/021/025. Usage and summary
+improve discovery; full expected IR stays in independent fixtures.
+No runtime or modeling contract change.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;change-0018&#34;&gt;Change 0018&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;change-0018&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#change-0018&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;REQ-027 now exercises actual backend lowering, identity binding and
+JSON-RPC response handling with a substituted connector. REQ-015 still
+requires a second real backend. Native geometry and simulated evidence
+remain distinct. No change to public modeling or earlier snapshots.&lt;/p&gt;
 
       </description>
     </item>
@@ -1643,9 +1668,9 @@ Promote dev to main only at an explicitly reviewed meaningful boundary.&lt;/p&gt
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;REQ-027&lt;/td&gt;
-					&lt;td&gt;Selectable test backend&lt;/td&gt;
-					&lt;td&gt;S3&lt;/td&gt;
-					&lt;td&gt;Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly.&lt;/td&gt;
+					&lt;td&gt;Selectable test connector&lt;/td&gt;
+					&lt;td&gt;S3/S5&lt;/td&gt;
+					&lt;td&gt;Historical S3 uses StubBackend. S5 substitutes only the final connector while executing real backend translation and protocol/result handling; simulated evidence is labeled.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;REQ-028&lt;/td&gt;
@@ -1662,7 +1687,7 @@ Promote dev to main only at an explicitly reviewed meaningful boundary.&lt;/p&gt
 &lt;li&gt;S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.&lt;/li&gt;
 &lt;li&gt;S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract in S1–S4 to return a Shape directly, without a public Model wrapper.&lt;/li&gt;
 &lt;li&gt;S4 / step0004: Boolean Join (+ and |) and relative move, frontend and typed IR.&lt;/li&gt;
-&lt;li&gt;S5 / step0005: execute relative move and Join on the stub and SolidCraft backends.&lt;/li&gt;
+&lt;li&gt;S5 / step0005: execute relative move and Join through SolidCraftBackend with both native and scripted connectors.&lt;/li&gt;
 &lt;li&gt;S6 / step0006: Boolean Cut (-) and Intersect (&amp;amp;) end to end.&lt;/li&gt;
 &lt;li&gt;Later: order independent objects, transforms, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.&lt;/li&gt;
 &lt;/ul&gt;
