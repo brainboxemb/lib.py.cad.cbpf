@@ -1,6 +1,6 @@
-# Step 0001 — One box without a backend
+# Step 0001 — Load one box model without a backend
 
-Run the actual [example](examples/single_box.py):
+The user owns [model.py](examples/model.py):
 
 ```python
 from forge import Box
@@ -8,23 +8,49 @@ from forge import Box
 model = Box(60, 40, 10)
 ```
 
-Install only the library with Python 3.12: `python -m pip install ./step0001/cadlib`.
-Then run `python step0001/examples/single_box.py`. The script intentionally
-has no external side effects. Inspect `model.to_ir()` for the immutable intent.
+From the repository root in an isolated Python 3.12 environment:
+
+```sh
+python -m pip install ./step0001/cadlib ./step0001/engine
+python -m forge_engine step0001/examples/model.py
+```
+
+The engine reads and executes the trusted Python file and prints its IR:
+
+```json
+{"type": "box", "length": 60.0, "width": 40.0, "height": 10.0}
+```
+
+Programmatic usage: `from forge_engine import load_model`, then
+`load_model(path)` returns a typed BoxIR. The file must define `model` as a
+Box. Missing or unsupported results fail explicitly. This executes arbitrary
+Python from the specified trusted file; it is not a security sandbox.
 
 ## Architecture
 
 ```text
-forge/__init__.py  -> frontend.py (Box) -> ir.py (BoxIR)
+forge_engine CLI
+    |
+    v
+loader.load_model(path) --> executes user model.py
+                                 |
+                                 v
+                         forge frontend (Box)
+                                 |
+                                 v
+                              BoxIR
+                                 |
+                                 v
+                       engine returns typed IR
 ```
 
-Three library modules, two classes. Box holds one BoxIR; the latter owns
-validation. No base class, engine, backend, global context or runtime.
-Dimensions are mm along XYZ, centered in XY and based at Z=0. This is a
-semantic contract, not verified CAD geometry in this step.
+The library remains independently installable; only the engine depends on it.
+Box holds one immutable BoxIR, which owns validation. Dimensions are mm along
+XYZ, centered in XY and based at Z=0. No geometry is executed, no backend
+is installed and no orchestrator is needed yet.
 
 The root runner performs static, unit, integration and documentation gates.
 See [step0000](../step0000/README.md). Generated evidence is in
-build/step0001/; inspect the IR, API reference, concepts, JUnit and coverage.
-The public API extraction is static; concept grouping is owned by
-api-concepts.yml. See [change 0002](../docs/changes/0002-step0001-single-box.md).
+build/step0001/; inspect the actual engine IR, API reference, concepts, JUnit
+and coverage. The modeling API extraction is static; concept grouping is owned
+by api-concepts.yml. See [change 0002](../docs/changes/0002-step0001-single-box.md).
