@@ -10,6 +10,7 @@ import yaml
 
 def generate(step: Path, output: Path) -> None:
     """Extract explicit public symbols and link their concepts and examples."""
+    output.mkdir(parents=True, exist_ok=True)
     source = step / "src"
     package: Any = griffe.load(
         "forge",
@@ -83,7 +84,9 @@ def generate(step: Path, output: Path) -> None:
                 if (
                     verified.get("result") == "passed"
                     and trace.get("status") == "passed"
-                    and verified.get("execution_id") == trace.get("execution_id")
+                    and isinstance(trace.get("execution_id"), str)
+                    and bool(trace["execution_id"])
+                    and verified.get("execution_id") == trace["execution_id"]
                 ):
                     entry["backend_execution"] = "observed"
         inventory.append(entry)
@@ -123,7 +126,6 @@ def generate(step: Path, output: Path) -> None:
                     "",
                 ]
             )
-    output.mkdir(parents=True, exist_ok=True)
     (output / "api.json").write_text(
         json.dumps({"schema": 1, "step": step.name, "symbols": inventory}, indent=2)
         + "\n",

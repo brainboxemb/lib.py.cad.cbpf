@@ -30,3 +30,16 @@ The trusted publisher must exist on the default branch. This narrowly
 scoped infrastructure PR targets main without promoting S2 library
 source. Synchronize infrastructure back to dev afterwards. Use local
 contract tests and actual Actions/Pages proof before marking complete.
+
+## Live qualification and closeout correction
+
+PR #18 qualified and merged infrastructure to main. PR #20 claimed build/pr
+and successfully published run 46395726720, tested merge revision
+8c47c067bba402cd1872f97bfb225e56a64f6b68. The generated PR page contains the
+owner, success status, both steps, real preview and session transcript.
+Review found a documentation discrepancy: relative evidence paths were
+checked before the docs directory existed. Create the directory first
+and require a nonempty matching execution identity. Add regression tests
+for successful, mismatched and failed evidence. Strengthen S2's docs
+check to require observed when matching successful evidence exists.
+This corrects evidence generation, not frozen S2 CAD behavior.
