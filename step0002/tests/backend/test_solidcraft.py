@@ -61,10 +61,16 @@ def test_real_solidcraft_box() -> None:
         execution.update(
             translated_commands=[item.to_dict() for item in backend.last_commands],
             command_types=[type(item).__name__ for item in backend.last_commands],
-            trace=backend.trace,
+            session_evidence="session.json",
         )
         (output / "execution.json").write_text(
             json.dumps(execution, indent=2), encoding="utf-8"
+        )
+        (output / "session.json").write_text(
+            json.dumps(backend.trace, indent=2), encoding="utf-8"
+        )
+        (output / "session.md").write_text(
+            _session_markdown(backend.trace), encoding="utf-8"
         )
         (output / "solidcraft.stderr.log").write_text(backend.stderr, encoding="utf-8")
     body = bodies[0]
@@ -95,12 +101,43 @@ def test_real_solidcraft_box() -> None:
     )
     execution = json.loads((output / "execution.json").read_text(encoding="utf-8"))
     assert execution["command_types"] == ["BoxCommand"]
+    trace = json.loads((output / "session.json").read_text(encoding="utf-8"))
     sent = [
         item["request"]["params"]["arguments"]
-        for item in execution["trace"]
+        for item in trace
         if item.get("request", {}).get("params", {}).get("name") == "execute"
     ]
     assert sent == execution["translated_commands"]
+    requests = [item["request"] for item in trace if "request" in item]
+    responses = [item["response"] for item in trace if "response" in item]
+    assert [item["id"] for item in requests if "id" in item] == [
+        item["id"] for item in responses
+    ]
+    assert [
+        item["params"]["name"] for item in requests if item["method"] == "tools/call"
+    ] == ["execute", "measure", "save", "screenshot"]
     assert all(checks.values()), verification
     assert design.stat().st_size > 0
     assert preview.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def _session_markdown(trace: tuple[dict, ...]) -> str:
+    lines = ["# SolidCraft session", "", "Complete payloads: session.json.", ""]
+    for index, item in enumerate(trace, 1):
+        direction, payload = next(iter(item.items()))
+        # Keep the original reply in session.json; avoid repeating image data.
+        readable = json.loads(json.dumps(payload))
+        for content in readable.get("result", {}).get("content", []):
+            if content.get("type") == "image" and "data" in content:
+                content["data"] = "<base64 image; see session.json>"
+        lines.extend(
+            [
+                f"## {index}. {direction.title()} (ID {payload.get('id', '—')})",
+                "",
+                "```json",
+                json.dumps(readable, indent=2),
+                "```",
+                "",
+            ]
+        )
+    return "\n".join(lines)

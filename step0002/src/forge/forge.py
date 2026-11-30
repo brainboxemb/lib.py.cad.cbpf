@@ -125,9 +125,7 @@ class Forge:
         try:
             Path(path).write_bytes(png)
         except OSError as error:
-            raise ForgeError(
-                "OUTPUT_WRITE_ERROR", str(error), "screenshot"
-            ) from error
+            raise ForgeError("OUTPUT_WRITE_ERROR", str(error), "screenshot") from error
 
     def _require_backend(self) -> Backend:
         if self._backend is None:

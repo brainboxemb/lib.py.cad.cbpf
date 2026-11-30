@@ -72,7 +72,6 @@ class SolidCraftSession:
             self.close()
             raise
 
-
     def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         """Call a native tool and reject tool-level failures."""
         result = self._request("tools/call", {"name": name, "arguments": arguments})

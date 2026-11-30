@@ -55,3 +55,13 @@ CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
 [-30,-20,0] to [30,20,10]. Step0002 translates exactly one BoxIR per
 execution. No change to step0001.
+
+## Session evidence
+
+The real backend test writes session.json (ordered native JSON-RPC requests
+and replies), session.md (readable transcript, image data abbreviated),
+execution.json (command types, payloads and correlation ID), and the native
+stderr log. It preserves collected communication on ordinary test failure.
+The library retains the trace in memory; no implicit evidence files are
+written by execute. The test verifies request/reply IDs and that only the
+explicitly requested operations were sent.

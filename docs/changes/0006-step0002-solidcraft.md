@@ -217,3 +217,15 @@ No artifact paths are required in ExecutionResult. A failed screenshot
 cannot change an already returned execution result. Preserve the typed
 Box/BoxIR/BoxCommand chain. No additional orchestrator or configuration
 framework for this slice.
+
+## S2 closeout evidence
+
+The qualification client persists session.json as the complete parsed
+request/reply transcript and session.md as the readable representation
+(image payload abbreviated only in Markdown). execution.json references
+session.json and records command types and the execution correlation ID.
+Assert matching request/reply IDs and explicit operation order in the
+real runtime test. Correct the three Ruff formatting failures from run
+46389945876. Shared PR evidence publication is tracked in #16; the
+maintainer-selected next phase is selectable StubBackend (#17), replacing
+the previous S3 ordering. No S3 implementation in this change.

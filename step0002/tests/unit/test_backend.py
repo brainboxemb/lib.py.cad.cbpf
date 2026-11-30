@@ -47,7 +47,9 @@ class RecordingSession:
             value = {}
         elif name == "screenshot":
             if self.fail_screenshot:
-                raise ForgeError("BACKEND_COMMAND_FAILED", "preview failed", "screenshot")
+                raise ForgeError(
+                    "BACKEND_COMMAND_FAILED", "preview failed", "screenshot"
+                )
             return {
                 "content": [
                     {"type": "image", "mimeType": "image/png", "data": "iVBORw0KGgo="}
