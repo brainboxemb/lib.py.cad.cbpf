@@ -3,7 +3,7 @@ import math
 import pytest
 
 from forge import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
-from forge.backend.solidcraft.translation import SolidCraftTranslator
+from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import AttachmentIR
 
 
@@ -49,7 +49,7 @@ def test_attachment_axis_and_native_binding() -> None:
     box = Box(60, 40, 10)
     cyl = Cylinder(d=8, h=20)
     mounted = cyl.attach(box.right, cyl.bottom)
-    plan = SolidCraftTranslator().translate_shape((box + mounted).to_ir())
+    plan = ShapeTranslator().translate_shape((box + mounted).to_ir())
     assert len(plan) == 2
     assert plan[1].target == 0
     assert plan[1].bind(["Observed"]).to_dict() == {

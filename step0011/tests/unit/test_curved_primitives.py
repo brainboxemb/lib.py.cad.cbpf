@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError
 import pytest
 
 from forge import Axis, Cylinder, ForgeError, Sphere, Vector
-from forge.backend.solidcraft.translation import SolidCraftTranslator
+from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import CylinderIR, ShapeIR, SphereIR
 
 
@@ -65,7 +65,7 @@ def test_invalid_primitive_dimensions(bad) -> None:
 
 def test_diagonal_cylinder_center_and_direction() -> None:
     shape = Cylinder(d=10, h=20, axis=Vector(1, 1, 0)).move(x=4, z=2)
-    command = SolidCraftTranslator().translate_shape(shape.to_ir())[0].command
+    command = ShapeTranslator().translate_shape(shape.to_ir())[0].command
     params = command.to_dict()["params"]
     assert params["base"] == pytest.approx(
         (4 - 10 / math.sqrt(2), -10 / math.sqrt(2), 2)

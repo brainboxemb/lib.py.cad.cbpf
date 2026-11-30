@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-from forge.backend.solidcraft.commands import Command, CombineCommand, MoveCommand
+from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import CylinderTranslator
 from forge.backend.solidcraft.translators.primitives3d.primitive import PrimitiveTranslator
@@ -48,7 +48,7 @@ class ShapeTranslator:
         self._translators = {item.geometry_type: item for item in translators}
 
     def translate(self, model: ModelIR) -> list[PlannedCommand]:
-        """Translate exactly one geometry root."""
+        """Plan the single solid root; reject sketches and multiple roots."""
         if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
@@ -117,11 +117,11 @@ class ShapeTranslator:
         position = _position(shape, parent)
         geometry = shape.geometry
         if not isinstance(geometry, (BooleanIR, BodyMoveIR)):
+            primitive = shape.primitive_geometry()
+            translator = self._primitive_translator(primitive)
             commands.append(
                 PlannedCommand(
-                    self._primitive_translator(shape.primitive_geometry()).translate(
-                        shape.primitive_geometry(), position, operation, None
-                    ),
+                    translator.translate(primitive, position, operation, None),
                     target,
                 )
             )
@@ -129,7 +129,6 @@ class ShapeTranslator:
             tool = self._realize(shape, parent, commands)
             commands.append(PlannedCommand(CombineCommand(operation), target, tool))
         return len(commands) - 1
-
 
     def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:
         """Select a registered translator or fail before executing commands."""

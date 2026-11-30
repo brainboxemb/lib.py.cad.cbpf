@@ -151,7 +151,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.session",
             "forge.backend.solidcraft.connector",
             "forge.diagnostics",
-            "forge.backend.solidcraft.translation",
+            "forge.backend.solidcraft.translators",
             "forge.ir.model",
         },
         "backend/solidcraft/commands/__init__.py": {
@@ -162,8 +162,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.move",
             "forge.backend.solidcraft.commands.command",
         },
-        "backend/solidcraft/commands/command.py": {"abc"},
-        "backend/solidcraft/commands/sketch.py": {"dataclasses", "forge.backend.solidcraft.commands.command"},
+        "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
+        "backend/solidcraft/commands/sketch.py": {"dataclasses", "typing", "forge.backend.solidcraft.commands.command"},
         "backend/solidcraft/commands/box.py": {
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
@@ -184,18 +184,49 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
-        "backend/solidcraft/translation.py": {
-            "forge.geometry",
-            "dataclasses",
-            "forge.backend.solidcraft.commands",
+        "backend/solidcraft/translators/__init__.py": {
+            "forge.backend.solidcraft.translators.shape",
+            "forge.backend.solidcraft.translators.sketch",
+        },
+        "backend/solidcraft/translators/shape.py": {
+            "dataclasses", "typing", "forge.backend.solidcraft.commands",
+            "forge.backend.solidcraft.translators.primitives3d.box",
+            "forge.backend.solidcraft.translators.primitives3d.cylinder",
+            "forge.backend.solidcraft.translators.primitives3d.primitive",
+            "forge.backend.solidcraft.translators.primitives3d.sphere",
+            "forge.diagnostics", "forge.ir.model", "forge.ir.shape",
+        },
+        "backend/solidcraft/translators/sketch.py": {
+            "typing", "forge.backend.solidcraft.commands",
             "forge.backend.solidcraft.commands.sketch",
-            "forge.ir.sketch",
-            "forge.ir.shape",
-            "forge.diagnostics",
-            "forge.ir.box",
-            "forge.ir.cylinder",
-            "forge.ir.sphere",
-            "forge.ir.model",
+            "forge.backend.solidcraft.translators.primitives2d.circle",
+            "forge.backend.solidcraft.translators.primitives2d.primitive",
+            "forge.backend.solidcraft.translators.primitives2d.rectangle",
+            "forge.diagnostics", "forge.ir.sketch",
+        },
+        "backend/solidcraft/translators/primitives3d/__init__.py": set(),
+        "backend/solidcraft/translators/primitives2d/__init__.py": set(),
+        "backend/solidcraft/translators/primitives3d/primitive.py": {
+            "abc", "typing", "forge.backend.solidcraft.commands.command", "forge.geometry.frame",
+        },
+        "backend/solidcraft/translators/primitives2d/primitive.py": {
+            "abc", "typing", "forge.backend.solidcraft.commands.sketch",
+        },
+        **{
+            f"backend/solidcraft/translators/primitives3d/{name}.py": {
+                f"forge.backend.solidcraft.commands.{name}",
+                "forge.backend.solidcraft.translators.primitives3d.primitive",
+                "forge.geometry.frame", "forge.geometry", f"forge.ir.{name}",
+            }
+            for name in ("box", "cylinder", "sphere")
+        },
+        **{
+            f"backend/solidcraft/translators/primitives2d/{name}.py": {
+                "forge.backend.solidcraft.commands.sketch",
+                "forge.backend.solidcraft.translators.primitives2d.primitive",
+                "forge.ir.sketch",
+            }
+            for name in ("rectangle", "circle")
         },
     }
     assert {str(p.relative_to(SOURCE)) for p in SOURCE.rglob("*.py")} == set(allowed)

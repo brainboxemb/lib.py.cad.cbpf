@@ -20,6 +20,16 @@ Base S10 dev 03dae5f5; permanent run 46505816904 passed.
   and a fresh session reopen. No body-volume proxy for sketch geometry.
   Native qualification pending.
 
+## Translator refinement
+
+ShapeTranslator owns Boolean traversal and body result dependencies;
+SketchTranslator owns ordered create/entity/finish commands. Each
+primitive has one typed specialized translator selected by an explicit
+instance-local map. Command.bind owns native body binding, sketch entity
+commands own expected curve counts. The backend chooses the execution
+path without a pass-through root translator. No global registry,
+frontend/backend dependency or public API change.
+
 ## Carried limitations
 
 | ID | Limitation | Trigger |
