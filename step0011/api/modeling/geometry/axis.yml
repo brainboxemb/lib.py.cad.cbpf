@@ -1,0 +1,10 @@
+id: geometry.axis
+symbol: forge.Axis
+group: Geometric values
+value_type: enum
+usage:
+  - description: Orient a cylinder along X.
+    code: |
+      from forge import Axis, Cylinder
+
+      model = Cylinder(d=10, h=20, axis=Axis.X)
