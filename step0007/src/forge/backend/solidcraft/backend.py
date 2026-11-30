@@ -1,0 +1,234 @@
+"""Native SolidCraft implementation of independent CAD operations."""
+
+import base64
+import json
+import math
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+from forge.backend import Backend, BodyMeasurement, ExecutionResult
+from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
+from forge.backend.solidcraft.session import SolidCraftSession
+from forge.backend.solidcraft.translation import SolidCraftTranslator
+from forge.diagnostics import ForgeError
+from forge.ir.model import ModelIR
+
+
+class SolidCraftBackend(Backend):
+    """Own a persistent native session and its supported operations."""
+
+    def __init__(
+        self,
+        command: tuple[str, ...] = ("solidcraft-cli",),
+        *,
+        workspace: Path | None = None,
+        connector: Connector | None = None,
+    ) -> None:
+        """Configure the executable and native filesystem permission boundary."""
+        self._connector = (
+            connector
+            if connector is not None
+            else SolidCraftConnector(command, (workspace or Path.cwd()).resolve())
+        )
+        self._translator = SolidCraftTranslator()
+        self._session: SolidCraftSession | None = None
+        self._active = False
+        self._last_commands: tuple[Command, ...] = ()
+
+    @property
+    def trace(self) -> tuple[dict[str, Any], ...]:
+        """Return the native request/response history, also after close."""
+        return tuple(self._session.trace) if self._session else ()
+
+    @property
+    def stderr(self) -> str:
+        """Return the captured native process diagnostics after close."""
+        return self._session.stderr if self._session else ""
+
+    @property
+    def last_commands(self) -> tuple[Command, ...]:
+        """Return the typed commands translated for the last execution."""
+        return self._last_commands
+
+    def open(self) -> None:
+        """Start a new native design session if not already active."""
+        if not self._active:
+            self._session = SolidCraftSession(self._connector)
+            self._last_commands = ()
+            self._session.open()
+            self._active = True
+
+    def close(self) -> None:
+        """Release the session without saving or changing the design."""
+        if self._active and self._session is not None:
+            try:
+                self._session.close()
+            finally:
+                self._active = False
+
+    def execute(self, model: ModelIR) -> ExecutionResult:
+        """Translate and execute geometry; return actual native identities."""
+        session = self._require_session()
+        execution_id = str(uuid4())
+        self._last_commands = ()
+        try:
+            plan = self._translator.translate(model)
+            results: list[str] = []
+            live: set[str] = set()
+            for step in plan:
+                command = step.bind(results)
+                target = results[step.target] if step.target is not None else None
+                tool = results[step.tool] if step.tool is not None else None
+                self._last_commands += (command,)
+                response = self._payload(session.call("execute", command.to_dict()))
+                identity = self._result_body(response, target, tool)
+                if target is None and identity in live:
+                    raise self._invalid("New body reused a live identity.")
+                if tool is not None:
+                    live.remove(tool)
+                live.add(identity)
+                if not live.issubset(response["bodies"]):
+                    raise self._invalid("A live result body disappeared.")
+                results.append(identity)
+            if not results or live != {results[-1]}:
+                raise self._invalid("Expected exactly one surviving model result.")
+            return ExecutionResult(
+                execution_id, "solidcraft", (results[-1],), self._connector.simulated
+            )
+        except ForgeError as error:
+            error.details["execution_id"] = execution_id
+            raise
+
+    def measure(self) -> tuple[BodyMeasurement, ...]:
+        """Query actual geometry without altering the active design."""
+        value = self._payload(
+            self._require_session().call("measure", {"summary": True})
+        )
+        bodies = value.get("bodies")
+        if not isinstance(bodies, list) or value.get("body_count") != len(bodies):
+            raise self._invalid("Invalid measured body list.")
+        try:
+            return tuple(self._measurement(body) for body in bodies)
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise self._invalid(str(error)) from error
+
+    def save(self, path: Path) -> None:
+        """Save the native design only when explicitly requested."""
+        self._require_session().call(
+            "save", {"path": str(path.resolve()), "overwrite": True}
+        )
+
+    def screenshot(
+        self, *, view: str, width: int, height: int, grid: bool, axes: bool
+    ) -> bytes:
+        """Request a PNG using the supplied options; do not write files."""
+        picture = self._require_session().call(
+            "screenshot",
+            {
+                "view": view,
+                "width": width,
+                "height": height,
+                "grid": grid,
+                "axes": axes,
+            },
+        )
+        try:
+            images = [
+                item["data"]
+                for item in picture.get("content", [])
+                if item.get("type") == "image" and item.get("mimeType") == "image/png"
+            ]
+            if len(images) != 1:
+                raise self._invalid("Expected one PNG preview.")
+            png = base64.b64decode(images[0], validate=True)
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise self._invalid(str(error)) from error
+        if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise self._invalid("Invalid PNG response.")
+        return png
+
+    @staticmethod
+    def _result_body(
+        response: dict[str, Any], target: str | None, tool: str | None
+    ) -> str:
+        created = response.get("created_bodies")
+        changed = response.get("changed_bodies")
+        removed = response.get("removed_bodies")
+        bodies = response.get("bodies")
+        if (
+            not isinstance(created, list)
+            or not isinstance(changed, list)
+            or not isinstance(removed, list)
+            or not isinstance(bodies, list)
+            or not all(
+                isinstance(name, str) and name
+                for names in (created, changed, removed, bodies)
+                for name in names
+            )
+        ):
+            raise SolidCraftBackend._invalid("Missing body identity lists.")
+        if target is None:
+            if len(created) != 1 or changed or removed or created[0] not in bodies:
+                raise SolidCraftBackend._invalid("Expected exactly one new body.")
+            return created[0]
+        if (
+            created
+            or changed not in ([], [target])
+            or removed != ([tool] if tool is not None else [])
+            or target not in bodies
+            or (tool is not None and tool in bodies)
+        ):
+            raise SolidCraftBackend._invalid(
+                "Boolean did not preserve the target and consume only its tool."
+            )
+        return target
+
+    def _require_session(self) -> SolidCraftSession:
+        if not self._active or self._session is None:
+            raise ForgeError(
+                "BACKEND_NOT_OPEN", "Open the backend first.", "backend_execution"
+            )
+        return self._session
+
+    @staticmethod
+    def _payload(result: dict[str, Any]) -> dict[str, Any]:
+        try:
+            for item in result.get("content", []):
+                if item.get("type") == "text":
+                    value = json.loads(item["text"])
+                    if isinstance(value, dict):
+                        return value
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise SolidCraftBackend._invalid(str(error)) from error
+        raise SolidCraftBackend._invalid("Missing JSON tool result.")
+
+    @staticmethod
+    def _measurement(body: dict[str, Any]) -> BodyMeasurement:
+        name = body["name"]
+        closed = body["closed"]
+        volume = float(body["volume_mm3"])
+        minimum = tuple(float(v) for v in body["bbox"]["min"])
+        maximum = tuple(float(v) for v in body["bbox"]["max"])
+        if (
+            not isinstance(name, str)
+            or not isinstance(closed, bool)
+            or len(minimum) != 3
+            or len(maximum) != 3
+            or not math.isfinite(volume)
+            or volume < 0
+            or not all(math.isfinite(v) for v in (*minimum, *maximum))
+        ):
+            raise SolidCraftBackend._invalid("Invalid geometry measurement.")
+        return BodyMeasurement(
+            name,
+            closed,
+            volume,
+            (minimum[0], minimum[1], minimum[2]),
+            (maximum[0], maximum[1], maximum[2]),
+        )
+
+    @staticmethod
+    def _invalid(message: str) -> ForgeError:
+        return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")

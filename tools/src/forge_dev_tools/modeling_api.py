@@ -112,7 +112,10 @@ def validate_bindings(
     # Geometry exports are the constructors; diagnostics are not modeling.
     constructors = set(config["constructors"])
     exported = {f"forge.{name}" for name in package.exports or []}
-    if constructors != exported - {"forge.ForgeError"}:
+    auxiliary = set(config.get("auxiliary_types", []))
+    if constructors & auxiliary or constructors | auxiliary != exported - {
+        "forge.ForgeError"
+    }:
         raise ValueError("Unbound public modeling export")
     expected.update(f"{name}.__init__" for name in constructors)
     for name in constructors:
@@ -162,7 +165,7 @@ def validate_bindings(
                     or (param.default is None) != ("default" not in spec)
                     or (
                         "default" in spec
-                        and ast.literal_eval(str(param.default)) != spec["default"]
+                        and not _default_matches(str(param.default), spec)
                     )
                 ):
                     raise ValueError(
@@ -259,15 +262,35 @@ def _case_evidence(output: Path, case: str) -> dict[str, Any]:
     }
 
 
+def _default_matches(actual: str, spec: dict[str, Any]) -> bool:
+    if spec.get("default_kind") == "symbol":
+        expected = spec["default"]
+        if not isinstance(expected, str) or not all(
+            part.isidentifier() for part in expected.split(".")
+        ):
+            raise ValueError("Invalid symbolic default")
+        return actual == expected
+    return ast.literal_eval(actual) == spec["default"]
+
+
 def _syntax(op: dict[str, Any]) -> str:
     names = [p["name"] for p in op["parameters"]]
     if op["form"] == "binary":
         return "\n".join(
             f"{names[0]} {operator} {names[1]}" for operator in op["operators"]
         )
-    params = [
-        p["name"] + (f"={p['default']!r}" if "default" in p else "")
-        for p in op["parameters"]
-    ]
+    params = []
+    keyword_only = False
+    for p in op["parameters"]:
+        if p.get("kind") == "keyword-only" and not keyword_only:
+            params.append("*")
+            keyword_only = True
+        default = ""
+        if "default" in p:
+            value = p["default"]
+            default = (
+                f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
+            )
+        params.append(p["name"] + default)
     prefix = "shape." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"
