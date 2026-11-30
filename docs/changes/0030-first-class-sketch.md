@@ -119,3 +119,20 @@ queries remain deferred until a concrete authored-reference gap.
 REQ-001/002/003/005/006/008/014/018/021/022/024/025/026/027: separate
 sketch intent, native history and independently verified discovery.
 REQ-012/013/016 remain deferred. Carry #44 forward.
+
+## Approved refinement — OO translators (2026-11-30)
+
+Before accepting S11, split the growing SolidCraft translation module.
+The maintainer approved separate Shape/Sketch translators, specialized
+2D/3D primitive translator objects, and ordinary lists of Command objects
+for Sketch. Each primitive translator declares its IR type and implements
+one typed translation. Explicit instance-local mappings select them;
+no global plugin registry or generic mapping language. The Shape translator
+retains the ordered Boolean/body-move algorithm and observed-result index
+plan. Native Command owns binding of its own body inputs; no central
+union of all concrete Command classes. Sketch entity commands own expected
+curve cardinality. The backend still selects the root execution path and
+validates native results; avoid a forwarding-only root translator class.
+No API, IR, command ordering or wire fixture change. Preserve S1–S10.
+Add unit proofs of specialized dispatch and list ordering, fail closed for
+unsupported types, and document input/output/ownership of each translator.
