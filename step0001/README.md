@@ -3,9 +3,9 @@
 The user owns [model.py](examples/model.py).
 
 ```python
-from forge import Box, Model
+from forge import Box
 
-model = Model(Box(60, 40, 10))
+model = Box(60, 40, 10)
 ```
 
 From the repository root in an isolated Python 3.12 environment:
@@ -32,15 +32,16 @@ ir = Forge().load_model(Path("step0001/examples/model.py"))
 
 ## Architecture
 
-Forge loads a Model and returns ModelIR. Neither engine nor CLI knows
-concrete shape types. Model converts its Shape objects polymorphically to
-ShapeIR; Box and BoxIR own their specific behavior. The IR root delegates
+Forge loads a Shape directly and returns ModelIR. Neither engine nor CLI
+knows concrete shape types. Shape converts polymorphically to ShapeIR;
+Box and BoxIR own their specific behavior. The IR root delegates
 inspection serialization to its children. The frontend and IR do not import
 the engine or backend. Structured ForgeError diagnostics are shared by the
 engine, CLI and future MCP consumers; source locations are included when known.
 
 The step has one package and no backend dependencies. Geometry is model
-intent, not actual CAD geometry. Multi-object qualification remains step0003.
+intent, not actual CAD geometry. Independent-object qualification is deferred. Change 0012 corrects the
+unnecessary public wrapper in this snapshot.
 
 See [step0000](../step0000/README.md) for qualification and
 [change 0003](../docs/changes/0003-generic-model-and-diagnostics.md) for the
