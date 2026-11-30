@@ -1,0 +1,35 @@
+# Testing, CI and evidence design
+
+Status: accepted direction. Select concrete tools/configuration during S0/S1, after review.
+
+| Layer | Scope | Runtime |
+| --- | --- | --- |
+| L0 static | Ruff lint/format, type check (Mypy candidate), public-first and import boundaries via small targeted AST checks if needed | None |
+| L1 unit | Public and internal logic, IR validation, deterministic representations | None |
+| L2 integration | Real user Python scripts in a clean step environment; verify IR and generated API docs | None |
+| L3 backend contract | Adapter calls and engine results/errors with a controlled fake transport where appropriate | None |
+| L4 runtime | Real CAD engine execution, inspect dimensions/volume/body count | Separate setup |
+
+Pytest and coverage are proposed. Do not duplicate every assertion at all layers. Evidence comes from relevant tests rather than separate unverified examples. Keep assertions independent of generated actual values. Avoid expensive runtime startup per test; batch compatible cases.
+
+~~~text
+build/step0002/
+  manifest.json
+  tests/ (JUnit XML, coverage)
+  examples/single_box/
+    ir.json
+    execution.json
+    verification.json
+    preview.png (if available)
+  docs/ (API JSON and Markdown)
+~~~
+
+The manifest records step, source commit, selected layers, status, tool/runtime versions and artifact paths. Runtime output is conditional; skipped/not configured is not success. No backend installation in S1.
+
+## CI and setup
+
+One centrally owned workflow/entrypoint dispatches selected steps and layers. Reuse template.cad.library and tool.cad.ci where suitable; prove generic changes in their owning template before adoption. Establish minimal local and remote S1 gates before adding selection machinery. A branch-local build override is a proposed validated selection of steps/layers, not a second runner. PR checks use focused selection, cannot publish permanent evidence, and must not silently bypass required gates. Permanent lanes use appropriate qualification, preserving artifacts for unaffected frozen steps with explicit provenance if reused.
+
+Source branches: main, dev and short-lived issue branches. Generated output: build/main and build/dev, created by successful publication when infrastructure is proven. No Pages requirement for S1; publishing Markdown evidence can precede a site. Documentation-only changes should not launch expensive runtime tests.
+
+Backend setup (S2): record version/pin, installation, health check, invocation, cleanup and evidence. No automatic external runtime startup on import. Document how to run each layer locally.

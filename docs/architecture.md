@@ -1,0 +1,50 @@
+# Architecture
+
+Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.
+
+## System context
+
+~~~text
+Python user / future MCP adapter
+             |
+             v
+Forge CAD Library
+  Public frontend --> backend-neutral IR
+             |
+             v
+Forge Engine (top-level execution subsystem)
+  Orchestrator, processing modules as needed
+             |
+             | request / result / query / error
+             v
+Backend adapter <--> CAD runtime
+~~~
+
+The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. No class named ForgeEngine is required.
+
+| Owner | Responsibility | Must not own |
+| --- | --- | --- |
+| Frontend | User-facing CAD API and model intent construction | Backend handles, execution or runtime startup |
+| IR | Backend-neutral structured model intent | Backend clients, transport, runtime state |
+| Engine | Execution lifecycle, orchestration, runtime reference resolution as needed | Frontend API syntax or backend transport implementation |
+| Backend adapter | Translate/execute supported operations, return results, errors and query answers | Public CAD language design |
+| Documentation tooling | Extract API, join concepts/examples/evidence | Normal modeling or execution path |
+| Future MCP adapter | Discover capabilities and expose supported Forge operations/skills | Duplicate API or CAD implementation |
+
+## Dependency direction
+
+Frontend may depend on IR. Engine may depend on IR and an explicit backend communication boundary. A backend implementation may use the agreed boundary and neutral operation types; it must not import frontend internals or orchestrator implementation. IR does not depend on other Forge layers. Composition/startup chooses a backend outside the frontend. Documentation and MCP consume public contracts. Exact package placement of the backend contract is deferred to S2.
+
+## Runtime interaction
+
+A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, the orchestrator invokes the backend and consumes its result. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. The exact synchronous/asynchronous protocol, lifecycle and resource ownership are S2 design decisions.
+
+## Incremental snapshots
+
+Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
+
+S1 introduces only frontend and IR. S2 adds execution and backend modules. S3 retains S2 code but proves multi-object frontend behavior without runtime. Do not create empty packages for future layers.
+
+## Design review per step
+
+Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.

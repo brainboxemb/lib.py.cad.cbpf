@@ -1,0 +1,24 @@
+# Design impact analysis
+
+Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.
+
+| Requirements | Impact now | Risk / future trigger | Deferred design |
+| --- | --- | --- | --- |
+| REQ-001/002/003 | Pure frontend and IR; inspect intent independently | Backend types would prevent portable models | IR schema/versioning beyond first evidence |
+| REQ-006/007/008 | Plan active request/result boundary and separate runtime setup | File-only pipeline cannot resolve runtime queries | Transport, session lifecycle, errors, batching at S2 |
+| REQ-009/016 | Avoid assuming one global body; distinguish objects in S3 | Accidental union, ambiguous identity | Model root and occurrence types when needed |
+| REQ-010/011 | Preserve geometric semantics and coordinate conventions | Inconsistent transforms or operand ordering | Actual operations and alignment API |
+| REQ-012/014 | Keep model intent separate from runtime identities | Topology changes can invalidate handles | Stable feature identity and resolution strategy |
+| REQ-013/017 | Do not hard-code that all future values must be literals | Expressions/configurations may require IR evolution | Parameter expression and configuration system |
+| REQ-015 | No backend imports in public library; explicit capability gaps | Lowest-common-denominator API or hidden backend behavior | Prove second adapter before generalizing |
+| REQ-005/018/020/021/025 | Document public names/types and concepts; use real examples | Documentation drift, unverified skill claims | Extractor/output schema and metadata mechanism in S1 |
+| REQ-019 | MCP consumes public API/discovery and execution entry points | Duplicate API knowledge or leaked handles | MCP tools, protocol, deployment, compatibility checks |
+| REQ-004/022/023/024 | Isolated tests, deterministic evidence, shared tooling | Snapshot drift and expensive repeated CI | Exact test runner and override schema in S0/S1 |
+
+## Review questions
+
+Does a new abstraction have a real responsibility? Can the public entry point and its implementation be understood without following pass-through calls? Can tests prove it without a CAD runtime? Does the implementation preserve the later requirement without implementing it prematurely? What actually changed in the code and the design?
+
+## Open decisions
+
+S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: decide how multiple objects are explicitly represented. No claim is made that the production Forge API or its IR will remain compatible with this experiment.
