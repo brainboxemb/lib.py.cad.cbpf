@@ -5,22 +5,24 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0004 — Boolean Join frontend and IR (#23)
+### Public modeling API and cheatsheet (#30)
 
-Approved revised change 0011: retain production Forge semantics. A + B
-(or A | B) creates one Boolean Join intent with ordered nested operands,
-not a group of independent objects. Prove the existing Model root,
-operator API, typed IR and clean installed example without CAD runtime.
-Both backends must reject the new intent explicitly until S5; retain
-single-box regression. Review generated API and evidence before S5.
+S4 geometry and corrections are qualified on dev (PR #25). Complete
+the independently defined, categorized modeling contracts in S1–S4
+(change 0015), source binding validation and executable contract
+examples. Publish readable API Reference and Cheatsheet, separate from
+developer internals. Verify candidate and permanent Pages output before
+S5. The stable CAD source lane is not being promoted by this tooling
+change.
 
-### Step0005 — Boolean Join backend execution
+### Step0005 — Relative move and Boolean Join backend execution
 
-After S4 acceptance, document and review real Join execution using the
-same example on StubBackend and SolidCraft. Prove result identity,
+After the public API review, document and review move and Join execution
+using the existing contract examples on StubBackend and SolidCraft. Prove result identity,
 actual native geometry and trace; keep simulated evidence separate.
-Use an overlapping, non-contained box pair so the result differs
-from each operand. No other Boolean operation is required in S5.
+Prove both overlapping and face-touching stacked boxes, centered XYZ
+origin, native body identity, and real geometry. No other Boolean
+operation is required in S5.
 
 ### Step0006 — Boolean Cut and Intersect
 
@@ -45,8 +47,7 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S4 -> S5 -> S6, with a review and qualification at each snapshot boundary.
+S4 public API review -> S5 -> S6, with qualification at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S2/S3 source and
-focused CI are integrated and qualified on dev, not yet promoted to
-the stable source lane.
+only at an explicitly reviewed meaningful boundary. S1–S4 corrections and S4 geometry intent are qualified on dev; stable
+CAD source promotion remains a separately reviewed boundary.
