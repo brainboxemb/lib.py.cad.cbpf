@@ -126,10 +126,12 @@ def validate_bindings(
     if set(bindings) != {op["id"] for op in operations}:
         raise ValueError("Public operations and implementation bindings differ")
     shape_path = config["shape"]
-    shape = package[shape_path.removeprefix("forge.")]
+    owner_paths = [shape_path, *config.get("method_owners", [])]
+    owners = {path: package[path.removeprefix("forge.")] for path in owner_paths}
     expected = {
-        f"{shape_path}.{name}"
-        for name, member in shape.members.items()
+        f"{path}.{name}"
+        for path, owner in owners.items()
+        for name, member in owner.members.items()
         if member.is_function
         and (
             not name.startswith("_")
@@ -157,7 +159,11 @@ def validate_bindings(
     if len(actual) != len(set(actual)) or set(actual) != expected:
         raise ValueError("Missing or duplicate public implementation binding")
     for op in operations:
-        symbols = bindings[op["id"]]["symbols"]
+        binding = bindings[op["id"]]
+        owner_path = binding.get("owner", shape_path)
+        if owner_path not in owners:
+            raise ValueError(f"Undeclared method owner: {owner_path}")
+        symbols = binding["symbols"]
         if op["form"] == "binary":
             operator_names = {
                 "+": "__add__",
@@ -175,7 +181,7 @@ def validate_bindings(
             op["form"] == "constructor" and symbols[0] != f"forge.{op['name']}.__init__"
         ):
             raise ValueError(f"Constructor name mismatch: {op['id']}")
-        elif op["form"] == "method" and symbols[0] != f"{shape_path}.{op['name']}":
+        elif op["form"] == "method" and symbols[0] != f"{owner_path}.{op['name']}":
             raise ValueError(f"Method name mismatch: {op['id']}")
         for symbol in symbols:
             member = package[symbol.removeprefix("forge.")]
@@ -199,16 +205,23 @@ def validate_bindings(
                     raise ValueError(
                         f"Parameter contract mismatch: {symbol}.{param.name}"
                     )
-            if op["returns"] != "Shape":
+            return_path = binding.get("return_type", shape_path)
+            if return_path not in owners and return_path not in constructors:
+                raise ValueError(f"Undeclared return type: {return_path}")
+            expected_return = package[return_path.removeprefix("forge.")]
+            if op["returns"] != return_path.rsplit(".", 1)[-1]:
                 raise ValueError(f"Unsupported return contract: {op['id']}")
             if op["form"] == "constructor":
                 returned = package[symbol.removeprefix("forge.").rsplit(".", 1)[0]]
+            elif str(member.returns) == "Self":
+                returned = owners[owner_path]
             else:
-                returned = shape.parent[str(member.returns)]
-            if returned.canonical_path != shape.canonical_path and not any(
-                base.canonical_path == shape.canonical_path for base in returned.mro()
+                returned = owners[owner_path].parent[str(member.returns)]
+            if returned.canonical_path != expected_return.canonical_path and not any(
+                base.canonical_path == expected_return.canonical_path
+                for base in returned.mro()
             ):
-                raise ValueError(f"Return does not implement Shape: {symbol}")
+                raise ValueError(f"Return does not implement {op['returns']}: {symbol}")
     return bindings
 
 
@@ -333,5 +346,5 @@ def _syntax(op: dict[str, Any]) -> str:
                 f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
             )
         params.append(p["name"] + default)
-    prefix = "shape." if op["form"] == "method" else ""
+    prefix = f"{op.get('receiver', 'shape')}." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"
