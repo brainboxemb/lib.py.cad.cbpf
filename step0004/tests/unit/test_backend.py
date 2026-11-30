@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, ForgeError, Model
+from forge import Box, ForgeError
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -76,7 +76,7 @@ def test_independent_operations(recording, tmp_path: Path) -> None:
     forge.configure_backend(backend)
     assert not recording.active
     with forge:
-        result = forge.execute(Model(Box(1, 2, 3)).to_ir())
+        result = forge.execute(ModelIR((Box(1, 2, 3).to_ir(),)))
         assert result.created_bodies == ("ObservedBody",)
         assert [name for name, _ in recording.calls] == ["execute"]
         assert not list(tmp_path.iterdir())
@@ -110,7 +110,7 @@ def test_optional_output_failure_is_independent(recording, tmp_path: Path) -> No
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(workspace=tmp_path))
     with forge:
-        result = forge.execute(Model(Box(1, 2, 3)).to_ir())
+        result = forge.execute(ModelIR((Box(1, 2, 3).to_ir(),)))
         recording.fail_screenshot = True
         with pytest.raises(ForgeError) as caught:
             forge.screenshot(tmp_path / "preview.png")
@@ -122,7 +122,7 @@ def test_optional_output_failure_is_independent(recording, tmp_path: Path) -> No
 
 
 def test_backend_configuration_and_lifecycle(recording, tmp_path: Path) -> None:
-    model = Model(Box(1, 2, 3)).to_ir()
+    model = ModelIR((Box(1, 2, 3).to_ir(),))
     with pytest.raises(ForgeError) as caught:
         Forge().execute(model)
     assert caught.value.code == "BACKEND_NOT_CONFIGURED"
@@ -177,6 +177,6 @@ def test_join_rejected_before_native_command(recording, tmp_path: Path) -> None:
     forge.configure_backend(SolidCraftBackend(workspace=tmp_path))
     with forge:
         with pytest.raises(ForgeError) as caught:
-            forge.execute(Model(Box(1, 2, 3) + Box(2, 3, 4)).to_ir())
+            forge.execute(ModelIR(((Box(1, 2, 3) + Box(2, 3, 4)).to_ir(),)))
         assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
         assert not recording.calls

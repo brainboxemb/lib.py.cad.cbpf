@@ -13,8 +13,8 @@ with two operands. The resulting immutable BooleanIR retains the operand
 tree and the join operation. No geometry is calculated in the frontend.
 The model is one joined intent, not two independent objects. A single Box
 is also a valid script result. Forge normalizes a Shape into ModelIR
-without constructing a frontend Model. Explicit Model input remains
-accepted for compatibility, but is not required for these examples.
+directly, without a frontend Model wrapper. There is no public Model
+class from corrected S3 onward.
 
 ```sh
 python -m pip install ./step0004
@@ -29,8 +29,8 @@ optional edge rounding or function aliases are introduced.
 ## Retained S3 contracts
 
 
-This snapshot retains the public model and the SolidCraft implementation of
-step0002. It adds an in-process test backend, not a geometry engine.
+This snapshot retains the corrected S3 public shape contract, the stub
+and the SolidCraft backend.
 
 Install independently: `python -m pip install ./step0004`.
 

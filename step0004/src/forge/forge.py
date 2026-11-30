@@ -8,7 +8,6 @@ from types import TracebackType
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.diagnostics import ForgeError
-from forge.frontend.model import Model
 from forge.frontend.shapes.shape import Shape
 from forge.ir.model import ModelIR
 
@@ -67,7 +66,7 @@ class Forge:
                 self._active = False
 
     def load_model(self, path: Path) -> ModelIR:
-        """Execute a trusted Python file defining a Shape or Model named model.
+        """Execute a trusted Python file defining a Shape named model.
 
         Args:
             path: Path to the Python model script.
@@ -99,16 +98,14 @@ class Forge:
                     "model_load",
                 )
             model = namespace["model"]
-            if isinstance(model, Shape):
-                return ModelIR((model.to_ir(),))
-            if not isinstance(model, Model):
+            if not isinstance(model, Shape):
                 raise ForgeError(
                     "MODEL_INVALID_TYPE",
                     "The variable model must contain a Shape or Model object.",
                     "model_load",
                     details={"actual_type": type(model).__name__},
                 )
-            return model.to_ir()
+            return ModelIR((model.to_ir(),))
         except ForgeError as error:
             error.locate(path, self._source_line(path, error))
             raise
