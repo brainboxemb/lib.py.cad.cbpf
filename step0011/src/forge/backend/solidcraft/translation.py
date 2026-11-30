@@ -47,10 +47,10 @@ class SolidCraftTranslator:
 
     def translate(self, model: ModelIR) -> list[PlannedCommand]:
         """Translate exactly one geometry root."""
-        if len(model.objects) != 1:
+        if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0010 supports exactly one geometry root.",
+                "Step0011 supports exactly one geometry root.",
                 "backend_translation",
             )
         return self.translate_shape(model.objects[0])
