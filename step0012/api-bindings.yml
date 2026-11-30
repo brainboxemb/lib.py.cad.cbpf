@@ -1,0 +1,97 @@
+explicit_enum_values: true
+shape: forge.frontend.shapes.shape.Shape
+method_owners: [forge.frontend.sketch.Shape2D]
+constructors:
+  - forge.Sketch
+  - forge.Circle2D
+  - forge.Rectangle2D
+  - forge.Box
+  - forge.Cylinder
+  - forge.Sphere
+auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane]
+operations:
+  primitives3d.box:
+    symbols: [forge.Box.__init__]
+    evidence: forge.Box
+  primitives3d.cylinder:
+    symbols: [forge.Cylinder.__init__]
+    evidence: forge.Cylinder
+  primitives3d.sphere:
+    symbols: [forge.Sphere.__init__]
+    evidence: forge.Sphere
+  transformations.align:
+    symbols: [forge.frontend.shapes.shape.Shape.align]
+    evidence: forge.ir.AlignmentIR
+    evidence_case: align_top
+  transformations.on:
+    symbols: [forge.frontend.shapes.shape.Shape.on]
+    evidence: forge.ir.AttachmentIR
+    evidence_case: on_top
+  transformations.attach:
+    symbols: [forge.frontend.shapes.shape.Shape.attach]
+    evidence: forge.ir.AttachmentIR
+    evidence_case: attach_side
+  transformations.at:
+    symbols: [forge.frontend.shapes.shape.Shape.at]
+    evidence: forge.ir.ShapeIR
+    evidence_case: absolute_composite
+  transformations.move:
+    symbols: [forge.frontend.shapes.shape.Shape.move]
+    evidence: forge.ir.BodyMoveIR
+    evidence_case: moved_join
+  booleans.union:
+    symbols: [forge.frontend.shapes.shape.Shape.__add__, forge.frontend.shapes.shape.Shape.__or__]
+    evidence: forge.frontend.shapes.shape.Shape
+  booleans.cut:
+    symbols: [forge.frontend.shapes.shape.Shape.__sub__]
+    evidence: forge.ir.BooleanIR
+    evidence_case: cut
+  booleans.intersect:
+    symbols: [forge.frontend.shapes.shape.Shape.__and__]
+    evidence: forge.ir.BooleanIR
+    evidence_case: intersect
+  primitives2d.circle:
+    symbols: [forge.Circle2D.__init__]
+    return_type: forge.Circle2D
+    evidence: forge.Sketch
+    evidence_case: sketch_plate
+  primitives2d.rectangle:
+    symbols: [forge.Rectangle2D.__init__]
+    return_type: forge.Rectangle2D
+    evidence: forge.Sketch
+    evidence_case: sketch_plate
+  primitives2d.move:
+    symbols: [forge.frontend.sketch.Shape2D.move]
+    return_type: forge.frontend.sketch.Shape2D
+    owner: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: sketch_plate
+  sketch.sketch:
+    symbols: [forge.Sketch.__init__]
+    return_type: forge.Sketch
+    evidence: forge.Sketch
+    evidence_case: sketch_plate
+  booleans.cut2d:
+    symbols: [forge.frontend.sketch.Shape2D.__sub__]
+    owner: forge.frontend.sketch.Shape2D
+    return_type: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: cut2d
+    native: not verified
+    stub: not verified
+  booleans.intersect2d:
+    symbols: [forge.frontend.sketch.Shape2D.__and__]
+    owner: forge.frontend.sketch.Shape2D
+    return_type: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: intersect2d
+    native: not verified
+    stub: not verified
+  booleans.union2d:
+    symbols: [forge.frontend.sketch.Shape2D.__add__, forge.frontend.sketch.Shape2D.__or__]
+    owner: forge.frontend.sketch.Shape2D
+    return_type: forge.frontend.sketch.Shape2D
+    evidence: forge.Sketch
+    evidence_case: union2d
+    native: not verified
+    stub: not verified
