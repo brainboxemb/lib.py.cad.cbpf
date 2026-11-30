@@ -67,7 +67,7 @@ Raises:
 
 Convert each geometry object through its own IR contract.
 
-## forge.engine.ForgeEngine
+## forge.forge.Forge
 
 Load CAD model files independently of concrete geometry or backend.
 

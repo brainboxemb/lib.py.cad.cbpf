@@ -28,7 +28,7 @@ A collection of geometry objects defining one model.
 
 Backend execution: not present in this step.
 
-## Engine: `forge.engine.ForgeEngine`
+## Engine: `forge.forge.Forge`
 
 Load CAD model files independently of concrete geometry or backend.
 
