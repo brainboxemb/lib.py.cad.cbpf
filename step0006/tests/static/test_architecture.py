@@ -95,6 +95,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/commands/__init__.py": {
             "forge.backend.solidcraft.commands.box",
+            "forge.backend.solidcraft.commands.combine",
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/command.py": {"abc"},
@@ -102,7 +103,12 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
+        "backend/solidcraft/commands/combine.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
         "backend/solidcraft/translation.py": {
+            "dataclasses",
             "forge.backend.solidcraft.commands",
             "forge.ir.shape",
             "forge.diagnostics",

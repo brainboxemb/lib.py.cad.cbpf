@@ -34,6 +34,62 @@ STEP = Path(__file__).resolve().parents[2]
             3,
         ),
         ("moved_join", "moved_join/model.py", 4200, (-8, -10, -2.5), (12, 10, 15.5), 3),
+        (
+            "cut",
+            "cut/model.py",
+            22000,
+            (-30, -20, -5),
+            (30, 20, 5),
+            2,
+        ),
+        (
+            "intersect",
+            "intersect/model.py",
+            2000,
+            (-10, -5, -5),
+            (10, 5, 5),
+            2,
+        ),
+        (
+            "moved_cut",
+            "moved_cut/model.py",
+            22000,
+            (-30, -20, -5),
+            (30, 20, 5),
+            2,
+        ),
+        (
+            "nested_cut",
+            "nested_cut/model.py",
+            24500,
+            (-30, -20, -5),
+            (30, 20, 10),
+            3,
+        ),
+        (
+            "composite_intersect",
+            "composite_intersect/model.py",
+            6000,
+            (-15, -10, -5),
+            (15, 10, 5),
+            4,
+        ),
+        (
+            "unchanged_cut",
+            "unchanged_cut/model.py",
+            24000,
+            (-30, -20, -5),
+            (30, 20, 5),
+            2,
+        ),
+        (
+            "containing_intersect",
+            "containing_intersect/model.py",
+            24000,
+            (-30, -20, -5),
+            (30, 20, 5),
+            2,
+        ),
     ],
 )
 def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -> None:
@@ -129,7 +185,10 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         json.dumps(verification, indent=2), encoding="utf-8"
     )
     execution = json.loads((output / "execution.json").read_text(encoding="utf-8"))
-    assert execution["command_types"] == ["BoxCommand"] * count
+    expected_types = ["BoxCommand"] * count
+    if case == "composite_intersect":
+        expected_types[-1] = "CombineCommand"
+    assert execution["command_types"] == expected_types
     trace = json.loads((output / "session.json").read_text(encoding="utf-8"))
     sent = [
         item["request"]["params"]["arguments"]

@@ -9,6 +9,8 @@ def test_public_api_and_qualified_evidence() -> None:
     assert [item["id"] for item in data["operations"]] == [
         "primitives.box",
         "transformations.move",
+        "booleans.cut",
+        "booleans.intersect",
         "booleans.union",
     ]
     for item in data["operations"]:

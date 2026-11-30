@@ -25,5 +25,19 @@ def test_invalid_operand_and_direct_ir() -> None:
         box | 1
     with pytest.raises(ForgeError, match="two ShapeIR"):
         BooleanIR(box.to_ir(), 1)
-    with pytest.raises(ForgeError, match="join operation"):
-        BooleanIR(box.to_ir(), box.to_ir(), "cut")
+    with pytest.raises(ForgeError, match="join, cut or intersect"):
+        BooleanIR(box.to_ir(), box.to_ir(), "invalid")
+
+
+def test_ordered_cut_and_intersection() -> None:
+    a, b, c = Box(60, 40, 10), Box(20, 10, 20), Box(10, 10, 20)
+    assert (a - b).to_ir() == ShapeIR(BooleanIR(a.to_ir(), b.to_ir(), "cut"))
+    assert (a - b).to_ir() != (b - a).to_ir()
+    assert (a & (b + c)).to_ir() == ShapeIR(
+        BooleanIR(a.to_ir(), (b + c).to_ir(), "intersect")
+    )
+    assert ((a + b) - c).to_ir() != (a + (b - c)).to_ir()
+    with pytest.raises(TypeError):
+        a - 1
+    with pytest.raises(TypeError):
+        a & 1
