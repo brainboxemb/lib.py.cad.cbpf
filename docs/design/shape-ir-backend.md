@@ -276,6 +276,118 @@ testing only a kernel's contact behavior. Test a translated union and
 nested union to verify the parent position is applied exactly once.
 Report failures instead of silently returning two unjoined bodies.
 
+### UC3 extension — three boxes and nested composition
+
+~~~python
+a = Box(10, 10, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+
+model = a + b + c
+~~~
+
+Python evaluates addition left to right: `(a + b) + c`.
+Every addition returns a Shape whose geometry is a BooleanIR.
+The complete model therefore contains one root Composite Shape,
+two Boolean operations and three primitive Shapes:
+
+~~~text
+ShapeIR (position = 0)
+  geometry: BooleanIR(union)
+    left: ShapeIR (position = 0)
+      geometry: BooleanIR(union)
+        left: ShapeIR (position = 0)
+          geometry: BoxIR(10, 10, 5)
+        right: ShapeIR (position = 0, 0, 6.5)
+          geometry: BoxIR(20, 20, 8)
+    right: ShapeIR (position = 0, 0, 13)
+      geometry: BoxIR(10, 10, 5)
+~~~
+
+The primitive/composite distinction is explicit in the geometry payload
+type. No additional CompositeShape frontend class or generic GeometryIR
+base is required to express it. The nested left-hand result is the target
+of the next union. Do not flatten the authored Boolean tree into an
+unordered list of boxes, or infer a new Component from each addition.
+
+A generic adapter can realize the left subtree, then the right operand,
+then join the returned bodies. A backend with native additive primitives
+can create the first body and add each subsequent primitive directly to
+that body. Both must honor placement and the dependency tree. An example
+lowering for the latter is:
+
+~~~text
+owner = existing model execution component context
+body = create_box(owner, a.dimensions, a.position)
+body = add_box(owner, body, b.dimensions, b.position)
+body = add_box(owner, body, c.dimensions, c.position)
+return body
+~~~
+
+The names are pseudocode; use actual returned body identity or verified
+identity-preserving response semantics at every step. All operations
+belong to the same component context. If the selected backend needs
+explicit activation/creation of a native owner, the adapter must
+establish it before the first operation. This is not a new public
+Component API or ComponentIR for these three cases.
+
+Expected geometry: one closed body, volume 4200 mm³, bounds
+[-10,-10,-2.5] to [10,10,15.5]. Both contact planes are exact.
+Also test an overlapping variant to avoid depending exclusively on
+face-contact behavior. A translated composite must translate all
+children once. Test mixed nesting when further operations are added;
+do not generalize associative union rewriting to difference.
+
+### Comparison with production Forge (source inspection)
+
+Reference revision: production main `b115b13ae7164dcbda48ee6910bd019b5c330fa3`.
+This is a source-level walkthrough, not a new runtime qualification.
+
+1. [frontend/shape.py:310](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/frontend/shape.py#L310-L319):
+   `Shape.__add__` delegates to `_boolean_shape(..., "join", "+")`.
+   [frontend/operations.py:10](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/frontend/operations.py#L10-L24)
+   defines BooleanShape with operation, target and tool; it also
+   retains legacy kind/data via TypedShape.
+   [The helper](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/frontend/operations.py#L55-L77) validates the
+   operand and constructs that node. Each addition nests another node.
+2. [frontend/shape.py:356](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/frontend/shape.py#L356-L363)
+   delegates move to placement.
+   [frontend/placement.py:141](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/frontend/placement.py#L141-L163)
+   constructs TranslationShape(source, offset).
+3. [ir/normalize.py:16](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/ir/normalize.py#L16-L32) creates
+   ModelIR with a normalized root.
+   [ir/normalizers/body.py:32](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/ir/normalizers/body.py#L32-L55)
+   combines nested translations; the
+   [Boolean branch](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/ir/normalizers/body.py#L96-L160) recursively
+   normalizes target and tool and produces BooleanIR for typed bodies.
+   The same branch also recognizes specialized attached features and
+   has a LegacyShapeIR fallback. [ir/body.py:61](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/ir/body.py#L61-L78)
+   defines the typed recursive Boolean relationship.
+4. [backends/solidcraft/operations.py:310](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/backends/solidcraft/operations.py#L310-L333)
+   first lowers the target recursively, then applies the tool to the
+   same logical body name. [Tool lowering](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/backends/solidcraft/operations.py#L247-L307)
+   supports placed primitives directly and recursively handles certain
+   union tools. [Translation lowering](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/backends/solidcraft/operations.py#L202-L231)
+   pushes relative offsets into primitive placement through a CSG tree.
+5. [backends/solidcraft/primitives.py:130](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/b115b13ae7164dcbda48ee6910bd019b5c330fa3/cadlib/src/scpf/backends/solidcraft/primitives.py#L130-L183)
+   emits `solid.box` with dimensions and center/corner.
+   A new primitive uses `operation: "new"` and `body_name`;
+   a Boolean primitive uses `operation: "join"` and `targets: [name]`.
+   Consequently the direct primitive CSG path for a + b + c is
+   conceptually three solid.box calls: new, join, join. The source
+   lowering uses a common logical body name; DEV must independently
+   prove native result identity handling instead of assuming a name.
+
+Production already implements the essential recursive composition and
+native additive-primitive strategy. Preserve those semantics, not its
+entire implementation. Its parallel frontend/IR trees, compatibility
+kind/data, normalization recognition and legacy fallback are additional
+complexity beyond these three cases. The DEV design proposes a single
+immutable intent value held by Shape and common placement; the adapter
+can still use the same direct-new/join strategy. Do not port specialized
+feature recognition, configuration, legacy compatibility or assembly
+logic until an actual approved use case needs it.
+
 ## 5. Is Shape + Shape a Component?
 
 There are three different meanings of composition:
@@ -288,9 +400,11 @@ There are three different meanings of composition:
 
 A union is already a composite Shape; its operands are related, not
 independent top-level objects. It need not become a new public Component
-class. The adapter may need a default native component to create bodies
-in, but that is a backend implementation detail for these cases, not a
-reason to add a frontend Component wrapper.
+class. All primitives and Boolean operations of the composite must execute in
+the same native model owner context. The backend must establish that
+context where required. A default root component or explicit native
+component activation is a backend implementation decision for these
+cases, not a reason to add a frontend Component wrapper.
 
 When a user must retain two independent bodies as a single reusable part,
 or instantiate that part twice with different placement, a Component
