@@ -6,7 +6,7 @@ A rectangular solid intent, centered in XY with its base at Z=0.
 
 Dimensions are in millimeters. Construction does not execute geometry.
 
-Backend execution: not present in this step.
+Backend execution: not present.
 
 ```python
 from forge import Box, Model
@@ -20,19 +20,19 @@ model = Model(Box(60, 40, 10))
 
 A failure with a stable code and optional model source location.
 
-Backend execution: not present in this step.
+Backend execution: not present.
 
 ## Models: `forge.Model`
 
 A collection of geometry objects defining one model.
 
-Backend execution: not present in this step.
+Backend execution: not present.
 
 ## Engine: `forge.forge.Forge`
 
 Load CAD model files independently of concrete geometry or backend.
 
-Backend execution: not present in this step.
+Backend execution: not present.
 
 ## IR inspection: `forge.ir.BoxIR`
 
@@ -43,7 +43,7 @@ Attributes:
     width: Positive Y dimension.
     height: Positive Z dimension.
 
-Backend execution: not present in this step.
+Backend execution: not present.
 
 ## IR inspection: `forge.ir.ModelIR`
 
@@ -52,4 +52,4 @@ Ordered immutable collection of model geometry.
 Attributes:
     objects: Geometry definitions in declaration order.
 
-Backend execution: not present in this step.
+Backend execution: not present.
