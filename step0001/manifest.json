@@ -1,13 +1,76 @@
 {
   "step": "step0001",
-  "source_sha": "f4b70f7c1dc0c37fe3e29e588405aadbbb4d9274",
+  "source_sha": "63882147667c2f0ed4b7d2409210ca011a035feb",
   "branch": "dev",
   "exploratory": false,
+  "run_strategy": "continue-on-error",
+  "strategy_source": "ci.yml",
+  "result": "passed",
   "gates": {
     "static": "passed",
     "unit": "passed",
     "integration": "passed",
     "docs": "passed"
+  },
+  "layer_status": {
+    "static": "passed",
+    "unit": "passed",
+    "integration": "passed",
+    "docs": "passed"
+  },
+  "checks": {
+    "lint": {
+      "status": "passed",
+      "reason": ""
+    },
+    "format": {
+      "status": "passed",
+      "reason": ""
+    },
+    "dev_env": {
+      "status": "passed",
+      "reason": ""
+    },
+    "dev_install": {
+      "status": "passed",
+      "reason": ""
+    },
+    "versions": {
+      "status": "passed",
+      "reason": ""
+    },
+    "types": {
+      "status": "passed",
+      "reason": ""
+    },
+    "architecture": {
+      "status": "passed",
+      "reason": ""
+    },
+    "unit": {
+      "status": "passed",
+      "reason": ""
+    },
+    "clean_env": {
+      "status": "passed",
+      "reason": ""
+    },
+    "clean_install": {
+      "status": "passed",
+      "reason": ""
+    },
+    "integration": {
+      "status": "passed",
+      "reason": ""
+    },
+    "api_generate": {
+      "status": "passed",
+      "reason": ""
+    },
+    "api_validate": {
+      "status": "passed",
+      "reason": ""
+    }
   },
   "python": "3.12.16",
   "dependencies": [
@@ -33,6 +96,19 @@
     "docs/concepts.md",
     "docs/reference.md",
     "examples/single_box/ir.json",
+    "logs/api_generate.log",
+    "logs/api_validate.log",
+    "logs/architecture.log",
+    "logs/clean_env.log",
+    "logs/clean_install.log",
+    "logs/dev_env.log",
+    "logs/dev_install.log",
+    "logs/format.log",
+    "logs/integration.log",
+    "logs/lint.log",
+    "logs/types.log",
+    "logs/unit.log",
+    "logs/versions.log",
     "tests/coverage.xml",
     "tests/docs.xml",
     "tests/integration.xml",
