@@ -10,8 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Plan – Forge DEV</title>
   <meta name="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Step0009 — Oriented object references and attachment (#56) S8 passed full candidate qualification and was merged into dev at 97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification 46479576859 passed. See the accepted S8 design log.
-The approved candidate is PR #58: named object references and oriented attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its object-local datums as it turns; Anchor still selects world bounds. Attachment and Boolean operations remain separate. Full qualification and permanent publication are required. Persistent native attachment constraints are not established; review them with native topology and parametric dependencies. Geometry source layout and Pages fixes are tracked in #53 (PRs #59 and #60)." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
+Current work Step0010 — On and Align (#61) S9 merged to dev at 1b774c82; permanent qualification 46495124522 passed. The maintainer selected on and align together as the next placement slice. Review change 0029 and approve the exact surface-relative positioning contract before implementing an independent S10 snapshot. Preserve the existing S9 named reference and attach semantics." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
 
 <meta property="og:title" content="Plan">
 <meta
@@ -21,18 +20,12 @@ The approved candidate is PR #58: named object references and oriented attachmen
       Forge DEV planThis canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.
 Current work
-    Step0009 — Oriented object references and attachment (#56)
-    S8 passed full candidate qualification and was merged into dev at
-97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification
-46479576859 passed. See the accepted S8 design log.
-The approved candidate is PR #58: named object references and oriented
-attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its
-object-local datums as it turns; Anchor still selects world bounds.
-Attachment and Boolean operations remain separate. Full qualification
-and permanent publication are required. Persistent native attachment
-constraints are not established; review them with native topology and
-parametric dependencies. Geometry source layout and Pages fixes are
-tracked in #53 (PRs #59 and #60).
+    Step0010 — On and Align (#61)
+    S9 merged to dev at 1b774c82; permanent qualification 46495124522 passed.
+The maintainer selected on and align together as the next placement slice.
+Review change 0029 and approve the exact
+surface-relative positioning contract before implementing an independent
+S10 snapshot. Preserve the existing S9 named reference and attach semantics.
     
   ">
 <meta
@@ -47,14 +40,12 @@ tracked in #53 (PRs #59 and #60).
 
 	<meta itemprop="name" content="Plan">
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Step0009 — Oriented object references and attachment (#56) S8 passed full candidate qualification and was merged into dev at 97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification 46479576859 passed. See the accepted S8 design log.
-The approved candidate is PR #58: named object references and oriented attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its object-local datums as it turns; Anchor still selects world bounds. Attachment and Boolean operations remain separate. Full qualification and permanent publication are required. Persistent native attachment constraints are not established; review them with native topology and parametric dependencies. Geometry source layout and Pages fixes are tracked in #53 (PRs #59 and #60).">
-	<meta itemprop="wordCount" content="398">
+Current work Step0010 — On and Align (#61) S9 merged to dev at 1b774c82; permanent qualification 46495124522 passed. The maintainer selected on and align together as the next placement slice. Review change 0029 and approve the exact surface-relative positioning contract before implementing an independent S10 snapshot. Preserve the existing S9 named reference and attach semantics.">
+	<meta itemprop="wordCount" content="348">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Step0009 — Oriented object references and attachment (#56) S8 passed full candidate qualification and was merged into dev at 97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification 46479576859 passed. See the accepted S8 design log.
-The approved candidate is PR #58: named object references and oriented attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its object-local datums as it turns; Anchor still selects world bounds. Attachment and Boolean operations remain separate. Full qualification and permanent publication are required. Persistent native attachment constraints are not established; review them with native topology and parametric dependencies. Geometry source layout and Pages fixes are tracked in #53 (PRs #59 and #60).">
+Current work Step0010 — On and Align (#61) S9 merged to dev at 1b774c82; permanent qualification 46495124522 passed. The maintainer selected on and align together as the next placement slice. Review change 0029 and approve the exact surface-relative positioning contract before implementing an independent S10 snapshot. Preserve the existing S9 named reference and attach semantics.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -1300,7 +1291,7 @@ The approved candidate is PR #58: named object references and oriented attachmen
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0009--oriented-object-references-and-attachment-56">Step0009 — Oriented object references and attachment (#56)
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#step0010--on-and-align-61">Step0010 — On and Align (#61)
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
@@ -1351,22 +1342,16 @@ The approved candidate is PR #58: named object references and oriented attachmen
           <h1 data-hextra-search-id="forge-dev-plan">Forge DEV plan</h1><p>This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.</p>
 <h2 data-hextra-search-id="current-work">Current work<span class="hx:absolute hx:-mt-20" id="current-work"></span>
-    <a href="#current-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="step0009--oriented-object-references-and-attachment-56">Step0009 — Oriented object references and attachment (#56)<span class="hx:absolute hx:-mt-20" id="step0009--oriented-object-references-and-attachment-56"></span>
-    <a href="#step0009--oriented-object-references-and-attachment-56" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>S8 passed full candidate qualification and was merged into dev at
-97d9db66fd603cc7e5ebfc27fafbff14d6130274. Permanent qualification
-46479576859 passed. See the <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/97d9db66fd603cc7e5ebfc27fafbff14d6130274/step0008/design-log.md" target="_blank" rel="noopener">accepted S8 design log</a>.</p>
-<p>The approved candidate is PR #58: named object references and oriented
-attachment, e.g. cyl.attach(box.right, cyl.bottom). The child retains its
-object-local datums as it turns; Anchor still selects world bounds.
-Attachment and Boolean operations remain separate. Full qualification
-and permanent publication are required. Persistent native attachment
-constraints are not established; review them with native topology and
-parametric dependencies. Geometry source layout and Pages fixes are
-tracked in #53 (PRs #59 and #60).</p>
+    <a href="#current-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="step0010--on-and-align-61">Step0010 — On and Align (#61)<span class="hx:absolute hx:-mt-20" id="step0010--on-and-align-61"></span>
+    <a href="#step0010--on-and-align-61" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>S9 merged to dev at 1b774c82; permanent qualification 46495124522 passed.
+The maintainer selected on and align together as the next placement slice.
+Review <a href="changes/0029-on-and-align.md">change 0029</a> and approve the exact
+surface-relative positioning contract before implementing an independent
+S10 snapshot. Preserve the existing S9 named reference and attach semantics.</p>
 <h3 data-hextra-search-id="subsequent-conceptual-reviews">Subsequent conceptual reviews<span class="hx:absolute hx:-mt-20" id="subsequent-conceptual-reviews"></span>
     <a href="#subsequent-conceptual-reviews" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>See <a href="design/modeling-next-use-cases.md">next modeling use cases and implementation strategy</a>.
 Topology-dependent faces, explicit composite bounds anchors, independent
-bodies/Components, alignment and reusable occurrences remain separate reviews.
+bodies/Components and reusable occurrences remain separate reviews.
 Develop each through API, neutral IR, Engine, backend, scripted connector
 and native evidence with explicit approval.</p>
 <h3 data-hextra-search-id="deferred-boolean-result-cardinality-44">Deferred Boolean result cardinality (#44)<span class="hx:absolute hx:-mt-20" id="deferred-boolean-result-cardinality-44"></span>
@@ -1392,9 +1377,9 @@ dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S9 attachment qualification -&gt; face references -&gt; independent objects and Components, with qualification and review at each boundary.
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S10 on/align -&gt; face references -&gt; independent objects and Components, with qualification and review at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S8 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.</p>
+only at an explicitly reviewed meaningful boundary. S1–S9 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.</p>
 
           
         </div>
@@ -1516,7 +1501,7 @@ only at an explicitly reviewed meaningful boundary. S1–S8 have passed candidat
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.fb273cb1cfef60c7521625fb47a3a8d3bad7120d6d7192a04b0f198213a256c0.js" integrity="sha256-&#43;yc8sc/vYMdSFiX7R6Oo07rXEg1tcZKgSw8ZghOiVsA="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.e2d96d4868bfcae447ab6e4801034d4bec1c6e011cfe2d24ba4e184cf3454dcb.js" integrity="sha256-4tltSGi/yuRHq25IAQNNS&#43;wcbgEc/i0kuk4YTPNFTcs="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
