@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.forge.DEV/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>step0003 – Forge DEV</title>
-  <meta name="description" content="Qualification: passed
+  <meta name="description" content="Qualification: passed (stale)
 Qualified source: 2e2df1a7554c0dc3fd061c818040cdf5b45043f2
 Step design and README
 Model source Source at qualified revision.
@@ -32,15 +32,15 @@ examples/model.py from forge import Box, Model model = Model(Box(60, 40, 10)) ex
 
 
 	<meta itemprop="name" content="step0003">
-	<meta itemprop="description" content="Qualification: passed
+	<meta itemprop="description" content="Qualification: passed (stale)
 Qualified source: 2e2df1a7554c0dc3fd061c818040cdf5b45043f2
 Step design and README
 Model source Source at qualified revision.
 examples/model.py from forge import Box, Model model = Model(Box(60, 40, 10)) examples/unsupported_sphere/model.py from forge import Model, Sphere model = Model(Sphere(10)) Qualification checks Gate Status static passed unit passed integration passed docs passed backend passed lint passed format passed dev_env passed dev_install passed versions passed types passed architecture passed unit passed clean_env passed clean_install passed integration passed runtime_health passed backend passed api_generate passed api_validate passed Model results examples/single_box/execution.json { &#34;status&#34;: &#34;passed&#34;, &#34;backend&#34;: &#34;solidcraft&#34;, &#34;ir_object_index&#34;: 0, &#34;execution_id&#34;: &#34;5cbd227b-dce8-4fb3-b477-8d89350daaf2&#34;, &#34;translated_commands&#34;: [ { &#34;command&#34;: &#34;solid.box&#34;, &#34;params&#34;: { &#34;length&#34;: 60.0, &#34;width&#34;: 40.0, &#34;height&#34;: 10.0, &#34;corner&#34;: [ -30.0, -20.0, 0.0 ], &#34;operation&#34;: &#34;new&#34;, &#34;body_name&#34;: &#34;Box&#34; } } ], &#34;command_types&#34;: [ &#34;BoxCommand&#34; ], &#34;session_evidence&#34;: &#34;session.json&#34; } examples/single_box/ir.json { &#34;type&#34;: &#34;model&#34;, &#34;objects&#34;: [ { &#34;type&#34;: &#34;box&#34;, &#34;length&#34;: 60.0, &#34;width&#34;: 40.0, &#34;height&#34;: 10.0 } ] } examples/single_box/verification.json { &#34;execution_id&#34;: &#34;5cbd227b-dce8-4fb3-b477-8d89350daaf2&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;volume_mm3&#34;: 24000.0, &#34;minimum&#34;: [ -30, -20, 0 ], &#34;maximum&#34;: [ 30, 20, 10 ] }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;name&#34;: &#34;Box&#34;, &#34;closed&#34;: true, &#34;volume_mm3&#34;: 24000.0, &#34;minimum&#34;: [ -30.0, -20.0, 0.0 ], &#34;maximum&#34;: [ 30.0, 20.0, 10.0 ] }, &#34;tolerances&#34;: { &#34;volume_mm3&#34;: 1e-05, &#34;coordinates_mm&#34;: 1e-06 }, &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;volume_mm3&#34;: true, &#34;minimum&#34;: true, &#34;maximum&#34;: true }, &#34;result&#34;: &#34;passed&#34; } examples/stub_single_box/execution.json { &#34;execution_id&#34;: &#34;stub-execution-1&#34;, &#34;backend&#34;: &#34;stub&#34;, &#34;created_bodies&#34;: [ &#34;stub-body-1&#34; ], &#34;status&#34;: &#34;passed&#34;, &#34;simulated&#34;: true, &#34;trace&#34;: [ { &#34;operation&#34;: &#34;open&#34; }, { &#34;operation&#34;: &#34;execute&#34;, &#34;model&#34;: { &#34;type&#34;: &#34;model&#34;, &#34;objects&#34;: [ { &#34;type&#34;: &#34;box&#34;, &#34;length&#34;: 60.0, &#34;width&#34;: 40.0, &#34;height&#34;: 10.0 } ] }, &#34;result&#34;: { &#34;execution_id&#34;: &#34;stub-execution-1&#34;, &#34;backend&#34;: &#34;stub&#34;, &#34;created_bodies&#34;: [ &#34;stub-body-1&#34; ] }, &#34;simulated&#34;: true }, { &#34;operation&#34;: &#34;close&#34; } ] } examples/unsupported_sphere/diagnostic.json { &#34;code&#34;: &#34;API_SYMBOL_UNAVAILABLE&#34;, &#34;message&#34;: &#34;Sphere is not available in the current Forge API.&#34;, &#34;phase&#34;: &#34;model_load&#34;, &#34;details&#34;: { &#34;exception_type&#34;: &#34;ImportError&#34;, &#34;symbol&#34;: &#34;Sphere&#34; }, &#34;location&#34;: { &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/step0003/examples/unsupported_sphere/model.py&#34;, &#34;line&#34;: 1 } } examples/unsupported_sphere/exit_status.json {&#34;exit_status&#34;: 1} Actual backend preview">
-	<meta itemprop="wordCount" content="1658">
+	<meta itemprop="wordCount" content="1659">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="step0003">
-	<meta name="twitter:description" content="Qualification: passed
+	<meta name="twitter:description" content="Qualification: passed (stale)
 Qualified source: 2e2df1a7554c0dc3fd061c818040cdf5b45043f2
 Step design and README
 Model source Source at qualified revision.
@@ -263,6 +263,16 @@ examples/model.py from forge import Box, Model model = Model(Box(60, 40, 10)) ex
             </li>
           </ul>
   
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0004/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0004</span>
+    </a>
+  </div>
               
             </li></ul>
       </div>
@@ -627,6 +637,16 @@ examples/model.py from forge import Box, Model model = Model(Box(60, 40, 10)) ex
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0004/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0004</span>
+    </a>
+  </div>
+              
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -822,6 +842,16 @@ examples/model.py from forge import Box, Model model = Model(Box(60, 40, 10)) ex
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0004/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0004</span>
+    </a>
+  </div>
+              
             </li></ul>
       </div></li>
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -1017,7 +1047,7 @@ examples/model.py from forge import Box, Model model = Model(Box(60, 40, 10)) ex
         <div class="content">
           <h1>step0003</h1>
           
-          <p>Qualification: <strong>passed</strong></p>
+          <p>Qualification: <strong>passed (stale)</strong></p>
 <p>Qualified source: <code>2e2df1a7554c0dc3fd061c818040cdf5b45043f2</code></p>
 <p><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2e2df1a7554c0dc3fd061c818040cdf5b45043f2/step0003/README.md" target="_blank" rel="noopener">Step design and README</a></p>
 <h2 data-hextra-search-id="model-source">Model source<span class="hx:absolute hx:-mt-20" id="model-source"></span>
@@ -2331,7 +2361,7 @@ examples/model.py from forge import Box, Model model = Model(Box(60, 40, 10)) ex
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.cefcc782a29736bac224681e7c79efafac804f541041d8a376be2c27e72e4a68.js" integrity="sha256-zvzHgqKXNrrCJGgefHnvr6yAT1QQQdijdr4sJ&#43;cuSmg="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.6d84eddb190855cc17cfd34f774236f2b77eea41fe21ff4695a08853c669b45e.js" integrity="sha256-bYTt2xkIVcwXz9NPd0I28rd&#43;6kH&#43;If9GlaCIU8ZptF4="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
