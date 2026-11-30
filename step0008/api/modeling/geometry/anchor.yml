@@ -1,0 +1,10 @@
+id: geometry.anchor
+symbol: forge.Anchor
+group: Geometric values
+value_type: enum
+usage:
+  - description: Select the minimum of all three axes.
+    code: |
+      from forge import Anchor, Box
+
+      model = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)

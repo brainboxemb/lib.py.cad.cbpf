@@ -3,7 +3,7 @@
 from forge.diagnostics import ForgeError
 from forge.frontend import Box, Cylinder, Sphere
 from forge.geometry import Anchor, Axis, Vector
-from forge.ir import Reference
+from forge.ir.shape import Reference
 
 __all__ = [
     "Anchor",

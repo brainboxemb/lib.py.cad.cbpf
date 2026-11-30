@@ -10,7 +10,7 @@ def test_layer_dependencies() -> None:
             "forge.frontend",
             "forge.diagnostics",
             "forge.geometry",
-            "forge.ir",
+            "forge.ir.shape",
         },
         "__main__.py": {
             "argparse",
