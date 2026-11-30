@@ -65,3 +65,9 @@ remain distinct. No change to public modeling or earlier snapshots.
 REQ-008/025: image-first model result groups link the same immutable
 source and build artifacts. No change to qualification, model code or
 runtime evidence. Native previews and simulated traces remain distinct.
+
+## Proposed change 0023
+
+REQ-001/002/010/011/024/025/027: add heterogeneous primitive payloads and
+native commands, without new engine or connector behavior. Carry #44
+forward. Public signatures and implementation await review.
