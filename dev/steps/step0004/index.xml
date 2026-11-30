@@ -14,5 +14,305 @@
       
     
     
+    <item>
+      <title>Concepts</title>
+      <link>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0004/concepts/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0004/concepts/</guid>
+      <description>
+        
+        
+        &lt;h1 data-hextra-search-id=&#34;api-concepts&#34;&gt;API concepts&lt;/h1&gt;&lt;h2 data-hextra-search-id=&#34;primitives-forgebox&#34;&gt;Primitives: &lt;code&gt;forge.Box&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-forgebox&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#primitives-forgebox&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A rectangular solid intent, centered at the origin in X, Y and Z.&lt;/p&gt;
+&lt;p&gt;Dimensions are in millimeters. Construction does not execute geometry.&lt;/p&gt;
+&lt;p&gt;Backend execution: observed.&lt;/p&gt;
+&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
+
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;forge&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;60&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;40&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+  &lt;button
+    class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
+    title=&#34;Copy code&#34;
+    aria-label=&#34;Copy code&#34;
+    data-copied-label=&#34;Copied!&#34;
+  &gt;
+    &lt;div class=&#34;hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+&lt;div class=&#34;hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/fea58310b8ba81b3d40c140ec7287966ea9a0de5/step0004/examples/single_box/ir.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;IR evidence&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Stub execution: simulated.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../examples/stub_single_box/execution.json&#34;&gt;Simulated trace&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/fea58310b8ba81b3d40c140ec7287966ea9a0de5/step0004/examples/single_box/execution.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Execution trace&lt;/a&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/fea58310b8ba81b3d40c140ec7287966ea9a0de5/step0004/examples/single_box/verification.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Geometry verification&lt;/a&gt;&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;diagnostics-forgeforgeerror&#34;&gt;Diagnostics: &lt;code&gt;forge.ForgeError&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;diagnostics-forgeforgeerror&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#diagnostics-forgeforgeerror&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A failure with a stable code and optional model source location.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;backends-forgebackendstubstubbackend&#34;&gt;Backends: &lt;code&gt;forge.backend.stub.StubBackend&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;backends-forgebackendstubstubbackend&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#backends-forgebackendstubstubbackend&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Simulate supported execution and retain a session-local operation trace.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;p&gt;Stub execution: simulated.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../examples/stub_single_box/execution.json&#34;&gt;Simulated trace&lt;/a&gt;&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;engine-forgeforgeforge&#34;&gt;Engine: &lt;code&gt;forge.forge.Forge&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;engine-forgeforgeforge&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#engine-forgeforgeforge&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load model intent and control an optional configured CAD backend.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;boolean-operations-forgefrontendshapesshapebooleanshape&#34;&gt;Boolean operations: &lt;code&gt;forge.frontend.shapes.shape.BooleanShape&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;boolean-operations-forgefrontendshapesshapebooleanshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#boolean-operations-forgefrontendshapesshapebooleanshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A Boolean Join of two geometry operands in declaration order.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;boolean-operations-forgefrontendshapesshapeshape&#34;&gt;Boolean operations: &lt;code&gt;forge.frontend.shapes.shape.Shape&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;boolean-operations-forgefrontendshapesshapeshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#boolean-operations-forgefrontendshapesshapeshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A geometry object that can express its backend-neutral intent.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
+
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;forge&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;lower&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;upper&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;20&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;20&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;8&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;move&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;z&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mf&#34;&gt;6.5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;lower&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;|&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;upper&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+  &lt;button
+    class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
+    title=&#34;Copy code&#34;
+    aria-label=&#34;Copy code&#34;
+    data-copied-label=&#34;Copied!&#34;
+  &gt;
+    &lt;div class=&#34;hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+&lt;div class=&#34;hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../examples/join/ir.json&#34;&gt;IR evidence&lt;/a&gt;&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;placement-forgefrontendshapesshapetranslationshape&#34;&gt;Placement: &lt;code&gt;forge.frontend.shapes.shape.TranslationShape&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;placement-forgefrontendshapesshapetranslationshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#placement-forgefrontendshapesshapetranslationshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A relative translation of a shape or composite geometry intent.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
+
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;forge&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;lower&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;upper&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;20&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;20&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;8&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;move&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;z&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mf&#34;&gt;6.5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;lower&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;|&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;upper&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+  &lt;button
+    class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
+    title=&#34;Copy code&#34;
+    aria-label=&#34;Copy code&#34;
+    data-copied-label=&#34;Copied!&#34;
+  &gt;
+    &lt;div class=&#34;hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+&lt;div class=&#34;hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../examples/join/ir.json&#34;&gt;IR evidence&lt;/a&gt;&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;ir-inspection-forgeirbooleanir&#34;&gt;IR inspection: &lt;code&gt;forge.ir.BooleanIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ir-inspection-forgeirbooleanir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#ir-inspection-forgeirbooleanir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ordered binary Boolean intent (Join in this snapshot).&lt;/p&gt;
+&lt;p&gt;Attributes:
+left: First operand.
+right: Second operand.
+operation: Boolean operation, limited to join in S4.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;ir-inspection-forgeirboxir&#34;&gt;IR inspection: &lt;code&gt;forge.ir.BoxIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ir-inspection-forgeirboxir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#ir-inspection-forgeirboxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Immutable box centered on the XYZ origin, in millimeters.&lt;/p&gt;
+&lt;p&gt;Attributes:
+length: Positive X dimension.
+width: Positive Y dimension.
+height: Positive Z dimension.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;ir-inspection-forgeirmodelir&#34;&gt;IR inspection: &lt;code&gt;forge.ir.ModelIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ir-inspection-forgeirmodelir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#ir-inspection-forgeirmodelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ordered immutable collection of model geometry.&lt;/p&gt;
+&lt;p&gt;Attributes:
+objects: Geometry definitions in declaration order.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;ir-inspection-forgeirtranslationir&#34;&gt;IR inspection: &lt;code&gt;forge.ir.TranslationIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ir-inspection-forgeirtranslationir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#ir-inspection-forgeirtranslationir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Translate a geometry operand by finite relative offsets in millimeters.&lt;/p&gt;
+&lt;p&gt;Attributes:
+shape: Geometry being translated.
+x: Relative X displacement.
+y: Relative Y displacement.
+z: Relative Z displacement.&lt;/p&gt;
+&lt;p&gt;Backend execution: not present.&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Reference</title>
+      <link>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0004/reference/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0004/reference/</guid>
+      <description>
+        
+        
+        &lt;h1 data-hextra-search-id=&#34;api-reference&#34;&gt;API reference&lt;/h1&gt;&lt;h2 data-hextra-search-id=&#34;forgebox&#34;&gt;forge.Box&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgebox&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgebox&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A rectangular solid intent, centered at the origin in X, Y and Z.&lt;/p&gt;
+&lt;p&gt;Dimensions are in millimeters. Construction does not execute geometry.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__length-float-width-float-height-float---none&#34;&gt;&lt;code&gt;__init__(length: float, width: float, height: float) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__length-float-width-float-height-float---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__length-float-width-float-height-float---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create a box intent.&lt;/p&gt;
+&lt;p&gt;Args:
+length: Positive dimension along X.
+width: Positive dimension along Y.
+height: Positive dimension along Z.&lt;/p&gt;
+&lt;p&gt;Raises:
+ForgeError: A dimension is not a finite positive number.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_ir---boxir&#34;&gt;&lt;code&gt;to_ir() -&amp;gt; BoxIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_ir---boxir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_ir---boxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return the immutable backend-independent box definition.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;forgeforgeerror&#34;&gt;forge.ForgeError&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeforgeerror&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgeforgeerror&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A failure with a stable code and optional model source location.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__code-str-message-str-phase-str-details-dictstr-object--none---none&#34;&gt;&lt;code&gt;__init__(code: str, message: str, phase: str, details: dict[str, object] | None) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__code-str-message-str-phase-str-details-dictstr-object--none---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__code-str-message-str-phase-str-details-dictstr-object--none---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Initialize an actionable diagnostic.&lt;/p&gt;
+&lt;p&gt;Args:
+code: Stable machine-readable error code.
+message: Human-readable explanation.
+phase: Phase where the failure occurred.
+details: Additional structured context.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;locatepath-path-line-int--none-column-int--none---none&#34;&gt;&lt;code&gt;locate(path: Path, line: int | None, column: int | None) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;locatepath-path-line-int--none-column-int--none---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#locatepath-path-line-int--none-column-int--none---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Attach a known source location without overwriting existing context.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_dict---dictstr-object&#34;&gt;&lt;code&gt;to_dict() -&amp;gt; dict[str, object]&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_dict---dictstr-object&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_dict---dictstr-object&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return the diagnostic for structured consumers.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;render---str&#34;&gt;&lt;code&gt;render() -&amp;gt; str&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;render---str&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#render---str&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return a concise human-readable diagnostic.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;location: dict[str, object] | None&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 data-hextra-search-id=&#34;forgebackendstubstubbackend&#34;&gt;forge.backend.stub.StubBackend&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgebackendstubstubbackend&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgebackendstubstubbackend&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Simulate supported execution and retain a session-local operation trace.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__---none&#34;&gt;&lt;code&gt;__init__() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create an inactive backend without runtime dependencies.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;open---none&#34;&gt;&lt;code&gt;open() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;open---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#open---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Begin a fresh simulated session once.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;close---none&#34;&gt;&lt;code&gt;close() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;close---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#close---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Release the session without discarding the trace.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;executemodel-modelir---executionresult&#34;&gt;&lt;code&gt;execute(model: ModelIR) -&amp;gt; ExecutionResult&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;executemodel-modelir---executionresult&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#executemodel-modelir---executionresult&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Record a single box and return simulated, session-local identities.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;measure---tuplebodymeasurement-&#34;&gt;&lt;code&gt;measure() -&amp;gt; tuple[BodyMeasurement, ...]&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;measure---tuplebodymeasurement-&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#measure---tuplebodymeasurement-&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Reject measurement rather than inventing geometry.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;savepath-path---none&#34;&gt;&lt;code&gt;save(path: Path) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;savepath-path---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#savepath-path---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Reject native design output.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;screenshotview-str-width-int-height-int-grid-bool-axes-bool---bytes&#34;&gt;&lt;code&gt;screenshot(view: str, width: int, height: int, grid: bool, axes: bool) -&amp;gt; bytes&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;screenshotview-str-width-int-height-int-grid-bool-axes-bool---bytes&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#screenshotview-str-width-int-height-int-grid-bool-axes-bool---bytes&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Reject image output.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;trace: tuple[dict[str, object], ...]&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 data-hextra-search-id=&#34;forgeforgeforge&#34;&gt;forge.forge.Forge&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeforgeforge&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgeforgeforge&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load model intent and control an optional configured CAD backend.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__---none-1&#34;&gt;&lt;code&gt;__init__() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__---none-1&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__---none-1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create a backend-free Forge instance.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;configure_backendbackend-backend---none&#34;&gt;&lt;code&gt;configure_backend(backend: Backend) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;configure_backendbackend-backend---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#configure_backendbackend-backend---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Select a backend without opening its runtime.&lt;/p&gt;
+&lt;p&gt;Args:
+backend: Backend implementation to use for subsequent operations.&lt;/p&gt;
+&lt;p&gt;Raises:
+ForgeError: A backend session is already active.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;open---none-1&#34;&gt;&lt;code&gt;open() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;open---none-1&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#open---none-1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Start the configured backend once; no backend is also valid.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;close---none-1&#34;&gt;&lt;code&gt;close() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;close---none-1&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#close---none-1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Close the active backend, if any.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;load_modelpath-path---modelir&#34;&gt;&lt;code&gt;load_model(path: Path) -&amp;gt; ModelIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;load_modelpath-path---modelir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#load_modelpath-path---modelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Execute a trusted Python file defining a Shape named model.&lt;/p&gt;
+&lt;p&gt;Args:
+path: Path to the Python model script.&lt;/p&gt;
+&lt;p&gt;Returns:
+The backend-independent model representation.&lt;/p&gt;
+&lt;p&gt;Raises:
+ForgeError: The script cannot be loaded or has no valid model.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;executemodel-modelir---executionresult-1&#34;&gt;&lt;code&gt;execute(model: ModelIR) -&amp;gt; ExecutionResult&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;executemodel-modelir---executionresult-1&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#executemodel-modelir---executionresult-1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Execute model intent without implicit output or measurement.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;measure---tuplebodymeasurement--1&#34;&gt;&lt;code&gt;measure() -&amp;gt; tuple[BodyMeasurement, ...]&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;measure---tuplebodymeasurement--1&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#measure---tuplebodymeasurement--1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Measure geometry in the active design.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;savepath-path--str---none&#34;&gt;&lt;code&gt;save(path: Path | str) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;savepath-path--str---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#savepath-path--str---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Save the active native design to an explicitly chosen path.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;screenshotpath-path--str-view-str-width-int-height-int-grid-bool-axes-bool---none&#34;&gt;&lt;code&gt;screenshot(path: Path | str, view: str, width: int, height: int, grid: bool, axes: bool) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;screenshotpath-path--str-view-str-width-int-height-int-grid-bool-axes-bool---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#screenshotpath-path--str-view-str-width-int-height-int-grid-bool-axes-bool---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Capture an image with caller-selected settings and destination.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;forgefrontendshapesshapebooleanshape&#34;&gt;forge.frontend.shapes.shape.BooleanShape&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgefrontendshapesshapebooleanshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgefrontendshapesshapebooleanshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A Boolean Join of two geometry operands in declaration order.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__left-shape-right-shape---none&#34;&gt;&lt;code&gt;__init__(left: Shape, right: Shape) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__left-shape-right-shape---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__left-shape-right-shape---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Store the two operands without evaluating geometry.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_ir---booleanir&#34;&gt;&lt;code&gt;to_ir() -&amp;gt; BooleanIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_ir---booleanir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_ir---booleanir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Preserve the operand tree in backend-neutral IR.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;forgefrontendshapesshapeshape&#34;&gt;forge.frontend.shapes.shape.Shape&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgefrontendshapesshapeshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgefrontendshapesshapeshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A geometry object that can express its backend-neutral intent.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__add__other-shape---booleanshape&#34;&gt;&lt;code&gt;__add__(other: Shape) -&amp;gt; BooleanShape&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__add__other-shape---booleanshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__add__other-shape---booleanshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create Boolean Join intent; no backend is executed.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__or__other-shape---booleanshape&#34;&gt;&lt;code&gt;__or__(other: Shape) -&amp;gt; BooleanShape&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__or__other-shape---booleanshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__or__other-shape---booleanshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Alias for Boolean Join (+).&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;movex-float-y-float-z-float---translationshape&#34;&gt;&lt;code&gt;move(x: float, y: float, z: float) -&amp;gt; TranslationShape&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;movex-float-y-float-z-float---translationshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#movex-float-y-float-z-float---translationshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Translate this geometry intent by relative XYZ offsets in mm.&lt;/p&gt;
+&lt;p&gt;Args:
+x: Relative displacement along X.
+y: Relative displacement along Y.
+z: Relative displacement along Z.&lt;/p&gt;
+&lt;p&gt;Returns:
+A translated shape without modifying the original.&lt;/p&gt;
+&lt;p&gt;Raises:
+ForgeError: An offset is not a finite number.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_ir---shapeir&#34;&gt;&lt;code&gt;to_ir() -&amp;gt; ShapeIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_ir---shapeir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_ir---shapeir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return the geometry definition.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;forgefrontendshapesshapetranslationshape&#34;&gt;forge.frontend.shapes.shape.TranslationShape&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgefrontendshapesshapetranslationshape&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgefrontendshapesshapetranslationshape&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A relative translation of a shape or composite geometry intent.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__shape-shape-x-float-y-float-z-float---none&#34;&gt;&lt;code&gt;__init__(shape: Shape, x: float, y: float, z: float) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__shape-shape-x-float-y-float-z-float---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__shape-shape-x-float-y-float-z-float---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Store validated translation intent without evaluating geometry.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_ir---translationir&#34;&gt;&lt;code&gt;to_ir() -&amp;gt; TranslationIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_ir---translationir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_ir---translationir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return the immutable translation and its operand.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;forgeirbooleanir&#34;&gt;forge.ir.BooleanIR&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeirbooleanir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgeirbooleanir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ordered binary Boolean intent (Join in this snapshot).&lt;/p&gt;
+&lt;p&gt;Attributes:
+left: First operand.
+right: Second operand.
+operation: Boolean operation, limited to join in S4.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_dict---dictstr-object-1&#34;&gt;&lt;code&gt;to_dict() -&amp;gt; dict[str, object]&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_dict---dictstr-object-1&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_dict---dictstr-object-1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return the ordered nested operation for inspection.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__left-shapeir-right-shapeir-operation-literaljoin---none&#34;&gt;&lt;code&gt;__init__(left: ShapeIR, right: ShapeIR, operation: Literal[&#39;join&#39;]) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__left-shapeir-right-shapeir-operation-literaljoin---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__left-shapeir-right-shapeir-operation-literaljoin---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;left: ShapeIR&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;right: ShapeIR&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;operation: Literal[&#39;join&#39;]&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 data-hextra-search-id=&#34;forgeirboxir&#34;&gt;forge.ir.BoxIR&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeirboxir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgeirboxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Immutable box centered on the XYZ origin, in millimeters.&lt;/p&gt;
+&lt;p&gt;Attributes:
+length: Positive X dimension.
+width: Positive Y dimension.
+height: Positive Z dimension.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_dict---dictstr-object-2&#34;&gt;&lt;code&gt;to_dict() -&amp;gt; dict[str, object]&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_dict---dictstr-object-2&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_dict---dictstr-object-2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return the box inspection representation.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__length-float-width-float-height-float---none-1&#34;&gt;&lt;code&gt;__init__(length: float, width: float, height: float) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__length-float-width-float-height-float---none-1&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__length-float-width-float-height-float---none-1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;length: float&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;width: float&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;height: float&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 data-hextra-search-id=&#34;forgeirmodelir&#34;&gt;forge.ir.ModelIR&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeirmodelir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgeirmodelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ordered immutable collection of model geometry.&lt;/p&gt;
+&lt;p&gt;Attributes:
+objects: Geometry definitions in declaration order.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_dict---dictstr-object-3&#34;&gt;&lt;code&gt;to_dict() -&amp;gt; dict[str, object]&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_dict---dictstr-object-3&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_dict---dictstr-object-3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return inspection data without concrete geometry dispatch.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__objects-tupleshapeir----none&#34;&gt;&lt;code&gt;__init__(objects: tuple[ShapeIR, ...]) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__objects-tupleshapeir----none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__objects-tupleshapeir----none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;objects: tuple[ShapeIR, ...]&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 data-hextra-search-id=&#34;forgeirtranslationir&#34;&gt;forge.ir.TranslationIR&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeirtranslationir&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#forgeirtranslationir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Translate a geometry operand by finite relative offsets in millimeters.&lt;/p&gt;
+&lt;p&gt;Attributes:
+shape: Geometry being translated.
+x: Relative X displacement.
+y: Relative Y displacement.
+z: Relative Z displacement.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;to_dict---dictstr-object-4&#34;&gt;&lt;code&gt;to_dict() -&amp;gt; dict[str, object]&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_dict---dictstr-object-4&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#to_dict---dictstr-object-4&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Return the translation and its nested operand for inspection.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;__init__shape-shapeir-x-float-y-float-z-float---none&#34;&gt;&lt;code&gt;__init__(shape: ShapeIR, x: float, y: float, z: float) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__shape-shapeir-x-float-y-float-z-float---none&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#__init__shape-shapeir-x-float-y-float-z-float---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;shape: ShapeIR&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;x: float&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;y: float&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;z: float&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
   </channel>
 </rss>

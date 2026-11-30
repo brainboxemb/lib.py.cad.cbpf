@@ -24,14 +24,14 @@
         
         
         &lt;h1 data-hextra-search-id=&#34;api-concepts&#34;&gt;API concepts&lt;/h1&gt;&lt;h2 data-hextra-search-id=&#34;primitives-forgebox&#34;&gt;Primitives: &lt;code&gt;forge.Box&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-forgebox&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#primitives-forgebox&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A rectangular solid intent, centered in XY with its base at Z=0.&lt;/p&gt;
+    &lt;a href=&#34;#primitives-forgebox&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A rectangular solid intent, centered at the origin in X, Y and Z.&lt;/p&gt;
 &lt;p&gt;Dimensions are in millimeters. Construction does not execute geometry.&lt;/p&gt;
 &lt;p&gt;Backend execution: observed.&lt;/p&gt;
 &lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
 
-&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;forge&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Model&lt;/span&gt;
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;forge&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Model&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;60&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;40&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;))&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;60&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;40&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
   &lt;button
     class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
     title=&#34;Copy code&#34;
@@ -43,20 +43,17 @@
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/538990507cfd81cf07961a861540cc7aa798c61f/step0002/examples/single_box/ir.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;IR evidence&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/538990507cfd81cf07961a861540cc7aa798c61f/step0002/examples/single_box/execution.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Execution trace&lt;/a&gt;
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/538990507cfd81cf07961a861540cc7aa798c61f/step0002/examples/single_box/verification.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Geometry verification&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/fea58310b8ba81b3d40c140ec7287966ea9a0de5/step0002/examples/single_box/ir.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;IR evidence&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/fea58310b8ba81b3d40c140ec7287966ea9a0de5/step0002/examples/single_box/execution.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Execution trace&lt;/a&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/fea58310b8ba81b3d40c140ec7287966ea9a0de5/step0002/examples/single_box/verification.json&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Geometry verification&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;diagnostics-forgeforgeerror&#34;&gt;Diagnostics: &lt;code&gt;forge.ForgeError&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;diagnostics-forgeforgeerror&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#diagnostics-forgeforgeerror&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A failure with a stable code and optional model source location.&lt;/p&gt;
-&lt;p&gt;Backend execution: not present.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;models-forgemodel&#34;&gt;Models: &lt;code&gt;forge.Model&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;models-forgemodel&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#models-forgemodel&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A collection of geometry objects defining one model.&lt;/p&gt;
 &lt;p&gt;Backend execution: not present.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;engine-forgeforgeforge&#34;&gt;Engine: &lt;code&gt;forge.forge.Forge&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;engine-forgeforgeforge&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#engine-forgeforgeforge&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load model intent and control an optional configured CAD backend.&lt;/p&gt;
 &lt;p&gt;Backend execution: not present.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ir-inspection-forgeirboxir&#34;&gt;IR inspection: &lt;code&gt;forge.ir.BoxIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ir-inspection-forgeirboxir&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ir-inspection-forgeirboxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Immutable box definition in millimeters.&lt;/p&gt;
+    &lt;a href=&#34;#ir-inspection-forgeirboxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Immutable box centered on the XYZ origin, in millimeters.&lt;/p&gt;
 &lt;p&gt;Attributes:
 length: Positive X dimension.
 width: Positive Y dimension.
@@ -81,7 +78,7 @@ objects: Geometry definitions in declaration order.&lt;/p&gt;
         
         
         &lt;h1 data-hextra-search-id=&#34;api-reference&#34;&gt;API reference&lt;/h1&gt;&lt;h2 data-hextra-search-id=&#34;forgebox&#34;&gt;forge.Box&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgebox&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#forgebox&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A rectangular solid intent, centered in XY with its base at Z=0.&lt;/p&gt;
+    &lt;a href=&#34;#forgebox&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A rectangular solid intent, centered at the origin in X, Y and Z.&lt;/p&gt;
 &lt;p&gt;Dimensions are in millimeters. Construction does not execute geometry.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;__init__length-float-width-float-height-float---none&#34;&gt;&lt;code&gt;__init__(length: float, width: float, height: float) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__length-float-width-float-height-float---none&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#__init__length-float-width-float-height-float---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create a box intent.&lt;/p&gt;
@@ -111,16 +108,6 @@ details: Additional structured context.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;location: dict[str, object] | None&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 data-hextra-search-id=&#34;forgemodel&#34;&gt;forge.Model&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgemodel&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#forgemodel&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A collection of geometry objects defining one model.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;__init__objects-shape---none&#34;&gt;&lt;code&gt;__init__(objects: Shape) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__objects-shape---none&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#__init__objects-shape---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create a model containing at least one geometry object.&lt;/p&gt;
-&lt;p&gt;Args:
-*objects: Geometry objects in declaration order.&lt;/p&gt;
-&lt;p&gt;Raises:
-ForgeError: The model has no shapes or contains an invalid object.&lt;/p&gt;
-&lt;h3 data-hextra-search-id=&#34;to_ir---modelir&#34;&gt;&lt;code&gt;to_ir() -&amp;gt; ModelIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;to_ir---modelir&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#to_ir---modelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Convert each geometry object through its own IR contract.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;forgeforgeforge&#34;&gt;forge.forge.Forge&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeforgeforge&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#forgeforgeforge&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Load model intent and control an optional configured CAD backend.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;__init__---none&#34;&gt;&lt;code&gt;__init__() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;__init__---none&#34;&gt;&lt;/span&gt;
@@ -136,7 +123,7 @@ ForgeError: A backend session is already active.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;close---none&#34;&gt;&lt;code&gt;close() -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;close---none&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#close---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Close the active backend, if any.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;load_modelpath-path---modelir&#34;&gt;&lt;code&gt;load_model(path: Path) -&amp;gt; ModelIR&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;load_modelpath-path---modelir&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#load_modelpath-path---modelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Execute a trusted Python file defining a Model named model.&lt;/p&gt;
+    &lt;a href=&#34;#load_modelpath-path---modelir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Execute a trusted Python file defining a Shape named model.&lt;/p&gt;
 &lt;p&gt;Args:
 path: Path to the Python model script.&lt;/p&gt;
 &lt;p&gt;Returns:
@@ -152,7 +139,7 @@ ForgeError: The script cannot be loaded or has no valid model.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;screenshotpath-path--str-view-str-width-int-height-int-grid-bool-axes-bool---none&#34;&gt;&lt;code&gt;screenshot(path: Path | str, view: str, width: int, height: int, grid: bool, axes: bool) -&amp;gt; None&lt;/code&gt;&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;screenshotpath-path--str-view-str-width-int-height-int-grid-bool-axes-bool---none&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#screenshotpath-path--str-view-str-width-int-height-int-grid-bool-axes-bool---none&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Capture an image with caller-selected settings and destination.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;forgeirboxir&#34;&gt;forge.ir.BoxIR&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;forgeirboxir&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#forgeirboxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Immutable box definition in millimeters.&lt;/p&gt;
+    &lt;a href=&#34;#forgeirboxir&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Immutable box centered on the XYZ origin, in millimeters.&lt;/p&gt;
 &lt;p&gt;Attributes:
 length: Positive X dimension.
 width: Positive Y dimension.
