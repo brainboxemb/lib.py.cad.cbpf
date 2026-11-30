@@ -38,7 +38,7 @@ class RecordingSession:
                         "name": "ObservedBody",
                         "closed": True,
                         "volume_mm3": 6,
-                        "bbox": {"min": [-0.5, -1, 0], "max": [0.5, 1, 3]},
+                        "bbox": {"min": [-0.5, -1, -1.5], "max": [0.5, 1, 1.5]},
                     }
                 ],
             }
@@ -81,7 +81,10 @@ def test_independent_operations(recording, tmp_path: Path) -> None:
         assert [name for name, _ in recording.calls] == ["execute"]
         assert not list(tmp_path.iterdir())
         assert recording.active
-        assert forge.measure()[0].volume_mm3 == 6
+        body = forge.measure()[0]
+        assert body.volume_mm3 == 6
+        assert body.minimum == (-0.5, -1, -1.5)
+        assert body.maximum == (0.5, 1, 1.5)
         forge.save(tmp_path / "model.sc")
         forge.screenshot(
             tmp_path / "preview.png",

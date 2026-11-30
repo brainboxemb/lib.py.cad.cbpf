@@ -13,8 +13,8 @@ model = lower | upper
 The | operator is equivalent to +. move(x=0, y=0, z=0) records a relative
 translation in mm. Boxes are centered on the origin in all three axes,
 matching production Forge (change 0014). Moving the upper box by
-5/2 + 8/2 = 6.5 mm places its lower face on the lower box's upper face. Both operators create BooleanShape
-with two operands. The resulting immutable BooleanIR retains the operand
+5/2 + 8/2 = 6.5 mm places its lower face on the lower box's upper face.
+Both operators create BooleanShape with two operands. The resulting immutable BooleanIR retains the operand
 tree and the join operation. No geometry is calculated in the frontend.
 The model is one joined intent, not two independent objects. A single Box
 is also a valid script result. Forge normalizes a Shape into ModelIR
