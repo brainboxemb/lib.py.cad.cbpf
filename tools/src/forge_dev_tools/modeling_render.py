@@ -95,6 +95,7 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
 
 
 def operation_anchor(value: str) -> str:
+    """Return a safe stable heading identifier for an operation."""
     if not re.fullmatch(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+", value):
         raise ValueError(f"Invalid operation ID: {value}")
     return value.replace(".", "-")
