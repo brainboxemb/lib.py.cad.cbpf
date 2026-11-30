@@ -279,7 +279,7 @@ Report failures instead of silently returning two unjoined bodies.
 ### UC3 extension — three boxes and nested composition
 
 ~~~python
-a = Box(10, 10, 5)
+a = Box(30, 30, 5)
 b = Box(20, 20, 8).move(z=6.5)
 c = Box(10, 10, 5).move(z=13)
 
@@ -297,7 +297,7 @@ ShapeIR (position = 0)
     left: ShapeIR (position = 0)
       geometry: BooleanIR(union)
         left: ShapeIR (position = 0)
-          geometry: BoxIR(10, 10, 5)
+          geometry: BoxIR(30, 30, 5)
         right: ShapeIR (position = 0, 0, 6.5)
           geometry: BoxIR(20, 20, 8)
     right: ShapeIR (position = 0, 0, 13)
@@ -331,8 +331,10 @@ explicit activation/creation of a native owner, the adapter must
 establish it before the first operation. This is not a new public
 Component API or ComponentIR for these three cases.
 
-Expected geometry: one closed body, volume 4200 mm³, bounds
-[-10,-10,-2.5] to [10,10,15.5]. Both contact planes are exact.
+Expected geometry: one closed body, volume 8200 mm³, bounds
+[-15,-15,-2.5] to [15,15,15.5]. Both contact planes are exact.
+Change 0021 widens the base for a clear three-tier preview; the original
+4200 mm³ overhanging geometry remains covered by moved_join.
 Also test an overlapping variant to avoid depending exclusively on
 face-contact behavior. A translated composite must translate all
 children once. Test mixed nesting when further operations are added;

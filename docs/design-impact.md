@@ -59,3 +59,9 @@ REQ-027 now exercises actual backend lowering, identity binding and
 JSON-RPC response handling with a substituted connector. REQ-015 still
 requires a second real backend. Native geometry and simulated evidence
 remain distinct. No change to public modeling or earlier snapshots.
+
+## Change 0021
+
+REQ-008/011/025: clearer triple-join demonstration and consistent
+independent expected IR, scripted requests and native verification.
+No change to the modeling API, library behavior or other snapshots.
