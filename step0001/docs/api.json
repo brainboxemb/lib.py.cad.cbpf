@@ -7,7 +7,7 @@
       "canonical_symbol": "forge.frontend.box.Box",
       "source": "src/forge/frontend/box.py",
       "line": 7,
-      "description": "A rectangular solid intent, centered in XY with its base at Z=0.\n\nDimensions are in millimeters. Construction does not execute geometry.",
+      "description": "A rectangular solid intent, centered at the origin in X, Y and Z.\n\nDimensions are in millimeters. Construction does not execute geometry.",
       "concept": "primitives.box",
       "group": "Primitives",
       "backend_execution": "not present",
@@ -65,28 +65,6 @@
       ]
     },
     {
-      "symbol": "forge.Model",
-      "canonical_symbol": "forge.frontend.model.Model",
-      "source": "src/forge/frontend/model.py",
-      "line": 8,
-      "description": "A collection of geometry objects defining one model.",
-      "concept": "modeling.model",
-      "group": "Models",
-      "backend_execution": "not present",
-      "members": [
-        {
-          "name": "__init__",
-          "signature": "__init__(objects: Shape) -> None",
-          "description": "Create a model containing at least one geometry object.\n\nArgs:\n    *objects: Geometry objects in declaration order.\n\nRaises:\n    ForgeError: The model has no shapes or contains an invalid object."
-        },
-        {
-          "name": "to_ir",
-          "signature": "to_ir() -> ModelIR",
-          "description": "Convert each geometry object through its own IR contract."
-        }
-      ]
-    },
-    {
       "symbol": "forge.forge.Forge",
       "canonical_symbol": "forge.forge.Forge",
       "source": "src/forge/forge.py",
@@ -99,7 +77,7 @@
         {
           "name": "load_model",
           "signature": "load_model(path: Path) -> ModelIR",
-          "description": "Execute a trusted Python file defining a Model named model.\n\nArgs:\n    path: Path to the Python model script.\n\nReturns:\n    The backend-independent model representation.\n\nRaises:\n    ForgeError: The script cannot be loaded or has no valid model."
+          "description": "Execute a trusted Python file defining a Shape named model.\n\nArgs:\n    path: Path to the Python model script.\n\nReturns:\n    The backend-independent model representation.\n\nRaises:\n    ForgeError: The script cannot be loaded or has no valid model."
         }
       ]
     },
@@ -108,7 +86,7 @@
       "canonical_symbol": "forge.ir.box.BoxIR",
       "source": "src/forge/ir/box.py",
       "line": 10,
-      "description": "Immutable box definition in millimeters.\n\nAttributes:\n    length: Positive X dimension.\n    width: Positive Y dimension.\n    height: Positive Z dimension.",
+      "description": "Immutable box centered on the XYZ origin, in millimeters.\n\nAttributes:\n    length: Positive X dimension.\n    width: Positive Y dimension.\n    height: Positive Z dimension.",
       "concept": "inspection.box-ir",
       "group": "IR inspection",
       "backend_execution": "not present",

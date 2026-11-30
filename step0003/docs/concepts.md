@@ -2,16 +2,16 @@
 
 ## Primitives: `forge.Box`
 
-A rectangular solid intent, centered in XY with its base at Z=0.
+A rectangular solid intent, centered at the origin in X, Y and Z.
 
 Dimensions are in millimeters. Construction does not execute geometry.
 
 Backend execution: observed.
 
 ```python
-from forge import Box, Model
+from forge import Box
 
-model = Model(Box(60, 40, 10))
+model = Box(60, 40, 10)
 ```
 
 [IR evidence](../examples/single_box/ir.json)
@@ -26,12 +26,6 @@ Stub execution: simulated.
 ## Diagnostics: `forge.ForgeError`
 
 A failure with a stable code and optional model source location.
-
-Backend execution: not present.
-
-## Models: `forge.Model`
-
-A collection of geometry objects defining one model.
 
 Backend execution: not present.
 
@@ -53,7 +47,7 @@ Backend execution: not present.
 
 ## IR inspection: `forge.ir.BoxIR`
 
-Immutable box definition in millimeters.
+Immutable box centered on the XYZ origin, in millimeters.
 
 Attributes:
     length: Positive X dimension.

@@ -2,7 +2,7 @@
 
 ## forge.Box
 
-A rectangular solid intent, centered in XY with its base at Z=0.
+A rectangular solid intent, centered at the origin in X, Y and Z.
 
 Dimensions are in millimeters. Construction does not execute geometry.
 
@@ -49,24 +49,6 @@ Return the diagnostic for structured consumers.
 Return a concise human-readable diagnostic.
 
 - `location: dict[str, object] | None`
-## forge.Model
-
-A collection of geometry objects defining one model.
-
-### `__init__(objects: Shape) -> None`
-
-Create a model containing at least one geometry object.
-
-Args:
-    *objects: Geometry objects in declaration order.
-
-Raises:
-    ForgeError: The model has no shapes or contains an invalid object.
-
-### `to_ir() -> ModelIR`
-
-Convert each geometry object through its own IR contract.
-
 ## forge.backend.stub.StubBackend
 
 Simulate supported execution and retain a session-local operation trace.
@@ -128,7 +110,7 @@ Close the active backend, if any.
 
 ### `load_model(path: Path) -> ModelIR`
 
-Execute a trusted Python file defining a Model named model.
+Execute a trusted Python file defining a Shape named model.
 
 Args:
     path: Path to the Python model script.
@@ -157,7 +139,7 @@ Capture an image with caller-selected settings and destination.
 
 ## forge.ir.BoxIR
 
-Immutable box definition in millimeters.
+Immutable box centered on the XYZ origin, in millimeters.
 
 Attributes:
     length: Positive X dimension.
