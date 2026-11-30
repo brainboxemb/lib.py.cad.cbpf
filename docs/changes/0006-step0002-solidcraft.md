@@ -1,0 +1,135 @@
+# Change 0006 — Step0002: first real backend
+
+Status: proposed for maintainer review. Issue #12. S1 code and evidence
+are on main and dev; source/evidence review remains the phase gate.
+
+## Goal
+
+Execute the existing single-box user model on a real SolidCraft runtime
+without changing the public modeling script or coupling the engine to Box.
+Retain step0001 unchanged and independently executable.
+
+~~~python
+from forge import Box, Model
+
+model = Model(Box(60, 40, 10))
+~~~
+
+Expected geometry in millimeters: one solid, bounds X [-30,30],
+Y [-20,20], Z [0,10], volume 24000 mm³. These are independent acceptance
+expectations, not values copied from the backend output.
+
+## Responsibilities and public contract
+
+Copy the accepted S1 source as the starting point of step0002, with its own
+distribution metadata and isolated tests. Do not import from step0001.
+
+~~~text
+step0002/
+  pyproject.toml
+  runtime.yml
+  src/forge/
+    engine.py
+    frontend/
+    ir/
+    backend/
+      solidcraft/
+        ...
+  examples/model.py
+  tests/static/
+  tests/unit/
+  tests/integration/
+  tests/backend/
+~~~
+
+The ForgeEngine.load_model(path) -> ModelIR contract is unchanged. Add
+a separate execution entry point that accepts a ModelIR and a backend
+object, and returns a typed execution result. The backend is injected;
+loading remains usable without backend installation. A single concrete
+backend object owns SolidCraft communication, translation, lifecycle and
+backend-specific handles. A small backend interface is justified by
+substitution in controlled tests and by the future second backend. Do
+not add a registry, compiler hierarchy, orchestration manager or a generic
+command language. Introduce a separate orchestrator only if it owns
+substantial coordination that cannot be kept clearly in the engine.
+
+ModelIR and ShapeIR carry intent; no backend IDs, file paths or SolidCraft
+command names in frontend or IR. Dispatch on concrete geometry belongs
+inside the SolidCraft backend, never in the generic engine or CLI.
+Unsupported IR produces a structured backend diagnostic, not a silent skip.
+Backend results are separate from input intent. CLI selection is explicit
+(proposed --backend solidcraft); existing backend-free invocation still
+returns inspection IR.
+
+## Runtime and communication
+
+The owning docker.cad.solidcraft main currently pins RUNTIME_VERSION=0.3.8
+and SOLIDCRAFT_VERSION=0.50.0 in versions.env. This is a source observation,
+not proof that an immutable v0.3.8 image is available. The runtime owner's
+plan still describes v0.3.7 as the latest published release. Resolve the
+actual released image and digest before implementation; do not silently
+use edge, latest, or assume a newer release is qualified.
+
+Use the role image ghcr.io/brainboxemb/cad-solidcraft:<verified immutable
+tag>, configured in step0002/runtime.yml, not hardcoded in ci.yml.
+Record exact image digest, CLI version and command capabilities.
+The runtime's own smoke script demonstrates solidcraft-cli commands,
+solid.box, run --results --json-out --save and snapshot. Investigate the
+supported live/interactive API first. Prefer a stateful session if it has a
+stable supported contract; otherwise use the documented result-bearing CLI
+with explicit persisted model/session state. Do not claim a live session
+from a file-only compilation. Do not invent commands or geometry fields:
+inspect the actual runtime registry and responses for the chosen version.
+
+The backend must receive actual results, inspect their success and use the
+returned identity or saved design for a subsequent actual geometry query.
+A generated command list alone is not acceptance. Use the supported
+geometry query mechanism to verify actual solid count, bounds and volume.
+If the chosen runtime cannot expose a required measurement, record the
+gap before changing the verification contract. Backend-specific transport
+format is not the public Forge model representation.
+
+## Diagnostics and evidence
+
+Reuse ForgeError conventions. Define stable backend diagnostics for
+runtime unavailable, unsupported operation, command failure and invalid
+response; include execution/operation correlation and underlying cause.
+Keep source location where known, never fabricate it.
+
+Capture actual evidence under build/step0002/examples/single_box/:
+- ir.json (existing frontend contract)
+- execution.json (correlation ID, IR shape index, actual requests/results)
+- verification.json (expected, observed, tolerance, pass/fail per check)
+- native design and preview if produced by the runtime
+- version/setup and command logs with provenance in the manifest
+
+Generate a concept/backend execution overview linked to API symbol,
+IR operation and observed request/result. No inferred success from a
+render alone. Pages displays these artifacts without running CAD, labels
+expected vs measured values, links native artifacts directly, and renders
+actual preview only if present.
+
+## Qualification
+
+Extend the shared runner with explicit backend setup/health and backend
+test checks; keep backend-free checks independent of runtime availability.
+One GitHub runner per workflow, use the existing role image only for the
+runtime-dependent stage. No additional GitHub runner for backend or Pages.
+The all-step regression includes step0001 and step0002 in isolated
+environments. Continue-on-error preserves frontend evidence when runtime
+setup fails; failed or blocked required checks cannot publish green builds.
+
+Unit: fake transport/result tests cover command translation and explicit
+failure paths. Integration: real unchanged model.py in a backend-free
+environment. Backend: real runtime, one solid, actual geometry checks,
+trace and native result. Test missing runtime and unsupported IR without
+adding a fake public Sphere implementation. Verify that step0001 remains
+green in all-step mode. Review actual source and evidence before S3.
+
+REQ-006/007/008/025 are the new phase targets; retain REQ-001–005,
+018/021–024/026. S3 remains two independent objects without backend.
+
+Open decisions: exact immutable runtime release and digest, supported
+transport and query contract, execution result shape, CLI syntax and
+numeric tolerances. No backend code or runtime dependency is authorized
+until this change is accepted.
