@@ -1,0 +1,42 @@
+{
+  "step": "step0001",
+  "source_sha": "f4b70f7c1dc0c37fe3e29e588405aadbbb4d9274",
+  "branch": "dev",
+  "exploratory": false,
+  "gates": {
+    "static": "passed",
+    "unit": "passed",
+    "integration": "passed",
+    "docs": "passed"
+  },
+  "python": "3.12.16",
+  "dependencies": [
+    "colorama==0.4.6",
+    "coverage==7.18.0",
+    "forge-dev-step0001 @ file:///home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/step0001",
+    "forge-dev-tools @ file:///home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/tools",
+    "griffe==1.7.3",
+    "iniconfig==2.3.1",
+    "mypy==1.15.0",
+    "mypy_extensions==1.2.0",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "pytest==8.3.5",
+    "pytest-cov==6.1.1",
+    "PyYAML==6.0.2",
+    "ruff==0.11.13",
+    "types-PyYAML==6.0.12.20250516",
+    "typing_extensions==4.16.0"
+  ],
+  "artifacts": [
+    "docs/api.json",
+    "docs/concepts.md",
+    "docs/reference.md",
+    "examples/single_box/ir.json",
+    "tests/coverage.xml",
+    "tests/docs.xml",
+    "tests/integration.xml",
+    "tests/static.xml",
+    "tests/unit.xml"
+  ]
+}

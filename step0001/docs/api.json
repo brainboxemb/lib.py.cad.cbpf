@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "step": "step0001",
+  "symbols": [
+    {
+      "symbol": "forge.Box",
+      "canonical_symbol": "forge.frontend.box.Box",
+      "source": "src/forge/frontend/box.py",
+      "line": 6,
+      "description": "A rectangular solid intent, centered in XY with its base at Z=0.\n\nDimensions are in millimeters. Construction does not execute geometry.",
+      "concept": "primitives.box",
+      "group": "Primitives",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(length: float, width: float, height: float) -> None",
+          "description": "Create a box intent.\n\nArgs:\n    length: Positive dimension along X.\n    width: Positive dimension along Y.\n    height: Positive dimension along Z.\n\nRaises:\n    TypeError: A dimension is not an int or float, or is a bool.\n    ValueError: A dimension is not finite and strictly positive."
+        },
+        {
+          "name": "to_ir",
+          "signature": "to_ir() -> BoxIR",
+          "description": "Return the immutable backend-independent box definition."
+        }
+      ],
+      "example": "examples/model.py",
+      "ir_evidence": "../examples/single_box/ir.json"
+    },
+    {
+      "symbol": "forge.engine.ForgeEngine",
+      "canonical_symbol": "forge.engine.ForgeEngine",
+      "source": "src/forge/engine.py",
+      "line": 10,
+      "description": "Load CAD model files independently of any backend.",
+      "concept": "execution.load-model",
+      "group": "Engine",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "load_model",
+          "signature": "load_model(path: Path) -> BoxIR",
+          "description": "Execute a trusted Python file defining a single Box named model.\n\nArgs:\n    path: Path to the Python model script.\n\nReturns:\n    The backend-independent IR of the model.\n\nRaises:\n    ValueError: The file does not define a model.\n    TypeError: The model is not a Box.\n    OSError: The file cannot be read."
+        }
+      ]
+    },
+    {
+      "symbol": "forge.ir.BoxIR",
+      "canonical_symbol": "forge.ir.box.BoxIR",
+      "source": "src/forge/ir/box.py",
+      "line": 7,
+      "description": "Immutable box definition in millimeters.\n\nAttributes:\n    length: Positive X dimension.\n    width: Positive Y dimension.\n    height: Positive Z dimension.",
+      "concept": "inspection.box-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(length: float, width: float, height: float) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "length",
+          "type": "float"
+        },
+        {
+          "name": "width",
+          "type": "float"
+        },
+        {
+          "name": "height",
+          "type": "float"
+        }
+      ]
+    }
+  ]
+}
