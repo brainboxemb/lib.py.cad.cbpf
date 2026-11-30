@@ -59,3 +59,9 @@ REQ-027 now exercises actual backend lowering, identity binding and
 JSON-RPC response handling with a substituted connector. REQ-015 still
 requires a second real backend. Native geometry and simulated evidence
 remain distinct. No change to public modeling or earlier snapshots.
+
+## Change 0020
+
+REQ-010/011/012/024/027: ordered mixed Boolean execution and observed
+identity dependencies through the same session and connector. Single
+surviving body scope; no component or multi-body public contract.

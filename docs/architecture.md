@@ -135,3 +135,10 @@ The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
 See [change 0018](changes/0018-connector-substitution.md). S3's separate
 StubBackend is historical, not the current testing architecture.
+
+## S6 ordered Boolean execution
+
+See [change 0020](changes/0020-ordered-booleans.md). Extend BooleanIR
+with cut/intersect, preserve the dependency tree, and bind typed native
+commands to earlier observed results. Composite tools can be realized
+before native combine; no new public geometry layer.
