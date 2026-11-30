@@ -157,10 +157,16 @@ class SolidCraftBackend(Backend):
         changed = response.get("changed_bodies")
         removed = response.get("removed_bodies")
         bodies = response.get("bodies")
-        if not all(
-            isinstance(names, list)
-            and all(isinstance(name, str) and name for name in names)
-            for names in (created, changed, removed, bodies)
+        if (
+            not isinstance(created, list)
+            or not isinstance(changed, list)
+            or not isinstance(removed, list)
+            or not isinstance(bodies, list)
+            or not all(
+                isinstance(name, str) and name
+                for names in (created, changed, removed, bodies)
+                for name in names
+            )
         ):
             raise SolidCraftBackend._invalid("Missing body identity lists.")
         if target is None:

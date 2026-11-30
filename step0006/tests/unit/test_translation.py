@@ -14,7 +14,9 @@ def test_box_translation(dimensions, corner) -> None:
     ir = Box(*dimensions).to_ir()
     translator = SolidCraftTranslator()
     commands = translator.translate(ModelIR((ir,)))
-    assert [step.command for step in commands] == [BoxCommand(*dimensions, corner, "Box")]
+    assert [step.command for step in commands] == [
+        BoxCommand(*dimensions, corner, "Box")
+    ]
     assert translator.translate_shape(ir) == commands
 
 

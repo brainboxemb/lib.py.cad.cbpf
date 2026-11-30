@@ -11,8 +11,11 @@ description: |
   Chain multiple unions to build one part. Parentheses specify
   the composition order. The result can be moved like a primitive.
 
-  SolidCraft supports connected unions with one surviving body.
-  Composite operands retain their Boolean relationships. This is not a group
+  Composite operands retain their Boolean relationships.
+
+  Current implementation limitation: the S6 Forge SolidCraft backend
+  supports connected unions with one surviving native body. Review of
+  empty and multi-body results is tracked in design issue #44. This is not a group
   of independent objects or an assembly.
 usage:
   - description: Combine two overlapping boxes.

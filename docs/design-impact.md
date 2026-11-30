@@ -71,3 +71,10 @@ No change to the modeling API, library behavior or other snapshots.
 REQ-010/011/012/024/027: ordered mixed Boolean execution and observed
 identity dependencies through the same session and connector. Single
 surviving body scope; no component or multi-body public contract.
+
+## Per-step design logs
+
+Record accepted choices and temporary constraints separately. S6's
+single surviving native body and preserved identity requirement is a
+qualification boundary, not a permanent Shape invariant. Revisit empty
+and multi-body results before independent objects and Components (#44).

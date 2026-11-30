@@ -8,3 +8,5 @@ covers one surviving solid, not arbitrary multi-body CSG.
 
 See [change 0020](../docs/changes/0020-ordered-booleans.md).
 Earlier snapshots remain standalone.
+
+See the [design log](design-log.md) for temporary limitations and open decisions.

@@ -6,8 +6,12 @@ summary: Subtract the right shape from the left shape.
 description: |
   Subtract the right shape from the left shape.
   The operands remain unchanged; the result is a composite Shape.
-  Use parentheses to make the order of mixed Boolean operations explicit.
-  SolidCraft S6 requires a single surviving body.
+  Use parentheses to control the order of mixed Boolean operations.
+
+  Current implementation limitation: the S6 Forge SolidCraft backend
+  supports results with one surviving native body and preserved target
+  identity. Empty and split results are outside this step's scope.
+  This is not a permanent API restriction; see design issue #44.
 usage:
   - description: Cut a rectangular through-hole.
     code: |
