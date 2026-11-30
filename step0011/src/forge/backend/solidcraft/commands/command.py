@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, replace
 
 
 class Command(ABC):
@@ -20,12 +19,9 @@ class Command(ABC):
         return self
 
 
-@dataclass(frozen=True)
 class BodyCommand(Command):
     """A dataclass command with a body_name input supplied by its subclass."""
 
+    @abstractmethod
     def bind(self, target: str | None, tool: str | None) -> Command:
-        """Replace the target using the observed name; never predict it."""
-        if tool is not None:
-            raise ValueError("A single-body command cannot consume a tool.")
-        return replace(self, body_name=target) if target is not None else self
+        """Bind the observed name to the concrete body's typed command."""

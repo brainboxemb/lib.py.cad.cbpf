@@ -1,6 +1,6 @@
 """Native SolidCraft sphere command."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from forge.backend.solidcraft.commands.command import BodyCommand
 
@@ -13,6 +13,12 @@ class SphereCommand(BodyCommand):
     center: tuple[float, float, float]
     body_name: str | None
     operation: str = "new"
+
+    def bind(self, target: str | None, tool: str | None) -> BodyCommand:
+        """Bind the observed target while preserving this command's fields."""
+        if tool is not None:
+            raise ValueError("A single-body command cannot consume a tool.")
+        return replace(self, body_name=target) if target is not None else self
 
     def to_dict(self) -> dict[str, object]:
         """Return the native command with an explicit target or new body name."""
