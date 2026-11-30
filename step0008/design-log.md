@@ -8,11 +8,14 @@ Status: candidate. [Change 0026](../docs/changes/0026-primitive-origin-and-place
   Duplicate or conflicting selector axes are model-definition errors.
 - ShapeIR retains the constructor datum and its world position. Center
   resolution is backend-neutral, analytic and uses literal dimensions.
-- at() replaces position, move() accumulates. The proposed default of at()
+- at() replaces position, move() accumulates. The accepted default of at()
   is the constructor datum; explicit anchor selects another datum for this
   placement without redefining local origin.
 - attach describes a dependency; Boolean operators determine how to use
   positioned geometry. Attach and align are separate future proofs.
+
+User confirmed the constructor-origin default on 2026-11-30; the legacy
+CENTER default is deliberately not retained.
 
 ## Temporary limitations
 

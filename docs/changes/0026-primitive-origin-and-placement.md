@@ -1,7 +1,6 @@
 # Change 0026 — S8 primitive origin and absolute placement
 
-Status: implementation authorized in design discussion 2026-11-30; candidate
-details below require review before acceptance. Refs #52. S7 is the frozen
+Status: implementation authorized in design discussion 2026-11-30; constructor-origin default confirmed 2026-11-30. Refs #52. S7 is the frozen
 baseline (f1b6f70370c95d2f638d2932d826575b435bb381).
 
 ## Public contract
@@ -19,12 +18,12 @@ baseline (f1b6f70370c95d2f638d2932d826575b435bb381).
   h/2 * abs(u_i) + d/2 * sqrt(max(0, 1-u_i**2)), with normalized direction u.
 - move(x=0,y=0,z=0) remains relative and immutable.
 - at(x=0,y=0,z=0,*,anchor=None) places one primitive absolutely, never
-  accumulating previous moves. Omitted coordinates are zero. Candidate choice:
+  accumulating previous moves. Omitted coordinates are zero. Accepted choice:
   omitted anchor uses the constructor datum (local origin); explicit anchor
   places that selected datum without changing the persistent local origin.
   The old Forge defaults to CENTER even after a non-center constructor anchor.
   Explicit anchor=Anchor.CENTER preserves that old behavior. This is a
-  deliberate migration difference to review. Shape-to-shape at is excluded.
+  deliberate migration difference. Shape-to-shape at is excluded.
   Composite at is deferred until its origin contract is reviewed.
 - attach and Boolean operations stay separate: attachment specifies a geometric
   dependency, + / - / & determines the operation. Neither attach nor align is
