@@ -1,0 +1,30 @@
+# API documentation and discovery design
+
+Status: proposed; first implementation/selection at S1.
+
+Use Google-style docstrings, typed signatures and explicit public exports. Public API documentation describes semantics, units, defaults, errors, side effects and examples when relevant. Public method signatures are extracted rather than transcribed. Group symbols by meaningful CAD concepts, initially Primitives.
+
+## Tool selection
+
+[Griffe](https://mkdocstrings.github.io/griffe/) is the first candidate for source-based API extraction and JSON serialization. Test source-only mode with runtime dependencies absent. [Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html), [Napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) and autosummary are an alternative; conventional autodoc imports modules, which is a consideration for backend-free generation.
+
+Do not pick a second website system solely to extract API data. Render Markdown for later Hugo/Hextra presentation, following shared site conventions. Generated output belongs in build evidence, not manually edited source.
+
+## Ownership and linkage
+
+| Data | Authoritative source |
+| --- | --- |
+| Public names, signatures, types, descriptions | Python exports, definitions, docstrings |
+| Concept membership | Minimal explicit metadata near owning API, or module grouping if sufficient |
+| Example source | Executable integration example |
+| IR operation | Actual generated IR evidence |
+| Backend execution | Actual instrumented request/result from backend test |
+| Supported backend/step | Observed capability with provenance; distinguish not tested, not supported, failed and verified |
+
+Proposed linkage: stable concept key (e.g. primitives.box), public qualified symbol, example ID, IR operation ID and execution correlation ID. A documentation join links these without asserting that one API call always maps to one backend action. Do not add runtime decorators just for documentation if static extraction suffices.
+
+S1 generates API JSON, Markdown reference and concept overview, with links to source and example IR. S2 extends the overview with actual backend traces and verified geometry. Example output may contain backend request details but neutral API docs must not duplicate backend commands. Record step and source commit for provenance; keep private or sensitive runtime data out of publication.
+
+## Future MCP and skills
+
+Forge owns API metadata and modeling guidance. An MCP adapter consumes version-compatible public discovery and execution contracts. Skills provide modeling strategy and tested examples; generate/check symbol references from the same API inventory. No MCP server or skill framework is introduced in S1.
