@@ -167,6 +167,9 @@ def test_scripted_connector_evidence() -> None:
         "anchored_cylinder",
         "absolute_box",
         "absolute_sphere",
+        "attach_side",
+        "attach_top",
+        "attach_cut",
     ):
         folder = STEP / "examples"
         if case != "single_box":
@@ -200,6 +203,9 @@ def test_scripted_connector_evidence() -> None:
             "anchored_cylinder",
             "absolute_box",
             "absolute_sphere",
+            "attach_side",
+            "attach_top",
+            "attach_cut",
         }:
             assert ir.to_dict() == json.loads(expected_ir.read_text(encoding="utf-8"))
         with forge:
