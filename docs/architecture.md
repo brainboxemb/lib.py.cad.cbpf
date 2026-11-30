@@ -43,7 +43,7 @@ A Python script can create model intent alone. IR is an in-memory representation
 
 Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
 
-S1 introduces only frontend and IR. S2 adds execution and backend modules. S3 retains S2 code but proves multi-object frontend behavior without runtime. Do not create empty packages for future layers.
+S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution and orchestration. S3 retains S2 code but proves multi-object frontend behavior without runtime. Do not create empty packages for future layers.
 
 ## Design review per step
 
