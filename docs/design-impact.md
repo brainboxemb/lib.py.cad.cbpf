@@ -6,13 +6,15 @@ Status: accepted baseline. This records present constraints and deferred decisio
 | --- | --- | --- | --- |
 | REQ-001/002/003 | Pure frontend and IR; inspect intent independently | Backend types would prevent portable models | IR schema/versioning beyond first evidence |
 | REQ-006/007/008 | Plan active request/result boundary and separate runtime setup | File-only pipeline cannot resolve runtime queries | Transport, session lifecycle, errors, batching at S2 |
-| REQ-009/016 | Avoid assuming one global body; distinguish objects in S3 | Accidental union, ambiguous identity | Model root and occurrence types when needed |
+| REQ-009/016 | Avoid assuming one global body; distinguish independent objects in a later step | Accidental union, ambiguous identity | Model root and occurrence types when needed |
 | REQ-010/011 | Preserve geometric semantics and coordinate conventions | Inconsistent transforms or operand ordering | Actual operations and alignment API |
 | REQ-012/014 | Keep model intent separate from runtime identities | Topology changes can invalidate handles | Stable feature identity and resolution strategy |
 | REQ-013/017 | Do not hard-code that all future values must be literals | Expressions/configurations may require IR evolution | Parameter expression and configuration system |
 | REQ-015 | No backend imports in public library; explicit capability gaps | Lowest-common-denominator API or hidden backend behavior | Prove second adapter before generalizing |
 | REQ-005/018/020/021/025 | Document public names/types and concepts; use real examples | Documentation drift, unverified skill claims | Extractor/output schema and metadata mechanism in S1 |
 | REQ-019 | MCP consumes public API/discovery and execution entry points | Duplicate API knowledge or leaked handles | MCP tools, protocol, deployment, compatibility checks |
+| REQ-027 | In-process stub uses the existing Backend contract and session lifecycle | Simulated IDs must not be interpreted as measured geometry | Second real CAD backend remains separate (REQ-015) |
+| REQ-028 | Exclusive candidate evidence lane, read-only qualification | Focused results are exploratory; no permanent publication | Focused PR preview extension, if approved |
 | REQ-004/022/023/024 | Isolated tests, deterministic evidence, shared tooling | Snapshot drift and expensive repeated CI | Exact test runner and override schema in S0/S1 |
 
 ## Review questions
@@ -21,17 +23,39 @@ Does a new abstraction have a real responsibility? Can the public entry point an
 
 ## Open decisions
 
-S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: decide how multiple objects are explicitly represented. No claim is made that the production Forge API or its IR will remain compatible with this experiment.
+S1: choose package names, units/origin and validation, simplest typed IR, public export rules and documentation extraction approach. S2: choose the real SolidCraft interaction, setup/pins, result and error semantics, and trace identifiers. S3: prove the backend substitution contract; S4: prove typed Boolean Join intent; S5 executes it, S6 adds Cut and Intersect. Independent objects remain a later proof. No claim is made that the production Forge API or its IR will remain compatible with this experiment.
 
 S1 model-file loading: keep Python execution and model-result selection in the engine, not the frontend or test tooling. Engine imports the public library; no reverse dependency. S2 adds active backend execution.
 
-One distribution per step: preserve separation through module dependencies, not separate installations. The top-level ForgeEngine object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.
+One distribution per step: preserve separation through module dependencies, not separate installations. The top-level Forge object owns model loading; Box and BoxIR use composition. Backend-specific subpackages and optional runtime dependencies are introduced with concrete execution. No new inheritance or wrapper is required for S1.
 
-## Proposed review #33
+Change 0012 corrects S1–S4: the script result is a direct Shape,
+matching Forge modeling syntax. The loader normalizes it into existing
+ModelIR directly. The public Model class is removed, with no compatibility
+path; independent object semantics remain deferred. The feature scope of each snapshot remains unchanged.
 
-The [three-use-case design](design/shape-ir-backend.md) evaluates a
-common ShapeIR with geometric payload and placement property, plus
-ordered Boolean operands. It addresses REQ-001/002/003/006/008/010/011/024
-without introducing a Component or history framework. REQ-009/014/016
-remain separate proofs. Snapshot migration and the distinction between
-placement and authored history require explicit approval before code.
+Change 0013 brings relative XYZ translation intent into S4, with native
+execution in S5. Change 0014 explicitly corrects the Box origin in S1–S4
+to the production CENTER default. The native adapter owns conversion to
+corner coordinates; the IR schema is unchanged. Anchor selection remains
+deferred.
+
+## Change 0016
+
+S5 replaces the parallel frontend/IR hierarchy with common ShapeIR
+composition. REQ-001/002/003/006/008/010/011/024 receive end-to-end
+proof. REQ-009/014/016 remain deferred; no implicit public components
+or history features. S1–S4 stay frozen.
+
+## Change 0017
+
+Documentation-only refinement of REQ-005/018/021/025. Usage and summary
+improve discovery; full expected IR stays in independent fixtures.
+No runtime or modeling contract change.
+
+## Change 0018
+
+REQ-027 now exercises actual backend lowering, identity binding and
+JSON-RPC response handling with a substituted connector. REQ-015 still
+requires a second real backend. Native geometry and simulated evidence
+remain distinct. No change to public modeling or earlier snapshots.

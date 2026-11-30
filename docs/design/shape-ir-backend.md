@@ -1,6 +1,6 @@
 # Shape, IR and backend — three use cases
 
-Status: PROPOSED — architecture review #33, 2026-11-30.
+Status: APPROVED design direction — maintainer approval 2026-11-30, issue #33.
 This document is design pseudocode, not implemented API or runtime evidence.
 Baseline: qualified dev f13926b. The use-case numbers below are design
 increments, not a renumbering of the existing step0001–step0004 snapshots.
@@ -106,8 +106,8 @@ execute(shape_ir):
 The native adapter receives the neutral definition, not the frontend object.
 The actual SolidCraft command is selected in the adapter; native identity
 comes from its response. The expected closed body has bounds
-[-5,-5,-2.5] to [5,5,2.5] and volume 500 mm³. Stub verifies its
-execution contract, not geometry.
+[-5,-5,-2.5] to [5,5,2.5] and volume 500 mm³. The scripted connector verifies backend and protocol behavior,
+not geometry.
 
 ## 3. Use case 2 — one placed Shape
 
@@ -447,18 +447,16 @@ Neither alternative is selected for the initial three cases.
 
 For each case: review the API contract, follow frontend code top-down,
 inspect the exact neutral IR, then review the backend lowering and
-observed native evidence. Stub evidence stays labeled simulated.
+observed native evidence. Scripted connector evidence stays labeled simulated (change 0018).
 Do not introduce a fourth use case until the third has a reviewed
 end-to-end proof.
 
-Open decisions for maintainer review:
-- Is geometric placement a common ShapeIR position property for UC2,
-  with explicit history features deferred?
-- Is composite Shape sufficient for UC3, with Component/occurrence
-  ownership deferred to an independent use case?
-- How should the existing step snapshots evolve? This proposal does
-  not authorize rewriting accepted snapshots or changing their numbering.
-  Plan the migration after the design decision; retain verified regressions.
+Approved direction: common ShapeIR with geometric position; composite
+Shape preserves the Boolean tree; component ownership belongs to the
+backend context for these use cases. Keep accepted S1–S4 unchanged and
+implement the design as S5 (change 0016). Explicit history, reusable
+components and occurrences remain later use cases. Native qualification
+is required before implementation acceptance.
 
 REQ-001/002/003, REQ-006/008, REQ-010/011 and REQ-024 are directly
 affected. REQ-009/014/016 are deliberately deferred, not discarded.

@@ -20,7 +20,7 @@ Forge Engine (top-level execution subsystem)
 Backend adapter <--> CAD runtime
 ~~~
 
-The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
+The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
 
 | Owner | Responsibility | Must not own |
 | --- | --- | --- |
@@ -33,17 +33,17 @@ The engine is the overall execution subsystem, not a compiler between files. An 
 
 ## Dependency direction
 
-Frontend may depend on IR. Engine may depend on IR and an explicit backend communication boundary. A backend implementation may use the agreed boundary and neutral operation types; it must not import frontend internals or orchestrator implementation. IR does not depend on other Forge layers. Composition/startup chooses a backend outside the frontend. Documentation and MCP consume public contracts. Exact package placement of the backend contract is deferred to S2.
+Frontend may depend on IR. Engine may depend on IR and an explicit backend communication boundary. A backend implementation may use the agreed boundary and neutral operation types; it must not import frontend internals or orchestrator implementation. IR does not depend on other Forge layers. Composition/startup chooses a backend outside the frontend. Documentation and MCP consume public contracts. The S2/S3 shared Backend contract is in forge/backend/__init__.py.
 
 ## Runtime interaction
 
-A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, the orchestrator invokes the backend and consumes its result. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. The exact synchronous/asynchronous protocol, lifecycle and resource ownership are S2 design decisions.
+A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, Forge invokes the configured backend and consumes its result. A separate orchestrator is not needed for S2/S3. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. S2 uses synchronous library calls and a persistent native session; S3 additionally supports in-process simulated execution.
 
 ## Incremental snapshots
 
 Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.
 
-S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution and orchestration. S3 retains S2 code but proves multi-object frontend behavior without runtime. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
+S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/<type>/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.
 
 ## Design review per step
 
@@ -51,19 +51,87 @@ Explain the change in responsibilities, API, dependency graph, requirement impac
 
 ## Object-oriented design
 
-Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and ForgeEngine consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.
+Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and Forge consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.
 
 ## Generic model loading and diagnostics
 
-The engine loads the frontend Model contract and returns ModelIR, without
-knowledge of concrete geometry. Model owns Shape objects and converts them
-polymorphically into ShapeIR values. ForgeError is a shared diagnostic
+All corrected snapshots load a Shape directly and wrap its polymorphic
+ShapeIR in ModelIR. There is no public Model wrapper or compatibility
+path. The loader does not know concrete geometry. ForgeError is a shared diagnostic
 contract with stable codes, source context and exception chaining. The CLI
 renders the same error object consumed by future MCP integrations.
 
-## Proposed Shape / IR / backend design review
+## S2 object-oriented backend translation
 
-See [three end-to-end use cases](design/shape-ir-backend.md) (#33) for
-the proposed incremental frontend, neutral IR and backend design,
-including placement and composition. This is a review proposal, not
-an accepted replacement for the architecture above.
+Forge is an importable library. Examples and the optional CLI are clients.
+The backend adapter owns the concrete translator and command objects.
+For the first primitive, Box -> BoxIR -> BoxCommand is a typed object
+chain. SolidCraftTranslator maps model and shape IR to Command objects;
+the execution coordinator uses their shared contract, and only the
+native transport boundary needs command dictionaries. The IR must not
+import backend commands. Runtime responses remain execution data.
+
+## S2 library lifecycle
+
+Forge() starts backend-free. configure_backend(backend) selects an explicit
+backend without opening it; Forge owns the separate open/close lifecycle.
+Reconfiguration is rejected while a backend session is active. Execute returns observed created identities and does not
+implicitly measure, save, render or write evidence. The active backend
+remains available for subsequent operations. Forge exposes independent
+measurement, save and screenshot operations, with caller-configured
+output and view settings. The backend implements native mechanisms.
+Qualification is a client of this library, not a workflow inside it.
+
+
+## S3 backend substitution
+
+StubBackend implements the existing Backend ABC and owns its session state
+and deterministic trace. It consumes ModelIR, without importing frontend
+or native SolidCraft code. Change 0012 removes the public Model wrapper from S1–S4; execution and
+backend contracts remain unchanged.
+Backend choice is made by the client, not the model or the IR. Execution
+returns backend-scoped identities; stub identities are simulated, not
+geometry handles. Measure, save and screenshot are explicitly unsupported
+by the stub. There is no capability registry or second engine.
+Documentation distinguishes successful simulated execution from verified
+native geometry. REQ-015 still requires a second real CAD adapter.
+
+
+## S4 Boolean intent
+
+Shape defines the + and | join operators. BooleanShape owns its two
+operands and converts them polymorphically to an immutable BooleanIR.
+The ordered nested IR retains operation and operands without calculating
+geometry. The public example returns a Shape directly. S4 retains the corrected loader, lifecycle, ModelIR and concrete
+adapters unchanged. Join is unsupported on
+both backends until S5. Independent objects and assemblies are separate
+concerns and are not represented by +.
+
+## S4 relative translation
+
+Shape.move(x=0, y=0, z=0) constructs TranslationShape with immutable
+TranslationIR. The operand tree preserves relative placement and Boolean
+ordering without runtime work. No rotation or anchoring is introduced. S5 executes translation and Join together.
+
+## Default primitive origin
+
+Change 0014 corrects Box in every snapshot to match production Forge:
+centered on the origin in X, Y and Z. BoxIR dimensions retain the same
+schema; the SolidCraft translator maps the centered definition to its
+corner-based command. Explicit anchor selection is deferred until a
+concrete use case. No frontend geometry evaluation is required.
+
+## S5 Shape composition (approved direction)
+
+See [three end-to-end use cases](design/shape-ir-backend.md) and
+[change 0016](changes/0016-shape-composition.md). The latest snapshot
+will use common immutable ShapeIR with geometry and position, with
+Boolean payloads retaining the operand tree. The S4 section above
+records the earlier snapshot, not the S5 architecture.
+
+## S5 connector substitution (change 0018)
+
+The SolidCraft backend and its protocol session run unchanged in both
+native and scripted tests. Only the line-oriented Connector is injected.
+See [change 0018](changes/0018-connector-substitution.md). S3's separate
+StubBackend is historical, not the current testing architecture.

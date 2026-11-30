@@ -5,22 +5,18 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0004 — Boolean Join frontend and IR (#23)
+### Step0005 — Common Shape and connector substitution (#33, #36)
 
-Approved revised change 0011: retain production Forge semantics. A + B
-(or A | B) creates one Boolean Join intent with ordered nested operands,
-not a group of independent objects. Prove the existing Model root,
-operator API, typed IR and clean installed example without CAD runtime.
-Both backends must reject the new intent explicitly until S5; retain
-single-box regression. Review generated API and evidence before S5.
-
-### Step0005 — Boolean Join backend execution
-
-After S4 acceptance, document and review real Join execution using the
-same example on StubBackend and SolidCraft. Prove result identity,
-actual native geometry and trace; keep simulated evidence separate.
-Use an overlapping, non-contained box pair so the result differs
-from each operand. No other Boolean operation is required in S5.
+Implement the approved [three-use-case design](design/shape-ir-backend.md)
+in a new independently installable S5 snapshot (PR #35). Changes 0016,
+0017 and 0018 cover common immutable ShapeIR, geometric placement,
+ordered composites, readable API usage and the real SolidCraft backend
+with native or scripted line connector. Preserve S1–S4. Qualify centered
+and translated boxes, overlapping and touching unions, chained and
+translated composites; compare independent wire fixtures and observed
+native geometry. Distinguish simulated and native evidence. Complete
+candidate and permanent Pages verification before S6. No public
+Component, explicit history move, or generic CSG expansion yet.
 
 ### Step0006 — Boolean Cut and Intersect
 
@@ -45,8 +41,7 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S4 -> S5 -> S6, with a review and qualification at each snapshot boundary.
+S5 composition and connector qualification -> S6, with qualification at each boundary.
 Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S2/S3 source and
-focused CI are integrated and qualified on dev, not yet promoted to
-the stable source lane.
+only at an explicitly reviewed meaningful boundary. S1–S4 corrections and S4 geometry intent are qualified on dev; stable
+CAD source promotion remains a separately reviewed boundary.
