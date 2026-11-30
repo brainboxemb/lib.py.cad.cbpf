@@ -20,9 +20,19 @@ The first command invoking Forge returns a ModelIR containing BoxIR. The
 second invocation intentionally fails: Sphere is not available in this step.
 The engine executes trusted Python, not sandboxed input.
 
+Programmatic use:
+
+```python
+from pathlib import Path
+
+from forge.forge import Forge
+
+ir = Forge().load_model(Path("step0001/examples/model.py"))
+```
+
 ## Architecture
 
-ForgeEngine loads a Model and returns ModelIR. Neither engine nor CLI knows
+Forge loads a Model and returns ModelIR. Neither engine nor CLI knows
 concrete shape types. Model converts its Shape objects polymorphically to
 ShapeIR; Box and BoxIR own their specific behavior. The IR root delegates
 inspection serialization to its children. The frontend and IR do not import

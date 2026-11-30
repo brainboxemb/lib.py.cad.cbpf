@@ -14,9 +14,9 @@ def test_generated_public_inventory() -> None:
         "forge.ForgeError",
         "forge.ir.BoxIR",
         "forge.ir.ModelIR",
-        "forge.engine.ForgeEngine",
+        "forge.forge.Forge",
     }
-    engine = symbols["forge.engine.ForgeEngine"]
+    engine = symbols["forge.forge.Forge"]
     assert any(
         "load_model(path: Path) -> ModelIR" == m["signature"] for m in engine["members"]
     )

@@ -20,7 +20,7 @@ Forge Engine (top-level execution subsystem)
 Backend adapter <--> CAD runtime
 ~~~
 
-The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level ForgeEngine object as an OO execution entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
+The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.
 
 | Owner | Responsibility | Must not own |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Explain the change in responsibilities, API, dependency graph, requirement impac
 
 ## Object-oriented design
 
-Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and ForgeEngine consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.
+Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and Forge consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.
 
 ## Generic model loading and diagnostics
 

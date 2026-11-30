@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from forge import ForgeError, Model
-from forge.engine import ForgeEngine
+from forge.forge import Forge
 from forge.ir import BoxIR, ModelIR
 
 
@@ -13,7 +13,7 @@ def test_load_user_dimensions(tmp_path: Path) -> None:
         "from forge import Box, Model\nmodel = Model(Box(7 * 2, 4, 3))\n",
         encoding="utf-8",
     )
-    assert ForgeEngine().load_model(script) == ModelIR((BoxIR(14, 4, 3),))
+    assert Forge().load_model(script) == ModelIR((BoxIR(14, 4, 3),))
 
 
 @pytest.mark.parametrize(
@@ -32,7 +32,7 @@ def test_invalid_result(tmp_path: Path, source: str, code: str) -> None:
     script = tmp_path / "model.py"
     script.write_text(source, encoding="utf-8")
     with pytest.raises(ForgeError) as caught:
-        ForgeEngine().load_model(script)
+        Forge().load_model(script)
     assert caught.value.code == code
     assert caught.value.location is not None
     assert caught.value.location["path"] == str(script)
@@ -40,7 +40,7 @@ def test_invalid_result(tmp_path: Path, source: str, code: str) -> None:
 
 def test_missing_file(tmp_path: Path) -> None:
     with pytest.raises(ForgeError) as caught:
-        ForgeEngine().load_model(tmp_path / "missing.py")
+        Forge().load_model(tmp_path / "missing.py")
     assert caught.value.code == "MODEL_FILE_NOT_FOUND"
     assert isinstance(caught.value.__cause__, FileNotFoundError)
 
@@ -58,7 +58,7 @@ def test_shape_substitution(tmp_path: Path) -> None:
         "model = Model(Other())\n",
         encoding="utf-8",
     )
-    assert ForgeEngine().load_model(script).to_dict() == {
+    assert Forge().load_model(script).to_dict() == {
         "type": "model",
         "objects": [{"type": "test-only"}],
     }

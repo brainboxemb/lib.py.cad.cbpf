@@ -21,7 +21,7 @@ def generate(step: Path, output: Path) -> None:
     concept_source = (step / "api-concepts.yml").read_text(encoding="utf-8")
     concepts = yaml.safe_load(concept_source)["symbols"]
     symbols = {f"forge.{name}" for name in package.exports or []}
-    for module in ("ir", "engine"):
+    for module in ("ir", "forge"):
         symbols.update(
             f"forge.{module}.{name}" for name in package[module].exports or []
         )

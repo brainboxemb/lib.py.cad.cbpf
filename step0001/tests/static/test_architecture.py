@@ -13,10 +13,10 @@ def test_layer_dependencies() -> None:
             "sys",
             "contextlib",
             "pathlib",
-            "forge.engine",
+            "forge.forge",
             "forge.diagnostics",
         },
-        "engine.py": {
+        "forge.py": {
             "re",
             "runpy",
             "traceback",
@@ -64,7 +64,7 @@ def test_public_definitions_precede_private_helpers() -> None:
 
 
 def test_engine_has_no_concrete_geometry_dependency() -> None:
-    for name in ("engine.py", "__main__.py"):
+    for name in ("forge.py", "__main__.py"):
         tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
         assert not any(
             isinstance(node, ast.Name) and node.id in {"Box", "BoxIR"}
