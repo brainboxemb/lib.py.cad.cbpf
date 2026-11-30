@@ -18,12 +18,10 @@ def generate(step: Path, output: Path) -> None:
         resolve_aliases=True,
         docstring_parser=griffe.Parser.google,
     )
-    concepts = yaml.safe_load(
-        (step / "api-concepts.yml").read_text(encoding="utf-8")
-    )["symbols"]
-    symbols = {f"forge.{name}" for name in package.exports or []} | {
-        f"forge.ir.{name}" for name in package["ir"].exports or []
-    }
+    concept_source = (step / "api-concepts.yml").read_text(encoding="utf-8")
+    concepts = yaml.safe_load(concept_source)["symbols"]
+    symbols = {f"forge.{name}" for name in package.exports or []}
+    symbols.update(f"forge.ir.{name}" for name in package["ir"].exports or [])
     if set(concepts) != symbols:
         raise ValueError("Concept mapping does not match public exports")
     inventory = []
@@ -51,25 +49,25 @@ def generate(step: Path, output: Path) -> None:
                     {
                         "name": member_name,
                         "signature": _signature(member),
-                        "description": (
-                            member.docstring.value if member.docstring else ""
-                        ),
+                        "description": member.docstring.value
+                        if member.docstring
+                        else "",
                     }
                 )
-        if name == "forge.ir.BoxIR":
-            # Dataclass constructor is synthesized; derive fields from source.
-            fields = [
-                {"name": key, "type": str(value.annotation)}
-                for key, value in obj.members.items()
-                if not key.startswith("_") and value.is_attribute and value.annotation
-            ]
+        # Include public annotated attributes, including dataclass fields.
+        fields = [
+            {"name": key, "type": str(value.annotation)}
+            for key, value in obj.members.items()
+            if not key.startswith("_") and value.is_attribute and value.annotation
+        ]
+        if fields:
             entry["fields"] = fields
         if "example" in concept:
             example = step / concept["example"]
             if not example.is_file():
                 raise ValueError(f"Missing example: {example}")
             entry["example"] = concept["example"]
-            entry["ir_evidence"] = "../examples/single_box/ir.json"
+            entry["ir_evidence"] = concept["ir_evidence"]
         inventory.append(entry)
         reference.extend([f"## {name}", "", entry["description"], ""])
         for member in entry["members"]:
