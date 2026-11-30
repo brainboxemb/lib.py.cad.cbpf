@@ -1,0 +1,32 @@
+"""Native SolidCraft sphere command."""
+
+from dataclasses import dataclass
+
+from forge.backend.solidcraft.commands.command import Command
+
+
+@dataclass(frozen=True)
+class SphereCommand(Command):
+    """Create or combine a native sphere using millimeter coordinates."""
+
+    radius: float
+    center: tuple[float, float, float]
+    body_name: str | None
+    operation: str = "new"
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the native command with an explicit target or new body name."""
+        if not self.body_name:
+            raise ValueError("Native sphere target has not been bound.")
+        params: dict[str, object] = {
+            "radius": self.radius,
+            "center": list(self.center),
+            "operation": self.operation,
+        }
+        if self.operation == "new":
+            params["body_name"] = self.body_name
+        elif self.operation in {"join", "cut", "intersect"}:
+            params["targets"] = [self.body_name]
+        else:
+            raise ValueError(f"Unsupported sphere operation: {self.operation}")
+        return {"command": "solid.sphere", "params": params}

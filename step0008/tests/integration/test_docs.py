@@ -1,0 +1,32 @@
+import json
+import os
+from pathlib import Path
+
+
+def test_public_api_and_qualified_evidence() -> None:
+    docs = Path(os.environ["FORGE_EVIDENCE"]) / "docs"
+    data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
+    assert [item["id"] for item in data["operations"]] == [
+        "primitives.box",
+        "primitives.cylinder",
+        "primitives.sphere",
+        "transformations.at",
+        "transformations.move",
+        "booleans.cut",
+        "booleans.intersect",
+        "booleans.union",
+    ]
+    for item in data["operations"]:
+        assert item["support"]["Frontend"] == "available"
+        assert item["support"]["Stub"] in {"simulated", "not verified"}
+        assert item["support"]["SolidCraft"] in {"observed", "not verified"}
+        for path in item["evidence"].values():
+            assert (docs / path).is_file()
+    reference = (docs / "modeling.md").read_text(encoding="utf-8")
+    assert "shape.move(x=0, y=0, z=0)" in reference
+    assert "Box(length, width, height, *, anchor=Anchor.CENTER)" in reference
+    assert "Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER)" in reference
+    assert "Vector(1, 1, 0)" in reference
+    assert "Sphere(radius, *, anchor=Anchor.CENTER)" in reference
+    assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in reference
+    assert "BooleanIR" not in reference

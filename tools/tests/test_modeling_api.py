@@ -25,7 +25,12 @@ def test_real_contracts_and_bindings() -> None:
         )
         validate_bindings(step, package, operations)
         assert operations[0]["id"] == "primitives.box"
-        assert operations[0]["syntax"] == "Box(length, width, height)"
+        if step.name <= "step0007":
+            assert operations[0]["syntax"] == "Box(length, width, height)"
+        elif step.name == "step0008":
+            assert operations[0]["syntax"] == (
+                "Box(length, width, height, *, anchor=Anchor.CENTER)"
+            )
 
 
 def test_s4_contract_outputs(tmp_path: Path) -> None:
@@ -155,3 +160,20 @@ def test_s7_geometry_reference(tmp_path: Path) -> None:
     assert "not angles" in vector_page
     cheat = (tmp_path / "cheatsheet/index.md").read_text(encoding="utf-8")
     assert "../api/#geometry-axis" in cheat
+
+
+def test_s8_geometry_reference(tmp_path: Path) -> None:
+    step = ROOT / "step0008"
+    if not step.is_dir():
+        pytest.skip("S8 not present")
+    generate(step, tmp_path)
+    data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
+    anchor = next(item for item in data["geometry_types"] if item["name"] == "Anchor")
+    names = {member["name"] for member in anchor["values"]}
+    assert {"CENTER", "BOTTOM", "FRONT_BOTTOM_LEFT", "TOP_RIGHT"} <= names
+    _modeling_pages(tmp_path, data)
+    api = tmp_path / "api"
+    assert (api / "geometry/anchor/index.md").is_file()
+    transformations = (api / "transformations/_index.md").read_text(encoding="utf-8")
+    assert "[Anchor](../geometry/anchor/)" in transformations
+    assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in transformations
