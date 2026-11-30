@@ -18,8 +18,7 @@ def test_generated_public_inventory() -> None:
     }
     engine = symbols["forge.engine.ForgeEngine"]
     assert any(
-        "load_model(path: Path) -> ModelIR" == m["signature"]
-        for m in engine["members"]
+        "load_model(path: Path) -> ModelIR" == m["signature"] for m in engine["members"]
     )
     box = symbols["forge.Box"]
     assert box["concept"] == "primitives.box"
