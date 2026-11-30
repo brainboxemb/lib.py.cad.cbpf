@@ -9,16 +9,28 @@ Dimensions are in millimeters. Construction does not execute geometry.
 Backend execution: not present in this step.
 
 ```python
-from forge import Box
+from forge import Box, Model
 
-model = Box(60, 40, 10)
+model = Model(Box(60, 40, 10))
 ```
 
 [IR evidence](../examples/single_box/ir.json)
 
+## Diagnostics: `forge.ForgeError`
+
+A failure with a stable code and optional model source location.
+
+Backend execution: not present in this step.
+
+## Models: `forge.Model`
+
+A collection of geometry objects defining one model.
+
+Backend execution: not present in this step.
+
 ## Engine: `forge.engine.ForgeEngine`
 
-Load CAD model files independently of any backend.
+Load CAD model files independently of concrete geometry or backend.
 
 Backend execution: not present in this step.
 
@@ -30,5 +42,14 @@ Attributes:
     length: Positive X dimension.
     width: Positive Y dimension.
     height: Positive Z dimension.
+
+Backend execution: not present in this step.
+
+## IR inspection: `forge.ir.ModelIR`
+
+Ordered immutable collection of model geometry.
+
+Attributes:
+    objects: Geometry definitions in declaration order.
 
 Backend execution: not present in this step.

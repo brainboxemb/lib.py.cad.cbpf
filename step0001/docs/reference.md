@@ -16,31 +16,73 @@ Args:
     height: Positive dimension along Z.
 
 Raises:
-    TypeError: A dimension is not an int or float, or is a bool.
-    ValueError: A dimension is not finite and strictly positive.
+    ForgeError: A dimension is not a finite positive number.
 
 ### `to_ir() -> BoxIR`
 
 Return the immutable backend-independent box definition.
 
+## forge.ForgeError
+
+A failure with a stable code and optional model source location.
+
+### `__init__(code: str, message: str, phase: str, details: dict[str, object] | None) -> None`
+
+Initialize an actionable diagnostic.
+
+Args:
+    code: Stable machine-readable error code.
+    message: Human-readable explanation.
+    phase: Phase where the failure occurred.
+    details: Additional structured context.
+
+### `locate(path: Path, line: int | None, column: int | None) -> None`
+
+Attach a known source location without overwriting existing context.
+
+### `to_dict() -> dict[str, object]`
+
+Return the diagnostic for structured consumers.
+
+### `render() -> str`
+
+Return a concise human-readable diagnostic.
+
+- `location: dict[str, object] | None`
+## forge.Model
+
+A collection of geometry objects defining one model.
+
+### `__init__(objects: Shape) -> None`
+
+Create a model containing at least one geometry object.
+
+Args:
+    *objects: Geometry objects in declaration order.
+
+Raises:
+    ForgeError: The model has no shapes or contains an invalid object.
+
+### `to_ir() -> ModelIR`
+
+Convert each geometry object through its own IR contract.
+
 ## forge.engine.ForgeEngine
 
-Load CAD model files independently of any backend.
+Load CAD model files independently of concrete geometry or backend.
 
-### `load_model(path: Path) -> BoxIR`
+### `load_model(path: Path) -> ModelIR`
 
-Execute a trusted Python file defining a single Box named model.
+Execute a trusted Python file defining a Model named model.
 
 Args:
     path: Path to the Python model script.
 
 Returns:
-    The backend-independent IR of the model.
+    The backend-independent model representation.
 
 Raises:
-    ValueError: The file does not define a model.
-    TypeError: The model is not a Box.
-    OSError: The file cannot be read.
+    ForgeError: The script cannot be loaded or has no valid model.
 
 ## forge.ir.BoxIR
 
@@ -51,6 +93,10 @@ Attributes:
     width: Positive Y dimension.
     height: Positive Z dimension.
 
+### `to_dict() -> dict[str, object]`
+
+Return the box inspection representation.
+
 ### `__init__(length: float, width: float, height: float) -> None`
 
 
@@ -58,3 +104,19 @@ Attributes:
 - `length: float`
 - `width: float`
 - `height: float`
+## forge.ir.ModelIR
+
+Ordered immutable collection of model geometry.
+
+Attributes:
+    objects: Geometry definitions in declaration order.
+
+### `to_dict() -> dict[str, object]`
+
+Return inspection data without concrete geometry dispatch.
+
+### `__init__(objects: tuple[ShapeIR, ...]) -> None`
+
+
+
+- `objects: tuple[ShapeIR, ...]`

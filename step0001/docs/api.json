@@ -6,7 +6,7 @@
       "symbol": "forge.Box",
       "canonical_symbol": "forge.frontend.box.Box",
       "source": "src/forge/frontend/box.py",
-      "line": 6,
+      "line": 7,
       "description": "A rectangular solid intent, centered in XY with its base at Z=0.\n\nDimensions are in millimeters. Construction does not execute geometry.",
       "concept": "primitives.box",
       "group": "Primitives",
@@ -15,7 +15,7 @@
         {
           "name": "__init__",
           "signature": "__init__(length: float, width: float, height: float) -> None",
-          "description": "Create a box intent.\n\nArgs:\n    length: Positive dimension along X.\n    width: Positive dimension along Y.\n    height: Positive dimension along Z.\n\nRaises:\n    TypeError: A dimension is not an int or float, or is a bool.\n    ValueError: A dimension is not finite and strictly positive."
+          "description": "Create a box intent.\n\nArgs:\n    length: Positive dimension along X.\n    width: Positive dimension along Y.\n    height: Positive dimension along Z.\n\nRaises:\n    ForgeError: A dimension is not a finite positive number."
         },
         {
           "name": "to_ir",
@@ -27,19 +27,79 @@
       "ir_evidence": "../examples/single_box/ir.json"
     },
     {
+      "symbol": "forge.ForgeError",
+      "canonical_symbol": "forge.diagnostics.ForgeError",
+      "source": "src/forge/diagnostics.py",
+      "line": 6,
+      "description": "A failure with a stable code and optional model source location.",
+      "concept": "diagnostics.errors",
+      "group": "Diagnostics",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(code: str, message: str, phase: str, details: dict[str, object] | None) -> None",
+          "description": "Initialize an actionable diagnostic.\n\nArgs:\n    code: Stable machine-readable error code.\n    message: Human-readable explanation.\n    phase: Phase where the failure occurred.\n    details: Additional structured context."
+        },
+        {
+          "name": "locate",
+          "signature": "locate(path: Path, line: int | None, column: int | None) -> None",
+          "description": "Attach a known source location without overwriting existing context."
+        },
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return the diagnostic for structured consumers."
+        },
+        {
+          "name": "render",
+          "signature": "render() -> str",
+          "description": "Return a concise human-readable diagnostic."
+        }
+      ],
+      "fields": [
+        {
+          "name": "location",
+          "type": "dict[str, object] | None"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.Model",
+      "canonical_symbol": "forge.frontend.model.Model",
+      "source": "src/forge/frontend/model.py",
+      "line": 8,
+      "description": "A collection of geometry objects defining one model.",
+      "concept": "modeling.model",
+      "group": "Models",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(objects: Shape) -> None",
+          "description": "Create a model containing at least one geometry object.\n\nArgs:\n    *objects: Geometry objects in declaration order.\n\nRaises:\n    ForgeError: The model has no shapes or contains an invalid object."
+        },
+        {
+          "name": "to_ir",
+          "signature": "to_ir() -> ModelIR",
+          "description": "Convert each geometry object through its own IR contract."
+        }
+      ]
+    },
+    {
       "symbol": "forge.engine.ForgeEngine",
       "canonical_symbol": "forge.engine.ForgeEngine",
       "source": "src/forge/engine.py",
-      "line": 10,
-      "description": "Load CAD model files independently of any backend.",
+      "line": 13,
+      "description": "Load CAD model files independently of concrete geometry or backend.",
       "concept": "execution.load-model",
       "group": "Engine",
       "backend_execution": "not present",
       "members": [
         {
           "name": "load_model",
-          "signature": "load_model(path: Path) -> BoxIR",
-          "description": "Execute a trusted Python file defining a single Box named model.\n\nArgs:\n    path: Path to the Python model script.\n\nReturns:\n    The backend-independent IR of the model.\n\nRaises:\n    ValueError: The file does not define a model.\n    TypeError: The model is not a Box.\n    OSError: The file cannot be read."
+          "signature": "load_model(path: Path) -> ModelIR",
+          "description": "Execute a trusted Python file defining a Model named model.\n\nArgs:\n    path: Path to the Python model script.\n\nReturns:\n    The backend-independent model representation.\n\nRaises:\n    ForgeError: The script cannot be loaded or has no valid model."
         }
       ]
     },
@@ -47,12 +107,17 @@
       "symbol": "forge.ir.BoxIR",
       "canonical_symbol": "forge.ir.box.BoxIR",
       "source": "src/forge/ir/box.py",
-      "line": 7,
+      "line": 10,
       "description": "Immutable box definition in millimeters.\n\nAttributes:\n    length: Positive X dimension.\n    width: Positive Y dimension.\n    height: Positive Z dimension.",
       "concept": "inspection.box-ir",
       "group": "IR inspection",
       "backend_execution": "not present",
       "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return the box inspection representation."
+        },
         {
           "name": "__init__",
           "signature": "__init__(length: float, width: float, height: float) -> None",
@@ -71,6 +136,34 @@
         {
           "name": "height",
           "type": "float"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.ir.ModelIR",
+      "canonical_symbol": "forge.ir.model.ModelIR",
+      "source": "src/forge/ir/model.py",
+      "line": 8,
+      "description": "Ordered immutable collection of model geometry.\n\nAttributes:\n    objects: Geometry definitions in declaration order.",
+      "concept": "inspection.model-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return inspection data without concrete geometry dispatch."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(objects: tuple[ShapeIR, ...]) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "objects",
+          "type": "tuple[ShapeIR, ...]"
         }
       ]
     }
