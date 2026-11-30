@@ -128,3 +128,10 @@ See [three end-to-end use cases](design/shape-ir-backend.md) and
 will use common immutable ShapeIR with geometry and position, with
 Boolean payloads retaining the operand tree. The S4 section above
 records the earlier snapshot, not the S5 architecture.
+
+## S5 connector substitution (change 0018)
+
+The SolidCraft backend and its protocol session run unchanged in both
+native and scripted tests. Only the line-oriented Connector is injected.
+See [change 0018](changes/0018-connector-substitution.md). S3's separate
+StubBackend is historical, not the current testing architecture.

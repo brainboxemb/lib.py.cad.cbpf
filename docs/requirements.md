@@ -30,7 +30,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-024 | Readable object-oriented source and architecture | S0/S1 | Shared style rules configured and dependency boundaries checked; step review explains new owners. |
 | REQ-025 | Concept overview and backend support | S1/S2 | Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. |
 | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |
-| REQ-027 | Selectable test backend | S3 | Configure a StubBackend through the same Forge contract as SolidCraft; exercise deterministic results without CAD runtime and label simulated evidence explicitly. |
+| REQ-027 | Selectable test connector | S3/S5 | Historical S3 uses StubBackend. S5 substitutes only the final connector while executing real backend translation and protocol/result handling; simulated evidence is labeled. |
 | REQ-028 | Shared PR evidence | S2 closeout | One exclusive PR claim; publish candidate results including failure to build/pr and /pr/ without changing permanent lanes. |
 
 ## Phase gates
@@ -40,7 +40,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
 - S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract in S1–S4 to return a Shape directly, without a public Model wrapper.
 - S4 / step0004: Boolean Join (+ and |) and relative move, frontend and typed IR.
-- S5 / step0005: execute relative move and Join on the stub and SolidCraft backends.
+- S5 / step0005: execute relative move and Join through SolidCraftBackend with both native and scripted connectors.
 - S6 / step0006: Boolean Cut (-) and Intersect (&) end to end.
 - Later: order independent objects, transforms, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.
 

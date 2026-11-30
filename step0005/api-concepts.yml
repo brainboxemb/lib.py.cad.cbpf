@@ -1,4 +1,4 @@
-modules: [backend.stub, backend.solidcraft, frontend.shapes.shape]
+modules: [backend.solidcraft, frontend.shapes.shape]
 symbols:
   forge.Box:
     concept: primitives.box
@@ -20,9 +20,15 @@ symbols:
   forge.ForgeError:
     concept: diagnostics.errors
     group: Diagnostics
-  forge.backend.stub.StubBackend:
-    concept: execution.stub-backend
-    group: Backends
+  forge.backend.solidcraft.Connector:
+    concept: execution.connector
+    group: Transport
+  forge.backend.solidcraft.SolidCraftConnector:
+    concept: execution.native-connector
+    group: Transport
+  forge.backend.solidcraft.StubConnector:
+    concept: execution.scripted-connector
+    group: Transport
     stub_evidence: ../examples/stub_single_box/execution.json
   forge.backend.solidcraft.SolidCraftBackend:
     concept: execution.solidcraft-backend

@@ -167,6 +167,20 @@ def _signature(member: Any) -> str:
 def _valid_stub_evidence(path: Path) -> bool:
     evidence = json.loads(path.read_text(encoding="utf-8"))
     identity = evidence.get("execution_id")
+    if evidence.get("connector") == "stub":
+        return bool(
+            evidence.get("backend") == "solidcraft"
+            and evidence.get("status") == "passed"
+            and evidence.get("simulated") is True
+            and isinstance(identity, str)
+            and identity
+            and evidence.get("translated_commands")
+            and any(
+                item.get("request", {}).get("method") == "tools/call"
+                for item in evidence.get("trace", [])
+            )
+            and any("response" in item for item in evidence.get("trace", []))
+        )
     return bool(
         evidence.get("backend") == "stub"
         and evidence.get("status") == "passed"

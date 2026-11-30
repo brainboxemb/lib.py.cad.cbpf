@@ -24,8 +24,8 @@ not be misrepresented as accepted. General arbitrary CSG lowering
 requires a later design. No new Component/assembly APIs, no explicit
 move history or parameter support.
 
-Stub accepts the same supported typed geometry, records actual intent
-and returns one simulated result; no geometry claims. Retain the
+Change 0018 supersedes the separate StubBackend: use the same backend
+and protocol session with a scripted connector; no geometry claims. Retain the
 existing Forge lifecycle. Prove centered box, translated box, stacked
 two and three boxes, overlapping union and whole-composite translation.
 Verify exact IR, command ordering, observed body identity, one closed

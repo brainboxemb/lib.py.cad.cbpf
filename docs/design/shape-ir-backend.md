@@ -106,8 +106,8 @@ execute(shape_ir):
 The native adapter receives the neutral definition, not the frontend object.
 The actual SolidCraft command is selected in the adapter; native identity
 comes from its response. The expected closed body has bounds
-[-5,-5,-2.5] to [5,5,2.5] and volume 500 mm³. Stub verifies its
-execution contract, not geometry.
+[-5,-5,-2.5] to [5,5,2.5] and volume 500 mm³. The scripted connector verifies backend and protocol behavior,
+not geometry.
 
 ## 3. Use case 2 — one placed Shape
 
@@ -447,7 +447,7 @@ Neither alternative is selected for the initial three cases.
 
 For each case: review the API contract, follow frontend code top-down,
 inspect the exact neutral IR, then review the backend lowering and
-observed native evidence. Stub evidence stays labeled simulated.
+observed native evidence. Scripted connector evidence stays labeled simulated (change 0018).
 Do not introduce a fourth use case until the third has a reviewed
 end-to-end proof.
 
