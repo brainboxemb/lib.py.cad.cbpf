@@ -6,7 +6,7 @@ A rectangular solid intent, centered in XY with its base at Z=0.
 
 Dimensions are in millimeters. Construction does not execute geometry.
 
-Backend execution: not verified.
+Backend execution: observed.
 
 ```python
 from forge import Box, Model
@@ -15,6 +15,9 @@ model = Model(Box(60, 40, 10))
 ```
 
 [IR evidence](../examples/single_box/ir.json)
+
+[Execution trace](../examples/single_box/execution.json)
+[Geometry verification](../examples/single_box/verification.json)
 
 ## Diagnostics: `forge.ForgeError`
 
