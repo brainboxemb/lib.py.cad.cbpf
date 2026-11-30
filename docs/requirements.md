@@ -4,7 +4,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |
-| REQ-001 | Public Python CAD API works without backend | S1 | Run single-box example in environment without CAD runtime. |
+| REQ-001 | Public Python CAD API works without backend | S1 | Load a single-box Python model file using the engine in an environment without CAD runtime; the library also works independently. |
 | REQ-002 | Backend-neutral IR | S1 | Assert typed representation of box dimensions; no engine/backend imports. |
 | REQ-003 | Inspectable IR | S1 | Produce deterministic JSON evidence of the example; serialization is not required for execution. |
 | REQ-004 | Layered verification | S1 | Static, unit and script integration gates run independently. |
@@ -33,7 +33,7 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 ## Phase gates
 
 - S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.
-- S1 / step0001: one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
+- S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
 - S3 / step0003: two independent boxes, frontend-only proof; retain the S2 backend code but do not require it for this test.
 - S4 / step0004: two boxes with backend, proposed follow-up.
