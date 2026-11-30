@@ -12,9 +12,9 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-006 | Active backend communication | S2 | Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace. |
 | REQ-007 | Independent backend setup | S2 | Document pinned runtime, installation, health check and separate runtime test invocation. |
 | REQ-008 | API-to-execution traceability | S2 | Link example API call, IR operation and observed backend action/result through an execution ID. |
-| REQ-009 | Multiple independent objects | S4 | Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. |
+| REQ-009 | Multiple independent objects | Later | Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime. |
 | REQ-010 | Transformations | S5+ | Verify intended coordinate transform and actual geometry. |
-| REQ-011 | Boolean operations | S5+ | Verify union/difference semantics and resulting geometry. |
+| REQ-011 | Boolean operations | S4–S6 | Verify union/difference semantics and resulting geometry. |
 | REQ-012 | Geometric queries and references | Later | Query actual backend topology and resolve a reference or report ambiguity. |
 | REQ-013 | Parametric modeling | Later | Change a parameter and verify dependent geometry. |
 | REQ-014 | Feature history | Later | Preserve ordered model intent and distinguish feature identity from backend handles. |
@@ -39,8 +39,9 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 - S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.
 - S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.
 - S3 / step0003: selectable StubBackend using the existing library contract; retain the real backend and prove stub operation independently.
-- S4 / step0004: two independent boxes, frontend-only proof.
-- S5 / step0005: two boxes with backend, proposed follow-up.
-- Later: order transforms, CSG, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.
+- S4 / step0004: Boolean Join (+ and |), frontend and typed IR.
+- S5 / step0005: execute Join on the stub and SolidCraft backends.
+- S6 / step0006: Boolean Cut (-) and Intersect (&) end to end.
+- Later: order independent objects, transforms, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.
 
 No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.
