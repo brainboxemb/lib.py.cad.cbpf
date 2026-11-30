@@ -497,8 +497,7 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
         _page(
             folder / "api/geometry/_index.md",
             "Geometry",
-            "Backend-neutral geometric value types.\n\n"
-            + "\n".join(geometry_links),
+            "Backend-neutral geometric value types.\n\n" + "\n".join(geometry_links),
         )
     reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])

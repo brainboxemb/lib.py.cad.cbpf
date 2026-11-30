@@ -177,9 +177,7 @@ def _geometry_lines(entry: dict[str, Any]) -> list[str]:
     return lines
 
 
-def _type_links(
-    value: str, data: dict[str, Any], geometry_path: str | None
-) -> str:
+def _type_links(value: str, data: dict[str, Any], geometry_path: str | None) -> str:
     names = {entry["name"] for entry in data.get("geometry_types", [])}
     parts = re.split(r"([A-Za-z_][A-Za-z0-9_]*)", value)
     for index, part in enumerate(parts):

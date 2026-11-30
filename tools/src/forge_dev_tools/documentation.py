@@ -99,9 +99,7 @@ def generate(step: Path, output: Path) -> None:
                     "dataclass" in str(item.value) for item in obj.decorators
                 ):
                     raise ValueError(f"Expected an annotated dataclass: {name}")
-                parameters = [
-                    f"{field['name']}: {field['type']}" for field in fields
-                ]
+                parameters = [f"{field['name']}: {field['type']}" for field in fields]
                 entry["constructor"] = (
                     f"{name.rsplit('.', 1)[-1]}({', '.join(parameters)})"
                 )

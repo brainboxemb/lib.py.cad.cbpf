@@ -129,7 +129,6 @@ def test_invalid_expected_fixture(tmp_path: Path, expected_line, message) -> Non
         load_contract(tmp_path)
 
 
-
 def test_s7_geometry_reference(tmp_path: Path) -> None:
     step = ROOT / "step0007"
     if not step.is_dir():
