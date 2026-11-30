@@ -21,9 +21,7 @@ def main() -> None:
     args = parser.parse_args()
     root = Path.cwd()
     selected = select(root, args.branch, args.focus)
-    source = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=root, text=True
-    ).strip()
+    source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     for name, layers in selected.items():
         run_step(root, name, layers, source, args.branch, args.focus)
 
@@ -43,9 +41,9 @@ def run_step(
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
         try:
             python = _environment(Path(directory) / "dev")
-            _run(
-                python, "-m", "pip", "install", str(step / "cadlib"), str(root / "tools")
-            )
+            library = str(step / "cadlib")
+            tools = str(root / "tools")
+            _run(python, "-m", "pip", "install", library, tools)
             versions = subprocess.check_output(
                 [str(python), "-m", "pip", "freeze"], text=True
             )
@@ -66,7 +64,7 @@ def run_step(
                         str(root / "tools/tests"),
                     ]
                     _run(python, "-m", "ruff", "check", *paths)
-                    _run(python, "-m", "ruff", "format", "--check", *paths)
+                    _run(python, "-m", "ruff", "format", "--diff", *paths)
                     _run(
                         python,
                         "-m",
