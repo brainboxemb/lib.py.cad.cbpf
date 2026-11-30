@@ -86,11 +86,19 @@ def test_direct_backend_requires_open_session() -> None:
     assert caught.value.code == "BACKEND_NOT_OPEN"
 
 
-def test_join_rejected_without_simulated_result() -> None:
+@pytest.mark.parametrize(
+    "intent",
+    [
+        Box(1, 2, 3) + Box(2, 3, 4),
+        Box(1, 2, 3).move(z=5),
+        Box(1, 2, 3) | Box(2, 3, 4).move(z=3),
+    ],
+)
+def test_new_intent_rejected_without_simulated_result(intent) -> None:
     backend = StubBackend()
     backend.open()
     with pytest.raises(ForgeError) as caught:
-        backend.execute(ModelIR(((Box(1, 2, 3) + Box(2, 3, 4)).to_ir(),)))
+        backend.execute(ModelIR((intent.to_ir(),)))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert "result" not in backend.trace[-1]
     backend.close()

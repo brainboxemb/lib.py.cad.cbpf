@@ -172,11 +172,21 @@ def test_missing_runtime(tmp_path: Path) -> None:
     assert not list(tmp_path.iterdir())
 
 
-def test_join_rejected_before_native_command(recording, tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "intent",
+    [
+        Box(1, 2, 3) + Box(2, 3, 4),
+        Box(1, 2, 3).move(z=5),
+        Box(1, 2, 3) | Box(2, 3, 4).move(z=3),
+    ],
+)
+def test_new_intent_rejected_before_native_command(
+    recording, tmp_path: Path, intent
+) -> None:
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(workspace=tmp_path))
     with forge:
         with pytest.raises(ForgeError) as caught:
-            forge.execute(ModelIR(((Box(1, 2, 3) + Box(2, 3, 4)).to_ir(),)))
+            forge.execute(ModelIR((intent.to_ir(),)))
         assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
         assert not recording.calls
