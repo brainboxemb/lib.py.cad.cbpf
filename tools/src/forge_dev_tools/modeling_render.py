@@ -4,7 +4,12 @@ import re
 from typing import Any
 
 
-def render_reference(data: dict[str, Any]) -> str:
+def render_reference(
+    data: dict[str, Any],
+    *,
+    geometry_path: str | None = None,
+    include_geometry: bool = True,
+) -> str:
     """Render the public CAD API from normalized contract data."""
     lines = ["# Modeling API", "", *_provenance(data)]
     current = None
@@ -41,13 +46,13 @@ def render_reference(data: dict[str, Any]) -> str:
             lines.append(
                 "| "
                 + " | ".join(
-                    _text(v)
+                    v
                     for v in (
-                        param["name"],
-                        param["type"],
-                        param.get("unit", "—"),
-                        default,
-                        description,
+                        _text(param["name"]),
+                        _type_links(param["type"], data, geometry_path),
+                        _text(param.get("unit", "—")),
+                        _text(default),
+                        _text(description),
                     )
                 )
                 + " |"
@@ -71,7 +76,16 @@ def render_reference(data: dict[str, Any]) -> str:
         for label, path in op["evidence"].items():
             lines.append(f"- [{_text(label.replace('_', ' ').title())}]({path})")
         lines.append("")
+    if include_geometry and data.get("geometry_types"):
+        lines.extend(["## Geometry", ""])
+        for entry in data["geometry_types"]:
+            lines.extend(_geometry_lines(entry))
     return "\n".join(lines)
+
+
+def render_geometry(entry: dict[str, Any]) -> str:
+    """Render a standalone geometric value-type reference."""
+    return "\n".join(_geometry_lines(entry))
 
 
 def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> str:
@@ -98,6 +112,15 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
             f"| [{_text(op['name'])}]({reference}#{operation_anchor(op['id'])}) | "
             f"`{syntax}` | {_text(op.get('summary', op['description']))} |"
         )
+    if data.get("geometry_types"):
+        lines.extend(["", "## Geometry", "", "| Type | Usage |", "| --- | --- |"])
+        for entry in data["geometry_types"]:
+            name = entry["name"]
+            link = f"{reference}#geometry-{name.lower()}"
+            syntax = entry.get("constructor", name)
+            if entry.get("values"):
+                syntax = f"{name}.{entry['values'][0]['name']}"
+            lines.append(f"| [{name}]({link}) | `{syntax}` |")
     lines.extend(["", "## Examples", ""])
     for op in data["operations"]:
         if op.get("usage"):
@@ -116,6 +139,61 @@ def operation_anchor(value: str) -> str:
     if not re.fullmatch(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+", value):
         raise ValueError(f"Invalid operation ID: {value}")
     return value.replace(".", "-")
+
+
+def _geometry_lines(entry: dict[str, Any]) -> list[str]:
+    name = entry["name"]
+    kind = "Enum" if entry["value_type"] == "enum" else "Value object"
+    lines = [
+        f"### {name} {{#geometry-{name.lower()}}}",
+        "",
+        f"**Type:** {kind}",
+        "",
+        *_paragraphs(entry["description"]),
+    ]
+    if "constructor" in entry:
+        lines.extend([_code(entry["constructor"]), ""])
+    if entry.get("values"):
+        lines.extend(["| Member | Value |", "| --- | --- |"])
+        for value in entry["values"]:
+            lines.append(f"| `{name}.{value['name']}` | {_text(value['value'])} |")
+        lines.append("")
+    if entry.get("fields"):
+        lines.extend(["| Field | Type |", "| --- | --- |"])
+        for field in entry["fields"]:
+            lines.append(f"| `{field['name']}` | {_text(field['type'])} |")
+        lines.append("")
+    for member in entry["members"]:
+        if not member["name"].startswith("_"):
+            lines.extend(
+                [
+                    _code(f"{name}.{member['signature']}"),
+                    "",
+                    *_paragraphs(member["description"]),
+                ]
+            )
+    for usage in entry["usage"]:
+        lines.extend([_text(usage["description"]), "", _code(usage["code"]), ""])
+    return lines
+
+
+def _type_links(
+    value: str, data: dict[str, Any], geometry_path: str | None
+) -> str:
+    names = {entry["name"] for entry in data.get("geometry_types", [])}
+    parts = re.split(r"([A-Za-z_][A-Za-z0-9_]*)", value)
+    for index, part in enumerate(parts):
+        if part in names:
+            slug = part.lower()
+            target = (
+                f"{geometry_path}{slug}/"
+                if geometry_path is not None
+                else f"#geometry-{slug}"
+            )
+            parts[index] = f"[{part}]({target})"
+        else:
+            parts[index] = _text(part)
+    return "".join(parts)
 
 
 def _provenance(data: dict[str, Any]) -> list[str]:
