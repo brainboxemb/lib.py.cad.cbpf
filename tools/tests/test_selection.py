@@ -94,7 +94,11 @@ def test_explicit_and_missing_focus(tmp_path: Path) -> None:
         select(tmp_path, "dev", False, selected_steps=["unknown"])
     with pytest.raises(ValueError):
         select(
-            tmp_path, "dev", False, selected_steps=["step0001"], selected_layers=["backend"]
+            tmp_path,
+            "dev",
+            False,
+            selected_steps=["step0001"],
+            selected_layers=["backend"],
         )
     with pytest.raises(ValueError):
         select(tmp_path, "dev", False, all_steps=True, selected_steps=["step0003"])

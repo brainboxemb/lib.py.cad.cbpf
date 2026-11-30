@@ -92,7 +92,11 @@ def select(
         selected_strategy = strategy
         source = "explicit"
     mode = (
-        "all-steps" if all_steps else "focused" if focus or explicit else "qualification"
+        "all-steps"
+        if all_steps
+        else "focused"
+        if focus or explicit
+        else "qualification"
     )
     return RunSelection(steps, selected_strategy, source, mode)
 

@@ -27,9 +27,12 @@ def main() -> None:
     parser.add_argument("--layer", action="append", choices=LAYERS)
     args = parser.parse_args()
     root = Path.cwd()
-    branch = args.branch or subprocess.check_output(
-        ["git", "branch", "--show-current"], text=True
-    ).strip()
+    branch = (
+        args.branch
+        or subprocess.check_output(
+            ["git", "branch", "--show-current"], text=True
+        ).strip()
+    )
     if not branch:
         parser.error("--branch is required for a detached Git checkout")
     try:
