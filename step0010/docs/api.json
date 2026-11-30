@@ -1,0 +1,1104 @@
+{
+  "schema": 1,
+  "step": "step0010",
+  "symbols": [
+    {
+      "symbol": "forge.Anchor",
+      "canonical_symbol": "forge.geometry.anchor.Anchor",
+      "source": "src/forge/geometry/anchor.py",
+      "line": 10,
+      "description": "Select the minimum, midpoint or maximum independently on each XYZ axis.",
+      "concept": "geometry.anchor",
+      "group": "Geometric values",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__add__",
+          "signature": "__add__(other: object) -> Anchor",
+          "description": "Combine selectors on distinct axes, rejecting repeated selections."
+        }
+      ],
+      "fields": [
+        {
+          "name": "vector",
+          "type": "tuple[int, int, int]"
+        }
+      ],
+      "value_type": "enum",
+      "usage": [
+        {
+          "description": "Select the minimum of all three axes.",
+          "code": "from forge import Anchor, Box\n\nmodel = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)\n"
+        }
+      ],
+      "values": [
+        {
+          "name": "CENTER",
+          "value": "'center'"
+        },
+        {
+          "name": "LEFT",
+          "value": "'left'"
+        },
+        {
+          "name": "RIGHT",
+          "value": "'right'"
+        },
+        {
+          "name": "BOTTOM",
+          "value": "'bottom'"
+        },
+        {
+          "name": "BOTTOM_LEFT",
+          "value": "'bottom_left'"
+        },
+        {
+          "name": "BOTTOM_RIGHT",
+          "value": "'bottom_right'"
+        },
+        {
+          "name": "TOP",
+          "value": "'top'"
+        },
+        {
+          "name": "TOP_LEFT",
+          "value": "'top_left'"
+        },
+        {
+          "name": "TOP_RIGHT",
+          "value": "'top_right'"
+        },
+        {
+          "name": "FRONT",
+          "value": "'front'"
+        },
+        {
+          "name": "FRONT_LEFT",
+          "value": "'front_left'"
+        },
+        {
+          "name": "FRONT_RIGHT",
+          "value": "'front_right'"
+        },
+        {
+          "name": "FRONT_BOTTOM",
+          "value": "'front_bottom'"
+        },
+        {
+          "name": "FRONT_BOTTOM_LEFT",
+          "value": "'front_bottom_left'"
+        },
+        {
+          "name": "FRONT_BOTTOM_RIGHT",
+          "value": "'front_bottom_right'"
+        },
+        {
+          "name": "FRONT_TOP",
+          "value": "'front_top'"
+        },
+        {
+          "name": "FRONT_TOP_LEFT",
+          "value": "'front_top_left'"
+        },
+        {
+          "name": "FRONT_TOP_RIGHT",
+          "value": "'front_top_right'"
+        },
+        {
+          "name": "BACK",
+          "value": "'back'"
+        },
+        {
+          "name": "BACK_LEFT",
+          "value": "'back_left'"
+        },
+        {
+          "name": "BACK_RIGHT",
+          "value": "'back_right'"
+        },
+        {
+          "name": "BACK_BOTTOM",
+          "value": "'back_bottom'"
+        },
+        {
+          "name": "BACK_BOTTOM_LEFT",
+          "value": "'back_bottom_left'"
+        },
+        {
+          "name": "BACK_BOTTOM_RIGHT",
+          "value": "'back_bottom_right'"
+        },
+        {
+          "name": "BACK_TOP",
+          "value": "'back_top'"
+        },
+        {
+          "name": "BACK_TOP_LEFT",
+          "value": "'back_top_left'"
+        },
+        {
+          "name": "BACK_TOP_RIGHT",
+          "value": "'back_top_right'"
+        },
+        {
+          "name": "UP",
+          "value": "TOP"
+        },
+        {
+          "name": "DOWN",
+          "value": "BOTTOM"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.Axis",
+      "canonical_symbol": "forge.geometry.axis.Axis",
+      "source": "src/forge/geometry/axis.py",
+      "line": 6,
+      "description": "Select the positive X, Y or Z direction in the applicable frame.",
+      "concept": "geometry.axis",
+      "group": "Geometric values",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "unit_vector",
+          "signature": "unit_vector() -> tuple[float, float, float]",
+          "description": "Return the unit Cartesian direction."
+        }
+      ],
+      "value_type": "enum",
+      "usage": [
+        {
+          "description": "Orient a cylinder along X.",
+          "code": "from forge import Axis, Cylinder\n\nmodel = Cylinder(d=10, h=20, axis=Axis.X)\n"
+        }
+      ],
+      "values": [
+        {
+          "name": "X",
+          "value": "'X'"
+        },
+        {
+          "name": "Y",
+          "value": "'Y'"
+        },
+        {
+          "name": "Z",
+          "value": "'Z'"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.Box",
+      "canonical_symbol": "forge.frontend.shapes.box.Box",
+      "source": "src/forge/frontend/shapes/box.py",
+      "line": 8,
+      "description": "A rectangular solid intent, centered by default.\n\nDimensions are in millimeters. Construction does not execute geometry.",
+      "concept": "primitives.box",
+      "group": "Primitives",
+      "backend_execution": "observed",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(length: float, width: float, height: float, anchor: Anchor | str) -> None",
+          "description": "Create a box intent.\n\nArgs:\n    length: Positive dimension along X.\n    width: Positive dimension along Y.\n    height: Positive dimension along Z.\n    anchor: Bounds datum placed at the local origin.\n\nRaises:\n    ForgeError: A dimension is not a finite positive number."
+        }
+      ],
+      "example": "examples/model.py",
+      "ir_evidence": "../examples/single_box/ir.json",
+      "execution_evidence": "../examples/single_box/execution.json",
+      "verification_evidence": "../examples/single_box/verification.json",
+      "stub_evidence": "../examples/stub_single_box/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.Cylinder",
+      "canonical_symbol": "forge.frontend.shapes.cylinder.Cylinder",
+      "source": "src/forge/frontend/shapes/cylinder.py",
+      "line": 8,
+      "description": "A cylinder centered by default, with an oriented bounds anchor.",
+      "concept": "primitives.cylinder",
+      "group": "Primitives",
+      "backend_execution": "observed",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(d: float, h: float, axis: Axis | Vector | str, anchor: Anchor | str) -> None",
+          "description": "Create a cylinder without executing geometry.\n\nArgs:\n    d: Positive diameter in millimeters.\n    h: Positive axial height in millimeters.\n    axis: Principal Axis, uppercase axis token or nonzero Cartesian Vector.\n    anchor: Bounds datum selected after orientation."
+        }
+      ],
+      "example": "examples/cylinder_diagonal/model.py",
+      "ir_evidence": "../examples/cylinder_diagonal/ir.json",
+      "execution_evidence": "../examples/cylinder_diagonal/execution.json",
+      "verification_evidence": "../examples/cylinder_diagonal/verification.json",
+      "stub_evidence": "../examples/stub_cylinder_diagonal/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.ForgeError",
+      "canonical_symbol": "forge.diagnostics.ForgeError",
+      "source": "src/forge/diagnostics.py",
+      "line": 6,
+      "description": "A failure with a stable code and optional model source location.",
+      "concept": "diagnostics.errors",
+      "group": "Diagnostics",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(code: str, message: str, phase: str, details: dict[str, object] | None) -> None",
+          "description": "Initialize an actionable diagnostic.\n\nArgs:\n    code: Stable machine-readable error code.\n    message: Human-readable explanation.\n    phase: Phase where the failure occurred.\n    details: Additional structured context."
+        },
+        {
+          "name": "locate",
+          "signature": "locate(path: Path, line: int | None, column: int | None) -> None",
+          "description": "Attach a known source location without overwriting existing context."
+        },
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return the diagnostic for structured consumers."
+        },
+        {
+          "name": "render",
+          "signature": "render() -> str",
+          "description": "Return a concise human-readable diagnostic."
+        }
+      ],
+      "fields": [
+        {
+          "name": "location",
+          "type": "dict[str, object] | None"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.Reference",
+      "canonical_symbol": "forge.ir.shape.Reference",
+      "source": "src/forge/ir/shape.py",
+      "line": 260,
+      "description": "An object-owned named datum; its frame follows the owner snapshot.",
+      "concept": "geometry.reference",
+      "group": "Geometric values",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "frame",
+          "signature": "frame() -> Frame",
+          "description": "Resolve the point and outward-facing frame from the owner."
+        },
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Serialize the semantic reference and its immutable owner."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back']) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "owner",
+          "type": "ShapeIR"
+        },
+        {
+          "name": "name",
+          "type": "Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back']"
+        }
+      ],
+      "value_type": "dataclass",
+      "usage": [
+        {
+          "description": "Use object-owned named references without manually constructing them.",
+          "code": "from forge import Box, Cylinder\n\nbox = Box(60, 40, 10)\ncyl = Cylinder(d=8, h=20)\nmodel = box + cyl.attach(box.right, cyl.bottom)\n"
+        }
+      ],
+      "constructor": "Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'])"
+    },
+    {
+      "symbol": "forge.Sphere",
+      "canonical_symbol": "forge.frontend.shapes.sphere.Sphere",
+      "source": "src/forge/frontend/shapes/sphere.py",
+      "line": 8,
+      "description": "A sphere centered by default, with a bounds anchor.",
+      "concept": "primitives.sphere",
+      "group": "Primitives",
+      "backend_execution": "observed",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(radius: float, anchor: Anchor | str) -> None",
+          "description": "Create a sphere without executing geometry.\n\nArgs:\n    radius: Positive radius in millimeters.\n    anchor: Bounds datum placed at the local origin."
+        }
+      ],
+      "example": "examples/sphere/model.py",
+      "ir_evidence": "../examples/sphere/ir.json",
+      "execution_evidence": "../examples/sphere/execution.json",
+      "verification_evidence": "../examples/sphere/verification.json",
+      "stub_evidence": "../examples/stub_sphere/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.Vector",
+      "canonical_symbol": "forge.geometry.vector.Vector",
+      "source": "src/forge/geometry/vector.py",
+      "line": 9,
+      "description": "A finite Cartesian vector retaining its original magnitude.\n\nComponents are not angles. A zero vector is valid, but not a direction.",
+      "concept": "geometry.vector",
+      "group": "Geometric values",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "unit_vector",
+          "signature": "unit_vector() -> tuple[float, float, float]",
+          "description": "Return the unit direction without changing this vector."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(x: float, y: float, z: float) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "type": "float"
+        },
+        {
+          "name": "z",
+          "type": "float"
+        }
+      ],
+      "value_type": "dataclass",
+      "usage": [
+        {
+          "description": "Orient a cylinder diagonally.",
+          "code": "from forge import Cylinder, Vector\n\nmodel = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))\n"
+        }
+      ],
+      "constructor": "Vector(x: float, y: float, z: float)"
+    },
+    {
+      "symbol": "forge.backend.solidcraft.Connector",
+      "canonical_symbol": "forge.backend.solidcraft.connector.Connector",
+      "source": "src/forge/backend/solidcraft/connector.py",
+      "line": 14,
+      "description": "Transport only; no model, command or protocol interpretation.",
+      "concept": "execution.connector",
+      "group": "Transport",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "open",
+          "signature": "open() -> None",
+          "description": "Open the transport."
+        },
+        {
+          "name": "send",
+          "signature": "send(line: str) -> None",
+          "description": "Send one serialized message."
+        },
+        {
+          "name": "receive",
+          "signature": "receive() -> str",
+          "description": "Receive one serialized message or raise a transport error."
+        },
+        {
+          "name": "close",
+          "signature": "close() -> None",
+          "description": "Release transport resources."
+        }
+      ]
+    },
+    {
+      "symbol": "forge.backend.solidcraft.SolidCraftBackend",
+      "canonical_symbol": "forge.backend.solidcraft.backend.SolidCraftBackend",
+      "source": "src/forge/backend/solidcraft/backend.py",
+      "line": 19,
+      "description": "Own a persistent native session and its supported operations.",
+      "concept": "execution.solidcraft-backend",
+      "group": "Backends",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(command: tuple[str, ...], workspace: Path | None, connector: Connector | None) -> None",
+          "description": "Configure the executable and native filesystem permission boundary."
+        },
+        {
+          "name": "open",
+          "signature": "open() -> None",
+          "description": "Start a new native design session if not already active."
+        },
+        {
+          "name": "close",
+          "signature": "close() -> None",
+          "description": "Release the session without saving or changing the design."
+        },
+        {
+          "name": "execute",
+          "signature": "execute(model: ModelIR) -> ExecutionResult",
+          "description": "Translate and execute geometry; return actual native identities."
+        },
+        {
+          "name": "measure",
+          "signature": "measure() -> tuple[BodyMeasurement, ...]",
+          "description": "Query actual geometry without altering the active design."
+        },
+        {
+          "name": "save",
+          "signature": "save(path: Path) -> None",
+          "description": "Save the native design only when explicitly requested."
+        },
+        {
+          "name": "screenshot",
+          "signature": "screenshot(view: str, width: int, height: int, grid: bool, axes: bool) -> bytes",
+          "description": "Request a PNG using the supplied options; do not write files."
+        }
+      ],
+      "fields": [
+        {
+          "name": "trace",
+          "type": "tuple[dict[str, Any], ...]"
+        },
+        {
+          "name": "stderr",
+          "type": "str"
+        },
+        {
+          "name": "last_commands",
+          "type": "tuple[Command, ...]"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.backend.solidcraft.SolidCraftConnector",
+      "canonical_symbol": "forge.backend.solidcraft.connector.SolidCraftConnector",
+      "source": "src/forge/backend/solidcraft/connector.py",
+      "line": 37,
+      "description": "Own the native subprocess, stdio and bounded response wait.",
+      "concept": "execution.native-connector",
+      "group": "Transport",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(command: tuple[str, ...], workspace: Path, timeout: float) -> None",
+          "description": "Configure native process startup and response timeout."
+        },
+        {
+          "name": "open",
+          "signature": "open() -> None",
+          "description": "Start the native process."
+        },
+        {
+          "name": "send",
+          "signature": "send(line: str) -> None",
+          "description": "Send one line to the active native process."
+        },
+        {
+          "name": "receive",
+          "signature": "receive() -> str",
+          "description": "Read a response within the configured timeout."
+        },
+        {
+          "name": "close",
+          "signature": "close() -> None",
+          "description": "Close stdin and stop the process within a bounded interval."
+        }
+      ]
+    },
+    {
+      "symbol": "forge.backend.solidcraft.StubConnector",
+      "canonical_symbol": "forge.backend.solidcraft.stub_connector.StubConnector",
+      "source": "src/forge/backend/solidcraft/stub_connector.py",
+      "line": 11,
+      "description": "Replay independently authored request/response exchanges exactly.",
+      "concept": "execution.scripted-connector",
+      "group": "Transport",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(exchanges: list[dict[str, Any]]) -> None",
+          "description": "Copy the expected wire messages without inspecting CAD intent."
+        },
+        {
+          "name": "open",
+          "signature": "open() -> None",
+          "description": "Start a fresh scripted session."
+        },
+        {
+          "name": "send",
+          "signature": "send(line: str) -> None",
+          "description": "Check the serialized request against the next fixture."
+        },
+        {
+          "name": "receive",
+          "signature": "receive() -> str",
+          "description": "Return the next scripted response line."
+        },
+        {
+          "name": "close",
+          "signature": "close() -> None",
+          "description": "Release the session and reject incomplete fixture consumption."
+        }
+      ],
+      "stub_evidence": "../examples/stub_single_box/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.forge.Forge",
+      "canonical_symbol": "forge.forge.Forge",
+      "source": "src/forge/forge.py",
+      "line": 15,
+      "description": "Load model intent and control an optional configured CAD backend.",
+      "concept": "execution.load-model",
+      "group": "Engine",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__() -> None",
+          "description": "Create a backend-free Forge instance."
+        },
+        {
+          "name": "configure_backend",
+          "signature": "configure_backend(backend: Backend) -> None",
+          "description": "Select a backend without opening its runtime.\n\nArgs:\n    backend: Backend implementation to use for subsequent operations.\n\nRaises:\n    ForgeError: A backend session is already active."
+        },
+        {
+          "name": "open",
+          "signature": "open() -> None",
+          "description": "Start the configured backend once; no backend is also valid."
+        },
+        {
+          "name": "close",
+          "signature": "close() -> None",
+          "description": "Close the active backend, if any."
+        },
+        {
+          "name": "load_model",
+          "signature": "load_model(path: Path) -> ModelIR",
+          "description": "Execute a trusted Python file defining a Shape named model.\n\nArgs:\n    path: Path to the Python model script.\n\nReturns:\n    The backend-independent model representation.\n\nRaises:\n    ForgeError: The script cannot be loaded or has no valid model."
+        },
+        {
+          "name": "execute",
+          "signature": "execute(model: ModelIR) -> ExecutionResult",
+          "description": "Execute model intent without implicit output or measurement."
+        },
+        {
+          "name": "measure",
+          "signature": "measure() -> tuple[BodyMeasurement, ...]",
+          "description": "Measure geometry in the active design."
+        },
+        {
+          "name": "save",
+          "signature": "save(path: Path | str) -> None",
+          "description": "Save the active native design to an explicitly chosen path."
+        },
+        {
+          "name": "screenshot",
+          "signature": "screenshot(path: Path | str, view: str, width: int, height: int, grid: bool, axes: bool) -> None",
+          "description": "Capture an image with caller-selected settings and destination."
+        }
+      ]
+    },
+    {
+      "symbol": "forge.frontend.shapes.shape.Shape",
+      "canonical_symbol": "forge.frontend.shapes.shape.Shape",
+      "source": "src/forge/frontend/shapes/shape.py",
+      "line": 12,
+      "description": "A geometry object with shared placement and composition operations.",
+      "concept": "modeling.boolean-join",
+      "group": "Boolean operations",
+      "backend_execution": "observed",
+      "members": [
+        {
+          "name": "__init__",
+          "signature": "__init__(intent: ShapeIR) -> None",
+          "description": "Own one immutable backend-neutral shape definition."
+        },
+        {
+          "name": "__add__",
+          "signature": "__add__(other: Shape) -> Shape",
+          "description": "Create a composite Shape by Boolean union."
+        },
+        {
+          "name": "__or__",
+          "signature": "__or__(other: Shape) -> Shape",
+          "description": "Alias for Boolean union (+)."
+        },
+        {
+          "name": "__sub__",
+          "signature": "__sub__(other: Shape) -> Shape",
+          "description": "Subtract the right shape from the left shape."
+        },
+        {
+          "name": "__and__",
+          "signature": "__and__(other: Shape) -> Shape",
+          "description": "Keep the geometry shared by both shapes."
+        },
+        {
+          "name": "move",
+          "signature": "move(x: float, y: float, z: float) -> Shape",
+          "description": "Return a new Shape at a relative XYZ displacement in mm.\n\nPrimitive moves set initial placement; composite moves preserve\nan ordered body operation in history.\n\nArgs:\n    x: Relative displacement along X.\n    y: Relative displacement along Y.\n    z: Relative displacement along Z.\n\nReturns:\n    A translated shape without modifying the original."
+        },
+        {
+          "name": "at",
+          "signature": "at(x: float, y: float, z: float, anchor: Anchor | str | None) -> Shape",
+          "description": "Return a shape positioned at absolute XYZ coordinates in mm.\n\nArgs:\n    x: Absolute X coordinate.\n    y: Absolute Y coordinate.\n    z: Absolute Z coordinate.\n    anchor: Primitive bounds datum; None uses the inherited local origin.\n\nReturns:\n    A new positioned shape, preserving its original local datum.\n\nRaises:\n    ForgeError: Invalid coordinates or an explicit composite anchor."
+        },
+        {
+          "name": "attach",
+          "signature": "attach(target: Reference, child: Reference) -> Shape",
+          "description": "Mate two object-owned datums, returning a new positioned child.\n\nArgs:\n    target: Reference on the target primitive.\n    child: Reference on this exact immutable shape.\n\nReturns:\n    A new shape with coincident points and opposed outward normals.\n\nRaises:\n    ForgeError: Invalid ownership or unsupported attachment."
+        },
+        {
+          "name": "on",
+          "signature": "on(target: Reference, x: float, y: float) -> Shape",
+          "description": "Place the local bottom on a target datum with local XY offsets.\n\nArgs:\n    target: Cardinal datum on the target primitive.\n    x: Offset along the target's local X tangent in mm.\n    y: Offset along the target's local Y tangent in mm.\n\nReturns:\n    A new oriented child, without an implicit Boolean."
+        },
+        {
+          "name": "align",
+          "signature": "align(target: Reference, child: Reference) -> Shape",
+          "description": "Align parallel datum planes while retaining child orientation.\n\nArgs:\n    target: Cardinal reference on the target primitive.\n    child: Cardinal reference on this exact immutable shape.\n\nReturns:\n    A new child translated only along the target normal.\n\nRaises:\n    ForgeError: Invalid ownership or nonparallel datum planes."
+        },
+        {
+          "name": "to_ir",
+          "signature": "to_ir() -> ShapeIR",
+          "description": "Return the immutable intent; no second tree is built."
+        }
+      ],
+      "fields": [
+        {
+          "name": "origin",
+          "type": "Reference"
+        },
+        {
+          "name": "center",
+          "type": "Reference"
+        },
+        {
+          "name": "top",
+          "type": "Reference"
+        },
+        {
+          "name": "bottom",
+          "type": "Reference"
+        },
+        {
+          "name": "left",
+          "type": "Reference"
+        },
+        {
+          "name": "right",
+          "type": "Reference"
+        },
+        {
+          "name": "front",
+          "type": "Reference"
+        },
+        {
+          "name": "back",
+          "type": "Reference"
+        }
+      ],
+      "example": "examples/join/model.py",
+      "ir_evidence": "../examples/join/ir.json",
+      "execution_evidence": "../examples/join/execution.json",
+      "verification_evidence": "../examples/join/verification.json",
+      "stub_evidence": "../examples/stub_join/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.ir.AlignmentIR",
+      "canonical_symbol": "forge.ir.shape.AlignmentIR",
+      "source": "src/forge/ir/shape.py",
+      "line": 437,
+      "description": "Align two parallel datum planes without rotating the child.",
+      "concept": "inspection.alignment-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "center_frame",
+          "signature": "center_frame() -> Frame",
+          "description": "Translate the canonical child frame along the target normal."
+        },
+        {
+          "name": "origin_position",
+          "signature": "origin_position() -> XYZ",
+          "description": "Preserve the authored origin relative to the child."
+        },
+        {
+          "name": "effective_geometry",
+          "signature": "effective_geometry() -> BoxIR | CylinderIR | SphereIR",
+          "description": "Retain the original primitive geometry and orientation."
+        },
+        {
+          "name": "displacement",
+          "signature": "displacement() -> XYZ",
+          "description": "Project the reference-point difference onto the target normal."
+        },
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Retain both authored reference snapshots."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(target: Reference, child: Reference) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "target",
+          "type": "Reference"
+        },
+        {
+          "name": "child",
+          "type": "Reference"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.ir.AttachmentIR",
+      "canonical_symbol": "forge.ir.shape.AttachmentIR",
+      "source": "src/forge/ir/shape.py",
+      "line": 331,
+      "description": "Position and orient a child primitive using two owned references.",
+      "concept": "inspection.attachment-ir",
+      "group": "IR inspection",
+      "backend_execution": "observed",
+      "members": [
+        {
+          "name": "center_frame",
+          "signature": "center_frame() -> Frame",
+          "description": "Map the canonical child frame to the mating target frame."
+        },
+        {
+          "name": "origin_position",
+          "signature": "origin_position() -> XYZ",
+          "description": "Move the child's authored constructor origin with its geometry."
+        },
+        {
+          "name": "effective_geometry",
+          "signature": "effective_geometry() -> BoxIR | CylinderIR | SphereIR",
+          "description": "Return the transformed primitive supported by the current proof."
+        },
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Preserve both reference dependencies, not just resolved coordinates."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(target: Reference, child: Reference, surface_offset: tuple[float, float] | None) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "target",
+          "type": "Reference"
+        },
+        {
+          "name": "child",
+          "type": "Reference"
+        },
+        {
+          "name": "surface_offset",
+          "type": "tuple[float, float] | None"
+        }
+      ],
+      "example": "examples/attach_side/model.py",
+      "ir_evidence": "../examples/attach_side/ir.json",
+      "execution_evidence": "../examples/attach_side/execution.json",
+      "verification_evidence": "../examples/attach_side/verification.json",
+      "stub_evidence": "../examples/stub_attach_side/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.ir.BodyMoveIR",
+      "canonical_symbol": "forge.ir.shape.BodyMoveIR",
+      "source": "src/forge/ir/shape.py",
+      "line": 224,
+      "description": "An ordered relative translation of a previously constructed body.",
+      "concept": "inspection.body-move-ir",
+      "group": "IR inspection",
+      "backend_execution": "observed",
+      "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Retain the source history and relative displacement."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(source: ShapeIR, offset: tuple[float, float, float]) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "type": "ShapeIR"
+        },
+        {
+          "name": "offset",
+          "type": "tuple[float, float, float]"
+        }
+      ],
+      "example": "examples/moved_join/model.py",
+      "ir_evidence": "../examples/moved_join/ir.json",
+      "execution_evidence": "../examples/moved_join/execution.json",
+      "verification_evidence": "../examples/moved_join/verification.json",
+      "stub_evidence": "../examples/stub_moved_join/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.ir.BooleanIR",
+      "canonical_symbol": "forge.ir.shape.BooleanIR",
+      "source": "src/forge/ir/shape.py",
+      "line": 193,
+      "description": "Composite geometry with an ordered target and tool Shape.",
+      "concept": "inspection.boolean-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Preserve the authored dependency tree."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(left: ShapeIR, right: ShapeIR, operation: Literal['join', 'cut', 'intersect']) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "left",
+          "type": "ShapeIR"
+        },
+        {
+          "name": "right",
+          "type": "ShapeIR"
+        },
+        {
+          "name": "operation",
+          "type": "Literal['join', 'cut', 'intersect']"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.ir.BoxIR",
+      "canonical_symbol": "forge.ir.box.BoxIR",
+      "source": "src/forge/ir/box.py",
+      "line": 8,
+      "description": "Immutable box centered on the XYZ origin, in millimeters.\n\nAttributes:\n    length: Positive X dimension.\n    width: Positive Y dimension.\n    height: Positive Z dimension.",
+      "concept": "inspection.box-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return the box inspection representation."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(length: float, width: float, height: float) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "length",
+          "type": "float"
+        },
+        {
+          "name": "width",
+          "type": "float"
+        },
+        {
+          "name": "height",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.ir.CylinderIR",
+      "canonical_symbol": "forge.ir.cylinder.CylinderIR",
+      "source": "src/forge/ir/cylinder.py",
+      "line": 10,
+      "description": "A centered cylinder with an authored Cartesian axis direction.",
+      "concept": "inspection.cylinder-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return dimensions and the authored axis without losing magnitude."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(diameter: float, height: float, axis: Axis | Vector | str) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "diameter",
+          "type": "float"
+        },
+        {
+          "name": "height",
+          "type": "float"
+        },
+        {
+          "name": "axis",
+          "type": "Axis | Vector | str"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.ir.ModelIR",
+      "canonical_symbol": "forge.ir.model.ModelIR",
+      "source": "src/forge/ir/model.py",
+      "line": 8,
+      "description": "Ordered immutable collection of model geometry.\n\nAttributes:\n    objects: Geometry definitions in declaration order.",
+      "concept": "inspection.model-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return inspection data without concrete geometry dispatch."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(objects: tuple[ShapeIR, ...]) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "objects",
+          "type": "tuple[ShapeIR, ...]"
+        }
+      ]
+    },
+    {
+      "symbol": "forge.ir.ShapeIR",
+      "canonical_symbol": "forge.ir.shape.ShapeIR",
+      "source": "src/forge/ir/shape.py",
+      "line": 17,
+      "description": "One primitive or composite geometry with local XYZ position.",
+      "concept": "inspection.placed-shape",
+      "group": "IR inspection",
+      "backend_execution": "observed",
+      "members": [
+        {
+          "name": "translated",
+          "signature": "translated(x: float, y: float, z: float) -> ShapeIR",
+          "description": "Return the same geometry at a relative displacement."
+        },
+        {
+          "name": "positioned",
+          "signature": "positioned(x: float, y: float, z: float, anchor: Anchor | str | None) -> ShapeIR",
+          "description": "Place the selected datum absolutely, retaining the constructor datum."
+        },
+        {
+          "name": "origin_position",
+          "signature": "origin_position() -> tuple[float, float, float]",
+          "description": "Resolve the authored local origin, independent of native identity."
+        },
+        {
+          "name": "center_position",
+          "signature": "center_position() -> tuple[float, float, float]",
+          "description": "Resolve the centered geometry position without backend knowledge."
+        },
+        {
+          "name": "local_frame",
+          "signature": "local_frame() -> Frame",
+          "description": "Return the primitive's canonical center frame in model coordinates."
+        },
+        {
+          "name": "primitive_geometry",
+          "signature": "primitive_geometry() -> BoxIR | CylinderIR | SphereIR",
+          "description": "Resolve the primitive dimensions and orientation for lowering."
+        },
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return inspectable geometry, datum and local placement."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(geometry: BoxIR | CylinderIR | SphereIR | BooleanIR | BodyMoveIR | AttachmentIR | AlignmentIR, position: tuple[float, float, float], anchor: Anchor | str) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "geometry",
+          "type": "BoxIR | CylinderIR | SphereIR | BooleanIR | BodyMoveIR | AttachmentIR | AlignmentIR"
+        },
+        {
+          "name": "position",
+          "type": "tuple[float, float, float]"
+        },
+        {
+          "name": "anchor",
+          "type": "Anchor | str"
+        }
+      ],
+      "example": "examples/move/model.py",
+      "ir_evidence": "../examples/move/ir.json",
+      "execution_evidence": "../examples/move/execution.json",
+      "verification_evidence": "../examples/move/verification.json",
+      "stub_evidence": "../examples/stub_move/execution.json",
+      "stub_execution": "simulated"
+    },
+    {
+      "symbol": "forge.ir.SphereIR",
+      "canonical_symbol": "forge.ir.sphere.SphereIR",
+      "source": "src/forge/ir/sphere.py",
+      "line": 8,
+      "description": "A centered sphere defined by its positive radius in millimeters.",
+      "concept": "inspection.sphere-ir",
+      "group": "IR inspection",
+      "backend_execution": "not present",
+      "members": [
+        {
+          "name": "to_dict",
+          "signature": "to_dict() -> dict[str, object]",
+          "description": "Return the sphere inspection representation."
+        },
+        {
+          "name": "__init__",
+          "signature": "__init__(radius: float) -> None",
+          "description": ""
+        }
+      ],
+      "fields": [
+        {
+          "name": "radius",
+          "type": "float"
+        }
+      ]
+    }
+  ]
+}
