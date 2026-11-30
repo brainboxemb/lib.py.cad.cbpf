@@ -2,6 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from forge_dev_tools.modeling_render import render_cheatsheet
 from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
@@ -179,3 +180,22 @@ def test_candidate_fetch_does_not_change_checkout(tmp_path: Path) -> None:
     assert reader.read(merge, "model.py") == "candidate"
     assert reader.revision("HEAD") == head
     assert (checkout / "model.py").read_text(encoding="utf-8") == "trusted"
+
+
+def test_keyword_only_signature_with_enum_default() -> None:
+    data = {
+        "step": "step0007",
+        "operations": [
+            {
+                "id": "primitives.cylinder",
+                "name": "Cylinder",
+                "categories": [{"title": "Primitives"}],
+                "syntax": "Cylinder(*, d, h, axis=Axis.Z)",
+                "description": "Centered cylinder.",
+                "examples": [
+                    {"name": "Cylinder", "code": "model = Cylinder(d=10, h=20)"}
+                ],
+            }
+        ],
+    }
+    assert "`Cylinder(*, d, h, axis=Axis.Z)`" in render_cheatsheet(data)
