@@ -43,6 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/qualify
@@ -79,3 +80,11 @@ jobs:
           git -C "$work" commit -m "build: qualify $GITHUB_REF_NAME at $GITHUB_SHA"
           test "$(git ls-remote origin "$source_ref" | cut -f1)" = "$GITHUB_SHA"
           git -C "$work" push origin "HEAD:$target_ref"
+      - name: Request independent Pages publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
+            echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
+          fi

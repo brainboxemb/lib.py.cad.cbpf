@@ -1,0 +1,49 @@
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from forge_dev_tools.pages.publish import publish
+
+
+def test_publish_generated_branch(tmp_path: Path) -> None:
+    origin = tmp_path / "origin.git"
+    repo = tmp_path / "source"
+    site = tmp_path / "rendered"
+    _git(tmp_path, "init", "--bare", str(origin))
+    _git(tmp_path, "init", "-b", "main", str(repo))
+    _git(repo, "config", "user.name", "Test")
+    _git(repo, "config", "user.email", "test@example.invalid")
+    (repo / "source.txt").write_text("source", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "source")
+    _git(repo, "remote", "add", "origin", str(origin))
+    _git(repo, "push", "-u", "origin", "main")
+    _git(repo, "push", "origin", "HEAD:dev")
+    _git(repo, "fetch", "origin")
+    (site / "dev").mkdir(parents=True)
+    (site / "index.html").write_text("Stable", encoding="utf-8")
+    (site / "dev/index.html").write_text("Development", encoding="utf-8")
+    (site / "old.html").touch()
+
+    publish(repo, site)
+    assert _git(origin, "show", "gh-pages:dev/index.html") == "Development"
+    assert ".nojekyll" in _git(origin, "ls-tree", "--name-only", "gh-pages")
+    assert "source.txt" not in _git(origin, "ls-tree", "--name-only", "gh-pages")
+
+    (site / "old.html").unlink()
+    (site / "dev/index.html").write_text("Updated", encoding="utf-8")
+    publish(repo, site)
+    assert _git(origin, "show", "gh-pages:dev/index.html") == "Updated"
+    assert "old.html" not in _git(origin, "ls-tree", "--name-only", "gh-pages")
+    (repo / "source.txt").write_text("new", encoding="utf-8")
+    _git(repo, "commit", "-am", "new source")
+    _git(repo, "push", "origin", "main")
+    # Simulate the captured source revision becoming stale.
+    _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD~1")
+    with pytest.raises(RuntimeError, match="moved"):
+        publish(repo, site)
+
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
