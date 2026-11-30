@@ -63,12 +63,19 @@ class SolidCraftBackend(Backend):
                 session.call("save", {"path": str(design), "overwrite": True})
                 picture = session.call(
                     "screenshot",
-                    {"view": "iso", "width": 720, "height": 540, "grid": False, "axes": False},
+                    {
+                        "view": "iso",
+                        "width": 720,
+                        "height": 540,
+                        "grid": False,
+                        "axes": False,
+                    },
                 )
                 images = [
                     item["data"]
                     for item in picture.get("content", [])
-                    if item.get("type") == "image" and item.get("mimeType") == "image/png"
+                    if item.get("type") == "image"
+                    and item.get("mimeType") == "image/png"
                 ]
                 if len(images) != 1:
                     raise self._invalid("Expected one PNG preview.")
@@ -96,7 +103,8 @@ class SolidCraftBackend(Backend):
                         "trace": session.trace,
                     },
                     indent=2,
-                ) + "\n",
+                )
+                + "\n",
                 encoding="utf-8",
             )
 
@@ -112,11 +120,17 @@ class SolidCraftBackend(Backend):
     @staticmethod
     def _measurement(value: dict[str, Any], name: Any) -> BodyMeasurement:
         bodies = value.get("bodies")
-        if value.get("body_count") != 1 or not isinstance(bodies, list) or len(bodies) != 1:
+        if (
+            value.get("body_count") != 1
+            or not isinstance(bodies, list)
+            or len(bodies) != 1
+        ):
             raise SolidCraftBackend._invalid("Expected one measured body.")
         body = bodies[0]
         if body.get("name") != name or body.get("closed") is not True:
-            raise SolidCraftBackend._invalid("Created body is not the measured closed body.")
+            raise SolidCraftBackend._invalid(
+                "Created body is not the measured closed body."
+            )
         volume = float(body["volume_mm3"])
         minimum = tuple(float(v) for v in body["bbox"]["min"])
         maximum = tuple(float(v) for v in body["bbox"]["max"])
@@ -130,7 +144,9 @@ class SolidCraftBackend(Backend):
         ):
             raise SolidCraftBackend._invalid("Invalid geometry measurement.")
         return BodyMeasurement(
-            name, True, volume,
+            name,
+            True,
+            volume,
             (minimum[0], minimum[1], minimum[2]),
             (maximum[0], maximum[1], maximum[2]),
         )

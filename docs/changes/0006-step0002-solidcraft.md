@@ -151,3 +151,13 @@ corner placement; use [-length/2,-width/2,0]. Query actual measured geometry
 after creation in the same process, using the returned created body identity.
 Keep the wire protocol inside backend/solidcraft/. The public model script
 is unchanged. Verify with a real runtime before acceptance.
+
+## Frontend package structure
+
+The maintainer requests a dedicated frontend/shapes package before adding
+more geometry. Model remains in frontend/model.py because it owns a model
+collection, not geometry. The abstract Shape contract and concrete Box
+implementation move to frontend/shapes/shape.py and box.py. Future geometry
+classes belong in this package; do not add placeholders. Public imports
+from forge remain unchanged. Preserve step0001 as a frozen snapshot.
+No IR restructuring is included in this change.

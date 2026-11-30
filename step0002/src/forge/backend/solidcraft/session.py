@@ -66,9 +66,7 @@ class SolidCraftSession:
                     "Unexpected SolidCraft protocol version.",
                     "backend_execution",
                 )
-            self._send(
-                {"jsonrpc": "2.0", "method": "notifications/initialized"}
-            )
+            self._send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         except Exception:
             self.close()
             raise
@@ -85,9 +83,7 @@ class SolidCraftSession:
 
     def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         """Call a native tool and reject tool-level failures."""
-        result = self._request(
-            "tools/call", {"name": name, "arguments": arguments}
-        )
+        result = self._request("tools/call", {"name": name, "arguments": arguments})
         if result.get("isError"):
             raise ForgeError(
                 "BACKEND_COMMAND_FAILED",
@@ -134,9 +130,7 @@ class SolidCraftSession:
                 "BACKEND_UNAVAILABLE", str(error), "backend_execution"
             ) from error
 
-    def _request(
-        self, method: str, params: dict[str, Any]
-    ) -> dict[str, Any]:
+    def _request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
         self._id += 1
         self._send(
             {"jsonrpc": "2.0", "id": self._id, "method": method, "params": params}

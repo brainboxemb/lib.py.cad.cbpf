@@ -30,18 +30,31 @@ def prepare(step: Path, output: Path) -> None:
     )[0]
     image_id = metadata["Id"]
     version = subprocess.check_output(
-        ["docker", "run", "--rm", "--network", "none", image_id,
-         "solidcraft-cli", "--version"],
+        [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "none",
+            image_id,
+            "solidcraft-cli",
+            "--version",
+        ],
         text=True,
     ).strip()
     if version != f"solidcraft-cli {expected}":
         raise RuntimeError(f"Expected SolidCraft {expected}, observed {version}")
     (output / "runtime.json").write_text(
         json.dumps(
-            {"image": image, "image_id": image_id,
-             "repo_digests": metadata["RepoDigests"], "cli_version": version},
+            {
+                "image": image,
+                "image_id": image_id,
+                "repo_digests": metadata["RepoDigests"],
+                "cli_version": version,
+            },
             indent=2,
-        ) + "\n",
+        )
+        + "\n",
         encoding="utf-8",
     )
     print(version)

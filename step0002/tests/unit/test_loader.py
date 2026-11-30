@@ -49,7 +49,7 @@ def test_shape_substitution(tmp_path: Path) -> None:
     script = tmp_path / "model.py"
     script.write_text(
         "from forge import Model\n"
-        "from forge.frontend.shape import Shape\n"
+        "from forge.frontend.shapes.shape import Shape\n"
         "from forge.ir.shape import ShapeIR\n"
         "class OtherIR(ShapeIR):\n"
         "    def to_dict(self): return {'type': 'test-only'}\n"

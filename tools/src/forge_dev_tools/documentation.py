@@ -80,9 +80,11 @@ def generate(step: Path, output: Path) -> None:
             if verification.is_file() and execution.is_file():
                 verified = json.loads(verification.read_text(encoding="utf-8"))
                 trace = json.loads(execution.read_text(encoding="utf-8"))
-                if (verified.get("result") == "passed"
+                if (
+                    verified.get("result") == "passed"
                     and trace.get("status") == "passed"
-                    and verified.get("execution_id") == trace.get("execution_id")):
+                    and verified.get("execution_id") == trace.get("execution_id")
+                ):
                     entry["backend_execution"] = "observed"
         inventory.append(entry)
         reference.extend([f"## {name}", "", entry["description"], ""])
@@ -114,11 +116,13 @@ def generate(step: Path, output: Path) -> None:
                 ]
             )
         if entry["backend_execution"] == "observed":
-            overview.extend([
-                f"[Execution trace]({entry['execution_evidence']})",
-                f"[Geometry verification]({entry['verification_evidence']})",
-                "",
-            ])
+            overview.extend(
+                [
+                    f"[Execution trace]({entry['execution_evidence']})",
+                    f"[Geometry verification]({entry['verification_evidence']})",
+                    "",
+                ]
+            )
     output.mkdir(parents=True, exist_ok=True)
     (output / "api.json").write_text(
         json.dumps({"schema": 1, "step": step.name, "symbols": inventory}, indent=2)

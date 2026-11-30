@@ -13,7 +13,9 @@ def test_generic_backend_dispatch(tmp_path: Path) -> None:
     class RecordingBackend(Backend):
         def execute(self, model: ModelIR, output: Path) -> ExecutionResult:
             assert model == Model(Box(1, 2, 3)).to_ir()
-            return ExecutionResult("test", "fake", (), output / "model", output / "preview")
+            return ExecutionResult(
+                "test", "fake", (), output / "model", output / "preview"
+            )
 
     result = Forge().execute(Model(Box(1, 2, 3)).to_ir(), RecordingBackend(), tmp_path)
     assert result.backend == "fake"

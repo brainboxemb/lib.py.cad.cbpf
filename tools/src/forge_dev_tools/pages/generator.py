@@ -172,9 +172,21 @@ class SiteGenerator:
                         ]
                     )
             for path in sorted(evidence):
-                if path.startswith(f"{step}/examples/") and path.endswith("/preview.png"):
-                    raw = self._repo.replace("https://github.com/", "https://raw.githubusercontent.com/").removesuffix("/blob")
-                    lines.extend(["", "## Actual backend preview", "", f"![SolidCraft preview]({raw}/{build}/{quote(path, safe='/')})", ""])
+                if path.startswith(f"{step}/examples/") and path.endswith(
+                    "/preview.png"
+                ):
+                    raw = self._repo.replace(
+                        "https://github.com/", "https://raw.githubusercontent.com/"
+                    ).removesuffix("/blob")
+                    lines.extend(
+                        [
+                            "",
+                            "## Actual backend preview",
+                            "",
+                            f"![SolidCraft preview]({raw}/{build}/{quote(path, safe='/')})",
+                            "",
+                        ]
+                    )
             lines.extend(["## API documentation", ""])
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"

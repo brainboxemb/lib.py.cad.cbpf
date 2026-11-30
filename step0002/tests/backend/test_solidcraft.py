@@ -17,14 +17,26 @@ def test_real_solidcraft_box() -> None:
     output = evidence / "examples/single_box"
     output.mkdir(parents=True, exist_ok=True)
     command = (
-        "docker", "run", "--rm", "-i", "--network", "none",
-        "--user", f"{os.getuid()}:{os.getgid()}",
-        "-e", "HOME=/tmp", "-v", f"{output}:{output}",
-        runtime["image_id"], "solidcraft-cli",
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
     )
     forge = Forge()
     ir = forge.load_model(STEP / "examples/model.py")
-    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2), encoding="utf-8")
+    (output / "ir.json").write_text(
+        json.dumps(ir.to_dict(), indent=2), encoding="utf-8"
+    )
     result = forge.execute(ir, SolidCraftBackend(command), output)
     body = result.bodies[0]
     checks = {
@@ -37,8 +49,11 @@ def test_real_solidcraft_box() -> None:
     verification = {
         "execution_id": result.execution_id,
         "expected": {
-            "body_count": 1, "closed": True, "volume_mm3": 24000.0,
-            "minimum": [-30, -20, 0], "maximum": [30, 20, 10],
+            "body_count": 1,
+            "closed": True,
+            "volume_mm3": 24000.0,
+            "minimum": [-30, -20, 0],
+            "maximum": [30, 20, 10],
         },
         "observed": {"body_count": len(result.bodies), **asdict(body)},
         "tolerances": {"volume_mm3": 1e-5, "coordinates_mm": 1e-6},
