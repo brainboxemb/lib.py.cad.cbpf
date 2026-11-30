@@ -94,9 +94,7 @@ def load_geometry_contract(step: Path) -> dict[str, dict[str, Any]]:
     root = step / "api/modeling/geometry"
     if not root.is_dir():
         return {}
-    category = yaml.safe_load(
-        (root / "_category.yml").read_text(encoding="utf-8")
-    )
+    category = yaml.safe_load((root / "_category.yml").read_text(encoding="utf-8"))
     if category["title"] != "Geometry":
         raise ValueError("Invalid Geometry category")
     concepts = {}

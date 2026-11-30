@@ -139,7 +139,9 @@ def test_s7_geometry_reference(tmp_path: Path) -> None:
     if not step.is_dir():
         pytest.skip("S7 not present")
     assert {path.stem for path in (step / "api/modeling/geometry").glob("*.yml")} == {
-        "_category", "axis", "vector"
+        "_category",
+        "axis",
+        "vector",
     }
     generate(step, tmp_path)
     data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
