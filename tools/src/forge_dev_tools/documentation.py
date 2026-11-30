@@ -11,7 +11,7 @@ import yaml
 def generate(step: Path, output: Path) -> None:
     """Extract explicit public symbols and link their concepts and examples."""
     source = step / "cadlib/src"
-    package = griffe.load(
+    package: Any = griffe.load(
         "forge",
         search_paths=[source],
         allow_inspection=False,
@@ -21,9 +21,9 @@ def generate(step: Path, output: Path) -> None:
     concepts = yaml.safe_load(
         (step / "api-concepts.yml").read_text(encoding="utf-8")
     )["symbols"]
-    symbols = {
-        f"forge.{name}" for name in package.exports or []
-    } | {f"forge.ir.{name}" for name in package["ir"].exports or []}
+    symbols = {f"forge.{name}" for name in package.exports or []} | {
+        f"forge.ir.{name}" for name in package["ir"].exports or []
+    }
     if set(concepts) != symbols:
         raise ValueError("Concept mapping does not match public exports")
     inventory = []
@@ -32,7 +32,7 @@ def generate(step: Path, output: Path) -> None:
     for name in sorted(symbols):
         obj = package[name.removeprefix("forge.")]
         concept = concepts[name]
-        entry = {
+        entry: dict[str, Any] = {
             "symbol": name,
             "canonical_symbol": obj.canonical_path,
             "source": str(Path(obj.filepath).relative_to(step)),
@@ -51,7 +51,9 @@ def generate(step: Path, output: Path) -> None:
                     {
                         "name": member_name,
                         "signature": _signature(member),
-                        "description": member.docstring.value if member.docstring else "",
+                        "description": (
+                            member.docstring.value if member.docstring else ""
+                        ),
                     }
                 )
         if name == "forge.ir.BoxIR":
