@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/qualify
         with:
-          mode: ${{ inputs.mode || 'qualification' }}
+          mode: ${{ inputs.mode || 'active-step' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
 
   qualify-and-publish:
@@ -48,6 +48,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/qualify
         with:
+          mode: ${{ inputs.mode || 'active-step' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
       - name: Publish qualified evidence
         shell: bash

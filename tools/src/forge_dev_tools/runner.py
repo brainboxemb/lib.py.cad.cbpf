@@ -22,6 +22,7 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--focus", action="store_true")
     mode.add_argument("--all-steps", action="store_true")
+    mode.add_argument("--active-step", action="store_true")
     parser.add_argument("--run-strategy", choices=STRATEGIES)
     args = parser.parse_args()
     root = Path.cwd()
@@ -30,6 +31,7 @@ def main() -> None:
         args.branch,
         args.focus,
         all_steps=args.all_steps,
+        active_step=args.active_step,
         strategy=args.run_strategy,
     )
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -52,6 +54,7 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
     summary = {
         "source_sha": source,
         "mode": selection.mode,
+        "scope": selection.scope,
         "run_strategy": selection.strategy,
         "strategy_source": selection.strategy_source,
         "result": "passed" if success else "failed",

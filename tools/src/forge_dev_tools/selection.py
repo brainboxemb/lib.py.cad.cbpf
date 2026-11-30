@@ -18,6 +18,7 @@ class RunSelection:
     strategy: str
     strategy_source: str
     mode: str
+    scope: str = "all-steps"
 
 
 def select(
@@ -26,9 +27,12 @@ def select(
     focus: bool,
     *,
     all_steps: bool = False,
+    active_step: bool = False,
     strategy: str | None = None,
 ) -> RunSelection:
     """Resolve all selection and strategy inputs before running checks."""
+    if active_step and (focus or all_steps):
+        raise ValueError("Active-step qualification cannot be combined with selection")
     if focus and all_steps:
         raise ValueError("Focus and all-steps are mutually exclusive")
     config = yaml.safe_load((root / "ci.yml").read_text(encoding="utf-8"))
@@ -47,6 +51,9 @@ def select(
         raise ValueError(f"Step owner mismatch: {set(steps) ^ discovered}")
     for layers in steps.values():
         _validate(layers, LAYERS)
+    active = config.get("active_step", max(steps))
+    if not isinstance(active, str) or active not in steps:
+        raise ValueError(f"Unknown active step: {active!r}")
     selected_strategy = config.get("run_strategy", "continue-on-error")
     _validate_strategy(selected_strategy)
     source = "ci.yml"
@@ -75,7 +82,12 @@ def select(
         selected_strategy = strategy
         source = "explicit"
     mode = "all-steps" if all_steps else "focused" if focus else "qualification"
-    return RunSelection(steps, selected_strategy, source, mode)
+    if active_step:
+        steps = {active: steps[active]}
+    scope = (
+        "active-step" if active_step else "selected" if mode == "focused" else "all-steps"
+    )
+    return RunSelection(steps, selected_strategy, source, mode, scope)
 
 
 def _validate(values: list[str], allowed: tuple[str, ...]) -> None:
