@@ -58,7 +58,9 @@ class Frame:
     def mapped(self, source: Frame, target: Frame) -> Frame:
         """Apply the rigid mapping taking source onto target."""
         return Frame(
-            add(target.point, target.vector(source.local(sub(self.point, source.point)))),
+            add(
+                target.point, target.vector(source.local(sub(self.point, source.point)))
+            ),
             target.vector(source.local(self.x)),
             target.vector(source.local(self.y)),
             target.vector(source.local(self.z)),

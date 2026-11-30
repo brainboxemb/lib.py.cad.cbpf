@@ -25,7 +25,8 @@ class ShapeIR:
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
         if not isinstance(
-            self.geometry, (BoxIR, CylinderIR, SphereIR, BooleanIR, BodyMoveIR, AttachmentIR)
+            self.geometry,
+            (BoxIR, CylinderIR, SphereIR, BooleanIR, BodyMoveIR, AttachmentIR),
         ):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
@@ -138,7 +139,8 @@ class ShapeIR:
             return geometry.center_frame().translated(self.position)
         if isinstance(geometry, (BooleanIR, BodyMoveIR)):
             raise ForgeError(
-                "UNSUPPORTED_REFERENCE", "Composite references are deferred.",
+                "UNSUPPORTED_REFERENCE",
+                "Composite references are deferred.",
                 "model_definition",
             )
         if isinstance(geometry, CylinderIR):
@@ -247,10 +249,19 @@ class Reference:
     def __post_init__(self) -> None:
         """Validate a supported primitive owner and reference name."""
         if not isinstance(self.owner, ShapeIR) or self.name not in {
-            "origin", "center", "top", "bottom", "left", "right", "front", "back"
+            "origin",
+            "center",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "front",
+            "back",
         }:
             raise ForgeError(
-                "INVALID_REFERENCE", "Expected a named object datum.", "model_definition"
+                "INVALID_REFERENCE",
+                "Expected a named object datum.",
+                "model_definition",
             )
         self.owner.local_frame()
 
@@ -272,7 +283,9 @@ class Reference:
             half = (geometry.radius, geometry.radius, geometry.radius)
         else:
             raise ForgeError(
-                "UNSUPPORTED_REFERENCE", "Expected a primitive datum.", "model_definition"
+                "UNSUPPORTED_REFERENCE",
+                "Expected a primitive datum.",
+                "model_definition",
             )
         normal = {
             "top": (0, 0, 1),
@@ -284,7 +297,9 @@ class Reference:
         }[self.name]
         point = add(
             center.point,
-            center.vector((normal[0] * half[0], normal[1] * half[1], normal[2] * half[2])),
+            center.vector(
+                (normal[0] * half[0], normal[1] * half[1], normal[2] * half[2])
+            ),
         )
         tangent = center.y if normal[0] else center.x
         z = center.vector(normal)
@@ -304,17 +319,25 @@ class AttachmentIR:
 
     def __post_init__(self) -> None:
         """Reject self-attachment and unsupported repeated attachment."""
-        if not isinstance(self.target, Reference) or not isinstance(self.child, Reference):
+        if not isinstance(self.target, Reference) or not isinstance(
+            self.child, Reference
+        ):
             raise ForgeError(
-                "INVALID_REFERENCE", "Expected two object references.", "model_definition"
+                "INVALID_REFERENCE",
+                "Expected two object references.",
+                "model_definition",
             )
         if self.target.owner is self.child.owner:
             raise ForgeError(
-                "INVALID_REFERENCE", "Cannot attach an object to itself.", "model_definition"
+                "INVALID_REFERENCE",
+                "Cannot attach an object to itself.",
+                "model_definition",
             )
         if isinstance(self.child.owner.geometry, AttachmentIR):
             raise ForgeError(
-                "UNSUPPORTED_ATTACHMENT", "Reattachment is deferred.", "model_definition"
+                "UNSUPPORTED_ATTACHMENT",
+                "Reattachment is deferred.",
+                "model_definition",
             )
         self.effective_geometry()
 
@@ -339,11 +362,11 @@ class AttachmentIR:
             return geometry
         axes = (frame.x, frame.y, frame.z)
         if any(
-            not math.isclose(max(map(abs, axis)), 1, abs_tol=1e-12)
-            for axis in axes
+            not math.isclose(max(map(abs, axis)), 1, abs_tol=1e-12) for axis in axes
         ):
             raise ForgeError(
-                "UNSUPPORTED_ATTACHMENT", "Non-Cartesian box rotation is deferred.",
+                "UNSUPPORTED_ATTACHMENT",
+                "Non-Cartesian box rotation is deferred.",
                 "model_definition",
             )
         sizes = (geometry.length, geometry.width, geometry.height)

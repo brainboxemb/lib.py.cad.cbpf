@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from forge.geometry import Anchor
 from forge.diagnostics import ForgeError
+from forge.geometry import Anchor
 from forge.ir.shape import AttachmentIR, BooleanIR, Reference, ShapeIR
 
 __all__ = ["Shape"]
@@ -93,7 +93,8 @@ class Shape:
         """
         if not isinstance(child, Reference) or child.owner is not self._intent:
             raise ForgeError(
-                "INVALID_REFERENCE", "Child reference must belong to this shape.",
+                "INVALID_REFERENCE",
+                "Child reference must belong to this shape.",
                 "model_definition",
             )
         return Shape(ShapeIR(AttachmentIR(target, child)))

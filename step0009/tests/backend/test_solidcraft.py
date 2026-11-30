@@ -454,7 +454,8 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         assert params["axis"] == pytest.approx(expected[1])
         assert params["operation"] == expected[2]
         response = next(
-            item["response"] for item in trace
+            item["response"]
+            for item in trace
             if item.get("response", {}).get("id") == 2
         )
         observed = json.loads(response["result"]["content"][0]["text"])

@@ -6,7 +6,12 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "__init__.py": {"forge.frontend", "forge.diagnostics", "forge.geometry", "forge.ir"},
+        "__init__.py": {
+            "forge.frontend",
+            "forge.diagnostics",
+            "forge.geometry",
+            "forge.ir",
+        },
         "__main__.py": {
             "argparse",
             "json",
@@ -43,7 +48,10 @@ def test_layer_dependencies() -> None:
             "forge.geometry",
         },
         "frontend/shapes/shape.py": {
-            "__future__", "forge.ir.shape", "forge.geometry", "forge.diagnostics"
+            "__future__",
+            "forge.ir.shape",
+            "forge.geometry",
+            "forge.diagnostics",
         },
         "frontend/shapes/cylinder.py": {
             "forge.frontend.shapes.shape",
