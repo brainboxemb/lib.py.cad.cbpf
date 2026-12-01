@@ -277,3 +277,10 @@ native operations. Production baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5
 uses `pv()`; this is an intentional public compatibility break. Historical
 S29/S30 remain unchanged. Function-root binding (change 0053) is not yet
 approved; no implementation of that contract in this batch.
+
+Focused run 46733257506 passed 48 architecture/tool tests, 387 unit,
+50 integration, 125 native and 1 documentation test. Type checks passed.
+The static gate failed on one import grouping and one formatting line;
+corrected both without changing functional assertions. Requalification
+required. Document that a public assignment of a concrete result can
+still create a new independent automatic parameter.

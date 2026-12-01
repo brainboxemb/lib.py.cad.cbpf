@@ -101,7 +101,9 @@ def test_loader_rejects_parameter_reassignment(tmp_path: Path, change: str):
     assert caught.value.location["line"] == 3
 
 
-def test_num_diagnostics_and_dependency(tmp_path: Path, caplog: pytest.LogCaptureFixture):
+def test_num_diagnostics_and_dependency(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+):
     script = tmp_path / "model.py"
     script.write_text(
         "from forge import Box, num\n"

@@ -6,7 +6,9 @@ description: |
   Use num() for Python control flow or an intentional concrete snapshot.
   The result is a plain Python number in canonical mm/degrees; it has no
   symbolic dependency. The input parameter is not modified. A native CAD edit
-  never reruns Python. Forge reports concrete-only or mixed uses.
+  never reruns Python. Forge reports concrete-only or mixed uses. Assign
+  to a leading-underscore or uppercase name to avoid declaring a new,
+  independent automatic parameter.
 usage:
   - description: Read the current numeric value explicitly.
     code: |

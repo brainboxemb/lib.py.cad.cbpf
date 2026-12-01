@@ -39,3 +39,6 @@ Final acceptance requires all current-head qualification gates.
 `num()` replaces `pv()` without an alias in this snapshot. Ordinary
 arithmetic, half(), midpoint() and cadmath remain symbolic. Use num() only
 when a concrete Python number is intended. It does not mutate its input.
+A public assignment such as `snapshot_mm = num(width_mm)` can declare a
+new independent parameter. Use `_snapshot` or an uppercase constant for
+an ordinary Python local instead.
