@@ -345,3 +345,21 @@ Permanent dev qualification 46730930607 passed. Maintainer explicitly
 selected `num()` instead of `pv()` for the next snapshot; no compatibility
 alias in DEV, no retroactive changes to S29/S30 or production Forge.
 Function-root design #153 still requires review of exact root selection.
+
+## 2026-12-01 — Function-root and numeric API acceptance
+
+Maintainer authorized S31/S32 implementation. Change 0053 (#153) and
+0055 (#157) approved implementation boundary merged to main. S31 #155
+final active-step run 46736969511 passed all gates (48 static/tool,
+398 unit, 51 integration, 126 native, 1 docs; 624 tests). Earlier candidate
+46736125005 passed functional tests but failed two formatting differences;
+corrected exactly. Squash merged dev 50aa516f. Production and S1–S30
+snapshots unchanged. Explicit local function selection, named signature
+inputs and num() without alias now accepted. S32 #159 stacked candidate
+must be rebased and qualified against accepted S31.
+
+Native pattern feasibility #156, 46734914026, artifact 15533533957:
+127 native tests passed. 9x7 grid expanded to 11x7; all 63 existing
+curve IDs preserved at same grid indices, pitch 76→70 preserved IDs.
+Native all cut grew 63→77 holes; explicit selection excluding two stayed
+61. No dynamic all-except claim. Further reduction/reopen tests pending.

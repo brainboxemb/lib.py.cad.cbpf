@@ -14,10 +14,18 @@ Review and qualify each concrete step:
 
 | Step | Scope |
 | --- | --- |
-| S31 (planned) | Approved `num()` rename; function-root binding subject to separate contract review |
-| S32 (planned) | OO model definitions and component parameter scope; shared/local dependencies |
+| S32 | OO model definitions, ordinary constructors and inherited class fields; explicit local/shared parameter scope proof |
 
-S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved `num()` as the sole public numeric snapshot function, replacing `pv()` without an alias. See [change 0054](changes/0054-num.md). Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review.
+S29–S31 are accepted on dev (not promoted to main). S31 #155 final
+qualification 46736969511 passed all gates (624 tests), squash merged
+50aa516f. [Change 0053](changes/0053-function-root-parameters.md) selects
+explicit `model = local_function(...)`; [change 0054](changes/0054-num.md)
+replaces `pv()` with `num()` without an alias. Bare calls and helpers remain
+ordinary Python. S32 candidate #159 implements the bounded contract in
+[change 0055](changes/0055-oo-parameter-scopes.md). Native scope isolation
+and predecessor rebase remain required before acceptance. Automatic child
+publication/include=, wildcard aliases and body-only classes remain later
+review items.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
@@ -38,7 +46,15 @@ selection of exact regions and face-attached cuts. Preserve existing
 production Forge profile selection functionality; do not blindly copy
 the exact_regions boolean into the new public API. Qualify against
 real MFT geometry, native history, hole locations/count and volume.
-No new step number until pattern review is scheduled.
+Native probe #156, run 46734914026 (artifact 15533533957), verified 63
+holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
+9→11 columns produced 77 profiles and preserved 63 existing IDs. Native
+`all` cut grew 63→77; explicit all-except-two cut stayed at 61. Do not
+promise dynamic exclusion; explicit selected curve IDs are static.
+Reduction/save-reopen qualification is a separate exploratory run. Typed
+length/length division to a dimensionless count is not yet supported; prove
+this before offering derived count expressions. No new step number until
+pattern review is scheduled.
 
 ### Carried modeling limitations
 
@@ -55,6 +71,11 @@ No new step number until pattern review is scheduled.
 - Component/Occurrence poses remain rigid; no component mirror API or
   synthetic reflection. Shape-level mirroring and naming/copy are accepted
   in S20/S21. Revisit sketch copying with a concrete use case.
+
+- S30: symbolic anchors, origin-dependent rotation after symbolic move,
+  general parametric planar Booleans and standalone parameterized face
+  sketches remain deferred. CADMath sqrt/round/floor currently require
+  unitless inputs. Keep unit cancellation as a separate review with patterns.
 
 ### Deferred grounding and rigid-group unlocking
 
@@ -99,4 +120,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S30 are accepted on dev. Permanent S30 qualification 46730930607 passed. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S31 are accepted on dev. Final S31 candidate qualification 46736969511 passed; permanent dev run pending verification. Stable source promotion remains separate.
