@@ -10,7 +10,8 @@ qualification history belongs in log.md; live status belongs in GitHub.
 S19 candidate 46653302925 passed all 370 tests and gates; PR #102 merged
 to dev cb2ed74a. Permanent dev run 46653880157 passed; #100 can close.
 S20 [change 0043](changes/0043-shape-mirroring.md) proposes the native
-single-result Shape.mirror(plane) contract, pending concrete API approval.
+single-result Shape.mirror(plane) contract, approved for implementation.
+Candidate implementation PR #113; native qualification pending.
 Stable CAD promotion remains separate.
 
 ### Subsequent conceptual reviews
@@ -18,7 +19,8 @@ Stable CAD promotion remains separate.
 | Step | Scope |
 | --- | --- |
 | 0020 | Shape-level mirroring — native geometry operation (#105) |
-| 0021 (provisional) | Shape copy and body names — native independent body copy |
+| 0021 | Shape copy and body names — native independent body copy (#114) |
+| 0022 (provisional) | Shape rotation — native geometry, not occurrence placement |
 
 The ordering after the decorator is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 S18 must distinguish definition-local geometry from occurrence poses and
@@ -36,7 +38,8 @@ History folders, composite bounds anchors and topology remain separate reviews.
 
 ### Shape and Sketch naming/copy
 
-Maintainer approved consistent naming and Shape copy. Separate focused
+Maintainer approved consistent naming, Shape copy, name getter and rename.
+See [change 0045](changes/0045-shape-copy-naming.md) (#114). Separate focused
 proof from nesting: Box/Cylinder/Sphere optional name=, extrude result
 name=, Shape.copy(*, name=None), preserving independent body semantics.
 Native SolidCraft solid.move(copy=true, body_name=...) and body.rename
