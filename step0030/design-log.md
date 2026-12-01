@@ -255,3 +255,8 @@ signs; this explicitly corrects the old Forge Python/native inconsistency
 at ties, not a change to Python built-in round. Docs generation found a
 Griffe external typing alias while inspecting the new exported module;
 restrict module inventory to explicitly exported members and test it.
+
+Added actual flat-script examples and independent expected IR for native
+plate, Polygon2D and Path2D parameter edit proofs, with native session,
+preview and verification evidence. Public reference examples use these same
+scripts; no generated expected fixtures from the implementation.
