@@ -62,3 +62,13 @@ rejected by SolidCraft (`the intersection is empty`), not represented as a
 successful zero-body result. Preserve the observed rejection and trace as
 an expected native limitation; any other error still fails qualification.
 Issue #44 stays open. No geometry emulation or implicit deletion.
+
+## S14 qualification evidence
+
+Initial candidate run 46620491967 passed all five gates: 32 static/tool,
+181 unit, 25 integration, 52 native passed and one expected native
+limitation, one documentation test. Final acceptance extends the same
+native independent-body and empty-intersection cases with library-owned
+log assertions, plus deterministic collision, repeated sessions, CLI
+failure and malformed-response/cleanup coverage. The empty intersection
+is a passed diagnostic test only, never successful geometry (#44).
