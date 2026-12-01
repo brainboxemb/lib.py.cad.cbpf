@@ -335,8 +335,8 @@ vector components. Approved scope excludes angle constructors/rotation.&lt;/p&gt
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0016--component-decorator-90&#34;&gt;Step0016 — Component decorator (#90)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0016--component-decorator-90&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0016--component-decorator-90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S15 integrated in PR #88 at dev 13d99398; final ready-for-review run 46635880233 passed every required gate. Permanent dev qualification 46636144138 was requested by the merge; confirm publication before S15 closeout. S16 proposal: &lt;a href=&#34;changes/0039-component-decorator.md&#34;&gt;change 0039&lt;/a&gt;, pending explicit public-contract approval. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0017--linked-component-copy-93&#34;&gt;Step0017 — Linked component copy (#93)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0017--linked-component-copy-93&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0017--linked-component-copy-93&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S16 integrated in PR #92 at dev e0619ddf; qualification 46638156268 passed every gate. Permanent dev qualification 46638412473 passed; #90 closed. S17 proposal: &lt;a href=&#34;changes/0040-linked-component-copy.md&#34;&gt;change 0040&lt;/a&gt;, approved by maintainer; implement the linked copy contract. No stable CAD promotion yet; temporary branch cleanup remains separate maintenance.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -347,16 +347,12 @@ qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;0016&lt;/td&gt;
-					&lt;td&gt;Component decorator (same context/IR) — proposed (#90)&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
 					&lt;td&gt;0017&lt;/td&gt;
-					&lt;td&gt;Component copy&lt;/td&gt;
+					&lt;td&gt;Linked component copy — proposed (#93)&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;0018&lt;/td&gt;
-					&lt;td&gt;Component placement&lt;/td&gt;
+					&lt;td&gt;Occurrence placement — translation and rotation; relative vs absolute&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;0019&lt;/td&gt;
@@ -366,11 +362,23 @@ qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt
 					&lt;td&gt;0020&lt;/td&gt;
 					&lt;td&gt;Nested components&lt;/td&gt;
 			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0021 (provisional)&lt;/td&gt;
+					&lt;td&gt;Mirroring — component/occurrence vs geometry reflection&lt;/td&gt;
+			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;The ordering after the decorator is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for copy, placement and locking reviews. See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases&lt;/a&gt;.
-Constraints, patterns/mirror, History folders, explicit composite bounds
-anchors and topology queries remain separate reviews.&lt;/p&gt;
+S18 must distinguish definition-local geometry from occurrence poses and
+prove that copy inherits the source pose. Review mirroring alongside S18,
+but qualify it separately after rigid placement and hierarchy: a reflection
+changes handedness (determinant -1) and is not an ordinary rigid rotation.
+SolidCraft 0.50.0 exposes solid.mirror and sketch.mirror; MitCAD 0.77.0
+exposes mirror feature and sketch.mirror. No native linked occurrence mirror
+contract has been established from those references. Do not promise linked
+mirrored occurrences or silently deep-copy geometry. Review whether a
+mirrored definition/history feature is needed. Constraints, patterns,
+History folders, composite bounds anchors and topology remain separate reviews.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;Deferred Boolean result cardinality (#44)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-boolean-result-cardinality-44&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S13 qualified independent roots, native split cut and save/reopen.
 SolidCraft explicitly rejects empty intersection. Preserve this failure;
@@ -392,7 +400,7 @@ dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S16 decorator -&amp;gt; S17 copy, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S15 are candidate-qualified and merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S17 copy -&amp;gt; S18 placement, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S16 are qualified and merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
