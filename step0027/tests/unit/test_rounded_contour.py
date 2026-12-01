@@ -37,9 +37,7 @@ def test_generated_label_collision():
 
 
 def test_mixed_inline_names_and_radii():
-    profile = Polygon2D(
-        [("a", (0, 0)), ("b", (60, 0, 5)), (60, 40, 2), (0, 40)]
-    )
+    profile = Polygon2D([("a", (0, 0)), ("b", (60, 0, 5)), (60, 40, 2), (0, 40)])
     assert profile.vertex_names() == ("a", "b", "vertex3", "vertex4")
     assert profile.segment_names() == (
         "a",
