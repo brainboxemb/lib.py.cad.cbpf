@@ -245,9 +245,10 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     _modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     assert "[Axis](geometry/#geometry-axis)" in (api / "_index.md").read_text()
-    assert "[Axis](../geometry/#geometry-axis)" in (
-        api / "primitives/_index.md"
-    ).read_text()
+    assert (
+        "[Axis](../geometry/#geometry-axis)"
+        in (api / "primitives/_index.md").read_text()
+    )
     assert "[Axis](#geometry-axis)" in render_reference(data)
     assert "[Geometry](geometry/)" in (api / "_index.md").read_text()
     geometry = (api / "geometry/_index.md").read_text()
