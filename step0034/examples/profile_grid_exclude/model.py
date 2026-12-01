@@ -19,4 +19,6 @@ with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
         alignment2="center",
     )
 
-model = plate - sketch.extrude(through_all=True, profiles=grid.exclude([(0, 0), (8, 6)]))
+model = plate - sketch.extrude(
+    through_all=True, profiles=grid.exclude([(0, 0), (8, 6)])
+)

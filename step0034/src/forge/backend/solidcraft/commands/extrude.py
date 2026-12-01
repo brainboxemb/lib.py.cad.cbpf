@@ -52,7 +52,12 @@ class ExtrudeCommand(Command):
             params["body_name"] = self.body_name
         if self.distance2 is not None:
             params["distance2"] = self.distance2
-        if sum(bool(value) for value in (self.all_profiles, self.profiles, self.points)) > 1:
+        if (
+            sum(
+                bool(value) for value in (self.all_profiles, self.profiles, self.points)
+            )
+            > 1
+        ):
             raise ValueError("Profile selection modes are mutually exclusive.")
         if self.all_profiles:
             params["profiles"] = "all"

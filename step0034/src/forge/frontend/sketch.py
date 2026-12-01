@@ -142,7 +142,9 @@ class Sketch:
             selection = profiles._intent
         elif profiles is not None:
             if not isinstance(profiles, list):
-                raise _scope_error("Expected a list of profile points or grid selection.")
+                raise _scope_error(
+                    "Expected a list of profile points or grid selection."
+                )
             selection = PointProfileSelectionIR(tuple(profiles))
         result = Shape(
             ShapeIR(
@@ -262,7 +264,6 @@ class SketchPattern:
 
     _owner: Sketch
     _index: int
-
 
     def select(self, indices: list[tuple[int, int]]) -> SketchProfileSelection:
         """Select initial normal grid positions for extrusion."""

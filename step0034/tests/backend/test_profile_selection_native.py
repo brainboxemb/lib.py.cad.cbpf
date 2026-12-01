@@ -65,11 +65,14 @@ def test_grid_selection(method, holes):
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 
 
-@pytest.mark.parametrize(("points", "region"), [
-    ("[(-20, 0)]", "outside"),
-    ("[(0, 0)]", "inside"),
-    ("[(-20, 0), (0, 0)]", "both"),
-])
+@pytest.mark.parametrize(
+    ("points", "region"),
+    [
+        ("[(-20, 0)]", "outside"),
+        ("[(0, 0)]", "inside"),
+        ("[(-20, 0), (0, 0)]", "both"),
+    ],
+)
 def test_exact_nested_points(points, region):
     output, command = _runtime(f"profile_points_{region}")
     script = output / "model.py"

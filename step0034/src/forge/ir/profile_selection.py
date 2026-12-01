@@ -56,13 +56,16 @@ class PatternProfileSelectionIR:
             or not isinstance(sketch.entities[operation.source.index], Circle2DIR)
         ):
             raise _invalid("Selection requires a rectangular single-circle grid.")
-        shape = (int(scalar_value(operation.count)), int(scalar_value(operation.count2)))
+        shape = (
+            int(scalar_value(operation.count)),
+            int(scalar_value(operation.count2)),
+        )
         validate_grid_indices(self.indices, shape)
         if not self.indices:
             raise _invalid("Expected nonempty grid selection.")
-        active = {
-            (i, j) for i in range(shape[0]) for j in range(shape[1])
-        } - set(operation.suppress)
+        active = {(i, j) for i in range(shape[0]) for j in range(shape[1])} - set(
+            operation.suppress
+        )
         requested = set(self.indices)
         if not requested <= active:
             raise _invalid("Selection references a suppressed grid position.")

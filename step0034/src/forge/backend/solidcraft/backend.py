@@ -43,8 +43,8 @@ from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslat
 from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
-from forge.ir.profile_selection import PatternProfileSelectionIR
 from forge.ir.pose import Matrix4, Pose
+from forge.ir.profile_selection import PatternProfileSelectionIR
 from forge.ir.shape import Face, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -480,7 +480,8 @@ class SolidCraftBackend(Backend):
                     command = replace(command, direction="positive")
                 sketches.append(sketch_id)
                 command = command.bind_sketch(
-                    sketch_id, selected or tuple(curves[i] for i in step.extrusion.selected)
+                    sketch_id,
+                    selected or tuple(curves[i] for i in step.extrusion.selected),
                 )
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
@@ -731,7 +732,9 @@ class SolidCraftBackend(Backend):
         selected: tuple[tuple[str, ...], ...] = ()
         if selection is not None:
             pattern_commands = [
-                command for command in commands if isinstance(command, SketchPatternCommand)
+                command
+                for command in commands
+                if isinstance(command, SketchPatternCommand)
             ]
             grid = pattern_commands[selection.pattern].grid
             instances = patterns[selection.pattern]
@@ -747,7 +750,9 @@ class SolidCraftBackend(Backend):
                 if not profile.get("holes")
             }
             if not set(selected) <= normal_profiles:
-                raise self._invalid("Grid selection does not identify exact disk regions.")
+                raise self._invalid(
+                    "Grid selection does not identify exact disk regions."
+                )
         return (
             identity,
             tuple(tuple(boundary) for boundary in boundaries),
