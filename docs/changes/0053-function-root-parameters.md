@@ -1,9 +1,8 @@
 # Change 0053 — Function-root parameter binding (S31)
 
-Status: proposal for maintainer review. Change 0052 approved the direction,
-but not the exact root selection contract. No implementation authorized by
-this document alone. S30 is accepted on dev; candidate and permanent qualifications passed.
-The separately approved change 0054 replaces pv() with num() in S31.
+Status: maintainer authorized implementation of S31 on 2026-12-01.
+Proceed with the explicit-only recommendation below; S30 is accepted.
+Change 0054 replaces pv() with num() in S31.
 
 ## User-facing examples
 
@@ -24,7 +23,7 @@ hole_mm=8. Recommended initial contract: explicitly assign the function
 result to `model`; a bare `plate(width_mm=80)` is ordinary Python and
 keeps the existing implicit authoring-root collection without automatic
 signature binding. No decorator, Model subclass or registry is needed.
-The explicit-only recommendation is pending maintainer review.
+The explicit-only form is the selected implementation boundary.
 
 An ordinary helper remains ordinary Python:
 
@@ -44,10 +43,10 @@ model = model_box()
 The helper's local deduction is an expression, not a separately published
 native declaration. Its signature is not rewritten.
 
-## Proposed exact selection rule
+## Selected implementation contract
 
 - Preserve S29 flat script binding unchanged.
-- Recommended: a direct module-level assignment `model = local_function(...)`
+- A direct module-level assignment `model = local_function(...)`
   selects the function root. It must have a single statically known, locally
   declared plain function target with no rebinding. Do not bind a bare final
   call, ordinary helper calls, imported/attribute calls, nested functions,
@@ -110,7 +109,6 @@ OO lifecycle introduced. S32 needs a separate concrete class/occurrence
 contract covering inheritance, overrides, component-local names and shared
 parent parameter dependencies.
 
-Recommended review decision: explicit `model = plate(...)` only, preserve an
-existing Parameter identity, defer variadic root signatures. The alternatives
-are not needed for the initial use case and would increase ambiguity. No
-implementation of this function-root contract before explicit approval.
+Implementation boundary: explicit `model = plate(...)` only, preserve an
+existing Parameter identity, defer variadic root signatures. Bare calls
+remain ordinary Python. No additional public root-selection mechanism.
