@@ -1,0 +1,84 @@
+{
+  "execution_id": "14dd79fe-2a4b-4014-bbb5-a43bbd8145bd",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Extruded",
+    "Copied"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    1
+  ],
+  "created_features": [
+    2,
+    3
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "translated_commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          5.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "distance": 5,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Extruded"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Extruded"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "Copied"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Copied"
+        ],
+        "translate": [
+          40.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}
