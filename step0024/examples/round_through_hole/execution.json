@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "ir_object_index": 0,
+  "execution_id": "8175ed4b-c380-4150-998a-1a85ce7c7d17",
+  "simulated": false,
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "corner": [
+          -30.0,
+          -20.0,
+          -5.0
+        ],
+        "operation": "new",
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 10.0,
+        "height": 20.0,
+        "base": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Box"
+        ]
+      }
+    }
+  ],
+  "command_types": [
+    "BoxCommand",
+    "CylinderCommand"
+  ],
+  "session_evidence": "session.json"
+}
