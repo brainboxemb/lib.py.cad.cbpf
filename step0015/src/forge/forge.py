@@ -11,6 +11,7 @@ from types import TracebackType
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.frontend.authoring import collect_roots
+from forge.frontend.component import Component
 from forge.frontend.primitives2d.shape import Shape2D
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import Sketch
@@ -212,7 +213,7 @@ class Forge:
                     tuple(
                         obj.to_ir()
                         for obj in roots.values()
-                        if isinstance(obj, (Shape, Shape2D, Sketch))
+                        if isinstance(obj, (Shape, Shape2D, Sketch, Component))
                     )
                 )
             if "model" not in namespace:
@@ -222,7 +223,7 @@ class Forge:
                     "model_load",
                 )
             model = namespace["model"]
-            if not isinstance(model, (Shape, Shape2D, Sketch)):
+            if not isinstance(model, (Shape, Shape2D, Sketch, Component)):
                 raise ForgeError(
                     "MODEL_INVALID_TYPE",
                     "The variable model must contain a Shape, Shape2D or Sketch object.",

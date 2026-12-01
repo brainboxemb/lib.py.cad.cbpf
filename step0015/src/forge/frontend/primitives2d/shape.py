@@ -5,7 +5,7 @@ from __future__ import annotations
 from copy import copy
 from typing import Self
 
-from forge.frontend.authoring import register
+from forge.frontend.authoring import register, require_owned
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import _ACTIVE, _scope_error
 from forge.ir.extrude import ExtrudeIR
@@ -53,6 +53,7 @@ class Shape2D:
             assert self._index is not None
             self._owner._move(self._index, x, y)
             return self
+        require_owned(self)
         moved = ProfileMoveIR(self._entity, (x, y))
         result = copy(self)
         result._entity = moved
@@ -87,6 +88,7 @@ class Shape2D:
         Returns:
             A new solid preserving the authored extrusion intent.
         """
+        require_owned(self)
         result = Shape(ShapeIR(ExtrudeIR(self.to_ir(), distance, dir)))
         register(result, self)
         return result
@@ -99,6 +101,7 @@ class Shape2D:
             raise ForgeError(
                 "INVALID_BOOLEAN", "Expected a 2D operand.", "model_definition"
             )
+        require_owned(self, other)
         result = Shape2D(Boolean2DIR(operation, self.to_ir(), other.to_ir()))
         register(result, self, other)
         return result
