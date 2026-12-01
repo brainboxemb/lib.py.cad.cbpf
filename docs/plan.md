@@ -5,25 +5,27 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0025 — Sketch support planes and explicit through cut (#121)
+### Step0026 — Efficient Polygon2D (#136)
 
-Approved [change 0049](changes/0049-sketch-support-through-cut.md).
-S23 and S24 qualified and merged to dev. Candidate S25 PR #134
-extends Sketch(plane=...) with construction datum and actual Face,
-preserving explicit Boolean operations. Through-all requires
-`plate - sketch.extrude(through_all=True)` on its exact native source.
-No height/property query until parameter design. Child-first
-on/attach/align unchanged; no implicit union. S21-L01 (#122) remains
-open: reject unsupported copy dependencies rather than rebuilding.
+Maintainer requested arbitrary polygon profiles before sketch patterns
+and profile selection. Review [change 0050](changes/0050-polygon2d.md).
+Use one native closed polyline command, independent of vertex count;
+preserve returned edge identities. Maintainer endorsed the declarative
+Polygon2D/Path2D direction; document remaining edge cases before
+implementation. S25 accepted on dev; permanent qualification 46694551201
+passed. S21-L01 (#122) remains open.
 
 ### Subsequent conceptual reviews
 
-Sketch patterns/profile selection (#103) after S25. See
+S27 native corner radii on the common contour IR (#136); S28 declarative
+Path2D with absolute/relative lines, labels and native arcs (#138); see
+[change 0051](changes/0051-connected-profiles.md). Sketch patterns/profile
+selection (#103) after S28. See
 [topology/attached sketch design](design/topology-and-attached-sketch.md).
 S24-L01: general topology selection and Component/Occurrence paths
-remain deferred. S25 candidate limitations: independent finite native
-face extrusions, cross-body/shifted dependencies, composite datums and
-general mixed sketch/solid roots. Review when use cases require them.
+remain deferred. S25 limitations: independent finite native face
+extrusions, cross-body/shifted dependencies, composite datums and general
+mixed sketch/solid roots. Review when use cases require them.
 The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 S18 must distinguish definition-local geometry from occurrence poses and
 prove that copy inherits the source pose. Review mirroring alongside S18,
@@ -57,7 +59,7 @@ No extra instance() API or variable-name inference.
 
 ### Sketch patterns and extrusion profile selection (#103)
 
-Review together with native sketch patterns, not in S19. MFT acceptance:
+Review after S26 Polygon2D, S27 corner radii and S28 Path2D, together with native sketch patterns. MFT acceptance:
 one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
 extrude/cut all hole profiles except selected grid positions, or select
 only a subset. Keep `profiles=` terminology consistent with SolidCraft.
@@ -116,4 +118,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S23 unified rotation -> S24 topology references and S25 attached sketches (provisional). Review and qualify at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S22 are qualified and merged to dev; stable CAD source promotion remains separate.
+S26 Polygon2D -> S27 corner radii -> S28 Path2D -> sketch patterns/profile selection (#103) -> remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S25 are accepted snapshots on dev; stable CAD source promotion remains separate.

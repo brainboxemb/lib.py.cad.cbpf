@@ -271,3 +271,15 @@ approved S24/S25 public contracts to main. Maintainer confirmed existing
 child-first attach/on/align, explicit Boolean, no Depth enum or height()
 until parameters. S25 PR #134 rebased on accepted S24; qualification
 pending. No stable source promotion.
+
+## 2026-12-01 — S25 acceptance; Polygon2D priority
+
+S25 PR #134 final qualification 46693430832 passed all gates after
+formatter/import/docstring corrections. Prior run 46692899210 passed
+315 unit, 43 integration, 91 native, 43 static/tool and 1 docs test.
+Native evidence includes exact support, finite cut/join, through cut,
+datum, upstream edit, save/reopen and moved component/neighbor safety.
+Merged dev c0dfb345; permanent run 46694551201 started. Maintainer
+requested Polygon2D before patterns/profile selection; change 0050
+(#136) proposes the native closed polyline contract. No S26 source
+implementation or stable source promotion.
