@@ -30,6 +30,7 @@ def test_layer_dependencies() -> None:
             "contextlib",
             "forge.run_log",
             "forge.frontend.authoring",
+            "forge.frontend.component",
             "re",
             "runpy",
             "traceback",
@@ -52,11 +53,24 @@ def test_layer_dependencies() -> None:
         "shared/__init__.py": set(),
         "shared/diagnostics.py": {"pathlib"},
         "frontend/__init__.py": {
+            "forge.frontend.component",
             "forge.frontend.primitives2d",
             "forge.frontend.primitives3d",
             "forge.frontend.sketch",
         },
-        "frontend/authoring.py": {"collections.abc", "contextlib", "contextvars"},
+        "frontend/authoring.py": {
+            "collections.abc", "contextlib", "contextvars", "dataclasses",
+            "forge.shared.diagnostics",
+        },
+        "frontend/component.py": {
+            "__future__", "contextlib", "types", "forge.frontend.authoring",
+            "forge.frontend.primitives3d.shape", "forge.frontend.sketch",
+            "forge.ir.component", "forge.shared.diagnostics",
+        },
+        "ir/component.py": {"dataclasses", "forge.ir.shape", "forge.shared.diagnostics"},
+        "backend/solidcraft/commands/component.py": {
+            "dataclasses", "forge.backend.solidcraft.commands.command",
+        },
         "frontend/sketch.py": {
             "forge.frontend.authoring",
             "forge.frontend.primitives3d.shape",
@@ -164,6 +178,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/__init__.py": {
+            "forge.ir.component",
             "forge.ir.extrude",
             "forge.ir.box",
             "forge.ir.model",
@@ -181,7 +196,7 @@ def test_layer_dependencies() -> None:
         },
         "ir/sphere.py": {"dataclasses", "forge.ir.dimensions"},
         "ir/box.py": {"dataclasses", "forge.ir.dimensions"},
-        "ir/model.py": {"dataclasses", "forge.ir.shape", "forge.ir.sketch"},
+        "ir/model.py": {"dataclasses", "forge.ir.shape", "forge.ir.sketch", "forge.ir.component"},
         "ir/sketch.py": {
             "__future__",
             "math",
@@ -240,6 +255,9 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.ir.component",
+            "forge.ir.shape",
+            "forge.backend.solidcraft.commands.component",
             "logging",
             "forge.backend.solidcraft.commands.extrude",
             "base64",

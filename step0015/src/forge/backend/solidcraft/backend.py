@@ -8,14 +8,20 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from forge.backend import Backend, BodyMeasurement, ExecutionResult
+from forge.backend import Backend, BodyMeasurement, ComponentResult, ExecutionResult
 from forge.backend.solidcraft.commands import Command, MoveCommand
+from forge.backend.solidcraft.commands.component import (
+    ActivateComponentCommand,
+    CreateComponentCommand,
+)
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
+from forge.ir.component import ComponentIR
 from forge.ir.model import ModelIR
+from forge.ir.shape import ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 
@@ -95,7 +101,7 @@ class SolidCraftBackend(Backend):
 
     def execute(self, model: ModelIR) -> ExecutionResult:
         """Translate and execute geometry; return actual native identities."""
-        session = self._require_session()
+        self._require_session()
         execution_id = str(uuid4())
         self._last_commands = ()
         self._logger.info("SolidCraft execution %s", execution_id)
@@ -108,49 +114,16 @@ class SolidCraftBackend(Backend):
                     "Extrude an independent planar profile or use a named Sketch.",
                     "backend_translation",
                 )
-            plan, roots = self._shape_translator.plan_model(model)
-            results: list[tuple[str, ...]] = []
-            live: set[str] = set()
-            sketches: list[int] = []
-            features: list[int] = []
-            for step in plan:
-                target = self._single_result(results, step.target, live)
-                tool = self._single_result(results, step.tool, live)
-                command = step.command.bind(target, tool)
-                if step.extrusion is not None:
-                    if not isinstance(command, ExtrudeCommand):
-                        raise self._invalid("Expected an extrusion command.")
-                    sketch_id, curves = self._create_sketch(step.extrusion.sketch)
-                    sketches.append(sketch_id)
-                    command = command.bind_sketch(
-                        sketch_id, tuple(curves[i] for i in step.extrusion.selected)
-                    )
-                self._last_commands += (command,)
-                response = self._payload(session.call("execute", command.to_dict()))
-                if step.extrusion is not None:
-                    feature = response.get("feature")
-                    if type(feature) is not int or feature < 0:
-                        raise self._invalid("Invalid extrusion feature identity.")
-                    features.append(feature)
-                identities = self._result_bodies(
-                    response, target, tool, live, isinstance(command, MoveCommand)
-                )
-                if target is not None:
-                    live.remove(target)
-                if tool is not None:
-                    live.remove(tool)
-                live.update(identities)
-                results.append(identities)
-            final = tuple(name for root in roots for name in results[root])
-            if len(final) != len(set(final)) or live != set(final):
-                raise self._invalid("Unexpected surviving model results.")
+            if any(isinstance(obj, ComponentIR) for obj in model.objects):
+                return self._execute_components(model, execution_id)
+            bodies, sketches, features = self._execute_solids(model)
             return ExecutionResult(
                 execution_id,
                 "solidcraft",
-                final,
+                bodies,
                 self._connector.simulated,
-                tuple(sketches),
-                tuple(features),
+                sketches,
+                features,
             )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
@@ -204,6 +177,115 @@ class SolidCraftBackend(Backend):
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise self._invalid("Invalid PNG response.")
         return png
+
+    def _execute_components(self, model: ModelIR, execution_id: str) -> ExecutionResult:
+        """Realize root scopes separately and bind observed native component IDs."""
+        session = self._require_session()
+        bodies: list[str] = []
+        sketches: list[int] = []
+        features: list[int] = []
+        components: list[ComponentResult] = []
+        # Validate all solid plans before making any native edit.
+        groups: list[tuple[ComponentIR | None, ModelIR]] = []
+        root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
+        for obj in model.objects:
+            if isinstance(obj, ComponentIR):
+                if root_objects:
+                    groups.append((None, ModelIR(tuple(root_objects))))
+                    root_objects = []
+                groups.append((obj, ModelIR(obj.objects)))
+            else:
+                root_objects.append(obj)
+        if root_objects:
+            groups.append((None, ModelIR(tuple(root_objects))))
+        for _, group in groups:
+            self._shape_translator.plan_model(group)
+        for component, group in groups:
+            if component is not None:
+                create = CreateComponentCommand(component.name)
+                self._last_commands += (create,)
+                observed = self._payload(session.call("execute", create.to_dict()))
+                component_id = observed.get("component")
+                occurrence_id = observed.get("occurrence")
+                name = observed.get("name")
+                grounded = observed.get("grounded")
+                if (
+                    type(component_id) is not int or component_id <= 0
+                    or type(occurrence_id) is not int or occurrence_id <= 0
+                    or observed.get("parent") != 0
+                    or not isinstance(name, str) or not name
+                    or type(grounded) is not bool
+                    or any(
+                        item.component == component_id or item.occurrence == occurrence_id
+                        for item in components
+                    )
+                ):
+                    raise self._invalid("Invalid native component or occurrence identity.")
+            local, local_sketches, local_features = self._execute_solids(group)
+            bodies.extend(local)
+            sketches.extend(local_sketches)
+            features.extend(local_features)
+            if component is not None:
+                components.append(
+                    ComponentResult(component_id, occurrence_id, name, local, grounded)
+                )
+                activate = ActivateComponentCommand(0)
+                self._last_commands += (activate,)
+                active = self._payload(session.call("execute", activate.to_dict()))
+                if type(active.get("active")) is not int or active["active"] != 0:
+                    raise self._invalid("Native root activation failed.")
+        return ExecutionResult(
+            execution_id,
+            "solidcraft",
+            tuple(bodies),
+            self._connector.simulated,
+            tuple(sketches),
+            tuple(features),
+            tuple(components),
+        )
+
+    def _execute_solids(
+        self, model: ModelIR
+    ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
+        """Execute one local solid plan using existing body identity binding."""
+        session = self._require_session()
+        plan, roots = self._shape_translator.plan_model(model)
+        results: list[tuple[str, ...]] = []
+        live: set[str] = set()
+        sketches: list[int] = []
+        features: list[int] = []
+        for step in plan:
+            target = self._single_result(results, step.target, live)
+            tool = self._single_result(results, step.tool, live)
+            command = step.command.bind(target, tool)
+            if step.extrusion is not None:
+                if not isinstance(command, ExtrudeCommand):
+                    raise self._invalid("Expected an extrusion command.")
+                sketch_id, curves = self._create_sketch(step.extrusion.sketch)
+                sketches.append(sketch_id)
+                command = command.bind_sketch(
+                    sketch_id, tuple(curves[i] for i in step.extrusion.selected)
+                )
+            self._last_commands += (command,)
+            response = self._payload(session.call("execute", command.to_dict()))
+            if step.extrusion is not None:
+                feature = response.get("feature")
+                if type(feature) is not int or feature < 0:
+                    raise self._invalid("Invalid extrusion feature identity.")
+                features.append(feature)
+            identities = self._result_bodies(
+                response, target, tool, live, isinstance(command, MoveCommand)
+            )
+            if target is not None:
+                live.remove(target)
+            if tool is not None:
+                live.remove(tool)
+            live.update(identities)
+            results.append(identities)
+        final = tuple(name for root in roots for name in results[root])
+        if len(final) != len(set(final)) or live != set(final):
+            raise self._invalid("Unexpected surviving model results.")
+        return final, tuple(sketches), tuple(features)
 
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
         identity, _ = self._create_sketch(sketch)
