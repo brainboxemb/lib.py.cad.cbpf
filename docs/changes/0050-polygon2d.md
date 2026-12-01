@@ -1,8 +1,8 @@
 # Change 0050 — Efficient Polygon2D (S26)
 
-Status: approved 2026-12-01 (#136, #138); inline-only naming correction
-explicitly authorized before S28 acceptance. S26–S28 snapshots must
-be corrected and requalified; no separate modeling step.
+Status: accepted on dev 2026-12-01 (#136, #138, PR #141); corrected
+S26–S28 snapshots passed candidate qualification 46709718456.
+No separate modeling step. See docs/log.md for evidence.
 
 ## Public contract
 

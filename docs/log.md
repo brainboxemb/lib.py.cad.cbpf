@@ -292,3 +292,20 @@ Both passed. S28 PR #141 initial qualification 46703779474 passed.
 Maintainer rejected the parallel names= list, approved mixed inline
 named and unnamed rows, and explicitly requested correcting S26–S28
 in place. Requalification required; historical commits retained.
+
+## 2026-12-01 — S26–S28 corrected and accepted
+
+PR #142 approved inline-only Polygon2D naming documentation on main
+(d923d9de). PR #141 corrected S26, S27 and S28 together: mixed inline
+named/unnamed rows, no separate names=, updated examples, IR fixtures,
+unit and connector tests. Existing Git history retained. Initial focused
+qualification 46705029976 passed all functional gates, but formatting
+failed for S27/S28. Corrected formatting, moved contour connector tests
+into the actual integration gate, linked native evidence by execution ID,
+and added explicit multi-snapshot active_steps qualification for republishing.
+Final candidate e495cd1c, run 46709718456, passed every gate for all three
+snapshots. Counts (static/tool, unit, integration, native, docs): S26
+44/327/44/97/1; S27 44/333/44/100/1; S28 44/340/45/103/1.
+Squash merged into dev 4eaf1012. Permanent dev qualification 46710489057
+started. No stable source promotion. #143 tracks discovery of inherited
+separate integration modules; #103 is the next modeling design review.

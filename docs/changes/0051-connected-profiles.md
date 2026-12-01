@@ -1,7 +1,7 @@
 # Change 0051 — Declarative Path2D (S28)
 
-Status: maintainer endorsed the direction on 2026-12-01 (#138);
-concrete edge cases and native qualification remain to be resolved.
+Status: accepted on dev 2026-12-01 (#138, PR #141). Corrected S26–S28
+passed all candidate qualification gates in run 46709718456.
 Supersedes the earlier candidate Sketch.profile fluent builder.
 After S26 Polygon2D and S27 native corner fillets; before patterns.
 

@@ -5,61 +5,9 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0026–0028 — Inline polygon naming correction
-
-S26 and S27 passed initial qualification and merged into dev. S28 is
-implemented in PR #141 and initially passed qualification. Maintainer
-explicitly authorized correcting all three snapshots before completion:
-remove Polygon2D names=, allow inline named/unnamed rows to mix, update
-API contracts and evidence, requalify affected steps. See
-[change 0050](changes/0050-polygon2d.md). No source promotion to main.
-S21-L01 (#122) remains open.
-
-### Subsequent conceptual reviews
-
-S27 native corner radii on the common contour IR (#136); S28 declarative
-Path2D with absolute/relative lines, labels and native arcs (#138); see
-[change 0051](changes/0051-connected-profiles.md). Sketch patterns/profile
-selection (#103) after S28. See
-[topology/attached sketch design](design/topology-and-attached-sketch.md).
-S24-L01: general topology selection and Component/Occurrence paths
-remain deferred. S25 limitations: independent finite native face
-extrusions, cross-body/shifted dependencies, composite datums and general
-mixed sketch/solid roots. Review when use cases require them.
-The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
-S18 must distinguish definition-local geometry from occurrence poses and
-prove that copy inherits the source pose. Review mirroring alongside S18,
-but qualify it separately after rigid placement and hierarchy: a reflection
-changes handedness (determinant -1) and is not an ordinary rigid rotation.
-SolidCraft 0.50.0 exposes solid.mirror and sketch.mirror; MitCAD 0.77.0
-exposes mirror feature and sketch.mirror. Occurrence placement is strictly rigid; neither Component.mirror nor
-Occurrence.mirror is in scope. To create left/right component variants,
-author the reflected geometry inside a separate component definition using
-a native shape mirror feature. Do not emulate mirroring through placement,
-implicit deep copy or a synthetic component reflection layer. Maintainer
-confirmed this limitation on 2026-12-01; no separate component mirror step. Constraints, patterns,
-History folders, composite bounds anchors and topology remain separate reviews.
-
-### Shape and Sketch naming/copy
-
-Maintainer approved consistent naming, Shape copy, name getter and rename.
-See [change 0045](changes/0045-shape-copy-naming.md) (#114). Separate focused
-proof from nesting: Box/Cylinder/Sphere optional name=, extrude result
-name=, Shape.copy(*, name=None), preserving independent body semantics.
-Native SolidCraft solid.move(copy=true, body_name=...) and body.rename
-support this; prove history and source retention, not synthetic rebuild.
-Shape transformations return a new handle as before (use assignment or
-chaining); no linked body instances. Review name propagation through
-Boolean results and move/extrude, independent root selection and native
-name collisions before implementing. Sketch already accepts a name
-(Sketch(name="Profile")); native sketch.copy/paste is clipboard geometry
-copy, not a linked occurrence or whole-sketch copy. Keep Sketch naming
-unchanged and defer sketch/entity copying until concrete use cases.
-No extra instance() API or variable-name inference.
-
 ### Sketch patterns and extrusion profile selection (#103)
 
-Review after S26 Polygon2D, S27 corner radii and S28 Path2D, together with native sketch patterns. MFT acceptance:
+Next design review after accepted S26–S28, together with native sketch patterns. MFT acceptance:
 one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
 extrude/cut all hole profiles except selected grid positions, or select
 only a subset. Keep `profiles=` terminology consistent with SolidCraft.
@@ -74,6 +22,22 @@ the exact_regions boolean into the new public API. Qualify against
 real MFT geometry, native history, hole locations/count and volume.
 No new step number until pattern review is scheduled.
 
+### Carried modeling limitations
+
+- #122: cross-group copy/placement dependencies. No synthetic source rebuild.
+- S24/S25: general topology selectors, Component/Occurrence paths,
+  independent finite face extrusion, cross-body/shifted dependencies,
+  composite datums and general mixed sketch/solid roots remain deferred.
+  See [topology and attached sketches](design/topology-and-attached-sketch.md).
+- S26–S28: general planar contour Boolean lowering, explicit constraints,
+  typed downstream segment/vertex selection, open paths, center/tangent
+  arc authoring and line/arc or arc/arc corner fillets remain deferred.
+  MitCAD qualification is pending. Native rejection of oversized impossible
+  fillets has not received a dedicated regression case.
+- Component/Occurrence poses remain rigid; no component mirror API or
+  synthetic reflection. Shape-level mirroring and naming/copy are accepted
+  in S20/S21. Revisit sketch copying with a concrete use case.
+
 ### Deferred grounding and rigid-group unlocking
 
 Maintainer decision 2026-12-01: no standalone locking implementation now.
@@ -85,8 +49,6 @@ Do not expose a generic lock/unlock pair or add a Forge joint solver
 without a concrete joint/constraint use case and separate approval.
 Keep the existing runtime pin and S18 placement behavior unchanged.
 Locking has no reserved step number; review with future joints and constraints.
-The next unimplemented steps are renumbered consecutively: S19 nested
-components and S20 shape-level mirroring. Accepted S1–S18 are unchanged.
 
 ### Deferred Boolean result cardinality (#44)
 
@@ -114,8 +76,13 @@ not a replacement for the existing Forge operator API.
 Draft-PR focus has passed live qualification. Verify manual Actions
 dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
-to exploratory evidence requires separate review.
+to exploratory evidence requires separate review. #143 tracks integration
+test discovery: the contour fixtures now run in the established integration
+gate, but separate inherited fixture modules require audit. S26–S28
+correction uses explicit ci.yml active_steps to republish all three
+snapshots; remove that temporary list when scheduling the next step so
+the usual newest-step qualification resumes.
 
 ## Ordering
 
-S26 Polygon2D -> S27 corner radii -> S28 Path2D -> sketch patterns/profile selection (#103) -> remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S25 are accepted snapshots on dev; stable CAD source promotion remains separate.
+Sketch patterns/profile selection (#103) -> remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S28 are accepted on dev; S26–S28 corrected in PR #141 with all candidate gates green. Permanent dev qualification 46710489057 is pending at this log entry. Stable source promotion remains separate.
