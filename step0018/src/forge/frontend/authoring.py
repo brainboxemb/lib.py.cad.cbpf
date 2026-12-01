@@ -79,6 +79,18 @@ def require_copy_source(source: object) -> None:
         )
 
 
+def register_placement(target: object, action: object) -> None:
+    """Append an action targeting a completed root of this model."""
+    scope = _SCOPE.get()
+    if scope is None or scope.component or scope.roots.get(id(target)) is not target:
+        raise ForgeError(
+            "INVALID_PLACEMENT_TARGET",
+            "Place a completed occurrence in the active model root.",
+            "model_definition",
+        )
+    register(action)
+
+
 def register(result: object, *operands: object, intent: object | None = None) -> None:
     """Replace consumed roots by identity and retain their owner records."""
     scope = _SCOPE.get()

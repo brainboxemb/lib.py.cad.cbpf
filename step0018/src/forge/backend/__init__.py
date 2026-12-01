@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from forge.ir.model import ModelIR
+from forge.ir.pose import Matrix4
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,14 @@ class OccurrenceResult:
 
 
 @dataclass(frozen=True)
+class PlacementResult:
+    """Observed captured occurrence pose in row-major convention."""
+
+    occurrence: int
+    transform: Matrix4
+
+
+@dataclass(frozen=True)
 class ExecutionResult:
     """Execution identity and body references from the named backend."""
 
@@ -51,6 +60,7 @@ class ExecutionResult:
     created_features: tuple[int, ...] = ()
     created_components: tuple[ComponentResult, ...] = ()
     created_occurrences: tuple[OccurrenceResult, ...] = ()
+    placements: tuple[PlacementResult, ...] = ()
 
 
 class Backend(ABC):

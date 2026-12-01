@@ -26,6 +26,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "forge.py": {
+            "forge.ir.component",
             "logging",
             "collections.abc",
             "contextlib",
@@ -67,6 +68,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "frontend/component.py": {
+            "forge.shared.geometry.vector",
             "__future__",
             "collections.abc",
             "functools",
@@ -78,13 +80,16 @@ def test_layer_dependencies() -> None:
             "forge.ir.component",
             "forge.shared.diagnostics",
         },
+        "ir/pose.py": {"math", "dataclasses", "forge.ir.component"},
         "ir/component.py": {
+            "forge.shared.geometry.vector",
             "__future__",
             "dataclasses",
             "forge.ir.shape",
             "forge.shared.diagnostics",
         },
         "backend/solidcraft/commands/component.py": {
+            "forge.ir.pose",
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
@@ -242,6 +247,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sphere",
         },
         "backend/__init__.py": {
+            "forge.ir.pose",
             "abc",
             "dataclasses",
             "logging",
@@ -278,6 +284,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.ir.pose",
             "forge.ir.component",
             "forge.ir.shape",
             "forge.backend.solidcraft.commands.component",

@@ -7,10 +7,16 @@ from contextlib import AbstractContextManager
 from functools import wraps
 from types import TracebackType
 
-from forge.frontend.authoring import collect_component, register, require_copy_source
+from forge.frontend.authoring import (
+    collect_component,
+    register,
+    register_placement,
+    require_copy_source,
+)
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
-from forge.ir.component import ComponentIR, OccurrenceIR
+from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from forge.shared.geometry.vector import Vector
 from forge.shared.diagnostics import ForgeError
 
 
@@ -80,6 +86,28 @@ class Component:
         """Create a linked occurrence inheriting this placement."""
         return _copy_occurrence(self, self.to_ir())
 
+    def move(self, x: float = 0, y: float = 0, z: float = 0) -> Component:
+        """Translate this placement in parent axes, in mm."""
+        _place(self, "move", (x, y, z))
+        return self
+
+    def rotate(self, x: float = 0, y: float = 0, z: float = 0) -> Component:
+        """Rotate about this origin in parent X, Y, Z order, in degrees."""
+        _place(self, "rotate", (x, y, z))
+        return self
+
+    def at(
+        self,
+        x: float = 0,
+        y: float = 0,
+        z: float = 0,
+        *,
+        rotation: tuple[float, float, float] | None = None,
+    ) -> Component:
+        """Set absolute origin and optionally absolute XYZ orientation."""
+        _place(self, "at", (x, y, z), rotation)
+        return self
+
     def to_ir(self) -> ComponentIR:
         """Return the completed immutable component definition."""
         if self._intent is None:
@@ -101,6 +129,28 @@ class Occurrence:
     def copy(self) -> Occurrence:
         """Create a linked occurrence inheriting this placement."""
         return _copy_occurrence(self, self._intent)
+
+    def move(self, x: float = 0, y: float = 0, z: float = 0) -> Occurrence:
+        """Translate this placement in parent axes, in mm."""
+        _place(self, "move", (x, y, z))
+        return self
+
+    def rotate(self, x: float = 0, y: float = 0, z: float = 0) -> Occurrence:
+        """Rotate about this origin in parent X, Y, Z order, in degrees."""
+        _place(self, "rotate", (x, y, z))
+        return self
+
+    def at(
+        self,
+        x: float = 0,
+        y: float = 0,
+        z: float = 0,
+        *,
+        rotation: tuple[float, float, float] | None = None,
+    ) -> Occurrence:
+        """Set absolute origin and optionally absolute XYZ orientation."""
+        _place(self, "at", (x, y, z), rotation)
+        return self
 
     def to_ir(self) -> OccurrenceIR:
         """Return the neutral linked occurrence intent."""
@@ -156,3 +206,32 @@ def _copy_occurrence(
     result = Occurrence(intent)
     register(result)
     return result
+
+
+def _place(
+    target: Component | Occurrence,
+    operation: str,
+    xyz: tuple[float, float, float],
+    rotation: tuple[float, float, float] | None = None,
+) -> None:
+    if active_sketch() is not None:
+        raise ForgeError(
+            "INVALID_PLACEMENT_TARGET",
+            "Place occurrences outside a Sketch.",
+            "model_definition",
+        )
+    position = Vector(*xyz)
+    orientation = None
+    if rotation is not None:
+        if not isinstance(rotation, tuple) or len(rotation) != 3:
+            raise ForgeError(
+                "INVALID_PLACEMENT",
+                "Rotation must be an XYZ degree tuple.",
+                "model_definition",
+            )
+        vector = Vector(*rotation)
+        orientation = (vector.x, vector.y, vector.z)
+    action = PlacementIR(
+        target.to_ir(), operation, (position.x, position.y, position.z), orientation
+    )
+    register_placement(target, action)
