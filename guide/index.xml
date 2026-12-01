@@ -356,26 +356,18 @@ qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt
     &lt;a href=&#34;#parameters-before-patterns-145&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;changes/0052-parameter-foundation.md&#34;&gt;Change 0052&lt;/a&gt; records the maintainer&amp;rsquo;s
 accepted direction: simple flat scripts, then function-based root models,
 eventually OO models, with clear source-loading/parameter/IR/backend ownership.
-Review and qualify each concrete step:&lt;/p&gt;
-&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th&gt;Step&lt;/th&gt;
-					&lt;th&gt;Scope&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td&gt;S31 (planned)&lt;/td&gt;
-					&lt;td&gt;Approved &lt;code&gt;num()&lt;/code&gt; rename; function-root binding subject to separate contract review&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;S32 (planned)&lt;/td&gt;
-					&lt;td&gt;OO model definitions and component parameter scope; shared/local dependencies&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved &lt;code&gt;num()&lt;/code&gt; as the sole public numeric snapshot function, replacing &lt;code&gt;pv()&lt;/code&gt; without an alias. See &lt;a href=&#34;changes/0054-num.md&#34;&gt;change 0054&lt;/a&gt;. Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review.
+The initial parameter foundation is accepted on dev.&lt;/p&gt;
+&lt;p&gt;S29–S32 are accepted on dev (not promoted to main). S31 #155 final
+qualification 46736969511 and permanent dev 46737484322 passed; S32
+#159 final qualification 46737992077 and permanent dev qualification
+46738512867 passed (637 tests), squash merged ac8a906f. &lt;a href=&#34;changes/0053-function-root-parameters.md&#34;&gt;Change 0053&lt;/a&gt;
+selects explicit local function roots; &lt;a href=&#34;changes/0054-num.md&#34;&gt;0054&lt;/a&gt; uses
+&lt;code&gt;num()&lt;/code&gt; without an alias. &lt;a href=&#34;changes/0055-oo-parameter-scopes.md&#34;&gt;Change 0055&lt;/a&gt;
+qualifies explicit local @component roots, ordinary constructors/inherited
+class fields, shared parent inputs, explicit named independent child
+parameters and linked occurrences. Remaining review items: automatic
+child publication/include= and wildcard/alias mapping, body-only class
+roots and automatic parameter binding for imported/implicit roots.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
@@ -394,7 +386,19 @@ selection of exact regions and face-attached cuts. Preserve existing
 production Forge profile selection functionality; do not blindly copy
 the exact_regions boolean into the new public API. Qualify against
 real MFT geometry, native history, hole locations/count and volume.
-No new step number until pattern review is scheduled.&lt;/p&gt;
+Native probe #156, run 46734914026 (artifact 15533533957), verified 63
+holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
+9→11 columns produced 77 profiles and preserved 63 existing IDs. Native
+&lt;code&gt;all&lt;/code&gt; cut grew 63→77; explicit all-except-two cut stayed at 61. Do not
+promise dynamic exclusion; explicit selected curve IDs are static.
+Follow-up run 46738101243 (artifact 15536428610) verified save/reopen;
+reducing 11x7→7x7 preserved 49 surviving IDs, and native all cut reduced
+to 49 holes. Explicit curve selection returned native recompute errors
+when a selected curve was removed. Surface errors, never silently reselect.
+Typed length/length division to a dimensionless count is not yet supported
+in Forge; native derived-count feasibility is investigated separately.
+Draft change 0056 in #161 proposes the pattern/selection contract. No new
+step number until pattern review is scheduled.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;carried-modeling-limitations&#34;&gt;Carried modeling limitations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;carried-modeling-limitations&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#carried-modeling-limitations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;#122: cross-group copy/placement dependencies. No synthetic source rebuild.&lt;/li&gt;
@@ -410,6 +414,10 @@ fillets has not received a dedicated regression case.&lt;/li&gt;
 &lt;li&gt;Component/Occurrence poses remain rigid; no component mirror API or
 synthetic reflection. Shape-level mirroring and naming/copy are accepted
 in S20/S21. Revisit sketch copying with a concrete use case.&lt;/li&gt;
+&lt;li&gt;S30: symbolic anchors, origin-dependent rotation after symbolic move,
+general parametric planar Booleans and standalone parameterized face
+sketches remain deferred. CADMath sqrt/round/floor currently require
+unitless inputs. Keep unit cancellation as a separate review with patterns.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;Deferred grounding and rigid-group unlocking&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-grounding-and-rigid-group-unlocking&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer decision 2026-12-01: no standalone locking implementation now.
@@ -443,7 +451,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;CI maintenance -&amp;gt; parameter foundation (#145) -&amp;gt; sketch patterns/profile selection (#103) -&amp;gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S30 are accepted on dev. Permanent S30 qualification 46730930607 passed. Stable source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;CI maintenance -&amp;gt; parameter foundation (#145) -&amp;gt; sketch patterns/profile selection (#103) -&amp;gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Permanent S32 qualification/publication 46738512867 passed. Stable source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>

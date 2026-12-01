@@ -10,8 +10,8 @@
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Plan – Forge DEV</title>
   <meta name="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. Review and qualify each concrete step:
-Step Scope S31 (planned) Approved num() rename; function-root binding subject to separate contract review S32 (planned) OO model definitions and component parameter scope; shared/local dependencies S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved num() as the sole public numeric snapshot function, replacing pv() without an alias. See change 0054. Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
+Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
+S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
 
 <meta property="og:title" content="Plan">
 <meta
@@ -25,26 +25,18 @@ Current work
     Change 0052 records the maintainer&rsquo;s
 accepted direction: simple flat scripts, then function-based root models,
 eventually OO models, with clear source-loading/parameter/IR/backend ownership.
-Review and qualify each concrete step:
-
-	
-			
-					Step
-					Scope
-			
-	
-	
-			
-					S31 (planned)
-					Approved num() rename; function-root binding subject to separate contract review
-			
-			
-					S32 (planned)
-					OO model definitions and component parameter scope; shared/local dependencies
-			
-	
-
-S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved num() as the sole public numeric snapshot function, replacing pv() without an alias. See change 0054. Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review.
+The initial parameter foundation is accepted on dev.
+S29–S32 are accepted on dev (not promoted to main). S31 #155 final
+qualification 46736969511 and permanent dev 46737484322 passed; S32
+#159 final qualification 46737992077 and permanent dev qualification
+46738512867 passed (637 tests), squash merged ac8a906f. Change 0053
+selects explicit local function roots; 0054 uses
+num() without an alias. Change 0055
+qualifies explicit local @component roots, ordinary constructors/inherited
+class fields, shared parent inputs, explicit named independent child
+parameters and linked occurrences. Remaining review items: automatic
+child publication/include= and wildcard/alias mapping, body-only class
+roots and automatic parameter binding for imported/implicit roots.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
@@ -63,14 +55,14 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 
 	<meta itemprop="name" content="Plan">
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. Review and qualify each concrete step:
-Step Scope S31 (planned) Approved num() rename; function-root binding subject to separate contract review S32 (planned) OO model definitions and component parameter scope; shared/local dependencies S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved num() as the sole public numeric snapshot function, replacing pv() without an alias. See change 0054. Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="728">
+Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
+S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
+	<meta itemprop="wordCount" content="886">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. Review and qualify each concrete step:
-Step Scope S31 (planned) Approved num() rename; function-root binding subject to separate contract review S32 (planned) OO model definitions and component parameter scope; shared/local dependencies S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved num() as the sole public numeric snapshot function, replacing pv() without an alias. See change 0054. Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
+Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
+S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -699,12 +691,13 @@ Step Scope S31 (planned) Approved num() rename; function-root binding subject to
               
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0032/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">step0032</span>
     </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
             </li></ul>
@@ -2837,14 +2830,58 @@ Step Scope S31 (planned) Approved num() rename; function-root binding subject to
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0032/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">step0032</span>
     </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0032/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0032/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0032/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0032/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -3039,26 +3076,18 @@ qualification history belongs in log.md; live status belongs in GitHub.</p>
     <a href="#parameters-before-patterns-145" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><a href="changes/0052-parameter-foundation.md">Change 0052</a> records the maintainer&rsquo;s
 accepted direction: simple flat scripts, then function-based root models,
 eventually OO models, with clear source-loading/parameter/IR/backend ownership.
-Review and qualify each concrete step:</p>
-<table>
-	<thead>
-			<tr>
-					<th>Step</th>
-					<th>Scope</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>S31 (planned)</td>
-					<td>Approved <code>num()</code> rename; function-root binding subject to separate contract review</td>
-			</tr>
-			<tr>
-					<td>S32 (planned)</td>
-					<td>OO model definitions and component parameter scope; shared/local dependencies</td>
-			</tr>
-	</tbody>
-</table>
-<p>S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved <code>num()</code> as the sole public numeric snapshot function, replacing <code>pv()</code> without an alias. See <a href="changes/0054-num.md">change 0054</a>. Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review.
+The initial parameter foundation is accepted on dev.</p>
+<p>S29–S32 are accepted on dev (not promoted to main). S31 #155 final
+qualification 46736969511 and permanent dev 46737484322 passed; S32
+#159 final qualification 46737992077 and permanent dev qualification
+46738512867 passed (637 tests), squash merged ac8a906f. <a href="changes/0053-function-root-parameters.md">Change 0053</a>
+selects explicit local function roots; <a href="changes/0054-num.md">0054</a> uses
+<code>num()</code> without an alias. <a href="changes/0055-oo-parameter-scopes.md">Change 0055</a>
+qualifies explicit local @component roots, ordinary constructors/inherited
+class fields, shared parent inputs, explicit named independent child
+parameters and linked occurrences. Remaining review items: automatic
+child publication/include= and wildcard/alias mapping, body-only class
+roots and automatic parameter binding for imported/implicit roots.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
@@ -3077,7 +3106,19 @@ selection of exact regions and face-attached cuts. Preserve existing
 production Forge profile selection functionality; do not blindly copy
 the exact_regions boolean into the new public API. Qualify against
 real MFT geometry, native history, hole locations/count and volume.
-No new step number until pattern review is scheduled.</p>
+Native probe #156, run 46734914026 (artifact 15533533957), verified 63
+holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
+9→11 columns produced 77 profiles and preserved 63 existing IDs. Native
+<code>all</code> cut grew 63→77; explicit all-except-two cut stayed at 61. Do not
+promise dynamic exclusion; explicit selected curve IDs are static.
+Follow-up run 46738101243 (artifact 15536428610) verified save/reopen;
+reducing 11x7→7x7 preserved 49 surviving IDs, and native all cut reduced
+to 49 holes. Explicit curve selection returned native recompute errors
+when a selected curve was removed. Surface errors, never silently reselect.
+Typed length/length division to a dimensionless count is not yet supported
+in Forge; native derived-count feasibility is investigated separately.
+Draft change 0056 in #161 proposes the pattern/selection contract. No new
+step number until pattern review is scheduled.</p>
 <h3 data-hextra-search-id="carried-modeling-limitations">Carried modeling limitations<span class="hx:absolute hx:-mt-20" id="carried-modeling-limitations"></span>
     <a href="#carried-modeling-limitations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li>#122: cross-group copy/placement dependencies. No synthetic source rebuild.</li>
@@ -3093,6 +3134,10 @@ fillets has not received a dedicated regression case.</li>
 <li>Component/Occurrence poses remain rigid; no component mirror API or
 synthetic reflection. Shape-level mirroring and naming/copy are accepted
 in S20/S21. Revisit sketch copying with a concrete use case.</li>
+<li>S30: symbolic anchors, origin-dependent rotation after symbolic move,
+general parametric planar Booleans and standalone parameterized face
+sketches remain deferred. CADMath sqrt/round/floor currently require
+unitless inputs. Keep unit cancellation as a separate review with patterns.</li>
 </ul>
 <h3 data-hextra-search-id="deferred-grounding-and-rigid-group-unlocking">Deferred grounding and rigid-group unlocking<span class="hx:absolute hx:-mt-20" id="deferred-grounding-and-rigid-group-unlocking"></span>
     <a href="#deferred-grounding-and-rigid-group-unlocking" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer decision 2026-12-01: no standalone locking implementation now.
@@ -3126,7 +3171,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CI maintenance -&gt; parameter foundation (#145) -&gt; sketch patterns/profile selection (#103) -&gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S30 are accepted on dev. Permanent S30 qualification 46730930607 passed. Stable source promotion remains separate.</p>
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CI maintenance -&gt; parameter foundation (#145) -&gt; sketch patterns/profile selection (#103) -&gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Permanent S32 qualification/publication 46738512867 passed. Stable source promotion remains separate.</p>
 
           
         </div>
@@ -3248,7 +3293,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.0c197686390d3f5573c6b2b8faed0ac4c09f7e75a6f4ee3055040f97e50e487e.js" integrity="sha256-DBl2hjkNP1VzxrK4&#43;u0KxMCffnWm9O4wVQQPl&#43;UOSH4="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.8d9ac3ce8bbb0f1c9987f955a10ae667fd54b55a506073f14a7c6ecf378452b4.js" integrity="sha256-jZrDzou7DxyZh/lVoQrmZ/1UtVpQYHPxSnxuzzeEUrQ="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
