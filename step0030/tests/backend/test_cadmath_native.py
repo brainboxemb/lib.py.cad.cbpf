@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
+from forge import Parameter, cadmath, pv
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
@@ -80,11 +81,14 @@ def test_native_round_ties():
     forge = Forge()
     forge.configure_backend(backend)
     with forge:
-        for index, value in enumerate((2.5, 3.5, -2.5, -3.5)):
+        cases = ((2.5, 3), (3.5, 4), (-2.5, -3), (-3.5, -4))
+        for index, (value, expected) in enumerate(cases):
             name = f"tie_{index}"
             result = _query(
                 backend,
                 "parameters.add",
                 {"name": name, "expression": f"round({value})", "unit": ""},
             )
-            assert result["value"] == round(value), result
+            assert result["value"] == expected, result
+            assert cadmath.round(value) == expected
+            assert pv(cadmath.round(Parameter(name, value))) == expected

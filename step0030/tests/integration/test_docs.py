@@ -119,6 +119,24 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "half(value)" in reference
     assert "midpoint(a, b)" in reference
     assert "pv(value)" in reference
+    assert "cadmath.min(*values)" in reference
+    assert "cadmath.round(value)" in reference
+    for item in data["operations"]:
+        if item["id"].startswith("cadmath."):
+            assert item["support"]["SolidCraft"] == "observed"
+    inventory = json.loads((docs / "api.json").read_text(encoding="utf-8"))
+    module = next(
+        item for item in inventory["symbols"] if item["symbol"] == "forge.cadmath"
+    )
+    assert {item["name"] for item in module["members"]} == {
+        "min",
+        "max",
+        "sqrt",
+        "abs",
+        "round",
+        "floor",
+        "atan",
+    }
     for item in data["operations"]:
         if item["id"].startswith("parameters."):
             assert item["support"]["SolidCraft"] == "observed"

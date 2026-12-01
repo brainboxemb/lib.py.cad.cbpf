@@ -27,7 +27,7 @@ def abs(value: Scalar) -> Scalar:
 
 
 def round(value: Scalar) -> Scalar:
-    """Round a unitless value to the nearest integer."""
+    """Round to the nearest integer, with ties away from zero."""
     return _function("round", (value,))
 
 

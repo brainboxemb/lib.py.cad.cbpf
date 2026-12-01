@@ -141,7 +141,12 @@ class FunctionIR(ScalarIR):
                 case "abs":
                     result = builtins.abs(values[0])
                 case "round":
-                    result = float(builtins.round(values[0]))
+                    fraction, whole = math.modf(values[0])
+                    result = (
+                        whole + math.copysign(1, fraction)
+                        if builtins.abs(fraction) >= 0.5
+                        else whole
+                    )
                 case "floor":
                     result = float(math.floor(values[0]))
                 case "atan":

@@ -246,3 +246,12 @@ including the full CADMath example and edited geometry. Static/docs failed
 on formatting and Griffe's synthetic empty variadic default; normalized that
 metadata rather than relaxing signature checks. Added explicit native round
 tie verification to settle the production Python/native edge case.
+
+Run 46727160397: static, 381 unit and 50 integration tests green; native
+123 passed, including moved-hole center verification. The one failing
+native probe proved round(2.5) returns 3 rather than Python's 2. Align the
+neutral CADMath convention to native half-away-from-zero and prove both
+signs; this explicitly corrects the old Forge Python/native inconsistency
+at ties, not a change to Python built-in round. Docs generation found a
+Griffe external typing alias while inspecting the new exported module;
+restrict module inventory to explicitly exported members and test it.

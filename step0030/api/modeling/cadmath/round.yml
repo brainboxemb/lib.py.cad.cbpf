@@ -1,9 +1,11 @@
 id: cadmath.round
 name: cadmath.round
 form: function
-summary: Round a unitless value to the nearest integer.
+summary: Round a unitless value to the nearest integer, with ties away from zero.
 description: |
   Round a unitless value to the nearest integer.
+  Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3.
+  This matches the native expression evaluator.
   Numeric inputs return a number. Symbolic inputs retain an expression tree
   and native parameter dependencies.
 usage:

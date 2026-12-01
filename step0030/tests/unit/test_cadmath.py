@@ -44,3 +44,9 @@ def test_atan_role_is_angle():
 def test_sqrt_requires_unitless_input():
     with pytest.raises(ForgeError):
         ModelIR((Box(cadmath.sqrt(Parameter("width_mm", 16)), 10, 4).to_ir(),))
+
+
+@pytest.mark.parametrize(("value", "expected"), [(2.5, 3), (-2.5, -3), (2.49, 2)])
+def test_round_matches_cad_tie_convention(value, expected):
+    assert cadmath.round(value) == expected
+    assert pv(cadmath.round(Parameter("value", value))) == expected

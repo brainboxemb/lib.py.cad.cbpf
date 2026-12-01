@@ -69,7 +69,12 @@ def generate(step: Path, output: Path) -> None:
                     "description": obj.docstring.value,
                 }
             )
-        for member_name, member in obj.members.items():
+        members = {
+            key: member
+            for key, member in obj.members.items()
+            if not obj.is_module or key in (obj.exports or [])
+        }
+        for member_name, member in members.items():
             if member_name.startswith("_") and member_name not in {
                 "__init__",
                 "__add__",
@@ -91,7 +96,7 @@ def generate(step: Path, output: Path) -> None:
         # Include public annotated attributes, including dataclass fields.
         fields = [
             {"name": key, "type": str(value.annotation)}
-            for key, value in obj.members.items()
+            for key, value in members.items()
             if not key.startswith("_") and value.is_attribute and value.annotation
         ]
         if fields:
