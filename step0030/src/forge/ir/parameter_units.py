@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from dataclasses import fields, is_dataclass
 
-from forge.ir.parameter import ParameterIR
+from forge.ir.parameter import ParameterIR, unit_role
 from forge.ir.scalar import BinaryIR, LiteralIR, NegateIR, ScalarIR
 from forge.ir.shape import BodyRotateIR
 from forge.shared.diagnostics import ForgeError
@@ -27,18 +27,22 @@ def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
                     "PARAMETER_NAME_CONFLICT", value.name, "model_definition"
                 )
             definitions[value.name] = value
-            if value.unit is not None and value.unit != unit:
+            if value.unit is not None and unit_role(value.unit) != unit:
                 raise _unit_error(value.name, unit, value.unit)
             if value.name in active:
                 raise ForgeError("PARAMETER_CYCLE", value.name, "model_definition")
             if value.name in resolved:
-                if resolved[value.name].unit != unit:
+                existing_unit = resolved[value.name].unit
+                assert existing_unit is not None
+                if unit_role(existing_unit) != unit:
                     raise _unit_error(value.name, unit, resolved[value.name].unit)
                 return
             active.add(value.name)
             visit(value.expression, unit)
             active.remove(value.name)
-            resolved[value.name] = ParameterIR(value.name, value.expression, unit)
+            resolved[value.name] = ParameterIR(
+                value.name, value.expression, unit if value.unit is None else value.unit
+            )
         elif isinstance(value, BinaryIR):
             left, right = operand_units(value, unit)
             visit(value.left, left)
@@ -93,7 +97,11 @@ def _geometry_scalars(
 
 def _unit_hint(value: ScalarIR) -> str | None:
     if isinstance(value, ParameterIR):
-        return value.unit if value.unit is not None else _unit_hint(value.expression)
+        return (
+            unit_role(value.unit)
+            if value.unit is not None
+            else _unit_hint(value.expression)
+        )
     if isinstance(value, NegateIR):
         return _unit_hint(value.operand)
     if isinstance(value, BinaryIR):

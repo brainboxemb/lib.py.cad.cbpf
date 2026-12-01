@@ -209,3 +209,13 @@ Degree use sites are explicit in dependency resolution. Initial zero symbolic
 values must not be optimized away. Source origins involving earlier symbolic
 moves and explicit symbolic anchor selection remain unsupported until proven.
 Native regressions check changed bounds, unchanged volume and body identity.
+
+Units candidate keeps the complete authored names and display units, with
+canonical mm/deg numeric evaluation. A direct numeric declaration uses its
+explicit unit; arithmetic literals within dimensional expressions use mm or
+degrees consistently, including derived declarations. E.g. width_cm=6 means
+60 mm, width_cm-2 means 58 mm, and a dependent inner_cm displays 5.8 cm.
+This resolves the compatible-unit literal ambiguity without implicit display
+unit arithmetic. Tests cover cm/m/in/ft and rad, dependent native geometry,
+parameter table display versus canonical values, and edits. Native capability
+must pass before acceptance.

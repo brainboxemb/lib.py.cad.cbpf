@@ -57,6 +57,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/parameter.py": {
+            "math",
             "dataclasses",
             "forge.ir.scalar",
             "forge.shared.diagnostics",

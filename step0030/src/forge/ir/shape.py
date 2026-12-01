@@ -497,7 +497,7 @@ class BodyRotateIR:
                 "model_definition",
             )
         x, y, z = self.angles
-        angles = _rotation_angles(x, y, z)
+        angles = _scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             raise ForgeError(
                 "INVALID_ROTATION", "Expected nonzero rotation.", "model_definition"

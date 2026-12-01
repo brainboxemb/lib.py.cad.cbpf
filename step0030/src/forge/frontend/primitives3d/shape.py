@@ -83,9 +83,11 @@ class Shape:
             A translated shape without modifying the original.
         """
         require_owned(self)
-        result = Shape(self._intent.translated(
+        result = Shape(
+            self._intent.translated(
                 dimension_value(x), dimension_value(y), dimension_value(z)
-            ))
+            )
+        )
         register(result, self)
         return result
 
@@ -121,11 +123,13 @@ class Shape:
         """
         require_owned(self)
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        result = Shape(self._intent.rotated(
+        result = Shape(
+            self._intent.rotated(
                 dimension_value(angles[0]),
                 dimension_value(angles[1]),
                 dimension_value(angles[2]),
-            ))
+            )
+        )
         register(result, self)
         return result
 
@@ -202,9 +206,11 @@ class Shape:
             ForgeError: Invalid coordinates or an explicit composite anchor.
         """
         require_owned(self)
-        result = Shape(self._intent.positioned(
+        result = Shape(
+            self._intent.positioned(
                 dimension_value(x), dimension_value(y), dimension_value(z), anchor
-            ))
+            )
+        )
         register(result, self)
         return result
 
