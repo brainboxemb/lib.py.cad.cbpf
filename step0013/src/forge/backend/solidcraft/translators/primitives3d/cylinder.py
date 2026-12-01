@@ -4,9 +4,9 @@ from forge.backend.solidcraft.commands.cylinder import CylinderCommand
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
+from forge.ir.cylinder import CylinderIR
 from forge.shared.geometry import Axis
 from forge.shared.geometry.frame import XYZ
-from forge.ir.cylinder import CylinderIR
 
 
 class CylinderTranslator(PrimitiveTranslator[CylinderIR]):

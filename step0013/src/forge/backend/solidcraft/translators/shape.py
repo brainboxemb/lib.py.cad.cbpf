@@ -13,10 +13,10 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
-from forge.shared.diagnostics import ForgeError
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
+from forge.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)

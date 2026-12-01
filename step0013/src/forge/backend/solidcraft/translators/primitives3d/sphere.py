@@ -4,8 +4,8 @@ from forge.backend.solidcraft.commands.sphere import SphereCommand
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
-from forge.shared.geometry.frame import XYZ
 from forge.ir.sphere import SphereIR
+from forge.shared.geometry.frame import XYZ
 
 
 class SphereTranslator(PrimitiveTranslator[SphereIR]):
