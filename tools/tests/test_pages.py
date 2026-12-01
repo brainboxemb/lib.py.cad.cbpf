@@ -2,7 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from forge_dev_tools.modeling_render import render_cheatsheet
+from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
@@ -225,9 +225,38 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
             },
         ],
     }
+    data["operations"] = [
+        {
+            "id": "primitives.cylinder",
+            "name": "Cylinder",
+            "categories": [{"id": "primitives", "title": "Primitives"}],
+            "description": "Centered cylinder.",
+            "syntax": "Cylinder(axis=Axis.Z)",
+            "parameters": [
+                {"name": "axis", "type": "Axis", "description": "Direction."}
+            ],
+            "returns": "Shape",
+            "return_description": "Cylinder body.",
+            "examples": [{"name": "Cylinder", "code": "Cylinder(axis=Axis.Z)"}],
+            "support": {"Frontend": "available"},
+            "evidence": {},
+        }
+    ]
     _modeling_pages(tmp_path, data)
     api = tmp_path / "api"
+    assert "[Axis](geometry/#geometry-axis)" in (api / "_index.md").read_text()
+    assert (
+        "[Axis](../geometry/#geometry-axis)"
+        in (api / "primitives/_index.md").read_text()
+    )
+    assert "[Axis](#geometry-axis)" in render_reference(data)
     assert "[Geometry](geometry/)" in (api / "_index.md").read_text()
+    geometry = (api / "geometry/_index.md").read_text()
+    assert "### Axis {#geometry-axis}" in geometry
+    assert "### Vector {#geometry-vector}" in geometry
+    assert "Axis.X" in geometry
+    assert "Vector(x: float, y: float, z: float)" in geometry
+    assert "- [Axis](axis/)" not in geometry
     assert "Axis.X" in (api / "geometry/axis/index.md").read_text()
     assert (
         "Vector(x: float, y: float, z: float)"
