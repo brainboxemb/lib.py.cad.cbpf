@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Cylinder, ForgeError, Plane, Rectangle2D, Sphere
+from forge import Box, Component, Cylinder, ForgeError, Plane, Rectangle2D, Sphere
 from forge.backend.solidcraft import SolidCraftBackend, StubConnector
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.forge import Forge
@@ -139,3 +139,38 @@ def test_invalid_native_copy_or_rename_response(index, changes):
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
     with pytest.raises(ForgeError), forge:
         forge.execute(ir)
+
+
+
+def test_cross_group_copy_is_not_rebuilt(tmp_path: Path):
+    script = tmp_path / "model.py"
+    script.write_text(
+        "from forge import Box, Component\n"
+        "source = Box(10, 20, 30)\n"
+        'with Component("Other"):\n'
+        "    Box(2, 2, 2)\n"
+        "copy = source.copy().move(x=50)\n"
+    )
+    forge = Forge()
+    ir = forge.load_model(script)
+    folder = Path(__file__).resolve().parents[2] / "examples/body_copy"
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    backend = SolidCraftBackend(connector=StubConnector(fixture[:2]))
+    forge.configure_backend(backend)
+    with forge:
+        with pytest.raises(ForgeError, match="across component or placement"):
+            forge.execute(ir)
+        assert not backend.last_commands
+
+
+def test_copy_within_component_is_one_native_source():
+    with Component("Part") as part:
+        source = Box(10, 20, 30)
+        source.copy().move(x=50)
+    plan, roots = ShapeTranslator().plan_model(ModelIR(part.to_ir().objects))
+    assert [type(step.command).__name__ for step in plan] == [
+        "BoxCommand",
+        "CopyBodyCommand",
+        "MoveCommand",
+    ]
+    assert roots == (0, 2)

@@ -353,17 +353,21 @@ class SolidCraftBackend(Backend):
     def _validate_owner_plans(self, model: ModelIR) -> None:
         """Validate every solid/planar group before native edits."""
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
+        groups: list[ModelIR] = []
         for obj in model.objects:
             if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
                 if roots:
-                    self._shape_translator.plan_model(ModelIR(tuple(roots)))
+                    groups.append(ModelIR(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
                     self._validate_owner_plans(ModelIR(obj.objects))
             else:
                 roots.append(obj)
         if roots:
-            self._shape_translator.plan_model(ModelIR(tuple(roots)))
+            groups.append(ModelIR(tuple(roots)))
+        self._shape_translator.validate_copy_groups(groups)
+        for group in groups:
+            self._shape_translator.plan_model(group)
 
     def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
         """Capture a rigid pose and validate the native column-major response."""

@@ -57,3 +57,9 @@ body's old name remains reserved by its Remove feature. Named reflection
 now renames the source before mirroring and requests the authored name
 on the native result. Unnamed mirror commands remain unchanged. The
 new native mirror test must pass before acceptance.
+
+S21-L01 (#122): copy dependencies spanning separate solid groups around
+component/placement actions are rejected in preflight, rather than silently
+rebuilding a source. Ordinary copies in one component's contiguous solid
+group are supported. Resolve ordered owner execution before expanding this
+boundary; do not reorder native history as a shortcut.

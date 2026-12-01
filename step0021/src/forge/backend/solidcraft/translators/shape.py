@@ -109,6 +109,29 @@ class ShapeTranslator:
             raise _copy_error("A final body was consumed by a later operation.")
         return commands, tuple(roots)
 
+    def validate_copy_groups(self, groups: list[ModelIR]) -> None:
+        """Reject shared copy dependencies across separately executed groups."""
+        seen: set[int] = set()
+        tracked: set[int] = set()
+        for group in groups:
+            copies = _CopyPlan()
+            for obj in group.objects:
+                if isinstance(obj, ShapeIR):
+                    copies.collect(obj)
+            current = set(copies.dependencies)
+            current.update(
+                id(copy)
+                for dependents in copies.dependencies.values()
+                for copy in dependents
+            )
+            if current.intersection(seen) or tracked.intersection(copies.seen):
+                raise _copy_error(
+                    "Copy dependencies across component or placement boundaries "
+                    "are not supported."
+                )
+            seen.update(copies.seen)
+            tracked.update(current)
+
     def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
         """Plan one root, including any source cleanup operations."""
         return self.translate(ModelIR((shape,)))
