@@ -199,8 +199,12 @@ S17 permanent dev qualification 46641956689 passed; #93 closed.
 S18 approved and implemented in PR #98. Run 46643819162 passed 219 unit,
 40 integration, 58 native and 1 documentation tests, plus 41 tooling
 and architecture tests; lint/format failed. Style correction 8871e1c0
-committed; final qualification pending.
-Maintainer deferred S19. Native occurrence grounding is distinct from
+committed; final qualification 46645182156 passed all gates (359 tests).
+PR #98 merged to dev 08685dfe; permanent qualification pending.
+Maintainer deferred locking. Native occurrence grounding is distinct from
 SolidCraft 0.52.0 component.unlock (removes rigid group / rigid joints
 of imported component contents). Revisit both only with joint/constraint
-use cases. Preserve historical step identifiers; S20 is next after S18.
+use cases. Maintainer requested consecutive numbering for unimplemented steps:
+S19 nested components, S20 shape-level mirroring. Locking has no reserved
+number and will be revisited with joints. Existing accepted snapshots
+are not renumbered. Previous S19/S20/S21 plan references are superseded.
