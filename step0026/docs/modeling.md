@@ -125,11 +125,11 @@ model = sketch
 
 ### Polygon2D {#primitives2d-polygon}
 
-Vertices are sketch-local XY coordinates. Closure is implicit. Each segment and theoretical vertex receives a semantic name. Named tuples label both the vertex and its outgoing edge.
+Vertices are sketch-local XY coordinates. Closure is implicit. Each segment and theoretical vertex receives a semantic name. Named tuples label both the vertex and its outgoing edge. Named and unnamed rows may be mixed freely.
 
 
 ```python
-Polygon2D(points, *, names=None)
+Polygon2D(points)
 ```
 
 **Usage**
@@ -138,13 +138,12 @@ Create a polygon and extrude it.
 
 ```python
 from forge import Polygon2D
-model = Polygon2D([(0, 0), (60, 0), (60, 20), (0, 20)]).extrude(10)
+model = Polygon2D([("bottom", (0, 0)), (60, 0), (60, 20), (0, 20)]).extrude(10)
 ```
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | points | Sequence&#91;tuple&#91;float, float&#93; &#124; tuple&#91;str, tuple&#91;float, float&#93;&#93;&#93; | — | Required | Ordered XY points or named vertices.  |
-| names | Sequence&#91;str &#124; None&#93; &#124; None | — | None | Optional outgoing segment names, None for automatic naming.  |
 
 **Returns:** Polygon2D. The authored closed profile.
 
@@ -157,8 +156,14 @@ from forge import Polygon2D, Sketch
 
 with Sketch("Outline") as sketch:
     Polygon2D(
-        [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)],
-        names=["bottom", "right", None, "inner", None, "left"],
+        [
+            ("bottom", (0, 0)),
+            ("right", (60, 0)),
+            (60, 20),
+            ("inner", (20, 20)),
+            (20, 40),
+            ("left", (0, 40)),
+        ]
     )
 
 model = sketch
@@ -169,12 +174,13 @@ model = sketch
 | Layer | Status |
 | --- | --- |
 | Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
+| SolidCraft | observed |
+| Stub | simulated |
 
 - [Ir Evidence](../examples/polygon/ir.json)
 - [Execution Evidence](../examples/polygon/execution.json)
 - [Verification Evidence](../examples/polygon/verification.json)
+- [Stub Evidence](../examples/stub_polygon/execution.json)
 - [Example 1 Ir](../api-examples/primitives2d.polygon/1.json)
 
 ### Rectangle2D {#primitives2d-rectangle}
@@ -271,8 +277,14 @@ from forge import Polygon2D, Sketch
 
 with Sketch("Outline") as sketch:
     Polygon2D(
-        [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)],
-        names=["bottom", "right", None, "inner", None, "left"],
+        [
+            ("bottom", (0, 0)),
+            ("right", (60, 0)),
+            (60, 20),
+            ("inner", (20, 20)),
+            (20, 40),
+            ("left", (0, 40)),
+        ]
     )
 
 model = sketch
@@ -289,6 +301,7 @@ model = sketch
 - [Ir Evidence](../examples/polygon/ir.json)
 - [Execution Evidence](../examples/polygon/execution.json)
 - [Verification Evidence](../examples/polygon/verification.json)
+- [Stub Evidence](../examples/stub_polygon/execution.json)
 - [Example 1 Ir](../api-examples/primitives2d.segment-names/1.json)
 
 ### vertex_names {#primitives2d-vertex-names}
@@ -325,8 +338,14 @@ from forge import Polygon2D, Sketch
 
 with Sketch("Outline") as sketch:
     Polygon2D(
-        [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)],
-        names=["bottom", "right", None, "inner", None, "left"],
+        [
+            ("bottom", (0, 0)),
+            ("right", (60, 0)),
+            (60, 20),
+            ("inner", (20, 20)),
+            (20, 40),
+            ("left", (0, 40)),
+        ]
     )
 
 model = sketch
@@ -343,6 +362,7 @@ model = sketch
 - [Ir Evidence](../examples/polygon/ir.json)
 - [Execution Evidence](../examples/polygon/execution.json)
 - [Verification Evidence](../examples/polygon/verification.json)
+- [Stub Evidence](../examples/stub_polygon/execution.json)
 - [Example 1 Ir](../api-examples/primitives2d.vertex-names/1.json)
 
 ## Primitives 3D

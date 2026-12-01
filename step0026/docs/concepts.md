@@ -192,15 +192,21 @@ Backend execution: not present.
 
 Create a closed contour from ordered local XY vertices.
 
-Backend execution: not verified.
+Backend execution: observed.
 
 ```python
 from forge import Polygon2D, Sketch
 
 with Sketch("Outline") as sketch:
     Polygon2D(
-        [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)],
-        names=["bottom", "right", None, "inner", None, "left"],
+        [
+            ("bottom", (0, 0)),
+            ("right", (60, 0)),
+            (60, 20),
+            ("inner", (20, 20)),
+            (20, 40),
+            ("left", (0, 40)),
+        ]
     )
 
 model = sketch
@@ -208,7 +214,12 @@ model = sketch
 
 [IR evidence](../examples/polygon/ir.json)
 
-Stub execution: not verified.
+Stub execution: simulated.
+
+[Simulated trace](../examples/stub_polygon/execution.json)
+
+[Execution trace](../examples/polygon/execution.json)
+[Geometry verification](../examples/polygon/verification.json)
 
 ## Primitives 2D: `forge.Rectangle2D`
 

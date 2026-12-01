@@ -9,7 +9,7 @@ Snapshot: **step0026**
 | --- | --- | --- |
 | [Circle2D](modeling.md#primitives2d-circle) | `Circle2D(*, d)` | Create a centered circle independently or in the active sketch. |
 | [move](modeling.md#primitives2d-move) | `entity.move(x=0, y=0)` | Move a planar value or an entity inside its owning sketch. |
-| [Polygon2D](modeling.md#primitives2d-polygon) | `Polygon2D(points, *, names=None)` | Create a closed ordered straight-sided profile. |
+| [Polygon2D](modeling.md#primitives2d-polygon) | `Polygon2D(points)` | Create a closed ordered straight-sided profile. |
 | [Rectangle2D](modeling.md#primitives2d-rectangle) | `Rectangle2D(length, width)` | Create a centered rectangle independently or in the active sketch. |
 | [segment_names](modeling.md#primitives2d-segment-names) | `profile.segment_names()` | Read contour-local segment names. |
 | [vertex_names](modeling.md#primitives2d-vertex-names) | `profile.vertex_names()` | Read contour-local vertex names. |
@@ -129,7 +129,7 @@ model = sketch
 
 ```python
 from forge import Polygon2D
-model = Polygon2D([(0, 0), (60, 0), (60, 20), (0, 20)]).extrude(10)
+model = Polygon2D([("bottom", (0, 0)), (60, 0), (60, 20), (0, 20)]).extrude(10)
 ```
 
 **Rectangle2D**

@@ -622,12 +622,12 @@
       "description": "Create a closed contour from ordered local XY vertices.",
       "concept": "primitives2d.polygon",
       "group": "Primitives 2D",
-      "backend_execution": "not verified",
+      "backend_execution": "observed",
       "members": [
         {
           "name": "__init__",
-          "signature": "__init__(points: Sequence[tuple[float, float] | tuple[float, float, float] | tuple[str, tuple[float, float] | tuple[float, float, float]]], names: Sequence[str | None] | None) -> None",
-          "description": "Create a closed polygon.\n\nArgs:\n    points: Ordered XY or XY-radius vertices; named tuples also supported.\n    names: Optional names for outgoing segments; None entries are auto."
+          "signature": "__init__(points: Sequence[tuple[float, float] | tuple[float, float, float] | tuple[str, tuple[float, float] | tuple[float, float, float]]]) -> None",
+          "description": "Create a closed polygon.\n\nArgs:\n    points: Named or unnamed vertices; names also label outgoing edges."
         }
       ],
       "example": "examples/polygon/model.py",
@@ -635,7 +635,7 @@
       "execution_evidence": "../examples/polygon/execution.json",
       "verification_evidence": "../examples/polygon/verification.json",
       "stub_evidence": "../examples/stub_polygon/execution.json",
-      "stub_execution": "not verified"
+      "stub_execution": "simulated"
     },
     {
       "symbol": "forge.Rectangle2D",

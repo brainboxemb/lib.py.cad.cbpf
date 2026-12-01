@@ -224,13 +224,12 @@ Select a right-handed standard sketch frame. Sketch coordinates are local to the
 
 Create a closed contour from ordered local XY vertices.
 
-### `__init__(points: Sequence[tuple[float, float] | tuple[str, tuple[float, float]]], names: Sequence[str | None] | None) -> None`
+### `__init__(points: Sequence[tuple[float, float] | tuple[str, tuple[float, float]]]) -> None`
 
 Create a closed polygon.
 
 Args:
-    points: Ordered XY vertices or named (name, (x, y)) vertices.
-    names: Optional names for outgoing segments; None entries are auto.
+    points: Named or unnamed vertices; names also label outgoing edges.
 
 ## forge.Rectangle2D
 
