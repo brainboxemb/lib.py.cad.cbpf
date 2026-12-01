@@ -1,8 +1,9 @@
 # Change 0055 — OO models and parameter ownership (S32 proposal)
 
-Status: technical design for maintainer review; not approved or implemented.
-Depends on qualified S31 and the separately approved num() naming change.
-The concrete API below is a recommendation, not an accepted contract.
+Status: maintainer authorized S32 implementation on 2026-12-01.
+Implement the constructor and class-field forms plus scoped/shared parameter
+proof, on a separate candidate after S31. Keep the specific publication
+syntax and naming decisions visible for review before final acceptance.
 
 ## Motivation and production comparison
 
@@ -23,7 +24,7 @@ allowing duplicate names. SolidCraft parameters.add uses design-wide names.
 Keep semantic identity separate from native spelling and from occurrence
 labels. No implicit aliasing by equal default value.
 
-## Candidate authoring forms
+## Authoring forms
 
 Retain the existing normal constructor form:
 
@@ -42,7 +43,7 @@ class Plate:
 model = Plate(width_mm=80)
 ```
 
-Also review the production-style plain class-field form, without requiring
+Support the production-style plain class-field form, without requiring
 a dataclass or a second model base class:
 
 ```python
@@ -71,7 +72,7 @@ contract; do not silently change the current @component return type.
 
 ## Ownership and publication
 
-Recommended initial scope rules, subject to approval:
+Initial scope rules (implementation proposal within authorized S32):
 
 - An explicitly selected standalone component model exposes its reachable
   public numeric inputs by their authored names. A nested or reused child
@@ -147,6 +148,10 @@ If SolidCraft cannot represent the proposed local edit isolation, retain
 that limitation and adjust the design before implementation. Do not flatten
 independent local parameters to get a green test.
 
-Review: accept the two class authoring forms and explicit local publication
-direction? Decide standalone selection, include= spelling, local native
-name/display convention and body-only class-root use before implementation.
+Implementation boundary: explicit standalone `model = Plate(...)` exposes
+public dimensions; ordinary nested calls keep numeric defaults fixed.
+Use existing explicit Parameter for local publication first. Automatic
+include=, wildcard/alias mappings and body-only class-root syntax are
+separate review items; do not silently introduce them. Native scope probe
+#158 exposed the existing Forge backend component-parameter guard, not a
+SolidCraft rejection; qualify the guard removal and recursive preflight.
