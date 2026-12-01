@@ -217,7 +217,9 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.ir.shape",
             "forge.ir.sketch",
-            "forge.ir.component", "forge.shared.diagnostics"},
+            "forge.ir.component",
+            "forge.shared.diagnostics",
+        },
         "ir/sketch.py": {
             "__future__",
             "math",

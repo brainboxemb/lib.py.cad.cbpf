@@ -1,0 +1,16 @@
+id: components.copy-occurrence
+name: copy
+form: method
+receiver: occurrence
+summary: Create a linked occurrence of the same definition.
+description: |
+  Create a separate placement sharing the existing component definition.
+  The source occurrence pose is inherited; no geometry is rebuilt.
+  Translation and rotation are deferred to S18.
+parameters: []
+returns: Occurrence
+return_description: The new linked placement.
+examples:
+  - name: Linked component copy
+    file: examples/linked_copy/model.py
+    expected_file: examples/linked_copy/expected-ir.yml

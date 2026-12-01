@@ -202,7 +202,9 @@ class SolidCraftBackend(Backend):
                 if root_objects:
                     groups.append((None, ModelIR(tuple(root_objects))))
                     root_objects = []
-                groups.append((obj, ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None))
+                groups.append(
+                    (obj, ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None)
+                )
             else:
                 root_objects.append(obj)
         if root_objects:
@@ -227,7 +229,9 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Invalid linked occurrence identity.")
                 assert isinstance(new_id, int)
                 placed[id(component)] = (source_component, new_id)
-                occurrences.append(OccurrenceResult(source_component, new_id, source_occurrence))
+                occurrences.append(
+                    OccurrenceResult(source_component, new_id, source_occurrence)
+                )
                 continue
             assert group is not None
             if component is not None:
