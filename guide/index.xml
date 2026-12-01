@@ -400,6 +400,21 @@ name collisions before implementing. Sketch already accepts a name
 copy, not a linked occurrence or whole-sketch copy. Keep Sketch naming
 unchanged and defer sketch/entity copying until concrete use cases.
 No extra instance() API or variable-name inference.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;Sketch patterns and extrusion profile selection (#103)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#sketch-patterns-and-extrusion-profile-selection-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review together with native sketch patterns, not in S19. MFT acceptance:
+one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
+extrude/cut all hole profiles except selected grid positions, or select
+only a subset. Keep &lt;code&gt;profiles=&lt;/code&gt; terminology consistent with SolidCraft.
+Candidate API (not final): &lt;code&gt;sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)]))&lt;/code&gt;
+and &lt;code&gt;pattern.select([...])&lt;/code&gt;. Indices are pattern-local, zero-based, not
+physical pick coordinates. Do not duplicate pitch calculations or
+individually author the circles. Investigate native pattern instance
+identity, curve-to-profile binding, survival on pitch/count edits,
+selection of exact regions and face-attached cuts. Preserve existing
+production Forge profile selection functionality; do not blindly copy
+the exact_regions boolean into the new public API. Qualify against
+real MFT geometry, native history, hole locations/count and volume.
+No new step number until pattern review is scheduled.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;Deferred grounding and rigid-group unlocking&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-grounding-and-rigid-group-unlocking&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer decision 2026-12-01: no standalone locking implementation now.
 SolidCraft 0.50.0 &lt;code&gt;occurrence.ground&lt;/code&gt; fixes/frees a placement for the
