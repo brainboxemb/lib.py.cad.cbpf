@@ -22,3 +22,14 @@ links. Test actual Git trees and both status surfaces, render a preview,
 and inspect permanent development Pages. Do not silently relabel
 unavailable qualification. All-step regression and stable promotion
 remain separate review boundaries.
+
+## Confirmed renderer incompatibility
+
+Pages preview 46623629751 failed before Hugo: main's shared
+modeling_render.py rejects quoted Sketch syntax from qualified S11+
+modeling.json. Dev already supports this syntax and documented enum
+meanings. Bring only that renderer module from qualified dev 64dcab1e
+into main, add regression for quoted names, and include it in Pages
+path triggers. No model sources or contracts are changed. This explains
+the reproducible current publication failure; cancelled deployments were
+also observed, but are not the only cause.

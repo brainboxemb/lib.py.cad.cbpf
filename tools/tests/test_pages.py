@@ -272,3 +272,20 @@ def test_historical_tree_qualification(tmp_path: Path) -> None:
     assert not generator._matches_step(
         "step0001", original, reader.revision("HEAD"), False
     )
+
+
+def test_cheatsheet_sketch_quoted_name() -> None:
+    data = {
+        "step": "step0011",
+        "operations": [
+            {
+                "id": "sketch.sketch",
+                "name": "Sketch",
+                "categories": [{"title": "Sketch"}],
+                "syntax": 'Sketch(name="Plate", plane=Plane.XY)',
+                "description": "Named sketch.",
+                "examples": [{"name": "Sketch", "code": "with Sketch(): pass"}],
+            }
+        ],
+    }
+    assert '`Sketch(name="Plate", plane=Plane.XY)`' in render_cheatsheet(data)
