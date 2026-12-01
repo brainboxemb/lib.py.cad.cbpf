@@ -19,7 +19,7 @@ all (omit the input for compatibility with the earlier main workflow).
 Use the job-scoped GITHUB_TOKEN with actions:write, no additional secret,
 no checkout or untrusted code. A dispatch failure fails the request job.
 A successful dispatch is an acknowledgement, not successful regression.
-The request job summary records the target and dispatch output.
+The request job summary records the target and dispatch acknowledgement; the CLI response is retained in the job log.
 
 REQ-023 only: no CAD API, runtime, runner, historical snapshot, normal
 PR/push selection or publication change. Keep main/dev stable promotion
