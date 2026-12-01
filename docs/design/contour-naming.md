@@ -1,13 +1,14 @@
 # Contour naming and inspection — proposal for review
 
 Applies to S26–S28, before implementing the shared contour IR. This is
-a proposed public naming contract. Maintainer prefers ordinal automatic
-names on 2026-12-01; other naming/inspection details remain for review.
+the consolidated public contract candidate. Maintainer prefers ordinal
+automatic names on 2026-12-01. The remaining choices below are proposed
+for one package approval, not additional independent review cycles.
 
 - Prefer public `name=` for individual Path2D segments and `names=`
   for a Polygon2D segment-name list, consistent with named Forge objects.
   The earlier examples use `id=` and production Polygon2D uses `ids=`;
-  changing these spellings requires explicit approval. Avoid parallel
+  proposed DEV spellings deliberately differ. Avoid parallel
   aliases by default. Keep the compact named-vertex tuple form.
 - Every authored segment and vertex has a deterministic contour-local
   semantic name even if omitted. Selected defaults: line1, line2,
@@ -63,5 +64,22 @@ Retain explicit labels for references that must survive topology edits.
 The alternative start_0_0 / right_60 / arc_by_5_10_0_20 was considered
 and rejected as the default because it couples names to dimensions
 and authored syntax and complicates expression and collision handling.
-Do not implement that alternative. The remaining name= versus id=
-spelling, corner-generated labels and inspection details remain open.
+Do not implement that alternative. 
+
+## Package acceptance choices
+
+Use name= for individual Path elements (Start names the initial vertex;
+line/arc/Close name the authored segment), names= for the optional
+Polygon2D segment-name list, and named tuples for vertex plus outgoing
+segment. A names list has exactly one entry per edge; None entries
+request automatic names. Named tuple and names= forms cannot mix.
+Explicit names are unique in their namespace; reserve them first.
+Ordinal counters are per entity kind and follow authored order, including
+explicitly named elements; skip reserved names on automatic collisions.
+Generated fillet arcs have a separate fillet_<vertex-name> label and do
+not consume the authored arc counter. A generated-name collision is a
+diagnostic. Names and name lookups are contour-local, read-only authored
+metadata, available before native execution and after movement. Segment
+names include intended fillets in boundary order; vertex names identify
+original theoretical vertices. No general geometry measurement, physical
+vertex enumeration or downstream typed segment/vertex selection yet.

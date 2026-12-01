@@ -22,14 +22,14 @@ concave contours. Keep the existing Shape2D move semantics (independent
 value outside Sketch, entity update inside). Plane belongs to Sketch,
 including datum and actual Face support from S25. Initial scope: a
 single simple straight-sided contour; optional semantic segment IDs
-via Polygon2D(points, ids=[...]) with one unique ID per outgoing edge.
-Also review production named-vertex shorthand `(name, (x, y))`, which
+via Polygon2D(points, names=[...]) with one unique ID per outgoing edge.
+Support production named-vertex shorthand `(name, (x, y))`, which
 labels the vertex and its outgoing edge. Named and unnamed forms cannot
 mix, nor can named vertices and explicit ids. IDs remain scoped to the
 profile, separate from observed native identities. No new regular-polygon,
 open polyline, hole/path-index or constraints API. Reject malformed or
 nonfinite coordinates, fewer than three vertices and zero-length
-edges; do not implement a general planar kernel. Propose rejecting
+edges; do not implement a general planar kernel. Reject
 a repeated closing vertex instead of silently creating a zero edge.
 
 ## Native lowering and evidence
@@ -89,7 +89,7 @@ radii equal by constraint; do not silently couple independent authored
 radii. Test convex/concave corners, adjacent rounding, impossible
 radii, profile identity/closure, exact arcs and extrusion, including
 save/reopen and command counts. Native feasibility still needs runtime
-qualification. No implementation authorized by this example alone.
+qualification. Package approval required before source implementation.
 
 See [contour naming and inspection](../design/contour-naming.md) for the
 proposed shared semantic naming contract before S26 implementation.

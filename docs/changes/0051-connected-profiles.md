@@ -10,12 +10,12 @@ After S26 Polygon2D and S27 native corner fillets; before patterns.
 ```python
 profile = Path2D([
     Start(0, 0),
-    Right(60, id="bottom"),
-    ArcBy(through=(5, 10), end=(0, 20), id="curve"),
-    Left(40, id="shoulder"),
-    Up(20, radius=2, id="inner"),
-    Left(20, radius=5, id="top"),
-    Close(id="left"),
+    Right(60, name="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), name="curve"),
+    Left(40, name="shoulder"),
+    Up(20, radius=2, name="inner"),
+    Left(20, radius=5, name="top"),
+    Close(name="left"),
 ])
 model = profile.extrude(10)
 ```
@@ -30,9 +30,13 @@ usage outside and inside Sketch, including face support.
 Radius on an incoming operation rounds its transition from the
 preceding segment at the theoretical vertex; it does not change
 subsequent absolute/relative positions. Close adds a closing line if
-needed; Start radius denotes the final-to-first transition. Define
-zero-length closing behavior, label of generated fillet arcs and
-line/arc transition radius policy before qualifying those forms.
+needed; Start radius denotes the final-to-first transition. If the last endpoint already equals Start, Close adds no line and
+consumes no line number; reject a name or radius on that no-op Close.
+Start radius is the final-to-first transition. First radius slice is
+line-line corners only (including the closing corner); defer rounding
+line/arc or arc/arc junctions. ArcTo and ArcBy describe explicit
+three-point arcs, not corner fillets. Generated fillet naming follows
+the shared naming document.
 Do not imply tangent constraints from a three-point arc. Initial
 explicit arcs are three-point arcs; review center/tangent forms and
 open paths later. No silent loss of prior production functionality:
@@ -65,4 +69,4 @@ straight runs. Open chains, center/tangent arcs, explicit constraints
 and old fluent signature compatibility are deferred, not claimed.
 
 See [contour naming and inspection](../design/contour-naming.md) for the
-proposed shared naming contract; earlier id= examples are pending review.
+proposed shared naming contract; the proposed name= spelling supersedes earlier id= examples.
