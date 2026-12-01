@@ -17,7 +17,6 @@ from forge.backend import (
     PlacementResult,
 )
 from forge.backend.solidcraft.commands import Command, MoveCommand
-from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
     CopyOccurrenceCommand,
@@ -25,6 +24,7 @@ from forge.backend.solidcraft.commands.component import (
     PlaceOccurrenceCommand,
 )
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession

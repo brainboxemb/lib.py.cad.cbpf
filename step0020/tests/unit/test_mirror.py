@@ -1,6 +1,11 @@
+import json
+from pathlib import Path
+
 import pytest
 
-from forge import Box, ForgeError, Plane
+from forge import Box, Component, ForgeError, Plane
+from forge.backend.solidcraft import SolidCraftBackend, StubConnector
+from forge.forge import Forge
 from forge.frontend.authoring import collect_roots
 from forge.ir import BodyMirrorIR, BodyMoveIR, ShapeIR
 
@@ -30,3 +35,33 @@ def test_mirror_replaces_root() -> None:
 def test_invalid_mirror_plane() -> None:
     with pytest.raises(ForgeError, match="named Plane"):
         Box(10, 20, 30).mirror("XY")
+
+
+
+def test_cross_component_mirror() -> None:
+    with collect_roots():
+        with Component("First"):
+            source = Box(10, 20, 30)
+        with Component("Second"), pytest.raises(ForgeError, match="same component"):
+            source.mirror(Plane.YZ)
+
+
+@pytest.mark.parametrize(
+    ("index", "changes"),
+    [
+        (4, {"created_bodies": ["FixtureBody"]}),
+        (4, {"removed_bodies": ["FixtureBody"]}),
+        (5, {"removed_bodies": []}),
+        (5, {"created_bodies": ["Unexpected"]}),
+    ],
+)
+def test_invalid_mirror_results(index, changes) -> None:
+    folder = Path(__file__).resolve().parents[2] / "examples/mirror_shape"
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    content = fixture[index]["response"]["result"]["content"][0]
+    content["text"] = json.dumps({**json.loads(content["text"]), **changes})
+    forge = Forge()
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
+    ir = forge.load_model(folder / "model.py")
+    with pytest.raises(ForgeError), forge:
+        forge.execute(ir)

@@ -192,6 +192,7 @@ def test_scripted_connector_evidence() -> None:
         "sphere",
         "moved_sphere",
         "round_through_hole",
+        "mirror_shape",
         "round_boss",
         "curved_intersect",
         "anchor_corner",
@@ -232,6 +233,7 @@ def test_scripted_connector_evidence() -> None:
             "sphere",
             "moved_sphere",
             "round_through_hole",
+            "mirror_shape",
             "round_boss",
             "curved_intersect",
             "anchor_corner",
@@ -251,7 +253,10 @@ def test_scripted_connector_evidence() -> None:
             result = forge.execute(ir)
         assert result.backend == "solidcraft"
         assert result.simulated is True
-        assert result.created_bodies == ("FixtureBody",)
+        expected_body = "FixtureMirror" if case == "mirror_shape" else "FixtureBody"
+        assert result.created_bodies == (expected_body,)
+        if case == "mirror_shape":
+            assert result.created_features == (41, 42)
         expected = [item["request"] for item in fixture]
         sent = [item["request"] for item in backend.trace if "request" in item]
         assert sent == expected

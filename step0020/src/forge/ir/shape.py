@@ -56,7 +56,14 @@ class ShapeIR:
         if (
             isinstance(
                 self.geometry,
-                (BooleanIR, BodyMoveIR, BodyMirrorIR, AttachmentIR, AlignmentIR, ExtrudeIR),
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    AttachmentIR,
+                    AlignmentIR,
+                    ExtrudeIR,
+                ),
             )
             and anchor is not Anchor.CENTER
         ):

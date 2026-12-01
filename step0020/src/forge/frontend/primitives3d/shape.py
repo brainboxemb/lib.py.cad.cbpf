@@ -3,7 +3,14 @@
 from __future__ import annotations
 
 from forge.frontend.authoring import register, require_owned
-from forge.ir.shape import AlignmentIR, AttachmentIR, BodyMirrorIR, BooleanIR, Reference, ShapeIR
+from forge.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
+    BodyMirrorIR,
+    BooleanIR,
+    Reference,
+    ShapeIR,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Plane
 
