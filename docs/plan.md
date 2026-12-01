@@ -20,9 +20,9 @@ Review and qualify each concrete step:
 
 S29 has been accepted on dev (not promoted to main). S30 candidate #151 has passed all focused gates (run 46728111339),
 including native parameter edits of plate dimensions and hole positions,
-contour widths and corner radii, transforms, units and CADMath. A separate
-native three-point arc feasibility probe #154 and normal qualification
-remain before acceptance. The S31 contract proposal is in draft PR #153.
+contour widths and corner radii, transforms, units and CADMath. The separate
+native three-point arc feasibility probe #154 passed; its regression is
+retained in #151. Normal current-head qualification remains before acceptance. The S31 contract proposal is in draft PR #153.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
