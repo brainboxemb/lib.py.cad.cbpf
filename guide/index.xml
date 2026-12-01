@@ -356,7 +356,8 @@ qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt
     &lt;a href=&#34;#step0020--native-shape-mirroring-105&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S19 candidate 46653302925 passed all 370 tests and gates; PR #102 merged
 to dev cb2ed74a. Permanent dev run 46653880157 passed; #100 can close.
 S20 &lt;a href=&#34;changes/0043-shape-mirroring.md&#34;&gt;change 0043&lt;/a&gt; proposes the native
-single-result Shape.mirror(plane) contract, pending concrete API approval.
+single-result Shape.mirror(plane) contract, approved for implementation.
+Candidate implementation PR #113; native qualification pending.
 Stable CAD promotion remains separate.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
@@ -372,8 +373,12 @@ Stable CAD promotion remains separate.&lt;/p&gt;
 					&lt;td&gt;Shape-level mirroring — native geometry operation (#105)&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;0021 (provisional)&lt;/td&gt;
-					&lt;td&gt;Shape copy and body names — native independent body copy&lt;/td&gt;
+					&lt;td&gt;0021&lt;/td&gt;
+					&lt;td&gt;Shape copy and body names — native independent body copy (#114)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0022 (provisional)&lt;/td&gt;
+					&lt;td&gt;Shape rotation — native geometry, not occurrence placement&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
@@ -391,7 +396,8 @@ implicit deep copy or a synthetic component reflection layer. Maintainer
 confirmed this limitation on 2026-12-01; no separate component mirror step. Constraints, patterns,
 History folders, composite bounds anchors and topology remain separate reviews.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;shape-and-sketch-namingcopy&#34;&gt;Shape and Sketch naming/copy&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;shape-and-sketch-namingcopy&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#shape-and-sketch-namingcopy&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved consistent naming and Shape copy. Separate focused
+    &lt;a href=&#34;#shape-and-sketch-namingcopy&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved consistent naming, Shape copy, name getter and rename.
+See &lt;a href=&#34;changes/0045-shape-copy-naming.md&#34;&gt;change 0045&lt;/a&gt; (#114). Separate focused
 proof from nesting: Box/Cylinder/Sphere optional name=, extrude result
 name=, Shape.copy(*, name=None), preserving independent body semantics.
 Native SolidCraft solid.move(copy=true, body_name=&amp;hellip;) and body.rename

@@ -1553,6 +1553,59 @@
     </item>
     
     <item>
+      <title>Shape</title>
+      <link>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0008/api/shape/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0008/api/shape/</guid>
+      <description>
+        
+        
+        &lt;p&gt;Common 3D geometry interface. Primitives and the results of solid modeling operations are shapes.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;creating-geometry&#34;&gt;Creating geometry&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;creating-geometry&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#creating-geometry&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;../primitives3d/&#34;&gt;primitives&lt;/a&gt; for constructors.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;available-operations&#34;&gt;Available operations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;available-operations&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#available-operations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Operation&lt;/th&gt;
+					&lt;th&gt;Syntax&lt;/th&gt;
+					&lt;th&gt;Description&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;a href=&#34;../transformations/#transformations-at&#34;&gt;at&lt;/a&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;shape.at(x=0, y=0, z=0, *, anchor=None)&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Place a shape at absolute XYZ coordinates.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;a href=&#34;../transformations/#transformations-move&#34;&gt;move&lt;/a&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;shape.move(x=0, y=0, z=0)&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Move a shape by relative XYZ offsets.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;a href=&#34;../booleans/#booleans-cut&#34;&gt;Cut&lt;/a&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;a - b&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Subtract the right shape from the left shape.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;a href=&#34;../booleans/#booleans-intersect&#34;&gt;Intersect&lt;/a&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;a &amp;amp;amp; b&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Keep only the geometry shared by both shapes.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;a href=&#34;../booleans/#booleans-union&#34;&gt;Union&lt;/a&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;a + b a &amp;amp;#124; b&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Combine shapes into a single geometry.&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+
+      </description>
+    </item>
+    
+    <item>
       <title>Transformations</title>
       <link>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0008/api/transformations/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
