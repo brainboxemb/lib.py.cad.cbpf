@@ -49,14 +49,15 @@ class Shape2D:
         assert self._index is not None
         return self._owner.to_ir().entities[self._index]
 
-    def move(self, x: float = 0, y: float = 0) -> Self:
+    def move(self, x: Scalar = 0, y: Scalar = 0) -> Self:
         """Translate locally; return a new value unless owned by a sketch."""
+        dx, dy = dimension_value(x), dimension_value(y)
         if self._owner is not None:
             assert self._index is not None
-            self._owner._move(self._index, x, y)
+            self._owner._move(self._index, dx, dy)
             return self
         require_owned(self)
-        moved = ProfileMoveIR(self._entity, (x, y))
+        moved = ProfileMoveIR(self._entity, (dx, dy))
         result = copy(self)
         result._entity = moved
         register(result, self)

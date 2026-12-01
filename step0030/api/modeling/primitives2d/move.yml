@@ -6,6 +6,7 @@ summary: Move a planar value or an entity inside its owning sketch.
 description: |
   Move a planar value or an entity inside its owning sketch. Sketch coordinates are local to the selected plane.
   Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit.
+  Symbolic offsets retain their parameter dependencies in sketch coordinates.
   No solid is produced.
 usage:
   - description: Author one plate sketch.
@@ -19,8 +20,8 @@ usage:
       
       model = sketch
 parameters:
-  - {name: x, type: float, default: 0, unit: mm, description: Relative local X offset.}
-  - {name: y, type: float, default: 0, unit: mm, description: Relative local Y offset.}
+  - {name: x, type: Scalar, default: 0, unit: mm, description: Relative local X offset.}
+  - {name: y, type: Scalar, default: 0, unit: mm, description: Relative local Y offset.}
 returns: Shape2D
 return_description: A new independent value, or the same active sketch entity handle.
 examples:

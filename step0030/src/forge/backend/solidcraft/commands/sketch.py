@@ -63,7 +63,7 @@ class SketchRectangleCommand(SketchEntityCommand):
     """Draw a centered rectangle in the active sketch."""
 
     curve_count = 4
-    center: tuple[float, float]
+    center: tuple[float | str, float | str]
     corner: tuple[float | str, float | str]
 
     def to_dict(self) -> dict[str, object]:
@@ -79,7 +79,7 @@ class SketchCircleCommand(SketchEntityCommand):
     """Draw a circle in the active sketch."""
 
     curve_count = 1
-    center: tuple[float, float]
+    center: tuple[float | str, float | str]
     diameter: float | str
 
     def to_dict(self) -> dict[str, object]:

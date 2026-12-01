@@ -81,7 +81,9 @@ class ContourTranslator(EntityTranslator[ContourIR]):
 
 
 def _point(
-    point: tuple[float | ScalarIR, float | ScalarIR], dx: float, dy: float
+    point: tuple[float | ScalarIR, float | ScalarIR],
+    dx: float | ScalarIR,
+    dy: float | ScalarIR,
 ) -> tuple[float | str, float | str]:
     return (
         native_scalar(add_scalar(point[0], dx)),

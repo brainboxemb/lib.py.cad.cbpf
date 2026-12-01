@@ -199,6 +199,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "forge.ir.scalar",
             "forge.frontend.parameters",
             "forge.frontend.authoring",
             "forge.frontend.primitives3d.shape",

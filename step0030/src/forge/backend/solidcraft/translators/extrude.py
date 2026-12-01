@@ -7,7 +7,7 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
-from forge.ir.scalar import ScalarIR
+from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
@@ -106,7 +106,7 @@ def _entity(source: ProfileIR) -> Entity:
         entity = _entity(source.source)
         x, y = entity.position
         dx, dy = source.offset
-        return replace(entity, position=(x + dx, y + dy))
+        return replace(entity, position=(add_scalar(x, dx), add_scalar(y, dy)))
     raise _unsupported()
 
 
@@ -114,8 +114,8 @@ def _contains(outer: Entity, inner: Entity) -> bool:
     """Recognize strict containment for the current two primitive families."""
     if isinstance(outer, ContourIR) or isinstance(inner, ContourIR):
         raise _unsupported()
-    dx = abs(outer.position[0] - inner.position[0])
-    dy = abs(outer.position[1] - inner.position[1])
+    dx = abs(literal_dimension(outer.position[0]) - literal_dimension(inner.position[0]))
+    dy = abs(literal_dimension(outer.position[1]) - literal_dimension(inner.position[1]))
     if isinstance(outer, Rectangle2DIR):
         hx, hy = (
             (

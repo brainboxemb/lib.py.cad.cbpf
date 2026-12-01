@@ -13,4 +13,7 @@ class CircleTranslator(EntityTranslator[Circle2DIR]):
 
     def translate(self, entity: Circle2DIR) -> SketchCircleCommand:
         """Return the native command without starting or finishing a sketch."""
-        return SketchCircleCommand(entity.position, native_scalar(entity.diameter))
+        x, y = entity.position
+        return SketchCircleCommand(
+            (native_scalar(x), native_scalar(y)), native_scalar(entity.diameter)
+        )

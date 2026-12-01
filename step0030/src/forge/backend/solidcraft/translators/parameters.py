@@ -39,8 +39,15 @@ def native_scalar(value: float | ScalarIR, unit: str = "mm") -> float | str:
     return value
 
 
-def half_offset(position: float, size: float | ScalarIR) -> float | str:
+def half_offset(position: float | ScalarIR, size: float | ScalarIR) -> float | str:
     """Retain an associative half-size offset from a literal position."""
+    if isinstance(position, ScalarIR):
+        offset = (
+            f"({_expression(size, 'mm')}) / 2"
+            if isinstance(size, ScalarIR)
+            else f"{_number(size / 2)} mm"
+        )
+        return f"({_expression(position, 'mm')} + {offset})"
     if isinstance(size, ScalarIR):
         return f"({_number(position)} mm + ({_expression(size, 'mm')}) / 2)"
     return position + size / 2

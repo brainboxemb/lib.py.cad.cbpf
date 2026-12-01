@@ -10,6 +10,7 @@ from forge.frontend.authoring import register, require_owned
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
 from forge.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -118,14 +119,14 @@ class Sketch:
         self._entities.append(entity)
         return len(self._entities) - 1
 
-    def _move(self, index: int, x: float, y: float) -> None:
+    def _move(self, index: int, x: float | ScalarIR, y: float | ScalarIR) -> None:
         if _ACTIVE.get() is not self:
             raise _scope_error("Entity can only move in its active owner Sketch.")
         if (
             isinstance(x, bool)
             or isinstance(y, bool)
-            or not isinstance(x, (int, float))
-            or not isinstance(y, (int, float))
+            or not isinstance(x, (int, float, ScalarIR))
+            or not isinstance(y, (int, float, ScalarIR))
         ):
             raise ForgeError(
                 "INVALID_TRANSLATION",
@@ -134,7 +135,9 @@ class Sketch:
             )
         entity = self._entities[index]
         px, py = entity.position
-        self._entities[index] = replace(entity, position=(px + x, py + y))
+        self._entities[index] = replace(
+            entity, position=(add_scalar(px, x), add_scalar(py, y))
+        )
 
 
 def active_sketch() -> Sketch | None:

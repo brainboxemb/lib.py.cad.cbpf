@@ -234,3 +234,9 @@ cm/m/in/ft/rad passed. Static failures were formatting and type annotations,
 not geometry failures. Corrected typing without modifying those assertions.
 CADMath now has one executable user script and independent expected IR;
 its operation support is evidence-driven, not assumed from the old API.
+
+Planar placement candidate extends the existing entity.move(x,y) contract
+both inside Sketch and for independent profiles. IR retains the position
+expression; native rectangle corner and center, circle center and contour
+coordinates consume it without numeric baking. The native hole-position test
+checks the actual edited circle center, not only unchanged plate volume.

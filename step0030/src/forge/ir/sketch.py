@@ -29,7 +29,7 @@ class Rectangle2DIR(ProfileIR):
 
     length: float | ScalarIR
     width: float | ScalarIR
-    position: tuple[float, float] = (0, 0)
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
     def __post_init__(self) -> None:
         """Validate dimensions and location."""
@@ -47,7 +47,7 @@ class Rectangle2DIR(ProfileIR):
             "type": "rectangle2d",
             "length": dimension_dict(self.length),
             "width": dimension_dict(self.width),
-            "position": list(self.position),
+            "position": [dimension_dict(value) for value in self.position],
         }
 
 
@@ -56,7 +56,7 @@ class Circle2DIR(ProfileIR):
     """Circle in sketch-local coordinates."""
 
     diameter: float | ScalarIR
-    position: tuple[float, float] = (0, 0)
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
     def __post_init__(self) -> None:
         """Validate dimensions and location."""
@@ -70,7 +70,7 @@ class Circle2DIR(ProfileIR):
         return {
             "type": "circle2d",
             "diameter": dimension_dict(self.diameter),
-            "position": list(self.position),
+            "position": [dimension_dict(value) for value in self.position],
         }
 
 
@@ -144,7 +144,7 @@ class ContourIR(ProfileIR):
 
     vertices: tuple[ContourVertexIR, ...]
     segments: tuple[LineSegmentIR | ArcThroughSegmentIR, ...]
-    position: tuple[float, float] = (0, 0)
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
     def __post_init__(self) -> None:
         """Validate structure without implementing a planar kernel."""
@@ -219,7 +219,7 @@ class ContourIR(ProfileIR):
             "type": "contour",
             "vertices": [v.to_dict() for v in self.vertices],
             "segments": [s.to_dict() for s in self.segments],
-            "position": list(self.position),
+            "position": [dimension_dict(value) for value in self.position],
         }
 
 
@@ -255,7 +255,7 @@ class ProfileMoveIR(ProfileIR):
     """Translate a planar expression without changing either operand."""
 
     source: ProfileIR
-    offset: tuple[float, float]
+    offset: tuple[float | ScalarIR, float | ScalarIR]
 
     def __post_init__(self) -> None:
         """Validate local displacement."""
@@ -266,7 +266,7 @@ class ProfileMoveIR(ProfileIR):
         return {
             "type": "profile_move",
             "source": self.source.to_dict(),
-            "offset": list(self.offset),
+            "offset": [dimension_dict(value) for value in self.offset],
         }
 
 
