@@ -65,3 +65,27 @@ New typed neutral polygon entity, frontend Shape2D subclass, native
 entity translator/command and tests/docs; no generic execution API
 change, no production repository changes. Connected mixed line/arc profiles (#138, S27) follow before
 patterns/profile selection (#103).
+
+## Rounded corners — additional candidate for review
+
+Maintainer supplied a build123d example with per-vertex radii. Its
+Polygon + vertex fillet approach represents a different intent from an
+arbitrary mixed line/arc contour. Consider compact vertex shorthand:
+`Polygon2D([(0, 0), (60, 0, 5), (60, 20, 2), (20, 20, 8), (20, 40), (0, 40, 10)])`.
+A third value would mean the radius of the planar corner, not a Z
+coordinate; named-vertex forms could contain the same tuple. Review
+this shorthand versus a separate explicit radius/fillet argument
+before approving the public contract. Retain the original sharp
+vertex and its semantic identity in IR, plus corner radius intent.
+
+SolidCraft 0.50.0 provides native sketch.fillet, selecting a corner
+by observed point reference or the two meeting curve IDs. Draw the
+closed polyline once, then apply native fillet(s) and retain returned
+arc and current line identities. Do not select by nearest point or
+compute tangent geometry in Forge. Multiple corners with one radius
+can be batched in points (1–500), but the native command makes their
+radii equal by constraint; do not silently couple independent authored
+radii. Test convex/concave corners, adjacent rounding, impossible
+radii, profile identity/closure, exact arcs and extrusion, including
+save/reopen and command counts. Native feasibility still needs runtime
+qualification. No implementation authorized by this example alone.
