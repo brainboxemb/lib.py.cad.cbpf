@@ -1,0 +1,21 @@
+id: body.name
+name: name
+form: property
+summary: Read the authored name without consulting a backend.
+description: |
+  Read the explicitly authored body name, or None when no name was provided.
+  Native automatically assigned body identities remain backend-owned.
+usage:
+  - description: Read a body name.
+    code: |
+      from forge import Box
+
+      plate = Box(60, 40, 10, name="BasePlate")
+      assert plate.name == "BasePlate"
+parameters: []
+returns: str | None
+return_description: The authored name, or None.
+examples:
+  - name: Independent named copy
+    file: examples/body_copy/model.py
+    expected_file: examples/body_copy/expected-ir.yml

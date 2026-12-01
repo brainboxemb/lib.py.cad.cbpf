@@ -1,0 +1,33 @@
+id: primitives2d.polygon
+name: Polygon2D
+form: constructor
+summary: Create a closed ordered straight-sided profile.
+description: |
+  Vertices are sketch-local (x, y) or (x, y, radius) tuples. Closure is implicit.
+  A radius rounds the theoretical vertex using a native tangent fillet.
+  Independent radii remain independent dimensions.
+  Each segment and theoretical vertex receives a semantic name.
+  Named tuples label both the vertex and its outgoing edge.
+usage:
+  - description: Create a polygon and extrude it.
+    code: |
+      from forge import Polygon2D
+      model = Polygon2D([(0, 0), (60, 0), (60, 20), (0, 20)]).extrude(10)
+parameters:
+  - name: points
+    type: "Sequence[tuple[float, float] | tuple[float, float, float] | tuple[str, tuple[float, float] | tuple[float, float, float]]]"
+    description: Ordered XY or XY-radius points, optionally named.
+  - name: names
+    type: "Sequence[str | None] | None"
+    kind: keyword-only
+    default: null
+    description: Optional outgoing segment names, None for automatic naming.
+returns: Polygon2D
+return_description: The authored closed profile.
+examples:
+  - name: Named polygon
+    file: examples/polygon/model.py
+    expected_file: examples/polygon/expected-ir.yml
+  - name: Individual native corner radii
+    file: examples/rounded_rectangle/model.py
+    expected_file: examples/rounded_rectangle/expected-ir.yml
