@@ -167,5 +167,11 @@ S15 permanent dev qualification 46636144138 passed; #84 closed.
 S16 implementation PR #92 created after approval of change 0039.
 First native run 46637867405 passed all 56 backend tests; static and
 documentation gates exposed a Griffe module/function alias collision,
-corrected in 0104d22f. Final qualification pending.
+corrected in 0104d22f. Final qualification 46638156268 passed.
 S17 design review #93 opened with change 0040; no S17 implementation.
+
+S16 PR #92 merged to dev e0619ddf after final qualification:
+41 static/tool, 204 unit, 26 integration, 56 native and 1 documentation
+(328 total). Decorator and context use identical IR and native protocol;
+no IR or backend implementation changes. Permanent qualification
+46638412473 started. S17 design pending explicit approval.

@@ -5,15 +5,14 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0016 — Component decorator (#90)
+### Step0017 — Linked component copy (#93)
 
-S15 integrated in PR #88 at dev 13d99398; final ready-for-review run 46635880233 passed every required gate. Permanent dev qualification 46636144138 passed; #84 closed. S16 approved and implemented in candidate PR #92; qualify before integration. See [change 0039](changes/0039-component-decorator.md). S17 linked-copy proposal [change 0040](changes/0040-linked-component-copy.md) (#93) is prepared for review after S16 acceptance. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
+S16 integrated in PR #92 at dev e0619ddf; qualification 46638156268 passed every gate. Permanent dev qualification 46638412473 started; confirm before closing S16. S17 proposal: [change 0040](changes/0040-linked-component-copy.md), pending explicit public-contract approval. No stable CAD promotion yet; temporary branch cleanup remains separate maintenance.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0016 | Component decorator (same context/IR) — candidate (#90) |
 | 0017 | Linked component copy — proposed (#93) |
 | 0018 | Component placement |
 | 0019 | Component locking |
@@ -53,4 +52,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S16 decorator -> S17 copy, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S15 are candidate-qualified and merged to dev; stable CAD source promotion remains separate.
+S17 copy -> S18 placement, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S16 are candidate-qualified and merged to dev; stable CAD source promotion remains separate.
