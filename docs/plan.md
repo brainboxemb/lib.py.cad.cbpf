@@ -5,9 +5,22 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
+### Parameters before patterns (#145)
+
+Review [change 0052](changes/0052-parameter-foundation.md): automatic
+inputs, symbolic scalar IR, unit suffixes, native editability, pv(),
+helpers and future bound-relative references. Proposed S29 foundation,
+S30 symbolic sketches/paths/transforms; scope still for review.
+
+### CI maintenance (#146, #143)
+
+Prepare each unique runtime once per qualification job; keep per-step
+runtime evidence. Audit integration discovery separately. Restore normal
+newest-step selection for next modeling step.
+
 ### Sketch patterns and extrusion profile selection (#103)
 
-Next design review after accepted S26–S28, together with native sketch patterns. MFT acceptance:
+Review after parameter foundation, together with native sketch patterns. MFT acceptance:
 one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
 extrude/cut all hole profiles except selected grid positions, or select
 only a subset. Keep `profiles=` terminology consistent with SolidCraft.
@@ -85,4 +98,4 @@ the usual newest-step qualification resumes.
 
 ## Ordering
 
-Sketch patterns/profile selection (#103) -> remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S28 are accepted on dev; S26–S28 corrected in PR #141 with all candidate gates green. Permanent dev qualification 46710489057 is pending at this log entry. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S28 are accepted on dev; S26–S28 corrected in PR #141 with all candidate gates green. Permanent dev qualification 46710489057 passed. Stable source promotion remains separate.

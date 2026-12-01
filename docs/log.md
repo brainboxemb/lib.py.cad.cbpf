@@ -309,3 +309,5 @@ snapshots. Counts (static/tool, unit, integration, native, docs): S26
 Squash merged into dev 4eaf1012. Permanent dev qualification 46710489057
 started. No stable source promotion. #143 tracks discovery of inherited
 separate integration modules; #103 is the next modeling design review.
+
+Permanent dev qualification 46710489057 passed for corrected S26–S28.
