@@ -1,6 +1,6 @@
 # Change 0041 — S18 Occurrence placement
 
-Status: proposed for explicit maintainer approval, 2026-12-01. Issue #96.
+Status: approved by maintainer, 2026-12-01. Issue #96.
 Prerequisite: S17 integration and permanent qualification. The scope
 decision excluding component/occurrence mirror is approved separately.
 
@@ -60,7 +60,10 @@ of automatically grounded initial occurrence without ungrounding it.
 Check observed occurrence ID, transform, pending and optional reverted
 state. Prove native matrix input/output convention with asymmetric
 rotation and nonzero translation; convert at backend boundary only.
-No public locking contract until S19.
+No public locking contract in S18; locking is deferred until joint/constraint
+use cases, without a reserved step number. SolidCraft 0.52.0 component.unlock removes rigid groups or
+rigid joints holding component contents together, unlike occurrence.ground.
+No runtime upgrade or generic lock/unlock abstraction is implied.
 
 MitCAD 0.77.0 set_occurrence_transform accepts parent-relative rigid
 rotation/translation and capture; grounded occurrences refuse this
@@ -77,7 +80,7 @@ production parity. Parameters, attachment and copy options deferred.
 Both native placement APIs require proper rigid rotation/translation,
 not reflection, scale or shear. Component and Occurrence are not
 mirror targets. Maintainer confirmed no component-level mirror feature
-or additional step is wanted. S21 is native Shape-level mirror only,
+or additional step is wanted. S20 is native Shape-level mirror only,
 with precise syntax to be reviewed separately. Left/right variants
 can be authored in distinct component contexts from original and
 reflected shapes. No implicit geometry duplication, linked mirrored
