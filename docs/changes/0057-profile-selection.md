@@ -2,7 +2,9 @@
 
 Status: implementation direction approved in S33–S37 roadmap on 2026-12-01.
 Detailed contract below is the implementation proposal; qualify before merge.
-Depends on accepted S33 and the observed native profile/instance mapping.
+S33 accepted on dev at 9dfb710c. Native feasibility run 46743892053
+passed all 136 backend tests; exact nested outer/disk/both point selections
+retain correct volume after diameter edit and save/reopen. S34 candidate #165.
 
 ## User contract
 

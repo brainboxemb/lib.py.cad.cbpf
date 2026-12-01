@@ -1,6 +1,6 @@
 # Change 0058 — S35 native shape patterns
 
-Status: roadmap approved 2026-12-01; detailed design/feasibility pending.
+Status: roadmap approved 2026-12-01; native feasibility passed; detailed implementation pending.
 Depends on accepted S33/S34. Do not silently extend single-body downstream
 contracts to multi-body results.
 
@@ -15,6 +15,19 @@ path curve IDs, count, spacing or distance, start or start_fraction and
 orientation. Quantities include original. No direct per-instance suppression
 field in 0.50.0 or 0.52.0 describe schemas. Do not simulate suppression by
 rebuilding bodies. Verify native results and actual history names first.
+
+## Native feasibility evidence
+
+PR #164 run 46743892053 passed 136 native tests. Artifact 15539304839
+contains native models, initial/edited centers and timeline definitions.
+Rectangular body 4x2→6x2: 8→12 closed bodies, original and previous
+instance names retained. Circular body 4→6 around Z, radius 30 unchanged.
+Open two-segment path body: pitch 30→50 mm, four copies including original,
+last center moves from (90,0,0) to (120,30,0). Rectangular through-cut
+feature 4→5: one plate retained; feature source name resolved from observed
+feature ID through timeline.inspect; native history stores source feature ID.
+No predicted names. All four probes save/reopen and edit. Native suppression
+remains unqualified; no direct instance suppression schema.
 
 ## Candidate authoring forms
 
