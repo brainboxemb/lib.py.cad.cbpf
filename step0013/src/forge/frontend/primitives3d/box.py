@@ -1,8 +1,8 @@
 """Public CAD primitives."""
 
 from forge.frontend.primitives3d.shape import Shape
-from forge.shared.geometry import Anchor
 from forge.ir import BoxIR, ShapeIR
+from forge.shared.geometry import Anchor
 
 
 class Box(Shape):

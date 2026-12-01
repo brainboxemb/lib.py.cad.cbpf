@@ -6,13 +6,13 @@ import math
 from dataclasses import dataclass, replace
 from typing import Literal
 
-from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Vector
-from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.sphere import SphereIR
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Anchor, Axis, Vector
+from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 
 
 @dataclass(frozen=True)

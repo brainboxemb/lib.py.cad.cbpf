@@ -10,7 +10,13 @@ from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import _ACTIVE, _scope_error
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.shape import ShapeIR
-from forge.ir.sketch import Boolean2DIR, Circle2DIR, ProfileIR, ProfileMoveIR, Rectangle2DIR
+from forge.ir.sketch import (
+    Boolean2DIR,
+    Circle2DIR,
+    ProfileIR,
+    ProfileMoveIR,
+    Rectangle2DIR,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
 
