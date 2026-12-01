@@ -372,6 +372,45 @@ Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;pattern-development-103&#34;&gt;Pattern development (#103)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;pattern-development-103&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#pattern-development-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved the following roadmap on 2026-12-01. Implement coherent
+slices, qualify each snapshot, keep native feasibility limitations explicit.&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Step&lt;/th&gt;
+					&lt;th&gt;Scope&lt;/th&gt;
+					&lt;th&gt;Acceptance&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S33&lt;/td&gt;
+					&lt;td&gt;Sketch patterns&lt;/td&gt;
+					&lt;td&gt;Rectangular, Circular, Mirror; symbolic counts/spacing/angles, derived count; individual suppression where native-qualified&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S34&lt;/td&gt;
+					&lt;td&gt;Profile selection&lt;/td&gt;
+					&lt;td&gt;Exact region selection and explicit subsets/exclusions, including nested contours and holes&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S35&lt;/td&gt;
+					&lt;td&gt;Shape patterns&lt;/td&gt;
+					&lt;td&gt;Native rectangular, circular and path feature/body patterns; investigate instance suppression&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S36&lt;/td&gt;
+					&lt;td&gt;Parametric anchors&lt;/td&gt;
+					&lt;td&gt;Symbolic anchors, relative placement and bounding references&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S37&lt;/td&gt;
+					&lt;td&gt;Component parameters&lt;/td&gt;
+					&lt;td&gt;Automatic explicit publication and scoped naming of child-local parameters&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;Sketch patterns and extrusion profile selection (#103)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch-patterns-and-extrusion-profile-selection-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review after parameter foundation, together with native sketch patterns. MFT acceptance:
 one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
@@ -397,8 +436,11 @@ to 49 holes. Explicit curve selection returned native recompute errors
 when a selected curve was removed. Surface errors, never silently reselect.
 Typed length/length division to a dimensionless count is not yet supported
 in Forge; native derived-count feasibility is investigated separately.
-Draft change 0056 in #161 proposes the pattern/selection contract. No new
-step number until pattern review is scheduled.&lt;/p&gt;
+Change 0056 in #161 records the S33/S34 direction. Native derived count
+probe 46738946687 passed (132 tests, including mixed cm/mm cancellation).
+True instance suppression remains a required native investigation, not a
+static profile-list workaround. S35–S37 contracts will be refined against
+native evidence before their final acceptance.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;carried-modeling-limitations&#34;&gt;Carried modeling limitations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;carried-modeling-limitations&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#carried-modeling-limitations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;#122: cross-group copy/placement dependencies. No synthetic source rebuild.&lt;/li&gt;
