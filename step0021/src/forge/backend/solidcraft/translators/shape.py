@@ -347,7 +347,6 @@ class _CopyPlan:
             self.collect(geometry.left)
             self.collect(geometry.right)
 
-
     def mirror_source_name(self, name: str, index: int) -> str:
         """Reserve a deterministic temporary historical source label."""
         while True:

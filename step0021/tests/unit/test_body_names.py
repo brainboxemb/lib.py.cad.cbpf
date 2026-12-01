@@ -141,7 +141,6 @@ def test_invalid_native_copy_or_rename_response(index, changes):
         forge.execute(ir)
 
 
-
 def test_cross_group_copy_is_not_rebuilt(tmp_path: Path):
     script = tmp_path / "model.py"
     script.write_text(
