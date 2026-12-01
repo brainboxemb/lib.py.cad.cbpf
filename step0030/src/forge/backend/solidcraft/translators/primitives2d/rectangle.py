@@ -15,5 +15,6 @@ class RectangleTranslator(EntityTranslator[Rectangle2DIR]):
         """Return the native command without starting or finishing a sketch."""
         x, y = entity.position
         return SketchRectangleCommand(
-            entity.position, (half_offset(x, entity.length), half_offset(y, entity.width))
+            entity.position,
+            (half_offset(x, entity.length), half_offset(y, entity.width)),
         )

@@ -194,7 +194,9 @@ class ArcBy:
 class Close:
     """Close the path with a straight segment if necessary."""
 
-    def __init__(self, *, radius: Scalar | None = None, name: str | None = None) -> None:
+    def __init__(
+        self, *, radius: Scalar | None = None, name: str | None = None
+    ) -> None:
         """Close the path.
 
         Args:

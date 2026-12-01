@@ -115,6 +115,12 @@ def test_parametric_corner_radius(kind):
         )
         assert changed["errors"] == []
         (after,) = forge.measure()
+        inspected = _query(
+            backend, "sketch.inspect", {"sketch": result.created_sketches[0]}
+        )
+        (output / "edited-sketch.json").write_text(json.dumps(inspected, indent=2))
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+        print(json.dumps({"edited_body": asdict(after), "sketch": inspected}))
         assert after.closed
         assert after.volume_mm3 == pytest.approx((1200 - (1 - math.pi / 4) * 64) * 10)
         forge.save(output / "model.sc")

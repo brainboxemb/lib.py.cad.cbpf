@@ -184,3 +184,11 @@ independent Polygon2D and Path2D radius edits. Symbolic interval bounds,
 standalone face sketches, general symbolic planar Booleans and coincident
 but non-identical symbolic path endpoints remain explicitly deferred.
 CADMath, transform parameters and additional units still outstanding.
+
+Run 46722696522: 359 unit, 50 integration, 107 native and docs passed.
+The plate width/hole/thickness native edit passed. Both independent corner
+radius edits failed the geometric volume assertion: solver moved free contour
+points while changing radius. This is a genuine shape-stability problem,
+not an acceptable approximation. Keep the tests; investigate fixing sharp
+vertices or driving dimensions before native fillets. Added a direct native
+fixed-vertex probe and edited-sketch/trace capture. No change to expected volume.

@@ -56,8 +56,10 @@ class ExtrudeIR:
                 raise _invalid()
         elif isinstance(self.distance, ScalarIR):
             value = self.distance.evaluate()
-            if not _finite(value) or value == 0 or (
-                self.direction is not None and value < 0
+            if (
+                not _finite(value)
+                or value == 0
+                or (self.direction is not None and value < 0)
             ):
                 raise _invalid()
         elif (

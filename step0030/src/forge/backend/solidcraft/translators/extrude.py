@@ -130,10 +130,13 @@ def _contains(outer: Entity, inner: Entity) -> bool:
             and dy + hy < literal_dimension(outer.width) / 2
         )
     if isinstance(inner, Rectangle2DIR):
-        return math.hypot(
-            dx + literal_dimension(inner.length) / 2,
-            dy + literal_dimension(inner.width) / 2,
-        ) < literal_dimension(outer.diameter) / 2
+        return (
+            math.hypot(
+                dx + literal_dimension(inner.length) / 2,
+                dy + literal_dimension(inner.width) / 2,
+            )
+            < literal_dimension(outer.diameter) / 2
+        )
     return (
         math.hypot(dx, dy) + literal_dimension(inner.diameter) / 2
         < literal_dimension(outer.diameter) / 2

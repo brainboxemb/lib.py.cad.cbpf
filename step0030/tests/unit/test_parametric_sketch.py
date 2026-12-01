@@ -56,7 +56,9 @@ def test_script_retains_planar_dimensions_and_extrusion(tmp_path: Path):
         "corner": ["(0 mm + (width_mm) / 2)", "(0 mm + (depth_mm) / 2)"],
     }
     assert commands[2].to_dict()["params"]["diameter"] == "hole_mm"
-    assert plan.command.bind_sketch(7, ()).to_dict()["params"]["distance"] == "height_mm"
+    assert (
+        plan.command.bind_sketch(7, ()).to_dict()["params"]["distance"] == "height_mm"
+    )
 
 
 @pytest.mark.parametrize(
