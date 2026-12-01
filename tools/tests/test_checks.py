@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.checks import Check, CheckRunner
-from forge_dev_tools.runner import run
+from forge_dev_tools.runner import _checks, run
 from forge_dev_tools.selection import RunSelection
 
 
@@ -61,3 +61,23 @@ def test_step_failure_strategy(tmp_path, monkeypatch, strategy):
     assert summary["steps"][1]["result"] == (
         "not_run" if strategy == "fail-fast" else "passed"
     )
+
+
+def test_integration_discovers_modules_and_excludes_separate_docs_gate(tmp_path):
+    step = tmp_path / "step0029"
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["integration", "docs"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    integration = next(check for check in checks if check.name == "integration")
+    docs = next(check for check in checks if check.name == "api_validate")
+    assert str(step / "tests/integration") in integration.command
+    assert f"--ignore={step / 'tests/integration/test_docs.py'}" in integration.command
+    assert str(step / "tests/integration/test_docs.py") in docs.command
+    assert str(step / "tests/integration/test_example.py") not in integration.command
