@@ -16,3 +16,39 @@ Engineering text is English; user interaction follows the user's language.
 - Prove contracts at the cheapest reliable layer. Use executable user examples and retain useful evidence. Batch compatible expensive runtime tests.
 - Work on issue branches and PRs into dev; promote dev to main after review. Canonical plan/handoff are on main; initial governance documents may be reviewed directly against main. Never invent merge automation before policy exists.
 - Reuse shared CI/template ownership; do not modify production Forge or external repositories without a separate approved change.
+
+## Autonomous development workflow
+
+Maintainer-approved 2026-12-01. The change-driven model remains in force:
+approve the public contract and design impact before implementing it. That
+approval authorizes the entire implementation and qualification cycle; it is
+not necessary to ask again for routine implementation choices.
+
+- Work through an approved step end to end: implementation, tests, documentation,
+  qualification, diagnosis and repair, review of evidence, and merge to dev.
+  Merge only when the required current-head checks pass and acceptance criteria
+  are met. Preserve the existing review requirement for promotion to main.
+- Use substantial coherent work batches. Do not stop merely because a commit
+  was created, a PR was opened, or CI is running. Correct ordinary bugs,
+  formatting, typing, tests and documentation independently. Internal refactoring
+  is permitted within the approved design and scope.
+- Maintain a rolling pipeline: qualify the current step, implement the next
+  approved step where dependencies permit, and prepare designs and technical
+  investigations for the next two or three steps. Rebase dependent candidates
+  on the accepted predecessor before final qualification. Do not merge out of
+  order or modify frozen snapshots.
+- Run the cheapest reliable checks first (format, lint, types, unit and scripted
+  integration); use focused active-step qualification during development.
+  Batch native tests, retain command/identity and geometric evidence, and run
+  the required final qualification. Do not weaken assertions or bypass gates
+  to obtain green CI.
+- Escalate only material public API decisions, compatibility breaks, architecture
+  changes, scope changes, or blockers requiring maintainer input. Do not treat
+  design preparation as approval for implementing an unapproved public contract.
+- Report meaningful milestones, verified results, remaining risks and decisions
+  rather than every micro-step. Use the available execution session to complete
+  as much useful work as possible. Never imply unattended background progress
+  when the environment does not support it.
+
+No automatic merge service or change to branch protection is authorized by
+this guidance. All merges remain explicit, evidence-based repository actions.
