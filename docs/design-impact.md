@@ -72,3 +72,16 @@ REQ-001/002/010/011/024/025/027: add heterogeneous primitive payloads and
 native commands, without new engine or connector behavior. Carry #44
 forward. Axis and Vector are shared neutral geometry values; preserve authored
 vector components. Approved scope excludes angle constructors/rotation.
+
+## Proposed change 0042 — Nested components (S19)
+
+REQ-009/016: extend existing ordered ComponentIR owner scopes to nested
+components and occurrences; no new assembly solver or grouping API.
+REQ-010: parent-local placement and linked parent reuse require independent
+world-geometry proof. REQ-002/008: keep scoped identities neutral, observe
+native parent and occurrence IDs, validate ownership/activation. REQ-015:
+MitCAD design-policy insertion fallback requires explicit future handling.
+See [change 0042](changes/0042-nested-components.md) for proposed semantics,
+limitations and acceptance; not yet approved or implemented.
+
+S19 naming: explicit semantic occurrence labels support scoped child lookup; native names stay backend-owned. S21 body naming/copy uses a separate native history proof; Sketch name already exists, clipboard entity copy is not equivalent.
