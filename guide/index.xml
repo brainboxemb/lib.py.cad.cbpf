@@ -335,31 +335,59 @@ vector components. Approved scope excludes angle constructors/rotation.&lt;/p&gt
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0011--sketch-64&#34;&gt;Step0011 — Sketch (#64)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0011--sketch-64&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0011--sketch-64&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S10 candidate qualification passed and PR #63 merged to dev at 03dae5f5.
-Permanent run 46505816904 and publication still require confirmation.
-Review &lt;a href=&#34;changes/0030-first-class-sketch.md&#34;&gt;change 0030&lt;/a&gt;: standalone
-Sketch, 2D primitives, separate typed intent and native sketch evidence.
-The maintainer approved peer API categories Primitives 2D, Primitives 3D
-and Sketch, plus Geometry, Transformations and Booleans. Exact authoring
-and execution details require review before implementation.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;maintenance-before-step0015-79&#34;&gt;Maintenance before Step0015 (#79)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;maintenance-before-step0015-79&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#maintenance-before-step0015-79&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S14 candidate run 46621600553 passed all five gates; PR #78 merged to dev
+at 64dcab1e. Confirm permanent publication, restore Pages and historical
+snapshot status, audit issues/branches and run all-step regression.
+See &lt;a href=&#34;changes/0035-pages-maintenance.md&#34;&gt;change 0035&lt;/a&gt;. Stable promotion is
+a separate review boundary.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
-Extrude and region selection follow standalone Sketch. General topology
-queries are deferred until an authored-reference gap is demonstrated.
+    &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Step&lt;/th&gt;
+					&lt;th&gt;Scope&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0015&lt;/td&gt;
+					&lt;td&gt;Component context (&lt;code&gt;with Component()&lt;/code&gt;)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0016&lt;/td&gt;
+					&lt;td&gt;Component decorator (same context/IR)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0017&lt;/td&gt;
+					&lt;td&gt;Component copy&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0018&lt;/td&gt;
+					&lt;td&gt;Component placement&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0019&lt;/td&gt;
+					&lt;td&gt;Component locking&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0020&lt;/td&gt;
+					&lt;td&gt;Nested components&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The ordering after the decorator is provisional. Before S15, inspect
+native SolidCraft component/occurrence ownership, placement, copy and
+locking; compare MitCAD and production Forge without adding speculative
+implementation. See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases&lt;/a&gt;.
 Constraints, patterns/mirror, History folders, explicit composite bounds
-anchors, independent bodies/Components and reusable occurrences remain
-separate reviews.
-Develop each through API, neutral IR, Engine, backend, scripted connector
-and native evidence with explicit approval.&lt;/p&gt;
+anchors and topology queries remain separate reviews.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;Deferred Boolean result cardinality (#44)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-boolean-result-cardinality-44&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#deferred-boolean-result-cardinality-44&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review zero, one and multiple realized bodies, disconnected solids,
-replacement native identities and empty results before independent
-objects and Components, or earlier when an example needs them.
-S6&amp;rsquo;s single surviving native body constraint is temporary, not a
-permanent Shape/IR invariant. See issue #44 and S6 design-log.md.
-Each subsequent step&amp;rsquo;s design log must carry this item forward until
-resolved or explicitly superseded.&lt;/p&gt;
+    &lt;a href=&#34;#deferred-boolean-result-cardinality-44&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S13 qualified independent roots, native split cut and save/reopen.
+SolidCraft explicitly rejects empty intersection. Preserve this failure;
+no kernel emulation. Downstream operations on multi-body or empty results
+remain unsupported. Keep #44 open and carry the limitation forward until
+broader Boolean support is needed and qualified.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-catalog-implementation-strategy&#34;&gt;Deferred catalog implementation strategy&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-catalog-implementation-strategy&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-catalog-implementation-strategy&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Keep direct typed code for now. Compare handwritten code, generation,
 interpreted declarative mappings and hybrid approaches when the basic
@@ -375,9 +403,7 @@ dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S10 qualification -&amp;gt; S11 Sketch -&amp;gt; Extrude/region review -&amp;gt; independent objects and Components, with qualification and review at each boundary.
-Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S10 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S14 integration -&amp;gt; maintenance -&amp;gt; S15 component context -&amp;gt; S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S14 are merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
