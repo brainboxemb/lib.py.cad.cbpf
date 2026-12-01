@@ -125,6 +125,7 @@ def test_contour_native(case):
     _write(
         output / "verification.json",
         {
+            "execution_id": result.execution_id,
             "result": "passed",
             "area_mm2": area,
             "volume_mm3": volume,

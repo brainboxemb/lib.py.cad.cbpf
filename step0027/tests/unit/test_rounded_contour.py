@@ -33,4 +33,17 @@ def test_bad_radius(radius):
 
 def test_generated_label_collision():
     with pytest.raises(ForgeError, match="collides"):
-        Polygon2D([(0, 0), (10, 0, 2), (0, 10)], names=["fillet_vertex2", None, None])
+        Polygon2D([("fillet_vertex2", (0, 0)), (10, 0, 2), (0, 10)])
+
+
+def test_mixed_inline_names_and_radii():
+    profile = Polygon2D([("a", (0, 0)), ("b", (60, 0, 5)), (60, 40, 2), (0, 40)])
+    assert profile.vertex_names() == ("a", "b", "vertex3", "vertex4")
+    assert profile.segment_names() == (
+        "a",
+        "fillet_b",
+        "b",
+        "fillet_vertex3",
+        "line3",
+        "line4",
+    )

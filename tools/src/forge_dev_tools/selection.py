@@ -57,6 +57,10 @@ def select(
     active = config.get("active_step", max(steps))
     if not isinstance(active, str) or active not in steps:
         raise ValueError(f"Unknown active step: {active!r}")
+    active_names = config.get("active_steps", [active])
+    if "active_step" in config and "active_steps" in config:
+        raise ValueError("Choose active_step or active_steps, not both")
+    _validate(active_names, tuple(steps))
     selected_strategy = config.get("run_strategy", "continue-on-error")
     _validate_strategy(selected_strategy)
     source = "ci.yml"
@@ -106,7 +110,7 @@ def select(
         else "qualification"
     )
     if active_step:
-        steps = {active: steps[active]}
+        steps = {name: steps[name] for name in active_names}
     scope = (
         "active-step"
         if active_step

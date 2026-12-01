@@ -10,8 +10,7 @@ No general planar kernel; native profile validation owns topology.
 
 Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
 production Polygon2D already batches sketch.line and accepts named points
-and ids=. DEV preserves named tuples and efficient drawing, chooses names=
-and sketch-owned plane instead of plane/world, and adds automatic ordinal
+and ids=. DEV preserves named tuples and efficient drawing, uses inline names only and sketch-owned plane instead of plane/world, and adds automatic ordinal
 names plus segment_names()/vertex_names(). No claim of old signature
 compatibility or downstream named-edge selectors.
 
@@ -58,3 +57,12 @@ identities, native geometry, exact support, save/reopen and upstream edit.
 
 
 
+
+## Explicit inline-naming correction (2026-12-01)
+
+Maintainer explicitly authorized correcting S26–S28 in place before
+S28 acceptance. Polygon2D has one point-list argument. Named tuples and
+unnamed rows can mix; no parallel names= or ids= input. Names label
+the theoretical vertex and outgoing segment, independently allocated
+in the existing namespaces. Native geometry and Path2D are unchanged.
+The original Git history is retained; requalification is required.
