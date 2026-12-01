@@ -1,7 +1,9 @@
 # Change 0052 — Parameter foundation and unit intent
 
-Status: proposed for review, 2026-12-01 (#145). No source implementation.
-Priority approved before patterns; precise public contract still open.
+Status: direction accepted by maintainer 2026-12-01 (#145): flat scripts,
+function-based models and eventually OO models; readable, distinct module
+responsibilities. This is the staged design for review, not an implementation
+or blanket approval of all detailed contracts.
 
 ## Production comparison
 
@@ -32,23 +34,42 @@ _count = 3
 model = Box(width_mm + CLEARANCE, depth_mm, half(height))
 ```
 
-DEV currently loads trusted flat scripts with runpy. Scope proposal:
-automatic numeric or symbolic declarations at model.py module scope,
-plus separately qualified reusable component inputs later. Do not
-intercept arbitrary local variables, loop counters, imported modules,
-object assignments or booleans. A normal Python import/execution must
-not be globally modified. Review bounded source transformation at Forge
-load boundary versus a declared model scope. Explicit Parameter fallback
-for programmatic use without source loading. Only publish reachable
-declarations, with transitive dependencies; report unused declarations
-separately. Uppercase values remain ordinary constants; underscore
-inputs are ordinary build-time values, never native parameters.
-pv() explicitly takes the present numeric value and breaks native
-dependency for that use. Track pv-only usage and document that native
-edits do not rerun Python control flow.
+DEV currently loads trusted flat scripts with runpy. Proposed S29 scope:
+only simple, direct module-level assignments to a single public name
+are automatic declaration candidates. A bounded AST transformation at
+Forge's model-file load boundary wraps the RHS once in a named binding;
+classify the resulting scalar at runtime, without evaluating it twice.
+Non-scalar values (including bool, strings, geometry, lists and modules)
+pass through unchanged. Do not transform imports, loop targets, function
+or class bodies, unpacking or attribute assignments. Ordinary helper
+functions are valid from S29; passing a parameter into one preserves the
+symbolic relationship through supported operations. Ordinary Python imports
+and programmatic use are not transformed; offer explicit Parameter for those.
 
-Review derived declarations (e.g. inner_mm = width_mm - 2*wall_mm):
-prefer native named dependent parameters, not flattened independent
+Public numeric candidates become symbolic before use; final reachability
+controls native publication, not whether Python receives a symbolic value.
+This deliberately means that a top-level numeric temporary can become a
+symbolic object even when it never reaches geometry. Use an underscore
+for ordinary Python/build-time values, or pv() to take a numeric snapshot.
+Do not add implicit float/int/index/bool coercions that hide lost dependencies.
+Uppercase numeric constants remain fixed; underscore numeric values stay
+build-only. A private expression based on a public parameter is inlined,
+not published as a new name (e.g. _offset = half(width_mm) - 2). A public
+parameter read by pv() stops the native dependency for that use only.
+Warn for pv-only and mixed symbolic/concrete uses; native edits never rerun
+Python control flow. Unused declarations are reported but not published;
+retain all transitive dependencies of geometry-reachable declarations.
+
+The first slice supports straight-line declarations. Reject rebinding of
+an automatic scalar declaration (including augmented assignment or mutation
+through control flow) with a source-located diagnostic, not silently stale
+native values. Rebinding ordinary geometry variables stays valid. Conditional,
+loop-created, chained or destructured parameters are not automatic in S29;
+review explicit declarations or separate support if needed. No whole-program
+inference, bytecode hooks, global import hooks or source-file rewriting.
+
+Derived direct declarations (e.g. inner_mm = width_mm - 2*wall_mm)
+are proposed as native named dependent parameters, not flattened independent
 defaults or duplicated expression strings. Reject cycles, conflicting
 definitions and unsupported reassignments before backend mutation.
 Class/component scopes and explicit publication/aliasing require a
@@ -107,7 +128,71 @@ Python and verify bounds/volume/dependencies. For paths prove shared
 endpoints, relative coordinate sums and fillet history. Unsupported
 use-sites must diagnose rather than silently produce numeric geometry.
 
-Proposed S29 declarations, typed scalar core, primitive native edit
-proof; S30 symbolic sketches, paths, extrusion and transforms;
-separate later component and bounds reference review. Exact boundaries
-subject to design approval. No implementation authorized by this draft.
+## Staged implementation and qualification
+
+Each step is a complete new snapshot; do not rewrite S1–S28. Each has a
+separate design log, pinned production comparison, independent expected IR,
+script examples, connector traces and native qualification where applicable.
+Use focused active-step CI; finish the runtime reuse/discovery maintenance
+(#146/#143) as separate work. The exact S31/S32 contracts are later reviews.
+
+| Step | Scope | Acceptance |
+| --- | --- | --- |
+| S29 | Flat-script declarations, named dependent parameters, typed scalar IR, arithmetic, half/midpoint/pv, unit intent and native primitive proof | Scope and naming tests, explicit Parameter, unused/pv diagnostics, deterministic dependencies, native parameter table and edit/save/reopen proof on Box and supported primitive dimensions. First qualified units mm/deg/unitless; no claim for others without conversion evidence. |
+| S30 | Symbolic geometry and CAD math | Extend existing typed fields through sketches, Polygon2D, Path2D, extrusion, transforms and placement where native support exists; qualify remaining unit conversions and production cadmath functions incrementally. Native edits preserve geometry/history; explicit diagnostics for unsupported sites/functions. |
+| S31 (planned) | Function-based root models | Reuse normal Python signature binding, defaults and overrides; root-function selection convention to review (e.g. final explicit root call). Ordinary helper functions remain ordinary; no AST rewrite of arbitrary local assignments. Same name/unit rules and IR, equivalent flat/function models and native-edit proof. |
+| S32 (planned) | OO model declarations and component parameter scope | Review explicit class entry/build contract, defaults, overrides, inheritance, shared parent inputs, component-local visibility/aliasing and occurrence identity. Reuse existing Component/Occurrence APIs; no parallel assembly system. Compare with production include= semantics; prove isolation and sharing with native edits. |
+
+Review geometric bound-relative selectors and sketch patterns/profile selection
+(#103) after the parameter foundation. Exact ordering of the later OO and
+geometry reviews may follow concrete use cases; no numbers reserved for those
+additional reviews. No unapproved public contract may be implemented.
+
+## Module ownership and readable code
+
+Use descriptive, small modules with one real responsibility. The proposed
+source path is an internal design, not new public CAD API. A preprocessor
+is a better name than pre-optimizer: it preserves authored intent and adds
+parameter bindings; it must not optimize away symbolic relationships.
+
+```text
+forge.py                     # Forge.load_model entry and execution lifecycle
+model_loader.py              # load trusted source, execute, select roots
+model_parser.py              # Python AST parsing, declaration candidates, locations
+model_preprocessor.py        # narrow AST rewrite; no execution or CAD logic
+frontend/
+    parameters.py            # Parameter/Expression, binding rules, public helpers
+    cadmath.py               # supported symbolic math operations
+ir/
+    scalar.py                # typed neutral scalar expression nodes
+    parameter.py             # declarations, dependencies and unit intent
+backend/solidcraft/
+    translators/parameters.py # native expression/unit lowering and parameter order
+    commands/parameters.py    # native add/change command protocol as needed
+```
+
+This is a candidate ownership map, not a mandate to create empty modules.
+Add S31 function binding and S32 class/component binding as separate modules
+only when those behaviors exist. Dependency validation/evaluation may get a
+separate neutral module if size warrants it. Keep parser/preprocessor outside
+frontend and IR; frontend builds neutral IR, backend owns native syntax,
+Forge orchestrates. No SolidCraft strings in frontend, no AST in the backend.
+Use straightforward functions/classes with meaningful names, type hints,
+Google-style public docstrings, Stepdown Rule (public/high-level first),
+and no speculative base classes, forwarding wrappers or generic managers.
+
+Show a direct API -> source binding -> scalar/geometry IR -> native command
+trace in documentation, including authored and transformed snippets for
+parameter loading. Preserve original filename/line numbers in diagnostics;
+make transformed source optional debug evidence, not a separate user input.
+Module-level tests must run without a CAD runtime: parser/preprocessor
+scope and source locations; frontend scalar construction/evaluation;
+IR dependencies, units and validation; connector command/identity mapping.
+Integration tests exercise complete user scripts; native tests prove saved
+CAD editability rather than merely the presence of a parameter table.
+
+Design impact: REQ-001/002/003/013/024 extend model loading and neutral scalar
+intent; REQ-008/027 extend traces and connector proofs; REQ-014 retains real
+history dependencies; REQ-016 is addressed by later OO scope; REQ-015 remains
+backend-independent IR with explicit unqualified adapter capabilities.
+No runtime code, existing snapshots or production Forge changed by this PR.

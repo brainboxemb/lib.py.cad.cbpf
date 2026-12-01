@@ -311,3 +311,12 @@ started. No stable source promotion. #143 tracks discovery of inherited
 separate integration modules; #103 is the next modeling design review.
 
 Permanent dev qualification 46710489057 passed for corrected S26–S28.
+
+## 2026-12-01 — Staged parameter direction
+
+Maintainer accepted support for flat scripts, function-based models and
+ultimately OO models, requesting readable code with clear module boundaries.
+PR #147 now records S29/S30 foundations, planned S31/S32 model forms,
+source parser/preprocessor ownership and qualification criteria. Detailed
+contracts remain subject to review; no source implementation or stable
+promotion in this documentation revision.

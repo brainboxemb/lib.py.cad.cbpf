@@ -7,10 +7,22 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ### Parameters before patterns (#145)
 
-Review [change 0052](changes/0052-parameter-foundation.md): automatic
-inputs, symbolic scalar IR, unit suffixes, native editability, pv(),
-helpers and future bound-relative references. Proposed S29 foundation,
-S30 symbolic sketches/paths/transforms; scope still for review.
+[Change 0052](changes/0052-parameter-foundation.md) records the maintainer's
+accepted direction: simple flat scripts, then function-based root models,
+eventually OO models, with clear source-loading/parameter/IR/backend ownership.
+Review and qualify each concrete step:
+
+| Step | Scope |
+| --- | --- |
+| S29 | Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof |
+| S30 | Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units |
+| S31 (planned) | Function-based root models; signature binding and normal helper functions |
+| S32 (planned) | OO model definitions and component parameter scope; shared/local dependencies |
+
+Later step contracts need separate review. Review bound-relative selectors
+and sketch patterns after the scalar foundation; later review order follows
+concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
+use focused module tests, end-to-end examples and native edit/save/reopen proof.
 
 ### CI maintenance (#146, #143)
 
@@ -80,7 +92,7 @@ repetition measurable. No generator or mapping interpreter yet.
 
 ### Later
 
-Further transforms, parameters, configurations, assemblies and other
+Further transforms, configurations, assemblies and other
 requirements retain separate proofs. PythonSCAD is a semantic reference,
 not a replacement for the existing Forge operator API.
 
