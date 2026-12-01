@@ -1,4 +1,4 @@
-# Step0032 — OO model authoring and component parameters
+# Step0033 — Associative sketch patterns (candidate)
 
 Approved changes 0053/0054: function-root binding and numeric snapshot naming. Candidate based on accepted S30; see design-log.md
 for qualification evidence and limitations. Simple model scripts now retain
@@ -90,3 +90,14 @@ an explicit named Parameter, e.g. Parameter("left__depth_mm", 40).
 A linked copy shares its source definition and parameters. Distinct names
 must be globally unique in the document. Automatic include=/alias/wildcard
 publication and body-only class roots remain separate review items.
+
+## Sketch patterns
+
+Use one sketch-owned seed and rectangular_pattern(), circular_pattern() or
+mirror() in its active Sketch. Counts include the original. The result
+can be a source for another operation in the same sketch. Native all-profile
+extrusion follows the pattern; chaining binds the initial source curves and
+new source instances are not implicitly added to a later copy operation.
+Counts and pitch/angle remain editable. Like-dimension division can produce
+unitless counts. Individual suppression requires a separate native proof;
+no static selection fallback is exposed here. Profile selection is S34.

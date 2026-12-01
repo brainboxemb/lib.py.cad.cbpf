@@ -1,0 +1,115 @@
+"""Native geometry and edit evidence for each sketch copy operation."""
+
+import json
+import math
+from dataclasses import asdict
+from pathlib import Path
+
+import pytest
+from test_parameters_native import _query, _runtime, _table
+
+from forge.backend.solidcraft import SolidCraftBackend
+from forge.forge import Forge
+
+STEP = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize(
+    ("case", "count", "diameter", "volume", "height"),
+    [
+        ("rectangular", 63, 20, 700 * 540 * 15, 15),
+        ("circular", 4, 8, 120 * 120 * 10, 10),
+        ("mirror", 2, 8, 100 * 80 * 10, 10),
+    ],
+)
+def test_native_pattern(case, count, diameter, volume, height):
+    name = f"sketch_pattern_{case}"
+    folder = STEP / "examples" / name
+    output, command = _runtime(name)
+    forge = Forge()
+    model = forge.load_model(folder / "model.py")
+    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(model)
+        assert not result.simulated
+        (sketch,) = result.created_sketches
+        (before,) = forge.measure()
+        _verify(before, volume, count, diameter, height)
+        original = _centers(backend, sketch, count, diameter)
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        assert _centers(reopened, sketch, count, diameter) == original
+        if case == "rectangular":
+            change = {"name": "width_cm", "expression": "85 cm"}
+            expected_count = 77
+            edited_volume = 850 * 540 * 15
+        elif case == "circular":
+            change = {"name": "count_count", "expression": 6}
+            expected_count = 6
+            edited_volume = volume
+        else:
+            change = {"name": "position_mm", "expression": 25}
+            expected_count = 2
+            edited_volume = volume
+        response = _query(reopened, "parameters.change", change)
+        assert response["errors"] == []
+        (after,) = fresh.measure()
+        _verify(after, edited_volume, expected_count, diameter, height)
+        edited = _centers(reopened, sketch, expected_count, diameter)
+        if case == "rectangular":
+            assert _table(reopened)["nx_count"]["value"] == 11
+            assert set(original).issubset(edited)
+            assert all(edited[key] == original[key] for key in original)
+        elif case == "mirror":
+            assert sorted(edited.values()) == [(0, -25), (0, 25)]
+            assert set(edited) == set(original)
+        else:
+            assert all(
+                math.hypot(*point) == pytest.approx(30) for point in edited.values()
+            )
+        fresh.save(output / "edited.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(before)],
+                "edited": [asdict(after)],
+                "before_centers": original,
+                "after_centers": edited,
+            },
+            indent=2,
+        )
+    )
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+
+
+def _verify(body, volume, count, diameter, height):
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx(
+        volume - count * math.pi * (diameter / 2) ** 2 * height
+    )
+
+
+def _centers(backend, sketch, count, diameter):
+    observed = _query(backend, "sketch.inspect", {"sketch": sketch})
+    circles = [curve for curve in observed["curves"] if curve["type"] == "circle"]
+    assert len(circles) == count
+    assert len(observed["profiles"]) == count
+    assert all(curve["radius"] == pytest.approx(diameter / 2) for curve in circles)
+    return {
+        curve["id"]: tuple(round(value, 6) for value in curve["center_at"])
+        for curve in circles
+    }

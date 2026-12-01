@@ -319,3 +319,18 @@ class __init__ inspection. Use inspect.getattr_static for constructor
 identity (no descriptor execution) and exact Ruff format; add independent
 name-conflict and explicit parent identity regressions. Rebase onto accepted
 S31 dev 50aa516f before final qualification.
+
+## S33 — Native sketch copy operations (candidate)
+
+Maintainer authorized S33–S37 roadmap on 2026-12-01, change 0056. Preserve
+production Forge 538faa7e rectangular_pattern/circular_pattern/mirror
+semantics where proven. Typed owner-local source references, original-
+inclusive counts, native command binding from actual curves, no copied
+circle expansion. Sketch patterns are lowered after seed entities, in
+operation order; source chains bind the initial observed curves (not a
+promise of dynamic chain growth). Mixed cm/mm cancellation proof run
+46738946687 passed native. Added typed same-dimension division in neutral
+IR. Native all profiles is explicit for patterned sketches. Initial mirror
+supports local X/Y only; circle center is a fixed XY pair. Suppression
+probe separate; S34 owns explicit profile selection. No production or
+historical source changes. Native qualification pending.
