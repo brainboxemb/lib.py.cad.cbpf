@@ -37,13 +37,14 @@ def test_invalid_mirror_plane() -> None:
         Box(10, 20, 30).mirror("XY")
 
 
-
 def test_cross_component_mirror() -> None:
     with collect_roots():
         with Component("First"):
             source = Box(10, 20, 30)
-        with Component("Second"), pytest.raises(ForgeError, match="same component"):
-            source.mirror(Plane.YZ)
+        with Component("Second"):
+            Box(1, 1, 1)
+            with pytest.raises(ForgeError, match="same component"):
+                source.mirror(Plane.YZ)
 
 
 @pytest.mark.parametrize(

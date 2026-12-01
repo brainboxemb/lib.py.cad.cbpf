@@ -17,6 +17,30 @@ STEP = Path(__file__).resolve().parents[2]
     [
         ("single_box", "model.py", 24000, (-30, -20, -5), (30, 20, 5), 1),
         (
+            "mirror_xy",
+            "mirror_xy/model.py",
+            6000,
+            (7, 8, -35),
+            (17, 28, -5),
+            3,
+        ),
+        (
+            "mirror_xz",
+            "mirror_xz/model.py",
+            6000,
+            (7, -28, 5),
+            (17, -8, 35),
+            3,
+        ),
+        (
+            "mirror_move",
+            "mirror_move/model.py",
+            6000,
+            (-12, 8, 5),
+            (-2, 28, 35),
+            4,
+        ),
+        (
             "mirror_shape",
             "mirror_shape/model.py",
             24000 - 160 * math.pi,
@@ -428,6 +452,9 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         "sphere": ["SphereCommand"],
         "moved_sphere": ["SphereCommand"],
         "round_through_hole": ["BoxCommand", "CylinderCommand"],
+        "mirror_xy": ["BoxCommand", "MirrorCommand", "RemoveCommand"],
+        "mirror_xz": ["BoxCommand", "MirrorCommand", "RemoveCommand"],
+        "mirror_move": ["BoxCommand", "MirrorCommand", "RemoveCommand", "MoveCommand"],
         "mirror_shape": [
             "BoxCommand",
             "CylinderCommand",

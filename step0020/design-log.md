@@ -34,3 +34,9 @@ remains pending.
 | S11-L03 | No user constraints, profile chains or associative patterns | Dedicated proof |
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
+
+First candidate run 46660234557: 61 native tests passed, including
+asymmetric hole reflection and downstream no-op hole probe. Static format,
+empty owner in cross-component test and missing concept mapping failed;
+corrected in the next candidate. Additional native owner, XY/XZ and
+move/save/reopen coverage added; qualification pending.

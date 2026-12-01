@@ -283,7 +283,9 @@ class BodyMirrorIR:
         """Validate one shape and an explicit named plane."""
         if not isinstance(self.source, ShapeIR) or not isinstance(self.plane, Plane):
             raise ForgeError(
-                "INVALID_MIRROR", "Expected a shape and named Plane.", "model_definition"
+                "INVALID_MIRROR",
+                "Expected a shape and named Plane.",
+                "model_definition",
             )
 
     def origin_position(self) -> XYZ:
