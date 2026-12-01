@@ -144,18 +144,21 @@ def validate_bindings(
     exported = {f"forge.{name}" for name in package.exports or []}
     auxiliary = set(config.get("auxiliary_types", []))
     decorators = set(config.get("decorators", []))
+    functions = set(config.get("functions", []))
     result_types = set(config.get("result_types", []))
     if (
         constructors & auxiliary
         or decorators & (constructors | auxiliary)
+        or functions & (constructors | auxiliary | decorators | result_types)
         or result_types & (constructors | auxiliary | decorators)
         or not result_types <= set(owners)
-        or constructors | auxiliary | decorators | result_types
+        or constructors | auxiliary | decorators | result_types | functions
         != exported - {"forge.ForgeError"}
     ):
         raise ValueError("Unbound public modeling export")
     expected.update(f"{name}.__init__" for name in constructors)
     expected.update(decorators)
+    expected.update(functions)
     expected.update(config.get("properties", []))
     for name in constructors:
         constructor = package[name.removeprefix("forge.")]
@@ -196,6 +199,10 @@ def validate_bindings(
             symbols[0] != f"forge.{op['name']}" or symbols[0] not in decorators
         ):
             raise ValueError(f"Decorator name mismatch: {op['id']}")
+        elif op["form"] == "function" and (
+            symbols[0] != f"forge.{op['name']}" or symbols[0] not in functions
+        ):
+            raise ValueError(f"Function name mismatch: {op['id']}")
         elif op["form"] == "method" and symbols[0] != f"{owner_path}.{op['name']}":
             raise ValueError(f"Method name mismatch: {op['id']}")
         for symbol in symbols:
@@ -229,6 +236,14 @@ def validate_bindings(
                     )
                     if str(overload.returns) != op["returns"]:
                         raise ValueError(f"Overload return mismatch: {symbol}")
+            if op["form"] == "function":
+                if (
+                    not member.is_function
+                    or str(member.returns) != op["returns"]
+                    or binding.get("value_return") != op["returns"]
+                ):
+                    raise ValueError(f"Function return mismatch: {symbol}")
+                continue
             if "value_return" in binding:
                 annotation = binding["value_return"]
                 if (
