@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from forge.ir.shape import ShapeIR
-from forge.shared.geometry.vector import Vector
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.vector import Vector
 
 
 @dataclass(frozen=True)

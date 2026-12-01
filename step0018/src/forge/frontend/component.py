@@ -16,8 +16,8 @@ from forge.frontend.authoring import (
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
-from forge.shared.geometry.vector import Vector
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.vector import Vector
 
 
 class Component:

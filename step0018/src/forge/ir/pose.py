@@ -24,7 +24,9 @@ class Pose:
             return Pose((a + x, b + y, c + z), self.rotation)
         if action.operation == "rotate":
             return Pose(self.position, _multiply(_rotation(action.xyz), self.rotation))
-        rotation = self.rotation if action.rotation is None else _rotation(action.rotation)
+        rotation = (
+            self.rotation if action.rotation is None else _rotation(action.rotation)
+        )
         return Pose(action.xyz, rotation)
 
     def matrix(self) -> Matrix4:

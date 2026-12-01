@@ -216,7 +216,14 @@ class Forge:
                         for obj in roots.values()
                         if isinstance(
                             obj,
-                            (Shape, Shape2D, Sketch, Component, Occurrence, PlacementIR),
+                            (
+                                Shape,
+                                Shape2D,
+                                Sketch,
+                                Component,
+                                Occurrence,
+                                PlacementIR,
+                            ),
                         )
                     )
                 )
