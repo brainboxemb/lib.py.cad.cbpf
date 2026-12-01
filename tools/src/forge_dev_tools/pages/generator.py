@@ -81,6 +81,7 @@ class SiteGenerator:
                         "| --- | --- | ---: | ---: | ---: |",
                     ]
                 )
+                self._source.candidate_revision(int(owner["pr"]), owner["merge_sha"])
                 for step in sorted(
                     {
                         path.split("/")[0]
@@ -132,6 +133,8 @@ class SiteGenerator:
             "Failed candidate runs remain in GitHub Actions.",
             "",
         ]
+        if steps:
+            lines.extend([f"Latest source step: **{steps[-1]}**", ""])
         if not build:
             lines.extend(["**No qualified build is published for this lane yet.**", ""])
         lines.extend(
@@ -151,6 +154,7 @@ class SiteGenerator:
             None,
         )
         if latest and build:
+            lines[2:2] = [f"Latest published API: **[{latest}](steps/{latest}/)**", ""]
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
                 _modeling_pages(folder, data)
@@ -167,8 +171,13 @@ class SiteGenerator:
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
                 path = f"docs/{name}.md"
-                if path in source_files:
-                    text = self._source.read(head, path)
+                revision = (
+                    self._source.revision("refs/remotes/origin/main")
+                    if name == "plan"
+                    else head
+                )
+                if revision and path in self._source.files(revision):
+                    text = self._source.read(revision, path)
                     _page(folder / "guide" / name / "index.md", name.title(), text)
                     lines.append(f"- [{name.title()}](guide/{name}/)")
         _page(
@@ -208,7 +217,7 @@ class SiteGenerator:
             if gates and all(v == "passed" for v in gates.values())
             else "unavailable"
         )
-        if manifest and manifest.get("source_sha") != head:
+        if manifest and not self._matches_step(step, qualified, head, candidate):
             status = f"{status} (stale)"
         lines.extend(
             [
@@ -218,14 +227,17 @@ class SiteGenerator:
                 "",
             ]
         )
-        source = None if candidate else qualified or (head if not manifest else None)
+        if candidate:
+            source = qualified if qualified == head else None
+        else:
+            source = qualified or (head if not manifest else None)
         files = set(self._source.files(source)) if source else set()
         if candidate:
             if head:
                 lines.extend([f"[Tested source]({self._link(head, step)})", ""])
-        elif not qualified and manifest:
-            lines.append(
-                "Qualified source is unavailable; current source is not substituted."
+        if manifest and not source:
+            lines.extend(
+                ["Tested source is unavailable; current source is not substituted.", ""]
             )
         readme = f"{step}/README.md"
         if source and readme in files:
@@ -233,24 +245,16 @@ class SiteGenerator:
                 [
                     f"[Step design and README]({self._link(source, readme)})",
                     "",
-                    "## Model source",
-                    "",
-                    "Source at qualified revision."
-                    if qualified
-                    else "Current unqualified source.",
-                    "",
                 ]
             )
-            for path in sorted(files):
-                if path.startswith(f"{step}/examples/") and path.endswith("/model.py"):
-                    lines.extend(
-                        [
-                            f"### [{path.removeprefix(step + '/')} ]({self._link(source, path)})",
-                            "",
-                            _code(self._source.read(source, path), "python"),
-                            "",
-                        ]
-                    )
+        design_log = f"{step}/design-log.md"
+        if source and design_log in files:
+            lines.extend([f"[Design log]({self._link(source, design_log)})", ""])
+        lines.extend(
+            self._model_results(
+                step, source, files, build if manifest else None, evidence
+            )
+        )
         counts = [0, 0, 0]
         if build and manifest:
             lines.extend(
@@ -263,50 +267,6 @@ class SiteGenerator:
                 lines.append(
                     f"| {_cell(name)} | {_cell(result['status'] + ' ' + reason)} |"
                 )
-            lines.extend(["", "## Model results", ""])
-            for path in sorted(evidence):
-                if path.startswith(f"{step}/examples/") and path.endswith(
-                    (
-                        "/ir.json",
-                        "/diagnostic.json",
-                        "/exit_status.json",
-                        "/execution.json",
-                        "/verification.json",
-                    )
-                ):
-                    lines.extend(
-                        [
-                            f"### [{path.removeprefix(step + '/')} ]({self._link(build, path)})",
-                            "",
-                            _code(self._source.read(build, path), "json"),
-                            "",
-                        ]
-                    )
-            for path in sorted(evidence):
-                if not path.startswith(f"{step}/examples/"):
-                    continue
-                if path.endswith("/preview.png"):
-                    raw = self._repo.replace(
-                        "https://github.com/", "https://raw.githubusercontent.com/"
-                    ).removesuffix("/blob")
-                    lines.extend(
-                        [
-                            "## Actual backend preview",
-                            "",
-                            f"![Backend preview]({raw}/{build}/{quote(path, safe='/')})",
-                            "",
-                        ]
-                    )
-                elif path.endswith("/session.md"):
-                    name = path.removeprefix(step + "/")
-                    lines.extend(
-                        [
-                            f"## [{name}]({self._link(build, path)})",
-                            "",
-                            _code(self._source.read(build, path), "text"),
-                            "",
-                        ]
-                    )
             lines.extend(["## API documentation", ""])
             data = self._modeling_data(
                 build, step, evidence, head=head, candidate=candidate
@@ -427,6 +387,101 @@ class SiteGenerator:
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         return f"{status} | {totals}"
 
+    def _model_results(
+        self,
+        step: str,
+        source: str | None,
+        files: set[str],
+        build: str | None,
+        evidence: set[str],
+    ) -> list[str]:
+        prefix = f"{step}/examples/"
+        models: dict[str, dict[str, str]] = {}
+        for path in sorted(evidence) if build else []:
+            if path.startswith(prefix):
+                case, separator, artifact = path.removeprefix(prefix).rpartition("/")
+                if separator:
+                    if case.startswith("stub_"):
+                        case = case.removeprefix("stub_")
+                        artifact = f"stub/{artifact}"
+                    models.setdefault(case, {})[artifact] = path
+
+        sources: dict[str, str] = {}
+        for path in sorted(files) if source else []:
+            if path.startswith(prefix) and path.endswith("/model.py"):
+                case = path.removeprefix(prefix).removesuffix("model.py").rstrip("/")
+                case = case or "single_box"
+                sources[case] = path
+                models.setdefault(case, {})
+
+        if not models:
+            return []
+        lines = ["## Model results" if build else "## Model source", ""]
+        if source and not build:
+            lines.extend(["Current unqualified source.", ""])
+        for case in sorted(
+            models,
+            key=lambda name: (
+                "preview.png" not in models[name],
+                name != "single_box",
+                name,
+            ),
+        ):
+            artifacts = models[case]
+            title = case.replace("_", " ").replace("-", " ").capitalize()
+            lines.extend([f"### {_cell(title)}", ""])
+            if build and "preview.png" in artifacts:
+                raw = self._repo.replace(
+                    "https://github.com/", "https://raw.githubusercontent.com/"
+                ).removesuffix("/blob")
+                url = f"{raw}/{build}/{quote(artifacts['preview.png'], safe='/')}"
+                lines.extend(
+                    [f"[![{_cell(title)} — native preview]({url})]({url})", ""]
+                )
+            if build and "verification.json" in artifacts:
+                verification = json.loads(
+                    self._source.read(build, artifacts["verification.json"])
+                )
+                status = _cell(str(verification.get("result", "unavailable")))
+                observed = verification.get("observed", {})
+                summary = f"Geometry verification: **{status}**."
+                if isinstance(observed, list):
+                    summary += f" Bodies: {len(observed)}."
+                if isinstance(observed, dict) and "volume_mm3" in observed:
+                    summary += f" Volume: {_cell(str(observed['volume_mm3']))} mm³."
+                if isinstance(observed, dict) and "body_count" in observed:
+                    summary += f" Bodies: {_cell(str(observed['body_count']))}."
+                lines.extend([summary, ""])
+            elif build:
+                lines.extend(["No native geometry verification available.", ""])
+
+            links = []
+            if source and case in sources:
+                links.append(f"[Model source]({self._link(source, sources[case])})")
+            if build:
+                for artifact, label in (
+                    ("model.sc", "Native model"),
+                    ("verification.json", "Verification"),
+                    ("ir.json", "IR"),
+                    ("execution.json", "Execution"),
+                    ("session.md", "Session log"),
+                    ("session.json", "Session JSON"),
+                    ("diagnostic.json", "Diagnostic"),
+                    ("exit_status.json", "Exit status"),
+                    ("stub/execution.json", "Simulated execution"),
+                ):
+                    if artifact in artifacts:
+                        links.append(
+                            f"[{label}]({self._link(build, artifacts[artifact])})"
+                        )
+            if links:
+                lines.extend([" · ".join(links), ""])
+            if source and case in sources:
+                lines.extend(
+                    [_code(self._source.read(source, sources[case]), "python"), ""]
+                )
+        return lines
+
     def _modeling_data(
         self,
         build: str,
@@ -448,7 +503,9 @@ class SiteGenerator:
         result = manifest.get("result", "unavailable")
         if candidate:
             result = f"Candidate — {result}; not an accepted release"
-        elif revision != head:
+        elif not self._matches_step(
+            step, self._source.revision(revision) if revision else None, head, False
+        ):
             result = f"{result} (stale)"
         data["qualification"] = result
         for op in data["operations"]:
@@ -459,6 +516,18 @@ class SiteGenerator:
                     links[name] = self._link(build, target)
             op["evidence"] = links
         return data
+
+    def _matches_step(
+        self, step: str, qualified: str | None, head: str | None, candidate: bool
+    ) -> bool:
+        if not qualified or not head:
+            return False
+        if qualified == head:
+            return True
+        if candidate:
+            return False
+        original = self._source.tree(qualified, step)
+        return original is not None and original == self._source.tree(head, step)
 
     def _link(self, revision: str, path: str) -> str:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"
