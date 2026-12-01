@@ -27,7 +27,10 @@ class SketchCreateCommand(Command):
 class SketchEntityCommand(Command):
     """Command that creates a known number of native sketch curves."""
 
-    curve_count: int
+    @property
+    def curve_count(self) -> int:
+        """Return the number of expected native curves."""
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)

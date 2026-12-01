@@ -9,7 +9,10 @@ def test_public_api_and_qualified_evidence() -> None:
     assert [item["id"] for item in data["operations"]] == [
         "primitives2d.circle",
         "primitives2d.move",
+        "primitives2d.polygon",
         "primitives2d.rectangle",
+        "primitives2d.segment-names",
+        "primitives2d.vertex-names",
         "primitives3d.box",
         "primitives3d.cylinder",
         "primitives3d.sphere",

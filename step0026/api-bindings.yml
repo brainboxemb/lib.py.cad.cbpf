@@ -1,12 +1,13 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
-method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face]
+method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face]
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face]
 decorators: [forge.component]
 constructors:
   - forge.Component
   - forge.Sketch
   - forge.Circle2D
+  - forge.Polygon2D
   - forge.Rectangle2D
   - forge.Box
   - forge.Cylinder
@@ -217,3 +218,24 @@ operations:
     return_type: forge.Face
     evidence: forge.Face
     evidence_case: face_through
+  primitives2d.polygon:
+    symbols: [forge.Polygon2D.__init__]
+    return_type: forge.Polygon2D
+    evidence: forge.Polygon2D
+    evidence_case: polygon
+  primitives2d.segment-names:
+    symbols: [forge.frontend.primitives2d.contour.Contour2D.segment_names]
+    owner: forge.frontend.primitives2d.contour.Contour2D
+    value_return: "tuple[str, ...]"
+    evidence: forge.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+  primitives2d.vertex-names:
+    symbols: [forge.frontend.primitives2d.contour.Contour2D.vertex_names]
+    owner: forge.frontend.primitives2d.contour.Contour2D
+    value_return: "tuple[str, ...]"
+    evidence: forge.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
