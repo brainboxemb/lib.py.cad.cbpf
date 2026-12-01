@@ -67,7 +67,13 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.shared.diagnostics",
         },
+        "frontend/rotation.py": {
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+        },
         "frontend/component.py": {
+            "forge.frontend.rotation",
+            "forge.shared.geometry",
             "dataclasses",
             "inspect",
             "typing",
@@ -168,6 +174,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.rotation",
             "typing",
             "forge.frontend.authoring",
             "__future__",
