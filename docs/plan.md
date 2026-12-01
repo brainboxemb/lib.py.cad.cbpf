@@ -14,21 +14,14 @@ Review and qualify each concrete step:
 
 | Step | Scope |
 | --- | --- |
-| S29 | Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof |
-| S30 | Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units |
-| S31 (planned) | Function-based root models; signature binding and normal helper functions |
+| S31 (planned) | Approved `num()` rename; function-root binding subject to separate contract review |
 | S32 (planned) | OO model definitions and component parameter scope; shared/local dependencies |
 
+S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved `num()` as the sole public numeric snapshot function, replacing `pv()` without an alias. See [change 0054](changes/0054-num.md). Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.
-
-### CI maintenance (#146, #143)
-
-Prepare each unique runtime once per qualification job; keep per-step
-runtime evidence. Audit integration discovery separately. Restore normal
-newest-step selection for next modeling step.
 
 ### Sketch patterns and extrusion profile selection (#103)
 
@@ -101,13 +94,9 @@ not a replacement for the existing Forge operator API.
 Draft-PR focus has passed live qualification. Verify manual Actions
 dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
-to exploratory evidence requires separate review. #143 tracks integration
-test discovery: the contour fixtures now run in the established integration
-gate, but separate inherited fixture modules require audit. S26–S28
-correction uses explicit ci.yml active_steps to republish all three
-snapshots; remove that temporary list when scheduling the next step so
-the usual newest-step qualification resumes.
+to exploratory evidence requires separate review. Integration test discovery
+(#143) and normal newest-step selection have been restored on dev.
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S28 are accepted on dev; S26–S28 corrected in PR #141 with all candidate gates green. Permanent dev qualification 46710489057 passed. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S30 are accepted on dev. Permanent S30 qualification 46730930607 passed. Stable source promotion remains separate.

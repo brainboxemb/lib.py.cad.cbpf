@@ -320,3 +320,28 @@ PR #147 now records S29/S30 foundations, planned S31/S32 model forms,
 source parser/preprocessor ownership and qualification criteria. Detailed
 contracts remain subject to review; no source implementation or stable
 promotion in this documentation revision.
+
+## 2026-12-01 — Parameter foundation and CI maintenance on dev
+
+- #148 / #146: reuse one prepared SolidCraft image per qualification job;
+  verify each step's expected version and retain separate runtime evidence.
+- #150 / #143: integration directory discovery restored, excluding the
+  separate documentation gate; all ten affected snapshots passed focused
+  regression (431 integration tests). No historical source changes.
+- #149 / S29: accepted on dev at b92c30ac; candidate 46722134537 passed
+  48 static, 352 unit, 50 integration, 106 native and one docs test.
+  Permanent dev qualification/publication 46722627466 succeeded. Native
+  named/dependent parameter edits and save/reopen verified on centered
+  primitives. No stable main promotion in this documentation update.
+- S30 draft #151 is based on accepted S29; native plate edit passes, while
+  independent radius edits reveal contour drift. Retain the failing tests
+  and investigate native sketch constraints. No S30 acceptance yet.
+
+## 2026-12-01 — S30 acceptance and numeric snapshot naming
+
+S30 PR #151 passed final qualification 46729393522 (48 static, 384 unit,
+50 integration, 125 native, 1 docs; 608 total), merged dev 047f54d8.
+Permanent dev qualification 46730930607 passed. Maintainer explicitly
+selected `num()` instead of `pv()` for the next snapshot; no compatibility
+alias in DEV, no retroactive changes to S29/S30 or production Forge.
+Function-root design #153 still requires review of exact root selection.
