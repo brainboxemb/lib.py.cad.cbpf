@@ -121,9 +121,7 @@ class Component:
     def rotate(self, axis: Axis, angle: float) -> Component: ...
 
     @overload
-    def rotate(
-        self, *, x: float = 0, y: float = 0, z: float = 0
-    ) -> Component: ...
+    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Component: ...
 
     def rotate(
         self,
@@ -202,9 +200,7 @@ class Occurrence:
     def rotate(self, axis: Axis, angle: float) -> Occurrence: ...
 
     @overload
-    def rotate(
-        self, *, x: float = 0, y: float = 0, z: float = 0
-    ) -> Occurrence: ...
+    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Occurrence: ...
 
     def rotate(
         self,
