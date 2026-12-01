@@ -336,3 +336,67 @@ def test_nested_logging_stays_with_own_model(tmp_path: Path) -> None:
         if "/logs/" in path:
             assert f"/{build}/{path}" in text
     assert "No native geometry verification available." in text
+
+
+def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
+    def operation(identifier, category, name, syntax):
+        return {
+            "id": identifier,
+            "name": name,
+            "categories": [{"id": category, "title": category.title()}],
+            "description": "Operation.",
+            "syntax": syntax,
+            "parameters": [],
+            "returns": "Shape",
+            "return_description": "Result.",
+            "examples": [{"name": "Example", "code": syntax}],
+            "support": {"Frontend": "available"},
+            "evidence": {},
+        }
+
+    data = {
+        "step": "step0019",
+        "operations": [
+            operation(
+                "primitives2d.circle", "primitives2d", "Circle2D", "Circle2D(d=8)"
+            ),
+            operation(
+                "primitives2d.move", "primitives2d", "move", "entity.move(x=0, y=0)"
+            ),
+            operation(
+                "transformations.move",
+                "transformations",
+                "move",
+                "shape.move(x=0, y=0, z=0)",
+            ),
+        ],
+    }
+    data["operations"][1]["implementation"] = [
+        {"symbol": "forge.frontend.primitives2d.shape.Shape2D.move"}
+    ]
+    data["operations"][2]["implementation"] = [
+        {"symbol": "forge.frontend.primitives3d.shape.Shape.move"}
+    ]
+    _modeling_pages(tmp_path, data)
+    api = tmp_path / "api"
+    primitives = (api / "primitives2d/_index.md").read_text()
+    transforms = (api / "transformations/_index.md").read_text()
+    assert "Circle2D" in primitives
+    assert "entity.move(" not in primitives
+    assert "### move (2D) {#primitives2d-move}" in transforms
+    assert "### move (3D) {#transformations-move}" in transforms
+    assert "entity.move(x=0, y=0)" in transforms
+    assert "shape.move(x=0, y=0, z=0)" in transforms
+    assert "primitives2d-move" in primitives
+    assert data["operations"][1]["categories"][0]["id"] == "primitives2d"
+
+    shape = (api / "shape/_index.md").read_text()
+    planar = (api / "shape2d/_index.md").read_text()
+    assert "../transformations/#transformations-move" in shape
+    assert "../transformations/#primitives2d-move" in planar
+    assert "entity.move" not in shape
+    assert "shape.move" not in planar
+    assert "mirror" not in shape
+    index = (api / "_index.md").read_text()
+    assert "[Shape](shape/)" in index
+    assert "[Shape2D](shape2d/)" in index
