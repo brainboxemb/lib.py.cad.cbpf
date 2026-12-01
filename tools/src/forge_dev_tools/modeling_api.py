@@ -229,6 +229,16 @@ def validate_bindings(
                     )
                     if str(overload.returns) != op["returns"]:
                         raise ValueError(f"Overload return mismatch: {symbol}")
+            if "value_return" in binding:
+                annotation = binding["value_return"]
+                if (
+                    op["form"] != "method"
+                    or annotation != "tuple[str, ...]"
+                    or str(member.returns) != annotation
+                    or op["returns"] != annotation
+                ):
+                    raise ValueError(f"Value return contract mismatch: {symbol}")
+                continue
             return_path = binding.get("return_type", shape_path)
             if return_path not in owners and return_path not in constructors:
                 raise ValueError(f"Undeclared return type: {return_path}")
