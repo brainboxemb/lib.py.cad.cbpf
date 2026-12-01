@@ -392,6 +392,130 @@ def test_native_occurrence_placement():
     )
 
 
+def test_native_nested_components():
+    evidence = Path(os.environ["FORGE_EVIDENCE"])
+    runtime = json.loads((evidence / "runtime.json").read_text())
+    output = evidence / "examples/nested_components"
+    output.mkdir(parents=True, exist_ok=True)
+    command = (
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
+    )
+    forge = Forge()
+    forge.configure_logging(output / "logs")
+    ir = forge.load_model(STEP / "examples/nested_components/model.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    try:
+        with forge:
+            result = forge.execute(ir)
+            tree = _tree(backend)
+            bodies = sorted(forge.measure(), key=lambda body: body.minimum)
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "components.json").write_text(json.dumps(tree, indent=2))
+    definitions = {part.name: part for part in result.created_components}
+    assert set(definitions) == {"Frame", "Bracket"}
+    frame, bracket = definitions["Frame"], definitions["Bracket"]
+    assert frame.parent == 0
+    assert bracket.parent == frame.component
+    assert frame.occurrence_name == "First"
+    assert bracket.occurrence_name == "Left"
+    assert len(frame.bodies) == len(bracket.bodies) == 1
+    right, second = result.created_occurrences
+    assert right.name == "Right"
+    assert right.source == bracket.occurrence
+    assert right.component == bracket.component
+    assert right.parent == frame.component
+    assert second.name == "Second"
+    assert second.source == frame.occurrence
+    assert second.component == frame.component
+    nodes = {node["id"]: node for node in tree["components"]}
+    assert tree["active"] == 0
+    assert set(nodes) == {0, frame.component, bracket.component}
+    assert nodes[frame.component]["bodies"] == list(frame.bodies)
+    assert nodes[bracket.component]["bodies"] == list(bracket.bodies)
+    assert nodes[bracket.component]["parent"] == frame.component
+    root_children = nodes[0]["children"]
+    assert {obj["id"] for obj in root_children} == {
+        frame.occurrence,
+        second.occurrence,
+    }
+    child_placements = nodes[frame.component]["children"]
+    assert {obj["id"] for obj in child_placements} == {
+        bracket.occurrence,
+        right.occurrence,
+    }
+    local = {obj["id"]: obj["transform"][3] for obj in child_placements}
+    assert local[bracket.occurrence] == pytest.approx([-25, 0, 5, 1])
+    assert local[right.occurrence] == pytest.approx([25, 0, 5, 1])
+    assert len(bodies) == 6
+    expected = [
+        ((-140, -20, -2), (-60, 20, 2), 12800),
+        ((-135, -5, 2), (-115, 5, 8), 1200),
+        ((-85, -5, 2), (-65, 5, 8), 1200),
+        ((80, -40, -2), (120, 40, 2), 12800),
+        ((95, -35, 2), (105, -15, 8), 1200),
+        ((95, 15, 2), (105, 35, 8), 1200),
+    ]
+    for body, (minimum, maximum, volume) in zip(bodies, expected):
+        assert body.closed
+        assert body.minimum == pytest.approx(minimum)
+        assert body.maximum == pytest.approx(maximum)
+        assert body.volume_mm3 == pytest.approx(volume)
+    commands = [cmd.to_dict()["command"] for cmd in backend.last_commands]
+    assert commands.count("component.create") == 2
+    assert commands.count("solid.box") == 2
+    assert commands.count("occurrence.copy") == 2
+    assert commands.count("occurrence.move") == 5
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        reopened._require_session().call(
+            "execute",
+            {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
+        )
+        after = _tree(reopened)
+        after_bodies = sorted(fresh.measure(), key=lambda body: body.minimum)
+    after_nodes = {node["id"]: node for node in after["components"]}
+    assert after_nodes[frame.component] == nodes[frame.component]
+    assert after_nodes[bracket.component] == nodes[bracket.component]
+    assert after_bodies == bodies
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+                "definition_body_count": 2,
+                "authored_occurrence_count": 4,
+                "world_body_count": 6,
+            },
+            indent=2,
+        )
+    )
+
+
 def _tree(backend):
     return backend._payload(
         backend._require_session().call(
