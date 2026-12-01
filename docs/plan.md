@@ -5,25 +5,21 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0015 — Component context (#84)
+### Step0016 — Component decorator (#90)
 
-S1–S14 full read-only regression passed at dev 2910ab29 (run 46630068173); build request workflow deployed to main and synchronized to dev (#82/#83). S15 design proposed in [change 0037](changes/0037-component-context.md); await explicit public-contract approval before implementation. Native SolidCraft/MitCAD schema review recorded; first native probe belongs to S15 candidate. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
+S15 integrated in PR #88 at dev 13d99398; final ready-for-review run 46635880233 passed every required gate. Permanent dev qualification 46636144138 was requested by the merge; confirm publication before S15 closeout. S16 proposal: [change 0039](changes/0039-component-decorator.md), pending explicit public-contract approval. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0015 | Component context (`with Component("Bracket")`) — proposed |
-| 0016 | Component decorator (same context/IR) |
+| 0016 | Component decorator (same context/IR) — proposed (#90) |
 | 0017 | Component copy |
 | 0018 | Component placement |
 | 0019 | Component locking |
 | 0020 | Nested components |
 
-The ordering after the decorator is provisional. Before S15, inspect
-native SolidCraft component/occurrence ownership, placement, copy and
-locking; compare MitCAD and production Forge without adding speculative
-implementation. See [next modeling use cases](design/modeling-next-use-cases.md).
+The ordering after the decorator is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for copy, placement and locking reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 Constraints, patterns/mirror, History folders, explicit composite bounds
 anchors and topology queries remain separate reviews.
 
@@ -57,4 +53,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S15 component context -> S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S14 are qualified and merged to dev; stable CAD source promotion remains separate.
+S16 decorator -> S17 copy, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S15 are candidate-qualified and merged to dev; stable CAD source promotion remains separate.
