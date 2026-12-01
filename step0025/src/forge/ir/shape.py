@@ -294,12 +294,16 @@ class BooleanIR:
             )
 
         right = self.right.geometry
-        if isinstance(right, ExtrudeIR) and right.through_all and (
-            self.operation != "cut"
-            or not isinstance(right.source, SketchIR)
-            or not isinstance(right.source.plane, Face)
-            or right.source.plane.owner is not self.left
-            or self.right.position != (0, 0, 0)
+        if (
+            isinstance(right, ExtrudeIR)
+            and right.through_all
+            and (
+                self.operation != "cut"
+                or not isinstance(right.source, SketchIR)
+                or not isinstance(right.source.plane, Face)
+                or right.source.plane.owner is not self.left
+                or self.right.position != (0, 0, 0)
+            )
         ):
             raise ForgeError(
                 "INVALID_EXTRUDE",

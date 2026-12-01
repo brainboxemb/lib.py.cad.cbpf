@@ -44,6 +44,8 @@ class Sketch:
         """Start the single authoring scope."""
         if self._used or _ACTIVE.get() is not None:
             raise _scope_error("Nested or reused Sketch context.")
+        if isinstance(self._plane, (Reference, Face)):
+            require_owned(self._plane.owner)
         self._used = True
         self._token = _ACTIVE.set(self)
         return self

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Circle2D, Faces, Rectangle2D, Sketch
+from forge import Box, Circle2D, Component, Faces, Rectangle2D, Sketch
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
@@ -25,6 +25,7 @@ STEP = Path(__file__).resolve().parents[2]
         ("datum_cut", 24000 - 80 * math.pi),
         ("upstream_edit", 24000 - 160 * math.pi),
         ("side", 24000 - 960 * math.pi),
+        ("moved_component", 24000 - 160 * math.pi),
     ],
 )
 def test_native_supported_sketch(case, volume):
@@ -53,6 +54,14 @@ def test_native_supported_sketch(case, volume):
     forge.configure_backend(backend)
     if case == "face_through":
         ir = forge.load_model(STEP / "examples/face_through/model.py")
+    elif case == "moved_component":
+        with Component("Part") as part:
+            Box(60, 40, 10, name="Neighbor").move(x=20, y=5, z=-10)
+            plate = Box(60, 40, 10, name="Plate").move(x=20, y=5, z=3)
+            with Sketch("Hole", plane=plate.face(Faces.TOP)) as sketch:
+                Circle2D(d=8).move(x=10, y=5)
+            model = plate - sketch.extrude(through_all=True)
+        ir = ModelIR((part.to_ir(),))
     else:
         plate = Box(60, 40, 10, name="Plate")
         if case == "upstream_edit":
@@ -82,22 +91,29 @@ def test_native_supported_sketch(case, volume):
         history = _query(backend, "document.inspect", {"timeline": "summary"})
         forge.save(design)
         forge.screenshot(output / "preview.png")
-    assert len(bodies) == 1
-    assert bodies[0].closed
-    assert bodies[0].volume_mm3 == pytest.approx(volume, abs=1e-5)
+    ordered = sorted(bodies, key=lambda body: body.volume_mm3)
+    assert len(ordered) == (2 if case == "moved_component" else 1)
+    assert all(body.closed for body in ordered)
+    assert ordered[0].volume_mm3 == pytest.approx(volume, abs=1e-5)
+    if case == "moved_component":
+        assert ordered[1].volume_mm3 == pytest.approx(24000)
+        assert ordered[0].minimum == pytest.approx((-10, -15, -2))
+        assert ordered[0].maximum == pytest.approx((50, 25, 8))
+        assert inspected["plane"]["origin"][2] == pytest.approx(8)
+        (part_result,) = result.created_components
+        assert set(part_result.bodies) == set(result.created_bodies)
     assert len(inspected["curves"]) == 1
     assert len(inspected["profiles"]) == 1
     commands = [c.to_dict() for c in backend.last_commands]
     if case != "datum_cut":
-        extrude = commands[-1]["params"]
-        assert commands[-1]["command"] == "solid.extrude"
-        assert extrude["targets"] == list(result.created_bodies)
+        extrude = [c["params"] for c in commands if c["command"] == "solid.extrude"][-1]
+        assert extrude["targets"] == [result.created_bodies[-1]]
         assert extrude["operation"] == ("join" if case == "face_join" else "cut")
-        if case in {"face_through", "upstream_edit", "side"}:
+        if case in {"face_through", "upstream_edit", "side", "moved_component"}:
             assert extrude["through_all"] is True
             assert "distance" not in extrude
         assert sum(c["command"] == "solid.box" for c in commands) == (
-            0 if case == "upstream_edit" else 1
+            0 if case == "upstream_edit" else 2 if case == "moved_component" else 1
         )
         assert not any(c["command"] == "solid.combine" for c in commands)
     fresh = Forge()
@@ -120,7 +136,9 @@ def test_native_supported_sketch(case, volume):
             assert attached["plane"]["origin"][2] == pytest.approx(15)
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
     (output / "execution.json").write_text(
-        json.dumps({**asdict(result), "status": "passed", "commands": commands}, indent=2)
+        json.dumps(
+            {**asdict(result), "status": "passed", "commands": commands}, indent=2
+        )
     )
     (output / "verification.json").write_text(
         json.dumps(

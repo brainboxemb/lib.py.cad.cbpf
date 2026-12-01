@@ -502,9 +502,12 @@ class SolidCraftBackend(Backend):
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
         bodies: tuple[str, ...] = ()
         features: tuple[int, ...] = ()
+        sketches: tuple[int, ...] = ()
         face = None
         if isinstance(sketch.plane, Face):
-            bodies, _, features = self._execute_solids(ModelIR((sketch.plane.owner,)))
+            bodies, sketches, features = self._execute_solids(
+                ModelIR((sketch.plane.owner,))
+            )
             if len(bodies) != 1:
                 raise self._invalid("Expected one native support body.")
             face = self._resolve_face(sketch.plane, bodies[0])
@@ -514,7 +517,7 @@ class SolidCraftBackend(Backend):
             "solidcraft",
             bodies,
             self._connector.simulated,
-            (identity,),
+            (*sketches, identity),
             features,
         )
 
