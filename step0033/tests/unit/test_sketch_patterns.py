@@ -113,9 +113,7 @@ def test_grid_binding_uses_observed_positions_not_return_order():
     assert mapping[1, 1] == "c00"
 
 
-@pytest.mark.parametrize(
-    "indices", [[(1, 1)], [(0, 0), (0, 0)], [(3, 0)], [(-1, 0)]]
-)
+@pytest.mark.parametrize("indices", [[(1, 1)], [(0, 0), (0, 0)], [(3, 0)], [(-1, 0)]])
 def test_invalid_suppression(indices):
     with pytest.raises(ForgeError):
         with Sketch() as sketch:

@@ -312,7 +312,9 @@ class SketchIR:
 
         if not isinstance(self.patterns, tuple):
             raise ForgeError(
-                "INVALID_SKETCH_PATTERN", "Expected immutable operations.", "model_definition"
+                "INVALID_SKETCH_PATTERN",
+                "Expected immutable operations.",
+                "model_definition",
             )
         for index, pattern in enumerate(self.patterns):
             if not isinstance(

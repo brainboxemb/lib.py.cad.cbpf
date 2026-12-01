@@ -172,7 +172,7 @@ class Sketch:
         source: Shape2D | SketchPattern,
         *,
         count: Scalar,
-        center: tuple[float, float] = (0, 0),
+        center: tuple[float, float] | None = None,
         angle: Scalar = 360,
         alignment: str = "right",
         reversed: bool = False,
@@ -181,7 +181,7 @@ class Sketch:
         operation = CircularPatternIR(
             self._pattern_source(source),
             dimension_value(count),
-            center,
+            (0, 0) if center is None else center,
             dimension_value(angle),
             alignment,
             reversed,

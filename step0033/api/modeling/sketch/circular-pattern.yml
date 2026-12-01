@@ -24,7 +24,7 @@ usage:
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
   - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
-  - {name: center, type: "tuple[float, float]", kind: keyword-only, default: [0, 0], description: Fixed local center.}
+  - {name: center, type: "tuple[float, float] | None", kind: keyword-only, default: null, description: Fixed local center; omitted means origin.}
   - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Signed angular extent in degrees.}
   - {name: alignment, type: "str", kind: keyword-only, default: right, description: Source alignment.}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}

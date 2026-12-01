@@ -346,3 +346,10 @@ expansion/reduction while IDs survive, save/reopen, and native re-enable.
 Removed/recreated IDs lose flags. Suppressing seed makes newly generated
 copies construction too, so reject it. Add bounded single-circle grid
 suppression via observed grid mapping; no hidden repair or static lists.
+
+Run 46743618807 passed 423 unit, 51 integration and all 133 native tests,
+including mirror construction identity verification and rectangular circle
+suppression edit/reopen/re-enable. Type checks and lint passed. Overall
+qualification failed three formatting diffs and a tuple default YAML/source
+contract mismatch. Circular center=None now explicitly means local origin;
+this avoids a tuple/list metadata mismatch without changing geometry.

@@ -38,9 +38,7 @@ class GridBinding:
         ):
             raise _invalid("Expected one native circle per grid position.")
         ax, ay = _normalized(self.direction)
-        bx, by = (
-            (-ay, ax) if self.direction2 is None else _normalized(self.direction2)
-        )
+        bx, by = (-ay, ax) if self.direction2 is None else _normalized(self.direction2)
         det = ax * by - ay * bx
         if abs(det) < 1e-12:
             raise _invalid("Grid directions are not independent.")
@@ -62,8 +60,7 @@ class GridBinding:
         low_i = min(index[0] for index in signed)
         low_j = min(index[1] for index in signed)
         indexed = {
-            (i - low_i, j - low_j): identity
-            for (i, j), identity in signed.items()
+            (i - low_i, j - low_j): identity for (i, j), identity in signed.items()
         }
         if set(indexed) != {
             (i, j) for i in range(self.shape[0]) for j in range(self.shape[1])
