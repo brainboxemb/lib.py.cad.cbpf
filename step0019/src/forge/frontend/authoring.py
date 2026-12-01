@@ -63,9 +63,7 @@ def require_owned(*objects: object) -> None:
 def require_copy_source(source: object) -> None:
     """Allow copies only of an earlier root in the active design scope."""
     scope = _SCOPE.get()
-    if scope is not None and (
-        scope.roots.get(id(source)) is not source
-    ):
+    if scope is not None and (scope.roots.get(id(source)) is not source):
         raise ForgeError(
             "INVALID_OCCURRENCE_SOURCE",
             "Copy a completed component or occurrence in the active owner.",

@@ -69,18 +69,14 @@ def test_reserved_constructor_name():
                 Box(1, 2, 3)
 
 
-@pytest.mark.parametrize(
-    "tail", ["child.move(x=5)", "child.copy()", "model = child"]
-)
+@pytest.mark.parametrize("tail", ["child.move(x=5)", "child.copy()", "model = child"])
 def test_escaped_child(tmp_path: Path, tail: str):
     path = tmp_path / "model.py"
     path.write_text(
         "from forge import Box, Component\n"
         "with Component('Frame'):\n"
         "    with Component('Child') as child:\n"
-        "        Box(1, 2, 3)\n"
-        + tail
-        + "\n"
+        "        Box(1, 2, 3)\n" + tail + "\n"
     )
     with pytest.raises(ForgeError):
         Forge().load_model(path)
