@@ -1,0 +1,92 @@
+# Step0032 — OO model authoring and component parameters
+
+Approved changes 0053/0054: function-root binding and numeric snapshot naming. Candidate based on accepted S30; see design-log.md
+for qualification evidence and limitations. Simple model scripts now retain
+native editable scalar dependencies in planar geometry, contour radii,
+extrusions and solid/planar transformations.
+
+```python
+from forge import Circle2D, Rectangle2D, Sketch
+
+width_cm = 6
+depth_mm = 40
+height_mm = 10
+hole_mm = 8
+offset_mm = -10
+
+with Sketch("Plate") as sketch:
+    Rectangle2D(width_cm, depth_mm)
+    Circle2D(d=hole_mm).move(x=offset_mm)
+
+sketch.extrude(height_mm)
+```
+
+Declared units are retained in the native parameter table. Numeric
+declarations use their authored unit; arithmetic and num() use canonical
+millimeters/degrees. CADMath provides min/max/sqrt/abs/round/floor/atan
+with typed neutral functions; see the executable parameter_math example.
+Native radius edits hold theoretical sharp corners without freezing
+symbolic coordinates, preserving observed curve identity.
+
+Symbolic extrusion interval bounds, symbolic anchors and origin-dependent
+placement/rotation after an earlier symbolic move, general parametric
+planar Boolean containment, standalone face sketches remain deferred. Automatic local component
+publication remains deferred; explicit shared/local names are supported. CADMath sqrt/round/floor currently
+require unitless inputs; atan returns degrees. No new backend protocol.
+Final acceptance requires all current-head qualification gates.
+
+`num()` replaces `pv()` without an alias in this snapshot. Ordinary
+arithmetic, half(), midpoint() and cadmath remain symbolic. Use num() only
+when a concrete Python number is intended. It does not mutate its input.
+A public assignment such as `snapshot_mm = num(width_mm)` can declare a
+new independent parameter. Use `_snapshot` or an uppercase constant for
+an ordinary Python local instead.
+
+## Function-based models
+
+```python
+from forge import Box
+
+
+def plate(width_mm=60, depth_mm=40, height_mm=10):
+    return Box(width_mm, depth_mm, height_mm)
+
+
+model = plate(width_mm=80)
+```
+
+Only an explicit module-level `model = local_function(...)` selects a plain
+local function root. The loader binds the original Python signature once,
+including defaults and overrides. Public numeric arguments are editable;
+ordinary helper calls and local assignments remain Python. Existing symbolic
+Parameter inputs retain identity. Bare calls, decorated/imported functions
+and class factories retain prior behavior. Variadic roots are rejected.
+
+
+## Component models
+
+```python
+from forge import Box, component
+
+
+@component
+class Plate:
+    width_mm = 60
+    depth_mm = 40
+    height_mm = 10
+
+    def build(self):
+        return Box(self.width_mm, self.depth_mm, self.height_mm)
+
+
+model = Plate(width_mm=80)
+```
+
+The existing normal constructor form remains supported. An explicitly
+selected local @component root exposes reachable public numeric inputs.
+Ordinary component calls keep their numeric defaults fixed; parent symbolic
+inputs retain their identity. Publish a distinct child-local value using
+an explicit named Parameter, e.g. Parameter("left__depth_mm", 40).
+A linked copy shares its source definition and parameters. Distinct names
+must be globally unique in the document. Automatic include=/alias/wildcard
+publication and body-only class roots remain separate review items.

@@ -1,0 +1,82 @@
+id: primitives3d.cylinder
+name: Cylinder
+form: constructor
+summary: Create an oriented cylindrical solid with a selectable origin.
+description: |
+  Create a cylinder centered on its local XYZ origin. The height is along
+  its axis, not necessarily Z. Axis.X, Axis.Y and Axis.Z select principal
+  directions; Vector(x, y, z) selects an arbitrary direction.
+
+  A Vector contains Cartesian components, not angles. Its magnitude does
+  not affect the cylinder height; a zero vector is not a valid axis.
+  Uppercase string tokens X, Y and Z retain production Forge compatibility.
+  Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred.
+  In S29, dimensions may be literal or symbolic. Symbolic dimensions are
+  supported with the default center anchor; symbolic bounds-based placement
+  is deferred.
+usage:
+  - description: Create a 10 mm diameter, 20 mm high cylinder along Z.
+    code: |
+      from forge import Cylinder
+
+      model = Cylinder(d=10, h=20)
+  - description: Create a diagonal cylinder in the XY plane.
+    code: |
+      from forge import Cylinder, Vector
+
+      model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
+parameters:
+  - name: d
+    type: Scalar
+    kind: keyword-only
+    unit: mm
+    description: Diameter, finite and positive.
+  - name: h
+    type: Scalar
+    kind: keyword-only
+    unit: mm
+    description: Height along the axis, finite and positive.
+  - name: axis
+    type: Axis | Vector | str
+    kind: keyword-only
+    default: Axis.Z
+    default_kind: symbol
+    description: Principal axis or nonzero Cartesian direction.
+  - name: anchor
+    type: Anchor | str
+    kind: keyword-only
+    default: Anchor.CENTER
+    default_kind: symbol
+    description: Bounds datum after applying the axis direction.
+  - name: name
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Optional authored body name.
+returns: Shape
+return_description: A new solid shape without backend execution.
+examples:
+  - name: Cylinder Z
+    file: examples/cylinder_z/model.py
+    expected_file: examples/cylinder_z/expected-ir.yml
+  - name: Cylinder X
+    file: examples/cylinder_x/model.py
+    expected_file: examples/cylinder_x/expected-ir.yml
+  - name: Cylinder Y
+    file: examples/cylinder_y/model.py
+    expected_file: examples/cylinder_y/expected-ir.yml
+  - name: Diagonal cylinder
+    file: examples/cylinder_diagonal/model.py
+    expected_file: examples/cylinder_diagonal/expected-ir.yml
+  - name: Scaled vector
+    file: examples/cylinder_scaled/model.py
+    expected_file: examples/cylinder_scaled/expected-ir.yml
+  - name: Arbitrary direction
+    file: examples/cylinder_arbitrary/model.py
+    expected_file: examples/cylinder_arbitrary/expected-ir.yml
+  - name: Negative direction
+    file: examples/cylinder_negative/model.py
+    expected_file: examples/cylinder_negative/expected-ir.yml
+  - name: Horizontal cylinder resting on Z zero
+    file: examples/anchored_cylinder/model.py
+    expected_file: examples/anchored_cylinder/expected-ir.yml
