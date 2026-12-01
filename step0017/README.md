@@ -1,16 +1,16 @@
-# Step0016 — Component decorator
+# Step0017 — Linked component copy
 
 ~~~python
-from forge import Box, component
+from forge import Box, Component
 
-@component
-class Plate:
-    def build(self):
-        return Box(60, 40, 10)
+with Component("Plate") as plate:
+    Box(60, 40, 10)
 
-Plate()
+second = plate.copy()
+third = second.copy()
 ~~~
 
-Calling the factory creates a fresh component; declaring it does not.
-See [change 0039](../docs/changes/0039-component-decorator.md).
-Install independently with `python -m pip install ./step0016`.
+One definition, three occurrences. Copy inherits the source occurrence's
+pose; no independent geometry is created. All poses are identity in S17.
+See [change 0040](../docs/changes/0040-linked-component-copy.md).
+Rotation and translation follow in S18; mirror is a separate review.
