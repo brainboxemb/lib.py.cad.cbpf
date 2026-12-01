@@ -99,5 +99,8 @@ can be a source for another operation in the same sketch. Native all-profile
 extrusion follows the pattern; chaining binds the initial source curves and
 new source instances are not implicitly added to a later copy operation.
 Counts and pitch/angle remain editable. Like-dimension division can produce
-unitless counts. Individual suppression requires a separate native proof;
-no static selection fallback is exposed here. Profile selection is S34.
+unitless counts. Generated rectangular circle instances can be suppressed with suppress=[(i,j), ...].
+Indices increase along authored local directions at the initial count. Seed
+suppression is rejected because native new copies inherit seed construction.
+Deleted and recreated instances lose suppression; surviving IDs retain it.
+Circular suppression and chaining suppressed grids remain deferred. Profile selection is S34.

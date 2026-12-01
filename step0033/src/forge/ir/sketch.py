@@ -310,12 +310,18 @@ class SketchIR:
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
             )
 
+        if not isinstance(self.patterns, tuple):
+            raise ForgeError(
+                "INVALID_SKETCH_PATTERN", "Expected immutable operations.", "model_definition"
+            )
         for index, pattern in enumerate(self.patterns):
             if not isinstance(
                 pattern, (RectangularPatternIR, CircularPatternIR, SketchMirrorIR)
             ):
                 raise ForgeError(
-                    "INVALID_SKETCH_PATTERN", "Expected typed pattern.", "model_definition"
+                    "INVALID_SKETCH_PATTERN",
+                    "Expected typed pattern.",
+                    "model_definition",
                 )
             limit = index if pattern.source.pattern else len(self.entities)
             if pattern.source.index >= limit:
@@ -324,6 +330,23 @@ class SketchIR:
                     "Pattern source must precede operation.",
                     "model_definition",
                 )
+            if isinstance(pattern, RectangularPatternIR) and pattern.suppress:
+                if pattern.source.pattern or not isinstance(
+                    self.entities[pattern.source.index], Circle2DIR
+                ):
+                    raise ForgeError(
+                        "INVALID_SKETCH_PATTERN",
+                        "Suppression currently requires one circle seed.",
+                        "model_definition",
+                    )
+            if pattern.source.pattern:
+                source = self.patterns[pattern.source.index]
+                if isinstance(source, RectangularPatternIR) and source.suppress:
+                    raise ForgeError(
+                        "INVALID_SKETCH_PATTERN",
+                        "Copying a suppressed grid is not yet supported.",
+                        "model_definition",
+                    )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize independently of any solid or extrusion."""

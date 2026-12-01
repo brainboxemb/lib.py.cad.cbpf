@@ -334,3 +334,15 @@ IR. Native all profiles is explicit for patterned sketches. Initial mirror
 supports local X/Y only; circle center is a fixed XY pair. Suppression
 probe separate; S34 owns explicit profile selection. No production or
 historical source changes. Native qualification pending.
+
+First S33 qualification 46742435318: 418 unit, 51 integration, 131 native
+passed; mirror failed the old frame curve-count assertion (native mirror
+adds construction geometry), static docs export registration and five
+Ruff formatting diffs failed. Rectangular model actually grew from width
+700 to 850 mm and 63 to 77 holes; circular count edit also passed.
+Suppression probes 46740999139 and 46742522934, artifacts 15539050756 and
+15537164110: generated circle construction flags survive pitch, count
+expansion/reduction while IDs survive, save/reopen, and native re-enable.
+Removed/recreated IDs lose flags. Suppressing seed makes newly generated
+copies construction too, so reject it. Add bounded single-circle grid
+suppression via observed grid mapping; no hidden repair or static lists.

@@ -113,3 +113,65 @@ def _centers(backend, sketch, count, diameter):
         curve["id"]: tuple(round(value, 6) for value in curve["center_at"])
         for curve in circles
     }
+
+
+def test_native_rectangular_suppression():
+    output, command = _runtime("sketch_pattern_suppression")
+    script = output / "model.py"
+    source = STEP / "examples/sketch_pattern_rectangular/model.py"
+    script.write_text(
+        source.read_text().replace(
+            'alignment2="center",',
+            'alignment2="center", suppress=[(2, 1), (6, 5)],',
+        )
+    )
+    forge = Forge()
+    model = forge.load_model(script)
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(model)
+        (sketch,) = result.created_sketches
+        (body,) = forge.measure()
+        _verify(body, 700 * 540 * 15, 61, 20, 15)
+        first = _suppressed(backend, sketch)
+        assert sorted(first.values()) == [(-152, -152), (152, 152)]
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        assert _suppressed(reopened, sketch) == first
+        for width, count in (("85 cm", 75), ("60 cm", 47)):
+            changed = _query(
+                reopened, "parameters.change", {"name": "width_cm", "expression": width}
+            )
+            assert changed["errors"] == []
+            (body,) = fresh.measure()
+            _verify(body, float(width.split()[0]) * 10 * 540 * 15, count, 20, 15)
+            assert _suppressed(reopened, sketch) == first
+        _query(reopened, "sketch.edit", {"sketch": sketch})
+        _query(
+            reopened,
+            "sketch.construction",
+            {"curves": list(first), "value": False},
+        )
+        _query(reopened, "sketch.finish", {})
+        (body,) = fresh.measure()
+        _verify(body, 600 * 540 * 15, 49, 20, 15)
+        assert not _suppressed(reopened, sketch)
+        fresh.save(output / "reenabled.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+
+
+def _suppressed(backend, sketch):
+    observed = _query(backend, "sketch.inspect", {"sketch": sketch})
+    return {
+        curve["id"]: tuple(round(value, 6) for value in curve["center_at"])
+        for curve in observed["curves"]
+        if curve["type"] == "circle" and curve.get("construction")
+    }

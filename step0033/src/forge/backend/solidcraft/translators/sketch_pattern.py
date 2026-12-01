@@ -1,6 +1,7 @@
 """Translate typed sketch copy operations without predicting native IDs."""
 
 from forge.backend.solidcraft.commands.sketch_pattern import SketchPatternCommand
+from forge.backend.solidcraft.sketch_grid import GridBinding
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.scalar import scalar_value
 from forge.ir.sketch_pattern import (
@@ -27,9 +28,25 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             params["dir2"] = list(pattern.direction2)
         if pattern.spacing2 is not None:
             params["spacing2"] = native_scalar(pattern.spacing2)
-        copies = int(scalar_value(pattern.count) * scalar_value(pattern.count2)) - 1
+        shape = (int(scalar_value(pattern.count)), int(scalar_value(pattern.count2)))
+        grid = GridBinding(
+            shape,
+            pattern.direction,
+            pattern.direction2,
+            (
+                scalar_value(pattern.spacing),
+                scalar_value(
+                    pattern.spacing if pattern.spacing2 is None else pattern.spacing2
+                ),
+            ),
+            pattern.suppress,
+        )
         return SketchPatternCommand(
-            "sketch.pattern.rectangular", pattern.source, params, copies
+            "sketch.pattern.rectangular",
+            pattern.source,
+            params,
+            shape[0] * shape[1] - 1,
+            grid=grid,
         )
     if isinstance(pattern, CircularPatternIR):
         return SketchPatternCommand(

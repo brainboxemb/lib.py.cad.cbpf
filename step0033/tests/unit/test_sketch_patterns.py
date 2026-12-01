@@ -44,9 +44,7 @@ def test_circular_and_mirror_chain_retains_source():
     assert ir.patterns[1].source.pattern
     assert ir.patterns[1].source.index == 0
     assert ModelIR((ir,)).parameters[0].unit == "deg"
-    mirror = translate_pattern(ir.patterns[1]).bind_source(
-        [["a"]], [("a", "b", "c")]
-    )
+    mirror = translate_pattern(ir.patterns[1]).bind_source([["a"]], [("a", "b", "c")])
     assert mirror.to_dict()["params"]["entities"] == ["a", "b", "c"]
 
 
@@ -71,9 +69,7 @@ def test_wrong_owner_and_closed_scope():
 def test_dimension_mismatch_rejected():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
-        sketch.rectangular_pattern(
-            seed, count=Parameter("length_mm", 3), spacing=20
-        )
+        sketch.rectangular_pattern(seed, count=Parameter("length_mm", 3), spacing=20)
     with pytest.raises(ForgeError, match="requires"):
         ModelIR((sketch.to_ir(),))
 
@@ -88,3 +84,48 @@ def test_incompatible_ratio_rejected():
         )
     with pytest.raises(ForgeError):
         ModelIR((sketch.to_ir(),))
+
+
+def test_grid_binding_uses_observed_positions_not_return_order():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.rectangular_pattern(
+            seed,
+            count=3,
+            count2=3,
+            spacing=20,
+            alignment="center",
+            alignment2="center",
+            suppress=[(0, 0), (2, 2)],
+        )
+    pattern = sketch.to_ir().patterns[0]
+    command = translate_pattern(pattern)
+    records = [
+        {"id": f"c{i}{j}", "type": "circle", "center_at": [i * 20, j * 20]}
+        for i in (0, 1, -1)
+        for j in (0, 1, -1)
+    ]
+    assert command.grid is not None
+    ids = tuple(record["id"] for record in reversed(records))
+    mapping = command.grid.resolve("c00", ids, {"curves": records})
+    assert mapping[0, 0] == "c-1-1"
+    assert mapping[2, 2] == "c11"
+    assert mapping[1, 1] == "c00"
+
+
+@pytest.mark.parametrize(
+    "indices", [[(1, 1)], [(0, 0), (0, 0)], [(3, 0)], [(-1, 0)]]
+)
+def test_invalid_suppression(indices):
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            seed = Circle2D(d=8)
+            sketch.rectangular_pattern(
+                seed,
+                count=3,
+                count2=3,
+                spacing=20,
+                alignment="center",
+                alignment2="center",
+                suppress=indices,
+            )

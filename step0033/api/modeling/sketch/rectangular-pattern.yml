@@ -7,7 +7,11 @@ description: |
   Counts include the original. Counts and spacings may be symbolic.
   Omitted spacing2 uses spacing; omitted direction2 is perpendicular.
   Alignment locates the original. Later operations bind current source curves.
-  Individual suppression is not yet exposed.
+  suppress omits selected generated circle instances via construction geometry.
+  Initial zero-based indices increase along the authored local directions.
+  Surviving instances retain construction across native edits. Deleted and
+  recreated instances lose suppression. Seed suppression and chaining a
+  suppressed grid are rejected. This is not a dynamic complement.
 usage:
   - description: Create an associative rectangular sketch pattern.
     code: |
@@ -45,6 +49,7 @@ parameters:
   - {name: alignment2, type: "str", kind: keyword-only, default: right, description: Second source alignment.}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse first direction.}
   - {name: reversed2, type: "bool", kind: keyword-only, default: false, description: Reverse second direction.}
+  - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial generated circle positions to suppress.}
 returns: SketchPattern
 return_description: Owner-local source and generated curves for later sketch operations.
 examples:

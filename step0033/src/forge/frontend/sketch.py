@@ -77,7 +77,10 @@ class Sketch:
         try:
             if exc_type is None:
                 self._intent = SketchIR(
-                    self._name, self._plane, tuple(self._entities), tuple(self._patterns)
+                    self._name,
+                    self._plane,
+                    tuple(self._entities),
+                    tuple(self._patterns),
                 )
                 register(self)
         finally:
@@ -145,6 +148,7 @@ class Sketch:
         alignment2: str = "right",
         reversed: bool = False,
         reversed2: bool = False,
+        suppress: list[tuple[int, int]] | None = None,
     ) -> SketchPattern:
         """Repeat sketch geometry in a native associative rectangular grid."""
         operation = RectangularPatternIR(
@@ -159,6 +163,7 @@ class Sketch:
             alignment2,
             reversed,
             reversed2,
+            () if suppress is None else tuple(suppress),
         )
         return self._add_pattern(operation)
 
@@ -187,7 +192,9 @@ class Sketch:
         """Create native symmetric copies across a sketch-local X or Y axis."""
         if not isinstance(axis, Axis):
             raise _scope_error("Sketch mirror requires Axis.X or Axis.Y.")
-        return self._add_pattern(SketchMirrorIR(self._pattern_source(source), axis.value))
+        return self._add_pattern(
+            SketchMirrorIR(self._pattern_source(source), axis.value)
+        )
 
     def _pattern_source(self, source: Shape2D | SketchPattern) -> PatternSourceIR:
         from forge.frontend.primitives2d.shape import Shape2D

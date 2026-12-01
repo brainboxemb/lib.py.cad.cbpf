@@ -66,12 +66,20 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
             "forge.shared.diagnostics",
         },
+        "backend/solidcraft/sketch_grid.py": {
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.shared.diagnostics",
+        },
         "backend/solidcraft/commands/sketch_pattern.py": {
+            "forge.backend.solidcraft.sketch_grid",
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
             "forge.ir.sketch_pattern",
         },
         "backend/solidcraft/translators/sketch_pattern.py": {
+            "forge.backend.solidcraft.sketch_grid",
             "forge.backend.solidcraft.commands.sketch_pattern",
             "forge.backend.solidcraft.translators.parameters",
             "forge.ir.scalar",

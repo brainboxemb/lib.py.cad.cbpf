@@ -44,6 +44,7 @@ class RectangularPatternIR:
     alignment2: str
     reversed: bool
     reversed2: bool
+    suppress: tuple[tuple[int, int], ...] = ()
 
     def __post_init__(self) -> None:
         """Validate count, pitch, and sketch-local direction contracts."""
@@ -61,10 +62,20 @@ class RectangularPatternIR:
                 raise _invalid("Pattern directions must not be parallel.")
         _alignment(self.alignment, self.reversed)
         _alignment(self.alignment2, self.reversed2)
+        validate_grid_indices(self.suppress, (_count(self.count), _count(self.count2)))
+        if self.suppress and self.source.pattern:
+            raise _invalid("Suppression needs one original circle source.")
+        if (
+            self.suppress
+            and self.alignment == self.alignment2 == "center"
+            and _count(self.count) % 2 == _count(self.count2) % 2 == 1
+            and (_count(self.count) // 2, _count(self.count2) // 2) in self.suppress
+        ):
+            raise _invalid("The original seed cannot be suppressed.")
 
     def to_dict(self) -> dict[str, object]:
         """Retain native-independent grid intent."""
-        return {
+        result: dict[str, object] = {
             "type": "rectangular_pattern",
             "source": self.source.to_dict(),
             "count": dimension_dict(self.count),
@@ -80,6 +91,9 @@ class RectangularPatternIR:
             "reversed": self.reversed,
             "reversed2": self.reversed2,
         }
+        if self.suppress:
+            result["suppress"] = [list(index) for index in self.suppress]
+        return result
 
 
 @dataclass(frozen=True)
@@ -144,6 +158,23 @@ class SketchMirrorIR:
 SketchOperationIR = RectangularPatternIR | CircularPatternIR | SketchMirrorIR
 
 
+def validate_grid_indices(
+    indices: tuple[tuple[int, int], ...], shape: tuple[int, int]
+) -> None:
+    """Validate initial zero-based indices without observing native identity."""
+    for index in indices:
+        if (
+            not isinstance(index, tuple)
+            or len(index) != 2
+            or any(type(value) is not int for value in index)
+            or not 0 <= index[0] < shape[0]
+            or not 0 <= index[1] < shape[1]
+        ):
+            raise _invalid("Expected an in-range zero-based grid index.")
+    if len(set(indices)) != len(indices):
+        raise _invalid("Repeated grid index.")
+
+
 def _count(value: float | ScalarIR) -> int:
     result = _nonzero(value)
     if not 1 <= result <= 500 or not result.is_integer():
@@ -161,7 +192,11 @@ def _nonzero(value: float | ScalarIR) -> float:
 
 
 def _finite(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
 
 
 def _direction(value: tuple[float, float]) -> None:
@@ -176,7 +211,9 @@ def _direction(value: tuple[float, float]) -> None:
 
 def _alignment(value: str, reverse: bool) -> None:
     if value not in ("left", "center", "right") or type(reverse) is not bool:
-        raise _invalid("Expected left, center or right alignment and a boolean reversal.")
+        raise _invalid(
+            "Expected left, center or right alignment and a boolean reversal."
+        )
 
 
 def _invalid(message: str) -> ForgeError:
