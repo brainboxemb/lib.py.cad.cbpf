@@ -1,0 +1,25 @@
+id: body.face
+name: face
+form: method
+summary: Select an actual planar surface by cardinal normal.
+description: |
+  Return a neutral reference to the exact Shape snapshot, not a native
+  face index or a bounds datum. Resolution requires one planar match
+  in the owning component frame. Ambiguous and missing matches fail.
+  In this step the native binding is tested independently; consuming
+  the reference in Sketch is introduced in the next step.
+parameters:
+  - {name: selector, type: Faces, description: Cardinal outward normal.}
+returns: Face
+return_description: An unresolved native topology reference.
+usage:
+  - description: Select the top of a moved plate.
+    code: |
+      from forge import Box, Faces
+
+      plate = Box(60, 40, 10).move(x=20)
+      face = plate.face(Faces.TOP)
+examples:
+  - name: Native planar face selection
+    file: examples/face_selection/model.py
+    expected_file: examples/face_selection/expected-ir.yml
