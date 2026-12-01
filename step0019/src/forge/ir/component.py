@@ -26,7 +26,9 @@ class ComponentIR:
                 "Expected a nonempty name.",
                 "model_definition",
             )
-        object.__setattr__(self, "occurrence_name", occurrence_label(self.occurrence_name))
+        object.__setattr__(
+            self, "occurrence_name", occurrence_label(self.occurrence_name)
+        )
         if not self.objects or not all(
             isinstance(obj, (ShapeIR, ComponentIR, OccurrenceIR, PlacementIR))
             for obj in self.objects

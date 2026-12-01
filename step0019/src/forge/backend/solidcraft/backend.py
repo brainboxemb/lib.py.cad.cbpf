@@ -192,7 +192,10 @@ class SolidCraftBackend(Backend):
         return png
 
     def _execute_components(
-        self, model: ModelIR, execution_id: str, parent: int = 0,
+        self,
+        model: ModelIR,
+        execution_id: str,
+        parent: int = 0,
         direct_bodies: list[str] | None = None,
     ) -> ExecutionResult:
         """Realize root scopes separately and bind observed native component IDs."""
@@ -255,7 +258,11 @@ class SolidCraftBackend(Backend):
                 poses[id(component)] = poses[id(component.source)]
                 occurrences.append(
                     OccurrenceResult(
-                        source_component, new_id, source_occurrence, parent, component.name
+                        source_component,
+                        new_id,
+                        source_occurrence,
+                        parent,
+                        component.name,
                     )
                 )
                 continue
@@ -313,7 +320,12 @@ class SolidCraftBackend(Backend):
                 assert isinstance(grounded, bool)
                 components.append(
                     ComponentResult(
-                        component_id, occurrence_id, name, owned, grounded, parent,
+                        component_id,
+                        occurrence_id,
+                        name,
+                        owned,
+                        grounded,
+                        parent,
                         component.occurrence_name,
                     )
                 )

@@ -226,9 +226,13 @@ def validate_bindings(
             if op["returns"] != return_path.rsplit(".", 1)[-1]:
                 raise ValueError(f"Unsupported return contract: {op['id']}")
             if op["form"] == "decorator":
-                if not member.is_function or str(member.returns) != (
-                    f"Callable[..., {op['returns']}]"
-                ):
+                factory = f"Callable[..., {op['returns']}]"
+                expected_annotation = (
+                    f"{factory} | Callable[[type], {factory}]"
+                    if binding.get("decorator_factory") is True
+                    else factory
+                )
+                if not member.is_function or str(member.returns) != expected_annotation:
                     raise ValueError(f"Decorator factory return mismatch: {symbol}")
                 continue
             if op["form"] == "constructor":

@@ -1,7 +1,7 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
-method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence]
-result_types: [forge.Occurrence]
+method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference]
+result_types: [forge.Occurrence, forge.ChildReference]
 decorators: [forge.component]
 constructors:
   - forge.Component
@@ -114,6 +114,7 @@ operations:
     evidence: forge.Component
     evidence_case: component_context
   components.decorator:
+    decorator_factory: true
     symbols: [forge.component]
     return_type: forge.Component
     evidence: forge.component
@@ -166,3 +167,27 @@ operations:
     return_type: forge.Occurrence
     evidence: forge.ir.PlacementIR
     evidence_case: occurrence_placement
+  components.child-component:
+    symbols: [forge.Component.child]
+    owner: forge.Component
+    return_type: forge.ChildReference
+    evidence: forge.ChildReference
+    evidence_case: nested_components
+    native: not verified
+    stub: not verified
+  components.child-occurrence:
+    symbols: [forge.Occurrence.child]
+    owner: forge.Occurrence
+    return_type: forge.ChildReference
+    evidence: forge.ChildReference
+    evidence_case: nested_components
+    native: not verified
+    stub: not verified
+  components.child-reference:
+    symbols: [forge.ChildReference.child]
+    owner: forge.ChildReference
+    return_type: forge.ChildReference
+    evidence: forge.ChildReference
+    evidence_case: nested_components
+    native: not verified
+    stub: not verified

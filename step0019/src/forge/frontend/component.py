@@ -7,8 +7,8 @@ from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from functools import wraps
 from inspect import signature
-from typing import overload
 from types import TracebackType
+from typing import overload
 
 from forge.frontend.authoring import (
     collect_component,
@@ -37,7 +37,8 @@ class Component:
         """Create a named, single-use component context.
 
         Args:
-            name: User-facing component name.
+            name: User-facing component definition name.
+            occurrence_name: Optional semantic label of its first occurrence.
         """
         if not isinstance(name, str) or not name.strip():
             raise ForgeError(
@@ -219,7 +220,9 @@ def component(cls: type) -> Callable[..., Component]: ...
 
 
 @overload
-def component(*, name: str | None = None) -> Callable[[type], Callable[..., Component]]: ...
+def component(
+    *, name: str | None = None
+) -> Callable[[type], Callable[..., Component]]: ...
 
 
 def component(
@@ -229,9 +232,10 @@ def component(
 
     Args:
         cls: Model class with build() and an ordinary Python constructor.
+        name: Optional definition name instead of the class name.
 
     Returns:
-        A callable constructing a completed Component on each invocation.
+        A component factory, or a decorator constructing such factories.
     """
     definition_name = occurrence_label(name)
     if cls is None:

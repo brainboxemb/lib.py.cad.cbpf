@@ -19,7 +19,6 @@ def test_component_direct_context():
     "source",
     [
         'with Component("A"):\n    pass',
-        'with Component("A"):\n    with Component("B"):\n        Box(1, 2, 3)',
         'with Component("A") as c:\n    Box(1, 2, 3)\nwith c:\n    Box(1, 2, 3)',
         'a = Box(1, 2, 3)\nwith Component("A"):\n    a.move(x=3)',
         'with Component("A"):\n    a = Box(1, 2, 3)\na.move(x=3)',

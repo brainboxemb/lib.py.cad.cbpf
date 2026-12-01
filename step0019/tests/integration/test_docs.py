@@ -16,6 +16,9 @@ def test_public_api_and_qualified_evidence() -> None:
         "sketch.sketch",
         "components.at-component",
         "components.at-occurrence",
+        "components.child-component",
+        "components.child-occurrence",
+        "components.child-reference",
         "components.component",
         "components.copy",
         "components.copy-occurrence",
@@ -66,9 +69,9 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "sketch.extrude(distance, *, dir=None)" in reference
     assert "entity.move(x=0, y=0)" in reference
     assert "BooleanIR" not in reference
-    assert "component(cls)" in reference
-    assert "component.copy()" in reference
-    assert "occurrence.copy()" in reference
+    assert "component(cls=None, *, name=None)" in reference
+    assert "component.copy(*, name=None)" in reference
+    assert "occurrence.copy(*, name=None)" in reference
 
     geometry = {item["name"]: item for item in data["geometry_types"]}
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]

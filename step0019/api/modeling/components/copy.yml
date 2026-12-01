@@ -6,7 +6,7 @@ summary: Create a linked occurrence of the same definition.
 description: |
   Create a separate placement sharing the existing component definition.
   The source occurrence pose is inherited; no geometry is rebuilt.
-  Subsequent placement changes are independent.
+  Subsequent placement changes are independent. The label is not a native rename.
 usage:
   - description: Create linked copies.
     code: |
@@ -17,7 +17,8 @@ usage:
 
       second = plate.copy()
       third = second.copy()
-parameters: []
+parameters:
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional unique semantic occurrence name.}
 returns: Occurrence
 return_description: The new linked placement.
 examples:
