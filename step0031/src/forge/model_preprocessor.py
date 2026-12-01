@@ -5,14 +5,23 @@ import ast
 from forge.model_parser import parameter_candidates
 
 BINDING_NAME = "_forge_bind_parameter"
+ROOT_BINDING_NAME = "_forge_bind_root"
 
 
-def preprocess_model(tree: ast.Module) -> ast.Module:
+def preprocess_model(
+    tree: ast.Module, root_call: ast.Call | None = None
+) -> ast.Module:
     """Wrap each candidate RHS once, retaining its original source location.
 
     Ordinary functions, classes and control-flow blocks are not traversed.
     The model loader supplies the runtime binding under BINDING_NAME.
     """
+    if root_call is not None:
+        function = root_call.func
+        root_call.func = ast.copy_location(
+            ast.Name(id=ROOT_BINDING_NAME, ctx=ast.Load()), function
+        )
+        root_call.args.insert(0, function)
     for node in parameter_candidates(tree):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
         assert isinstance(target, ast.Name)

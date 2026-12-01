@@ -1,7 +1,6 @@
-# Step0031 — Model authoring (candidate)
+# Step0031 — Function-root model authoring
 
-Approved numeric snapshot naming change 0054; function-root contract 0053
-remains pending review. Candidate based on accepted S30; see design-log.md
+Approved changes 0053/0054: function-root binding and numeric snapshot naming. Candidate based on accepted S30; see design-log.md
 for qualification evidence and limitations. Simple model scripts now retain
 native editable scalar dependencies in planar geometry, contour radii,
 extrusions and solid/planar transformations.
@@ -42,3 +41,23 @@ when a concrete Python number is intended. It does not mutate its input.
 A public assignment such as `snapshot_mm = num(width_mm)` can declare a
 new independent parameter. Use `_snapshot` or an uppercase constant for
 an ordinary Python local instead.
+
+## Function-based models
+
+```python
+from forge import Box
+
+
+def plate(width_mm=60, depth_mm=40, height_mm=10):
+    return Box(width_mm, depth_mm, height_mm)
+
+
+model = plate(width_mm=80)
+```
+
+Only an explicit module-level `model = local_function(...)` selects a plain
+local function root. The loader binds the original Python signature once,
+including defaults and overrides. Public numeric arguments are editable;
+ordinary helper calls and local assignments remain Python. Existing symbolic
+Parameter inputs retain identity. Bare calls, decorated/imported functions
+and class factories retain prior behavior. Variadic roots are rejected.

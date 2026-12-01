@@ -284,3 +284,13 @@ The static gate failed on one import grouping and one formatting line;
 corrected both without changing functional assertions. Requalification
 required. Document that a public assignment of a concrete result can
 still create a new independent automatic parameter.
+
+## S31 — Function root implementation
+
+Maintainer authorized S31 implementation on 2026-12-01. Change 0053 selects
+explicit model = local_function(...) only; bare calls and ordinary helpers
+retain existing semantics. Parser selects the call; preprocessor wraps only
+that call; loader delegates one inspect.signature binding and checks named
+declarations. Existing Parameter identity retained; variadic roots deferred.
+Flat and function plate fixtures share independent expected IR and native
+save/reopen/edit verification. No class scope or native protocol changes.

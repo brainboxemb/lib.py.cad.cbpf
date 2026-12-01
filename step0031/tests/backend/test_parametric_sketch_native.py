@@ -23,10 +23,11 @@ from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
-def test_parametric_plate():
-    output, command = _runtime("parameter_plate")
+@pytest.mark.parametrize("case", ["parameter_plate", "parameter_plate_function"])
+def test_parametric_plate(case):
+    output, command = _runtime(case)
     forge = Forge()
-    model = _load_example(forge, "parameter_plate")
+    model = _load_example(forge, case)
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     design = output / "model.sc"
