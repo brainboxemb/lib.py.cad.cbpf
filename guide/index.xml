@@ -352,14 +352,14 @@ Explicit result/source-retention semantics pending approval.&lt;/p&gt;
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0022--native-shape-rotation-120&#34;&gt;Step0022 — Native Shape rotation (#120)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0022--native-shape-rotation-120&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0022--native-shape-rotation-120&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Approved &lt;a href=&#34;changes/0046-shape-rotation.md&#34;&gt;change 0046&lt;/a&gt;: XYZ degrees
-about the authored Shape origin. Candidate PR #125, qualification
-pending. Native body identity and name must remain intact; no
-occurrence placement or synthetic geometry. Production transform()
-compatibility remains a separate review. S21-L01 (#122) is open:
-reject copy dependencies across separate execution groups or with
-unsupported inherited offsets rather than rebuild source geometry.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0023--unified-rotation-call-forms-129&#34;&gt;Step0023 — Unified rotation call forms (#129)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0023--unified-rotation-call-forms-129&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0023--unified-rotation-call-forms-129&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Approved &lt;a href=&#34;changes/0047-unified-rotation.md&#34;&gt;change 0047&lt;/a&gt;: same Axis/angle
+and keyword-only XYZ rotation for Shape, Component and Occurrence.
+Preserve distinct body and placement semantics. Candidate PR #130;
+qualification pending. S21-L01 (#122) is open: reject copy dependencies
+across separate execution groups or with unsupported inherited offsets
+rather than rebuild source geometry. Production transform() compatibility
+remains a separate review.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -370,20 +370,20 @@ unsupported inherited offsets rather than rebuild source geometry.&lt;/p&gt;
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;0022&lt;/td&gt;
-					&lt;td&gt;Shape rotation — native geometry, not occurrence placement (#120)&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;0023 (provisional)&lt;/td&gt;
-					&lt;td&gt;Topology-dependent face reference (#121)&lt;/td&gt;
+					&lt;td&gt;0023&lt;/td&gt;
+					&lt;td&gt;Unified rotation call forms (#129)&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;0024 (provisional)&lt;/td&gt;
+					&lt;td&gt;Topology-dependent face reference (#121)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0025 (provisional)&lt;/td&gt;
 					&lt;td&gt;Face-attached sketch and native cut proof (#121)&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Review &lt;a href=&#34;changes/0046-shape-rotation.md&#34;&gt;S22 rotation&lt;/a&gt; and &lt;a href=&#34;design/topology-and-attached-sketch.md&#34;&gt;topology/attached sketch preparation&lt;/a&gt; while S22 qualifies. S22 is approved; the topology proposal does not authorize implementation. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases&lt;/a&gt;.
+&lt;p&gt;Review &lt;a href=&#34;changes/0047-unified-rotation.md&#34;&gt;S23 rotation&lt;/a&gt; and &lt;a href=&#34;design/topology-and-attached-sketch.md&#34;&gt;topology/attached sketch preparation&lt;/a&gt; while S23 qualifies. S23 is approved; the topology proposal does not authorize implementation. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases&lt;/a&gt;.
 S18 must distinguish definition-local geometry from occurrence poses and
 prove that copy inherits the source pose. Review mirroring alongside S18,
 but qualify it separately after rigid placement and hierarchy: a reflection
@@ -459,7 +459,7 @@ dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S22 Shape rotation -&amp;gt; topology references and attached sketches (provisional). Review and qualify at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S21 are permanently qualified and merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S23 unified rotation -&amp;gt; S24 topology references and S25 attached sketches (provisional). Review and qualify at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S22 are qualified and merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
