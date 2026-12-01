@@ -1,0 +1,107 @@
+# Step0028 — Declarative Path2D
+
+Approved change 0051 (#138). Declarative Start, absolute/relative lines,
+direction helpers, three-point absolute/relative arcs and explicit Close.
+All normalize into the same ContourIR as Polygon2D. Independent type
+counters, semantic labels and fillet names are preserved. Radius rounds
+the theoretical transition into a line; line-line corners only. Start
+radius denotes final-to-first transition. Already-closed paths add no
+zero-length closing segment; named/radius no-op Close is rejected.
+One shared native contour translator batches consecutive straight runs
+and creates exact arcs, then applies independently bound native fillets.
+
+Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+old sketch.profile() builder and separate chain() supported connected
+absolute segments and center/tangent forms. DEV intentionally replaces
+the closed builder with declarative Path2D, adds relative directions,
+semantic names and radius intent; not signature compatible. Open chains,
+center/tangent arcs, general constraints and downstream selection are
+deferred. No polyline approximation of arcs and no new kernel.
+
+S28-L01: closed contours, line-line radius only, no open chains or
+center/tangent arc API. S26 polygon/general planar Boolean limitation
+also applies to Path2D. MitCAD remains unqualified.
+
+# Step0027 — Native corner radii
+
+Approved change 0050 and naming design. The common contour IR retains the
+theoretical sharp vertex and independent radius intent. Polygon2D accepts
+(x,y,radius), including named tuples. Draw one closed polyline then bind
+each fillet to its two observed adjacent curve identities; inspect the
+resulting actual curves and preserve shortened line identities.
+Names include fillet_<vertex-name> in contour order; theoretical vertex
+names are not claimed to be physical tangent endpoints.
+One native fillet per independent radius; no silent equality constraint
+or geometric approximation. Impossible radii are native diagnostics.
+
+Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+old Polygon2D has explicit lines and names, no per-vertex-radius tuple
+contract. DEV adds native radius intent and deterministic generated names;
+no old ids= or plane/world signature compatibility. No general sketch
+constraint or downstream edge selector API.
+
+S27-L01: line-line corner rounding only; mixed path line/arc junctions
+deferred. No general 2D Boolean lowering for contours, open paths or
+parameter expressions. Native curve identity preservation is required,
+not inferred from names. MitCAD not yet qualified.
+
+# Step0026 — Polygon2D and shared contour naming
+
+Approved changes 0050/0051, #136 and #138, 2026-12-01.
+Closed contours have ordered theoretical vertices and segments, immutable
+local semantic names and local placement. Polygon2D is normalized to this
+shared IR; independent and sketch-owned moves preserve name metadata.
+One native sketch.line closed=true draws all segments; observed ordered
+curve IDs are retained and logged against local names, not guessed IDs.
+No general planar kernel; native profile validation owns topology.
+
+Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+production Polygon2D already batches sketch.line and accepts named points
+and ids=. DEV preserves named tuples and efficient drawing, chooses names=
+and sketch-owned plane instead of plane/world, and adds automatic ordinal
+names plus segment_names()/vertex_names(). No claim of old signature
+compatibility or downstream named-edge selectors.
+
+S26-L01: general polygon material Booleans are not yet lowered; explicit
+sketch collections and extrusion are supported, existing rectangle/circle
+containment unaffected. Native self-intersections are not precomputed.
+S27 corner fillets and S28 mixed Path2D are separate approved proofs.
+Constraints, parameters, open paths, edge/vertex selectors and MitCAD
+qualification remain deferred.
+
+S25-L01: Native face finite extrusion is currently qualified only
+as a same-source join/cut; independent new body from a native support,
+cross-body, cross-group and shifted tool dependencies remain deferred.
+Explicit standalone face sketch retains its support body.
+S25-L02: Datum sketches have no claimed persistent native topology
+link; general mixed planar/solid roots and composite datums deferred.
+S25-L03: No profile selection/patterns, parameter/property queries
+or arbitrary normals. #103 and later parameter review.
+S24-L01: no curved/noncardinal or explicit point/area selectors.
+S21-L01 (#122): copy across execution groups or nonzero inherited parent
+offsets remains unsupported. No synthetic source rebuild.
+
+Qualification pending: independent IR, scripted observed body/face/sketch
+identities, native geometry, exact support, save/reopen and upstream edit.
+
+## Carried limitations
+
+| ID | Limitation | Trigger |
+| --- | --- | --- |
+| S6-L01 | Native empty intersection rejected by SolidCraft; downstream multi-body/empty operations unsupported | #44 before broader Boolean support |
+| S6-L03 | Primitive placement resolved before native history | Feature reference proof |
+| S7-L01 | No general rotate or AxisLine | Transform/pattern use case |
+| S8-L01 | Composite bounds anchors deferred | Result bounds/topology |
+| S8-L02 | No parameter or persistent native dependency | Parametric proof |
+| S9-L01 | Primitive datums; no custom handles/corners/edges | Mounting use cases |
+| S9-L02 | Cartesian box rotation; repeated relative placement deferred | Rigid transform proof |
+| S9-L03 | Immutable snapshot references, not topology handles | REQ-012/013 |
+| S10-L01 | On and align use cardinal construction datums | Actual topology queries |
+| S10-L02 | Align requires parallel normals; no axis mask | Alignment use case |
+| S11-L01 | Standalone named planes; no attached sketch | Attached sketch proof |
+| S11-L02 | Rectangle/circle only; general overlapping planar material regions deferred | S12 review |
+| S11-L03 | No user constraints, profile chains or associative patterns | Dedicated proof |
+| S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
+
+
+

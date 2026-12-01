@@ -26,8 +26,10 @@ def test_real_contracts_and_bindings() -> None:
         validate_bindings(step, package, operations)
         if step.name <= "step0010":
             assert operations[0]["id"] == "primitives.box"
-        else:
+        elif step.name <= "step0027":
             assert operations[0]["id"] == "primitives2d.circle"
+        else:
+            assert operations[0]["id"] == "primitives2d.arc-by"
         if step.name <= "step0007":
             assert operations[0]["syntax"] == "Box(length, width, height)"
         elif step.name == "step0008":
