@@ -289,7 +289,6 @@ def test_cheatsheet_sketch_quoted_name() -> None:
     assert '`Sketch(name="Plate", plane=Plane.XY)`' in render_cheatsheet(data)
 
 
-
 def test_nested_logging_stays_with_own_model(tmp_path: Path) -> None:
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
     build = "b" * 40
