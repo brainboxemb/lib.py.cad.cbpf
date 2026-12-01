@@ -287,3 +287,23 @@ def test_cheatsheet_sketch_quoted_name() -> None:
         ],
     }
     assert '`Sketch(name="Plate", plane=Plane.XY)`' in render_cheatsheet(data)
+
+
+def test_nested_logging_stays_with_own_model(tmp_path: Path) -> None:
+    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
+    build = "b" * 40
+    prefix = "step0014/examples/"
+    evidence = {
+        f"{prefix}join/preview.png",
+        f"{prefix}join/logs/20261201-110000/forge.log",
+        f"{prefix}join/logs/20261201-110000/diagnostics.json",
+        f"{prefix}join/logs/20261201-110000/solidcraft/session.json",
+        f"{prefix}stub_join/logs/20261201-110001/forge.log",
+    }
+    text = "\n".join(generator._model_results("step0014", None, set(), build, evidence))
+    headings = [line for line in text.splitlines() if line.startswith("#")]
+    assert headings == ["## Model results", "### Join", "#### Logging"]
+    for path in evidence:
+        if "/logs/" in path:
+            assert f"/{build}/{path}" in text
+    assert "No native geometry verification available." in text
