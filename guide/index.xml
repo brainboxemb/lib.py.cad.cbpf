@@ -352,14 +352,14 @@ Explicit result/source-retention semantics pending approval.&lt;/p&gt;
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0026--efficient-polygon2d-136&#34;&gt;Step0026 — Efficient Polygon2D (#136)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0026--efficient-polygon2d-136&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0026--efficient-polygon2d-136&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer requested arbitrary polygon profiles before sketch patterns
-and profile selection. Review &lt;a href=&#34;changes/0050-polygon2d.md&#34;&gt;change 0050&lt;/a&gt;.
-Use one native closed polyline command, independent of vertex count;
-preserve returned edge identities. Maintainer endorsed the declarative
-Polygon2D/Path2D direction; document remaining edge cases before
-implementation. S25 accepted on dev; permanent qualification 46694551201
-passed. S21-L01 (#122) remains open.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step00260028--inline-polygon-naming-correction&#34;&gt;Step0026–0028 — Inline polygon naming correction&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step00260028--inline-polygon-naming-correction&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step00260028--inline-polygon-naming-correction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S26 and S27 passed initial qualification and merged into dev. S28 is
+implemented in PR #141 and initially passed qualification. Maintainer
+explicitly authorized correcting all three snapshots before completion:
+remove Polygon2D names=, allow inline named/unnamed rows to mix, update
+API contracts and evidence, requalify affected steps. See
+&lt;a href=&#34;changes/0050-polygon2d.md&#34;&gt;change 0050&lt;/a&gt;. No source promotion to main.
+S21-L01 (#122) remains open.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S27 native corner radii on the common contour IR (#136); S28 declarative
 Path2D with absolute/relative lines, labels and native arcs (#138); see
