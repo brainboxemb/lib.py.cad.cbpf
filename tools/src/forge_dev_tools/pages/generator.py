@@ -562,13 +562,11 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     geometry = data.get("geometry_types", [])
     if geometry:
         links.append("- [Geometry](geometry/)")
-        geometry_links = []
         for entry in geometry:
             name = entry["name"]
             slug = name.lower()
             if not slug.isidentifier():
                 raise ValueError(f"Invalid geometry type: {name}")
-            geometry_links.append(f"- [{name}]({slug}/)")
             _page(
                 folder / "api" / "geometry" / slug / "index.md",
                 name,
@@ -577,7 +575,7 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
         _page(
             folder / "api/geometry/_index.md",
             "Geometry",
-            "Backend-neutral geometric value types.\n\n" + "\n".join(geometry_links),
+            render_reference({**data, "operations": []}),
         )
     reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
