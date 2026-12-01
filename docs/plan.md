@@ -20,10 +20,10 @@ remains a separate review.
 | Step | Scope |
 | --- | --- |
 | 0023 | Unified rotation call forms (#129) |
-| 0024 (provisional) | Topology-dependent face reference (#121) |
-| 0025 (provisional) | Face-attached sketch and native cut proof (#121) |
+| 0024 | Shape face reference — vocabulary and receiver approved; selection policy review (#121) |
+| 0025 (provisional) | Sketch support planes and native through cut (#121) |
 
-Review [S23 rotation](changes/0047-unified-rotation.md) and [topology/attached sketch preparation](design/topology-and-attached-sketch.md) while S23 qualifies. S23 is approved; the topology proposal does not authorize implementation. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
+Review [S23 rotation](changes/0047-unified-rotation.md) and [topology/attached sketch preparation](design/topology-and-attached-sketch.md) while S23 qualifies. S23 is approved. S24 Faces vocabulary and Shape-only receiver are approved; review [selection policy](changes/0048-shape-face-selection.md) and [S25 sketch/cut contract](changes/0049-sketch-support-through-cut.md) before their remaining implementation decisions. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 S18 must distinguish definition-local geometry from occurrence poses and
 prove that copy inherits the source pose. Review mirroring alongside S18,
 but qualify it separately after rigid placement and hierarchy: a reflection

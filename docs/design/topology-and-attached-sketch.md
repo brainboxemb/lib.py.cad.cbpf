@@ -1,6 +1,6 @@
 # Topology references and attached sketch preparation (#121)
 
-Status: technical investigation; public API and ordering not approved.
+Status: Faces vocabulary and Shape-only receiver approved. Selection policy and detailed S25 contract proposed for review; see [change 0048](../changes/0048-shape-face-selection.md) and [change 0049](../changes/0049-sketch-support-through-cut.md).
 
 The existing Shape cardinal references are construction datums, not
 native topology. For the MFT use case we need a real face on the
@@ -46,10 +46,9 @@ general query engine until the concrete dependency requires one.
 Then review sketch patterns and explicit profile selection together
 (#103): one seed circle, 9 by 7 grid at 76 mm, include/exclude indices,
 native associative pattern and exact hole count/positions. Separate
-selection and constraint/parameter design reviews as needed. No
-implementation or specific public method names are authorized here.
+selection and constraint/parameter design reviews as needed. The Shape.face(Faces.TOP) vocabulary and receiver are approved; other public method contracts require review.
 
-## Concrete API candidate for maintainer review (not approved)
+## Approved selector vocabulary; detailed policy for review
 
 Reuse the production cardinal Faces vocabulary (TOP/BOTTOM, LEFT/RIGHT,
 FRONT/BACK) for actual planar surface selection. A possible authoring
