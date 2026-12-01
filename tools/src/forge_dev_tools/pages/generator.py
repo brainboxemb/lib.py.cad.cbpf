@@ -633,8 +633,7 @@ def _shape_overviews(folder: Path, data: dict[str, Any]) -> list[str]:
         constructors = [
             op
             for op in data["operations"]
-            if op["id"].startswith(primitive + ".")
-            and op.get("form") == "constructor"
+            if op["id"].startswith(primitive + ".") and op.get("form") == "constructor"
         ]
         if not operations and not constructors:
             continue
@@ -665,8 +664,7 @@ def _shape_overviews(folder: Path, data: dict[str, Any]) -> list[str]:
             label = _cell(op["name"])
             summary = _cell(op.get("summary", op["description"]))
             lines.append(
-                f"| [{label}](../{category}/#{anchor}) | "
-                f"`{syntax}` | {summary} |"
+                f"| [{label}](../{category}/#{anchor}) | `{syntax}` | {summary} |"
             )
         _page(folder / "api" / slug / "_index.md", name, "\n".join(lines))
         links.append(f"- [{name}]({slug}/)")
