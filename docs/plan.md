@@ -5,26 +5,25 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0021 — Independent body copy and naming (#114)
+### Step0022 — Native Shape rotation (#120)
 
-Public contract approved in [change 0045](changes/0045-shape-copy-naming.md).
-Candidate PR #116. All five qualification layers passed run 46672602375;
-additional native edge cases are being qualified. Native mirror history
-reserves removed body names, requiring explicit safe rename/mirror
-lowering. Follow-up #122 records the unsupported cross-group copy
-dependency boundary; reject rather than rebuild. Stable CAD promotion
-remains separate.
+Approved [change 0046](changes/0046-shape-rotation.md): XYZ degrees
+about the authored Shape origin. Candidate PR #125, qualification
+pending. Native body identity and name must remain intact; no
+occurrence placement or synthetic geometry. Production transform()
+compatibility remains a separate review. S21-L01 (#122) is open:
+reject copy dependencies across separate execution groups or with
+unsupported inherited offsets rather than rebuild source geometry.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0021 | Shape copy and body names — native independent body copy (#114) |
-| 0022 (provisional) | Shape rotation — native geometry, not occurrence placement (#120) |
+| 0022 | Shape rotation — native geometry, not occurrence placement (#120) |
 | 0023 (provisional) | Topology-dependent face reference (#121) |
 | 0024 (provisional) | Face-attached sketch and native cut proof (#121) |
 
-Review [S22 rotation](changes/0046-shape-rotation.md) and [topology/attached sketch preparation](design/topology-and-attached-sketch.md) while S21 qualifies. Neither proposal authorizes implementation. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
+Review [S22 rotation](changes/0046-shape-rotation.md) and [topology/attached sketch preparation](design/topology-and-attached-sketch.md) while S22 qualifies. S22 is approved; the topology proposal does not authorize implementation. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 S18 must distinguish definition-local geometry from occurrence poses and
 prove that copy inherits the source pose. Review mirroring alongside S18,
 but qualify it separately after rigid placement and hierarchy: a reflection
@@ -116,4 +115,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S21 copy and naming -> S22 Shape rotation -> topology references and attached sketches (provisional). Review and qualify at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S20 are permanently qualified and merged to dev; stable CAD source promotion remains separate.
+S22 Shape rotation -> topology references and attached sketches (provisional). Review and qualify at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S21 are permanently qualified and merged to dev; stable CAD source promotion remains separate.
