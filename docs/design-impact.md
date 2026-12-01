@@ -83,3 +83,5 @@ native parent and occurrence IDs, validate ownership/activation. REQ-015:
 MitCAD design-policy insertion fallback requires explicit future handling.
 See [change 0042](changes/0042-nested-components.md) for proposed semantics,
 limitations and acceptance; not yet approved or implemented.
+
+S19 naming: explicit semantic occurrence labels support scoped child lookup; native names stay backend-owned. S21 body naming/copy uses a separate native history proof; Sketch name already exists, clipboard entity copy is not equivalent.

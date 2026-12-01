@@ -9,7 +9,7 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 S18 permanently qualified in run 46645493211, dev 08685dfe; #96 closed.
 S19 proposed nested context contract: [change 0042](changes/0042-nested-components.md).
-Pending explicit approval of scoped authoring and parent-local placement.
+Maintainer approved nested authoring plus naming API; implement and qualify in S19.
 Stable CAD promotion remains separate.
 
 ### Subsequent conceptual reviews
@@ -18,6 +18,7 @@ Stable CAD promotion remains separate.
 | --- | --- |
 | 0019 | Nested components — design review (#100) |
 | 0020 (provisional) | Shape-level mirroring — native geometry operation |
+| 0021 (provisional) | Shape copy and body names — native independent body copy |
 
 The ordering after the decorator is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 S18 must distinguish definition-local geometry from occurrence poses and
@@ -32,6 +33,22 @@ a native shape mirror feature. Do not emulate mirroring through placement,
 implicit deep copy or a synthetic component reflection layer. Maintainer
 confirmed this limitation on 2026-12-01; no separate component mirror step. Constraints, patterns,
 History folders, composite bounds anchors and topology remain separate reviews.
+
+### Shape and Sketch naming/copy
+
+Maintainer approved consistent naming and Shape copy. Separate focused
+proof from nesting: Box/Cylinder/Sphere optional name=, extrude result
+name=, Shape.copy(*, name=None), preserving independent body semantics.
+Native SolidCraft solid.move(copy=true, body_name=...) and body.rename
+support this; prove history and source retention, not synthetic rebuild.
+Shape transformations return a new handle as before (use assignment or
+chaining); no linked body instances. Review name propagation through
+Boolean results and move/extrude, independent root selection and native
+name collisions before implementing. Sketch already accepts a name
+(Sketch(name="Profile")); native sketch.copy/paste is clipboard geometry
+copy, not a linked occurrence or whole-sketch copy. Keep Sketch naming
+unchanged and defer sketch/entity copying until concrete use cases.
+No extra instance() API or variable-name inference.
 
 ### Deferred grounding and rigid-group unlocking
 
@@ -77,4 +94,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S19 nested components -> S20 shape mirroring, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S18 are permanently qualified and merged to dev; stable CAD source promotion remains separate.
+S19 nested components and occurrence names -> S20 shape mirroring -> S21 Shape copy and body names, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S18 are permanently qualified and merged to dev; stable CAD source promotion remains separate.

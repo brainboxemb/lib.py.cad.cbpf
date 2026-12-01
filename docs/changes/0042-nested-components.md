@@ -1,13 +1,13 @@
 # Change 0042 — S19 Nested component contexts
 
-Status: proposed for explicit maintainer approval, 2026-12-01. Issue #100.
+Status: approved by maintainer, 2026-12-01; naming extension approved in the subsequent API discussion. Issue #100.
 Prerequisite: S18 permanent dev qualification 46645493211 passed.
 S19 is nesting, not the previously proposed locking step. Locking remains
 deferred without a step number. S20 is Shape mirroring.
 
 ## Proposed public contract
 
-No new Assembly class, group manager or decorator is required. Extend
+No new Assembly class, group manager or separate instance() method is required. Extend
 the existing Component context to allow child component contexts.
 
 ~~~python
@@ -20,11 +20,11 @@ with Component("Frame") as frame:
         Box(20, 10, 6)
 
     bracket.at(x=-25, z=5)
-    right = bracket.copy()
+    right = bracket.copy(name="Right")
     right.at(x=25, z=5)
 
 frame.at(x=100).rotate(z=90)
-second = frame.copy()
+second = frame.copy(name="Second")
 second.at(x=-100, rotation=(0, 0, 0))
 ~~~
 
@@ -57,6 +57,58 @@ six world bodies in total. No geometry duplication when copying Frame.
   a solid while also authoring children is ambiguous and rejected.
   No implicit unions or cross-owner Boolean operations.
 
+## Naming and child access (approved direction)
+
+~~~python
+@component(name="Mounting Bracket")
+class Bracket:
+    def __init__(self, width=60):
+        self.width = width
+
+    def build(self):
+        Box(self.width, 40, 10)
+
+with Component("Frame") as frame:
+    left = Bracket(name="Left", width=80)
+    right = left.copy(name="Right")
+    right.move(x=100)
+
+second = frame.copy(name="Second")
+left_ref = frame.child("Left")
+right_ref = second.child("Right")
+~~~
+
+Support both @component and @component(name="..."). The decorator name
+is the definition name; absent it uses the Python class name. Invocation
+name is an optional first occurrence label, consumed by the factory and
+not forwarded to the model constructor. The keyword name is reserved;
+reject constructors that explicitly declare it, with a clear diagnostic
+rather than silently binding the wrong parameter. Do not add instance().
+Component("Bracket", occurrence_name="Left") gives a context-based
+first occurrence label without breaking the existing Component(name=...)
+definition-name keyword. Component.copy(*, name=None) and
+Occurrence.copy(*, name=None) set a new occurrence label, never inherit
+the source label. Names are trimmed nonempty strings. Explicit labels
+are unique among siblings (including root siblings); unnamed occurrences
+remain supported. Keep definition name and occurrence label separate.
+The label is Forge-owned; not a native occurrence rename. Native
+SolidCraft 0.50/0.52 occurrence.copy and MitCAD 0.77 copy_occurrence
+have no label parameter. component.rename renames the shared definition,
+not a placement. Production ModelInstance.copy(name=...) similarly
+uses semantic occurrence labels for replay references, not native renames.
+No AST/variable-name inspection.
+
+Proposed narrow lookup: Component.child(name) and Occurrence.child(name)
+select a direct child by explicit occurrence label or, when unambiguous,
+by the definition name of an unnamed child. If no match or multiple
+matches, report a diagnostic; do not guess native generated suffixes.
+Return a read-only semantic child path reference, supporting chained
+child(name) for deeper descendants. Distinct parent copies have distinct
+paths to the same shared child definition. Lookup neither edits nor
+creates an occurrence, and exposes no native IDs. Keep mutation scoped
+to ordinary handles in the active owning parent context; no path-specific
+mutation, geometry queries or attachment support yet.
+
 ## Neutral IR and frontend ownership
 
 Extend ComponentIR.objects from a solid-only tuple to an ordered local
@@ -66,7 +118,9 @@ component does not accept standalone planar roots. Reuse S18 ordered
 copy/placement intent and model-local identity checks at every owner
 boundary. Serialize each nested owner using its own zero-based local
 indices for source and target; no path of native IDs, names or predicted
-IDs in neutral IR. Validate nonempty owners, earlier sibling references,
+IDs in neutral IR. Store optional occurrence labels on initial ComponentIR and OccurrenceIR;
+omit absent labels in serialization to preserve S18 fixtures.
+Validate nonempty owners, earlier sibling references,
 and unique definition/placement identities recursively before editing
 the native design. Separate independent equal-named definitions remain
 distinct. Reject reused definition objects in distinct owner trees
@@ -122,6 +176,11 @@ with production grouping, attachment, configuration or Assembly APIs.
 
 ## Acceptance
 
+- Naming: bare and named decorators, constructor kwargs forwarding,
+  initial and copy labels, duplicate sibling labels, same label in
+  separate owners, reserved constructor keyword diagnostics; named and
+  ambiguous child lookup, distinct paths for linked parent copies.
+  Native command requests do not pass semantic occurrence labels.
 - Backend-free: exact nested IR fixture including local references
   and action order; assembly-only and mixed parents, three levels,
   nested decorator, and explicit parent selection.
