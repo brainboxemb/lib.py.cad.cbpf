@@ -158,9 +158,9 @@ def test_s7_geometry_reference(tmp_path: Path) -> None:
     api = tmp_path / "api"
     root = (api / "_index.md").read_text(encoding="utf-8")
     assert "[Geometry](geometry/)" in root
-    assert "[Axis](geometry/axis/)" in root
+    assert "[Axis](geometry/#geometry-axis)" in root
     primitives = (api / "primitives/_index.md").read_text(encoding="utf-8")
-    assert "[Vector](../geometry/vector/)" in primitives
+    assert "[Vector](../geometry/#geometry-vector)" in primitives
     axis_page = (api / "geometry/axis/index.md").read_text(encoding="utf-8")
     assert "Axis.X" in axis_page and "Axis.unit_vector" in axis_page
     vector_page = (api / "geometry/vector/index.md").read_text(encoding="utf-8")
@@ -184,5 +184,5 @@ def test_s8_geometry_reference(tmp_path: Path) -> None:
     api = tmp_path / "api"
     assert (api / "geometry/anchor/index.md").is_file()
     transformations = (api / "transformations/_index.md").read_text(encoding="utf-8")
-    assert "[Anchor](../geometry/anchor/)" in transformations
+    assert "[Anchor](../geometry/#geometry-anchor)" in transformations
     assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in transformations

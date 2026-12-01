@@ -195,7 +195,7 @@ def _type_links(value: str, data: dict[str, Any], geometry_path: str | None) -> 
         if part in names:
             slug = part.lower()
             target = (
-                f"{geometry_path}{slug}/"
+                f"{geometry_path}#geometry-{slug}"
                 if geometry_path is not None
                 else f"#geometry-{slug}"
             )
