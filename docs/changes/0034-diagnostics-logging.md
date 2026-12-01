@@ -25,15 +25,34 @@ forge.configure_logging(Path("build/logs"), level="INFO")
 # Configure backend as usual, then load and execute.
 ~~~
 
-The explicit directory is one run's destination. Create it when configured;
-open/close owned handlers deterministically, including load failures before
-backend open, execution failures and repeated sessions. Do not truncate
-another run's evidence or duplicate records when reconfiguring. Define and
-test collision handling: an existing nonempty run directory is rejected
-rather than silently overwritten. No output directory means no automatic
-files. The CLI exposes the same opt-in directory and level. Use a single
-Forge-owned handler for its execution context; independent Forge instances
-must not leak records to one another.
+The explicit directory is a base directory. Forge automatically creates
+a new session directory when logging is configured, before model loading
+or backend startup. Name the directory using local time in
+`YYYYMMDD-HHMMSS` format. Only on a collision append a sequential suffix
+(`-01`, `-02`, and so on). Reserve the directory atomically using
+exclusive mkdir and retry on FileExistsError, including concurrent
+processes; never overwrite or automatically delete earlier sessions.
+For example:
+
+~~~text
+build/logs/
+  20261201-104200/
+  20261201-104200-01/
+  20261201-104200-02/
+~~~
+
+Expose the actual directory as the read-only `forge.session_directory`
+property (Path or None). Multiple execute calls within one session share
+the same log. Open/close owned handlers deterministically, including
+load failures before backend open, execution failures and repeated
+sessions. A new logging session receives a new directory; do not
+duplicate records when reconfiguring. No base directory means no
+automatic files. The CLI exposes the same opt-in directory and level.
+Use a single Forge-owned handler for its execution context; independent
+Forge instances must not leak records to one another.
+
+The maintainer explicitly approved the timestamp plus collision-only
+sequence naming on 2026-12-01; no random ID suffix.
 
 ## Files and ownership
 
@@ -95,7 +114,9 @@ explicit; a partial log is not proof of successful execution.
 5. Malformed protocol/transport and cleanup failure: original failure
    survives, evidence is retained where possible.
 6. Level filtering, reconfiguration, independent instances, output
-   collision, repeated runs and no duplicate handlers/records.
+   collision (including concurrent creation), repeated runs, automatic
+   session directories, discoverable session path and no duplicate
+   handlers/records.
 7. Document Python and CLI examples; native and scripted evidence
    separate. Active-step qualification only; earlier snapshots frozen.
 
