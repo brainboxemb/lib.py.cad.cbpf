@@ -104,7 +104,15 @@ def test_native_copy_retains_one_source_history_and_independent_geometry():
 
 @pytest.mark.parametrize(
     "case",
-    ["unnamed", "named_extrusion", "mirror", "same_name", "named_union", "source_cut"],
+    [
+        "unnamed",
+        "named_extrusion",
+        "mirror",
+        "same_name",
+        "named_union",
+        "source_cut",
+        "rotation",
+    ],
 )
 def test_native_body_name_edges(case):
     evidence = Path(os.environ["FORGE_EVIDENCE"])
@@ -140,6 +148,9 @@ def test_native_body_name_edges(case):
     elif case == "mirror":
         source = Box(10, 20, 30, name="Left").move(x=20)
         roots = (source, source.copy(name="Right").mirror(Plane.YZ))
+    elif case == "rotation":
+        source = Box(10, 20, 30, name="Left")
+        roots = (source, source.copy(name="Right").rotate(z=90).move(x=40))
     elif case == "same_name":
         roots = (Box(10, 20, 30, name="Plate").rename("Plate"),)
     elif case == "named_union":
@@ -178,6 +189,15 @@ def test_native_body_name_edges(case):
         assert [body.name for body in bodies] == ["Right", "Left"]
         assert [body.minimum[0] for body in bodies] == pytest.approx([-25, 15])
         assert sum(item["command"] == "solid.box" for item in commands) == 1
+    elif case == "rotation":
+        assert result.created_bodies == ("Left", "Right")
+        assert bodies[0].minimum == pytest.approx((-5, -10, -15))
+        assert bodies[1].minimum == pytest.approx((30, -5, -15))
+        assert bodies[1].maximum == pytest.approx((50, 5, 15))
+        assert [body.volume_mm3 for body in bodies] == pytest.approx([6000, 6000])
+        assert sum(item["command"] == "solid.box" for item in commands) == 1
+        assert sum("matrix" in item["params"] for item in commands) == 1
+        assert len(result.created_features) == 2
     elif case == "same_name":
         assert result.created_bodies == ("Plate",)
         assert [item["command"] for item in commands] == ["solid.box"]

@@ -31,7 +31,7 @@ def test_zero_rotation_is_noop():
 
 @pytest.mark.parametrize("value", [float("inf"), float("nan"), "45", True])
 def test_invalid_angles(value):
-    with pytest.raises(ForgeError):
+    with pytest.raises(ForgeError, match="finite numeric degrees"):
         Box(10, 20, 30).rotate(x=value)
 
 

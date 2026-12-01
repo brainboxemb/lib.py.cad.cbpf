@@ -40,3 +40,8 @@ offsets remains explicitly unsupported. No synthetic source rebuild.
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
 
+
+Native copy + rotation, nested owner rotation and save/reopen tests are
+included. Each new public method is bound to the documentation contract,
+independently authored IR/command fixtures, and observed native evidence.
+The earlier S21 permanent qualification 46677411978 passed.

@@ -123,7 +123,7 @@ class ShapeIR:
 
     def rotated(self, x: float, y: float, z: float) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
-        angles = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        angles = _rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             return self
         return ShapeIR(BodyRotateIR(self, angles), name=self.name)
@@ -439,7 +439,7 @@ class BodyRotateIR:
                 "INVALID_ROTATION", "Expected a shape and XYZ degrees.", "model_definition"
             )
         x, y, z = self.angles
-        angles = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        angles = _rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             raise ForgeError(
                 "INVALID_ROTATION", "Expected nonzero rotation.", "model_definition"
@@ -758,3 +758,14 @@ def _coordinate(value: float, name: str) -> float:
             details={"coordinate": name},
         )
     return offset
+
+
+def _rotation_angles(x: float, y: float, z: float) -> XYZ:
+    try:
+        return (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+    except ForgeError as error:
+        raise ForgeError(
+            "INVALID_ROTATION",
+            "Rotation angles must be finite numeric degrees (not bool).",
+            "model_definition",
+        ) from error
