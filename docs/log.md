@@ -113,3 +113,16 @@ authored references rather than speculative topology selection. Approved
 API layout separates 2D primitives, 3D primitives and Sketch as peers.
 History grouping, extrusion, patterns and constraints remain separate.
 No stable CAD source promotion.
+
+## 2026-12-01 — S11–S13 integration and S14 direction
+
+S11 PR #66 merged to dev; permanent qualification 46519650317 passed.
+S12 PR #72 merged at a835a5f4; candidate run 46603042365 passed.
+S13 PR #75 merged at 95874cda8005506ab1b3436941af8d8beb453ef2 after
+candidate run 46616315919 passed, with explicit known native empty
+intersection limitation (#44). Native independent bodies and split cut
+survived save/reopen; shared geometry/diagnostics and frontend primitive
+families reorganized with maintainer approval. Permanent S13 publication
+not yet confirmed. No stable CAD source promotion. Maintainer selected
+S14 diagnostics/logging before component context and decorator; no
+parallel geometry kernel. Detailed design #76 pending review.

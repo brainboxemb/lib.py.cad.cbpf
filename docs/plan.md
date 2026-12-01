@@ -5,36 +5,40 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0011 — Sketch (#64)
+### Step0014 — Diagnostics and logging (#76)
 
-S10 candidate qualification passed and PR #63 merged to dev at 03dae5f5.
-Permanent run 46505816904 and publication still require confirmation.
-Review [change 0030](changes/0030-first-class-sketch.md): standalone
-Sketch, 2D primitives, separate typed intent and native sketch evidence.
-The maintainer approved peer API categories Primitives 2D, Primitives 3D
-and Sketch, plus Geometry, Transformations and Booleans. Exact authoring
-and execution details require review before implementation.
+Review [change 0034](changes/0034-diagnostics-logging.md). The maintainer
+approved leaving geometric validation to the CAD kernel and prioritizing
+diagnostics, readable logging and error handling. Detailed contract
+requires approval before implementation. S13 PR #75 merged to dev at
+95874cda; candidate run 46616315919 passed. Confirm permanent dev
+qualification and Pages before considering S13 publication complete.
 
 ### Subsequent conceptual reviews
 
-See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
-Extrude and region selection follow standalone Sketch. General topology
-queries are deferred until an authored-reference gap is demonstrated.
+| Step | Scope |
+| --- | --- |
+| 0015 | Component context (`with Component()`) |
+| 0016 | Component decorator (same context/IR) |
+| 0017 | Component copy |
+| 0018 | Component placement |
+| 0019 | Component locking |
+| 0020 | Nested components |
+
+The ordering after the decorator is provisional. Before S15, inspect
+native SolidCraft component/occurrence ownership, placement, copy and
+locking; compare MitCAD and production Forge without adding speculative
+implementation. See [next modeling use cases](design/modeling-next-use-cases.md).
 Constraints, patterns/mirror, History folders, explicit composite bounds
-anchors, independent bodies/Components and reusable occurrences remain
-separate reviews.
-Develop each through API, neutral IR, Engine, backend, scripted connector
-and native evidence with explicit approval.
+anchors and topology queries remain separate reviews.
 
 ### Deferred Boolean result cardinality (#44)
 
-Review zero, one and multiple realized bodies, disconnected solids,
-replacement native identities and empty results before independent
-objects and Components, or earlier when an example needs them.
-S6's single surviving native body constraint is temporary, not a
-permanent Shape/IR invariant. See issue #44 and S6 design-log.md.
-Each subsequent step's design log must carry this item forward until
-resolved or explicitly superseded.
+S13 qualified independent roots, native split cut and save/reopen.
+SolidCraft explicitly rejects empty intersection. Preserve this failure;
+no kernel emulation. Downstream operations on multi-body or empty results
+remain unsupported. Keep #44 open and carry the limitation forward until
+broader Boolean support is needed and qualified.
 
 ### Deferred catalog implementation strategy
 
@@ -58,6 +62,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S10 qualification -> S11 Sketch -> Extrude/region review -> independent objects and Components, with qualification and review at each boundary.
-Work in coherent slices, not one PR per operator. Promote dev to main
-only at an explicitly reviewed meaningful boundary. S1–S10 have passed candidate qualification and are merged to dev; stable CAD source promotion remains a separately reviewed boundary.
+S13 integration -> S14 diagnostics/logging -> S15 component context -> S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S13 are merged to dev; stable CAD source promotion remains separate.

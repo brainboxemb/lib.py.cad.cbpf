@@ -23,3 +23,26 @@ Prove ordered roots and single-root compatibility at frontend/IR; two disjoint a
 ## Design impact
 
 REQ-009 first concrete proof; REQ-011 result cardinality extension; REQ-014 observed identities remain runtime-only; REQ-016 deferred. Frontend/IR stay backend independent. No extra manager or registry. Snapshot S12 remains unchanged.
+
+## Shared module ownership (approved 2026-12-01)
+
+Move backend-neutral geometric value types and frame mathematics from
+`forge/geometry/` to `forge/shared/geometry/`; move the common diagnostic
+contract to `forge/shared/diagnostics.py`. Shared has no dependency on
+frontend, IR, engine or backend. Geometry may depend on shared diagnostics.
+Keep public top-level imports (`from forge import Vector, Axis, ForgeError`)
+and modeling contracts unchanged. Internal module import paths change;
+no forwarding modules in this experimental snapshot. The existing strict
+architecture test must enforce the new ownership. No historical snapshot,
+shared CI or production changes.
+
+## Frontend primitive ownership (approved 2026-12-01)
+
+Rename frontend/shapes to frontend/primitives3d and split Shape2D,
+Rectangle2D and Circle2D into frontend/primitives2d/shape.py,
+rectangle.py and circle.py. Sketch remains a peer in frontend/sketch.py
+and owns its context and entity collection. Shape2D depends on Sketch's
+internal scope, not the reverse; Sketch does not import 2D primitives.
+Keep top-level public imports, immutable modeling semantics and the
+existing API categories. Update API bindings, concept mappings and strict
+architecture tests; no forwarding modules or historical snapshot edits.
