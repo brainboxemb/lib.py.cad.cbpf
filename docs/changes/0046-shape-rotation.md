@@ -1,6 +1,7 @@
 # Change 0046 — Proposed Step0022 Shape rotation
 
-Status: design proposal (#120), not yet approved for implementation.
+Status: public contract and authored-origin pivot approved by maintainer
+2026-12-01 (#120). Implementation authorized after S21 acceptance.
 
 ## Public contract
 
@@ -20,8 +21,7 @@ anchor uses that datum; a translated shape rotates about its moved
 origin. Chaining applies rotations in authored order. Use a new
 immutable Shape handle; replace the consumed root inside authoring
 contexts. Preserve name and native body identity. Zero angles are a
-no-op. This pivot choice is a proposal for explicit maintainer review;
-do not add a separate origin, axis-angle or at(rotation=...) option now.
+no-op. The maintainer approved this pivot choice; do not add a separate origin, axis-angle or at(rotation=...) option now.
 
 Example distinction: rotating a shape in Component("Part") alters the
 definition geometry; rotating the Component or Occurrence changes only
@@ -65,6 +65,16 @@ limitations (#122) and result cardinality (#44).
   538faa7e999b5b40c111d1a7c105bbceb15c7ce5, including its transform
   entry point; retain explicitly deferred compatibility gaps.
 
-Before implementation obtain approval of the origin/pivot semantics
-and scope. Do not select an arbitrary pivot because the native
-command has a default.
+The origin/pivot semantics and scope were approved on 2026-12-01.
+Do not select an arbitrary pivot because the native command has a default.
+
+## Production compatibility clarification
+
+At pinned production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5,
+Shape exposes transform(*, translate=(0,0,0), axis=Axis.Z, angle=0,
+origin=(0,0,0)), not Shape.rotate(x,y,z). Its explicit pivot defaults to
+(0,0,0), not the moved authored Shape origin. Both express native rigid
+body motion; the proposed XYZ convenience API is an extension and is
+not a signature-compatible replacement for transform(). Combined
+translation/rotation, explicit pivot and axis-angle compatibility remain
+separate review items. Production Forge is unchanged.
