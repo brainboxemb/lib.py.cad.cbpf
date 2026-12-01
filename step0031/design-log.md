@@ -294,3 +294,7 @@ that call; loader delegates one inspect.signature binding and checks named
 declarations. Existing Parameter identity retained; variadic roots deferred.
 Flat and function plate fixtures share independent expected IR and native
 save/reopen/edit verification. No class scope or native protocol changes.
+
+Focused run 46736125005: 48 static/tool tests, 398 unit, 51 integration,
+126 native and 1 documentation test passed; lint/types passed. Only two
+formatting differences failed the overall gate; applied exact Ruff diff.

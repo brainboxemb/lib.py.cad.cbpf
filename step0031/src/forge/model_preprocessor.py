@@ -8,9 +8,7 @@ BINDING_NAME = "_forge_bind_parameter"
 ROOT_BINDING_NAME = "_forge_bind_root"
 
 
-def preprocess_model(
-    tree: ast.Module, root_call: ast.Call | None = None
-) -> ast.Module:
+def preprocess_model(tree: ast.Module, root_call: ast.Call | None = None) -> ast.Module:
     """Wrap each candidate RHS once, retaining its original source location.
 
     Ordinary functions, classes and control-flow blocks are not traversed.
