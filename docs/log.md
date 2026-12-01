@@ -126,3 +126,12 @@ families reorganized with maintainer approval. Permanent S13 publication
 not yet confirmed. No stable CAD source promotion. Maintainer selected
 S14 diagnostics/logging before component context and decorator; no
 parallel geometry kernel. Detailed design #76 pending review.
+
+## 2026-12-01 — S14 candidate acceptance
+
+PR #78 merged to dev at 64dcab1e874f8fee395915cfe6a4f7b8852add85.
+Candidate run 46621600553: 32 static/tool, 184 unit, 26 integration,
+53 native and one docs test passed. Native empty intersection passes
+as an error-diagnostic test, not successful geometry. #44 remains open.
+Maintainer approved maintenance before S15; permanent publication and
+full regression remain to be verified. No stable promotion.

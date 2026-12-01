@@ -44,6 +44,23 @@ class GitSource:
             return expected
         return None
 
+    def tree(self, revision: str, path: str) -> str | None:
+        """Resolve the exact directory tree, or report its absence."""
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", f"{revision}:{path}"],
+            cwd=self._root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            return None
+        identity = result.stdout.strip()
+        kind = subprocess.check_output(
+            ["git", "cat-file", "-t", identity], cwd=self._root, text=True
+        ).strip()
+        return identity if kind == "tree" else None
+
     def files(self, revision: str) -> list[str]:
         """List paths belonging to a resolved revision."""
         return subprocess.check_output(
