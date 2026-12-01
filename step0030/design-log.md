@@ -260,3 +260,10 @@ Added actual flat-script examples and independent expected IR for native
 plate, Polygon2D and Path2D parameter edit proofs, with native session,
 preview and verification evidence. Public reference examples use these same
 scripts; no generated expected fixtures from the implementation.
+
+Focused run 46728111339 passed every gate: static 48, unit 384,
+integration 50, native backend 124, docs 1. Separate native arc probe
+46728955947 passed all 125 backend tests, including a semicircular Path2D
+whose radius edits from 10 to 15 mm. Closed-body status, exact bounds
+and analytic volume are independently asserted. Retain the successful
+arc test in S30. Restore normal qualification for acceptance.
