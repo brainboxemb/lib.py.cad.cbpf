@@ -223,3 +223,16 @@ all gates. PR #102 merged to dev cb2ed74a. Permanent run 46653880157
 passed. Pattern-based profile selection #103 is recorded on main
 via PR #104 and is deferred to sketch patterns. S20 review #105 starts
 with change 0043; concrete API pending approval. No stable promotion.
+
+
+## 2026-12-01 — S20 and development mandate
+
+S20 native mirror candidate PR #113 passed final qualification run
+46662803895; squash merge dev 2c347a7e. Permanent dev qualification
+46663310194 passed. Native plane, asymmetric hole, downstream cut, move,
+nested component and save/reopen evidence accepted. Main promotion
+remains separate. Documentation-only Shape/Shape2D overview and
+transformation navigation PRs #111/#112 passed and merged. The
+maintainer approved autonomous implementation and qualification of
+approved steps, rolling design preparation, cheap checks first, and
+evidence-based dev merges. AGENTS.md changes #118/#119 passed and merged.

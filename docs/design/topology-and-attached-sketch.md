@@ -1,0 +1,50 @@
+# Topology references and attached sketch preparation (#121)
+
+Status: technical investigation; public API and ordering not approved.
+
+The existing Shape cardinal references are construction datums, not
+native topology. For the MFT use case we need a real face on the
+completed solid, followed by a native sketch and through cut. Do not
+change the meaning of existing shape.top.
+
+## Native reference evidence (SolidCraft 0.50.0)
+
+The versioned command reference in brainboxemb/tool.cad.reference
+contains model.faces(body) with observed face index, name, exact
+history indicator, area, centroid, plane_normal, point and optional
+cylinder information. Index can change after rebuild. The centroid
+is not necessarily on the face; the returned pick point is the native
+selection coordinate. A semantic query should fail on no result or
+ambiguity rather than picking the first result.
+
+sketch.create accepts plane={face:[x,y,z], body, index, path?, fixed?}.
+Its result includes attachment (exact_face, internal_legacy_face, or
+fixed), the sketch feature ID and projected-edge link if present.
+Do not use fixed=true to simulate an associative sketch. Turn automatic
+edge projection off explicitly if the intended profile consists solely
+of authored entities. Verify frame origin, normal, tangent axes and
+component ownership from actual native geometry.
+
+## Proposed review sequence
+
+S23 (provisional): select a unique planar native face on a realized
+box, moved box and Boolean result. Decide the public selector
+separately. Neutral intent references its source and semantic
+criteria; backend resolves observed identities. Do not expose a
+guessed backend index or cache face indices across rebuilds. Prove
+missing, ambiguous and nonplanar diagnostics and actual pick position.
+
+S24 (provisional): native face-attached sketch of a circle, then native
+through cut in the source body, without re-creating the source or
+converting to a fixed world plane. Prove actual placement, volume,
+history, save/reopen and correct attachment after a suitable
+upstream edit. Review native extrusion target/through extent contract
+and preserve independent profile semantics from S12. Shape copy
+dependency work (#122) may inform ordered scheduling; do not make a
+general query engine until the concrete dependency requires one.
+
+Then review sketch patterns and explicit profile selection together
+(#103): one seed circle, 9 by 7 grid at 76 mm, include/exclude indices,
+native associative pattern and exact hole count/positions. Separate
+selection and constraint/parameter design reviews as needed. No
+implementation or specific public method names are authorized here.
