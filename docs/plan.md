@@ -10,22 +10,19 @@ qualification history belongs in log.md; live status belongs in GitHub.
 [Change 0052](changes/0052-parameter-foundation.md) records the maintainer's
 accepted direction: simple flat scripts, then function-based root models,
 eventually OO models, with clear source-loading/parameter/IR/backend ownership.
-Review and qualify each concrete step:
+The initial parameter foundation is accepted on dev. Remaining work:
 
-| Step | Scope |
-| --- | --- |
-| S32 | OO model definitions, ordinary constructors and inherited class fields; explicit local/shared parameter scope proof |
-
-S29–S31 are accepted on dev (not promoted to main). S31 #155 final
-qualification 46736969511 passed all gates (624 tests), squash merged
-50aa516f. [Change 0053](changes/0053-function-root-parameters.md) selects
-explicit `model = local_function(...)`; [change 0054](changes/0054-num.md)
-replaces `pv()` with `num()` without an alias. Bare calls and helpers remain
-ordinary Python. S32 candidate #159 implements the bounded contract in
-[change 0055](changes/0055-oo-parameter-scopes.md). Native scope isolation
-and predecessor rebase remain required before acceptance. Automatic child
-publication/include=, wildcard aliases and body-only classes remain later
-review items.
+S29–S32 are accepted on dev (not promoted to main). S31 #155 final
+qualification 46736969511 and permanent dev 46737484322 passed; S32
+#159 final qualification 46737992077 passed all gates (637 tests), squash
+merged ac8a906f. [Change 0053](changes/0053-function-root-parameters.md)
+selects explicit local function roots; [0054](changes/0054-num.md) uses
+`num()` without an alias. [Change 0055](changes/0055-oo-parameter-scopes.md)
+qualifies explicit local @component roots, ordinary constructors/inherited
+class fields, shared parent inputs, explicit named independent child
+parameters and linked occurrences. Remaining review items: automatic
+child publication/include= and wildcard/alias mapping, body-only class
+roots and automatic parameter binding for imported/implicit roots.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
@@ -53,8 +50,7 @@ holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
 promise dynamic exclusion; explicit selected curve IDs are static.
 Reduction/save-reopen qualification is a separate exploratory run. Typed
 length/length division to a dimensionless count is not yet supported; prove
-this before offering derived count expressions. No new step number until
-pattern review is scheduled.
+this before offering derived count expressions. Draft change 0056 in #161 proposes the pattern/selection contract. No new step number until pattern review is scheduled.
 
 ### Carried modeling limitations
 
@@ -120,4 +116,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S31 are accepted on dev. Final S31 candidate qualification 46736969511 passed; permanent dev run pending verification. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Final S32 candidate qualification 46737992077 passed; permanent dev run pending verification. Stable source promotion remains separate.

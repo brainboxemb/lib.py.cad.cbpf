@@ -363,3 +363,22 @@ Native pattern feasibility #156, 46734914026, artifact 15533533957:
 curve IDs preserved at same grid indices, pitch 76→70 preserved IDs.
 Native all cut grew 63→77 holes; explicit selection excluding two stayed
 61. No dynamic all-except claim. Further reduction/reopen tests pending.
+
+S31 permanent dev qualification 46737484322 passed.
+
+## 2026-12-01 — OO parameter authoring acceptance
+
+S32 #159 first candidate 46737175581 passed all functional gates,
+including native independent/linked parameter edits; static gate failed
+one formatting difference and mypy's restriction on direct class __init__
+inspection. Replaced with inspect.getattr_static, fixed formatting and
+added conflict, existing parent identity and native constructor tests.
+Rebased on accepted S31. Final active-step qualification 46737992077
+passed lint/format/types, 48 static/tool, 408 unit, 51 integration, 129
+native and 1 documentation test (637 total). Squash merged dev ac8a906f.
+Standalone local @component class-field and constructor models are editable;
+explicit named independent child parameters and shared parent dependencies
+verified after save/reopen, including linked copies. Automatic include=,
+alias/wildcard publication and body-only/imported root class behavior remain
+separate review items. No production changes or stable source promotion.
+Draft pattern design 0056 in #161 awaits review.
