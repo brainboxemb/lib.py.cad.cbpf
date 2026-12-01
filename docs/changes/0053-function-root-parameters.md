@@ -2,12 +2,13 @@
 
 Status: proposal for maintainer review. Change 0052 approved the direction,
 but not the exact root selection contract. No implementation authorized by
-this document alone. S30 must be accepted before final S31 qualification.
+this document alone. S30 is accepted on dev; candidate and permanent qualifications passed.
+The separately approved change 0054 replaces pv() with num() in S31.
 
 ## User-facing examples
 
 ```python
-from forge import Box, Circle2D, Rectangle2D, Sketch
+from forge import Circle2D, Rectangle2D, Sketch
 
 def plate(width_mm=60, depth_mm=40, height_mm=10, hole_mm=8):
     with Sketch("Plate") as sketch:
@@ -19,13 +20,17 @@ model = plate(width_mm=80)
 ```
 
 The proposed native inputs are width_mm=80, depth_mm=40, height_mm=10 and
-hole_mm=8. A second spelling, a final standalone call `plate(width_mm=80)`,
-may use the existing implicit authoring-root collection. No decorator,
-Model subclass or new model registry is needed for this slice.
+hole_mm=8. Recommended initial contract: explicitly assign the function
+result to `model`; a bare `plate(width_mm=80)` is ordinary Python and
+keeps the existing implicit authoring-root collection without automatic
+signature binding. No decorator, Model subclass or registry is needed.
+The explicit-only recommendation is pending maintainer review.
 
 An ordinary helper remains ordinary Python:
 
 ```python
+from forge import Box
+
 def inner_size(width, wall):
     deduction = 2 * wall
     return width - deduction
@@ -42,17 +47,13 @@ native declaration. Its signature is not rewritten.
 ## Proposed exact selection rule
 
 - Preserve S29 flat script binding unchanged.
-- Only a final direct module-level call to a locally declared plain function
-  is eligible. Accept an expression statement or assignment to the reserved
-  result name `model`. No rewriting imports, attribute calls, nested functions,
-  decorated factories (including `@component`), async functions or arbitrary
-  helper calls elsewhere. A rebound root identifier is not eligible.
-- The explicit `model = plate(...)` form is unambiguous. For the bare call,
-  require that it is the only root model invocation; reject ambiguous
-  combinations with earlier independent authored roots rather than guessing.
-  This changes some formerly ordinary final helper calls; review this rule
-  explicitly before implementation. If that compatibility cost is unacceptable,
-  use explicit `model = plate(...)` only.
+- Recommended: a direct module-level assignment `model = local_function(...)`
+  selects the function root. It must have a single statically known, locally
+  declared plain function target with no rebinding. Do not bind a bare final
+  call, ordinary helper calls, imported/attribute calls, nested functions,
+  decorated factories (including `@component`), or async functions. Preserve
+  legacy behavior for such unselected calls. Reject ambiguous rebinding of
+  the explicit result name or selected function rather than guessing.
 - The preprocessor rewrites only the selected call, conceptually to
   `_forge_bind_root(plate, *args, **kwargs)`. Python evaluates the callable
   and arguments exactly once; use inspect.signature().bind(), then
@@ -60,13 +61,15 @@ native declaration. Its signature is not rewritten.
   positional-or-keyword and keyword-only semantics. Reject variable argument
   signatures at the selected root until a naming contract is approved.
 - Public numeric or symbolic root arguments become named declarations;
-  underscore and uppercase inputs remain ordinary values. Non-scalars pass
+  underscore and uppercase inputs remain ordinary values (no new automatic
+  declaration). Existing passed symbolic values are preserved rather than
+  implicitly frozen; use num() to request a concrete value. Non-scalars pass
   through unchanged. An existing explicit Parameter is passed through with
   its own identity and name (no silent alias or duplicate declaration).
   A non-Parameter symbolic expression passed into a public argument may be
   published under the signature name as a dependent declaration.
 - Reject a distinct module declaration and root argument claiming the same
-  native name. Preserve the existing native reachability, explicit pv()
+  native name. Preserve the existing native reachability, explicit num()
   diagnostics, dependency order and unit contracts. No implicit float/int
   conversion or re-execution after native edits.
 - Required arguments must be supplied by the actual Python call. No CLI
@@ -98,7 +101,7 @@ Forge.
 | Parser/preprocessor | Exact eligible call forms, no nested/imported/decorated rewrite, source location, one evaluation |
 | Signature binding | Defaults, positional/keyword overrides, positional-only/keyword-only, missing args, rejected varargs, names and units |
 | Scope | Normal helper locals, module/root identity conflicts, existing Parameter passed through, private/uppercase/non-scalar values, independent loads |
-| IR integration | Equivalent flat and function plate fixtures; dependency order, unused and pv-only diagnostics; stable root collection |
+| IR integration | Equivalent flat and function plate fixtures; dependency order, unused and num-only diagnostics; stable root collection |
 | Native | Saved plate reopened and width/hole/thickness edited without rerunning Python, verify actual geometry and parameter table |
 | Documentation | Real tested examples, source-binding trace, compatibility table and explicit unsupported contracts |
 
@@ -107,5 +110,7 @@ OO lifecycle introduced. S32 needs a separate concrete class/occurrence
 contract covering inheritance, overrides, component-local names and shared
 parent parameter dependencies.
 
-Review choices: explicit-only versus final bare call, existing Parameter
-alias behavior, and whether variadic root signatures should remain deferred.
+Recommended review decision: explicit `model = plate(...)` only, preserve an
+existing Parameter identity, defer variadic root signatures. The alternatives
+are not needed for the initial use case and would increase ambiguity. No
+implementation of this function-root contract before explicit approval.
