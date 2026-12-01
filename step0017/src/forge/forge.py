@@ -213,7 +213,9 @@ class Forge:
                     tuple(
                         obj.to_ir()
                         for obj in roots.values()
-                        if isinstance(obj, (Shape, Shape2D, Sketch, Component, Occurrence))
+                        if isinstance(
+                            obj, (Shape, Shape2D, Sketch, Component, Occurrence)
+                        )
                     )
                 )
             if "model" not in namespace:

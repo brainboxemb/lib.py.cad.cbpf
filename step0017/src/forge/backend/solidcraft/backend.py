@@ -121,7 +121,9 @@ class SolidCraftBackend(Backend):
                     "Extrude an independent planar profile or use a named Sketch.",
                     "backend_translation",
                 )
-            if any(isinstance(obj, (ComponentIR, OccurrenceIR)) for obj in model.objects):
+            if any(
+                isinstance(obj, (ComponentIR, OccurrenceIR)) for obj in model.objects
+            ):
                 return self._execute_components(model, execution_id)
             bodies, sketches, features = self._execute_solids(model)
             return ExecutionResult(
@@ -203,7 +205,10 @@ class SolidCraftBackend(Backend):
                     groups.append((None, ModelIR(tuple(root_objects))))
                     root_objects = []
                 groups.append(
-                    (obj, ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None)
+                    (
+                        obj,
+                        ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None,
+                    )
                 )
             else:
                 root_objects.append(obj)

@@ -95,6 +95,7 @@ class Occurrence:
     """A distinct placement of an existing component definition."""
 
     def __init__(self, _source: ComponentIR | OccurrenceIR) -> None:
+        """Initialize an occurrence from its internal source intent."""
         self._intent = OccurrenceIR(_source)
 
     def copy(self) -> Occurrence:

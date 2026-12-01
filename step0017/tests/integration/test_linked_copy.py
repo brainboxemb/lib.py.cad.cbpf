@@ -54,7 +54,8 @@ def test_linked_copy():
 
 
 @pytest.mark.parametrize(
-    "payload", [{"component": 18, "occurrence": 42}, {"component": 17, "occurrence": 31}]
+    "payload",
+    [{"component": 18, "occurrence": 42}, {"component": 17, "occurrence": 31}],
 )
 def test_bad_copy_identity(payload):
     folder = STEP / "examples/linked_copy"
