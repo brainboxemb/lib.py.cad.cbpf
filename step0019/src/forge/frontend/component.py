@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from contextlib import AbstractContextManager
+from dataclasses import dataclass
 from functools import wraps
+from inspect import signature
+from typing import overload
 from types import TracebackType
 
 from forge.frontend.authoring import (
@@ -15,7 +18,14 @@ from forge.frontend.authoring import (
 )
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
-from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from forge.ir.component import (
+    ComponentIR,
+    OccurrenceIR,
+    PlacementIR,
+    definition_of,
+    label_of,
+    occurrence_label,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.vector import Vector
 
@@ -23,7 +33,7 @@ from forge.shared.geometry.vector import Vector
 class Component:
     """Own independently authored solid shapes, not a Boolean shape."""
 
-    def __init__(self, name: str) -> None:
+    def __init__(self, name: str, *, occurrence_name: str | None = None) -> None:
         """Create a named, single-use component context.
 
         Args:
@@ -36,6 +46,7 @@ class Component:
                 "model_definition",
             )
         self._name = name
+        self._occurrence_name = occurrence_label(occurrence_name)
         self._scope: AbstractContextManager[dict[int, object]] | None = None
         self._roots: dict[int, object] = {}
         self._intent: ComponentIR | None = None
@@ -66,15 +77,23 @@ class Component:
         try:
             if exc_type is None:
                 objects = tuple(self._roots.values())
-                if not all(isinstance(obj, Shape) for obj in objects):
+                if not all(
+                    isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+                    for obj in objects
+                ):
                     raise ForgeError(
                         "INVALID_COMPONENT_CONTEXT",
-                        "Only solid roots are supported in a component.",
+                        "Only solid or component roots are supported in a component.",
                         "model_definition",
                     )
                 self._intent = ComponentIR(
                     self._name,
-                    tuple(obj.to_ir() for obj in objects if isinstance(obj, Shape)),
+                    tuple(
+                        obj if isinstance(obj, PlacementIR) else obj.to_ir()
+                        for obj in objects
+                        if isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+                    ),
+                    self._occurrence_name,
                 )
         finally:
             self._scope.__exit__(exc_type, exc, traceback)
@@ -82,9 +101,13 @@ class Component:
         if exc_type is None:
             register(self)
 
-    def copy(self) -> Occurrence:
-        """Create a linked occurrence inheriting this placement."""
-        return _copy_occurrence(self, self.to_ir())
+    def copy(self, *, name: str | None = None) -> Occurrence:
+        """Create a linked occurrence with an optional new semantic name."""
+        return _copy_occurrence(self, self.to_ir(), name)
+
+    def child(self, name: str) -> ChildReference:
+        """Find a named direct child without changing its placement."""
+        return ChildReference((self.to_ir(),)).child(name)
 
     def move(self, x: float = 0, y: float = 0, z: float = 0) -> Component:
         """Translate this placement in parent axes, in mm."""
@@ -122,13 +145,19 @@ class Component:
 class Occurrence:
     """A distinct placement of an existing component definition."""
 
-    def __init__(self, _source: ComponentIR | OccurrenceIR) -> None:
+    def __init__(
+        self, _source: ComponentIR | OccurrenceIR, name: str | None = None
+    ) -> None:
         """Initialize an occurrence from its internal source intent."""
-        self._intent = OccurrenceIR(_source)
+        self._intent = OccurrenceIR(_source, name)
 
-    def copy(self) -> Occurrence:
-        """Create a linked occurrence inheriting this placement."""
-        return _copy_occurrence(self, self._intent)
+    def copy(self, *, name: str | None = None) -> Occurrence:
+        """Create a linked occurrence with an optional new semantic name."""
+        return _copy_occurrence(self, self._intent, name)
+
+    def child(self, name: str) -> ChildReference:
+        """Find a named direct child in this occurrence path."""
+        return ChildReference((self._intent,)).child(name)
 
     def move(self, x: float = 0, y: float = 0, z: float = 0) -> Occurrence:
         """Translate this placement in parent axes, in mm."""
@@ -157,7 +186,45 @@ class Occurrence:
         return self._intent
 
 
-def component(cls: type) -> Callable[..., Component]:
+@dataclass(frozen=True, eq=False)
+class ChildReference:
+    """Read-only semantic occurrence path; no native handles or mutation."""
+
+    path: tuple[ComponentIR | OccurrenceIR, ...]
+
+    @property
+    def name(self) -> str:
+        """Return the explicit label or the definition name."""
+        return label_of(self.path[-1]) or definition_of(self.path[-1]).name
+
+    def child(self, name: str) -> ChildReference:
+        """Select exactly one direct child by semantic name."""
+        matches = [
+            obj
+            for obj in definition_of(self.path[-1]).objects
+            if isinstance(obj, (ComponentIR, OccurrenceIR))
+            and (label_of(obj) or definition_of(obj).name) == name
+        ]
+        if len(matches) != 1:
+            raise ForgeError(
+                "INVALID_CHILD_REFERENCE",
+                f"Expected one child named {name!r}; found {len(matches)}.",
+                "model_definition",
+            )
+        return ChildReference((*self.path, matches[0]))
+
+
+@overload
+def component(cls: type) -> Callable[..., Component]: ...
+
+
+@overload
+def component(*, name: str | None = None) -> Callable[[type], Callable[..., Component]]: ...
+
+
+def component(
+    cls: type | None = None, *, name: str | None = None
+) -> Callable[..., Component] | Callable[[type], Callable[..., Component]]:
     """Turn a class with build() into a component authoring factory.
 
     Args:
@@ -166,6 +233,15 @@ def component(cls: type) -> Callable[..., Component]:
     Returns:
         A callable constructing a completed Component on each invocation.
     """
+    definition_name = occurrence_label(name)
+    if cls is None:
+        return lambda model_class: _component_factory(model_class, definition_name)
+    return _component_factory(cls, definition_name)
+
+
+def _component_factory(
+    cls: type, definition_name: str | None
+) -> Callable[..., Component]:
     if not isinstance(cls, type) or not callable(getattr(cls, "build", None)):
         raise ForgeError(
             "INVALID_COMPONENT_CLASS",
@@ -173,9 +249,16 @@ def component(cls: type) -> Callable[..., Component]:
             "model_definition",
         )
 
+    if "name" in signature(cls).parameters:
+        raise ForgeError(
+            "RESERVED_COMPONENT_PARAMETER",
+            "The decorated constructor keyword name is reserved for the occurrence.",
+            "model_definition",
+        )
+
     @wraps(cls, updated=())
-    def factory(*args: object, **kwargs: object) -> Component:
-        with Component(cls.__name__) as part:
+    def factory(*args: object, name: str | None = None, **kwargs: object) -> Component:
+        with Component(definition_name or cls.__name__, occurrence_name=name) as part:
             instance = cls(*args, **kwargs)
             result = instance.build()
             if result is not None and (
@@ -194,7 +277,9 @@ def component(cls: type) -> Callable[..., Component]:
 
 
 def _copy_occurrence(
-    source: Component | Occurrence, intent: ComponentIR | OccurrenceIR
+    source: Component | Occurrence,
+    intent: ComponentIR | OccurrenceIR,
+    name: str | None,
 ) -> Occurrence:
     if active_sketch() is not None:
         raise ForgeError(
@@ -203,7 +288,7 @@ def _copy_occurrence(
             "model_definition",
         )
     require_copy_source(source)
-    result = Occurrence(intent)
+    result = Occurrence(intent, name)
     register(result)
     return result
 

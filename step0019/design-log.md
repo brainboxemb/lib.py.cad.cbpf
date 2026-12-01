@@ -1,17 +1,15 @@
-# Step0018 — Occurrence placement
+# Step0019 — Nested components and semantic occurrence names
 
-Approved change 0041 (#96). S17 permanent qualification 46641956689 passed.
-Local geometry and ordered occurrence actions remain separate. Copy inherits
-the pose at copy time. Placement methods act on the same handle; Shape methods
-retain their immutable semantics. Relative moves use parent axes, rotation
-uses own origin and parent X/Y/Z order; at preserves orientation unless
-explicitly replaced. Native absolute rigid matrix capture validates observed
-identity and pose. No mirror, hierarchy, locking API or arbitrary pivot.
-Production comparison: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, absolute
-Placement and inherited copy pose preserved; imperative methods are an
-experimental extension. Parameter expressions, copy name and placement
-arguments, attachment and full parity deferred. MitCAD grounded-move
-portability gap recorded in change 0041.
+Approved change 0042 (#100). S18 permanent dev qualification 46645493211
+passed. Nesting reuses existing owner contexts and local ordered IR.
+Named decorator and invocation, named copies and child reference paths
+separate component definitions from occurrence labels. No native rename
+or instance() method. Child paths are read-only; scope-local mutation only.
+Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 supports
+Assembly.group and ModelInstance.copy(name=...), semantic labels rather
+than native occurrence names. Context nesting and child lookup extend
+that API; attachments, reparenting, native label parity remain deferred.
+MitCAD policy can reject nested insertion; no MitCAD qualification claim.
 Candidate qualification pending.
 
 ## Carried limitations

@@ -35,12 +35,6 @@ def collect_roots() -> Iterator[dict[int, object]]:
 def collect_component() -> Iterator[dict[int, object]]:
     """Collect independent local roots; restore the surrounding owner."""
     parent = _SCOPE.get()
-    if parent is not None and parent.component:
-        raise ForgeError(
-            "INVALID_COMPONENT_CONTEXT",
-            "Nested components are deferred.",
-            "model_definition",
-        )
     scope = AuthoringScope(owners=parent.owners if parent else {}, component=True)
     token = _SCOPE.set(scope)
     try:
@@ -70,11 +64,11 @@ def require_copy_source(source: object) -> None:
     """Allow copies only of an earlier root in the active design scope."""
     scope = _SCOPE.get()
     if scope is not None and (
-        scope.component or scope.roots.get(id(source)) is not source
+        scope.roots.get(id(source)) is not source
     ):
         raise ForgeError(
             "INVALID_OCCURRENCE_SOURCE",
-            "Copy a completed component or occurrence in the design root.",
+            "Copy a completed component or occurrence in the active owner.",
             "model_definition",
         )
 
@@ -82,10 +76,10 @@ def require_copy_source(source: object) -> None:
 def register_placement(target: object, action: object) -> None:
     """Append an action targeting a completed root of this model."""
     scope = _SCOPE.get()
-    if scope is None or scope.component or scope.roots.get(id(target)) is not target:
+    if scope is None or scope.roots.get(id(target)) is not target:
         raise ForgeError(
             "INVALID_PLACEMENT_TARGET",
-            "Place a completed occurrence in the active model root.",
+            "Place a completed occurrence in the active owner.",
             "model_definition",
         )
     register(action)
