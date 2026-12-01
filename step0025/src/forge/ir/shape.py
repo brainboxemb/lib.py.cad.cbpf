@@ -9,8 +9,8 @@ from typing import Literal
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.extrude import ExtrudeIR
-from forge.ir.sphere import SphereIR
 from forge.ir.sketch import SketchIR
+from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub

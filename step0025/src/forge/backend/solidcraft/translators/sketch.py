@@ -7,12 +7,12 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
     SketchFinishCommand,
 )
+from forge.backend.solidcraft.faces import NativeFace
 from forge.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from forge.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
 )
-from forge.backend.solidcraft.faces import NativeFace
 from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -36,6 +36,7 @@ class SketchTranslator:
 
         Args:
             sketch: The immutable sketch owner and its local entities.
+            face: Observed native support for an attached face sketch.
 
         Returns:
             Ordered native commands, with one create and one finish.

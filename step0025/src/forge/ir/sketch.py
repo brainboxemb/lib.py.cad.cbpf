@@ -10,7 +10,6 @@ from forge.ir.dimensions import positive_dimension
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.plane import Plane
 
-
 if TYPE_CHECKING:
     from forge.ir.shape import Face, Reference
 
