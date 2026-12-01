@@ -7,7 +7,7 @@ native identities, restores root scope, and uses the existing solid planner.
 Production comparison: pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 Component context extends the experiment; production decorator parity, copy,
 placement, grounding, nesting and cross-owner references remain deferred.
-Native verification is pending; no geometry success is asserted.
+Candidate 173e4a3d passed all five gates in run 46634658132 (40 static/tool,\n194 unit, 26 integration, 54 native, 1 docs). Observed one component with\ntwo independent bodies plus a separate root solid, identity occurrence,\nand save/reopen. The native document root name follows the saved filename;\nall child ownership, identity and geometry survived unchanged. The final\nacceptance adds sibling component/local cut and extrusion proof and\nmalformed native component identity tests. No kernel changes.
 
 ## Carried limitations
 

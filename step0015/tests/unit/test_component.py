@@ -25,6 +25,8 @@ def test_component_direct_context():
         'with Component("A"):\n    a = Box(1, 2, 3)\na.move(x=3)',
         'a = Box(1, 2, 3)\nwith Component("A"):\n    Box(1, 2, 3).on(a.top)',
         'with Component("A"):\n    Rectangle2D(1, 2)',
+        'with Component(""):\n    Box(1, 2, 3)',
+        'with Component("A") as c:\n    Box(1, 2, 3)\nBox(1, 2, 3) + c',
     ],
 )
 def test_invalid_component_context(tmp_path: Path, source: str):

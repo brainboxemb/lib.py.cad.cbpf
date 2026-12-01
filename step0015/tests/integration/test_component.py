@@ -3,6 +3,9 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
+import pytest
+
+from forge import ForgeError
 from forge.backend.solidcraft import SolidCraftBackend, StubConnector
 from forge.forge import Forge
 
@@ -38,3 +41,24 @@ def test_component_example():
             {**asdict(result), "status": "passed", "trace": backend.trace}, indent=2
         )
     )
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("component", None), ("occurrence", True), ("parent", 2), ("grounded", "yes")],
+)
+def test_invalid_component_identity(field, value):
+    folder = STEP / "examples/component_context"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    fixture = json.loads((folder / "connector-fixture.json").read_text())[:3]
+    payload = fixture[2]["response"]["result"]["content"][0]
+    observed = json.loads(payload["text"])
+    observed[field] = value
+    payload["text"] = json.dumps(observed)
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    with forge:
+        with pytest.raises(ForgeError) as error:
+            forge.execute(ir)
+    assert error.value.code == "BACKEND_INVALID_RESPONSE"
