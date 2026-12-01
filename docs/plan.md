@@ -50,6 +50,23 @@ copy, not a linked occurrence or whole-sketch copy. Keep Sketch naming
 unchanged and defer sketch/entity copying until concrete use cases.
 No extra instance() API or variable-name inference.
 
+### Sketch patterns and extrusion profile selection (#103)
+
+Review together with native sketch patterns, not in S19. MFT acceptance:
+one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
+extrude/cut all hole profiles except selected grid positions, or select
+only a subset. Keep `profiles=` terminology consistent with SolidCraft.
+Candidate API (not final): `sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)]))`
+and `pattern.select([...])`. Indices are pattern-local, zero-based, not
+physical pick coordinates. Do not duplicate pitch calculations or
+individually author the circles. Investigate native pattern instance
+identity, curve-to-profile binding, survival on pitch/count edits,
+selection of exact regions and face-attached cuts. Preserve existing
+production Forge profile selection functionality; do not blindly copy
+the exact_regions boolean into the new public API. Qualify against
+real MFT geometry, native history, hole locations/count and volume.
+No new step number until pattern review is scheduled.
+
 ### Deferred grounding and rigid-group unlocking
 
 Maintainer decision 2026-12-01: no standalone locking implementation now.
