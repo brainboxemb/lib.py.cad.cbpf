@@ -300,9 +300,7 @@ def test_nested_logging_stays_with_own_model(tmp_path: Path) -> None:
         f"{prefix}join/logs/20261201-110000/solidcraft/session.json",
         f"{prefix}stub_join/logs/20261201-110001/forge.log",
     }
-    text = "\n".join(
-        generator._model_results("step0014", None, set(), build, evidence)
-    )
+    text = "\n".join(generator._model_results("step0014", None, set(), build, evidence))
     headings = [line for line in text.splitlines() if line.startswith("#")]
     assert headings == ["## Model results", "### Join", "#### Logging"]
     for path in evidence:
