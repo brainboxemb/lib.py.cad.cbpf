@@ -1,0 +1,83 @@
+"""Render neutral expressions only at the SolidCraft translation boundary."""
+
+from forge.backend.solidcraft.commands.parameters import AddParameterCommand
+from forge.ir.parameter import ParameterIR
+from forge.ir.parameter_units import operand_units
+from forge.ir.scalar import BinaryIR, LiteralIR, NegateIR, ScalarIR
+from forge.shared.diagnostics import ForgeError
+
+
+def translate_parameters(
+    parameters: tuple[ParameterIR, ...],
+) -> tuple[AddParameterCommand, ...]:
+    """Lower declarations in dependency order, preserving authored names."""
+    commands = []
+    for item in parameters:
+        if item.unit not in ("mm", "deg", ""):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_PARAMETER_UNIT",
+                f"Unit {item.unit!r} is not qualified in S29.",
+                "backend_translation",
+            )
+        commands.append(
+            AddParameterCommand(
+                item.name,
+                native_scalar(item.expression, item.unit),
+                item.unit,
+                item.evaluate(),
+            )
+        )
+    return tuple(commands)
+
+
+def native_scalar(value: float | ScalarIR, unit: str = "mm") -> float | str:
+    """Preserve scalar dependencies in a native command field."""
+    if isinstance(value, LiteralIR):
+        return value.value
+    if isinstance(value, ScalarIR):
+        return _expression(value, unit)
+    return value
+
+
+def half_offset(position: float, size: float | ScalarIR) -> float | str:
+    """Retain an associative half-size offset from a literal position."""
+    if isinstance(size, ScalarIR):
+        return f"({_number(position)} mm + ({_expression(size, 'mm')}) / 2)"
+    return position + size / 2
+
+
+def cylinder_base(
+    position: float, height: float | ScalarIR, direction: float
+) -> float | str:
+    """Keep the centered cylinder's base associative with its height."""
+    if isinstance(height, ScalarIR):
+        if direction == 0:
+            return position
+        return (
+            f"({_number(position)} mm - ({_expression(height, 'mm')}) "
+            f"* {_number(direction / 2)})"
+        )
+    return position - height / 2 * direction
+
+
+def _expression(value: ScalarIR, unit: str) -> str:
+    if isinstance(value, LiteralIR):
+        return f"{_number(value.value)} {unit}".rstrip()
+    if isinstance(value, ParameterIR):
+        return value.name
+    if isinstance(value, NegateIR):
+        return f"(-{_expression(value.operand, unit)})"
+    if isinstance(value, BinaryIR):
+        left, right = operand_units(value, unit)
+        return (
+            f"({_expression(value.left, left)} {value.operator} "
+            f"{_expression(value.right, right)})"
+        )
+    raise ForgeError(
+        "BACKEND_UNSUPPORTED_SCALAR", type(value).__name__, "backend_translation"
+    )
+
+
+def _number(value: float) -> str:
+    number = float(value)
+    return str(int(number)) if number.is_integer() else repr(number)
