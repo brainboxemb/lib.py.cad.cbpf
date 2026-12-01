@@ -1,5 +1,6 @@
 """Read immutable Git snapshots without checking out or executing them."""
 
+import re
 import subprocess
 from pathlib import Path
 
@@ -21,6 +22,44 @@ class GitSource:
             check=False,
         )
         return result.stdout.strip() if result.returncode == 0 else None
+
+    def candidate_revision(self, number: int, expected: str) -> str | None:
+        """Resolve the exact tested PR merge, fetching Git data if necessary.
+
+        The checkout and executable renderer remain on the trusted branch.
+        A moved merge ref must never be substituted for tested source.
+        """
+        if number < 1 or not re.fullmatch(r"[a-f0-9]{40}", expected):
+            return None
+        if self.revision(expected) == expected:
+            return expected
+        result = subprocess.run(
+            ["git", "fetch", "--no-tags", "origin", f"refs/pull/{number}/merge"],
+            cwd=self._root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode == 0 and self.revision("FETCH_HEAD") == expected:
+            return expected
+        return None
+
+    def tree(self, revision: str, path: str) -> str | None:
+        """Resolve the exact directory tree, or report its absence."""
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", f"{revision}:{path}"],
+            cwd=self._root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            return None
+        identity = result.stdout.strip()
+        kind = subprocess.check_output(
+            ["git", "cat-file", "-t", identity], cwd=self._root, text=True
+        ).strip()
+        return identity if kind == "tree" else None
 
     def files(self, revision: str) -> list[str]:
         """List paths belonging to a resolved revision."""
