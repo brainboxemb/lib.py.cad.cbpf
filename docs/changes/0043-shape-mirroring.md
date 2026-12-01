@@ -1,9 +1,9 @@
 # Change 0043 — S20 Native Shape mirroring
 
-Status: proposed concrete contract, 2026-12-01; issue #105.
-Maintainer requested S20 following green S19. Earlier approval covers
-shape-level mirroring only; the precise result and source-retention
-contract below still needs approval before source implementation.
+Status: approved for implementation, 2026-12-01; issue #105.
+Maintainer requested proceeding with S20 after review of the proposed
+contract. Scope remains shape-level mirroring only; native qualification
+must establish the result and source-retention contract below.
 
 ## Public API
 
