@@ -251,6 +251,73 @@ def test_native_derived_count_with_unit_cancellation():
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
+
+@pytest.mark.parametrize("suppress_seed", [False, True])
+def test_pattern_construction_suppression_probe(suppress_seed):
+    output, command = _runtime(f"pattern_suppression_{suppress_seed}")
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    evidence = {}
+    with forge:
+        try:
+            source = Box(840, 540, 15, name="Plate").to_ir()
+            (body,) = forge.execute(ModelIR((source,))).created_bodies
+            face = backend._resolve_face(Face(source, Faces.TOP), body)
+            for name, val, unit in (("nx_count", 9, ""), ("pitch_mm", 76, "mm")):
+                _query(backend, "parameters.add", {"name": name, "expression": val, "unit": unit})
+            sketch = _query(backend, "sketch.create", {
+                "name": "Suppression", "plane": {
+                    "face": list(face.point), "body": face.body, "index": face.index
+                }, "project_edges": False
+            })["sketch"]
+            (seed,) = _query(backend, "sketch.circle.center", {"center": [0, 0], "diameter": 20})["curves"]
+            pattern = _query(backend, "sketch.pattern.rectangular", {
+                "entities": [seed], "count": "nx_count", "count2": 7,
+                "spacing": "pitch_mm", "alignment": "center", "alignment2": "center"
+            })
+            before = _grid(backend, sketch, 9, 7, 76)
+            excluded = [(0, 0), (1, 1)] if suppress_seed else [(-2, -2), (2, 2)]
+            selected = [before[i] for i in excluded]
+            evidence.update(pattern=pattern, selected=selected, excluded=excluded)
+            _query(backend, "sketch.construction", {"curves": selected, "value": True})
+            evidence["constructed"] = _query(backend, "sketch.inspect", {"sketch": sketch})
+            _query(backend, "sketch.finish", {})
+            _query(backend, "solid.extrude", {
+                "sketch": sketch, "operation": "cut", "direction": "negative",
+                "through_all": True, "targets": [body], "profiles": "all"
+            })
+            evidence["initial_holes"] = _hole_count(forge)
+            for name, val, label in [
+                ("pitch_mm", 70, "pitch"), ("nx_count", 11, "expand"),
+                ("nx_count", 3, "shrink"), ("nx_count", 9, "restore")
+            ]:
+                changed = _query(backend, "parameters.change", {"name": name, "expression": val})
+                evidence[label] = {"change": changed, "sketch": _query(backend, "sketch.inspect", {"sketch": sketch})}
+                if not changed["errors"]:
+                    evidence[label]["holes"] = _hole_count(forge)
+            forge.save(output / "model.sc")
+        finally:
+            (output / "suppression-evidence.json").write_text(json.dumps(evidence, indent=2))
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        try:
+            _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+            evidence["reopen"] = _query(reopened, "sketch.inspect", {"sketch": sketch})
+            remaining = [c["id"] for c in evidence["reopen"]["curves"] if c.get("construction")]
+            if remaining:
+                _query(reopened, "sketch.construction", {"sketch": sketch, "curves": remaining, "value": False})
+                _query(reopened, "sketch.finish", {})
+                evidence["reenabled"] = _query(reopened, "sketch.inspect", {"sketch": sketch})
+                evidence["reenabled_holes"] = _hole_count(fresh)
+        finally:
+            (output / "suppression-evidence.json").write_text(json.dumps(evidence, indent=2))
+            (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+
+
 def _grid(backend, sketch, nx, ny, pitch):
     inspected = _query(backend, "sketch.inspect", {"sketch": sketch})
     circles = [
