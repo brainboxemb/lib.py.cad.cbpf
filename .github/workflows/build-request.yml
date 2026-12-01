@@ -37,7 +37,7 @@ jobs:
             -f mode=all-steps -f run_strategy=continue-on-error
           {
             echo "## Regression dispatched"
-            echo "Branch: `$ref`"
+            printf 'Branch: `%s`\n' "$ref"
             echo "Mode: all-steps; layer: all; strategy: continue-on-error."
             echo "Dispatch accepted; regression result is not yet known."
             echo "[Step qualification runs](https://github.com/$GITHUB_REPOSITORY/actions/workflows/ci.yml)"
