@@ -1,0 +1,343 @@
+"""User-facing geometry operations over one immutable intent."""
+
+from __future__ import annotations
+
+from typing import overload
+
+from forge.frontend.authoring import register, require_body_copy_source, require_owned
+from forge.frontend.parameters import Scalar, dimension_value
+from forge.frontend.rotation import rotation_arguments
+from forge.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
+    BodyCopyIR,
+    BodyMirrorIR,
+    BodyRenameIR,
+    BooleanIR,
+    Face,
+    Reference,
+    ShapeIR,
+    body_label,
+)
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Anchor, Axis, Faces, Plane
+
+__all__ = ["Shape"]
+
+
+class Shape:
+    """A geometry object with shared placement and composition operations."""
+
+    def __init__(self, intent: ShapeIR) -> None:
+        """Own one immutable backend-neutral shape definition."""
+        self._intent = intent
+        register(self, intent=intent)
+
+    def __add__(self, other: Shape) -> Shape:
+        """Create a composite Shape by Boolean union."""
+        if not isinstance(other, Shape):
+            return NotImplemented
+        require_owned(self, other)
+        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir()), name=self.name))
+        register(result, self, other)
+        return result
+
+    def __or__(self, other: Shape) -> Shape:
+        """Alias for Boolean union (+)."""
+        return self + other
+
+    def __sub__(self, other: Shape) -> Shape:
+        """Subtract the right shape from the left shape."""
+        if not isinstance(other, Shape):
+            return NotImplemented
+        require_owned(self, other)
+        result = Shape(
+            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut"), name=self.name)
+        )
+        register(result, self, other)
+        return result
+
+    def __and__(self, other: Shape) -> Shape:
+        """Keep the geometry shared by both shapes."""
+        if not isinstance(other, Shape):
+            return NotImplemented
+        require_owned(self, other)
+        result = Shape(
+            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect"), name=self.name)
+        )
+        register(result, self, other)
+        return result
+
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape:
+        """Return a new Shape at a relative XYZ displacement in mm.
+
+        Primitive moves set initial placement; composite moves preserve
+        an ordered body operation in history.
+
+        Args:
+            x: Relative displacement along X.
+            y: Relative displacement along Y.
+            z: Relative displacement along Z.
+
+        Returns:
+            A translated shape without modifying the original.
+        """
+        require_owned(self)
+        result = Shape(
+            self._intent.translated(
+                dimension_value(x), dimension_value(y), dimension_value(z)
+            )
+        )
+        register(result, self)
+        return result
+
+    @overload
+    def rotate(self, axis: Axis, angle: Scalar) -> Shape: ...
+
+    @overload
+    def rotate(self, *, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape: ...
+
+    def rotate(
+        self,
+        axis: Axis | None = None,
+        angle: Scalar | None = None,
+        *,
+        x: Scalar | None = None,
+        y: Scalar | None = None,
+        z: Scalar | None = None,
+    ) -> Shape:
+        """Rotate around the authored origin, using axis-angle or keyword XYZ.
+
+        Args:
+            axis: One principal owner axis, together with angle.
+            angle: Degrees about axis.
+            x: Rotation about owner X in degrees; omitted means zero.
+            y: Rotation about owner Y in degrees; omitted means zero.
+            z: Rotation about owner Z in degrees; omitted means zero.
+
+        Returns:
+            A new shape retaining the source origin, name and native history.
+
+        Raises:
+            ForgeError: Invalid or mixed rotation forms, or invalid angles.
+        """
+        require_owned(self)
+        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
+        result = Shape(
+            self._intent.rotated(
+                dimension_value(angles[0]),
+                dimension_value(angles[1]),
+                dimension_value(angles[2]),
+            )
+        )
+        register(result, self)
+        return result
+
+    def mirror(self, plane: Plane) -> Shape:
+        """Reflect this shape across a named plane of its owning component.
+
+        Args:
+            plane: XY, XZ or YZ plane through the owner origin.
+
+        Returns:
+            A new reflected shape replacing the source among authored roots.
+        """
+        require_owned(self)
+        result = Shape(ShapeIR(BodyMirrorIR(self._intent, plane), name=self.name))
+        register(result, self)
+        return result
+
+    @property
+    def name(self) -> str | None:
+        """Return the authored body name, or None before an explicit name."""
+        return self._intent.name
+
+    def rename(self, name: str) -> Shape:
+        """Return an immutable handle with a new authored body name.
+
+        Args:
+            name: Nonempty new body name.
+
+        Returns:
+            A renamed shape replacing the source among authored roots.
+        """
+        require_owned(self)
+        label = body_label(name)
+        if label is None:
+            raise ForgeError(
+                "INVALID_BODY_NAME", "Expected a body name.", "model_definition"
+            )
+        result = Shape(ShapeIR(BodyRenameIR(self._intent, label), name=label))
+        register(result, self)
+        return result
+
+    def copy(self, *, name: str | None = None) -> Shape:
+        """Return an independent copy without consuming the source body.
+
+        Args:
+            name: Optional authored name for the independent copy.
+
+        Returns:
+            A new shape retaining an explicit source dependency.
+        """
+        require_body_copy_source(self)
+        return Shape(ShapeIR(BodyCopyIR(self._intent), name=name))
+
+    def at(
+        self,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        z: Scalar = 0,
+        *,
+        anchor: Anchor | str | None = None,
+    ) -> Shape:
+        """Return a shape positioned at absolute XYZ coordinates in mm.
+
+        Args:
+            x: Absolute X coordinate.
+            y: Absolute Y coordinate.
+            z: Absolute Z coordinate.
+            anchor: Primitive bounds datum; None uses the inherited local origin.
+
+        Returns:
+            A new positioned shape, preserving its original local datum.
+
+        Raises:
+            ForgeError: Invalid coordinates or an explicit composite anchor.
+        """
+        require_owned(self)
+        result = Shape(
+            self._intent.positioned(
+                dimension_value(x), dimension_value(y), dimension_value(z), anchor
+            )
+        )
+        register(result, self)
+        return result
+
+    def attach(self, target: Reference, child: Reference) -> Shape:
+        """Mate two object-owned datums, returning a new positioned child.
+
+        Args:
+            target: Reference on the target primitive.
+            child: Reference on this exact immutable shape.
+
+        Returns:
+            A new shape with coincident points and opposed outward normals.
+
+        Raises:
+            ForgeError: Invalid ownership or unsupported attachment.
+        """
+        if not isinstance(child, Reference) or child.owner is not self._intent:
+            raise ForgeError(
+                "INVALID_REFERENCE",
+                "Child reference must belong to this shape.",
+                "model_definition",
+            )
+        require_owned(self)
+        if isinstance(target, Reference):
+            require_owned(target.owner)
+        result = Shape(ShapeIR(AttachmentIR(target, child), name=self.name))
+        register(result, self)
+        return result
+
+    def on(self, target: Reference, *, x: float = 0, y: float = 0) -> Shape:
+        """Place the local bottom on a target datum with local XY offsets.
+
+        Args:
+            target: Cardinal datum on the target primitive.
+            x: Offset along the target's local X tangent in mm.
+            y: Offset along the target's local Y tangent in mm.
+
+        Returns:
+            A new oriented child, without an implicit Boolean.
+        """
+        require_owned(self)
+        if isinstance(target, Reference):
+            require_owned(target.owner)
+        result = Shape(
+            ShapeIR(AttachmentIR(target, self.bottom, (x, y)), name=self.name)
+        )
+        register(result, self)
+        return result
+
+    def align(self, target: Reference, child: Reference) -> Shape:
+        """Align parallel datum planes while retaining child orientation.
+
+        Args:
+            target: Cardinal reference on the target primitive.
+            child: Cardinal reference on this exact immutable shape.
+
+        Returns:
+            A new child translated only along the target normal.
+
+        Raises:
+            ForgeError: Invalid ownership or nonparallel datum planes.
+        """
+        if not isinstance(child, Reference) or child.owner is not self._intent:
+            raise ForgeError(
+                "INVALID_REFERENCE",
+                "Child reference must belong to this shape.",
+                "model_definition",
+            )
+        require_owned(self)
+        if isinstance(target, Reference):
+            require_owned(target.owner)
+        result = Shape(ShapeIR(AlignmentIR(target, child), name=self.name))
+        register(result, self)
+        return result
+
+    def face(self, selector: Faces) -> Face:
+        """Select an actual planar face by its owner-local outward normal.
+
+        Args:
+            selector: One of the six cardinal Faces values.
+
+        Returns:
+            An immutable unresolved face reference, not a construction datum.
+        """
+        require_owned(self)
+        return Face(self._intent, selector)
+
+    @property
+    def origin(self) -> Reference:
+        """The authored local origin."""
+        return Reference(self._intent, "origin")
+
+    @property
+    def center(self) -> Reference:
+        """The primitive's local center."""
+        return Reference(self._intent, "center")
+
+    @property
+    def top(self) -> Reference:
+        """The local +Z datum."""
+        return Reference(self._intent, "top")
+
+    @property
+    def bottom(self) -> Reference:
+        """The local -Z datum."""
+        return Reference(self._intent, "bottom")
+
+    @property
+    def left(self) -> Reference:
+        """The local -X datum."""
+        return Reference(self._intent, "left")
+
+    @property
+    def right(self) -> Reference:
+        """The local +X datum."""
+        return Reference(self._intent, "right")
+
+    @property
+    def front(self) -> Reference:
+        """The local -Y datum."""
+        return Reference(self._intent, "front")
+
+    @property
+    def back(self) -> Reference:
+        """The local +Y datum."""
+        return Reference(self._intent, "back")
+
+    def to_ir(self) -> ShapeIR:
+        """Return the immutable intent; no second tree is built."""
+        return self._intent

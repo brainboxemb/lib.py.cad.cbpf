@@ -145,6 +145,14 @@ def validate_bindings(
     auxiliary = set(config.get("auxiliary_types", []))
     decorators = set(config.get("decorators", []))
     functions = set(config.get("functions", []))
+    function_modules = set(config.get("function_modules", []))
+    module_functions = {
+        f"{name}.{member}"
+        for name in function_modules
+        for member in package[name.removeprefix("forge.")].exports or []
+    }
+    if not module_functions <= functions:
+        raise ValueError("Unbound module function export")
     result_types = set(config.get("result_types", []))
     if (
         constructors & auxiliary
@@ -152,7 +160,14 @@ def validate_bindings(
         or functions & (constructors | auxiliary | decorators | result_types)
         or result_types & (constructors | auxiliary | decorators)
         or not result_types <= set(owners)
-        or constructors | auxiliary | decorators | result_types | functions
+        or function_modules
+        & (constructors | auxiliary | decorators | result_types | functions)
+        or constructors
+        | auxiliary
+        | decorators
+        | result_types
+        | (functions - module_functions)
+        | function_modules
         != exported - {"forge.ForgeError"}
     ):
         raise ValueError("Unbound public modeling export")
@@ -384,12 +399,15 @@ def _validate_parameters(
     if len(params) != len(declared):
         raise ValueError(f"Parameter count mismatch: {symbol}")
     for param, spec in zip(params, declared, strict=True):
+        default = param.default
+        if param.kind.value == "variadic positional" and str(default) == "()":
+            default = None
         if (
             (not binary and param.name != spec["name"])
             or str(param.annotation) != spec["type"]
             or param.kind.value != spec.get("kind", "positional or keyword")
-            or (param.default is None) != ("default" not in spec)
-            or ("default" in spec and not _default_matches(str(param.default), spec))
+            or (default is None) != ("default" not in spec)
+            or ("default" in spec and not _default_matches(str(default), spec))
         ):
             raise ValueError(f"Parameter contract mismatch: {symbol}.{param.name}")
 
@@ -430,6 +448,7 @@ def _syntax(op: dict[str, Any]) -> str:
             default = (
                 f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
             )
-        params.append(p["name"] + default)
+        star = "*" if p.get("kind") == "variadic positional" else ""
+        params.append(star + p["name"] + default)
     prefix = f"{op.get('receiver', 'shape')}." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"

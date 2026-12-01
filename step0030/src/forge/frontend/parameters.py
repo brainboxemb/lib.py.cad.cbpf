@@ -1,0 +1,189 @@
+"""Public symbolic scalar values and arithmetic helpers."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass
+from typing import Literal, TypeAlias
+
+from forge.ir.parameter import ParameterIR
+from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
+from forge.shared.diagnostics import ForgeError
+
+
+@dataclass(frozen=True, eq=False)
+class Expression:
+    """A symbolic value that retains its backend-neutral expression."""
+
+    ir: ScalarIR
+
+    def __add__(self, other: Scalar) -> Expression:
+        """Add a scalar without evaluating it."""
+        return self._binary("+", other)
+
+    def __radd__(self, other: Scalar) -> Expression:
+        """Add this expression to a left operand."""
+        return self._binary("+", other, reverse=True)
+
+    def __sub__(self, other: Scalar) -> Expression:
+        """Subtract a scalar symbolically."""
+        return self._binary("-", other)
+
+    def __rsub__(self, other: Scalar) -> Expression:
+        """Subtract this expression from a left operand."""
+        return self._binary("-", other, reverse=True)
+
+    def __mul__(self, other: Scalar) -> Expression:
+        """Multiply by a scalar symbolically."""
+        return self._binary("*", other)
+
+    def __rmul__(self, other: Scalar) -> Expression:
+        """Multiply a left operand by this expression."""
+        return self._binary("*", other, reverse=True)
+
+    def __truediv__(self, other: Scalar) -> Expression:
+        """Divide by a scalar symbolically."""
+        return self._binary("/", other)
+
+    def __rtruediv__(self, other: Scalar) -> Expression:
+        """Divide a left operand by this expression."""
+        return self._binary("/", other, reverse=True)
+
+    def __neg__(self) -> Expression:
+        """Negate the symbolic value."""
+        return Expression(NegateIR(self.ir))
+
+    def __pos__(self) -> Expression:
+        """Retain this symbolic value."""
+        return self
+
+    def __eq__(self, other: object) -> bool:
+        """Reject implicit comparison of a symbolic expression."""
+        raise ForgeError(
+            "SYMBOLIC_PYTHON_VALUE",
+            "Use pv() for Python comparisons.",
+            "model_definition",
+        )
+
+    def __ne__(self, other: object) -> bool:
+        """Reject implicit comparison of a symbolic expression."""
+        return self.__eq__(other)
+
+    def __bool__(self) -> bool:
+        """Reject implicit evaluation in Python control flow."""
+        raise ForgeError(
+            "SYMBOLIC_PYTHON_VALUE",
+            "Use pv() for Python control flow.",
+            "model_definition",
+        )
+
+    def _binary(
+        self,
+        operator: Literal["+", "-", "*", "/"],
+        other: Scalar,
+        *,
+        reverse: bool = False,
+    ) -> Expression:
+        left, right = self.ir, _scalar_ir(other)
+        if reverse:
+            left, right = right, left
+        return Expression(BinaryIR(operator, left, right))
+
+
+Scalar: TypeAlias = int | float | Expression
+
+
+class Parameter(Expression):
+    """An explicitly named editable or dependent model parameter."""
+
+    def __init__(self, name: str, value: Scalar, *, unit: str | None = None) -> None:
+        """Create a named declaration, retaining its input expression.
+
+        Args:
+            name: Public identifier.
+            value: Literal or symbolic expression defining the parameter.
+            unit: Optional explicit unit; otherwise infer from the name or use.
+        """
+        super().__init__(
+            ParameterIR(
+                name, _scalar_ir(value), _unit_from_name(name) if unit is None else unit
+            )
+        )
+
+
+_PV_READS: ContextVar[set[str] | None] = ContextVar("pv_reads", default=None)
+
+
+@contextmanager
+def track_pv_reads() -> Iterator[set[str]]:
+    """Collect explicit numeric snapshots within one model-load context."""
+    reads: set[str] = set()
+    token = _PV_READS.set(reads)
+    try:
+        yield reads
+    finally:
+        _PV_READS.reset(token)
+
+
+def pv(value: Scalar) -> int | float:
+    """Read the present numeric value, intentionally breaking this dependency."""
+    expression = _scalar_ir(value)
+    reads = _PV_READS.get()
+    if reads is not None:
+        reads.update(_parameter_names(expression))
+    number = expression.evaluate()
+    return int(number) if number.is_integer() else number
+
+
+def half(value: Scalar) -> Scalar:
+    """Return one half, preserving symbolic dependencies."""
+    return value / 2
+
+
+def midpoint(a: Scalar, b: Scalar) -> Scalar:
+    """Return the mean of two values without flattening expressions."""
+    return half(a + b)
+
+
+def dimension_value(value: Scalar) -> float | ScalarIR:
+    """Convert an authored scalar into the neutral dimension input."""
+    return value.ir if isinstance(value, Expression) else value
+
+
+def bind_parameter(name: str, value: object) -> object:
+    """Bind a direct public assignment; leave ordinary non-scalars unchanged."""
+    if isinstance(value, Parameter) and isinstance(value.ir, ParameterIR):
+        if value.ir.name == name:
+            return value
+    if isinstance(value, (int, float, Expression)) and not isinstance(value, bool):
+        return Parameter(name, value)
+    return value
+
+
+def _parameter_names(value: ScalarIR) -> set[str]:
+    if isinstance(value, ParameterIR):
+        return {value.name} | _parameter_names(value.expression)
+    if isinstance(value, BinaryIR):
+        return _parameter_names(value.left) | _parameter_names(value.right)
+    if isinstance(value, FunctionIR):
+        return set().union(*(_parameter_names(arg) for arg in value.arguments))
+    if isinstance(value, NegateIR):
+        return _parameter_names(value.operand)
+    return set()
+
+
+def _scalar_ir(value: Scalar) -> ScalarIR:
+    if isinstance(value, Expression):
+        return value.ir
+    return LiteralIR(value)
+
+
+def _unit_from_name(name: str) -> str | None:
+    suffix = name.rsplit("_", 1)[-1] if "_" in name else None
+    if suffix in ("count", "ratio"):
+        return ""
+    if suffix in ("mm", "cm", "m", "in", "ft", "deg", "rad"):
+        return suffix
+    return None
