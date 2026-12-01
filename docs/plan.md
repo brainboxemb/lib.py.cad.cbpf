@@ -5,19 +5,15 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Maintenance before Step0015 (#79)
+### Step0015 — Component context (#84)
 
-S14 candidate run 46621600553 passed all five gates; PR #78 merged to dev
-at 64dcab1e. Confirm permanent publication, restore Pages and historical
-snapshot status, audit issues/branches and run all-step regression.
-See [change 0035](changes/0035-pages-maintenance.md). Stable promotion is
-a separate review boundary.
+S1–S14 full read-only regression passed at dev 2910ab29 (run 46630068173); build request workflow deployed to main and synchronized to dev (#82/#83). S15 design proposed in [change 0037](changes/0037-component-context.md); await explicit public-contract approval before implementation. Native SolidCraft/MitCAD schema review recorded; first native probe belongs to S15 candidate. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0015 | Component context (`with Component()`) |
+| 0015 | Component context (`with Component("Bracket")`) — proposed |
 | 0016 | Component decorator (same context/IR) |
 | 0017 | Component copy |
 | 0018 | Component placement |
@@ -61,4 +57,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S14 integration -> maintenance -> S15 component context -> S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S14 are merged to dev; stable CAD source promotion remains separate.
+S15 component context -> S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S14 are qualified and merged to dev; stable CAD source promotion remains separate.
