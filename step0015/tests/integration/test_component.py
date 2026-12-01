@@ -34,5 +34,7 @@ def test_component_example():
     stub = evidence / "stub_component_context"
     stub.mkdir(parents=True, exist_ok=True)
     (stub / "execution.json").write_text(
-        json.dumps({**asdict(result), "status": "passed", "trace": backend.trace}, indent=2)
+        json.dumps(
+            {**asdict(result), "status": "passed", "trace": backend.trace}, indent=2
+        )
     )

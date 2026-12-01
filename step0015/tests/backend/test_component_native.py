@@ -18,9 +18,20 @@ def test_native_component_ownership():
     output = evidence / "examples/component_context"
     output.mkdir(parents=True, exist_ok=True)
     command = (
-        "docker", "run", "--rm", "-i", "--network", "none", "--user",
-        f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-v",
-        f"{output}:{output}", runtime["image_id"], "solidcraft-cli",
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
     )
     forge = Forge()
     forge.configure_logging(output / "logs")
@@ -46,6 +57,13 @@ def test_native_component_ownership():
     assert len(nodes[part.component]["bodies"]) == 2
     (occurrence,) = nodes[part.component]["occurrences"]
     assert occurrence["id"] == part.occurrence
+    assert occurrence["transform"] == [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+    ]
+    assert occurrence["grounded"] == part.grounded
     assert len(bodies) == 3
     assert all(body.closed for body in bodies)
     assert [body.volume_mm3 for body in bodies] == pytest.approx(
@@ -54,20 +72,35 @@ def test_native_component_ownership():
     assert bodies[0].minimum == pytest.approx((-55, -5, -5))
     assert bodies[1].minimum == pytest.approx((40, -5, -10))
     assert bodies[2].minimum == pytest.approx((-30, -20, -5))
+    assert bodies[0].maximum == pytest.approx((-45, 5, 5))
+    assert bodies[1].maximum == pytest.approx((50, 5, 10))
+    assert bodies[2].maximum == pytest.approx((30, 20, 5))
     reopened = SolidCraftBackend(command, workspace=output)
     fresh = Forge()
     fresh.configure_backend(reopened)
     with fresh:
         reopened._require_session().call(
-            "execute", {"command": "doc.open", "params": {"path": str(output / "model.sc")}}
+            "execute",
+            {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
         )
         after = _tree(reopened)
         assert sorted(fresh.measure(), key=lambda body: body.volume_mm3) == bodies
-    assert after["components"] == tree["components"]
+    # The design root adopts the saved filename; component identities do not change.
+    after_nodes = {node["id"]: node for node in after["components"]}
+    assert after_nodes.keys() == nodes.keys()
+    assert after_nodes[part.component] == nodes[part.component]
+    assert {k: v for k, v in after_nodes[0].items() if k != "name"} == {
+        k: v for k, v in nodes[0].items() if k != "name"
+    }
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
-    (output / "execution.json").write_text(json.dumps({**asdict(result), "status": "passed"}, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
     (output / "verification.json").write_text(
-        json.dumps({"result": "passed", "observed": [asdict(body) for body in bodies]}, indent=2)
+        json.dumps(
+            {"result": "passed", "observed": [asdict(body) for body in bodies]},
+            indent=2,
+        )
     )
 
 

@@ -17,9 +17,13 @@ class ComponentIR:
         """Validate the limited first component contract."""
         if not isinstance(self.name, str) or not self.name.strip():
             raise ForgeError(
-                "INVALID_COMPONENT_NAME", "Expected a nonempty name.", "model_definition"
+                "INVALID_COMPONENT_NAME",
+                "Expected a nonempty name.",
+                "model_definition",
             )
-        if not self.objects or not all(isinstance(obj, ShapeIR) for obj in self.objects):
+        if not self.objects or not all(
+            isinstance(obj, ShapeIR) for obj in self.objects
+        ):
             raise ForgeError(
                 "INVALID_COMPONENT_CONTEXT",
                 "A component must contain at least one solid root.",

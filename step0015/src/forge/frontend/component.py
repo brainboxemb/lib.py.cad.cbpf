@@ -23,7 +23,9 @@ class Component:
         """
         if not isinstance(name, str) or not name.strip():
             raise ForgeError(
-                "INVALID_COMPONENT_NAME", "Expected a nonempty name.", "model_definition"
+                "INVALID_COMPONENT_NAME",
+                "Expected a nonempty name.",
+                "model_definition",
             )
         self._name = name
         self._scope: AbstractContextManager[dict[int, object]] | None = None

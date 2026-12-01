@@ -210,22 +210,32 @@ class SolidCraftBackend(Backend):
                 name = observed.get("name")
                 grounded = observed.get("grounded")
                 if (
-                    type(component_id) is not int or component_id <= 0
-                    or type(occurrence_id) is not int or occurrence_id <= 0
+                    type(component_id) is not int
+                    or component_id <= 0
+                    or type(occurrence_id) is not int
+                    or occurrence_id <= 0
                     or observed.get("parent") != 0
-                    or not isinstance(name, str) or not name
+                    or not isinstance(name, str)
+                    or not name
                     or type(grounded) is not bool
                     or any(
-                        item.component == component_id or item.occurrence == occurrence_id
+                        item.component == component_id
+                        or item.occurrence == occurrence_id
                         for item in components
                     )
                 ):
-                    raise self._invalid("Invalid native component or occurrence identity.")
+                    raise self._invalid(
+                        "Invalid native component or occurrence identity."
+                    )
             local, local_sketches, local_features = self._execute_solids(group)
             bodies.extend(local)
             sketches.extend(local_sketches)
             features.extend(local_features)
             if component is not None:
+                assert isinstance(component_id, int)
+                assert isinstance(occurrence_id, int)
+                assert isinstance(name, str)
+                assert isinstance(grounded, bool)
                 components.append(
                     ComponentResult(component_id, occurrence_id, name, local, grounded)
                 )

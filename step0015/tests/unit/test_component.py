@@ -38,8 +38,8 @@ def test_failed_scope_restores_root(tmp_path: Path):
     model = tmp_path / "model.py"
     model.write_text(
         'from forge import Box, Component\ntry:\n    with Component("Failed"):\n'
-        '        Box(1, 2, 3)\n        raise ValueError()\n'
-        'except ValueError:\n    pass\nBox(4, 5, 6)\n'
+        "        Box(1, 2, 3)\n        raise ValueError()\n"
+        "except ValueError:\n    pass\nBox(4, 5, 6)\n"
     )
     assert len(Forge().load_model(model).objects) == 1
 
@@ -47,7 +47,7 @@ def test_failed_scope_restores_root(tmp_path: Path):
 def test_explicit_component_selection(tmp_path: Path):
     model = tmp_path / "model.py"
     model.write_text(
-        'from forge import Box, Component\nBox(1, 1, 1)\n'
+        "from forge import Box, Component\nBox(1, 1, 1)\n"
         'with Component("Part") as model:\n    Box(1, 2, 3)\n'
     )
     (part,) = Forge().load_model(model).objects
