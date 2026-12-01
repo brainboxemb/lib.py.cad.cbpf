@@ -82,7 +82,9 @@ class ContourVertexIR:
         _validate_position(self.point)
         _validate_label(self.name)
         if self.radius is not None:
-            object.__setattr__(self, "radius", positive_dimension(self.radius, "radius"))
+            object.__setattr__(
+                self, "radius", positive_dimension(self.radius, "radius")
+            )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the authored vertex."""
@@ -232,7 +234,8 @@ class SketchIR:
                 "model_definition",
             )
         if not isinstance(self.entities, tuple) or not all(
-            isinstance(entity, (Rectangle2DIR, Circle2DIR, ContourIR)) for entity in self.entities
+            isinstance(entity, (Rectangle2DIR, Circle2DIR, ContourIR))
+            for entity in self.entities
         ):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"

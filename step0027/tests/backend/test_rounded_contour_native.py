@@ -14,15 +14,28 @@ from forge.forge import Forge
 from forge.ir import ModelIR
 
 
-@pytest.mark.parametrize("case", ["rounded_rectangle", "rounded_concave", "rounded_face"])
+@pytest.mark.parametrize(
+    "case", ["rounded_rectangle", "rounded_concave", "rounded_face"]
+)
 def test_rounded_native(case):
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
     runtime = json.loads((output.parents[1] / "runtime.json").read_text())
     command = (
-        "docker", "run", "--rm", "-i", "--network", "none",
-        "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
-        "-v", f"{output}:{output}", runtime["image_id"], "solidcraft-cli",
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
     )
     correction = 1 - math.pi / 4
     if case == "rounded_concave":
@@ -45,7 +58,9 @@ def test_rounded_native(case):
     ir = ModelIR((model.to_ir(),))
     forge = Forge()
     if case == "rounded_rectangle":
-        ir = forge.load_model(Path(__file__).resolve().parents[2] / "examples/rounded_rectangle/model.py")
+        ir = forge.load_model(
+            Path(__file__).resolve().parents[2] / "examples/rounded_rectangle/model.py"
+        )
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     design = output / "model.sc"
@@ -75,15 +90,33 @@ def test_rounded_native(case):
         _query(reopened, "doc.open", {"path": str(design.resolve())})
         assert fresh.measure() == bodies
         after = _query(reopened, "sketch.inspect", {"sketch": identity})
-        assert {c["id"] for c in after["curves"]} == {c["id"] for c in observed["curves"]}
+        assert {c["id"] for c in after["curves"]} == {
+            c["id"] for c in observed["curves"]
+        }
     _write(output / "ir.json", ir.to_dict())
-    _write(output / "execution.json", {**asdict(result), "status": "passed", "commands": commands})
-    _write(output / "verification.json", {"result": "passed", "expected_area": area, "expected_volume": volume, "observed": observed, "reopened": after})
+    _write(
+        output / "execution.json",
+        {**asdict(result), "status": "passed", "commands": commands},
+    )
+    _write(
+        output / "verification.json",
+        {
+            "result": "passed",
+            "expected_area": area,
+            "expected_volume": volume,
+            "observed": observed,
+            "reopened": after,
+        },
+    )
     _write(output / "session.json", backend.trace)
 
 
 def _query(backend, command, params):
-    return backend._payload(backend._require_session().call("execute", {"command": command, "params": params}))
+    return backend._payload(
+        backend._require_session().call(
+            "execute", {"command": command, "params": params}
+        )
+    )
 
 
 def _write(path, value):
