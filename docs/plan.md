@@ -18,12 +18,12 @@ Review and qualify each concrete step:
 | S31 (planned) | Function-based root models; signature binding and normal helper functions |
 | S32 (planned) | OO model definitions and component parameter scope; shared/local dependencies |
 
-S29 has been accepted on dev (not promoted to main). S30 candidate #151
-retains symbolic planar dimensions, contour points and extrusion extents.
-Native plate parameter edits are proven; the corner-radius edit currently
-moves unconstrained contour points, so investigate sharp-corner constraints
-without weakening geometry assertions. Continue with transforms, CADMath
-and additional units after this proof. Later step contracts need separate review. Review bound-relative selectors
+S29 has been accepted on dev (not promoted to main). S30 candidate #151 has passed all focused gates (run 46728111339),
+including native parameter edits of plate dimensions and hole positions,
+contour widths and corner radii, transforms, units and CADMath. A separate
+native three-point arc feasibility probe #154 and normal qualification
+remain before acceptance. The S31 contract proposal is in draft PR #153.
+Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.
@@ -99,13 +99,9 @@ not a replacement for the existing Forge operator API.
 Draft-PR focus has passed live qualification. Verify manual Actions
 dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
-to exploratory evidence requires separate review. #143 tracks integration
-test discovery: the contour fixtures now run in the established integration
-gate, but separate inherited fixture modules require audit. S26–S28
-correction uses explicit ci.yml active_steps to republish all three
-snapshots; remove that temporary list when scheduling the next step so
-the usual newest-step qualification resumes.
+to exploratory evidence requires separate review. Integration test discovery
+(#143) and normal newest-step selection have been restored on dev.
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S28 are accepted on dev; S26–S28 corrected in PR #141 with all candidate gates green. Permanent dev qualification 46710489057 passed. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S29 are accepted on dev. Permanent S29 qualification 46722627466 passed. Stable source promotion remains separate.
