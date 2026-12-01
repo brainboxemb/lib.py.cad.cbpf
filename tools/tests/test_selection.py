@@ -127,3 +127,29 @@ def test_active_step_is_complete_qualification(tmp_path: Path) -> None:
     config.write_text(content + "active_step: step9999\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Unknown active step"):
         select(tmp_path, "dev", False, active_step=True)
+
+
+def test_active_steps_qualify_all_corrected_snapshots(tmp_path: Path) -> None:
+    for name in ("step0001", "step0002", "step0003"):
+        owner = tmp_path / name
+        owner.mkdir()
+        (owner / "pyproject.toml").touch()
+    config = tmp_path / "ci.yml"
+    content = (
+        "schema: 1\n"
+        "steps: {step0001: [unit], step0002: [static, unit], step0003: [backend]}\n"
+    )
+    config.write_text(content + "active_steps: [step0002, step0003]\n")
+    active = select(tmp_path, "dev", False, active_step=True)
+    assert active.mode == "qualification"
+    assert active.steps == {"step0002": ["static", "unit"], "step0003": ["backend"]}
+    assert len(select(tmp_path, "dev", False, all_steps=True).steps) == 3
+    for invalid in ("[]", "[step0002, step0002]", "[step9999]"):
+        config.write_text(content + f"active_steps: {invalid}\n")
+        with pytest.raises(ValueError):
+            select(tmp_path, "dev", False, active_step=True)
+    config.write_text(
+        content + "active_step: step0003\nactive_steps: [step0002, step0003]\n"
+    )
+    with pytest.raises(ValueError, match="Choose active_step or active_steps"):
+        select(tmp_path, "dev", False, active_step=True)

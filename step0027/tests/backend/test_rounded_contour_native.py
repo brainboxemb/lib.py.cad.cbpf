@@ -101,6 +101,7 @@ def test_rounded_native(case):
     _write(
         output / "verification.json",
         {
+            "execution_id": result.execution_id,
             "result": "passed",
             "expected_area": area,
             "expected_volume": volume,
