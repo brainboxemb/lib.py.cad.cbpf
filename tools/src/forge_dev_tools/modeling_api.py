@@ -143,11 +143,15 @@ def validate_bindings(
     constructors = set(config["constructors"])
     exported = {f"forge.{name}" for name in package.exports or []}
     auxiliary = set(config.get("auxiliary_types", []))
-    if constructors & auxiliary or constructors | auxiliary != exported - {
-        "forge.ForgeError"
-    }:
+    decorators = set(config.get("decorators", []))
+    if (
+        constructors & auxiliary
+        or decorators & (constructors | auxiliary)
+        or constructors | auxiliary | decorators != exported - {"forge.ForgeError"}
+    ):
         raise ValueError("Unbound public modeling export")
     expected.update(f"{name}.__init__" for name in constructors)
+    expected.update(decorators)
     for name in constructors:
         constructor = package[name.removeprefix("forge.")]
         if name in owners:
@@ -183,6 +187,10 @@ def validate_bindings(
             op["form"] == "constructor" and symbols[0] != f"forge.{op['name']}.__init__"
         ):
             raise ValueError(f"Constructor name mismatch: {op['id']}")
+        elif op["form"] == "decorator" and (
+            symbols[0] != f"forge.{op['name']}" or symbols[0] not in decorators
+        ):
+            raise ValueError(f"Decorator name mismatch: {op['id']}")
         elif op["form"] == "method" and symbols[0] != f"{owner_path}.{op['name']}":
             raise ValueError(f"Method name mismatch: {op['id']}")
         for symbol in symbols:
@@ -213,6 +221,12 @@ def validate_bindings(
             expected_return = package[return_path.removeprefix("forge.")]
             if op["returns"] != return_path.rsplit(".", 1)[-1]:
                 raise ValueError(f"Unsupported return contract: {op['id']}")
+            if op["form"] == "decorator":
+                if not member.is_function or str(member.returns) != (
+                    f"Callable[..., {op['returns']}]"
+                ):
+                    raise ValueError(f"Decorator factory return mismatch: {symbol}")
+                continue
             if op["form"] == "constructor":
                 returned = package[symbol.removeprefix("forge.").rsplit(".", 1)[0]]
             elif str(member.returns) == "Self":
