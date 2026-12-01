@@ -18,8 +18,7 @@ from forge.forge import Forge
         ("(Rectangle2D(4, 4) - Circle2D(d=2)).extrude(2)", 1),
         ("with Sketch() as sketch:\n    Rectangle2D(4, 4)", 1),
         (
-            "with Sketch() as sketch:\n    Rectangle2D(4, 4)\n"
-            "sketch.extrude(2)",
+            "with Sketch() as sketch:\n    Rectangle2D(4, 4)\nsketch.extrude(2)",
             1,
         ),
         ("Box(1, 2, 3); model = Box(2, 3, 4)", 1),
@@ -27,9 +26,7 @@ from forge.forge import Forge
 )
 def test_implicit_roots(tmp_path: Path, source: str, count: int) -> None:
     path = tmp_path / "model.py"
-    path.write_text(
-        "from forge import Box, Rectangle2D, Circle2D, Sketch\n" + source
-    )
+    path.write_text("from forge import Box, Rectangle2D, Circle2D, Sketch\n" + source)
     assert len(Forge().load_model(path).objects) == count
 
 

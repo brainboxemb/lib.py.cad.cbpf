@@ -492,6 +492,7 @@ def _exchange(fixture, command, params, payload):
         }
     )
 
+
 def test_independent_roots_connector() -> None:
     folder = STEP / "examples/independent_bodies"
     fixture = json.loads((folder / "connector-fixture.json").read_text())

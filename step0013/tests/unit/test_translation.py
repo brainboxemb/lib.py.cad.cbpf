@@ -1,6 +1,6 @@
 import pytest
 
-from forge import Box, ForgeError
+from forge import Box
 from forge.backend.solidcraft.commands import BoxCommand
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import BoxIR, ModelIR, ShapeIR

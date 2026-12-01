@@ -21,10 +21,20 @@ def test_independent_native_bodies(case, x) -> None:
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
     command = (
-        "docker", "run", "--rm", "-i", "--network", "none",
-        "--user", f"{os.getuid()}:{os.getgid()}",
-        "-e", "HOME=/tmp", "-v", f"{output}:{output}",
-        runtime["image_id"], "solidcraft-cli",
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
     )
     forge = Forge()
     ir = forge.load_model(STEP / "examples" / case / "model.py")
