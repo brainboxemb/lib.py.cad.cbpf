@@ -92,14 +92,16 @@ def test_parametric_plate():
 
 
 @pytest.mark.parametrize("kind", ["polygon", "path"])
-def test_parametric_corner_radius(kind):
-    output, command = _runtime(f"parameter_{kind}_radius")
+@pytest.mark.parametrize("symbolic_width", [False, True])
+def test_parametric_corner_radius(kind, symbolic_width):
+    output, command = _runtime(f"parameter_{kind}_radius_{symbolic_width}")
     radius = Parameter("radius_mm", 5)
+    width = Parameter("width_mm", 60) if symbolic_width else 60
     if kind == "polygon":
-        profile = Polygon2D([(0, 0), (60, 0, radius), (60, 20), (0, 20)])
+        profile = Polygon2D([(0, 0), (width, 0, radius), (width, 20), (0, 20)])
     else:
         profile = Path2D(
-            [Start(0, 0), Right(60), Up(20, radius=radius), Left(60), Close()]
+            [Start(0, 0), Right(width), Up(20, radius=radius), Left(width), Close()]
         )
     model = ModelIR((profile.extrude(10).to_ir(),))
     backend = SolidCraftBackend(command, workspace=output)
@@ -125,6 +127,16 @@ def test_parametric_corner_radius(kind):
         assert after.minimum == pytest.approx((0, 0, 0), abs=1e-6)
         assert after.maximum == pytest.approx((60, 20, 10), abs=1e-6)
         assert after.volume_mm3 == pytest.approx((1200 - (1 - math.pi / 4) * 64) * 10)
+        if symbolic_width:
+            changed = _query(
+                backend, "parameters.change", {"name": "width_mm", "expression": 80}
+            )
+            assert changed["errors"] == []
+            (wider,) = forge.measure()
+            assert wider.maximum == pytest.approx((80, 20, 10), abs=1e-6)
+            assert wider.volume_mm3 == pytest.approx(
+                (1600 - (1 - math.pi / 4) * 64) * 10
+            )
         forge.save(output / "model.sc")
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 

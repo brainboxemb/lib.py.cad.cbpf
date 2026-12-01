@@ -200,3 +200,12 @@ point constraints before fillet commands. Expression coordinates are not
 frozen by a fix. Qualification must verify both literal and mixed cases;
 no historical literal-only command form changes. Native curve identity remains
 separate from point constraints.
+
+Transform candidate: symbolic move/at create ordered BodyMoveIR even for
+primitives; literal primitive placement remains unchanged. Symbolic rotation
+uses ordered native principal-axis moves (X then Y then Z) around the authored
+literal origin, while literal rotations retain the existing rigid matrix.
+Degree use sites are explicit in dependency resolution. Initial zero symbolic
+values must not be optimized away. Source origins involving earlier symbolic
+moves and explicit symbolic anchor selection remain unsupported until proven.
+Native regressions check changed bounds, unchanged volume and body identity.

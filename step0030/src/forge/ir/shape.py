@@ -364,27 +364,27 @@ class BodyMoveIR:
 
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
+        if not isinstance(self.offset, tuple) or len(self.offset) != 3:
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected XYZ offset.", "model_definition"
+            )
         if not isinstance(self.source, ShapeIR) or (
             not any(isinstance(value, ScalarIR) for value in self.offset)
             and not isinstance(
                 self.source.geometry,
-            (
-                BooleanIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyRotateIR,
-                ExtrudeIR,
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    BodyCopyIR,
+                    BodyRenameIR,
+                    BodyRotateIR,
+                    ExtrudeIR,
                 ),
             )
         ):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
-            )
-        if not isinstance(self.offset, tuple) or len(self.offset) != 3:
-            raise ForgeError(
-                "INVALID_TRANSLATION", "Expected XYZ offset.", "model_definition"
             )
         x, y, z = self.offset
         offset = _scalar_coordinates(x, y, z)
