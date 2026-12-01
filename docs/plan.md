@@ -7,14 +7,14 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ### Step0016 — Component decorator (#90)
 
-S15 integrated in PR #88 at dev 13d99398; final ready-for-review run 46635880233 passed every required gate. Permanent dev qualification 46636144138 was requested by the merge; confirm publication before S15 closeout. S16 proposal: [change 0039](changes/0039-component-decorator.md), pending explicit public-contract approval. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
+S15 integrated in PR #88 at dev 13d99398; final ready-for-review run 46635880233 passed every required gate. Permanent dev qualification 46636144138 passed; #84 closed. S16 approved and implemented in candidate PR #92; qualify before integration. See [change 0039](changes/0039-component-decorator.md). S17 linked-copy proposal [change 0040](changes/0040-linked-component-copy.md) (#93) is prepared for review after S16 acceptance. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0016 | Component decorator (same context/IR) — proposed (#90) |
-| 0017 | Component copy |
+| 0016 | Component decorator (same context/IR) — candidate (#90) |
+| 0017 | Linked component copy — proposed (#93) |
 | 0018 | Component placement |
 | 0019 | Component locking |
 | 0020 | Nested components |

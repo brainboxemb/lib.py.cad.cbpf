@@ -162,3 +162,10 @@ local cut and extrusion in sibling components, save/reopen, and
 observed geometry. The root document name follows the saved filename.
 S1–S14 remain frozen. Permanent dev run 46636144138 started.
 S16 design review: #90 / change 0039. No stable CAD promotion.
+
+S15 permanent dev qualification 46636144138 passed; #84 closed.
+S16 implementation PR #92 created after approval of change 0039.
+First native run 46637867405 passed all 56 backend tests; static and
+documentation gates exposed a Griffe module/function alias collision,
+corrected in 0104d22f. Final qualification pending.
+S17 design review #93 opened with change 0040; no S17 implementation.

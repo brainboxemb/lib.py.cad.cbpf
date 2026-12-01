@@ -1,6 +1,6 @@
 # Change 0039 — S16 Component decorator
 
-Status: proposed for explicit maintainer approval, 2026-12-01. Issue #90.
+Status: approved by maintainer, 2026-12-01. Issue #90.
 Prerequisite: qualified and integrated S15 (#84).
 
 ## Public contract
