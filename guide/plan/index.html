@@ -10,7 +10,8 @@
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Plan – Forge DEV</title>
   <meta name="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Sketch patterns and extrusion profile selection (#103) Next design review after accepted S26–S28, together with native sketch patterns. MFT acceptance: one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm), extrude/cut all hole profiles except selected grid positions, or select only a subset. Keep profiles= terminology consistent with SolidCraft. Candidate API (not final): sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)])) and pattern.select([...]). Indices are pattern-local, zero-based, not physical pick coordinates. Do not duplicate pitch calculations or individually author the circles. Investigate native pattern instance identity, curve-to-profile binding, survival on pitch/count edits, selection of exact regions and face-attached cuts. Preserve existing production Forge profile selection functionality; do not blindly copy the exact_regions boolean into the new public API. Qualify against real MFT geometry, native history, hole locations/count and volume. No new step number until pattern review is scheduled." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
+Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. Review and qualify each concrete step:
+Step Scope S29 Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof S30 Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units S31 (planned) Function-based root models; signature binding and normal helper functions S32 (planned) OO model definitions and component parameter scope; shared/local dependencies Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/guide/plan/" itemprop="url" />
 
 <meta property="og:title" content="Plan">
 <meta
@@ -20,21 +21,41 @@ Current work Sketch patterns and extrusion profile selection (#103) Next design 
       Forge DEV planThis canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.
 Current work
-    Sketch patterns and extrusion profile selection (#103)
-    Next design review after accepted S26–S28, together with native sketch patterns. MFT acceptance:
-one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
-extrude/cut all hole profiles except selected grid positions, or select
-only a subset. Keep profiles= terminology consistent with SolidCraft.
-Candidate API (not final): sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)]))
-and pattern.select([...]). Indices are pattern-local, zero-based, not
-physical pick coordinates. Do not duplicate pitch calculations or
-individually author the circles. Investigate native pattern instance
-identity, curve-to-profile binding, survival on pitch/count edits,
-selection of exact regions and face-attached cuts. Preserve existing
-production Forge profile selection functionality; do not blindly copy
-the exact_regions boolean into the new public API. Qualify against
-real MFT geometry, native history, hole locations/count and volume.
-No new step number until pattern review is scheduled.
+    Parameters before patterns (#145)
+    Change 0052 records the maintainer&rsquo;s
+accepted direction: simple flat scripts, then function-based root models,
+eventually OO models, with clear source-loading/parameter/IR/backend ownership.
+Review and qualify each concrete step:
+
+	
+			
+					Step
+					Scope
+			
+	
+	
+			
+					S29
+					Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof
+			
+			
+					S30
+					Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units
+			
+			
+					S31 (planned)
+					Function-based root models; signature binding and normal helper functions
+			
+			
+					S32 (planned)
+					OO model definitions and component parameter scope; shared/local dependencies
+			
+	
+
+Later step contracts need separate review. Review bound-relative selectors
+and sketch patterns after the scalar foundation; later review order follows
+concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
+use focused module tests, end-to-end examples and native edit/save/reopen proof.
     
   ">
 <meta
@@ -49,12 +70,14 @@ No new step number until pattern review is scheduled.
 
 	<meta itemprop="name" content="Plan">
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Sketch patterns and extrusion profile selection (#103) Next design review after accepted S26–S28, together with native sketch patterns. MFT acceptance: one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm), extrude/cut all hole profiles except selected grid positions, or select only a subset. Keep profiles= terminology consistent with SolidCraft. Candidate API (not final): sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)])) and pattern.select([...]). Indices are pattern-local, zero-based, not physical pick coordinates. Do not duplicate pitch calculations or individually author the circles. Investigate native pattern instance identity, curve-to-profile binding, survival on pitch/count edits, selection of exact regions and face-attached cuts. Preserve existing production Forge profile selection functionality; do not blindly copy the exact_regions boolean into the new public API. Qualify against real MFT geometry, native history, hole locations/count and volume. No new step number until pattern review is scheduled.">
-	<meta itemprop="wordCount" content="616">
+Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. Review and qualify each concrete step:
+Step Scope S29 Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof S30 Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units S31 (planned) Function-based root models; signature binding and normal helper functions S32 (planned) OO model definitions and component parameter scope; shared/local dependencies Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
+	<meta itemprop="wordCount" content="761">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
-Current work Sketch patterns and extrusion profile selection (#103) Next design review after accepted S26–S28, together with native sketch patterns. MFT acceptance: one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm), extrude/cut all hole profiles except selected grid positions, or select only a subset. Keep profiles= terminology consistent with SolidCraft. Candidate API (not final): sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)])) and pattern.select([...]). Indices are pattern-local, zero-based, not physical pick coordinates. Do not duplicate pitch calculations or individually author the circles. Investigate native pattern instance identity, curve-to-profile binding, survival on pitch/count edits, selection of exact regions and face-attached cuts. Preserve existing production Forge profile selection functionality; do not blindly copy the exact_regions boolean into the new public API. Qualify against real MFT geometry, native history, hole locations/count and volume. No new step number until pattern review is scheduled.">
+Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. Review and qualify each concrete step:
+Step Scope S29 Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof S30 Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units S31 (planned) Function-based root models; signature binding and normal helper functions S32 (planned) OO model definitions and component parameter scope; shared/local dependencies Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -2705,6 +2728,14 @@ Current work Sketch patterns and extrusion profile selection (#103) Next design 
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#parameters-before-patterns-145">Parameters before patterns (#145)
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#ci-maintenance-146-143">CI maintenance (#146, #143)
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#sketch-patterns-and-extrusion-profile-selection-103">Sketch patterns and extrusion profile selection (#103)
         </a>
       </li>
@@ -2760,8 +2791,47 @@ Current work Sketch patterns and extrusion profile selection (#103) Next design 
           <h1 data-hextra-search-id="forge-dev-plan">Forge DEV plan</h1><p>This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.</p>
 <h2 data-hextra-search-id="current-work">Current work<span class="hx:absolute hx:-mt-20" id="current-work"></span>
-    <a href="#current-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="sketch-patterns-and-extrusion-profile-selection-103">Sketch patterns and extrusion profile selection (#103)<span class="hx:absolute hx:-mt-20" id="sketch-patterns-and-extrusion-profile-selection-103"></span>
-    <a href="#sketch-patterns-and-extrusion-profile-selection-103" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Next design review after accepted S26–S28, together with native sketch patterns. MFT acceptance:
+    <a href="#current-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="parameters-before-patterns-145">Parameters before patterns (#145)<span class="hx:absolute hx:-mt-20" id="parameters-before-patterns-145"></span>
+    <a href="#parameters-before-patterns-145" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><a href="changes/0052-parameter-foundation.md">Change 0052</a> records the maintainer&rsquo;s
+accepted direction: simple flat scripts, then function-based root models,
+eventually OO models, with clear source-loading/parameter/IR/backend ownership.
+Review and qualify each concrete step:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Step</th>
+					<th>Scope</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>S29</td>
+					<td>Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof</td>
+			</tr>
+			<tr>
+					<td>S30</td>
+					<td>Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units</td>
+			</tr>
+			<tr>
+					<td>S31 (planned)</td>
+					<td>Function-based root models; signature binding and normal helper functions</td>
+			</tr>
+			<tr>
+					<td>S32 (planned)</td>
+					<td>OO model definitions and component parameter scope; shared/local dependencies</td>
+			</tr>
+	</tbody>
+</table>
+<p>Later step contracts need separate review. Review bound-relative selectors
+and sketch patterns after the scalar foundation; later review order follows
+concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
+use focused module tests, end-to-end examples and native edit/save/reopen proof.</p>
+<h3 data-hextra-search-id="ci-maintenance-146-143">CI maintenance (#146, #143)<span class="hx:absolute hx:-mt-20" id="ci-maintenance-146-143"></span>
+    <a href="#ci-maintenance-146-143" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Prepare each unique runtime once per qualification job; keep per-step
+runtime evidence. Audit integration discovery separately. Restore normal
+newest-step selection for next modeling step.</p>
+<h3 data-hextra-search-id="sketch-patterns-and-extrusion-profile-selection-103">Sketch patterns and extrusion profile selection (#103)<span class="hx:absolute hx:-mt-20" id="sketch-patterns-and-extrusion-profile-selection-103"></span>
+    <a href="#sketch-patterns-and-extrusion-profile-selection-103" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Review after parameter foundation, together with native sketch patterns. MFT acceptance:
 one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
 extrude/cut all hole profiles except selected grid positions, or select
 only a subset. Keep <code>profiles=</code> terminology consistent with SolidCraft.
@@ -2813,7 +2883,7 @@ interpreted declarative mappings and hybrid approaches when the basic
 modeling semantics are clear and a catalog of roughly ten shapes makes
 repetition measurable. No generator or mapping interpreter yet.</p>
 <h3 data-hextra-search-id="later">Later<span class="hx:absolute hx:-mt-20" id="later"></span>
-    <a href="#later" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Further transforms, parameters, configurations, assemblies and other
+    <a href="#later" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Further transforms, configurations, assemblies and other
 requirements retain separate proofs. PythonSCAD is a semantic reference,
 not a replacement for the existing Forge operator API.</p>
 <h3 data-hextra-search-id="focused-ci-follow-up-22">Focused CI follow-up (#22)<span class="hx:absolute hx:-mt-20" id="focused-ci-follow-up-22"></span>
@@ -2827,7 +2897,7 @@ correction uses explicit ci.yml active_steps to republish all three
 snapshots; remove that temporary list when scheduling the next step so
 the usual newest-step qualification resumes.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch patterns/profile selection (#103) -&gt; remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S28 are accepted on dev; S26–S28 corrected in PR #141 with all candidate gates green. Permanent dev qualification 46710489057 is pending at this log entry. Stable source promotion remains separate.</p>
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CI maintenance -&gt; parameter foundation (#145) -&gt; sketch patterns/profile selection (#103) -&gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S28 are accepted on dev; S26–S28 corrected in PR #141 with all candidate gates green. Permanent dev qualification 46710489057 passed. Stable source promotion remains separate.</p>
 
           
         </div>
@@ -2949,7 +3019,7 @@ the usual newest-step qualification resumes.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.d91d63a6f04555c29f5c15ef06f9ef81d2a93e3e869aa2d900cd81fbb6cbbdbd.js" integrity="sha256-2R1jpvBFVcKfXBXvBvnvgdKpPj6GmqLZAM2B&#43;7bLvb0="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.e2a8de1b2970fcc8b105fd81cc079e44c73e589d85ba415ce5f13d6b569daff2.js" integrity="sha256-4qjeGylw/MixBf2BzAeeRMc&#43;WJ2FukFc5fE9a1adr/I="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
