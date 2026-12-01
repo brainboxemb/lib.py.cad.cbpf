@@ -18,16 +18,37 @@ STEP = Path(__file__).resolve().parents[2]
 POINTS = [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)]
 
 
-@pytest.mark.parametrize("case", ["polygon", "polygon_moved", "polygon_face", "polygon_4", "polygon_20", "polygon_100"])
+@pytest.mark.parametrize(
+    "case",
+    [
+        "polygon",
+        "polygon_moved",
+        "polygon_face",
+        "polygon_4",
+        "polygon_20",
+        "polygon_100",
+    ],
+)
 def test_contour_native(case):
     evidence = Path(os.environ["FORGE_EVIDENCE"])
     runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
     command = (
-        "docker", "run", "--rm", "-i", "--network", "none",
-        "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
-        "-v", f"{output}:{output}", runtime["image_id"], "solidcraft-cli",
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
     )
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
@@ -51,7 +72,10 @@ def test_contour_native(case):
     else:
         count = int(case.rsplit("_", 1)[1])
         points = [
-            (10 * math.cos(2 * math.pi * i / count), 10 * math.sin(2 * math.pi * i / count))
+            (
+                10 * math.cos(2 * math.pi * i / count),
+                10 * math.sin(2 * math.pi * i / count),
+            )
             for i in range(count)
         ]
         area = count * 50 * math.sin(2 * math.pi / count)
@@ -94,19 +118,32 @@ def test_contour_native(case):
         assert {c["id"] for c in after["curves"]} == native_ids
         assert after["profiles"][0]["area_mm2"] == pytest.approx(area, abs=1e-5)
     _write(output / "ir.json", ir.to_dict())
-    _write(output / "execution.json", {**asdict(result), "status": "passed", "commands": sent})
-    _write(output / "verification.json", {
-        "result": "passed", "area_mm2": area, "volume_mm3": volume,
-        "draw_commands": len(draw), "vertices": count, "execute_seconds": elapsed,
-        "observed": observed, "reopened": after,
-    })
+    _write(
+        output / "execution.json",
+        {**asdict(result), "status": "passed", "commands": sent},
+    )
+    _write(
+        output / "verification.json",
+        {
+            "result": "passed",
+            "area_mm2": area,
+            "volume_mm3": volume,
+            "draw_commands": len(draw),
+            "vertices": count,
+            "execute_seconds": elapsed,
+            "observed": observed,
+            "reopened": after,
+        },
+    )
     _write(output / "session.json", backend.trace)
     _write(output / "reopen-session.json", reopened.trace)
 
 
 def _query(backend, command, params):
     return backend._payload(
-        backend._require_session().call("execute", {"command": command, "params": params})
+        backend._require_session().call(
+            "execute", {"command": command, "params": params}
+        )
     )
 
 

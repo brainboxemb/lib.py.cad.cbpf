@@ -11,7 +11,12 @@ POINTS = [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)]
 def test_names_and_movement():
     contour = Polygon2D(POINTS, names=["bottom", None, "line2", None, None, "left"])
     assert contour.segment_names() == (
-        "bottom", "line3", "line2", "line4", "line5", "left"
+        "bottom",
+        "line3",
+        "line2",
+        "line4",
+        "line5",
+        "left",
     )
     assert contour.vertex_names() == tuple(f"vertex{i}" for i in range(1, 7))
     assert contour.move(5, 6).segment_names() == contour.segment_names()

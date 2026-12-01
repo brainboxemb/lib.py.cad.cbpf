@@ -28,7 +28,12 @@ def test_polygon_script_and_observed_identities():
     output.mkdir(parents=True, exist_ok=True)
     (output / "execution.json").write_text(
         json.dumps(
-            {**asdict(result), "status": "passed", "connector": "stub", "trace": backend.trace},
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+            },
             indent=2,
         )
     )

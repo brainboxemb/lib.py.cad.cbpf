@@ -6,6 +6,7 @@ from forge.frontend.primitives2d.contour import Contour2D
 from forge.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR
 from forge.shared.diagnostics import ForgeError
 
+
 class Polygon2D(Contour2D):
     """Create a closed contour from ordered local XY vertices."""
 
@@ -23,9 +24,7 @@ class Polygon2D(Contour2D):
         """
         rows = tuple(points)
         named = tuple(
-            isinstance(row, (tuple, list))
-            and len(row) == 2
-            and isinstance(row[0], str)
+            isinstance(row, (tuple, list)) and len(row) == 2 and isinstance(row[0], str)
             for row in rows
         )
         if any(named):

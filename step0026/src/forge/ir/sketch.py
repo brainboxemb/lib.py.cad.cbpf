@@ -214,7 +214,8 @@ class SketchIR:
                 "model_definition",
             )
         if not isinstance(self.entities, tuple) or not all(
-            isinstance(entity, (Rectangle2DIR, Circle2DIR, ContourIR)) for entity in self.entities
+            isinstance(entity, (Rectangle2DIR, Circle2DIR, ContourIR))
+            for entity in self.entities
         ):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
