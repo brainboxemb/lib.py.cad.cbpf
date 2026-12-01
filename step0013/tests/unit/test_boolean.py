@@ -1,7 +1,7 @@
 import pytest
 
 from forge import Box, ForgeError
-from forge.frontend.shapes.shape import Shape
+from forge.frontend.primitives3d.shape import Shape
 from forge.ir import BooleanIR, BoxIR, ShapeIR
 
 

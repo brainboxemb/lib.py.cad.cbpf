@@ -1,6 +1,6 @@
 explicit_enum_values: true
-shape: forge.frontend.shapes.shape.Shape
-method_owners: [forge.frontend.sketch.Shape2D, forge.Sketch]
+shape: forge.frontend.primitives3d.shape.Shape
+method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch]
 constructors:
   - forge.Sketch
   - forge.Circle2D
@@ -20,34 +20,34 @@ operations:
     symbols: [forge.Sphere.__init__]
     evidence: forge.Sphere
   transformations.align:
-    symbols: [forge.frontend.shapes.shape.Shape.align]
+    symbols: [forge.frontend.primitives3d.shape.Shape.align]
     evidence: forge.ir.AlignmentIR
     evidence_case: align_top
   transformations.on:
-    symbols: [forge.frontend.shapes.shape.Shape.on]
+    symbols: [forge.frontend.primitives3d.shape.Shape.on]
     evidence: forge.ir.AttachmentIR
     evidence_case: on_top
   transformations.attach:
-    symbols: [forge.frontend.shapes.shape.Shape.attach]
+    symbols: [forge.frontend.primitives3d.shape.Shape.attach]
     evidence: forge.ir.AttachmentIR
     evidence_case: attach_side
   transformations.at:
-    symbols: [forge.frontend.shapes.shape.Shape.at]
+    symbols: [forge.frontend.primitives3d.shape.Shape.at]
     evidence: forge.ir.ShapeIR
     evidence_case: absolute_composite
   transformations.move:
-    symbols: [forge.frontend.shapes.shape.Shape.move]
+    symbols: [forge.frontend.primitives3d.shape.Shape.move]
     evidence: forge.ir.BodyMoveIR
     evidence_case: moved_join
   booleans.union:
-    symbols: [forge.frontend.shapes.shape.Shape.__add__, forge.frontend.shapes.shape.Shape.__or__]
-    evidence: forge.frontend.shapes.shape.Shape
+    symbols: [forge.frontend.primitives3d.shape.Shape.__add__, forge.frontend.primitives3d.shape.Shape.__or__]
+    evidence: forge.frontend.primitives3d.shape.Shape
   booleans.cut:
-    symbols: [forge.frontend.shapes.shape.Shape.__sub__]
+    symbols: [forge.frontend.primitives3d.shape.Shape.__sub__]
     evidence: forge.ir.BooleanIR
     evidence_case: cut
   booleans.intersect:
-    symbols: [forge.frontend.shapes.shape.Shape.__and__]
+    symbols: [forge.frontend.primitives3d.shape.Shape.__and__]
     evidence: forge.ir.BooleanIR
     evidence_case: intersect
   primitives2d.circle:
@@ -61,9 +61,9 @@ operations:
     evidence: forge.Sketch
     evidence_case: sketch_plate
   primitives2d.move:
-    symbols: [forge.frontend.sketch.Shape2D.move]
-    return_type: forge.frontend.sketch.Shape2D
-    owner: forge.frontend.sketch.Shape2D
+    symbols: [forge.frontend.primitives2d.shape.Shape2D.move]
+    return_type: forge.frontend.primitives2d.shape.Shape2D
+    owner: forge.frontend.primitives2d.shape.Shape2D
     evidence: forge.Sketch
     evidence_case: sketch_plate
   sketch.sketch:
@@ -72,32 +72,32 @@ operations:
     evidence: forge.Sketch
     evidence_case: sketch_plate
   booleans.cut2d:
-    symbols: [forge.frontend.sketch.Shape2D.__sub__]
-    owner: forge.frontend.sketch.Shape2D
-    return_type: forge.frontend.sketch.Shape2D
+    symbols: [forge.frontend.primitives2d.shape.Shape2D.__sub__]
+    owner: forge.frontend.primitives2d.shape.Shape2D
+    return_type: forge.frontend.primitives2d.shape.Shape2D
     evidence: forge.Sketch
     evidence_case: cut2d
     native: not verified
     stub: not verified
   booleans.intersect2d:
-    symbols: [forge.frontend.sketch.Shape2D.__and__]
-    owner: forge.frontend.sketch.Shape2D
-    return_type: forge.frontend.sketch.Shape2D
+    symbols: [forge.frontend.primitives2d.shape.Shape2D.__and__]
+    owner: forge.frontend.primitives2d.shape.Shape2D
+    return_type: forge.frontend.primitives2d.shape.Shape2D
     evidence: forge.Sketch
     evidence_case: intersect2d
     native: not verified
     stub: not verified
   booleans.union2d:
-    symbols: [forge.frontend.sketch.Shape2D.__add__, forge.frontend.sketch.Shape2D.__or__]
-    owner: forge.frontend.sketch.Shape2D
-    return_type: forge.frontend.sketch.Shape2D
+    symbols: [forge.frontend.primitives2d.shape.Shape2D.__add__, forge.frontend.primitives2d.shape.Shape2D.__or__]
+    owner: forge.frontend.primitives2d.shape.Shape2D
+    return_type: forge.frontend.primitives2d.shape.Shape2D
     evidence: forge.Sketch
     evidence_case: union2d
     native: not verified
     stub: not verified
   features.extrude:
-    symbols: [forge.frontend.sketch.Shape2D.extrude]
-    owner: forge.frontend.sketch.Shape2D
+    symbols: [forge.frontend.primitives2d.shape.Shape2D.extrude]
+    owner: forge.frontend.primitives2d.shape.Shape2D
     evidence: forge.Sketch
     evidence_case: extrude_positive
   features.extrude-sketch:

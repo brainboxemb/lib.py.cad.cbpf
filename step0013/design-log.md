@@ -16,6 +16,10 @@ S12 candidate run 46603042365 passed.
   `forge/shared/`; top-level public exports remain unchanged. Internal
   module paths change; shared modules never import other layers.
 
+- Frontend primitive families mirror the backend categories: `primitives2d`
+  and `primitives3d`. Sketch retains its own context; the primitive classes
+  depend on the sketch scope, never the reverse.
+
 ## Carried limitations
 
 | ID | Limitation | Trigger |

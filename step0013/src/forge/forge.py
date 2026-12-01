@@ -9,8 +9,9 @@ from types import TracebackType
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.shared.diagnostics import ForgeError
 from forge.frontend.authoring import collect_roots
-from forge.frontend.shapes.shape import Shape
-from forge.frontend.sketch import Shape2D, Sketch
+from forge.frontend.primitives3d.shape import Shape
+from forge.frontend.primitives2d.shape import Shape2D
+from forge.frontend.sketch import Sketch
 from forge.ir.model import ModelIR
 
 
