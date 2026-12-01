@@ -1,0 +1,58 @@
+id: features.extrude
+name: extrude
+form: method
+receiver: profile
+summary: Extrude an authored planar source into a solid.
+description: |
+  Create a solid Shape from the original planar intent.
+  A scalar distance follows the sketch normal (negative reverses it).
+  Direction.BOTH splits total thickness equally. A tuple defines independent
+  signed extent bounds spanning zero. No public coordinate-based region pick.
+  Independent profiles use XY. Explicit Sketch preserves the authored plane.
+  Native support is restricted to simple closed sketch regions and strictly
+  nested pairs of rectangles/circles until general planar regions are proven.
+usage:
+  - description: Extrude the source into a solid.
+    code: |
+      from forge import Rectangle2D
+      
+      model = Rectangle2D(60, 40).extrude(40)
+parameters:
+  - name: distance
+    type: "float | tuple[float, float]"
+    unit: mm
+    description: Signed scalar distance or ordered signed extent bounds.
+  - name: dir
+    type: Direction | None
+    kind: keyword-only
+    default: null
+    description: Explicit direction for positive scalar magnitude; BOTH is total thickness.
+  - name: name
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Optional authored body name.
+returns: Shape
+return_description: A new solid preserving the original planar source and extent.
+examples:
+  - name: extrude_positive
+    file: examples/extrude_positive/model.py
+    expected_file: examples/extrude_positive/expected-ir.yml
+  - name: extrude_negative
+    file: examples/extrude_negative/model.py
+    expected_file: examples/extrude_negative/expected-ir.yml
+  - name: extrude_symmetric
+    file: examples/extrude_symmetric/model.py
+    expected_file: examples/extrude_symmetric/expected-ir.yml
+  - name: extrude_interval
+    file: examples/extrude_interval/model.py
+    expected_file: examples/extrude_interval/expected-ir.yml
+  - name: extrude_cut
+    file: examples/extrude_cut/model.py
+    expected_file: examples/extrude_cut/expected-ir.yml
+  - name: extrude_union
+    file: examples/extrude_union/model.py
+    expected_file: examples/extrude_union/expected-ir.yml
+  - name: extrude_intersection
+    file: examples/extrude_intersection/model.py
+    expected_file: examples/extrude_intersection/expected-ir.yml

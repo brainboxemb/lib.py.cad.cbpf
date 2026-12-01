@@ -1,0 +1,649 @@
+"""Native SolidCraft implementation of independent CAD operations."""
+
+import base64
+import json
+import logging
+import math
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+from forge.backend import (
+    Backend,
+    BodyMeasurement,
+    ComponentResult,
+    ExecutionResult,
+    OccurrenceResult,
+    PlacementResult,
+)
+from forge.backend.solidcraft.commands import Command, MoveCommand
+from forge.backend.solidcraft.commands.component import (
+    ActivateComponentCommand,
+    CopyOccurrenceCommand,
+    CreateComponentCommand,
+    PlaceOccurrenceCommand,
+)
+from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
+from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
+from forge.backend.solidcraft.session import SolidCraftSession
+from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
+from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from forge.ir.model import ModelIR
+from forge.ir.pose import Matrix4, Pose
+from forge.ir.shape import ShapeIR
+from forge.ir.sketch import ProfileIR, SketchIR
+from forge.shared.diagnostics import ForgeError
+
+
+class SolidCraftBackend(Backend):
+    """Own a persistent native session and its supported operations."""
+
+    def __init__(
+        self,
+        command: tuple[str, ...] = ("solidcraft-cli",),
+        *,
+        workspace: Path | None = None,
+        connector: Connector | None = None,
+    ) -> None:
+        """Configure the executable and native filesystem permission boundary."""
+        self._connector = (
+            connector
+            if connector is not None
+            else SolidCraftConnector(command, (workspace or Path.cwd()).resolve())
+        )
+        self._shape_translator = ShapeTranslator()
+        self._sketch_translator = SketchTranslator()
+        self._session: SolidCraftSession | None = None
+        self._active = False
+        self._logger = logging.getLogger(__name__)
+        self._last_commands: tuple[Command, ...] = ()
+
+    @property
+    def trace(self) -> tuple[dict[str, Any], ...]:
+        """Return the native request/response history, also after close."""
+        return tuple(self._session.trace) if self._session else ()
+
+    @property
+    def stderr(self) -> str:
+        """Return the captured native process diagnostics after close."""
+        return self._session.stderr if self._session else ""
+
+    @property
+    def last_commands(self) -> tuple[Command, ...]:
+        """Return the typed commands translated for the last execution."""
+        return self._last_commands
+
+    def configure_logging(self, logger: logging.Logger) -> None:
+        """Use the owning Forge session's logger."""
+        self._logger = logger
+
+    def write_session_evidence(self, directory: Path) -> None:
+        """Write exact protocol exchanges and captured runtime diagnostics."""
+        if self._session is None:
+            return
+        output = directory / "solidcraft"
+        output.mkdir(exist_ok=True)
+        (output / "session.json").write_text(
+            json.dumps(self.trace, indent=2) + "\n", encoding="utf-8"
+        )
+        (output / "stderr.log").write_text(self.stderr, encoding="utf-8")
+        (output / "backend.json").write_text(
+            json.dumps({"simulated": self._connector.simulated}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    def open(self) -> None:
+        """Start a new native design session if not already active."""
+        if not self._active:
+            self._session = SolidCraftSession(self._connector, self._logger)
+            self._last_commands = ()
+            self._session.open()
+            self._active = True
+
+    def close(self) -> None:
+        """Release the session without saving or changing the design."""
+        if self._active and self._session is not None:
+            try:
+                self._session.close()
+            finally:
+                self._active = False
+
+    def execute(self, model: ModelIR) -> ExecutionResult:
+        """Translate and execute geometry; return actual native identities."""
+        self._require_session()
+        execution_id = str(uuid4())
+        self._last_commands = ()
+        self._logger.info("SolidCraft execution %s", execution_id)
+        try:
+            if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
+                return self._execute_sketch(model.objects[0], execution_id)
+            if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Extrude an independent planar profile or use a named Sketch.",
+                    "backend_translation",
+                )
+            if any(
+                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+                for obj in model.objects
+            ):
+                return self._execute_components(model, execution_id)
+            bodies, sketches, features = self._execute_solids(model)
+            return ExecutionResult(
+                execution_id,
+                "solidcraft",
+                bodies,
+                self._connector.simulated,
+                sketches,
+                features,
+            )
+        except ForgeError as error:
+            error.details["execution_id"] = execution_id
+            error.details["backend"] = "solidcraft"
+            raise
+
+    def measure(self) -> tuple[BodyMeasurement, ...]:
+        """Query actual geometry without altering the active design."""
+        value = self._payload(
+            self._require_session().call("measure", {"summary": True})
+        )
+        bodies = value.get("bodies")
+        if not isinstance(bodies, list) or value.get("body_count") != len(bodies):
+            raise self._invalid("Invalid measured body list.")
+        try:
+            return tuple(self._measurement(body) for body in bodies)
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise self._invalid(str(error)) from error
+
+    def save(self, path: Path) -> None:
+        """Save the native design only when explicitly requested."""
+        self._require_session().call(
+            "save", {"path": str(path.resolve()), "overwrite": True}
+        )
+
+    def screenshot(
+        self, *, view: str, width: int, height: int, grid: bool, axes: bool
+    ) -> bytes:
+        """Request a PNG using the supplied options; do not write files."""
+        picture = self._require_session().call(
+            "screenshot",
+            {
+                "view": view,
+                "width": width,
+                "height": height,
+                "grid": grid,
+                "axes": axes,
+            },
+        )
+        try:
+            images = [
+                item["data"]
+                for item in picture.get("content", [])
+                if item.get("type") == "image" and item.get("mimeType") == "image/png"
+            ]
+            if len(images) != 1:
+                raise self._invalid("Expected one PNG preview.")
+            png = base64.b64decode(images[0], validate=True)
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise self._invalid(str(error)) from error
+        if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise self._invalid("Invalid PNG response.")
+        return png
+
+    def _execute_components(
+        self,
+        model: ModelIR,
+        execution_id: str,
+        parent: int = 0,
+        direct_bodies: list[str] | None = None,
+    ) -> ExecutionResult:
+        """Realize root scopes separately and bind observed native component IDs."""
+        session = self._require_session()
+        bodies: list[str] = []
+        sketches: list[int] = []
+        features: list[int] = []
+        components: list[ComponentResult] = []
+        occurrences: list[OccurrenceResult] = []
+        placed: dict[int, tuple[int, int]] = {}
+        poses: dict[int, Pose] = {}
+        placements: list[PlacementResult] = []
+        # Validate all solid plans before making any native edit.
+        groups: list[
+            tuple[ComponentIR | OccurrenceIR | PlacementIR | None, ModelIR | None]
+        ] = []
+        root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
+        for obj in model.objects:
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
+                if root_objects:
+                    groups.append((None, ModelIR(tuple(root_objects))))
+                    root_objects = []
+                groups.append(
+                    (
+                        obj,
+                        ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None,
+                    )
+                )
+            else:
+                root_objects.append(obj)
+        if root_objects:
+            groups.append((None, ModelIR(tuple(root_objects))))
+        if parent == 0:
+            self._validate_owner_plans(model)
+        for component, group in groups:
+            if isinstance(component, PlacementIR):
+                key = id(component.target)
+                pose = poses[key].apply(component)
+                occurrence = placed[key][1]
+                observed_pose = self._place_occurrence(occurrence, pose)
+                placements.append(PlacementResult(occurrence, observed_pose))
+                poses[key] = pose
+                continue
+            if isinstance(component, OccurrenceIR):
+                source_component, source_occurrence = placed[id(component.source)]
+                copy = CopyOccurrenceCommand(source_occurrence)
+                self._last_commands += (copy,)
+                observed = self._payload(session.call("execute", copy.to_dict()))
+                new_id = observed.get("occurrence")
+                if (
+                    type(observed.get("component")) is not int
+                    or observed["component"] != source_component
+                    or type(new_id) is not int
+                    or new_id <= 0
+                    or any(new_id == item[1] for item in placed.values())
+                ):
+                    raise self._invalid("Invalid linked occurrence identity.")
+                assert isinstance(new_id, int)
+                placed[id(component)] = (source_component, new_id)
+                poses[id(component)] = poses[id(component.source)]
+                occurrences.append(
+                    OccurrenceResult(
+                        source_component,
+                        new_id,
+                        source_occurrence,
+                        parent,
+                        component.name,
+                    )
+                )
+                continue
+            assert group is not None
+            if component is not None:
+                create = CreateComponentCommand(component.name, parent)
+                self._last_commands += (create,)
+                observed = self._payload(session.call("execute", create.to_dict()))
+                component_id = observed.get("component")
+                occurrence_id = observed.get("occurrence")
+                name = observed.get("name")
+                grounded = observed.get("grounded")
+                if (
+                    type(component_id) is not int
+                    or component_id <= 0
+                    or type(occurrence_id) is not int
+                    or occurrence_id <= 0
+                    or observed.get("parent") != parent
+                    or not isinstance(name, str)
+                    or not name
+                    or type(grounded) is not bool
+                    or any(
+                        item[0] == component_id or item[1] == occurrence_id
+                        for item in placed.values()
+                    )
+                ):
+                    raise self._invalid(
+                        "Invalid native component or occurrence identity."
+                    )
+            if component is not None:
+                assert isinstance(component_id, int)
+                child_bodies: list[str] = []
+                nested = self._execute_components(
+                    group, execution_id, component_id, child_bodies
+                )
+                local = nested.created_bodies
+                owned = tuple(child_bodies)
+                local_sketches = nested.created_sketches
+                local_features = nested.created_features
+                components.extend(nested.created_components)
+                occurrences.extend(nested.created_occurrences)
+                placements.extend(nested.placements)
+            else:
+                local, local_sketches, local_features = self._execute_solids(group)
+                owned = local
+                if direct_bodies is not None:
+                    direct_bodies.extend(local)
+            bodies.extend(local)
+            sketches.extend(local_sketches)
+            features.extend(local_features)
+            if component is not None:
+                assert isinstance(component_id, int)
+                assert isinstance(occurrence_id, int)
+                assert isinstance(name, str)
+                assert isinstance(grounded, bool)
+                components.append(
+                    ComponentResult(
+                        component_id,
+                        occurrence_id,
+                        name,
+                        owned,
+                        grounded,
+                        parent,
+                        component.occurrence_name,
+                    )
+                )
+                placed[id(component)] = (component_id, occurrence_id)
+                poses[id(component)] = Pose()
+                activate = ActivateComponentCommand(parent)
+                self._last_commands += (activate,)
+                active = self._payload(session.call("execute", activate.to_dict()))
+                if type(active.get("active")) is not int or active["active"] != parent:
+                    raise self._invalid("Native parent activation failed.")
+        return ExecutionResult(
+            execution_id,
+            "solidcraft",
+            tuple(bodies),
+            self._connector.simulated,
+            tuple(sketches),
+            tuple(features),
+            tuple(components),
+            tuple(occurrences),
+            tuple(placements),
+        )
+
+    def _validate_owner_plans(self, model: ModelIR) -> None:
+        """Validate every solid/planar group before native edits."""
+        roots: list[ShapeIR | SketchIR | ProfileIR] = []
+        groups: list[ModelIR] = []
+        for obj in model.objects:
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
+                if roots:
+                    groups.append(ModelIR(tuple(roots)))
+                    roots = []
+                if isinstance(obj, ComponentIR):
+                    self._validate_owner_plans(ModelIR(obj.objects))
+            else:
+                roots.append(obj)
+        if roots:
+            groups.append(ModelIR(tuple(roots)))
+        self._shape_translator.validate_copy_groups(groups)
+        for group in groups:
+            self._shape_translator.plan_model(group)
+
+    def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
+        """Capture a rigid pose and validate the native column-major response."""
+        matrix = pose.matrix()
+        command = PlaceOccurrenceCommand(occurrence, matrix)
+        self._last_commands += (command,)
+        observed = self._payload(
+            self._require_session().call("execute", command.to_dict())
+        )
+        native = observed.get("transform")
+        if (
+            type(observed.get("occurrence")) is not int
+            or observed["occurrence"] != occurrence
+            or observed.get("pending") is not False
+            or observed.get("reverted", False) is not False
+            or not isinstance(native, list)
+            or len(native) != 4
+            or any(not isinstance(col, list) or len(col) != 4 for col in native)
+        ):
+            raise self._invalid("Invalid or uncaptured occurrence placement.")
+        if any(
+            type(value) not in (int, float) or not math.isfinite(value)
+            for column in native
+            for value in column
+        ):
+            raise self._invalid("Invalid occurrence transform values.")
+        actual = tuple(tuple(float(native[j][i]) for j in range(4)) for i in range(4))
+        if any(
+            not math.isclose(actual[i][j], matrix[i][j], abs_tol=1e-8, rel_tol=1e-9)
+            for i in range(4)
+            for j in range(4)
+        ):
+            raise self._invalid("Native occurrence placement differs from request.")
+        return actual
+
+    def _execute_solids(
+        self, model: ModelIR
+    ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
+        """Execute one local solid plan using existing body identity binding."""
+        session = self._require_session()
+        plan, roots = self._shape_translator.plan_model(model)
+        results: list[tuple[str, ...]] = []
+        live: set[str] = set()
+        sketches: list[int] = []
+        features: list[int] = []
+        for step in plan:
+            target = self._single_result(results, step.target, live)
+            tool = self._single_result(results, step.tool, live)
+            command = step.command.bind(target, tool)
+            if step.extrusion is not None:
+                if not isinstance(command, ExtrudeCommand):
+                    raise self._invalid("Expected an extrusion command.")
+                sketch_id, curves = self._create_sketch(step.extrusion.sketch)
+                sketches.append(sketch_id)
+                command = command.bind_sketch(
+                    sketch_id, tuple(curves[i] for i in step.extrusion.selected)
+                )
+            self._last_commands += (command,)
+            response = self._payload(session.call("execute", command.to_dict()))
+            if step.extrusion is not None:
+                feature = response.get("feature")
+                if type(feature) is not int or feature < 0:
+                    raise self._invalid("Invalid extrusion feature identity.")
+                features.append(feature)
+            identities: tuple[str, ...]
+            if isinstance(command, RenameBodyCommand):
+                if (
+                    response.get("body") != target
+                    or response.get("name") != command.name
+                    or (command.name in live and command.name != target)
+                ):
+                    raise self._invalid("Invalid body rename identity.")
+                identities = (command.name,)
+            elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
+                identities = self._result_bodies(response, None, None, live, False)
+                if isinstance(command, CopyBodyCommand) and (
+                    command.name is not None and identities != (command.name,)
+                ):
+                    raise self._invalid("Native copy did not preserve requested name.")
+            else:
+                identities = self._result_bodies(
+                    response,
+                    target,
+                    tool,
+                    live,
+                    isinstance(command, (MoveCommand, RotateCommand)),
+                )
+            if step.expected_name is not None and identities != (step.expected_name,):
+                raise self._invalid("Native body did not preserve requested name.")
+            if isinstance(command, RemoveCommand) and (
+                identities or response["removed_bodies"] != [target]
+            ):
+                raise self._invalid("Remove must consume exactly the mirrored source.")
+            if isinstance(
+                command, (MirrorCommand, RemoveCommand, CopyBodyCommand, RotateCommand)
+            ):
+                feature = response.get("feature")
+                if type(feature) is not int or feature < 0:
+                    raise self._invalid("Invalid native history feature identity.")
+                features.append(feature)
+            if target is not None and not isinstance(
+                command, (MirrorCommand, CopyBodyCommand)
+            ):
+                live.remove(target)
+            if tool is not None:
+                live.remove(tool)
+            live.update(identities)
+            results.append(identities)
+        final = tuple(name for root in roots for name in results[root])
+        if len(final) != len(set(final)) or live != set(final):
+            raise self._invalid("Unexpected surviving model results.")
+        return final, tuple(sketches), tuple(features)
+
+    def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
+        identity, _ = self._create_sketch(sketch)
+        return ExecutionResult(
+            execution_id, "solidcraft", (), self._connector.simulated, (identity,)
+        )
+
+    def _create_sketch(
+        self, sketch: SketchIR
+    ) -> tuple[int, tuple[tuple[str, ...], ...]]:
+        session = self._require_session()
+        commands = self._sketch_translator.translate(sketch)
+        create, finish = commands[0], commands[-1]
+        self._last_commands += (create,)
+        created = self._payload(session.call("execute", create.to_dict()))
+        identity = created.get("sketch")
+        if (
+            type(identity) is not int
+            or identity < 0
+            or created.get("name") != sketch.name
+        ):
+            raise self._invalid("Invalid sketch identity or name.")
+        curves: set[str] = set()
+        boundaries: list[tuple[str, ...]] = []
+        for command in commands[1:-1]:
+            if not isinstance(command, SketchEntityCommand):
+                raise self._invalid("Expected a sketch entity command.")
+            self._last_commands += (command,)
+            result = self._payload(session.call("execute", command.to_dict()))
+            ids = result.get("curves")
+            expected = command.curve_count
+            if (
+                not isinstance(ids, list)
+                or len(ids) != expected
+                or not all(isinstance(item, str) and item for item in ids)
+                or len(set(ids)) != expected
+                or curves.intersection(ids)
+            ):
+                raise self._invalid("Invalid or reused sketch curve identities.")
+            curves.update(ids)
+            boundaries.append(tuple(ids))
+        self._last_commands += (finish,)
+        finished = self._payload(session.call("execute", finish.to_dict()))
+        profiles = finished.get("profiles")
+        if (
+            finished.get("sketch") != identity
+            or type(profiles) is not int
+            or profiles < 0
+        ):
+            raise self._invalid("Invalid finished sketch identity or profiles.")
+        return identity, tuple(boundaries)
+
+    @staticmethod
+    def _single_result(
+        results: list[tuple[str, ...]], index: int | None, live: set[str]
+    ) -> str | None:
+        if index is None:
+            return None
+        identities = results[index]
+        if len(identities) != 1 or identities[0] not in live:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Operation requires exactly one live operand body.",
+                "backend_execution",
+            )
+        return identities[0]
+
+    @staticmethod
+    def _result_bodies(
+        response: dict[str, Any],
+        target: str | None,
+        tool: str | None,
+        live: set[str],
+        move: bool,
+    ) -> tuple[str, ...]:
+        created = response.get("created_bodies")
+        changed = response.get("changed_bodies")
+        removed = response.get("removed_bodies")
+        bodies = response.get("bodies")
+        if (
+            not isinstance(created, list)
+            or not isinstance(changed, list)
+            or not isinstance(removed, list)
+            or not isinstance(bodies, list)
+            or not all(
+                all(isinstance(name, str) and name for name in names)
+                and len(set(names)) == len(names)
+                for names in (created, changed, removed, bodies)
+            )
+        ):
+            raise SolidCraftBackend._invalid("Missing body identity lists.")
+        if target is None:
+            if len(created) != 1 or changed or removed:
+                raise SolidCraftBackend._invalid("Expected exactly one new body.")
+            result = tuple(created)
+        else:
+            allowed = {target} if tool is None else {target, tool}
+            if (
+                not set(changed) <= {target}
+                or not set(removed) <= allowed
+                or (tool is not None and tool not in removed)
+                or set(changed).intersection(removed)
+            ):
+                raise SolidCraftBackend._invalid(
+                    "Operation did not consume only its tool and update its target."
+                )
+            retained = () if target in removed else (target,)
+            result = (*retained, *created)
+            if move and (created or target in removed):
+                raise SolidCraftBackend._invalid("Move must preserve body identity.")
+        if (
+            set(created).intersection(live)
+            or not set(result) <= set(bodies)
+            or set(removed).intersection(bodies)
+            or not (live - set(removed)) <= set(bodies)
+        ):
+            raise SolidCraftBackend._invalid("Inconsistent observed body identities.")
+        return result
+
+    def _require_session(self) -> SolidCraftSession:
+        if not self._active or self._session is None:
+            raise ForgeError(
+                "BACKEND_NOT_OPEN", "Open the backend first.", "backend_execution"
+            )
+        return self._session
+
+    @staticmethod
+    def _payload(result: dict[str, Any]) -> dict[str, Any]:
+        try:
+            for item in result.get("content", []):
+                if item.get("type") == "text":
+                    value = json.loads(item["text"])
+                    if isinstance(value, dict):
+                        return value
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise SolidCraftBackend._invalid(str(error)) from error
+        raise SolidCraftBackend._invalid("Missing JSON tool result.")
+
+    @staticmethod
+    def _measurement(body: dict[str, Any]) -> BodyMeasurement:
+        name = body["name"]
+        closed = body["closed"]
+        volume = float(body["volume_mm3"])
+        minimum = tuple(float(v) for v in body["bbox"]["min"])
+        maximum = tuple(float(v) for v in body["bbox"]["max"])
+        if (
+            not isinstance(name, str)
+            or not isinstance(closed, bool)
+            or len(minimum) != 3
+            or len(maximum) != 3
+            or not math.isfinite(volume)
+            or volume < 0
+            or not all(math.isfinite(v) for v in (*minimum, *maximum))
+        ):
+            raise SolidCraftBackend._invalid("Invalid geometry measurement.")
+        return BodyMeasurement(
+            name,
+            closed,
+            volume,
+            (minimum[0], minimum[1], minimum[2]),
+            (maximum[0], maximum[1], maximum[2]),
+        )
+
+    @staticmethod
+    def _invalid(message: str) -> ForgeError:
+        return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")
