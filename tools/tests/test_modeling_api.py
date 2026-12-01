@@ -186,3 +186,30 @@ def test_s8_geometry_reference(tmp_path: Path) -> None:
     transformations = (api / "transformations/_index.md").read_text(encoding="utf-8")
     assert "[Anchor](../geometry/#geometry-anchor)" in transformations
     assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in transformations
+
+
+def test_rotation_overload_contract_and_pages(tmp_path: Path) -> None:
+    step = ROOT / "step0022"
+    if not step.is_dir():
+        pytest.skip("S22 not present")
+    generate(step, tmp_path)
+    data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
+    rotate = next(
+        op for op in data["operations"] if op["id"] == "transformations.rotate"
+    )
+    signatures = ["shape.rotate(axis, angle)", "shape.rotate(*, x=0, y=0, z=0)"]
+    assert rotate["syntax"].splitlines() == signatures
+    _modeling_pages(tmp_path, data)
+    overview = (tmp_path / "api/shape/_index.md").read_text(encoding="utf-8")
+    assert " / ".join(signatures) in overview
+    operations = load_contract(step)
+    rotate = next(op for op in operations if op["id"] == "transformations.rotate")
+    rotate["overloads"][1][0]["default"] = 10
+    package = griffe.load(
+        "forge",
+        search_paths=[step / "src"],
+        allow_inspection=False,
+        resolve_aliases=True,
+    )
+    with pytest.raises(ValueError, match="Parameter contract mismatch"):
+        validate_bindings(step, package, operations)

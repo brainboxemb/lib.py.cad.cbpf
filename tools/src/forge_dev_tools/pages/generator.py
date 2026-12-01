@@ -660,7 +660,7 @@ def _shape_overviews(folder: Path, data: dict[str, Any]) -> list[str]:
             category = op.get("presentation_id", op["id"]).rsplit(".", 1)[0]
             category = category.replace(".", "/")
             anchor = operation_anchor(op["id"])
-            syntax = _cell(op["syntax"])
+            syntax = _cell(op["syntax"].replace("\n", " / "))
             label = _cell(op["name"])
             summary = _cell(op.get("summary", op["description"]))
             lines.append(
