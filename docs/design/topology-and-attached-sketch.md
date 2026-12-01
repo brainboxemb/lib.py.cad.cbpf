@@ -48,3 +48,56 @@ Then review sketch patterns and explicit profile selection together
 native associative pattern and exact hole count/positions. Separate
 selection and constraint/parameter design reviews as needed. No
 implementation or specific public method names are authorized here.
+
+## Concrete API candidate for maintainer review (not approved)
+
+Reuse the production cardinal Faces vocabulary (TOP/BOTTOM, LEFT/RIGHT,
+FRONT/BACK) for actual planar surface selection. A possible authoring
+form is:
+
+~~~python
+plate = Box(60, 40, 10)
+with Sketch(plane=plate.face(Faces.TOP)) as sketch:
+    Circle2D(d=8)
+# Through-cut syntax still to be reviewed separately.
+~~~
+
+This extends the existing Sketch(plane=Plane.XY) entry point rather
+than inventing an additional sketch placement API. Shape.face returns
+neutral selection intent, not a resolved native index. The frontend
+must not query a CAD runtime. Distinguish Faces from existing Anchor
+and shape.top construction references. Review whether cardinal matching
+means owner-local axes or shape-local orientation; propose owner axes
+for the first proof, with rotated/noncardinal faces deferred. Production
+Forge chooses the largest matching planar face; do not silently inherit
+that policy. Propose explicit ambiguity failure for multiple candidates
+and review a deliberate selector refinement when a real case needs it.
+
+## Smallest useful dependency proof
+
+S23 can validate the typed selector, native query and exact observed
+binding in an isolated test before exposing another execution API. Avoid
+an independent public Forge.resolve_face API until a consumer requires
+one. S24 makes the first user-facing native attachment consumer. The
+current planner tracks observed body results within one solid group;
+a face query must be ordered after its exact source realization and
+before sketch.create. Never realize the source twice. Keep that binding
+scoped to the execution/session, not an IR index or native name embedded
+in authoring code. Reuse S21 identity tests where relevant (#122).
+
+SolidCraft solid.extrude supports through_all=true (or extent=through_all),
+operation=cut, targets=[observed body], sketch=[observed id or name] and
+profiles. A cut from an attached face should target its source explicitly,
+not all intersected bodies. Check negative direction into the material
+from the observed outward normal. Existing standalone extrusion length
+semantics remain unchanged. Review how to express the native through cut
+and target in the public API without a direct Hole shortcut. Do not select
+a fixed numerical distance just to pass the MFT example.
+
+Acceptance includes a moved asymmetric body, an upstream Boolean that
+changes the top surface, two matching planar faces (reject ambiguity),
+no matching face, and a scripted native pick point different from the
+centroid. The attached-sketch proof must check native attachment mode,
+actual cut target and exact through extent, preserved neighboring body,
+measured geometry and save/reopen. No general topology indexing or
+persistent query engine is authorized by this proposal.
