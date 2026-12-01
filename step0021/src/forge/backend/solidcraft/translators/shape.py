@@ -36,6 +36,7 @@ class PlannedCommand:
     target: int | None = None
     tool: int | None = None
     extrusion: ExtrudePlan | None = None
+    expected_name: str | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -75,8 +76,17 @@ class ShapeTranslator:
         commands: list[PlannedCommand] = []
         roots: list[int] = []
         copies = _CopyPlan()
+        names = set()
         for obj in model.objects:
             if isinstance(obj, ShapeIR):
+                if obj.name is not None:
+                    if obj.name in names:
+                        raise ForgeError(
+                            "DUPLICATE_BODY_NAME",
+                            f"Duplicate final body name: {obj.name}.",
+                            "model_definition",
+                        )
+                    names.add(obj.name)
                 copies.collect(obj)
         if not model.objects:
             raise ForgeError(
@@ -183,7 +193,9 @@ class ShapeTranslator:
         if isinstance(geometry, ExtrudeIR):
             extrusion = self._extrude.translate(geometry, f"Profile{len(commands) + 1}")
             command = replace(extrusion.command, body_name=shape.name)
-            commands.append(PlannedCommand(command, extrusion=extrusion))
+            commands.append(
+                PlannedCommand(command, extrusion=extrusion, expected_name=shape.name)
+            )
             if position != (0, 0, 0):
                 commands.append(
                     PlannedCommand(MoveCommand(position, None), len(commands) - 1)
@@ -198,7 +210,10 @@ class ShapeTranslator:
             elif commands:
                 name += str(len(commands) + 1)
             commands.append(
-                PlannedCommand(translator.translate(geometry, position, "new", name))
+                PlannedCommand(
+                    translator.translate(geometry, position, "new", name),
+                    expected_name=shape.name,
+                )
             )
             return len(commands) - 1
         # A union can use its completed right subtree as the native target.

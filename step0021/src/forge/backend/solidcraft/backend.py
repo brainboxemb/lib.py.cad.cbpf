@@ -446,6 +446,8 @@ class SolidCraftBackend(Backend):
                 identities = self._result_bodies(
                     response, target, tool, live, isinstance(command, MoveCommand)
                 )
+            if step.expected_name is not None and identities != (step.expected_name,):
+                raise self._invalid("Native body did not preserve requested name.")
             if isinstance(command, RemoveCommand) and (
                 identities or response["removed_bodies"] != [target]
             ):
@@ -453,7 +455,7 @@ class SolidCraftBackend(Backend):
             if isinstance(command, (MirrorCommand, RemoveCommand, CopyBodyCommand)):
                 feature = response.get("feature")
                 if type(feature) is not int or feature < 0:
-                    raise self._invalid("Invalid mirror history feature identity.")
+                    raise self._invalid("Invalid native history feature identity.")
                 features.append(feature)
             if target is not None and not isinstance(
                 command, (MirrorCommand, CopyBodyCommand)

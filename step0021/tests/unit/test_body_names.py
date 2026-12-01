@@ -1,8 +1,14 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from forge import Box, Cylinder, ForgeError, Plane, Rectangle2D, Sphere
+from forge.backend.solidcraft import SolidCraftBackend, StubConnector
+from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.forge import Forge
 from forge.frontend.authoring import collect_roots
-from forge.ir import BodyCopyIR, BodyRenameIR
+from forge.ir import BodyCopyIR, BodyRenameIR, ModelIR
 
 
 def test_authored_names_without_backend():
@@ -46,3 +52,94 @@ def test_stale_copy_source_rejected():
         source.move(x=10)
         with pytest.raises(ForgeError, match="current body root"):
             source.copy()
+
+
+def test_copy_is_native_not_a_second_source_realization():
+    source = Box(60, 40, 10) - Cylinder(d=8, h=20)
+    copy = source.copy(name="Right").move(x=100)
+    plan, roots = ShapeTranslator().plan_model(
+        ModelIR((source.to_ir(), copy.to_ir()))
+    )
+    assert [type(step.command).__name__ for step in plan] == [
+        "BoxCommand",
+        "CylinderCommand",
+        "CopyBodyCommand",
+        "MoveCommand",
+    ]
+    assert plan[2].target == 1
+    assert plan[3].target == 2
+    assert roots == (1, 3)
+
+
+def test_copy_precedes_later_source_cut():
+    source = Box(60, 40, 10, name="Left") - Cylinder(d=8, h=20)
+    copy = source.copy(name="Right")
+    cut = source - Cylinder(d=4, h=20).move(x=15)
+    plan, roots = ShapeTranslator().plan_model(
+        ModelIR((cut.to_ir(), copy.to_ir()))
+    )
+    assert [type(step.command).__name__ for step in plan] == [
+        "BoxCommand",
+        "CylinderCommand",
+        "CopyBodyCommand",
+        "CylinderCommand",
+    ]
+    assert plan[2].target == plan[3].target == 1
+    assert roots == (3, 2)
+
+
+def test_equal_shapes_are_distinct_copy_sources():
+    a = Box(10, 20, 30)
+    b = Box(10, 20, 30)
+    copy = b.copy()
+    plan, roots = ShapeTranslator().plan_model(
+        ModelIR((a.to_ir(), b.to_ir(), copy.to_ir()))
+    )
+    assert [type(step.command).__name__ for step in plan] == [
+        "BoxCommand",
+        "BoxCommand",
+        "CopyBodyCommand",
+    ]
+    assert plan[-1].target == 1
+    assert roots == (0, 1, 2)
+
+
+def test_explicit_copy_selection_removes_only_source():
+    source = Box(10, 20, 30)
+    copy = source.copy()
+    plan, roots = ShapeTranslator().plan_model(ModelIR((copy.to_ir(),)))
+    assert [type(step.command).__name__ for step in plan] == [
+        "BoxCommand",
+        "CopyBodyCommand",
+        "RemoveCommand",
+    ]
+    assert plan[1].target == plan[2].target == 0
+    assert roots == (1,)
+
+
+def test_duplicate_explicit_final_names_are_rejected():
+    a = Box(10, 20, 30, name="Plate")
+    b = a.copy(name="Plate")
+    with pytest.raises(ForgeError, match="Duplicate final body name"):
+        ShapeTranslator().plan_model(ModelIR((a.to_ir(), b.to_ir())))
+
+
+@pytest.mark.parametrize(
+    ("index", "changes"),
+    [
+        (4, {"created_bodies": ["Left"]}),
+        (4, {"removed_bodies": ["Left"]}),
+        (4, {"created_bodies": ["Other"]}),
+        (5, {"name": "Other"}),
+    ],
+)
+def test_invalid_native_copy_or_rename_response(index, changes):
+    folder = Path(__file__).resolve().parents[2] / "examples/body_copy"
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    content = fixture[index]["response"]["result"]["content"][0]
+    content["text"] = json.dumps({**json.loads(content["text"]), **changes})
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
+    with pytest.raises(ForgeError), forge:
+        forge.execute(ir)
