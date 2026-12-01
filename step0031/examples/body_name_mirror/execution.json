@@ -1,0 +1,77 @@
+{
+  "execution_id": "1e38a085-dea6-49ed-89e3-aa3d611e2316",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Left",
+    "Right"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [
+    2,
+    3,
+    4
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 20.0,
+        "height": 30.0,
+        "operation": "new",
+        "corner": [
+          15.0,
+          -10.0,
+          -15.0
+        ],
+        "body_name": "Left"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Left"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "Right"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Right",
+        "name": "__forge_mirror_2_Right"
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "bodies": [
+          "__forge_mirror_2_Right"
+        ],
+        "plane": "YZ",
+        "combine": false,
+        "body_name": "Right"
+      }
+    },
+    {
+      "command": "solid.remove",
+      "params": {
+        "bodies": [
+          "__forge_mirror_2_Right"
+        ]
+      }
+    }
+  ]
+}
