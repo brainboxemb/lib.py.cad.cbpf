@@ -23,3 +23,15 @@ Prove ordered roots and single-root compatibility at frontend/IR; two disjoint a
 ## Design impact
 
 REQ-009 first concrete proof; REQ-011 result cardinality extension; REQ-014 observed identities remain runtime-only; REQ-016 deferred. Frontend/IR stay backend independent. No extra manager or registry. Snapshot S12 remains unchanged.
+
+## Shared module ownership (approved 2026-12-01)
+
+Move backend-neutral geometric value types and frame mathematics from
+`forge/geometry/` to `forge/shared/geometry/`; move the common diagnostic
+contract to `forge/shared/diagnostics.py`. Shared has no dependency on
+frontend, IR, engine or backend. Geometry may depend on shared diagnostics.
+Keep public top-level imports (`from forge import Vector, Axis, ForgeError`)
+and modeling contracts unchanged. Internal module import paths change;
+no forwarding modules in this experimental snapshot. The existing strict
+architecture test must enforce the new ownership. No historical snapshot,
+shared CI or production changes.
