@@ -1,7 +1,8 @@
 # Contour naming and inspection — proposal for review
 
 Applies to S26–S28, before implementing the shared contour IR. This is
-a proposed public naming contract, not yet approved.
+a proposed public naming contract. Maintainer prefers ordinal automatic
+names on 2026-12-01; other naming/inspection details remain for review.
 
 - Prefer public `name=` for individual Path2D segments and `names=`
   for a Polygon2D segment-name list, consistent with named Forge objects.
@@ -9,7 +10,7 @@ a proposed public naming contract, not yet approved.
   changing these spellings requires explicit approval. Avoid parallel
   aliases by default. Keep the compact named-vertex tuple form.
 - Every authored segment and vertex has a deterministic contour-local
-  semantic name even if omitted. Candidate defaults: line1, line2,
+  semantic name even if omitted. Selected defaults: line1, line2,
   arc1, arc2 and vertex1, vertex2, ... in authoring order, with
   type-specific counters. Explicit names remain unchanged. Reject
   duplicate explicit labels within each kind of namespace; reserve
@@ -38,7 +39,8 @@ a proposed public naming contract, not yet approved.
   semantic names through observed responses. Never use Python variable
   names or guessed native IDs. Multiple profiles may reuse names;
   references are scoped by contour owner. Auto names are deterministic
-  for identical authored topology, not guaranteed stable after inserting
+  for identical authored topology and independent of dimensions, radius,
+  coordinates and placement, but not guaranteed stable after inserting
   or reordering segments. Use explicit labels for durable references.
 - Test deterministic naming, explicit/auto collisions, independent
   contours, moved handles, identical Polygon2D and Path2D topology,
@@ -47,29 +49,19 @@ a proposed public naming contract, not yet approved.
   names, S28 mixed arc names. No general parameter/property query.
 
 
-## Alternative: descriptive names from authored operations
+## Decision: ordinal rather than dimension-derived names
 
-Maintainer proposed `Start(0, 0) -> start_0_0` and
-`Right(60) -> right_60` on 2026-12-01. Prefer investigating this
-readable alternative to opaque ordinal defaults before implementing.
-Generate from authored operation and arguments at frontend normalization,
-before converting direction helpers into generic line segments.
-Keep the resulting semantic label in neutral IR. Never regenerate it
-from transformed coordinates or native geometry.
+Maintainer prefers vertex1, line1, arc1, line2, line3, line4, line5
+for the example Start, Right, ArcBy, Left, Up, Left, Close (when
+Close creates an actual line). Use independent counters per entity
+kind. Right/Left/Up/Down and LineTo/LineBy share the line counter.
+An existing closing endpoint must not create a zero-length segment
+or consume a line number. Changing a dimension, including future
+parameter values, does not rename existing authored segments.
+Retain explicit labels for references that must survive topology edits.
 
-Proposed examples: start_0_0, right_60, up_20, left_40,
-arc_by_5_10_0_20, close. A second occurrence of the same default
-name receives a deterministic suffix (_2, _3, ...). Reserve explicit
-names before assigning automatic ones. Normalize numeric spelling
-consistently (e.g. 60 and 60.0); review negative/fractional values
-and future symbolic expressions. A line's radius does not have to
-be part of its name; retain corner/fillet identity separately.
-The original sharp-vertex labels and Polygon2D default naming
-must be specified consistently with this choice. Generated labels
-are discoverable via the proposed name inspection methods.
-
-Unlike ordinal names, descriptive defaults survive insertion of
-unrelated operations, but changing an authored numeric argument
-can change the name; repeated operations can also change suffixes.
-Use explicit name= for durable downstream references. This is a
-candidate naming policy, not implementation authorization.
+The alternative start_0_0 / right_60 / arc_by_5_10_0_20 was considered
+and rejected as the default because it couples names to dimensions
+and authored syntax and complicates expression and collision handling.
+Do not implement that alternative. The remaining name= versus id=
+spelling, corner-generated labels and inspection details remain open.
