@@ -5,15 +5,15 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0026 — Efficient Polygon2D (#136)
+### Step0026–0028 — Inline polygon naming correction
 
-Maintainer requested arbitrary polygon profiles before sketch patterns
-and profile selection. Review [change 0050](changes/0050-polygon2d.md).
-Use one native closed polyline command, independent of vertex count;
-preserve returned edge identities. Maintainer endorsed the declarative
-Polygon2D/Path2D direction; document remaining edge cases before
-implementation. S25 accepted on dev; permanent qualification 46694551201
-passed. S21-L01 (#122) remains open.
+S26 and S27 passed initial qualification and merged into dev. S28 is
+implemented in PR #141 and initially passed qualification. Maintainer
+explicitly authorized correcting all three snapshots before completion:
+remove Polygon2D names=, allow inline named/unnamed rows to mix, update
+API contracts and evidence, requalify affected steps. See
+[change 0050](changes/0050-polygon2d.md). No source promotion to main.
+S21-L01 (#122) remains open.
 
 ### Subsequent conceptual reviews
 

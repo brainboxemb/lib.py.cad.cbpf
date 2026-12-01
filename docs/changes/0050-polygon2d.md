@@ -1,8 +1,8 @@
 # Change 0050 — Efficient Polygon2D (S26)
 
-Status: maintainer endorsed the combined Polygon2D/Path2D design direction
-2026-12-01 (#136, #138). First implementation slice is straight contours
-with semantic labels. Detailed corner/closure rules remain for review.
+Status: approved 2026-12-01 (#136, #138); inline-only naming correction
+explicitly authorized before S28 acceptance. S26–S28 snapshots must
+be corrected and requalified; no separate modeling step.
 
 ## Public contract
 
@@ -21,12 +21,10 @@ Arbitrary ordered local XY vertices, implicitly closed. Convex and
 concave contours. Keep the existing Shape2D move semantics (independent
 value outside Sketch, entity update inside). Plane belongs to Sketch,
 including datum and actual Face support from S25. Initial scope: a
-single simple straight-sided contour; optional semantic segment IDs
-via Polygon2D(points, names=[...]) with one unique ID per outgoing edge.
-Support production named-vertex shorthand `(name, (x, y))`, which
-labels the vertex and its outgoing edge. Named and unnamed forms cannot
-mix, nor can named vertices and explicit ids. IDs remain scoped to the
-profile, separate from observed native identities. No new regular-polygon,
+single simple straight-sided contour. Use `(name, (x, y))` for a named
+vertex and its outgoing edge; mix named and unnamed rows freely.
+Do not expose a parallel names= or ids= list. Semantic names remain
+scoped to the profile, separate from observed native identities. No new regular-polygon,
 open polyline, hole/path-index or constraints API. Reject malformed or
 nonfinite coordinates, fewer than three vertices and zero-length
 edges; do not implement a general planar kernel. Reject
@@ -59,7 +57,7 @@ frontend/profiles.py already implements Polygon2D(points, *, plane="XY",
 ids=None, world=False), including named vertices and segment IDs;
 backends/solidcraft/sketch.py already lowers it to one sketch.line
 closed=true with the full ordered points list. Preserve the efficient
-native operation, not a new per-segment abstraction. Named vertices and semantic edge IDs are now proposed in S26; retain
+native operation, not a new per-segment abstraction. Named vertices and semantic edge IDs are supported in S26; retain
 semantic IDs through the IR and observed binding. Edge selection and
 explicit constraints, plane/world compatibility remain deferred. DEV plane selection stays on Sketch.
 
@@ -89,7 +87,32 @@ radii equal by constraint; do not silently couple independent authored
 radii. Test convex/concave corners, adjacent rounding, impossible
 radii, profile identity/closure, exact arcs and extrusion, including
 save/reopen and command counts. Native feasibility still needs runtime
-qualification. Package approval required before source implementation.
+qualification. Package approved; correction requires requalification of the affected steps.
 
 See [contour naming and inspection](../design/contour-naming.md) for the
 proposed shared semantic naming contract before S26 implementation.
+
+## Explicit correction before S28 acceptance
+
+The maintainer rejected the separate name list on 2026-12-01 and
+explicitly authorized correcting S26, S27 and the pending S28 in place.
+This is a narrow exception to the frozen-snapshot rule, not a general
+permission to rewrite history. Retain the original commits and step
+numbers. Correct code, API contracts, examples, IR fixtures and tests;
+requalify all three affected snapshots. S26 accepts XY rows, S27 adds
+XY-radius rows, and S28 inherits both. Example:
+
+```python
+profile = Polygon2D([
+    ("a", (0, 0)),
+    ("b", (60, 0, 5)),
+    (60, 20, 2),
+    ("c", (20, 20, 8)),
+    (20, 40),
+    ("d", (0, 40, 10)),
+])
+```
+
+Named rows identify the theoretical vertex and outgoing segment in
+separate namespaces. Unnamed rows use the existing ordinal counters.
+Geometry, native batching, radius semantics and Path2D stay unchanged.
