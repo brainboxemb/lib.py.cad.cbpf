@@ -5,15 +5,18 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0019 — Nested components
+### Step0019 — Nested components (#100)
 
-S17 qualified in run 46641073672 and merged to dev at 0cd58b2a (PR #95). Permanent dev qualification 46641956689 passed; #93 closed. S18 qualified in run 46645182156 (359 tests) and merged via PR #98 at dev 08685dfe. Permanent dev qualification remains to verify. Next is S19 nested components, pending a concrete design review. See [change 0041](changes/0041-occurrence-placement.md). Stable CAD promotion remains separate.
+S18 permanently qualified in run 46645493211, dev 08685dfe; #96 closed.
+S19 proposed nested context contract: [change 0042](changes/0042-nested-components.md).
+Pending explicit approval of scoped authoring and parent-local placement.
+Stable CAD promotion remains separate.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0019 | Nested components |
+| 0019 | Nested components — design review (#100) |
 | 0020 (provisional) | Shape-level mirroring — native geometry operation |
 
 The ordering after the decorator is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
@@ -74,4 +77,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S19 nested components -> S20 shape mirroring, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S17 are permanently qualified; S18 is candidate-qualified and merged to dev; stable CAD source promotion remains separate.
+S19 nested components -> S20 shape mirroring, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S18 are permanently qualified and merged to dev; stable CAD source promotion remains separate.

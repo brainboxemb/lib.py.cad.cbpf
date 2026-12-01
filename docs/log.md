@@ -208,3 +208,8 @@ use cases. Maintainer requested consecutive numbering for unimplemented steps:
 S19 nested components, S20 shape-level mirroring. Locking has no reserved
 number and will be revisited with joints. Existing accepted snapshots
 are not renumbered. Previous S19/S20/S21 plan references are superseded.
+
+S18 permanent dev qualification 46645493211 passed; #96 closed.
+Roadmap renumbering merged in PR #99 at 5432d11b. S19 nested component
+review #100 opened, change 0042 proposed. No S19 implementation before
+approval of the concrete nested scope and parent-local placement contract.
