@@ -382,3 +382,11 @@ verified after save/reopen, including linked copies. Automatic include=,
 alias/wildcard publication and body-only/imported root class behavior remain
 separate review items. No production changes or stable source promotion.
 Draft pattern design 0056 in #161 awaits review.
+
+Permanent S32 dev qualification/publication 46738512867 passed at ac8a906f.
+Follow-up MFT native probe #156, 46738101243 (artifact 15536428610),
+128 tests passed. Save/reopen retained all 77 curve IDs. Reducing 11x7
+to 7x7 retained all 49 surviving IDs and native all cut reduced to 49
+holes; explicit selected curve cut returned native recompute error when
+c50 was deleted. Design #161 records this limitation. Derived count with
+mixed length units is investigated on an isolated probe; no Forge API change.

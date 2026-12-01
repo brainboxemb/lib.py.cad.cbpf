@@ -10,12 +10,12 @@ qualification history belongs in log.md; live status belongs in GitHub.
 [Change 0052](changes/0052-parameter-foundation.md) records the maintainer's
 accepted direction: simple flat scripts, then function-based root models,
 eventually OO models, with clear source-loading/parameter/IR/backend ownership.
-The initial parameter foundation is accepted on dev. Remaining work:
+The initial parameter foundation is accepted on dev.
 
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final
 qualification 46736969511 and permanent dev 46737484322 passed; S32
-#159 final qualification 46737992077 passed all gates (637 tests), squash
-merged ac8a906f. [Change 0053](changes/0053-function-root-parameters.md)
+#159 final qualification 46737992077 and permanent dev qualification
+46738512867 passed (637 tests), squash merged ac8a906f. [Change 0053](changes/0053-function-root-parameters.md)
 selects explicit local function roots; [0054](changes/0054-num.md) uses
 `num()` without an alias. [Change 0055](changes/0055-oo-parameter-scopes.md)
 qualifies explicit local @component roots, ordinary constructors/inherited
@@ -48,9 +48,14 @@ holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
 9→11 columns produced 77 profiles and preserved 63 existing IDs. Native
 `all` cut grew 63→77; explicit all-except-two cut stayed at 61. Do not
 promise dynamic exclusion; explicit selected curve IDs are static.
-Reduction/save-reopen qualification is a separate exploratory run. Typed
-length/length division to a dimensionless count is not yet supported; prove
-this before offering derived count expressions. Draft change 0056 in #161 proposes the pattern/selection contract. No new step number until pattern review is scheduled.
+Follow-up run 46738101243 (artifact 15536428610) verified save/reopen;
+reducing 11x7→7x7 preserved 49 surviving IDs, and native all cut reduced
+to 49 holes. Explicit curve selection returned native recompute errors
+when a selected curve was removed. Surface errors, never silently reselect.
+Typed length/length division to a dimensionless count is not yet supported
+in Forge; native derived-count feasibility is investigated separately.
+Draft change 0056 in #161 proposes the pattern/selection contract. No new
+step number until pattern review is scheduled.
 
 ### Carried modeling limitations
 
@@ -67,7 +72,6 @@ this before offering derived count expressions. Draft change 0056 in #161 propos
 - Component/Occurrence poses remain rigid; no component mirror API or
   synthetic reflection. Shape-level mirroring and naming/copy are accepted
   in S20/S21. Revisit sketch copying with a concrete use case.
-
 - S30: symbolic anchors, origin-dependent rotation after symbolic move,
   general parametric planar Booleans and standalone parameterized face
   sketches remain deferred. CADMath sqrt/round/floor currently require
@@ -116,4 +120,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Final S32 candidate qualification 46737992077 passed; permanent dev run pending verification. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Permanent S32 qualification/publication 46738512867 passed. Stable source promotion remains separate.
