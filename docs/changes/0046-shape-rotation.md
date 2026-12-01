@@ -78,3 +78,25 @@ body motion; the proposed XYZ convenience API is an extension and is
 not a signature-compatible replacement for transform(). Combined
 translation/rotation, explicit pivot and axis-angle compatibility remain
 separate review items. Production Forge is unchanged.
+
+## Approved alternative call forms (2026-12-01)
+
+The maintainer approved both equivalent public call forms:
+
+~~~python
+shape.rotate(Axis.Z, 45)
+shape.rotate(axis=Axis.Z, angle=45)
+shape.rotate(z=45)
+shape.rotate(x=30, y=45, z=90)
+~~~
+
+Use a single method with typed overloads: axis and angle together, or
+keyword-only XYZ degrees (defaults to zero). Reject mixed forms, missing
+axis/angle, and positional numeric XYZ. Axis is the existing principal
+Axis enum; arbitrary vectors and explicit pivots remain deferred. Both
+forms normalize to identical BodyRotateIR and native matrix commands.
+Keep both signatures in generated reference, Shape overview and
+cheatsheet; prove equivalence with executable examples and tests.
+This is approved within S22, before snapshot acceptance. Component and
+Occurrence rotation signatures are unchanged; consistency review is
+separate, not a silent change to earlier API.
