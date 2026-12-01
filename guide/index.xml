@@ -352,38 +352,23 @@ Explicit result/source-retention semantics pending approval.&lt;/p&gt;
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0023--unified-rotation-call-forms-129&#34;&gt;Step0023 — Unified rotation call forms (#129)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0023--unified-rotation-call-forms-129&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0023--unified-rotation-call-forms-129&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Approved &lt;a href=&#34;changes/0047-unified-rotation.md&#34;&gt;change 0047&lt;/a&gt;: same Axis/angle
-and keyword-only XYZ rotation for Shape, Component and Occurrence.
-Preserve distinct body and placement semantics. Candidate PR #130;
-qualification pending. S21-L01 (#122) is open: reject copy dependencies
-across separate execution groups or with unsupported inherited offsets
-rather than rebuild source geometry. Production transform() compatibility
-remains a separate review.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0025--sketch-support-planes-and-explicit-through-cut-121&#34;&gt;Step0025 — Sketch support planes and explicit through cut (#121)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0025--sketch-support-planes-and-explicit-through-cut-121&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0025--sketch-support-planes-and-explicit-through-cut-121&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Approved &lt;a href=&#34;changes/0049-sketch-support-through-cut.md&#34;&gt;change 0049&lt;/a&gt;.
+S23 and S24 qualified and merged to dev. Candidate S25 PR #134
+extends Sketch(plane=&amp;hellip;) with construction datum and actual Face,
+preserving explicit Boolean operations. Through-all requires
+&lt;code&gt;plate - sketch.extrude(through_all=True)&lt;/code&gt; on its exact native source.
+No height/property query until parameter design. Child-first
+on/attach/align unchanged; no implicit union. S21-L01 (#122) remains
+open: reject unsupported copy dependencies rather than rebuilding.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th&gt;Step&lt;/th&gt;
-					&lt;th&gt;Scope&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td&gt;0023&lt;/td&gt;
-					&lt;td&gt;Unified rotation call forms (#129)&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;0024&lt;/td&gt;
-					&lt;td&gt;Shape face reference — approved (#121)&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;0025&lt;/td&gt;
-					&lt;td&gt;Sketch support planes and native through cut (#121)&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Review &lt;a href=&#34;changes/0047-unified-rotation.md&#34;&gt;S23 rotation&lt;/a&gt; and &lt;a href=&#34;design/topology-and-attached-sketch.md&#34;&gt;topology/attached sketch preparation&lt;/a&gt; while S23 qualifies. S23 is approved. S24 and S25 approved for implementation: &lt;a href=&#34;changes/0048-shape-face-selection.md&#34;&gt;face selection&lt;/a&gt; and &lt;a href=&#34;changes/0049-sketch-support-through-cut.md&#34;&gt;explicit extrusion Boolean&lt;/a&gt;. Retain child-first attachment; defer height/property queries until parameters. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases&lt;/a&gt;.
+    &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Sketch patterns/profile selection (#103) after S25. See
+&lt;a href=&#34;design/topology-and-attached-sketch.md&#34;&gt;topology/attached sketch design&lt;/a&gt;.
+S24-L01: general topology selection and Component/Occurrence paths
+remain deferred. S25 candidate limitations: independent finite native
+face extrusions, cross-body/shifted dependencies, composite datums and
+general mixed sketch/solid roots. Review when use cases require them.
+The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases&lt;/a&gt;.
 S18 must distinguish definition-local geometry from occurrence poses and
 prove that copy inherits the source pose. Review mirroring alongside S18,
 but qualify it separately after rigid placement and hierarchy: a reflection
