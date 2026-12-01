@@ -60,11 +60,15 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
     build.mkdir(exist_ok=True)
     manifests = []
     stopped = False
-    for name, layers in selection.steps.items():
-        manifest = run_step(root, name, layers, selection, source, branch, stopped)
-        manifests.append(manifest)
-        if manifest["result"] != "passed" and selection.strategy == "fail-fast":
-            stopped = True
+    with tempfile.TemporaryDirectory(prefix="forge-runtime-") as directory:
+        cache = Path(directory)
+        for name, layers in selection.steps.items():
+            manifest = run_step(
+                root, name, layers, selection, source, branch, stopped, cache
+            )
+            manifests.append(manifest)
+            if manifest["result"] != "passed" and selection.strategy == "fail-fast":
+                stopped = True
     success = bool(manifests) and all(m["result"] == "passed" for m in manifests)
     summary = {
         "source_sha": source,
@@ -91,6 +95,7 @@ def run_step(
     source: str,
     branch: str,
     stopped: bool,
+    runtime_cache: Path,
 ) -> dict[str, Any]:
     """Qualify one step without importing another step's installed package."""
     step = root / name
@@ -107,7 +112,9 @@ def run_step(
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
         }
-        checks = _checks(root, step, output, layers, dev, clean, selection.strategy)
+        checks = _checks(
+            root, step, output, layers, dev, clean, selection.strategy, runtime_cache
+        )
         results = CheckRunner(selection.strategy, output / "logs", env).run(
             checks, stopped
         )
@@ -154,6 +161,7 @@ def _checks(
     dev: Path,
     clean: Path,
     strategy: str,
+    runtime_cache: Path,
 ) -> list[Check]:
     host = sys.executable
     python = _python(dev)
@@ -282,7 +290,15 @@ def _checks(
                 Check(
                     "runtime_health",
                     "setup",
-                    (host, "-m", "forge_dev_tools.runtime", str(step), str(output)),
+                    (
+                        host,
+                        "-m",
+                        "forge_dev_tools.runtime",
+                        str(step),
+                        str(output),
+                        "--cache",
+                        str(runtime_cache),
+                    ),
                 ),
                 Check(
                     "backend",
