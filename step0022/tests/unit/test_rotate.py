@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import Anchor, Box, ForgeError
+from forge import Anchor, Axis, Box, ForgeError
 from forge.backend.solidcraft import SolidCraftBackend, StubConnector
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.forge import Forge
@@ -85,3 +85,41 @@ def test_invalid_native_rotation_response(changes):
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
     with pytest.raises(ForgeError), forge:
         forge.execute(ir)
+
+
+@pytest.mark.parametrize(
+    ("axis", "keyword"), [(Axis.X, "x"), (Axis.Y, "y"), (Axis.Z, "z")]
+)
+@pytest.mark.parametrize("angle", [0, 45, -90])
+def test_axis_angle_and_xyz_forms_are_identical(axis, keyword, angle):
+    source = Box(10, 20, 30, name="Plate").move(x=100)
+    variants = [
+        source.rotate(axis, angle),
+        source.rotate(axis=axis, angle=angle),
+        source.rotate(**{keyword: angle}),
+    ]
+    assert variants[0].to_ir() == variants[1].to_ir() == variants[2].to_ir()
+    translator = ShapeTranslator()
+    plans = [translator.translate_shape(variant.to_ir()) for variant in variants]
+    assert plans[0] == plans[1] == plans[2]
+
+
+@pytest.mark.parametrize(
+    ("args", "kwargs"),
+    [
+        ((Axis.Z,), {}),
+        ((), {"angle": 45}),
+        ((Axis.Z, 45), {"x": 0}),
+        ((Axis.Z, 45), {"z": 45}),
+        ((30, 45), {}),
+        (("Z", 45), {}),
+    ],
+)
+def test_invalid_rotation_call_forms(args, kwargs):
+    with pytest.raises(ForgeError, match="axis and angle together"):
+        Box(10, 20, 30).rotate(*args, **kwargs)
+
+
+def test_positional_xyz_is_not_accepted():
+    with pytest.raises(TypeError):
+        Box(10, 20, 30).rotate(30, 45, 90)

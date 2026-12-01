@@ -436,7 +436,9 @@ class BodyRotateIR:
             not isinstance(self.angles, tuple) or len(self.angles) != 3
         ):
             raise ForgeError(
-                "INVALID_ROTATION", "Expected a shape and XYZ degrees.", "model_definition"
+                "INVALID_ROTATION",
+                "Expected a shape and XYZ degrees.",
+                "model_definition",
             )
         x, y, z = self.angles
         angles = _rotation_angles(x, y, z)

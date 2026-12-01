@@ -45,3 +45,10 @@ Native copy + rotation, nested owner rotation and save/reopen tests are
 included. Each new public method is bound to the documentation contract,
 independently authored IR/command fixtures, and observed native evidence.
 The earlier S21 permanent qualification 46677411978 passed.
+
+Maintainer approved equivalent principal Axis/angle and keyword-only XYZ
+call forms. Both normalize in the frontend to the same neutral IR and
+native matrix plan. Documentation validates both typed overloads and the
+actual implementation signature; executable examples cover both. Prior
+candidate run 46678186175 passed geometric rotation and matrix checks;
+nested save/reopen comparison had inconsistent sorting, now corrected.

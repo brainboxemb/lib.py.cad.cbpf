@@ -54,7 +54,11 @@ def test_public_api_and_qualified_evidence() -> None:
             assert (docs / path).is_file()
     reference = (docs / "modeling.md").read_text(encoding="utf-8")
     assert "shape.move(x=0, y=0, z=0)" in reference
-    assert "shape.rotate(x=0, y=0, z=0)" in reference
+    assert "shape.rotate(axis, angle)" in reference
+    assert "shape.rotate(*, x=0, y=0, z=0)" in reference
+    assert "rotate(Axis.Z, 90)" in reference
+    cheatsheet = (docs / "cheatsheet.md").read_text(encoding="utf-8")
+    assert "shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)" in cheatsheet
     assert "Box(length, width, height, *, anchor=Anchor.CENTER, name=None)" in reference
     assert (
         "Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)" in reference

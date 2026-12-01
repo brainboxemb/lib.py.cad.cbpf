@@ -651,7 +651,7 @@ def test_native_rotate_components():
             "execute",
             {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
         )
-        assert sorted(fresh.measure(), key=lambda body: body.minimum) == bodies
+        assert sorted(fresh.measure(), key=lambda body: body.minimum[1]) == bodies
         after = _tree(reopened)
     assert after["components"][1:] == tree["components"][1:]
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

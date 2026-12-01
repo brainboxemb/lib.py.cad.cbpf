@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import overload
+
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.ir.shape import (
     AlignmentIR,
@@ -15,7 +17,7 @@ from forge.ir.shape import (
     body_label,
 )
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Plane
+from forge.shared.geometry import Anchor, Axis, Plane
 
 __all__ = ["Shape"]
 
@@ -82,19 +84,56 @@ class Shape:
         register(result, self)
         return result
 
-    def rotate(self, x: float = 0, y: float = 0, z: float = 0) -> Shape:
-        """Rotate around the authored origin in owner X, Y, Z order.
+    @overload
+    def rotate(self, axis: Axis, angle: float) -> Shape: ...
+
+    @overload
+    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Shape: ...
+
+    def rotate(
+        self,
+        axis: Axis | None = None,
+        angle: float | None = None,
+        *,
+        x: float | None = None,
+        y: float | None = None,
+        z: float | None = None,
+    ) -> Shape:
+        """Rotate around the authored origin, using axis-angle or keyword XYZ.
 
         Args:
-            x: Rotation about owner X in degrees.
-            y: Rotation about owner Y in degrees.
-            z: Rotation about owner Z in degrees.
+            axis: One principal owner axis, together with angle.
+            angle: Degrees about axis.
+            x: Rotation about owner X in degrees; omitted means zero.
+            y: Rotation about owner Y in degrees; omitted means zero.
+            z: Rotation about owner Z in degrees; omitted means zero.
 
         Returns:
             A new shape retaining the source origin, name and native history.
+
+        Raises:
+            ForgeError: Invalid or mixed rotation forms, or invalid angles.
         """
         require_owned(self)
-        result = Shape(self._intent.rotated(x, y, z))
+        if axis is not None or angle is not None:
+            if (
+                not isinstance(axis, Axis)
+                or angle is None
+                or any(value is not None for value in (x, y, z))
+            ):
+                raise ForgeError(
+                    "INVALID_ROTATION",
+                    "Use axis and angle together, or keyword XYZ degrees.",
+                    "model_definition",
+                )
+            x = angle if axis is Axis.X else 0
+            y = angle if axis is Axis.Y else 0
+            z = angle if axis is Axis.Z else 0
+        result = Shape(
+            self._intent.rotated(
+                0 if x is None else x, 0 if y is None else y, 0 if z is None else z
+            )
+        )
         register(result, self)
         return result
 

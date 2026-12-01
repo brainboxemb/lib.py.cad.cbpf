@@ -214,22 +214,20 @@ def validate_bindings(
             declared = op["parameters"]
             if op["form"] == "binary":
                 declared = declared[1:]
-            if len(params) != len(declared):
-                raise ValueError(f"Parameter count mismatch: {symbol}")
-            for param, spec in zip(params, declared, strict=True):
-                if (
-                    (op["form"] != "binary" and param.name != spec["name"])
-                    or str(param.annotation) != spec["type"]
-                    or param.kind.value != spec.get("kind", "positional or keyword")
-                    or (param.default is None) != ("default" not in spec)
-                    or (
-                        "default" in spec
-                        and not _default_matches(str(param.default), spec)
-                    )
-                ):
-                    raise ValueError(
-                        f"Parameter contract mismatch: {symbol}.{param.name}"
-                    )
+            _validate_parameters(params, declared, symbol, op["form"] == "binary")
+            overloads = getattr(member, "overloads", None) or []
+            declared_overloads = op.get("overloads", [])
+            if len(overloads) != len(declared_overloads):
+                raise ValueError(f"Overload count mismatch: {symbol}")
+            for overload, specs in zip(overloads, declared_overloads, strict=True):
+                _validate_parameters(
+                    [p for p in overload.parameters if p.name != "self"],
+                    specs,
+                    symbol,
+                    False,
+                )
+                if str(overload.returns) != op["returns"]:
+                    raise ValueError(f"Overload return mismatch: {symbol}")
             return_path = binding.get("return_type", shape_path)
             if return_path not in owners and return_path not in constructors:
                 raise ValueError(f"Undeclared return type: {return_path}")
@@ -354,6 +352,25 @@ def _case_evidence(output: Path, case: str) -> dict[str, Any]:
     }
 
 
+def _validate_parameters(
+    params: list[Any], declared: list[dict[str, Any]], symbol: str, binary: bool
+) -> None:
+    if len(params) != len(declared):
+        raise ValueError(f"Parameter count mismatch: {symbol}")
+    for param, spec in zip(params, declared, strict=True):
+        if (
+            (not binary and param.name != spec["name"])
+            or str(param.annotation) != spec["type"]
+            or param.kind.value != spec.get("kind", "positional or keyword")
+            or (param.default is None) != ("default" not in spec)
+            or (
+                "default" in spec
+                and not _default_matches(str(param.default), spec)
+            )
+        ):
+            raise ValueError(f"Parameter contract mismatch: {symbol}.{param.name}")
+
+
 def _default_matches(actual: str, spec: dict[str, Any]) -> bool:
     if spec.get("default_kind") == "symbol":
         expected = spec["default"]
@@ -366,6 +383,11 @@ def _default_matches(actual: str, spec: dict[str, Any]) -> bool:
 
 
 def _syntax(op: dict[str, Any]) -> str:
+    if op.get("overloads"):
+        return "\n".join(
+            _syntax({**op, "parameters": params, "overloads": []})
+            for params in op["overloads"]
+        )
     if op["form"] == "property":
         return f"{op.get('receiver', 'shape')}.{op['name']}"
     names = [p["name"] for p in op["parameters"]]

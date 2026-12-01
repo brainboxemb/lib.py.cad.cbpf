@@ -168,6 +168,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "typing",
             "forge.frontend.authoring",
             "__future__",
             "forge.ir.shape",

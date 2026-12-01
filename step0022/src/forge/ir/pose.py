@@ -3,7 +3,6 @@
 from dataclasses import dataclass
 
 from forge.ir.component import PlacementIR
-
 from forge.shared.geometry.rotation import Matrix3, Matrix4, multiply, rotation_matrix
 
 
@@ -21,9 +20,13 @@ class Pose:
             a, b, c = self.position
             return Pose((a + x, b + y, c + z), self.rotation)
         if action.operation == "rotate":
-            return Pose(self.position, multiply(rotation_matrix(action.xyz), self.rotation))
+            return Pose(
+                self.position, multiply(rotation_matrix(action.xyz), self.rotation)
+            )
         rotation = (
-            self.rotation if action.rotation is None else rotation_matrix(action.rotation)
+            self.rotation
+            if action.rotation is None
+            else rotation_matrix(action.rotation)
         )
         return Pose(action.xyz, rotation)
 
