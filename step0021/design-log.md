@@ -1,7 +1,7 @@
 # Step0021 — Independent body copy and naming
 
-Approved public direction in change 0045 (#114). Based on S20 candidate
-1f9f5455; sync with permanently qualified S20 before review.
+Approved public direction in change 0045 (#114). Based on accepted S20, dev 2c347a7e, permanent qualification run
+46663310194.
 Keep authored labels separate from native observed body identities.
 A copy is a distinct body, not a component occurrence or a synthetic rebuild.
 The initial frontend retains the exact source IR object as a dependency.
@@ -12,8 +12,12 @@ requires the new name to be unused by any other body, so do not assume
 owner-local uniqueness is sufficient. Native collision policy and
 copy-before-consumption scheduling still need qualification.
 
-Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 remains the
-comparison baseline; detailed API comparison pending. This branch is
+Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 is the
+comparison baseline. Production frontend Shape and primitive implementations
+lack the independent body copy/rename/name contract introduced here. S21
+extends the new DEV API without changing existing unnamed calls or linked
+occurrence behavior. Existing production-only operations and compatibility
+work remain deferred; no production API is changed. This branch is
 not an accepted snapshot. No production Forge modifications.
 
 ## Carried limitations
@@ -36,14 +40,14 @@ not an accepted snapshot. No production Forge modifications.
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
 
-First candidate run 46660234557: 61 native tests passed, including
-asymmetric hole reflection and downstream no-op hole probe. Static format,
-empty owner in cross-component test and missing concept mapping failed;
-corrected in the next candidate. Additional native owner, XY/XZ and
-move/save/reopen coverage added; qualification pending.
-
 Native copy plan schedules copies once at the exact source identity before
 later consuming operations. No structural-equality caching. Selected copy
 without retained source uses native removal. Nonzero inherited parent
 translation on tracked copy sources is rejected until separately proven.
 Native identity and command-count tests are part of the acceptance gate.
+
+Candidate run 46663924860 passed 253 unit, 43 integration, 66 native and
+documentation tests; static failed only formatting and tuple type inference.
+Run 46672602375 passed all five layers after correction. Native edge-case
+coverage extended for unnamed copy, named extrude, mirror, same-name rename,
+nested union and later source mutation. New qualification required.
