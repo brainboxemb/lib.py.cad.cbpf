@@ -1,22 +1,42 @@
 """Normalize public rotation call forms without choosing execution semantics."""
 
-from typing import TypeVar
+from typing import overload
 
+from forge.frontend.parameters import Scalar
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Axis
 
 
-T = TypeVar("T")
+@overload
+def rotation_arguments(
+    axis: Axis | None,
+    angle: float | None,
+    *,
+    x: float | None,
+    y: float | None,
+    z: float | None,
+) -> tuple[float, float, float]: ...
+
+
+@overload
+def rotation_arguments(
+    axis: Axis | None,
+    angle: Scalar | None,
+    *,
+    x: Scalar | None,
+    y: Scalar | None,
+    z: Scalar | None,
+) -> tuple[Scalar, Scalar, Scalar]: ...
 
 
 def rotation_arguments(
     axis: Axis | None,
-    angle: T | None,
+    angle: Scalar | None,
     *,
-    x: T | None,
-    y: T | None,
-    z: T | None,
-) -> tuple[T | int, T | int, T | int]:
+    x: Scalar | None,
+    y: Scalar | None,
+    z: Scalar | None,
+) -> tuple[Scalar, Scalar, Scalar]:
     """Normalize principal-axis or keyword XYZ degree arguments.
 
     Angle validation remains with the corresponding geometry or placement

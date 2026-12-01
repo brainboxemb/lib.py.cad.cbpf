@@ -1,36 +1,28 @@
 """Qualify native expression functions and numeric convention."""
 
 import json
+from dataclasses import asdict
+from pathlib import Path
 
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge import Box, Parameter, cadmath
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
-from forge.ir.model import ModelIR
 
 
 def test_native_math_parameter_edit():
     output, command = _runtime("parameter_math")
-    width = Parameter("width_mm", 60)
-    signed = Parameter("signed_mm", -8)
-    ratio = Parameter("scale_ratio", 4)
-    rise = Parameter("rise_ratio", 1)
-    limited = Parameter("limited_mm", cadmath.min(width, 50, 70))
-    large = Parameter("large_mm", cadmath.max(cadmath.abs(signed), 6))
-    root = Parameter("root_ratio", cadmath.sqrt(ratio))
-    rounded = Parameter("rounded_ratio", cadmath.round(ratio))
-    floored = Parameter("floored_ratio", cadmath.floor(ratio))
-    angle = Parameter("angle_deg", cadmath.atan(rise))
-    shape = Box(limited, large, 10 * root / rounded * floored).rotate(z=angle)
-    model = ModelIR((shape.to_ir(),))
+    folder = Path(__file__).resolve().parents[2] / "examples/parameter_math"
     forge = Forge()
+    model = forge.load_model(folder / "model.py")
+    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
         try:
-            forge.execute(model)
+            result = forge.execute(model)
+            assert not result.simulated
             table = _table(backend)
             for name, value in {
                 "limited_mm": 50,
@@ -42,6 +34,8 @@ def test_native_math_parameter_edit():
             }.items():
                 assert table[name]["value"] == pytest.approx(value)
             (before,) = forge.measure()
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
             assert before.volume_mm3 == pytest.approx(50 * 8 * 20)
             changed = _query(
                 backend,
@@ -53,5 +47,24 @@ def test_native_math_parameter_edit():
             assert after.volume_mm3 == pytest.approx(40 * 8 * 30)
             assert after.minimum == pytest.approx((-20, -4, -15), abs=1e-6)
             assert after.maximum == pytest.approx((20, 4, 15), abs=1e-6)
+            (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+            (output / "execution.json").write_text(
+                json.dumps(
+                    {**asdict(result), "status": "passed", "commands": [c.to_dict() for c in backend.last_commands]},
+                    indent=2,
+                )
+            )
+            (output / "verification.json").write_text(
+                json.dumps(
+                    {
+                        "result": "passed",
+                        "execution_id": result.execution_id,
+                        "bodies": [asdict(before)],
+                        "edited": [asdict(after)],
+                        "parameters": table,
+                    },
+                    indent=2,
+                )
+            )
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

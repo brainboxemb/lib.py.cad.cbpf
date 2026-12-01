@@ -31,6 +31,10 @@ class RotateCommand(BodyCommand):
             params["matrix"] = [list(row) for row in self.matrix]
         else:
             if self.axis is None or self.angle is None or self.origin is None:
-                raise ValueError("Axis-angle rotation requires a complete native pivot.")
-            params.update(axis=list(self.axis), angle=self.angle, origin=list(self.origin))
+                raise ValueError(
+                    "Axis-angle rotation requires a complete native pivot."
+                )
+            params.update(
+                axis=list(self.axis), angle=self.angle, origin=list(self.origin)
+            )
         return {"command": "solid.move", "params": params}

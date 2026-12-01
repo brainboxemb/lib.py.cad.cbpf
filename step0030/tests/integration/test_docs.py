@@ -64,6 +64,13 @@ def test_public_api_and_qualified_evidence() -> None:
         "parameters.midpoint",
         "parameters.parameter",
         "parameters.pv",
+        "cadmath.abs",
+        "cadmath.atan",
+        "cadmath.floor",
+        "cadmath.max",
+        "cadmath.min",
+        "cadmath.round",
+        "cadmath.sqrt",
     ]
     for item in data["operations"]:
         assert item["support"]["Frontend"] == "available"

@@ -857,7 +857,9 @@ def _scalar_coordinates(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Scala
     return checked(x, "x"), checked(y, "y"), checked(z, "z")
 
 
-def _scalar_rotation_angles(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ScalarXYZ:
+def _scalar_rotation_angles(
+    x: ScalarValue, y: ScalarValue, z: ScalarValue
+) -> ScalarXYZ:
     try:
         return _scalar_coordinates(x, y, z)
     except ForgeError as error:

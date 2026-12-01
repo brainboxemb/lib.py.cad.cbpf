@@ -132,6 +132,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "frontend/rotation.py": {
+            "forge.frontend.parameters",
             "typing",
             "forge.shared.diagnostics",
             "forge.shared.geometry",

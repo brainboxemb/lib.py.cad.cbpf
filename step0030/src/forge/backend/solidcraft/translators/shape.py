@@ -211,10 +211,13 @@ class ShapeTranslator:
                 axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
                 for axis, angle in zip(axes, geometry.angles, strict=True):
                     if angle != 0:
-                        command = RotateCommand(
-                            None, axis=axis, angle=native_scalar(angle, "deg"), origin=pivot
+                        rotation = RotateCommand(
+                            None,
+                            axis=axis,
+                            angle=native_scalar(angle, "deg"),
+                            origin=pivot,
                         )
-                        commands.append(PlannedCommand(command, result))
+                        commands.append(PlannedCommand(rotation, result))
                         result = len(commands) - 1
             else:
                 x, y, z = geometry.angles
@@ -259,10 +262,10 @@ class ShapeTranslator:
         if isinstance(geometry, BodyMoveIR):
             source = self._realize(geometry.source, position, commands, copies)
             dx, dy, dz = geometry.offset
-            command = MoveCommand(
+            move = MoveCommand(
                 (native_scalar(dx), native_scalar(dy), native_scalar(dz)), None
             )
-            commands.append(PlannedCommand(command, source))
+            commands.append(PlannedCommand(move, source))
             return len(commands) - 1
         if isinstance(geometry, ExtrudeIR):
             if geometry.through_all or (

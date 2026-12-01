@@ -145,6 +145,14 @@ def validate_bindings(
     auxiliary = set(config.get("auxiliary_types", []))
     decorators = set(config.get("decorators", []))
     functions = set(config.get("functions", []))
+    function_modules = set(config.get("function_modules", []))
+    module_functions = {
+        f"{name}.{member}"
+        for name in function_modules
+        for member in package[name.removeprefix("forge.")].exports or []
+    }
+    if not module_functions <= functions:
+        raise ValueError("Unbound module function export")
     result_types = set(config.get("result_types", []))
     if (
         constructors & auxiliary
@@ -152,7 +160,8 @@ def validate_bindings(
         or functions & (constructors | auxiliary | decorators | result_types)
         or result_types & (constructors | auxiliary | decorators)
         or not result_types <= set(owners)
-        or constructors | auxiliary | decorators | result_types | functions
+        or function_modules & (constructors | auxiliary | decorators | result_types | functions)
+        or constructors | auxiliary | decorators | result_types | (functions - module_functions) | function_modules
         != exported - {"forge.ForgeError"}
     ):
         raise ValueError("Unbound public modeling export")
@@ -430,6 +439,7 @@ def _syntax(op: dict[str, Any]) -> str:
             default = (
                 f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
             )
-        params.append(p["name"] + default)
+        star = "*" if p.get("kind") == "variadic positional" else ""
+        params.append(star + p["name"] + default)
     prefix = f"{op.get('receiver', 'shape')}." if op["form"] == "method" else ""
     return f"{prefix}{op['name']}({', '.join(params)})"

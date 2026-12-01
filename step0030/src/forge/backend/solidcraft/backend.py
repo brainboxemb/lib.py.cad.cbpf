@@ -624,9 +624,11 @@ class SolidCraftBackend(Backend):
             if fixed:
                 constraint = SketchFixPointsCommand(fixed)
                 self._last_commands += (constraint,)
-                observed = self._payload(session.call("execute", constraint.to_dict()))
-                if observed.get("sketch", {}).get("solved") is not True:
-                    raise self._invalid("Native authored vertex constraint did not solve.")
+                constrained = self._payload(session.call("execute", constraint.to_dict()))
+                if constrained.get("sketch", {}).get("solved") is not True:
+                    raise self._invalid(
+                        "Native authored vertex constraint did not solve."
+                    )
             boundary = boundaries[-1]
             if command.insert_before is not None:
                 verify_curves = True

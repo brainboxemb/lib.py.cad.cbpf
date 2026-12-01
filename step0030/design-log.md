@@ -226,3 +226,11 @@ canonical evaluation and native lowering. First slice restricts sqrt/round/floor
 to unitless input/output; atan takes a unitless input and returns degrees.
 Min/max/abs preserve compatible dimension roles. Native multi-function edits
 must be qualified; rounding tie behavior still needs an explicit native probe.
+
+Run 46725494337 before CADMath changes passed 369 unit, 50 integration,
+121 native and one docs test: mixed symbolic contour width/radius edits,
+relative/absolute moves, single/compound rotations and all display units
+cm/m/in/ft/rad passed. Static failures were formatting and type annotations,
+not geometry failures. Corrected typing without modifying those assertions.
+CADMath now has one executable user script and independent expected IR;
+its operation support is evidence-driven, not assumed from the old API.

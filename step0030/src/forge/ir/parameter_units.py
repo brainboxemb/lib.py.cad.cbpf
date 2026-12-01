@@ -48,7 +48,8 @@ def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
             visit(value.left, left)
             visit(value.right, right)
         elif isinstance(value, FunctionIR):
-            for argument, role in zip(value.arguments, function_units(value, unit), strict=True):
+            roles = function_units(value, unit)
+            for argument, role in zip(value.arguments, roles, strict=True):
                 visit(argument, role)
         elif isinstance(value, NegateIR):
             visit(value.operand, unit)
@@ -114,7 +115,11 @@ def _geometry_scalars(
         if id(value) not in seen:
             seen.add(id(value))
             for field in fields(value):
-                role = "deg" if isinstance(value, BodyRotateIR) and field.name == "angles" else unit
+                role = (
+                    "deg"
+                    if isinstance(value, BodyRotateIR) and field.name == "angles"
+                    else unit
+                )
                 yield from _geometry_scalars(getattr(value, field.name), seen, role)
 
 
