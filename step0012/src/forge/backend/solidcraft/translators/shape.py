@@ -110,7 +110,9 @@ class ShapeTranslator:
         # This preserves the authored grouping without a temporary primitive body.
         if (
             geometry.operation == "join"
-            and not isinstance(geometry.left.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR))
+            and not isinstance(
+                geometry.left.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)
+            )
             and isinstance(geometry.right.geometry, BooleanIR)
         ):
             right = self._realize(geometry.right, position, commands)

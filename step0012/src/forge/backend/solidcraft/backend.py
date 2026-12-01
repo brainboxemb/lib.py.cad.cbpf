@@ -122,8 +122,12 @@ class SolidCraftBackend(Backend):
             if not results or live != {results[-1]}:
                 raise self._invalid("Expected exactly one surviving model result.")
             return ExecutionResult(
-                execution_id, "solidcraft", (results[-1],), self._connector.simulated,
-                tuple(sketches), tuple(features),
+                execution_id,
+                "solidcraft",
+                (results[-1],),
+                self._connector.simulated,
+                tuple(sketches),
+                tuple(features),
             )
         except ForgeError as error:
             error.details["execution_id"] = execution_id

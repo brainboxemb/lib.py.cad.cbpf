@@ -97,7 +97,8 @@ def test_native_extrusion(case, volume, minimum, maximum):
             and after_sketch["world_plane"] == sketch["world_plane"],
             "native_extrusion_count": sum(
                 item["command"] == "solid.extrude" for item in sent
-            ) == 1,
+            )
+            == 1,
             "interval": case != "extrude_interval"
             or (params["distance"] == 30 and params["distance2"] == 10),
         }
@@ -150,7 +151,9 @@ def _matches(bodies, volume, minimum, maximum):
 
 def _query(backend, command, params):
     return backend._payload(
-        backend._require_session().call("execute", {"command": command, "params": params})
+        backend._require_session().call(
+            "execute", {"command": command, "params": params}
+        )
     )
 
 

@@ -65,6 +65,7 @@ class ExtrudeTranslator:
                 outer, inner = 1, 0
             else:
                 raise _unsupported()
+            selected: tuple[int, ...]
             if source.operation == "cut":
                 if outer != 0:
                     raise _unsupported()
