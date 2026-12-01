@@ -1,0 +1,24 @@
+id: components.component
+name: Component
+form: constructor
+summary: Author independent solids in a named component.
+description: |
+  Collect local solid roots without implicit Boolean union.
+  One initial occurrence is created at identity placement.
+  Copy, placement, grounding and nesting are deferred.
+usage:
+  - description: Author a bracket with two independent solids.
+    code: |
+      from forge import Box, Component, Cylinder
+
+      with Component("Bracket"):
+          Box(60, 40, 10)
+          Cylinder(d=10, h=20).move(x=45)
+parameters:
+  - {name: name, type: str, description: User-facing component name.}
+returns: Component
+return_description: The authored component definition.
+examples:
+  - name: Component context
+    file: examples/component_context/model.py
+    expected_file: examples/component_context/expected-ir.yml
