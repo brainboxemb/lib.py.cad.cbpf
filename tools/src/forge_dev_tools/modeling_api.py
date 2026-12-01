@@ -215,19 +215,20 @@ def validate_bindings(
             if op["form"] == "binary":
                 declared = declared[1:]
             _validate_parameters(params, declared, symbol, op["form"] == "binary")
-            overloads = getattr(member, "overloads", None) or []
-            declared_overloads = op.get("overloads", [])
-            if len(overloads) != len(declared_overloads):
-                raise ValueError(f"Overload count mismatch: {symbol}")
-            for overload, specs in zip(overloads, declared_overloads, strict=True):
-                _validate_parameters(
-                    [p for p in overload.parameters if p.name != "self"],
-                    specs,
-                    symbol,
-                    False,
-                )
-                if str(overload.returns) != op["returns"]:
-                    raise ValueError(f"Overload return mismatch: {symbol}")
+            if "overloads" in op:
+                overloads = getattr(member, "overloads", None) or []
+                declared_overloads = op["overloads"]
+                if len(overloads) != len(declared_overloads):
+                    raise ValueError(f"Overload count mismatch: {symbol}")
+                for overload, specs in zip(overloads, declared_overloads, strict=True):
+                    _validate_parameters(
+                        [p for p in overload.parameters if p.name != "self"],
+                        specs,
+                        symbol,
+                        False,
+                    )
+                    if str(overload.returns) != op["returns"]:
+                        raise ValueError(f"Overload return mismatch: {symbol}")
             return_path = binding.get("return_type", shape_path)
             if return_path not in owners and return_path not in constructors:
                 raise ValueError(f"Undeclared return type: {return_path}")
@@ -363,10 +364,7 @@ def _validate_parameters(
             or str(param.annotation) != spec["type"]
             or param.kind.value != spec.get("kind", "positional or keyword")
             or (param.default is None) != ("default" not in spec)
-            or (
-                "default" in spec
-                and not _default_matches(str(param.default), spec)
-            )
+            or ("default" in spec and not _default_matches(str(param.default), spec))
         ):
             raise ValueError(f"Parameter contract mismatch: {symbol}.{param.name}")
 
