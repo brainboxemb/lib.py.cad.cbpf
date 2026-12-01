@@ -5,15 +5,14 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0015 — Component context (#84)
+### Step0016 — Component decorator (#90)
 
-S15 design approved and implemented in PR #88; candidate 173e4a3d passed all gates (46634658132). Final acceptance extends sibling component and malformed identity coverage before integration. See [change 0037](changes/0037-component-context.md). S16 decorator review #90 is proposed in [change 0039](changes/0039-component-decorator.md), pending explicit contract approval and S15 integration. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
+S15 integrated in PR #88 at dev 13d99398; final ready-for-review run 46635880233 passed every required gate. Permanent dev qualification 46636144138 was requested by the merge; confirm publication before S15 closeout. S16 proposal: [change 0039](changes/0039-component-decorator.md), pending explicit public-contract approval. No stable CAD promotion yet; temporary branch cleanup is separate maintenance.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0015 | Component context (`with Component("Bracket")`) — final qualification |
 | 0016 | Component decorator (same context/IR) — proposed (#90) |
 | 0017 | Component copy |
 | 0018 | Component placement |
@@ -54,4 +53,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S15 component context -> S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S14 are qualified and merged to dev; stable CAD source promotion remains separate.
+S16 decorator -> S17 copy, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S15 are candidate-qualified and merged to dev; stable CAD source promotion remains separate.

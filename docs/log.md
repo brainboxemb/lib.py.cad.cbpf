@@ -151,3 +151,14 @@ S15 component context review #84 opened (change 0037, proposed).
 ## 2026-12-01 — Model logging hierarchy
 
 Change 0038 (#86), PR #87 merged to main 1973f709, dev sync #89 merged at db8e7a5a after successful active-step qualification 46635388694. Pages preview and permanent rendering passed; model results no longer mistake nested logs for model owners. No frozen snapshot edits.
+
+## 2026-12-01 — S15 component context acceptance
+
+Change 0037 approved. PR #88 merged to dev 13d99398 after final
+ready-for-review run 46635880233 passed: 40 static/tool, 196 unit,
+26 integration, 55 native and 1 documentation test. Native tests
+confirmed independent component/root bodies, identity occurrence,
+local cut and extrusion in sibling components, save/reopen, and
+observed geometry. The root document name follows the saved filename.
+S1–S14 remain frozen. Permanent dev run 46636144138 started.
+S16 design review: #90 / change 0039. No stable CAD promotion.
