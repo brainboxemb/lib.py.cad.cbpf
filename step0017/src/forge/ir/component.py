@@ -1,5 +1,7 @@
 """Backend-neutral component definition with independent local solids."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 
 from forge.ir.shape import ShapeIR
@@ -37,3 +39,14 @@ class ComponentIR:
             "name": self.name,
             "objects": [obj.to_dict() for obj in self.objects],
         }
+
+
+@dataclass(frozen=True)
+class OccurrenceIR:
+    """Linked copy referring to an earlier definition or occurrence."""
+
+    source: ComponentIR | OccurrenceIR
+
+    def to_dict(self, source_index: int) -> dict[str, object]:
+        """Serialize a model-local source reference, not a native ID."""
+        return {"type": "occurrence", "source": source_index}

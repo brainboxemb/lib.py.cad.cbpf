@@ -1,16 +1,14 @@
-# Step0016 design log — Component decorator
+# Step0017 design log — Linked component copy
 
-Approved change 0039 (#90). S15 is frozen and permanently qualified
-(46636144138). The decorator is a frontend-only adapter to the existing
-Component context. No IR, engine, backend or connector changes.
-Production comparison: pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
-Preserve @component and explicit single Shape return. Returning None
-supports independent roots. Ordinary Python constructors are used;
-production parameter reflection, include=, definition caching and
-occurrence reuse are deliberately deferred. This is not full API parity.
-The shared docs validator gains an opt-in decorator contract (old
-snapshots retain their existing contract). Evidence identity matching is
-corrected in S16 copies of component tests.
+Approved change 0040 (#93). S16 permanent qualification 46638412473
+passed; S1–S16 remain frozen. Copy creates a separate occurrence
+of the same definition and inherits the source occurrence pose.
+No geometry rebuild or deep copy. The ordered model-local source
+reference is serialized by root index, never by native ID or name.
+Production comparison: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Preserve linked copy and inherited pose; name and placement arguments
+are deferred. Rotation and independent absolute/relative placement are
+S18; locking S19; nested components S20; mirroring separately reviewed.
 Candidate qualification pending.
 
 ## Carried limitations

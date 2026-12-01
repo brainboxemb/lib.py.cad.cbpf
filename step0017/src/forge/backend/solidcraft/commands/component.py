@@ -31,3 +31,17 @@ class ActivateComponentCommand(Command):
             "command": "component.activate",
             "params": {"component": self.component},
         }
+
+
+@dataclass(frozen=True)
+class CopyOccurrenceCommand(Command):
+    """Place an existing definition again at the source occurrence pose."""
+
+    occurrence: int
+
+    def to_dict(self) -> dict[str, object]:
+        """Return a linked native occurrence copy request."""
+        return {
+            "command": "occurrence.copy",
+            "params": {"occurrence": self.occurrence},
+        }

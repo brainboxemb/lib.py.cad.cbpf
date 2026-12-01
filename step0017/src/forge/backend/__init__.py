@@ -31,6 +31,15 @@ class ComponentResult:
 
 
 @dataclass(frozen=True)
+class OccurrenceResult:
+    """Observed identity of a linked placement."""
+
+    component: int
+    occurrence: int
+    source: int
+
+
+@dataclass(frozen=True)
 class ExecutionResult:
     """Execution identity and body references from the named backend."""
 
@@ -41,6 +50,7 @@ class ExecutionResult:
     created_sketches: tuple[int, ...] = ()
     created_features: tuple[int, ...] = ()
     created_components: tuple[ComponentResult, ...] = ()
+    created_occurrences: tuple[OccurrenceResult, ...] = ()
 
 
 class Backend(ABC):

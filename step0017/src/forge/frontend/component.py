@@ -7,10 +7,10 @@ from contextlib import AbstractContextManager
 from functools import wraps
 from types import TracebackType
 
-from forge.frontend.authoring import collect_component, register
+from forge.frontend.authoring import collect_component, register, require_copy_source
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
-from forge.ir.component import ComponentIR
+from forge.ir.component import ComponentIR, OccurrenceIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -76,6 +76,10 @@ class Component:
         if exc_type is None:
             register(self)
 
+    def copy(self) -> Occurrence:
+        """Create a linked occurrence inheriting this placement."""
+        return _copy_occurrence(self, self.to_ir())
+
     def to_ir(self) -> ComponentIR:
         """Return the completed immutable component definition."""
         if self._intent is None:
@@ -84,6 +88,21 @@ class Component:
                 "Complete the Component context first.",
                 "model_definition",
             )
+        return self._intent
+
+
+class Occurrence:
+    """A distinct placement of an existing component definition."""
+
+    def __init__(self, _source: ComponentIR | OccurrenceIR) -> None:
+        self._intent = OccurrenceIR(_source)
+
+    def copy(self) -> Occurrence:
+        """Create a linked occurrence inheriting this placement."""
+        return _copy_occurrence(self, self._intent)
+
+    def to_ir(self) -> OccurrenceIR:
+        """Return the neutral linked occurrence intent."""
         return self._intent
 
 
@@ -121,3 +140,18 @@ def component(cls: type) -> Callable[..., Component]:
         return part
 
     return factory
+
+
+def _copy_occurrence(
+    source: Component | Occurrence, intent: ComponentIR | OccurrenceIR
+) -> Occurrence:
+    if active_sketch() is not None:
+        raise ForgeError(
+            "INVALID_OCCURRENCE_SOURCE",
+            "Copy occurrences outside a Sketch.",
+            "model_definition",
+        )
+    require_copy_source(source)
+    result = Occurrence(intent)
+    register(result)
+    return result
