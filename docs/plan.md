@@ -14,15 +14,10 @@ Review and qualify each concrete step:
 
 | Step | Scope |
 | --- | --- |
-| S30 | Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units |
-| S31 (planned) | Function-based root models; signature binding and normal helper functions |
+| S31 (planned) | Approved `num()` rename; function-root binding subject to separate contract review |
 | S32 (planned) | OO model definitions and component parameter scope; shared/local dependencies |
 
-S29 has been accepted on dev (not promoted to main). S30 candidate #151 has passed all focused gates (run 46728111339),
-including native parameter edits of plate dimensions and hole positions,
-contour widths and corner radii, transforms, units and CADMath. The separate
-native three-point arc feasibility probe #154 passed; its regression is
-retained in #151. Normal current-head qualification remains before acceptance. The S31 contract proposal is in draft PR #153.
+S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved `num()` as the sole public numeric snapshot function, replacing `pv()` without an alias. See [change 0054](changes/0054-num.md). Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
@@ -104,4 +99,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S29 are accepted on dev. Permanent S29 qualification 46722627466 passed. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S30 are accepted on dev. Permanent S30 qualification 46730930607 passed. Stable source promotion remains separate.

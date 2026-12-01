@@ -336,3 +336,12 @@ promotion in this documentation revision.
 - S30 draft #151 is based on accepted S29; native plate edit passes, while
   independent radius edits reveal contour drift. Retain the failing tests
   and investigate native sketch constraints. No S30 acceptance yet.
+
+## 2026-12-01 — S30 acceptance and numeric snapshot naming
+
+S30 PR #151 passed final qualification 46729393522 (48 static, 384 unit,
+50 integration, 125 native, 1 docs; 608 total), merged dev 047f54d8.
+Permanent dev qualification 46730930607 passed. Maintainer explicitly
+selected `num()` instead of `pv()` for the next snapshot; no compatibility
+alias in DEV, no retroactive changes to S29/S30 or production Forge.
+Function-root design #153 still requires review of exact root selection.
