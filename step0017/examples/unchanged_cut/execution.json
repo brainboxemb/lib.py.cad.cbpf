@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "ir_object_index": 0,
+  "execution_id": "b2fc53fc-a1a8-42b1-abef-7cd0a5b3f0e7",
+  "simulated": false,
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "corner": [
+          -30.0,
+          -20.0,
+          -5.0
+        ],
+        "operation": "new",
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 10.0,
+        "height": 20.0,
+        "corner": [
+          90.0,
+          -5.0,
+          -10.0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Box"
+        ]
+      }
+    }
+  ],
+  "command_types": [
+    "BoxCommand",
+    "BoxCommand"
+  ],
+  "session_evidence": "session.json"
+}
