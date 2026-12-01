@@ -1,0 +1,56 @@
+id: transformations.rotate
+name: rotate
+form: method
+summary: Rotate a body around its authored origin in degrees.
+description: |
+  Rotate about the Shape's own origin (including its constructor anchor
+  and previous placement), using the owner's X, Y and Z axes in that
+  order. The pivot stays fixed. The returned shape retains its name and
+  native body identity; source history remains intact. Within authoring
+  contexts the new shape replaces the source among final roots.
+  Use either one principal Axis and its angle, or keyword-only XYZ degrees.
+  The two forms are equivalent; do not combine them. Zero angles are a
+  no-op. Chained calls preserve their order.
+  Unlike Component.rotate and Occurrence.rotate, this changes geometry,
+  not occurrence placement. Explicit pivot and rotated face references
+  are deferred. Production Forge uses a different transform API.
+  Symbolic coordinates or angles retain native parameter dependencies.
+  Absolute placement and rotation currently require a literal source origin.
+usage:
+  - description: Rotate a moved body without orbiting the component origin.
+    code: |
+      from forge import Box
+
+      model = Box(60, 40, 10).move(x=100).rotate(z=90)
+  - description: Equivalent single-axis forms.
+    code: |
+      from forge import Axis, Box
+
+      model = Box(60, 40, 10).rotate(Axis.Z, 45)
+      # Equivalently: .rotate(axis=Axis.Z, angle=45) or .rotate(z=45)
+  - description: Multiple owner axes in X, Y, Z order.
+    code: |
+      from forge import Box
+
+      model = Box(60, 40, 10).rotate(x=30, y=45, z=90)
+parameters:
+  - {name: axis, type: "Axis | None", default: null, description: Principal owner axis for the axis-angle form.}
+  - {name: angle, type: "Scalar | None", default: null, unit: degrees, description: Required with axis.}
+  - {name: x, type: "Scalar | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner X; omitted means zero.}
+  - {name: y, type: "Scalar | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner Y; omitted means zero.}
+  - {name: z, type: "Scalar | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner Z; omitted means zero.}
+overloads:
+  - - {name: axis, type: Axis}
+    - {name: angle, type: Scalar}
+  - - {name: x, type: Scalar, kind: keyword-only, default: 0}
+    - {name: y, type: Scalar, kind: keyword-only, default: 0}
+    - {name: z, type: Scalar, kind: keyword-only, default: 0}
+returns: Shape
+return_description: The rotated shape, with its authored origin unchanged.
+examples:
+  - name: Rotate an asymmetric body
+    file: examples/rotate_shape/model.py
+    expected_file: examples/rotate_shape/expected-ir.yml
+  - name: Rotate the same body using axis and angle
+    file: examples/rotate_axis_angle/model.py
+    expected_file: examples/rotate_shape/expected-ir.yml
