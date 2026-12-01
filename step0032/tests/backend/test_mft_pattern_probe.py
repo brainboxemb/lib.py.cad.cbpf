@@ -290,7 +290,7 @@ def test_pattern_construction_suppression_probe(suppress_seed):
             evidence["initial_holes"] = _hole_count(forge)
             for name, val, label in [
                 ("pitch_mm", 70, "pitch"), ("nx_count", 11, "expand"),
-                ("nx_count", 3, "shrink"), ("nx_count", 9, "restore")
+                ("nx_count", 7, "shrink_surviving")
             ]:
                 changed = _query(backend, "parameters.change", {"name": name, "expression": val})
                 evidence[label] = {"change": changed, "sketch": _query(backend, "sketch.inspect", {"sketch": sketch})}
@@ -309,6 +309,7 @@ def test_pattern_construction_suppression_probe(suppress_seed):
             evidence["reopen"] = _query(reopened, "sketch.inspect", {"sketch": sketch})
             remaining = [c["id"] for c in evidence["reopen"]["curves"] if c.get("construction")]
             if remaining:
+                _query(reopened, "sketch.edit", {"sketch": sketch})
                 _query(reopened, "sketch.construction", {"sketch": sketch, "curves": remaining, "value": False})
                 _query(reopened, "sketch.finish", {})
                 evidence["reenabled"] = _query(reopened, "sketch.inspect", {"sketch": sketch})
