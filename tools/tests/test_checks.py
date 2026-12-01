@@ -39,7 +39,7 @@ def test_check_failure_strategy(tmp_path: Path, strategy: str) -> None:
 def test_step_failure_strategy(tmp_path, monkeypatch, strategy):
     calls = []
 
-    def step(root, name, layers, selection, source, branch, stopped):
+    def step(root, name, layers, selection, source, branch, stopped, runtime_cache):
         calls.append((name, stopped))
         status = "not_run" if stopped else "failed" if name == "step0001" else "passed"
         return {"step": name, "layer_status": {"unit": status}, "result": status}
