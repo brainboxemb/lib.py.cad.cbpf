@@ -249,3 +249,11 @@ change 0046 updated in #124. The pinned production Shape.transform API
 exists in source but is not covered in the transformation guide or
 cheatsheet at that revision. S22 retains explicit API contracts and
 executable evidence. Stable source promotion remains separate.
+
+## 2026-12-01 — S22 rotation qualification
+
+PR #125 merged to dev at 36d1f64ddd9e287d32fcf2b7719889607a847467.
+Final candidate qualification 46680158441 passed: 283 unit, 43 integration,
+79 native backend tests and API documentation. Both axis/angle and keyword
+XYZ syntax are supported on Shape. Maintainer approved alignment of Component
+and Occurrence as separate S23 (#129); S22 remains frozen.

@@ -27,14 +27,14 @@ component ownership from actual native geometry.
 
 ## Proposed review sequence
 
-S23 (provisional): select a unique planar native face on a realized
+S24 (provisional): select a unique planar native face on a realized
 box, moved box and Boolean result. Decide the public selector
 separately. Neutral intent references its source and semantic
 criteria; backend resolves observed identities. Do not expose a
 guessed backend index or cache face indices across rebuilds. Prove
 missing, ambiguous and nonplanar diagnostics and actual pick position.
 
-S24 (provisional): native face-attached sketch of a circle, then native
+S25 (provisional): native face-attached sketch of a circle, then native
 through cut in the source body, without re-creating the source or
 converting to a fixed world plane. Prove actual placement, volume,
 history, save/reopen and correct attachment after a suitable
@@ -75,10 +75,10 @@ and review a deliberate selector refinement when a real case needs it.
 
 ## Smallest useful dependency proof
 
-S23 can validate the typed selector, native query and exact observed
+S24 can validate the typed selector, native query and exact observed
 binding in an isolated test before exposing another execution API. Avoid
 an independent public Forge.resolve_face API until a consumer requires
-one. S24 makes the first user-facing native attachment consumer. The
+one. S25 makes the first user-facing native attachment consumer. The
 current planner tracks observed body results within one solid group;
 a face query must be ordered after its exact source realization and
 before sketch.create. Never realize the source twice. Keep that binding
