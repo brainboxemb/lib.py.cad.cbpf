@@ -12,11 +12,13 @@ and profile selection. Review [change 0050](changes/0050-polygon2d.md).
 Use one native closed polyline command, independent of vertex count;
 preserve returned edge identities. Public contract proposed, pending
 approval. S25 accepted on dev; permanent qualification 46694551201
-started. S21-L01 (#122) remains open.
+passed. S21-L01 (#122) remains open.
 
 ### Subsequent conceptual reviews
 
-Sketch patterns/profile selection (#103) after S26. See
+S27 connected mixed line/arc profiles (#138) after S26; see
+[change 0051](changes/0051-connected-profiles.md). Sketch patterns/profile
+selection (#103) after S27. See
 [topology/attached sketch design](design/topology-and-attached-sketch.md).
 S24-L01: general topology selection and Component/Occurrence paths
 remain deferred. S25 limitations: independent finite native face
@@ -55,7 +57,7 @@ No extra instance() API or variable-name inference.
 
 ### Sketch patterns and extrusion profile selection (#103)
 
-Review after S26 Polygon2D, together with native sketch patterns. MFT acceptance:
+Review after S26 Polygon2D and S27 connected profiles, together with native sketch patterns. MFT acceptance:
 one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
 extrude/cut all hole profiles except selected grid positions, or select
 only a subset. Keep `profiles=` terminology consistent with SolidCraft.
@@ -114,4 +116,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S26 Polygon2D -> sketch patterns/profile selection (#103) -> remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S25 are accepted snapshots on dev; stable CAD source promotion remains separate.
+S26 Polygon2D -> S27 connected mixed line/arc profiles -> sketch patterns/profile selection (#103) -> remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S25 are accepted snapshots on dev; stable CAD source promotion remains separate.
