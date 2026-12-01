@@ -1,0 +1,33 @@
+id: components.rotate-component
+name: rotate
+form: method
+receiver: component
+summary: Rotate about its own origin in parent X, Y, Z order, in degrees.
+description: |
+  Rotate about its own origin in parent X, Y, Z order, in degrees.
+  The component definition remains unchanged; returns the same handle.
+usage:
+  - description: Place linked occurrences independently.
+    code: |
+      from forge import Box, Component
+      
+      with Component("Bracket") as bracket:
+          Box(60, 40, 10).move(x=10)
+      
+      early = bracket.copy()
+      bracket.move(x=-100).rotate(z=90)
+      right = bracket.copy()
+      right.move(x=200)
+      right.rotate(x=90)
+      right.at(x=120, rotation=(0, 0, 0))
+      bracket.at(x=-120)
+parameters:
+  - {name: x, type: float, default: 0, unit: deg, description: X angle.}
+  - {name: y, type: float, default: 0, unit: deg, description: Y angle.}
+  - {name: z, type: float, default: 0, unit: deg, description: Z angle.}
+returns: Component
+return_description: The same placement handle.
+examples:
+  - name: Ordered occurrence placement
+    file: examples/occurrence_placement/model.py
+    expected_file: examples/occurrence_placement/expected-ir.yml

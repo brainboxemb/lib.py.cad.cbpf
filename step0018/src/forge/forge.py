@@ -215,7 +215,8 @@ class Forge:
                         obj if isinstance(obj, PlacementIR) else obj.to_ir()
                         for obj in roots.values()
                         if isinstance(
-                            obj, (Shape, Shape2D, Sketch, Component, Occurrence, PlacementIR)
+                            obj,
+                            (Shape, Shape2D, Sketch, Component, Occurrence, PlacementIR),
                         )
                     )
                 )
@@ -241,7 +242,8 @@ class Forge:
                 )
             intent = model.to_ir()
             actions = tuple(
-                obj for obj in roots.values()
+                obj
+                for obj in roots.values()
                 if isinstance(obj, PlacementIR) and obj.target is intent
             )
             return ModelIR((intent, *actions))

@@ -333,13 +333,15 @@ class SolidCraftBackend(Backend):
             raise self._invalid("Invalid or uncaptured occurrence placement.")
         if any(
             type(value) not in (int, float) or not math.isfinite(value)
-            for column in native for value in column
+            for column in native
+            for value in column
         ):
             raise self._invalid("Invalid occurrence transform values.")
         actual = tuple(tuple(float(native[j][i]) for j in range(4)) for i in range(4))
         if any(
             not math.isclose(actual[i][j], matrix[i][j], abs_tol=1e-8, rel_tol=1e-9)
-            for i in range(4) for j in range(4)
+            for i in range(4)
+            for j in range(4)
         ):
             raise self._invalid("Native occurrence placement differs from request.")
         return actual
