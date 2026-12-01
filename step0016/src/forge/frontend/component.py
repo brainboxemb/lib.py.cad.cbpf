@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from contextlib import AbstractContextManager
+from functools import wraps
 from types import TracebackType
 
 from forge.frontend.authoring import collect_component, register
@@ -83,3 +85,39 @@ class Component:
                 "model_definition",
             )
         return self._intent
+
+
+def component(cls: type) -> Callable[..., Component]:
+    """Turn a class with build() into a component authoring factory.
+
+    Args:
+        cls: Model class with build() and an ordinary Python constructor.
+
+    Returns:
+        A callable constructing a completed Component on each invocation.
+    """
+    if not isinstance(cls, type) or not callable(getattr(cls, "build", None)):
+        raise ForgeError(
+            "INVALID_COMPONENT_CLASS",
+            "The component decorator expects a class with build().",
+            "model_definition",
+        )
+
+    @wraps(cls, updated=())
+    def factory(*args: object, **kwargs: object) -> Component:
+        with Component(cls.__name__) as part:
+            instance = cls(*args, **kwargs)
+            result = instance.build()
+            if result is not None and (
+                not isinstance(result, Shape)
+                or len(part._roots) != 1
+                or part._roots.get(id(result)) is not result
+            ):
+                raise ForgeError(
+                    "INVALID_COMPONENT_BUILD",
+                    "Return None or the single locally authored final Shape.",
+                    "model_definition",
+                )
+        return part
+
+    return factory

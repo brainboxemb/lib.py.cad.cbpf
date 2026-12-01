@@ -1,13 +1,17 @@
-# Step0015 design log — Component context
+# Step0016 design log — Component decorator
 
-Status: candidate, approved change 0037 (#84). S14 remains frozen.
-The public context owns independent solid roots; ComponentIR represents a
-definition with one implicit initial occurrence. Backend validates observed
-native identities, restores root scope, and uses the existing solid planner.
+Approved change 0039 (#90). S15 is frozen and permanently qualified
+(46636144138). The decorator is a frontend-only adapter to the existing
+Component context. No IR, engine, backend or connector changes.
 Production comparison: pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
-Component context extends the experiment; production decorator parity, copy,
-placement, grounding, nesting and cross-owner references remain deferred.
-Candidate 173e4a3d passed all five gates in run 46634658132 (40 static/tool,\n194 unit, 26 integration, 54 native, 1 docs). Observed one component with\ntwo independent bodies plus a separate root solid, identity occurrence,\nand save/reopen. The native document root name follows the saved filename;\nall child ownership, identity and geometry survived unchanged. The final\nacceptance adds sibling component/local cut and extrusion proof and\nmalformed native component identity tests. No kernel changes.
+Preserve @component and explicit single Shape return. Returning None
+supports independent roots. Ordinary Python constructors are used;
+production parameter reflection, include=, definition caching and
+occurrence reuse are deliberately deferred. This is not full API parity.
+The shared docs validator gains an opt-in decorator contract (old
+snapshots retain their existing contract). Evidence identity matching is
+corrected in S16 copies of component tests.
+Candidate qualification pending.
 
 ## Carried limitations
 

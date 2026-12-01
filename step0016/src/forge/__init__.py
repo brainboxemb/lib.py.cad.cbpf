@@ -8,6 +8,7 @@ from forge.frontend import (
     Rectangle2D,
     Sketch,
     Sphere,
+    component,
 )
 from forge.ir.shape import Reference
 from forge.shared.diagnostics import ForgeError
@@ -28,4 +29,5 @@ __all__ = [
     "Sketch",
     "Sphere",
     "Vector",
+    "component",
 ]

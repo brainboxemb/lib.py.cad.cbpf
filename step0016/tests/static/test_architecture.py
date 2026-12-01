@@ -67,6 +67,8 @@ def test_layer_dependencies() -> None:
         },
         "frontend/component.py": {
             "__future__",
+            "collections.abc",
+            "functools",
             "contextlib",
             "types",
             "forge.frontend.authoring",
