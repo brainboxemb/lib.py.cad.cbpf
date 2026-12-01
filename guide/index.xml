@@ -352,22 +352,24 @@ Explicit result/source-retention semantics pending approval.&lt;/p&gt;
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0025--sketch-support-planes-and-explicit-through-cut-121&#34;&gt;Step0025 — Sketch support planes and explicit through cut (#121)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0025--sketch-support-planes-and-explicit-through-cut-121&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0025--sketch-support-planes-and-explicit-through-cut-121&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Approved &lt;a href=&#34;changes/0049-sketch-support-through-cut.md&#34;&gt;change 0049&lt;/a&gt;.
-S23 and S24 qualified and merged to dev. Candidate S25 PR #134
-extends Sketch(plane=&amp;hellip;) with construction datum and actual Face,
-preserving explicit Boolean operations. Through-all requires
-&lt;code&gt;plate - sketch.extrude(through_all=True)&lt;/code&gt; on its exact native source.
-No height/property query until parameter design. Child-first
-on/attach/align unchanged; no implicit union. S21-L01 (#122) remains
-open: reject unsupported copy dependencies rather than rebuilding.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0026--efficient-polygon2d-136&#34;&gt;Step0026 — Efficient Polygon2D (#136)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0026--efficient-polygon2d-136&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0026--efficient-polygon2d-136&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer requested arbitrary polygon profiles before sketch patterns
+and profile selection. Review &lt;a href=&#34;changes/0050-polygon2d.md&#34;&gt;change 0050&lt;/a&gt;.
+Use one native closed polyline command, independent of vertex count;
+preserve returned edge identities. Maintainer endorsed the declarative
+Polygon2D/Path2D direction; document remaining edge cases before
+implementation. S25 accepted on dev; permanent qualification 46694551201
+passed. S21-L01 (#122) remains open.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Sketch patterns/profile selection (#103) after S25. See
+    &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S27 native corner radii on the common contour IR (#136); S28 declarative
+Path2D with absolute/relative lines, labels and native arcs (#138); see
+&lt;a href=&#34;changes/0051-connected-profiles.md&#34;&gt;change 0051&lt;/a&gt;. Sketch patterns/profile
+selection (#103) after S28. See
 &lt;a href=&#34;design/topology-and-attached-sketch.md&#34;&gt;topology/attached sketch design&lt;/a&gt;.
 S24-L01: general topology selection and Component/Occurrence paths
-remain deferred. S25 candidate limitations: independent finite native
-face extrusions, cross-body/shifted dependencies, composite datums and
-general mixed sketch/solid roots. Review when use cases require them.
+remain deferred. S25 limitations: independent finite native face
+extrusions, cross-body/shifted dependencies, composite datums and general
+mixed sketch/solid roots. Review when use cases require them.
 The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases&lt;/a&gt;.
 S18 must distinguish definition-local geometry from occurrence poses and
 prove that copy inherits the source pose. Review mirroring alongside S18,
@@ -397,7 +399,7 @@ copy, not a linked occurrence or whole-sketch copy. Keep Sketch naming
 unchanged and defer sketch/entity copying until concrete use cases.
 No extra instance() API or variable-name inference.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;Sketch patterns and extrusion profile selection (#103)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#sketch-patterns-and-extrusion-profile-selection-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review together with native sketch patterns, not in S19. MFT acceptance:
+    &lt;a href=&#34;#sketch-patterns-and-extrusion-profile-selection-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review after S26 Polygon2D, S27 corner radii and S28 Path2D, together with native sketch patterns. MFT acceptance:
 one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
 extrude/cut all hole profiles except selected grid positions, or select
 only a subset. Keep &lt;code&gt;profiles=&lt;/code&gt; terminology consistent with SolidCraft.
@@ -444,7 +446,7 @@ dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S23 unified rotation -&amp;gt; S24 topology references and S25 attached sketches (provisional). Review and qualify at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S22 are qualified and merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S26 Polygon2D -&amp;gt; S27 corner radii -&amp;gt; S28 Path2D -&amp;gt; sketch patterns/profile selection (#103) -&amp;gt; remaining feature/parameter reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S25 are accepted snapshots on dev; stable CAD source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
