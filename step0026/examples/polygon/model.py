@@ -2,8 +2,14 @@ from forge import Polygon2D, Sketch
 
 with Sketch("Outline") as sketch:
     Polygon2D(
-        [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)],
-        names=["bottom", "right", None, "inner", None, "left"],
+        [
+            ("bottom", (0, 0)),
+            ("right", (60, 0)),
+            (60, 20),
+            ("inner", (20, 20)),
+            (20, 40),
+            ("left", (0, 40)),
+        ]
     )
 
 model = sketch

@@ -17,23 +17,13 @@ class Polygon2D(Contour2D):
             | tuple[float, float, float]
             | tuple[str, tuple[float, float] | tuple[float, float, float]]
         ],
-        *,
-        names: Sequence[str | None] | None = None,
     ) -> None:
         """Create a closed polygon.
 
         Args:
-            points: Ordered XY or XY-radius vertices; named tuples also supported.
-            names: Optional names for outgoing segments; None entries are auto.
+            points: Named or unnamed vertices; names also label outgoing edges.
         """
         rows = tuple(points)
-        named = tuple(
-            isinstance(row, (tuple, list)) and len(row) == 2 and isinstance(row[0], str)
-            for row in rows
-        )
-        if any(named):
-            if not all(named) or names is not None:
-                raise _invalid("Do not mix named vertices and other naming forms.")
         vertex_labels: list[str | None] = []
         coordinates: list[tuple[tuple[float, float], float | None]] = []
         for row in rows:
@@ -47,11 +37,8 @@ class Polygon2D(Contour2D):
             else:
                 vertex_labels.append(None)
                 coordinates.append(_point(row))
-        segment_labels = tuple(names) if names is not None else tuple(vertex_labels)
-        if isinstance(names, str) or len(segment_labels) != len(rows):
-            raise _invalid("Expected one name per edge.")
         vertices = allocate_names(("vertex",) * len(rows), vertex_labels)
-        segments = allocate_names(("line",) * len(rows), segment_labels)
+        segments = allocate_names(("line",) * len(rows), vertex_labels)
         super().__init__(
             ContourIR(
                 tuple(

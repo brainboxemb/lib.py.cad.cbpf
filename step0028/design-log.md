@@ -105,3 +105,12 @@ identities, native geometry, exact support, save/reopen and upstream edit.
 
 
 
+
+## Explicit inline-naming correction (2026-12-01)
+
+Maintainer explicitly authorized correcting S26–S28 in place before
+S28 acceptance. Polygon2D has one point-list argument. Named tuples and
+unnamed rows can mix; no parallel names= or ids= input. Names label
+the theoretical vertex and outgoing segment, independently allocated
+in the existing namespaces. Native geometry and Path2D are unchanged.
+The original Git history is retained; requalification is required.

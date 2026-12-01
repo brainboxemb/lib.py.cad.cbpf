@@ -9,7 +9,16 @@ POINTS = [(0, 0), (60, 0), (60, 20), (20, 20), (20, 40), (0, 40)]
 
 
 def test_names_and_movement():
-    contour = Polygon2D(POINTS, names=["bottom", None, "line2", None, None, "left"])
+    contour = Polygon2D(
+        [
+            ("bottom", (0, 0)),
+            (60, 0),
+            ("line2", (60, 20)),
+            (20, 20),
+            (20, 40),
+            ("left", (0, 40)),
+        ]
+    )
     assert contour.segment_names() == (
         "bottom",
         "line3",
@@ -18,7 +27,14 @@ def test_names_and_movement():
         "line5",
         "left",
     )
-    assert contour.vertex_names() == tuple(f"vertex{i}" for i in range(1, 7))
+    assert contour.vertex_names() == (
+        "bottom",
+        "vertex2",
+        "line2",
+        "vertex4",
+        "vertex5",
+        "left",
+    )
     assert contour.move(5, 6).segment_names() == contour.segment_names()
     with Sketch() as sketch:
         profile = Polygon2D([("a", (0, 0)), ("b", (10, 0)), ("c", (0, 10))])
@@ -55,4 +71,16 @@ def test_invalid_vertices(points):
 
 def test_duplicate_explicit_names():
     with pytest.raises(ForgeError, match="Duplicate"):
-        Polygon2D(POINTS, names=["a"] * 6)
+        Polygon2D([("a", point) for point in POINTS])
+
+
+def test_unnamed_vertices_and_edges():
+    profile = Polygon2D(POINTS)
+    assert profile.vertex_names() == tuple(f"vertex{i}" for i in range(1, 7))
+    assert profile.segment_names() == tuple(f"line{i}" for i in range(1, 7))
+
+
+def test_inline_vertex_name_collision():
+    profile = Polygon2D([(0, 0), ("vertex1", (10, 0)), (0, 10)])
+    assert profile.vertex_names() == ("vertex2", "vertex1", "vertex3")
+    assert profile.segment_names() == ("line1", "vertex1", "line3")
