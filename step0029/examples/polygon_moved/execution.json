@@ -1,0 +1,72 @@
+{
+  "execution_id": "51b4ec91-c33f-43fd-beca-285886c3d97e",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Body1"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    1
+  ],
+  "created_features": [
+    2
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile1",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5.0,
+            8.0
+          ],
+          [
+            65.0,
+            8.0
+          ],
+          [
+            65.0,
+            28.0
+          ],
+          [
+            25.0,
+            28.0
+          ],
+          [
+            25.0,
+            48.0
+          ],
+          [
+            5.0,
+            48.0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 10
+      }
+    }
+  ]
+}

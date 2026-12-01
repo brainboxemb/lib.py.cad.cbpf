@@ -1,0 +1,118 @@
+{
+  "execution_id": "a39908fa-6ad5-4b80-83ff-f4fe22cdd735",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Body1"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    1
+  ],
+  "created_features": [
+    2
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile1",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            60.0,
+            0.0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          60.0,
+          0.0
+        ],
+        "end": [
+          60.0,
+          20.0
+        ],
+        "through": [
+          65.0,
+          10.0
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            60.0,
+            20.0
+          ],
+          [
+            20.0,
+            20.0
+          ],
+          [
+            20.0,
+            40.0
+          ],
+          [
+            0.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 10
+      }
+    }
+  ]
+}
