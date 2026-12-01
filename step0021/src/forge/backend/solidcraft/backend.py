@@ -428,6 +428,7 @@ class SolidCraftBackend(Backend):
                 if type(feature) is not int or feature < 0:
                     raise self._invalid("Invalid extrusion feature identity.")
                 features.append(feature)
+            identities: tuple[str, ...]
             if isinstance(command, RenameBodyCommand):
                 if (
                     response.get("body") != target

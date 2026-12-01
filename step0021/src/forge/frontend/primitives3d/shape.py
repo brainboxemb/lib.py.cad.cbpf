@@ -46,7 +46,9 @@ class Shape:
         if not isinstance(other, Shape):
             return NotImplemented
         require_owned(self, other)
-        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut"), name=self.name))
+        result = Shape(
+            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut"), name=self.name)
+        )
         register(result, self, other)
         return result
 
@@ -55,7 +57,9 @@ class Shape:
         if not isinstance(other, Shape):
             return NotImplemented
         require_owned(self, other)
-        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect"), name=self.name))
+        result = Shape(
+            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect"), name=self.name)
+        )
         register(result, self, other)
         return result
 
@@ -195,7 +199,9 @@ class Shape:
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape(ShapeIR(AttachmentIR(target, self.bottom, (x, y)), name=self.name))
+        result = Shape(
+            ShapeIR(AttachmentIR(target, self.bottom, (x, y)), name=self.name)
+        )
         register(result, self)
         return result
 

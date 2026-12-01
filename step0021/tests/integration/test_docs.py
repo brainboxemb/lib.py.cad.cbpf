@@ -54,7 +54,9 @@ def test_public_api_and_qualified_evidence() -> None:
     reference = (docs / "modeling.md").read_text(encoding="utf-8")
     assert "shape.move(x=0, y=0, z=0)" in reference
     assert "Box(length, width, height, *, anchor=Anchor.CENTER, name=None)" in reference
-    assert "Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)" in reference
+    assert (
+        "Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)" in reference
+    )
     assert "Vector(1, 1, 0)" in reference
     assert "Sphere(radius, *, anchor=Anchor.CENTER, name=None)" in reference
     assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in reference

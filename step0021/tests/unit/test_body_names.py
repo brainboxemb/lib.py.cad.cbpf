@@ -57,9 +57,7 @@ def test_stale_copy_source_rejected():
 def test_copy_is_native_not_a_second_source_realization():
     source = Box(60, 40, 10) - Cylinder(d=8, h=20)
     copy = source.copy(name="Right").move(x=100)
-    plan, roots = ShapeTranslator().plan_model(
-        ModelIR((source.to_ir(), copy.to_ir()))
-    )
+    plan, roots = ShapeTranslator().plan_model(ModelIR((source.to_ir(), copy.to_ir())))
     assert [type(step.command).__name__ for step in plan] == [
         "BoxCommand",
         "CylinderCommand",
@@ -75,9 +73,7 @@ def test_copy_precedes_later_source_cut():
     source = Box(60, 40, 10, name="Left") - Cylinder(d=8, h=20)
     copy = source.copy(name="Right")
     cut = source - Cylinder(d=4, h=20).move(x=15)
-    plan, roots = ShapeTranslator().plan_model(
-        ModelIR((cut.to_ir(), copy.to_ir()))
-    )
+    plan, roots = ShapeTranslator().plan_model(ModelIR((cut.to_ir(), copy.to_ir())))
     assert [type(step.command).__name__ for step in plan] == [
         "BoxCommand",
         "CylinderCommand",

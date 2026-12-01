@@ -32,4 +32,6 @@ class Box(Shape):
         Raises:
             ForgeError: A dimension is not a finite positive number.
         """
-        super().__init__(ShapeIR(BoxIR(length, width, height), anchor=anchor, name=name))
+        super().__init__(
+            ShapeIR(BoxIR(length, width, height), anchor=anchor, name=name)
+        )

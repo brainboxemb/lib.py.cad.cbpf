@@ -124,7 +124,9 @@ class ShapeTranslator:
         key = id(shape)
         tracked = key in copies.dependencies or isinstance(shape.geometry, BodyCopyIR)
         if tracked and parent != (0, 0, 0):
-            raise _copy_error("Copy dependencies require unshifted owner-local sources.")
+            raise _copy_error(
+                "Copy dependencies require unshifted owner-local sources."
+            )
         if key in copies.results:
             index = copies.results[key]
             if not _available(index, commands):
@@ -148,7 +150,9 @@ class ShapeTranslator:
     ) -> None:
         for copy in copies.dependencies.get(id(source), []):
             if copy.position != (0, 0, 0):
-                raise _copy_error("Move a copied body using an explicit move operation.")
+                raise _copy_error(
+                    "Move a copied body using an explicit move operation."
+                )
             commands.append(PlannedCommand(CopyBodyCommand(copy.name), index))
             result = len(commands) - 1
             copies.results[id(copy)] = result
@@ -223,14 +227,24 @@ class ShapeTranslator:
             and shape.name is None
             and id(geometry.left) not in copies.dependencies
             and not isinstance(
-                geometry.left.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR)
+                geometry.left.geometry,
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    BodyCopyIR,
+                    BodyRenameIR,
+                    ExtrudeIR,
+                ),
             )
             and isinstance(geometry.right.geometry, BooleanIR)
         ):
             right = self._realize(geometry.right, position, commands, copies)
             return self._apply(geometry.left, position, "join", right, commands, copies)
         left = self._realize(geometry.left, position, commands, copies)
-        return self._apply(geometry.right, position, geometry.operation, left, commands, copies)
+        return self._apply(
+            geometry.right, position, geometry.operation, left, commands, copies
+        )
 
     def _apply(
         self,
@@ -248,7 +262,8 @@ class ShapeTranslator:
         position = _position(shape, parent)
         geometry = shape.geometry
         if id(shape) not in copies.dependencies and not isinstance(
-            geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR)
+            geometry,
+            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
         ):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
