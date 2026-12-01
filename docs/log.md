@@ -236,3 +236,16 @@ transformation navigation PRs #111/#112 passed and merged. The
 maintainer approved autonomous implementation and qualification of
 approved steps, rolling design preparation, cheap checks first, and
 evidence-based dev merges. AGENTS.md changes #118/#119 passed and merged.
+
+## 2026-12-01 — S21 acceptance and S22 design approval
+
+S21 PR #116 passed final candidate run 46676096356 and squash merged
+into dev 3886798a; permanent run 46677411978 passed. Candidate evidence
+includes native independent copy with one source realization, naming,
+rename, asymmetric cut, mirror naming, source mutation and save/reopen.
+Cross-group dependencies are explicitly rejected (#122); no source
+rebuild fallback. Maintainer approved S22 authored-origin XYZ rotation;
+change 0046 updated in #124. The pinned production Shape.transform API
+exists in source but is not covered in the transformation guide or
+cheatsheet at that revision. S22 retains explicit API contracts and
+executable evidence. Stable source promotion remains separate.
