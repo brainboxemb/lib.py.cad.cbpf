@@ -257,3 +257,17 @@ Final candidate qualification 46680158441 passed: 283 unit, 43 integration,
 79 native backend tests and API documentation. Both axis/angle and keyword
 XYZ syntax are supported on Shape. Maintainer approved alignment of Component
 and Occurrence as separate S23 (#129); S22 remains frozen.
+
+## 2026-12-01 — S23/S24 acceptance; S25 candidate
+
+S23 PR #130 final run 46689178646 passed all gates: 43 static/tool,
+305 unit, 43 integration, 79 native, documentation. Merged dev
+68b55f9b. Corrected isolated package name, layer allowlist and formatting.
+S24 PR #133 final run 46690908649 passed: 43 static/tool, 313 unit,
+43 integration, 84 native, documentation. Merged dev 69cfbee7.
+Native face query proves actual moved, cut and rotated bodies, ambiguity
+and missing planar match. Old snapshots unchanged. PR #132 merged
+approved S24/S25 public contracts to main. Maintainer confirmed existing
+child-first attach/on/align, explicit Boolean, no Depth enum or height()
+until parameters. S25 PR #134 rebased on accepted S24; qualification
+pending. No stable source promotion.
