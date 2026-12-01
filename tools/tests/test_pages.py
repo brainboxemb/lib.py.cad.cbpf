@@ -266,9 +266,7 @@ def test_historical_tree_qualification(tmp_path: Path) -> None:
     assert not generator._matches_step("step0001", original, later, True)
     assert not generator._matches_step("missing", original, later, False)
     model.write_text("changed", encoding="utf-8")
-    subprocess.run(
-        ["git", "-C", str(tmp_path), "commit", "-am", "changed"], check=True
-    )
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-am", "changed"], check=True)
     assert not generator._matches_step(
         "step0001", original, reader.revision("HEAD"), False
     )
