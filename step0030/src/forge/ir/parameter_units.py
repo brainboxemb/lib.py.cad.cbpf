@@ -72,9 +72,13 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
     if unit == "":
         return "", ""
     left, right = _unit_hint(value.left), _unit_hint(value.right)
-    if isinstance(value.left, LiteralIR) or left == "" or right == unit:
+    if right == "" and left != "":
+        return unit, ""
+    if left == "" and right != "":
         return "", unit
-    if isinstance(value.right, LiteralIR) or right == "" or left == unit:
+    if left is None and (isinstance(value.left, LiteralIR) or right == unit):
+        return "", unit
+    if right is None and (isinstance(value.right, LiteralIR) or left == unit):
         return unit, ""
     raise ForgeError(
         "AMBIGUOUS_PARAMETER_UNIT",

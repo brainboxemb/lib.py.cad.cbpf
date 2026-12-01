@@ -13,6 +13,6 @@ rounded_ratio = cadmath.round(scale_ratio)
 floored_ratio = cadmath.floor(scale_ratio)
 angle_deg = cadmath.atan(rise_ratio)
 
-Box(limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio).rotate(
-    z=angle_deg
-)
+Box(
+    limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio
+).rotate(z=angle_deg)

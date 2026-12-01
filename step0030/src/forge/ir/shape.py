@@ -17,7 +17,6 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 
-
 ScalarValue = float | ScalarIR
 ScalarXYZ = tuple[ScalarValue, ScalarValue, ScalarValue]
 

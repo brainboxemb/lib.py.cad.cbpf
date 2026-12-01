@@ -50,7 +50,11 @@ def test_native_math_parameter_edit():
             (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
             (output / "execution.json").write_text(
                 json.dumps(
-                    {**asdict(result), "status": "passed", "commands": [c.to_dict() for c in backend.last_commands]},
+                    {
+                        **asdict(result),
+                        "status": "passed",
+                        "commands": [c.to_dict() for c in backend.last_commands],
+                    },
                     indent=2,
                 )
             )
@@ -68,3 +72,19 @@ def test_native_math_parameter_edit():
             )
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
+
+def test_native_round_ties():
+    output, command = _runtime("parameter_math_round_ties")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge = Forge()
+    forge.configure_backend(backend)
+    with forge:
+        for index, value in enumerate((2.5, 3.5, -2.5, -3.5)):
+            name = f"tie_{index}"
+            result = _query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": f"round({value})", "unit": ""},
+            )
+            assert result["value"] == round(value), result

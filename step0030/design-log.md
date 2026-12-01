@@ -240,3 +240,9 @@ both inside Sketch and for independent profiles. IR retains the position
 expression; native rectangle corner and center, circle center and contour
 coordinates consume it without numeric baking. The native hole-position test
 checks the actual edited circle center, not only unchanged plate volume.
+
+Run 46726442377 passed 379 unit, 50 integration and all 122 native tests,
+including the full CADMath example and edited geometry. Static/docs failed
+on formatting and Griffe's synthetic empty variadic default; normalized that
+metadata rather than relaxing signature checks. Added explicit native round
+tie verification to settle the production Python/native edge case.

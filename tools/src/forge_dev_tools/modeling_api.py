@@ -160,8 +160,14 @@ def validate_bindings(
         or functions & (constructors | auxiliary | decorators | result_types)
         or result_types & (constructors | auxiliary | decorators)
         or not result_types <= set(owners)
-        or function_modules & (constructors | auxiliary | decorators | result_types | functions)
-        or constructors | auxiliary | decorators | result_types | (functions - module_functions) | function_modules
+        or function_modules
+        & (constructors | auxiliary | decorators | result_types | functions)
+        or constructors
+        | auxiliary
+        | decorators
+        | result_types
+        | (functions - module_functions)
+        | function_modules
         != exported - {"forge.ForgeError"}
     ):
         raise ValueError("Unbound public modeling export")
@@ -393,12 +399,15 @@ def _validate_parameters(
     if len(params) != len(declared):
         raise ValueError(f"Parameter count mismatch: {symbol}")
     for param, spec in zip(params, declared, strict=True):
+        default = param.default
+        if param.kind.value == "variadic positional" and str(default) == "()":
+            default = None
         if (
             (not binary and param.name != spec["name"])
             or str(param.annotation) != spec["type"]
             or param.kind.value != spec.get("kind", "positional or keyword")
-            or (param.default is None) != ("default" not in spec)
-            or ("default" in spec and not _default_matches(str(param.default), spec))
+            or (default is None) != ("default" not in spec)
+            or ("default" in spec and not _default_matches(str(default), spec))
         ):
             raise ValueError(f"Parameter contract mismatch: {symbol}.{param.name}")
 

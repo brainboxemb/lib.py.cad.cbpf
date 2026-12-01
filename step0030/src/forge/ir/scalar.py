@@ -125,9 +125,7 @@ class FunctionIR(ScalarIR):
                 and len(self.arguments) == 1
             )
         if not valid or not all(isinstance(arg, ScalarIR) for arg in self.arguments):
-            raise ForgeError(
-                "INVALID_SCALAR_FUNCTION", self.name, "model_definition"
-            )
+            raise ForgeError("INVALID_SCALAR_FUNCTION", self.name, "model_definition")
 
     def evaluate(self) -> float:
         """Evaluate using canonical numbers, with atan returning degrees."""
