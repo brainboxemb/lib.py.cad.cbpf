@@ -12,14 +12,18 @@ Production comparison at pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
 S22 documented production Shape.transform as a distinct explicit-pivot
 contract. This change only aligns DEV call syntax; it does not claim
 production Component/Occurrence signature compatibility. Production
-placement API comparison remains to be verified before acceptance.
+frontend/model_components.py defines absolute Placement(rotation=(axis,
+degrees)), including arbitrary nonzero vectors, and ModelInstance.copy
+with placement=. It has no imperative ModelInstance.rotate method.
+S23 preserves S18's experimental imperative semantics; principal-axis
+convenience is an extension, not full production placement parity.
+Arbitrary vector axes, absolute placement parity and expressions remain
+deferred.
 
 Qualification: existing occurrence-placement example uses both Axis forms
 and the unchanged independent IR/connector fixtures; native regression
 and parameterized unit tests prove the same placement semantics. All gates
 pending.
-
-## Carried limitations
 
 S22-L01: general topology/cardinal reference and attach on a rotated
 body are deferred; do not flatten rotated history into a new primitive.
