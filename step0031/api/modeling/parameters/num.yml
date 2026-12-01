@@ -1,0 +1,27 @@
+id: parameters.num
+name: num
+form: function
+summary: Read the current numeric value explicitly.
+description: |
+  Use num() for Python control flow or an intentional concrete snapshot.
+  The result is a plain Python number in canonical mm/degrees; it has no
+  symbolic dependency. The input parameter is not modified. A native CAD edit
+  never reruns Python. Forge reports concrete-only or mixed uses.
+usage:
+  - description: Read the current numeric value explicitly.
+    code: |
+      from forge import num, Parameter
+
+      width_mm = Parameter("width_mm", 60)
+      _value = num(width_mm)
+      print(_value)
+parameters:
+  - name: value
+    type: Scalar
+    description: Numeric or symbolic scalar.
+returns: int | float
+return_description: Concrete Python numeric value.
+examples:
+  - name: Editable centered box
+    file: examples/parameter_box/model.py
+    expected_file: examples/parameter_box/expected-ir.yml
