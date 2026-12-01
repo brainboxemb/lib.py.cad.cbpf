@@ -106,7 +106,7 @@ def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> s
             )
             current = category
         syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
-        if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\-]+", syntax):
+        if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\'\"-]+", syntax):
             raise ValueError(f"Invalid operation syntax: {op['id']}")
         lines.append(
             f"| [{_text(op['name'])}]({reference}#{operation_anchor(op['id'])}) | "
@@ -154,9 +154,20 @@ def _geometry_lines(entry: dict[str, Any]) -> list[str]:
     if "constructor" in entry:
         lines.extend([_code(entry["constructor"]), ""])
     if entry.get("values"):
-        lines.extend(["| Member | Value |", "| --- | --- |"])
-        for value in entry["values"]:
-            lines.append(f"| `{name}.{value['name']}` | {_text(value['value'])} |")
+        if any("description" in value for value in entry["values"]):
+            lines.extend(["| Member | Value | Meaning |", "| --- | --- | --- |"])
+            for value in entry["values"]:
+                meaning = value.get("description", "")
+                if value.get("alias_of"):
+                    meaning += f" Alias of {name}.{value['alias_of']}."
+                lines.append(
+                    f"| `{name}.{value['name']}` | {_text(str(value['value']))} | "
+                    f"{_text(meaning)} |"
+                )
+        else:
+            lines.extend(["| Member | Value |", "| --- | --- |"])
+            for value in entry["values"]:
+                lines.append(f"| `{name}.{value['name']}` | {_text(value['value'])} |")
         lines.append("")
     if entry.get("fields"):
         lines.extend(["| Field | Type |", "| --- | --- |"])

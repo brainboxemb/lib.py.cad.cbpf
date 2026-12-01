@@ -6,16 +6,25 @@ on:
     paths:
       - "site/**"
       - "tools/src/forge_dev_tools/pages/**"
+      - "tools/src/forge_dev_tools/modeling_render.py"
       - "tools/tests/test_pages.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "tools/src/forge_dev_tools/pages/**"
+      - "tools/src/forge_dev_tools/modeling_render.py"
+      - ".github/actions/render-pages/**"
+      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
 
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   render-preview:
@@ -33,7 +42,7 @@ jobs:
           path: build/site/public/
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    if: github.event_name != 'pull_request' && github.ref_name == 'main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -41,6 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: ./.github/actions/render-pages
       - name: Publish generated gh-pages branch

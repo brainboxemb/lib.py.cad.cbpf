@@ -133,6 +133,8 @@ class SiteGenerator:
             "Failed candidate runs remain in GitHub Actions.",
             "",
         ]
+        if steps:
+            lines.extend([f"Latest source step: **{steps[-1]}**", ""])
         if not build:
             lines.extend(["**No qualified build is published for this lane yet.**", ""])
         lines.extend(
@@ -152,6 +154,7 @@ class SiteGenerator:
             None,
         )
         if latest and build:
+            lines[2:2] = [f"Latest published API: **[{latest}](steps/{latest}/)**", ""]
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
                 _modeling_pages(folder, data)
@@ -168,8 +171,13 @@ class SiteGenerator:
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
                 path = f"docs/{name}.md"
-                if path in source_files:
-                    text = self._source.read(head, path)
+                revision = (
+                    self._source.revision("refs/remotes/origin/main")
+                    if name == "plan"
+                    else head
+                )
+                if revision and path in self._source.files(revision):
+                    text = self._source.read(revision, path)
                     _page(folder / "guide" / name / "index.md", name.title(), text)
                     lines.append(f"- [{name.title()}](guide/{name}/)")
         _page(
@@ -209,7 +217,7 @@ class SiteGenerator:
             if gates and all(v == "passed" for v in gates.values())
             else "unavailable"
         )
-        if manifest and manifest.get("source_sha") != head:
+        if manifest and not self._matches_step(step, qualified, head, candidate):
             status = f"{status} (stale)"
         lines.extend(
             [
@@ -437,9 +445,11 @@ class SiteGenerator:
                 status = _cell(str(verification.get("result", "unavailable")))
                 observed = verification.get("observed", {})
                 summary = f"Geometry verification: **{status}**."
-                if "volume_mm3" in observed:
+                if isinstance(observed, list):
+                    summary += f" Bodies: {len(observed)}."
+                if isinstance(observed, dict) and "volume_mm3" in observed:
                     summary += f" Volume: {_cell(str(observed['volume_mm3']))} mm³."
-                if "body_count" in observed:
+                if isinstance(observed, dict) and "body_count" in observed:
                     summary += f" Bodies: {_cell(str(observed['body_count']))}."
                 lines.extend([summary, ""])
             elif build:
@@ -493,7 +503,9 @@ class SiteGenerator:
         result = manifest.get("result", "unavailable")
         if candidate:
             result = f"Candidate — {result}; not an accepted release"
-        elif revision != head:
+        elif not self._matches_step(
+            step, self._source.revision(revision) if revision else None, head, False
+        ):
             result = f"{result} (stale)"
         data["qualification"] = result
         for op in data["operations"]:
@@ -504,6 +516,18 @@ class SiteGenerator:
                     links[name] = self._link(build, target)
             op["evidence"] = links
         return data
+
+    def _matches_step(
+        self, step: str, qualified: str | None, head: str | None, candidate: bool
+    ) -> bool:
+        if not qualified or not head:
+            return False
+        if qualified == head:
+            return True
+        if candidate:
+            return False
+        original = self._source.tree(qualified, step)
+        return original is not None and original == self._source.tree(head, step)
 
     def _link(self, revision: str, path: str) -> str:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"

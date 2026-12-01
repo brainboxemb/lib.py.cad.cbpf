@@ -233,3 +233,57 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
         "Vector(x: float, y: float, z: float)"
         in (api / "geometry/vector/index.md").read_text()
     )
+
+
+def test_historical_tree_qualification(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-b", "main", str(tmp_path)], check=True)
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "config", "user.name", "Test"], check=True
+    )
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "config", "user.email", "test@example.invalid"],
+        check=True,
+    )
+    step = tmp_path / "step0001"
+    step.mkdir()
+    model = step / "model.py"
+    model.write_text("original", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "."], check=True)
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "commit", "-m", "qualified"], check=True
+    )
+    reader = GitSource(tmp_path)
+    original = reader.revision("HEAD")
+    (tmp_path / "README.md").write_text("new documentation", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "."], check=True)
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "commit", "-m", "unrelated"], check=True
+    )
+    later = reader.revision("HEAD")
+    generator = SiteGenerator(reader, "owner/repo")
+    assert original != later
+    assert generator._matches_step("step0001", original, later, False)
+    assert not generator._matches_step("step0001", original, later, True)
+    assert not generator._matches_step("missing", original, later, False)
+    model.write_text("changed", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-am", "changed"], check=True)
+    assert not generator._matches_step(
+        "step0001", original, reader.revision("HEAD"), False
+    )
+
+
+def test_cheatsheet_sketch_quoted_name() -> None:
+    data = {
+        "step": "step0011",
+        "operations": [
+            {
+                "id": "sketch.sketch",
+                "name": "Sketch",
+                "categories": [{"title": "Sketch"}],
+                "syntax": 'Sketch(name="Plate", plane=Plane.XY)',
+                "description": "Named sketch.",
+                "examples": [{"name": "Sketch", "code": "with Sketch(): pass"}],
+            }
+        ],
+    }
+    assert '`Sketch(name="Plate", plane=Plane.XY)`' in render_cheatsheet(data)

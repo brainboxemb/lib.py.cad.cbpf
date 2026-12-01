@@ -5,14 +5,13 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0014 — Diagnostics and logging (#76)
+### Maintenance before Step0015 (#79)
 
-Review [change 0034](changes/0034-diagnostics-logging.md). The maintainer
-approved leaving geometric validation to the CAD kernel and prioritizing
-diagnostics, readable logging and error handling. Detailed contract
-requires approval before implementation. S13 PR #75 merged to dev at
-95874cda; candidate run 46616315919 passed. Confirm permanent dev
-qualification and Pages before considering S13 publication complete.
+S14 candidate run 46621600553 passed all five gates; PR #78 merged to dev
+at 64dcab1e. Confirm permanent publication, restore Pages and historical
+snapshot status, audit issues/branches and run all-step regression.
+See [change 0035](changes/0035-pages-maintenance.md). Stable promotion is
+a separate review boundary.
 
 ### Subsequent conceptual reviews
 
@@ -62,4 +61,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S13 integration -> S14 diagnostics/logging -> S15 component context -> S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S13 are merged to dev; stable CAD source promotion remains separate.
+S14 integration -> maintenance -> S15 component context -> S16 decorator, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S14 are merged to dev; stable CAD source promotion remains separate.
