@@ -28,6 +28,19 @@ and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.
 
+### Pattern development (#103)
+
+Maintainer approved the following roadmap on 2026-12-01. Implement coherent
+slices, qualify each snapshot, keep native feasibility limitations explicit.
+
+| Step | Scope | Acceptance |
+| --- | --- | --- |
+| S33 | Sketch patterns | Rectangular, Circular, Mirror; symbolic counts/spacing/angles, derived count; individual suppression where native-qualified |
+| S34 | Profile selection | Exact region selection and explicit subsets/exclusions, including nested contours and holes |
+| S35 | Shape patterns | Native rectangular, circular and path feature/body patterns; investigate instance suppression |
+| S36 | Parametric anchors | Symbolic anchors, relative placement and bounding references |
+| S37 | Component parameters | Automatic explicit publication and scoped naming of child-local parameters |
+
 ### Sketch patterns and extrusion profile selection (#103)
 
 Review after parameter foundation, together with native sketch patterns. MFT acceptance:
@@ -54,8 +67,11 @@ to 49 holes. Explicit curve selection returned native recompute errors
 when a selected curve was removed. Surface errors, never silently reselect.
 Typed length/length division to a dimensionless count is not yet supported
 in Forge; native derived-count feasibility is investigated separately.
-Draft change 0056 in #161 proposes the pattern/selection contract. No new
-step number until pattern review is scheduled.
+Change 0056 in #161 records the S33/S34 direction. Native derived count
+probe 46738946687 passed (132 tests, including mixed cm/mm cancellation).
+True instance suppression remains a required native investigation, not a
+static profile-list workaround. S35–S37 contracts will be refined against
+native evidence before their final acceptance.
 
 ### Carried modeling limitations
 
