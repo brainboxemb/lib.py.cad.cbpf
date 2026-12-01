@@ -1,15 +1,11 @@
-# Contour naming and inspection — proposal for review
+# Contour naming and inspection
 
-Applies to S26–S28, before implementing the shared contour IR. This is
-the consolidated public contract candidate. Maintainer prefers ordinal
-automatic names on 2026-12-01. The remaining choices below are proposed
-for one package approval, not additional independent review cycles.
+Applies to S26–S28. Maintainer approved the package on 2026-12-01
+and explicitly corrected Polygon2D naming before S28 acceptance.
 
-- Prefer public `name=` for individual Path2D segments and `names=`
-  for a Polygon2D segment-name list, consistent with named Forge objects.
-  The earlier examples use `id=` and production Polygon2D uses `ids=`;
-  proposed DEV spellings deliberately differ. Avoid parallel
-  aliases by default. Keep the compact named-vertex tuple form.
+- Use public `name=` for individual Path2D elements. Polygon2D names
+  are inline named-vertex tuples only; unnamed and named rows may mix.
+  Do not expose a parallel `names=` or `ids=` list.
 - Every authored segment and vertex has a deterministic contour-local
   semantic name even if omitted. Selected defaults: line1, line2,
   arc1, arc2 and vertex1, vertex2, ... in authoring order, with
@@ -69,10 +65,9 @@ Do not implement that alternative.
 ## Package acceptance choices
 
 Use name= for individual Path elements (Start names the initial vertex;
-line/arc/Close name the authored segment), names= for the optional
-Polygon2D segment-name list, and named tuples for vertex plus outgoing
-segment. A names list has exactly one entry per edge; None entries
-request automatic names. Named tuple and names= forms cannot mix.
+line/arc/Close name the authored segment). Polygon2D uses inline named
+tuples for the vertex and outgoing segment, mixed freely with plain
+coordinate tuples. Plain rows request automatic names. No names= list.
 Explicit names are unique in their namespace; reserve them first.
 Ordinal counters are per entity kind and follow authored order, including
 explicitly named elements; skip reserved names on automatic collisions.

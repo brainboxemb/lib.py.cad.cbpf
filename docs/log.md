@@ -283,3 +283,12 @@ Merged dev c0dfb345; permanent run 46694551201 started. Maintainer
 requested Polygon2D before patterns/profile selection; change 0050
 (#136) proposes the native closed polyline contract. No S26 source
 implementation or stable source promotion.
+
+## 2026-12-01 — Explicit inline polygon naming correction
+
+S26 PR #139 merged 543932f5 (candidate 46701365668, dev 46701853171);
+S27 PR #140 merged 3cc84db8 (candidate 46702374313, dev 46702825981).
+Both passed. S28 PR #141 initial qualification 46703779474 passed.
+Maintainer rejected the parallel names= list, approved mixed inline
+named and unnamed rows, and explicitly requested correcting S26–S28
+in place. Requalification required; historical commits retained.
