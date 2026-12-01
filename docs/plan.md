@@ -35,43 +35,31 @@ slices, qualify each snapshot, keep native feasibility limitations explicit.
 
 | Step | Scope | Acceptance |
 | --- | --- | --- |
-| S33 | Sketch patterns | Rectangular, Circular, Mirror; symbolic counts/spacing/angles, derived count; individual suppression where native-qualified |
 | S34 | Profile selection | Exact region selection and explicit subsets/exclusions, including nested contours and holes |
 | S35 | Shape patterns | Native rectangular, circular and path feature/body patterns; investigate instance suppression |
 | S36 | Parametric anchors | Symbolic anchors, relative placement and bounding references |
 | S37 | Component parameters | Automatic explicit publication and scoped naming of child-local parameters |
 
-### Sketch patterns and extrusion profile selection (#103)
+### Extrusion profile selection and shape patterns (#103)
 
-Review after parameter foundation, together with native sketch patterns. MFT acceptance:
-one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
-extrude/cut all hole profiles except selected grid positions, or select
-only a subset. Keep `profiles=` terminology consistent with SolidCraft.
-Candidate API (not final): `sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)]))`
-and `pattern.select([...])`. Indices are pattern-local, zero-based, not
-physical pick coordinates. Do not duplicate pitch calculations or
-individually author the circles. Investigate native pattern instance
-identity, curve-to-profile binding, survival on pitch/count edits,
-selection of exact regions and face-attached cuts. Preserve existing
-production Forge profile selection functionality; do not blindly copy
-the exact_regions boolean into the new public API. Qualify against
-real MFT geometry, native history, hole locations/count and volume.
-Native probe #156, run 46734914026 (artifact 15533533957), verified 63
-holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
-9→11 columns produced 77 profiles and preserved 63 existing IDs. Native
-`all` cut grew 63→77; explicit all-except-two cut stayed at 61. Do not
-promise dynamic exclusion; explicit selected curve IDs are static.
-Follow-up run 46738101243 (artifact 15536428610) verified save/reopen;
-reducing 11x7→7x7 preserved 49 surviving IDs, and native all cut reduced
-to 49 holes. Explicit curve selection returned native recompute errors
-when a selected curve was removed. Surface errors, never silently reselect.
-Typed length/length division to a dimensionless count is not yet supported
-in Forge; native derived-count feasibility is investigated separately.
-Change 0056 in #161 records the S33/S34 direction. Native derived count
-probe 46738946687 passed (132 tests, including mixed cm/mm cancellation).
-True instance suppression remains a required native investigation, not a
-static profile-list workaround. S35–S37 contracts will be refined against
-native evidence before their final acceptance.
+S33 is accepted on dev at 9dfb710c, final run 46744823288 passed 656 tests.
+Rectangular/circular/mirror and mixed-unit derived count are native.
+Generated rectangular single-circle suppression uses native construction;
+retains flags for surviving instances on edit/reopen, can be re-enabled.
+Seed suppression, deleted/recreated suppressed instances, circular
+suppression and chaining suppressed grids are explicit limitations.
+
+S34 change [0057](changes/0057-profile-selection.md), candidate #165:
+exact local XY material regions and fixed initial rectangular grid
+select/exclude; native feasibility #164 run 46743892053 passed. Explicit
+curve lists remain fixed after count expansion and can error on deleted
+curves; do not treat as dynamic suppression. Preserve native diagnostics.
+
+S35 change [0058](changes/0058-shape-patterns.md): native rectangular,
+circular, open path body patterns and through-cut feature pattern feasibility
+all passed in #164. Next implement typed neutral intent, observed source
+bindings, explicit multi-body result contract and qualification. Do not
+emulate suppression or path copies in Python. S36–S37 follow in order.
 
 ### Carried modeling limitations
 
@@ -91,7 +79,7 @@ native evidence before their final acceptance.
 - S30: symbolic anchors, origin-dependent rotation after symbolic move,
   general parametric planar Booleans and standalone parameterized face
   sketches remain deferred. CADMath sqrt/round/floor currently require
-  unitless inputs. Keep unit cancellation as a separate review with patterns.
+  unitless inputs. Like-dimension length/length unit cancellation is now qualified in S33.
 
 ### Deferred grounding and rigid-group unlocking
 
@@ -136,4 +124,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Permanent S32 qualification/publication 46738512867 passed. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S33 are accepted on dev. S33 permanent qualification/publication is tracked in GitHub. Stable source promotion remains separate.

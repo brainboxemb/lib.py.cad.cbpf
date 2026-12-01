@@ -390,3 +390,18 @@ to 7x7 retained all 49 surviving IDs and native all cut reduced to 49
 holes; explicit selected curve cut returned native recompute error when
 c50 was deleted. Design #161 records this limitation. Derived count with
 mixed length units is investigated on an isolated probe; no Forge API change.
+
+## 2026-12-01 — S33 native sketch patterns and suppression
+
+PR #162 merged dev 9dfb710c after final active-step qualification
+46744823288: 48 static/tool, 423 unit, 51 integration, 133 native and
+1 docs test (656 total). Rectangular and circular patterns, mirror,
+typed derived counts with cm/mm, native all-profile extrusion and generated
+single-circle rectangular suppression. Suppression evidence: 63 initial
+positions, 61 holes, 75 after expansion to 77 positions, 47 after reduction
+to 49 positions, re-enable to 49. Native construction flags survive
+reopen and edits for surviving IDs; recreated IDs lose the flag and
+seed suppression affects newly generated copies. Do not emulate unsupported
+behavior. Circular suppression and chained suppressed grids deferred.
+S34/S35 feasibility #164 run 46743892053 passed 136 backend tests.
+S34 implementation candidate #165; no promotion to main.
