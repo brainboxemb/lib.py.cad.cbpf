@@ -1,6 +1,6 @@
 # Change 0040 — S17 Linked component copy
 
-Status: proposed for explicit maintainer approval, 2026-12-01. Issue #93.
+Status: approved by maintainer, 2026-12-01. Issue #93.
 Prerequisite: S16 (#90) accepted and permanently qualified.
 
 ## Public contract
@@ -20,8 +20,10 @@ independently rebuilt components. The original Component retains its
 initial placement from S15; copy() returns a distinct Occurrence handle.
 Both the context and decorator can create the original Component.
 Copying a copy retains the same definition and identifies the actual
-source occurrence. All placements inherit the source identity transform
-in S17; translation/rotation is a separate S18 contract.
+source occurrence. Copies inherit the source occurrence's effective placement, not a reset to
+origin; in S17 that placement is always identity. S18 must verify inherited
+translation and rotation, independent later placement, and absolute versus
+relative transforms. Component-local geometry remains location-independent.
 
 Do not infer reuse from matching names or dimensions: two independently
 authored Components are still two definitions. No deep copy, geometry

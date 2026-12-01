@@ -175,3 +175,8 @@ S16 PR #92 merged to dev e0619ddf after final qualification:
 (328 total). Decorator and context use identical IR and native protocol;
 no IR or backend implementation changes. Permanent qualification
 46638412473 started. S17 design pending explicit approval.
+
+S16 permanent dev qualification 46638412473 passed. Maintainer approved
+S17 linked copy, explicitly retaining inherited source pose (no deep copy).
+Rotation is part of S18 placement review; mirror is a separate provisional
+S21 proof, with feasibility reviewed during S18. No mirror API approved yet.
