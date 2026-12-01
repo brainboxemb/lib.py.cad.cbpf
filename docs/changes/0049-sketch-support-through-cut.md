@@ -1,85 +1,66 @@
-# Change 0049 — Sketch support planes and native through cut (S25)
+# Change 0049 — Sketch support planes and explicit extrusion Boolean (S25)
 
-Status: proposed for maintainer review; no implementation authorization
-yet for detailed extrusion behavior. Depends on S24 face selection.
+Status: approved for implementation 2026-12-01 (#121), supersedes the
+initial Depth.THROUGH_ALL proposal. No height() or parameter query API.
 
-## Public authoring proposal
-
-Three distinct Sketch plane inputs:
+## Public contract
 
 ```python
 with Sketch(plane=Plane.XY) as sketch:
     Circle2D(d=8)
-
 with Sketch(plane=plate.top) as sketch:
     Circle2D(d=8)
-
 with Sketch(plane=plate.face(Faces.TOP)) as sketch:
     Circle2D(d=8)
 ```
 
-Named planes preserve current behavior. A cardinal object datum defines
-a local construction frame; it is not native topology attachment and
-must not silently promise persistence through upstream native edits.
-A Face reference creates an actual attached sketch on the observed
-source body. No new on=/parent= API or change to on/attach/align.
-
-The complete first native-cut user example is:
+A standard plane is independent; a cardinal datum is an authored frame
+(not native topology); a Face reference is a real native attachment.
+Keep the existing child-first on/attach/align API and its placement-only
+semantics. No implicit Boolean from a placement reference.
 
 ```python
-from forge import Box, Circle2D, Depth, Faces, Sketch
-
-plate = Box(60, 40, 10, name="Plate")
-with Sketch(plane=plate.face(Faces.TOP)) as sketch:
-    Circle2D(d=8).move(x=10, y=5)
-
-plate = sketch.extrude(Depth.THROUGH_ALL)
+sketch.extrude(20)
+plate + sketch.extrude(20)
+plate - sketch.extrude(-5)
+plate - sketch.extrude(through_all=True)
 ```
 
-Reuse production Depth.THROUGH_ALL, which means cut into the explicitly
-attached source, not a very long finite cutter. The result is a new
-Shape handle for the modified original body; the source and sketch are
-dependencies, not additional final roots. Retain the source body name
-and native feature history. No additional Boolean subtraction, no Hole
-shortcut, no extra native body. Reject THROUGH_ALL on Plane or datum
-inputs without an explicit native target. Existing standalone extrusion
-and dir semantics remain unchanged. Review finite attached extrusion
-(join/cut/new) separately rather than silently overloading sign semantics
-in this first through-cut proof.
+The operator chooses the Boolean, while extrude describes the extent.
+Finite extrusions preserve existing signed, direction and interval
+semantics. First through-all proof requires a negative Boolean with
+the exact same single-body Face source, in the same execution group.
+No standalone infinite body, union, intersection, conflicting finite
+distance/direction or implicit target selection. Direction into material
+is derived from the native face/sketch frame. No Depth enum, cut method,
+height() or general parameter/property query. Defer those queries to
+parameter design. No cross-occurrence modification.
 
-## Execution
+## Execution and acceptance
 
-Order source realization -> model.faces -> sketch.create on the observed
-body/index/pick point -> authored curves -> native solid.extrude.
-Require observed exact_face attachment, no fixed fallback. Explicitly
-disable automatic edge projection. Query/verify actual sketch origin,
-local tangent axes and normal; do not assume the pick point is its origin
-or that a centroid is on a trimmed face. Native datum frame creation may
-use explicit origin/x_dir/y_dir with frame=component, separately from
-native topology attachment. Native cut must use through_all=true,
-operation=cut, targets=[observed source], direction into material from
-the observed sketch normal. Preserve other bodies and owner placement.
-Use independent expected geometry and command fixtures.
+For the supported face-based same-source subtraction, lower directly to
+one native cut (through_all=true for through extent), target observed
+body, sketch observed identity and curve profiles, no temporary cutter
+or duplicate source. Finite standalone extrusion remains new-body
+semantics. For other finite combinations, preserve ordinary Boolean
+semantics and only fuse when equivalent, never silently change target.
+Reject unsupported dependencies rather than rebuilding the source.
 
-## Acceptance
+Order source realization -> model.faces -> sketch.create on observed
+body/index/pick point -> authored curves -> native extrusion.
+Require exact_face attachment for the qualified native case, no fixed
+fallback. Disable automatic edge projection. Verify actual origin,
+normal, local tangent axes and owner; the pick point is not necessarily
+the sketch origin. Datum sketch can use an explicit component frame.
 
-- Plane.XY remains unchanged; datum sketch follows construction frame
-  in authored model, with no claimed native topology link.
-- Face sketch contains only authored circle; offset and orientation are
-  proven on moved asymmetric top and side faces.
-- One named plate source, one sketch, one native cut, same body identity,
-  expected volume 24000 - 160*pi mm3 for 60x40x10 and diameter 8.
-- Neighboring body untouched; no source rebuild or finite approximation.
-- Save/reopen and suitable upstream native edit preserve attachment and
-  through extent; explicit failure if runtime cannot meet contract.
-- Same-owner component case; no cross-occurrence modification.
-- Preserve profile semantics; defer native patterns and public profiles=
-  until the separate MFT pattern review (#103).
+Test standalone, datum, moved asymmetric top/side native attachment,
+finite signed cut and join, native through cut, source reuse and
+neighbor preservation, invalid combinations, save/reopen and suitable
+upstream edit. For a 60x40x10 plate with diameter 8, expected through-cut
+volume is 24000 - 160*pi mm3. Native history and editability are required,
+not just volume. Defer patterns and explicit profiles to #103.
 
-Production comparison at pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
-old Sketch(on=shape, parent=Anchor.TOP) supports Depth.THROUGH_ALL and
-returns AttachedSketchExtrusionShape. New plane=Face reference makes
-support identity explicit and reuses the established depth vocabulary,
-but is not signature-compatible. Old profiles/exact_regions,
-finite attached extrusion, explicit planes and parameter expressions
-remain deferred; no production changes.
+Production comparison: pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5
+uses Sketch(on=shape,parent=Anchor.TOP) and Depth.THROUGH_ALL for an
+implicit attached cut. DEV intentionally separates the operator from
+extent; no legacy overload. Preserve the use case, not the signature.

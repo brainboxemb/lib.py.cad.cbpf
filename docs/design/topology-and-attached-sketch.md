@@ -1,6 +1,6 @@
 # Topology references and attached sketch preparation (#121)
 
-Status: Faces vocabulary and Shape-only receiver approved. Selection policy and detailed S25 contract proposed for review; see [change 0048](../changes/0048-shape-face-selection.md) and [change 0049](../changes/0049-sketch-support-through-cut.md).
+Status: S24/S25 public direction approved; see [change 0048](../changes/0048-shape-face-selection.md) and [change 0049](../changes/0049-sketch-support-through-cut.md) for the authoritative contracts.
 
 The existing Shape cardinal references are construction datums, not
 native topology. For the MFT use case we need a real face on the
@@ -38,7 +38,7 @@ S25 (provisional): native face-attached sketch of a circle, then native
 through cut in the source body, without re-creating the source or
 converting to a fixed world plane. Prove actual placement, volume,
 history, save/reopen and correct attachment after a suitable
-upstream edit. Review native extrusion target/through extent contract
+upstream edit. Apply the approved explicit Boolean/through extent contract
 and preserve independent profile semantics from S12. Shape copy
 dependency work (#122) may inform ordered scheduling; do not make a
 general query engine until the concrete dependency requires one.
@@ -58,7 +58,7 @@ form is:
 plate = Box(60, 40, 10)
 with Sketch(plane=plate.face(Faces.TOP)) as sketch:
     Circle2D(d=8)
-# Through-cut syntax still to be reviewed separately.
+plate = plate - sketch.extrude(through_all=True)
 ~~~
 
 This extends the existing Sketch(plane=Plane.XY) entry point rather
@@ -89,8 +89,7 @@ operation=cut, targets=[observed body], sketch=[observed id or name] and
 profiles. A cut from an attached face should target its source explicitly,
 not all intersected bodies. Check negative direction into the material
 from the observed outward normal. Existing standalone extrusion length
-semantics remain unchanged. Review how to express the native through cut
-and target in the public API without a direct Hole shortcut. Do not select
+semantics remain unchanged. Use the explicit subtraction operator and through_all=True, without a direct Hole shortcut. Do not select
 a fixed numerical distance just to pass the MFT example.
 
 Acceptance includes a moved asymmetric body, an upstream Boolean that

@@ -1,7 +1,8 @@
 # Change 0048 — Shape face selection (S24)
 
-Status: maintainer approved the six Faces values and Shape-only receiver
-on 2026-12-01 (#121). Detailed selection policy below is proposed for review.
+Status: approved for implementation 2026-12-01 (#121). Maintainer
+approved the vocabulary, Shape-only receiver and continuation through S25.
+Use the conservative owner-local unique-match policy below.
 
 ## Public API
 
@@ -23,7 +24,7 @@ definitions can contain several bodies, and occurrence topology requires
 explicit body identity and placement path. Keep existing shape.top,
 on(), attach() and align() construction-datum semantics unchanged.
 
-## Selection policy (proposed)
+## Selection policy
 
 Match the outward planar normal in the owning component's coordinate
 system, not global axes of a placed occurrence. Require exactly one
