@@ -8,8 +8,8 @@ from forge.frontend import (
     Rectangle2D,
     Sketch,
     Sphere,
-    component,
 )
+from forge.frontend.component import component
 from forge.ir.shape import Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Plane, Vector

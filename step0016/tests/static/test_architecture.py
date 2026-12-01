@@ -8,6 +8,7 @@ def test_layer_dependencies() -> None:
     allowed = {
         "__init__.py": {
             "forge.frontend",
+            "forge.frontend.component",
             "forge.shared.diagnostics",
             "forge.shared.geometry",
             "forge.ir.shape",
