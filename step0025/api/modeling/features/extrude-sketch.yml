@@ -1,0 +1,58 @@
+id: features.extrude-sketch
+name: extrude
+form: method
+receiver: sketch
+summary: Extrude an authored planar source into a solid.
+description: |
+  Create a solid Shape from the original planar intent. Explicit + or -
+  selects the geometric operation. For through_all=True, subtract from the
+  exact native Face support body; no independent infinite solid.
+  A scalar distance follows the sketch normal (negative reverses it).
+  Direction.BOTH splits total thickness equally. A tuple defines independent
+  signed extent bounds spanning zero. No public coordinate-based region pick.
+  Independent profiles use XY. Explicit Sketch preserves the authored plane.
+  Native support is restricted to simple closed sketch regions and strictly
+  nested pairs of rectangles/circles until general planar regions are proven.
+usage:
+  - description: Extrude the source into a solid.
+    code: |
+      from forge import Circle2D, Sketch
+      
+      with Sketch(name="Tube") as sketch:
+          Circle2D(d=10)
+          Circle2D(d=8)
+      
+      model = sketch.extrude(40)
+parameters:
+  - name: distance
+    type: "float | tuple[float, float] | None"
+    default: null
+    unit: mm
+    description: Signed scalar distance or ordered signed extent bounds.
+  - name: through_all
+    type: bool
+    kind: keyword-only
+    default: false
+    description: Native through cut in exact source subtraction; no distance or dir.
+  - name: dir
+    type: Direction | None
+    kind: keyword-only
+    default: null
+    description: Explicit direction for positive scalar magnitude; BOTH is total thickness.
+  - name: name
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Optional authored body name.
+returns: Shape
+return_description: An extrusion Shape or deferred through-all tool.
+examples:
+  - name: Face-attached through cut
+    file: examples/face_through/model.py
+    expected_file: examples/face_through/expected-ir.yml
+  - name: extrude_tube
+    file: examples/extrude_tube/model.py
+    expected_file: examples/extrude_tube/expected-ir.yml
+  - name: extrude_xz
+    file: examples/extrude_xz/model.py
+    expected_file: examples/extrude_xz/expected-ir.yml
