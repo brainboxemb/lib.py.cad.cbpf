@@ -5,19 +5,19 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0019 — Nested components (#100)
+### Step0020 — Native Shape mirroring (#105)
 
-S18 permanently qualified in run 46645493211, dev 08685dfe; #96 closed.
-S19 proposed nested context contract: [change 0042](changes/0042-nested-components.md).
-Maintainer approved nested authoring plus naming API; implement and qualify in S19.
+S19 candidate 46653302925 passed all 370 tests and gates; PR #102 merged
+to dev cb2ed74a. Permanent dev run 46653880157 passed; #100 can close.
+S20 [change 0043](changes/0043-shape-mirroring.md) proposes the native
+single-result Shape.mirror(plane) contract, pending concrete API approval.
 Stable CAD promotion remains separate.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0019 | Nested components — design review (#100) |
-| 0020 (provisional) | Shape-level mirroring — native geometry operation |
+| 0020 | Shape-level mirroring — native geometry operation (#105) |
 | 0021 (provisional) | Shape copy and body names — native independent body copy |
 
 The ordering after the decorator is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
@@ -111,4 +111,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S19 nested components and occurrence names -> S20 shape mirroring -> S21 Shape copy and body names, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S18 are permanently qualified and merged to dev; stable CAD source promotion remains separate.
+S20 shape mirroring -> S21 Shape copy and body names, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S19 are permanently qualified and merged to dev; stable CAD source promotion remains separate.
