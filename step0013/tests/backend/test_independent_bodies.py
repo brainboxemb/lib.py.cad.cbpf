@@ -5,8 +5,10 @@ from pathlib import Path
 
 import pytest
 
+from forge import Box, ForgeError
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
+from forge.ir import ModelIR
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -46,6 +48,14 @@ def test_independent_native_bodies(case, x) -> None:
         bodies = sorted(forge.measure(), key=lambda body: body.volume_mm3)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        _reopen(reopened, output / "model.sc")
+        after = sorted(fresh.measure(), key=lambda body: body.volume_mm3)
+    assert after == bodies
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
     assert len(bodies) == 2
     assert {body.name for body in bodies} == set(result.created_bodies)
     assert all(body.closed for body in bodies)
@@ -63,4 +73,86 @@ def test_independent_native_bodies(case, x) -> None:
             {"result": "passed", "observed": [asdict(body) for body in bodies]},
             indent=2,
         )
+    )
+
+
+@pytest.mark.parametrize("case", ["empty_intersection", "split_cut"])
+def test_native_boolean_cardinality(case) -> None:
+    evidence = Path(os.environ["FORGE_EVIDENCE"])
+    runtime = json.loads((evidence / "runtime.json").read_text())
+    output = evidence / "examples" / case
+    output.mkdir(parents=True, exist_ok=True)
+    command = (
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
+    )
+    base = Box(60, 40, 10)
+    if case == "empty_intersection":
+        shape = base & Box(10, 10, 20).move(x=100)
+        expected = []
+    else:
+        shape = base - Box(10, 60, 20)
+        expected = [
+            ((-30, -20, -5), (-5, 20, 5)),
+            ((5, -20, -5), (30, 20, 5)),
+        ]
+    ir = ModelIR((shape.to_ir(),))
+    backend = SolidCraftBackend(command, workspace=output)
+    forge = Forge()
+    forge.configure_backend(backend)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    try:
+        with forge:
+            result = forge.execute(ir)
+            bodies = sorted(forge.measure(), key=lambda body: body.minimum)
+            forge.save(output / "model.sc")
+    except ForgeError as error:
+        (output / "verification.json").write_text(
+            json.dumps(
+                {"result": "not_qualified", "diagnostic": str(error)}, indent=2
+            )
+        )
+        raise
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    assert len(bodies) == len(expected)
+    assert set(result.created_bodies) == {body.name for body in bodies}
+    for body, (minimum, maximum) in zip(bodies, expected, strict=True):
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(10000)
+        assert body.minimum == pytest.approx(minimum)
+        assert body.maximum == pytest.approx(maximum)
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        _reopen(reopened, output / "model.sc")
+        assert sorted(fresh.measure(), key=lambda body: body.minimum) == bodies
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {"result": "passed", "observed": [asdict(body) for body in bodies]},
+            indent=2,
+        )
+    )
+
+
+def _reopen(backend, path):
+    backend._require_session().call(
+        "execute", {"command": "doc.open", "params": {"path": str(path.resolve())}}
     )
