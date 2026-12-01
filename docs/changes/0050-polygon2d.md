@@ -1,7 +1,8 @@
 # Change 0050 — Efficient Polygon2D (S26)
 
-Status: priority approved 2026-12-01; concrete public contract proposed
-for review (#136). No implementation yet.
+Status: maintainer endorsed the combined Polygon2D/Path2D design direction
+2026-12-01 (#136, #138). First implementation slice is straight contours
+with semantic labels. Detailed corner/closure rules remain for review.
 
 ## Public contract
 
@@ -35,8 +36,9 @@ a repeated closing vertex instead of silently creating a zero edge.
 
 SolidCraft 0.50.0 sketch.line accepts an array of 2–10000 points and
 closed=true; returns ordered curve IDs. Emit one draw command per
-polygon, not one call per segment. Keep one typed polygon IR entity,
-one complete boundary identity list; never invent native curve names.
+polygon, not one call per segment. Use a shared neutral contour IR for Polygon2D and subsequent Path2D,
+with ordered straight segments, vertices and semantic labels; retain one
+complete boundary identity list. Never invent native curve names.
 Do not triangulate or approximate the contour. Use native profile
 diagnostics for invalid/self-intersecting contours. Report unsupported
 backend limits explicitly. MitCAD lowering not qualified in this step.
@@ -63,19 +65,18 @@ explicit constraints, plane/world compatibility remain deferred. DEV plane selec
 
 New typed neutral polygon entity, frontend Shape2D subclass, native
 entity translator/command and tests/docs; no generic execution API
-change, no production repository changes. Connected mixed line/arc profiles (#138, S27) follow before
+change, no production repository changes. Native corner rounding (S27) and Path2D (#138, S28) follow before
 patterns/profile selection (#103).
 
-## Rounded corners — additional candidate for review
+## Rounded corners — second qualification slice (S27)
 
 Maintainer supplied a build123d example with per-vertex radii. Its
 Polygon + vertex fillet approach represents a different intent from an
 arbitrary mixed line/arc contour. Consider compact vertex shorthand:
 `Polygon2D([(0, 0), (60, 0, 5), (60, 20, 2), (20, 20, 8), (20, 40), (0, 40, 10)])`.
 A third value would mean the radius of the planar corner, not a Z
-coordinate; named-vertex forms could contain the same tuple. Review
-this shorthand versus a separate explicit radius/fillet argument
-before approving the public contract. Retain the original sharp
+coordinate; named-vertex forms could contain the same tuple. The compact tuple is the endorsed design direction; retain sharp
+corner semantics independently from the generated fillet arc. Retain the original sharp
 vertex and its semantic identity in IR, plus corner radius intent.
 
 SolidCraft 0.50.0 provides native sketch.fillet, selecting a corner

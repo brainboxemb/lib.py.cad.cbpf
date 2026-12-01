@@ -1,47 +1,65 @@
-# Change 0051 — Connected line/arc profiles (S27)
+# Change 0051 — Declarative Path2D (S28)
 
-Status: proposed for review (#138), after S26, before patterns (#103).
+Status: maintainer endorsed the direction on 2026-12-01 (#138);
+concrete edge cases and native qualification remain to be resolved.
+Supersedes the earlier candidate Sketch.profile fluent builder.
+After S26 Polygon2D and S27 native corner fillets; before patterns.
 
-## Candidate authoring API
+## Public design
 
 ```python
-with Sketch() as sketch:
-    profile = sketch.profile(start=(0, 0))
-    profile.line_to((40, 0), id="bottom")
-    profile.arc_through_to((40, 20), through=(50, 10), id="round")
-    profile.line_to((0, 20), id="top")
-    profile.line_to((0, 0), id="left")
-    profile.close()
-
-model = sketch.extrude(10)
+profile = Path2D([
+    Start(0, 0),
+    Right(60, id="bottom"),
+    ArcBy(through=(5, 10), end=(0, 20), id="curve"),
+    Left(40, id="shoulder"),
+    Up(20, radius=2, id="inner"),
+    Left(20, radius=5, id="top"),
+    Close(id="left"),
+])
+model = profile.extrude(10)
 ```
 
-Preserve fluent chaining as in production. End of one segment becomes
-start of the next. Explicit closure as in production; no automatic
-tangency from coincident endpoints. Proposed optional id on each segment
-is semantic, scoped to the profile, not a native curve identity.
-Support center-point and three-point arcs without tessellation.
-Investigate tangent_arc_to as a separately qualified extension; open
-chains for fold/path use cases remain a distinct contract to review.
+Also support LineTo(x,y), LineBy(dx,dy), Up/Down/Left/Right(distance)
+and ArcTo(through=..., end=...). Absolute and relative elements can
+mix. ArcBy through and end are both relative to the arc start.
+Keep paths as a declarative ordered list of typed authoring elements,
+not an independent mutable sketch-builder API. Support normal Shape2D
+usage outside and inside Sketch, including face support.
 
-## Native lowering
+Radius on an incoming operation rounds its transition from the
+preceding segment at the theoretical vertex; it does not change
+subsequent absolute/relative positions. Close adds a closing line if
+needed; Start radius denotes the final-to-first transition. Define
+zero-length closing behavior, label of generated fillet arcs and
+line/arc transition radius policy before qualifying those forms.
+Do not imply tangent constraints from a three-point arc. Initial
+explicit arcs are three-point arcs; review center/tangent forms and
+open paths later. No silent loss of prior production functionality:
+document deferred contracts.
 
-Keep ordered typed segments and shared endpoints in neutral IR. Batch
-maximal consecutive straight segments into one sketch.line points call;
-emit native sketch.arc.three_point or sketch.arc.center_point for arcs.
-Use observed curve identities and prove connectivity across command
-boundaries. Optional authored IDs must be mapped to observed native
-identities; no global identity assumptions or invented names. No solver
-or polygonal approximation. Test exact arcs, closure, label mappings,
-volume, face-attached through cut, save/reopen, command count and timing.
+## Shared IR and native lowering
+
+Polygon2D and Path2D normalize into one neutral typed contour IR:
+ordered vertices, segments, authored semantic labels and corner radii.
+Normalize direction helpers to relative lines. Preserve author intent
+and leave room for future parameter expressions, without adding a
+parameter engine. No separate translator per direction helper.
+Batch maximal consecutive line runs in sketch.line; use native
+sketch.arc.three_point and sketch.fillet with observed identities.
+Do not tessellate arcs, guess a nearest vertex, or calculate tangent
+geometry in Forge. No silent equality constraint between independent
+radii. Validate connectivity and closed profiles, record command counts,
+native volumes, actual arc identities, save/reopen and attached cuts.
+One shared contour translator and identity-binding path.
 
 ## Production comparison
 
-Pinned production Forge 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 already
-provides Sketch.profile(start=...), line_to, arc_through_to,
-arc_center_to and close. Its separate Sketch.chain provides open
-line/tangent arc paths and finish. Its mixed-chain SolidCraft lowering
-emits individual straight segments, while Polygon2D already batches.
-Preserve existing connected authoring where feasible and improve
-straight-run batching. The proposed per-segment id argument is new.
-Public naming, open paths and tangent scope are not approved yet.
+Pinned production Forge 538faa7e999b5b40c111d1a7c105bbceb15c7ce5
+has Sketch.profile(start=...), line_to, arc_through_to, arc_center_to
+and close; separate Sketch.chain handles open line/tangent paths.
+DEV intentionally proposes declarative Path2D with relative directions,
+labels and rounding, instead of duplicating the fluent builder.
+Production mixed-profile lowering emits individual lines; DEV batches
+straight runs. Open chains, center/tangent arcs, explicit constraints
+and old fluent signature compatibility are deferred, not claimed.
