@@ -319,6 +319,16 @@ runtime evidence. Native previews and simulated traces remain distinct.&lt;/p&gt
 native commands, without new engine or connector behavior. Carry #44
 forward. Axis and Vector are shared neutral geometry values; preserve authored
 vector components. Approved scope excludes angle constructors/rotation.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;proposed-change-0042--nested-components-s19&#34;&gt;Proposed change 0042 — Nested components (S19)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;proposed-change-0042--nested-components-s19&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#proposed-change-0042--nested-components-s19&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;REQ-009/016: extend existing ordered ComponentIR owner scopes to nested
+components and occurrences; no new assembly solver or grouping API.
+REQ-010: parent-local placement and linked parent reuse require independent
+world-geometry proof. REQ-002/008: keep scoped identities neutral, observe
+native parent and occurrence IDs, validate ownership/activation. REQ-015:
+MitCAD design-policy insertion fallback requires explicit future handling.
+See &lt;a href=&#34;changes/0042-nested-components.md&#34;&gt;change 0042&lt;/a&gt; for proposed semantics,
+limitations and acceptance; not yet approved or implemented.&lt;/p&gt;
+&lt;p&gt;S19 naming: explicit semantic occurrence labels support scoped child lookup; native names stay backend-owned. S21 body naming/copy uses a separate native history proof; Sketch name already exists, clipboard entity copy is not equivalent.&lt;/p&gt;
 
       </description>
     </item>
@@ -335,8 +345,11 @@ vector components. Approved scope excludes angle constructors/rotation.&lt;/p&gt
         &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This canonical plan on main contains only unfinished work. Completed
 qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;current-work&#34;&gt;Current work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-work&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0019--nested-components&#34;&gt;Step0019 — Nested components&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0019--nested-components&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#step0019--nested-components&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S17 qualified in run 46641073672 and merged to dev at 0cd58b2a (PR #95). Permanent dev qualification 46641956689 passed; #93 closed. S18 qualified in run 46645182156 (359 tests) and merged via PR #98 at dev 08685dfe. Permanent dev qualification remains to verify. Next is S19 nested components, pending a concrete design review. See &lt;a href=&#34;changes/0041-occurrence-placement.md&#34;&gt;change 0041&lt;/a&gt;. Stable CAD promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#current-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id=&#34;step0019--nested-components-100&#34;&gt;Step0019 — Nested components (#100)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step0019--nested-components-100&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#step0019--nested-components-100&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S18 permanently qualified in run 46645493211, dev 08685dfe; #96 closed.
+S19 proposed nested context contract: &lt;a href=&#34;changes/0042-nested-components.md&#34;&gt;change 0042&lt;/a&gt;.
+Maintainer approved nested authoring plus naming API; implement and qualify in S19.
+Stable CAD promotion remains separate.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;subsequent-conceptual-reviews&#34;&gt;Subsequent conceptual reviews&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;subsequent-conceptual-reviews&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#subsequent-conceptual-reviews&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -348,11 +361,15 @@ qualification history belongs in log.md; live status belongs in GitHub.&lt;/p&gt
 	&lt;tbody&gt;
 			&lt;tr&gt;
 					&lt;td&gt;0019&lt;/td&gt;
-					&lt;td&gt;Nested components&lt;/td&gt;
+					&lt;td&gt;Nested components — design review (#100)&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;0020 (provisional)&lt;/td&gt;
 					&lt;td&gt;Shape-level mirroring — native geometry operation&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;0021 (provisional)&lt;/td&gt;
+					&lt;td&gt;Shape copy and body names — native independent body copy&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
@@ -369,6 +386,20 @@ a native shape mirror feature. Do not emulate mirroring through placement,
 implicit deep copy or a synthetic component reflection layer. Maintainer
 confirmed this limitation on 2026-12-01; no separate component mirror step. Constraints, patterns,
 History folders, composite bounds anchors and topology remain separate reviews.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;shape-and-sketch-namingcopy&#34;&gt;Shape and Sketch naming/copy&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;shape-and-sketch-namingcopy&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#shape-and-sketch-namingcopy&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved consistent naming and Shape copy. Separate focused
+proof from nesting: Box/Cylinder/Sphere optional name=, extrude result
+name=, Shape.copy(*, name=None), preserving independent body semantics.
+Native SolidCraft solid.move(copy=true, body_name=&amp;hellip;) and body.rename
+support this; prove history and source retention, not synthetic rebuild.
+Shape transformations return a new handle as before (use assignment or
+chaining); no linked body instances. Review name propagation through
+Boolean results and move/extrude, independent root selection and native
+name collisions before implementing. Sketch already accepts a name
+(Sketch(name=&amp;ldquo;Profile&amp;rdquo;)); native sketch.copy/paste is clipboard geometry
+copy, not a linked occurrence or whole-sketch copy. Keep Sketch naming
+unchanged and defer sketch/entity copying until concrete use cases.
+No extra instance() API or variable-name inference.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;Deferred grounding and rigid-group unlocking&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-grounding-and-rigid-group-unlocking&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer decision 2026-12-01: no standalone locking implementation now.
 SolidCraft 0.50.0 &lt;code&gt;occurrence.ground&lt;/code&gt; fixes/frees a placement for the
@@ -402,7 +433,7 @@ dispatch step/layer inputs after the workflow is available on main.
 The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S19 nested components -&amp;gt; S20 shape mirroring, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S17 are permanently qualified; S18 is candidate-qualified and merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S19 nested components and occurrence names -&amp;gt; S20 shape mirroring -&amp;gt; S21 Shape copy and body names, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S18 are permanently qualified and merged to dev; stable CAD source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>

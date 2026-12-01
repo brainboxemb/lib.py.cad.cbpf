@@ -119,7 +119,7 @@ Review questions
 	<meta itemprop="name" content="Design-Impact">
 	<meta itemprop="description" content="Design impact analysis Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.
 Requirements Impact now Risk / future trigger Deferred design REQ-001/002/003 Pure frontend and IR; inspect intent independently Backend types would prevent portable models IR schema/versioning beyond first evidence REQ-006/007/008 Plan active request/result boundary and separate runtime setup File-only pipeline cannot resolve runtime queries Transport, session lifecycle, errors, batching at S2 REQ-009/016 Avoid assuming one global body; distinguish independent objects in a later step Accidental union, ambiguous identity Model root and occurrence types when needed REQ-010/011 Preserve geometric semantics and coordinate conventions Inconsistent transforms or operand ordering Actual operations and alignment API REQ-012/014 Keep model intent separate from runtime identities Topology changes can invalidate handles Stable feature identity and resolution strategy REQ-013/017 Do not hard-code that all future values must be literals Expressions/configurations may require IR evolution Parameter expression and configuration system REQ-015 No backend imports in public library; explicit capability gaps Lowest-common-denominator API or hidden backend behavior Prove second adapter before generalizing REQ-005/018/020/021/025 Document public names/types and concepts; use real examples Documentation drift, unverified skill claims Extractor/output schema and metadata mechanism in S1 REQ-019 MCP consumes public API/discovery and execution entry points Duplicate API knowledge or leaked handles MCP tools, protocol, deployment, compatibility checks REQ-027 In-process stub uses the existing Backend contract and session lifecycle Simulated IDs must not be interpreted as measured geometry Second real CAD backend remains separate (REQ-015) REQ-028 Exclusive candidate evidence lane, read-only qualification Focused results are exploratory; no permanent publication Focused PR preview extension, if approved REQ-004/022/023/024 Isolated tests, deterministic evidence, shared tooling Snapshot drift and expensive repeated CI Exact test runner and override schema in S0/S1 Review questions Does a new abstraction have a real responsibility? Can the public entry point and its implementation be understood without following pass-through calls? Can tests prove it without a CAD runtime? Does the implementation preserve the later requirement without implementing it prematurely? What actually changed in the code and the design?">
-	<meta itemprop="wordCount" content="737">
+	<meta itemprop="wordCount" content="843">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Design-Impact">
 	<meta name="twitter:description" content="Design impact analysis Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.
@@ -713,6 +713,12 @@ Requirements Impact now Risk / future trigger Deferred design REQ-001/002/003 Pu
                 href="#change-0023"
                 class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
               >Change 0023</a>
+            </li>
+          <li>
+              <a
+                href="#proposed-change-0042--nested-components-s19"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >Proposed change 0042 — Nested components (S19)</a>
             </li>
           </ul>
   
@@ -2106,6 +2112,10 @@ Requirements Impact now Risk / future trigger Deferred design REQ-001/002/003 Pu
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#change-0023">Change 0023
         </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#proposed-change-0042--nested-components-s19">Proposed change 0042 — Nested components (S19)
+        </a>
       </li></ul>
       <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
         <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
@@ -2251,6 +2261,16 @@ runtime evidence. Native previews and simulated traces remain distinct.</p>
 native commands, without new engine or connector behavior. Carry #44
 forward. Axis and Vector are shared neutral geometry values; preserve authored
 vector components. Approved scope excludes angle constructors/rotation.</p>
+<h2 data-hextra-search-id="proposed-change-0042--nested-components-s19">Proposed change 0042 — Nested components (S19)<span class="hx:absolute hx:-mt-20" id="proposed-change-0042--nested-components-s19"></span>
+    <a href="#proposed-change-0042--nested-components-s19" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>REQ-009/016: extend existing ordered ComponentIR owner scopes to nested
+components and occurrences; no new assembly solver or grouping API.
+REQ-010: parent-local placement and linked parent reuse require independent
+world-geometry proof. REQ-002/008: keep scoped identities neutral, observe
+native parent and occurrence IDs, validate ownership/activation. REQ-015:
+MitCAD design-policy insertion fallback requires explicit future handling.
+See <a href="changes/0042-nested-components.md">change 0042</a> for proposed semantics,
+limitations and acceptance; not yet approved or implemented.</p>
+<p>S19 naming: explicit semantic occurrence labels support scoped child lookup; native names stay backend-owned. S21 body naming/copy uses a separate native history proof; Sketch name already exists, clipboard entity copy is not equivalent.</p>
 
           
         </div>
@@ -2372,7 +2392,7 @@ vector components. Approved scope excludes angle constructors/rotation.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.3efc5a29137c78f314b736925ac9383395d1b03a92b890efcf8016cc8d38ee1d.js" integrity="sha256-PvxaKRN8ePMUtzaSWsk4M5XRsDqSuJDvz4AWzI047h0="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.f3aa70353e67a2dbceedfc235c654de0c372cb99d6ae4caa3c8746b051aa6032.js" integrity="sha256-86pwNT5notvO7fwjXGVN4MNyy5nWrkyqPIdGsFGqYDI="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
