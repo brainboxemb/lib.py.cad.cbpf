@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
+from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.rotation import rotation_arguments
 from forge.ir.shape import (
     AlignmentIR,
@@ -67,7 +68,7 @@ class Shape:
         register(result, self, other)
         return result
 
-    def move(self, x: float = 0, y: float = 0, z: float = 0) -> Shape:
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape:
         """Return a new Shape at a relative XYZ displacement in mm.
 
         Primitive moves set initial placement; composite moves preserve
@@ -82,24 +83,26 @@ class Shape:
             A translated shape without modifying the original.
         """
         require_owned(self)
-        result = Shape(self._intent.translated(x, y, z))
+        result = Shape(self._intent.translated(
+                dimension_value(x), dimension_value(y), dimension_value(z)
+            ))
         register(result, self)
         return result
 
     @overload
-    def rotate(self, axis: Axis, angle: float) -> Shape: ...
+    def rotate(self, axis: Axis, angle: Scalar) -> Shape: ...
 
     @overload
-    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Shape: ...
+    def rotate(self, *, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape: ...
 
     def rotate(
         self,
         axis: Axis | None = None,
-        angle: float | None = None,
+        angle: Scalar | None = None,
         *,
-        x: float | None = None,
-        y: float | None = None,
-        z: float | None = None,
+        x: Scalar | None = None,
+        y: Scalar | None = None,
+        z: Scalar | None = None,
     ) -> Shape:
         """Rotate around the authored origin, using axis-angle or keyword XYZ.
 
@@ -118,7 +121,11 @@ class Shape:
         """
         require_owned(self)
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        result = Shape(self._intent.rotated(*angles))
+        result = Shape(self._intent.rotated(
+                dimension_value(angles[0]),
+                dimension_value(angles[1]),
+                dimension_value(angles[2]),
+            ))
         register(result, self)
         return result
 
@@ -174,9 +181,9 @@ class Shape:
 
     def at(
         self,
-        x: float = 0,
-        y: float = 0,
-        z: float = 0,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        z: Scalar = 0,
         *,
         anchor: Anchor | str | None = None,
     ) -> Shape:
@@ -195,7 +202,9 @@ class Shape:
             ForgeError: Invalid coordinates or an explicit composite anchor.
         """
         require_owned(self)
-        result = Shape(self._intent.positioned(x, y, z, anchor))
+        result = Shape(self._intent.positioned(
+                dimension_value(x), dimension_value(y), dimension_value(z), anchor
+            ))
         register(result, self)
         return result
 

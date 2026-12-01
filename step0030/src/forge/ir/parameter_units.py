@@ -5,6 +5,7 @@ from dataclasses import fields, is_dataclass
 
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import BinaryIR, LiteralIR, NegateIR, ScalarIR
+from forge.ir.shape import BodyRotateIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -49,8 +50,8 @@ def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
                 "UNSUPPORTED_SCALAR", type(value).__name__, "model_definition"
             )
 
-    for scalar in _geometry_scalars(objects, set()):
-        visit(scalar, "mm")
+    for scalar, unit in _geometry_scalars(objects, set()):
+        visit(scalar, unit)
     return tuple(resolved.values())
 
 
@@ -74,17 +75,20 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
     )
 
 
-def _geometry_scalars(value: object, seen: set[int]) -> Iterable[ScalarIR]:
+def _geometry_scalars(
+    value: object, seen: set[int], unit: str = "mm"
+) -> Iterable[tuple[ScalarIR, str]]:
     if isinstance(value, ScalarIR):
-        yield value
+        yield value, unit
     elif isinstance(value, tuple):
         for item in value:
-            yield from _geometry_scalars(item, seen)
+            yield from _geometry_scalars(item, seen, unit)
     elif is_dataclass(value) and not isinstance(value, type):
         if id(value) not in seen:
             seen.add(id(value))
             for field in fields(value):
-                yield from _geometry_scalars(getattr(value, field.name), seen)
+                role = "deg" if isinstance(value, BodyRotateIR) and field.name == "angles" else unit
+                yield from _geometry_scalars(getattr(value, field.name), seen, role)
 
 
 def _unit_hint(value: ScalarIR) -> str | None:

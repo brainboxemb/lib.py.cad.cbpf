@@ -14,6 +14,8 @@ description: |
   Unlike Component.rotate and Occurrence.rotate, this changes geometry,
   not occurrence placement. Explicit pivot and rotated face references
   are deferred. Production Forge uses a different transform API.
+  Symbolic coordinates or angles retain native parameter dependencies.
+  Absolute placement and rotation currently require a literal source origin.
 usage:
   - description: Rotate a moved body without orbiting the component origin.
     code: |
@@ -33,16 +35,16 @@ usage:
       model = Box(60, 40, 10).rotate(x=30, y=45, z=90)
 parameters:
   - {name: axis, type: "Axis | None", default: null, description: Principal owner axis for the axis-angle form.}
-  - {name: angle, type: "float | None", default: null, unit: degrees, description: Required with axis.}
-  - {name: x, type: "float | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner X; omitted means zero.}
-  - {name: y, type: "float | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner Y; omitted means zero.}
-  - {name: z, type: "float | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner Z; omitted means zero.}
+  - {name: angle, type: "Scalar | None", default: null, unit: degrees, description: Required with axis.}
+  - {name: x, type: "Scalar | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner X; omitted means zero.}
+  - {name: y, type: "Scalar | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner Y; omitted means zero.}
+  - {name: z, type: "Scalar | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about owner Z; omitted means zero.}
 overloads:
   - - {name: axis, type: Axis}
-    - {name: angle, type: float}
-  - - {name: x, type: float, kind: keyword-only, default: 0}
-    - {name: y, type: float, kind: keyword-only, default: 0}
-    - {name: z, type: float, kind: keyword-only, default: 0}
+    - {name: angle, type: Scalar}
+  - - {name: x, type: Scalar, kind: keyword-only, default: 0}
+    - {name: y, type: Scalar, kind: keyword-only, default: 0}
+    - {name: z, type: Scalar, kind: keyword-only, default: 0}
 returns: Shape
 return_description: The rotated shape, with its authored origin unchanged.
 examples:

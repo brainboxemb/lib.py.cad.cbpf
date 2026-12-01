@@ -7,6 +7,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 def test_layer_dependencies() -> None:
     allowed = {
         "ir/parameter_units.py": {
+            "forge.ir.shape",
             "collections.abc",
             "dataclasses",
             "forge.ir.parameter",
@@ -123,6 +124,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "frontend/rotation.py": {
+            "typing",
             "forge.shared.diagnostics",
             "forge.shared.geometry",
         },
@@ -275,6 +277,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.parameters",
             "forge.frontend.rotation",
             "typing",
             "forge.frontend.authoring",
@@ -381,6 +384,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
         },
         "ir/shape.py": {
+            "forge.ir.scalar",
             "forge.ir.dimensions",
             "forge.ir.extrude",
             "forge.shared.geometry",
@@ -502,6 +506,9 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.backend.solidcraft.translators.parameters",
             "forge.shared.geometry.rotation",
             "forge.backend.solidcraft.commands.mirror",
             "forge.backend.solidcraft.commands.naming",

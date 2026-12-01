@@ -8,6 +8,7 @@ from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveComman
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
+from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
     CylinderTranslator,
@@ -16,8 +17,10 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
+from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
+from forge.ir.scalar import ScalarIR
 from forge.ir.shape import (
     BodyCopyIR,
     BodyMirrorIR,
@@ -202,9 +205,25 @@ class ShapeTranslator:
         geometry = shape.geometry
         if isinstance(geometry, BodyRotateIR):
             source = self._realize(geometry.source, (0, 0, 0), commands, copies)
-            matrix = about_point(geometry.angles, geometry.source.origin_position())
-            commands.append(PlannedCommand(RotateCommand(matrix), source))
-            result = len(commands) - 1
+            pivot = geometry.source.origin_position()
+            if any(isinstance(angle, ScalarIR) for angle in geometry.angles):
+                result = source
+                axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+                for axis, angle in zip(axes, geometry.angles, strict=True):
+                    if angle != 0:
+                        command = RotateCommand(
+                            None, axis=axis, angle=native_scalar(angle, "deg"), origin=pivot
+                        )
+                        commands.append(PlannedCommand(command, result))
+                        result = len(commands) - 1
+            else:
+                x, y, z = geometry.angles
+                matrix = about_point(
+                    (literal_dimension(x), literal_dimension(y), literal_dimension(z)),
+                    pivot,
+                )
+                commands.append(PlannedCommand(RotateCommand(matrix), source))
+                result = len(commands) - 1
             if position != (0, 0, 0):
                 commands.append(PlannedCommand(MoveCommand(position, None), result))
                 result = len(commands) - 1
@@ -239,7 +258,11 @@ class ShapeTranslator:
             return mirrored
         if isinstance(geometry, BodyMoveIR):
             source = self._realize(geometry.source, position, commands, copies)
-            commands.append(PlannedCommand(MoveCommand(geometry.offset, None), source))
+            dx, dy, dz = geometry.offset
+            command = MoveCommand(
+                (native_scalar(dx), native_scalar(dy), native_scalar(dz)), None
+            )
+            commands.append(PlannedCommand(command, source))
             return len(commands) - 1
         if isinstance(geometry, ExtrudeIR):
             if geometry.through_all or (
