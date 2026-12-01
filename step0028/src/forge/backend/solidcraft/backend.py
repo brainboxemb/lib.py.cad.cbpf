@@ -615,11 +615,14 @@ class SolidCraftBackend(Backend):
             )
             if verify_curves:
                 observed = {
-                    curve["id"] for curve in inspected["curves"]
+                    curve["id"]
+                    for curve in inspected["curves"]
                     if not curve.get("construction", False)
                 }
                 if observed != curves or not profiles:
-                    raise self._invalid("Connected contour did not preserve native curve identities.")
+                    raise self._invalid(
+                        "Connected contour did not preserve native curve identities."
+                    )
         if face is not None:
             try:
                 plane = inspected["plane"]

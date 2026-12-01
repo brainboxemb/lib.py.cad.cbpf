@@ -25,7 +25,10 @@ class Contour2D(Shape2D):
         assert isinstance(entity, ContourIR)
         return entity
 
-def allocate_names(kinds: Sequence[str], explicit: Sequence[str | None]) -> tuple[str, ...]:
+
+def allocate_names(
+    kinds: Sequence[str], explicit: Sequence[str | None]
+) -> tuple[str, ...]:
     """Allocate deterministic names, reserving explicit names in advance."""
     if len(kinds) != len(explicit):
         raise _invalid("Expected a naming kind per element.")
@@ -49,7 +52,6 @@ def allocate_names(kinds: Sequence[str], explicit: Sequence[str | None]) -> tupl
             used.add(name)
         result.append(name)
     return tuple(result)
-
 
 
 def _invalid(message: str) -> ForgeError:

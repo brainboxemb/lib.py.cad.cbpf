@@ -27,6 +27,14 @@ def test_mixed_path_independent_connector_fixture():
     ]
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/stub_path_mixed"
     output.mkdir(parents=True, exist_ok=True)
-    (output / "execution.json").write_text(json.dumps({
-        **asdict(result), "status": "passed", "connector": "stub", "trace": backend.trace,
-    }, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+            },
+            indent=2,
+        )
+    )

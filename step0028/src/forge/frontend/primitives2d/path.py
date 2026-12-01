@@ -12,7 +12,12 @@ from forge.frontend.primitives2d.path_elements import (
     LineTo,
     Start,
 )
-from forge.ir.sketch import ArcThroughSegmentIR, ContourIR, ContourVertexIR, LineSegmentIR
+from forge.ir.sketch import (
+    ArcThroughSegmentIR,
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+)
 from forge.shared.diagnostics import ForgeError
 
 PathElement = Start | LineTo | LineBy | ArcTo | ArcBy | Close
@@ -86,7 +91,9 @@ def _normalize(elements: Sequence[PathElement]) -> ContourIR:
             for point, name, radius in zip(points, vertex_names, radii, strict=True)
         ),
         tuple(
-            LineSegmentIR(name) if through is None else ArcThroughSegmentIR(name, through)
+            LineSegmentIR(name)
+            if through is None
+            else ArcThroughSegmentIR(name, through)
             for name, through in zip(segment_names, through_points, strict=True)
         ),
     )

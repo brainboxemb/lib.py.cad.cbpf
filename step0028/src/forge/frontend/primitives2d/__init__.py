@@ -18,4 +18,20 @@ from forge.frontend.primitives2d.polygon import Polygon2D
 from forge.frontend.primitives2d.rectangle import Rectangle2D
 from forge.frontend.primitives2d.shape import Shape2D
 
-__all__ = ["ArcBy", "ArcTo", "Close", "Down", "Left", "LineBy", "LineTo", "Path2D", "Right", "Start", "Up", "Circle2D", "Polygon2D", "Rectangle2D", "Shape2D"]
+__all__ = [
+    "ArcBy",
+    "ArcTo",
+    "Close",
+    "Down",
+    "Left",
+    "LineBy",
+    "LineTo",
+    "Path2D",
+    "Right",
+    "Start",
+    "Up",
+    "Circle2D",
+    "Polygon2D",
+    "Rectangle2D",
+    "Shape2D",
+]

@@ -28,7 +28,9 @@ class ContourTranslator(EntityTranslator[ContourIR]):
         points = tuple((v.point[0] + dx, v.point[1] + dy) for v in entity.vertices)
         draws: list[SketchEntityCommand] = []
         if all(isinstance(s, LineSegmentIR) for s in entity.segments):
-            draws.append(SketchPolylineCommand(points, tuple(s.name for s in entity.segments)))
+            draws.append(
+                SketchPolylineCommand(points, tuple(s.name for s in entity.segments))
+            )
         else:
             i = 0
             count = len(points)
@@ -38,8 +40,11 @@ class ContourTranslator(EntityTranslator[ContourIR]):
                     tx, ty = segment.through
                     draws.append(
                         SketchArcCommand(
-                            points[i], points[(i + 1) % count], (tx + dx, ty + dy),
-                            segment.name, continuation=bool(draws),
+                            points[i],
+                            points[(i + 1) % count],
+                            (tx + dx, ty + dy),
+                            segment.name,
+                            continuation=bool(draws),
                         )
                     )
                     i += 1
