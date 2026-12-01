@@ -399,7 +399,7 @@ class SiteGenerator:
         models: dict[str, dict[str, str]] = {}
         for path in sorted(evidence) if build else []:
             if path.startswith(prefix):
-                case, separator, artifact = path.removeprefix(prefix).rpartition("/")
+                case, separator, artifact = path.removeprefix(prefix).partition("/")
                 if separator:
                     if case.startswith("stub_"):
                         case = case.removeprefix("stub_")
@@ -480,6 +480,17 @@ class SiteGenerator:
                 lines.extend(
                     [_code(self._source.read(source, sources[case]), "python"), ""]
                 )
+            log_paths = [
+                (artifact, path)
+                for artifact, path in sorted(artifacts.items())
+                if artifact.startswith(("logs/", "stub/logs/"))
+            ]
+            if build and log_paths:
+                lines.extend(["#### Logging", ""])
+                for artifact, path in log_paths:
+                    label = _cell(artifact.removeprefix("logs/"))
+                    lines.append(f"- [{label}]({self._link(build, path)})")
+                lines.append("")
         return lines
 
     def _modeling_data(
