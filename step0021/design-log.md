@@ -51,3 +51,9 @@ documentation tests; static failed only formatting and tuple type inference.
 Run 46672602375 passed all five layers after correction. Native edge-case
 coverage extended for unnamed copy, named extrude, mirror, same-name rename,
 nested union and later source mutation. New qualification required.
+
+Run 46673575110 exposed a native naming constraint: a removed source
+body's old name remains reserved by its Remove feature. Named reflection
+now renames the source before mirroring and requests the authored name
+on the native result. Unnamed mirror commands remain unchanged. The
+new native mirror test must pass before acceptance.

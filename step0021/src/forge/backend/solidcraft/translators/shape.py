@@ -180,12 +180,22 @@ class ShapeTranslator:
             return len(commands) - 1
         if isinstance(geometry, BodyMirrorIR):
             source = self._realize(geometry.source, (0, 0, 0), commands, copies)
-            commands.append(PlannedCommand(MirrorCommand(geometry.plane), source))
+            if shape.name is not None:
+                # A removed body's name remains reserved by its history.
+                # Rename the source before reflecting it, then create the
+                # native mirror directly under the released authored name.
+                temporary = copies.mirror_source_name(shape.name, len(commands))
+                commands.append(PlannedCommand(RenameBodyCommand(temporary), source))
+                source = len(commands) - 1
+            commands.append(
+                PlannedCommand(
+                    MirrorCommand(geometry.plane, result_name=shape.name),
+                    source,
+                    expected_name=shape.name,
+                )
+            )
             mirrored = len(commands) - 1
             commands.append(PlannedCommand(RemoveCommand(), source))
-            if shape.name is not None:
-                commands.append(PlannedCommand(RenameBodyCommand(shape.name), mirrored))
-                mirrored = len(commands) - 1
             if position != (0, 0, 0):
                 commands.append(PlannedCommand(MoveCommand(position, None), mirrored))
                 return len(commands) - 1
@@ -297,11 +307,14 @@ class _CopyPlan:
     dependencies: dict[int, list[ShapeIR]] = field(default_factory=dict)
     results: dict[int, int] = field(default_factory=dict)
     seen: set[int] = field(default_factory=set)
+    names: set[str] = field(default_factory=set)
 
     def collect(self, shape: ShapeIR) -> None:
         if id(shape) in self.seen:
             return
         self.seen.add(id(shape))
+        if shape.name is not None:
+            self.names.add(shape.name)
         geometry = shape.geometry
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
@@ -310,6 +323,16 @@ class _CopyPlan:
         elif isinstance(geometry, BooleanIR):
             self.collect(geometry.left)
             self.collect(geometry.right)
+
+
+    def mirror_source_name(self, name: str, index: int) -> str:
+        """Reserve a deterministic temporary historical source label."""
+        while True:
+            candidate = f"__forge_mirror_{index}_{name[:80]}"
+            if candidate not in self.names:
+                self.names.add(candidate)
+                return candidate
+            index += 1
 
 
 def _available(index: int, commands: list[PlannedCommand]) -> bool:

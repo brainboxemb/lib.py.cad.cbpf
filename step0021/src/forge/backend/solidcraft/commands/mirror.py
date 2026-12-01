@@ -12,6 +12,7 @@ class MirrorCommand(BodyCommand):
 
     plane: Plane
     body_name: str | None = None
+    result_name: str | None = None
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the source body identity."""
@@ -23,14 +24,14 @@ class MirrorCommand(BodyCommand):
         """Return a native independent body mirror operation."""
         if not self.body_name:
             raise ValueError("Native mirror source has not been bound.")
-        return {
-            "command": "solid.mirror",
-            "params": {
-                "bodies": [self.body_name],
-                "plane": self.plane.value,
-                "combine": False,
-            },
+        params: dict[str, object] = {
+            "bodies": [self.body_name],
+            "plane": self.plane.value,
+            "combine": False,
         }
+        if self.result_name is not None:
+            params["body_name"] = self.result_name
+        return {"command": "solid.mirror", "params": params}
 
 
 @dataclass(frozen=True)
