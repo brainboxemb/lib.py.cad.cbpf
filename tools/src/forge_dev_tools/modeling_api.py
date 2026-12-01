@@ -144,10 +144,14 @@ def validate_bindings(
     exported = {f"forge.{name}" for name in package.exports or []}
     auxiliary = set(config.get("auxiliary_types", []))
     decorators = set(config.get("decorators", []))
+    result_types = set(config.get("result_types", []))
     if (
         constructors & auxiliary
         or decorators & (constructors | auxiliary)
-        or constructors | auxiliary | decorators != exported - {"forge.ForgeError"}
+        or result_types & (constructors | auxiliary | decorators)
+        or not result_types <= set(owners)
+        or constructors | auxiliary | decorators | result_types
+        != exported - {"forge.ForgeError"}
     ):
         raise ValueError("Unbound public modeling export")
     expected.update(f"{name}.__init__" for name in constructors)

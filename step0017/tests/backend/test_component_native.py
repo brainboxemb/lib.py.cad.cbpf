@@ -1,0 +1,296 @@
+import json
+import math
+import os
+from dataclasses import asdict
+from pathlib import Path
+
+import pytest
+
+from forge.backend.solidcraft import SolidCraftBackend
+from forge.forge import Forge
+
+STEP = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize("case", ["component_context", "component_decorator"])
+def test_native_component_ownership(case):
+    evidence = Path(os.environ["FORGE_EVIDENCE"])
+    runtime = json.loads((evidence / "runtime.json").read_text())
+    output = evidence / "examples" / case
+    output.mkdir(parents=True, exist_ok=True)
+    command = (
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
+    )
+    forge = Forge()
+    forge.configure_logging(output / "logs")
+    ir = forge.load_model(STEP / "examples" / case / "model.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    try:
+        with forge:
+            result = forge.execute(ir)
+            tree = _tree(backend)
+            bodies = sorted(forge.measure(), key=lambda body: body.volume_mm3)
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "components.json").write_text(json.dumps(tree, indent=2))
+    (part,) = result.created_components
+    assert tree["active"] == 0
+    nodes = {node["id"]: node for node in tree["components"]}
+    assert set(nodes) == {0, part.component}
+    assert set(nodes[part.component]["bodies"]) == set(part.bodies)
+    assert len(nodes[0]["bodies"]) == 1
+    assert len(nodes[part.component]["bodies"]) == 2
+    (occurrence,) = nodes[part.component]["occurrences"]
+    assert occurrence["id"] == part.occurrence
+    assert occurrence["transform"] == [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+    ]
+    assert occurrence["grounded"] == part.grounded
+    assert len(bodies) == 3
+    assert all(body.closed for body in bodies)
+    assert [body.volume_mm3 for body in bodies] == pytest.approx(
+        [1000, 500 * math.pi, 24000]
+    )
+    assert bodies[0].minimum == pytest.approx((-55, -5, -5))
+    assert bodies[1].minimum == pytest.approx((40, -5, -10))
+    assert bodies[2].minimum == pytest.approx((-30, -20, -5))
+    assert bodies[0].maximum == pytest.approx((-45, 5, 5))
+    assert bodies[1].maximum == pytest.approx((50, 5, 10))
+    assert bodies[2].maximum == pytest.approx((30, 20, 5))
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        reopened._require_session().call(
+            "execute",
+            {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
+        )
+        after = _tree(reopened)
+        assert sorted(fresh.measure(), key=lambda body: body.volume_mm3) == bodies
+    # The design root adopts the saved filename; component identities do not change.
+    after_nodes = {node["id"]: node for node in after["components"]}
+    assert after_nodes.keys() == nodes.keys()
+    assert after_nodes[part.component] == nodes[part.component]
+    assert {k: v for k, v in after_nodes[0].items() if k != "name"} == {
+        k: v for k, v in nodes[0].items() if k != "name"
+    }
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+            },
+            indent=2,
+        )
+    )
+
+
+def test_native_sibling_components():
+    evidence = Path(os.environ["FORGE_EVIDENCE"])
+    runtime = json.loads((evidence / "runtime.json").read_text())
+    output = evidence / "examples/component_siblings"
+    output.mkdir(parents=True, exist_ok=True)
+    command = (
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
+    )
+    forge = Forge()
+    forge.configure_logging(output / "logs")
+    ir = forge.load_model(STEP / "examples/component_siblings/model.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    try:
+        with forge:
+            result = forge.execute(ir)
+            tree = _tree(backend)
+            bodies = sorted(forge.measure(), key=lambda body: body.volume_mm3)
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "components.json").write_text(json.dumps(tree, indent=2))
+    first, second = result.created_components
+    assert first.component != second.component
+    assert first.occurrence != second.occurrence
+    nodes = {node["id"]: node for node in tree["components"]}
+    assert tree["active"] == 0
+    assert set(nodes) == {0, first.component, second.component}
+    assert nodes[0]["bodies"] == []
+    for part in (first, second):
+        assert nodes[part.component]["bodies"] == list(part.bodies)
+        assert len(part.bodies) == 1
+        assert nodes[part.component]["parent"] == 0
+    assert len(bodies) == 2
+    assert all(body.closed for body in bodies)
+    assert [body.volume_mm3 for body in bodies] == pytest.approx(
+        [600, 8000 - 250 * math.pi]
+    )
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+            },
+            indent=2,
+        )
+    )
+
+
+def test_native_linked_copy():
+    evidence = Path(os.environ["FORGE_EVIDENCE"])
+    runtime = json.loads((evidence / "runtime.json").read_text())
+    output = evidence / "examples/linked_copy"
+    output.mkdir(parents=True, exist_ok=True)
+    command = (
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
+    )
+    forge = Forge()
+    forge.configure_logging(output / "logs")
+    ir = forge.load_model(STEP / "examples/linked_copy/model.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    try:
+        with forge:
+            result = forge.execute(ir)
+            tree = _tree(backend)
+            bodies = sorted(forge.measure(), key=lambda body: body.volume_mm3)
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "components.json").write_text(json.dumps(tree, indent=2))
+    (part,) = result.created_components
+    first, second = result.created_occurrences
+    assert first.component == second.component == part.component
+    assert first.source == part.occurrence
+    assert second.source == first.occurrence
+    expected_ids = {part.occurrence, first.occurrence, second.occurrence}
+    assert len(expected_ids) == 3
+    nodes = {node["id"]: node for node in tree["components"]}
+    assert tree["active"] == 0
+    assert set(nodes) == {0, part.component}
+    assert nodes[0]["bodies"] == []
+    definition = nodes[part.component]
+    assert definition["bodies"] == list(part.bodies)
+    assert len(part.bodies) == 1
+    assert result.created_bodies == part.bodies
+    assert {item["id"] for item in definition["occurrences"]} == expected_ids
+    for occurrence in definition["occurrences"]:
+        assert occurrence["component"] == part.component
+        assert occurrence["parent"] == 0
+        assert occurrence["transform"] == [
+            [1, 0, 0, 0],
+            [0, 1, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 1],
+        ]
+    assert [cmd.to_dict()["command"] for cmd in backend.last_commands] == [
+        "component.create",
+        "solid.box",
+        "component.activate",
+        "occurrence.copy",
+        "occurrence.copy",
+    ]
+    # The kernel may report definition bodies rather than world occurrences.
+    # Record which cardinality it actually exposes without counting a copy
+    # as a new definition body.
+    assert len(bodies) in (1, 3)
+    for body in bodies:
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(24000)
+        assert body.minimum == pytest.approx((-30, -20, -5))
+        assert body.maximum == pytest.approx((30, 20, 5))
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        reopened._require_session().call(
+            "execute",
+            {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
+        )
+        after = _tree(reopened)
+        after_bodies = sorted(fresh.measure(), key=lambda body: body.volume_mm3)
+    after_nodes = {node["id"]: node for node in after["components"]}
+    assert after_nodes.keys() == nodes.keys()
+    assert after_nodes[part.component] == definition
+    assert after_bodies == bodies
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+                "definition_body_count": 1,
+                "occurrence_count": 3,
+                "measured_body_count": len(bodies),
+            },
+            indent=2,
+        )
+    )
+
+
+def _tree(backend):
+    return backend._payload(
+        backend._require_session().call(
+            "execute", {"command": "component.list", "params": {}}
+        )
+    )
