@@ -1,0 +1,49 @@
+# Step0021 — Independent body copy and naming
+
+Approved public direction in change 0045 (#114). Based on S20 candidate
+1f9f5455; sync with permanently qualified S20 before review.
+Keep authored labels separate from native observed body identities.
+A copy is a distinct body, not a component occurrence or a synthetic rebuild.
+The initial frontend retains the exact source IR object as a dependency.
+Native command schema confirms solid.move(copy=true, body_name=...)
+and body.rename(body=..., name=...). Rename returns body/name rather
+than the normal feature result lists; handle separately. SolidCraft
+requires the new name to be unused by any other body, so do not assume
+owner-local uniqueness is sufficient. Native collision policy and
+copy-before-consumption scheduling still need qualification.
+
+Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 remains the
+comparison baseline; detailed API comparison pending. This branch is
+not an accepted snapshot. No production Forge modifications.
+
+## Carried limitations
+
+| ID | Limitation | Trigger |
+| --- | --- | --- |
+| S6-L01 | Native empty intersection rejected by SolidCraft; downstream multi-body/empty operations unsupported | #44 before broader Boolean support |
+| S6-L03 | Primitive placement resolved before native history | Feature reference proof |
+| S7-L01 | No general rotate or AxisLine | Transform/pattern use case |
+| S8-L01 | Composite bounds anchors deferred | Result bounds/topology |
+| S8-L02 | No parameter or persistent native dependency | Parametric proof |
+| S9-L01 | Primitive datums; no custom handles/corners/edges | Mounting use cases |
+| S9-L02 | Cartesian box rotation; repeated relative placement deferred | Rigid transform proof |
+| S9-L03 | Immutable snapshot references, not topology handles | REQ-012/013 |
+| S10-L01 | On and align use cardinal construction datums | Actual topology queries |
+| S10-L02 | Align requires parallel normals; no axis mask | Alignment use case |
+| S11-L01 | Standalone named planes; no attached sketch | Attached sketch proof |
+| S11-L02 | Rectangle/circle only; general overlapping planar material regions deferred | S12 review |
+| S11-L03 | No user constraints, profile chains or associative patterns | Dedicated proof |
+| S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
+
+
+First candidate run 46660234557: 61 native tests passed, including
+asymmetric hole reflection and downstream no-op hole probe. Static format,
+empty owner in cross-component test and missing concept mapping failed;
+corrected in the next candidate. Additional native owner, XY/XZ and
+move/save/reopen coverage added; qualification pending.
+
+Native copy plan schedules copies once at the exact source identity before
+later consuming operations. No structural-equality caching. Selected copy
+without retained source uses native removal. Nonzero inherited parent
+translation on tracked copy sources is rejected until separately proven.
+Native identity and command-count tests are part of the acceptance gate.
