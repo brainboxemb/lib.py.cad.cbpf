@@ -122,6 +122,8 @@ def test_parametric_corner_radius(kind):
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
         print(json.dumps({"edited_body": asdict(after), "sketch": inspected}))
         assert after.closed
+        assert after.minimum == pytest.approx((0, 0, 0), abs=1e-6)
+        assert after.maximum == pytest.approx((60, 20, 10), abs=1e-6)
         assert after.volume_mm3 == pytest.approx((1200 - (1 - math.pi / 4) * 64) * 10)
         forge.save(output / "model.sc")
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

@@ -99,6 +99,7 @@ def test_symbolic_contour_coordinates_and_radius(kind):
     assert contour.vertices[1].radius is radius.ir
     commands = ContourTranslator().translate(contour)
     assert commands[0].to_dict()["params"]["points"][1] == ["width_mm", 0]
+    assert commands[0].fixed_points(["a", "b", "c", "d"])[0] == "a.start"
     fillet = commands[1].bind_curves(
         {segment.name: f"c{i}" for i, segment in enumerate(contour.segments)}
     )

@@ -49,6 +49,10 @@ class SketchEntityCommand(Command):
         """Return the existing semantic segment preceding which to insert."""
         return None
 
+    def fixed_points(self, curves: list[str]) -> tuple[str, ...]:
+        """Return observed point references that must retain their coordinates."""
+        return ()
+
     def bind_curves(self, bindings: dict[str, str]) -> SketchEntityCommand:
         """Bind observed curve identities, if required."""
         return self
@@ -94,6 +98,7 @@ class SketchPolylineCommand(SketchEntityCommand):
     names: tuple[str, ...]
     closed: bool = True
     continuation: bool = False
+    preserve_vertices: bool = False
 
     @property
     def curve_count(self) -> int:
@@ -109,6 +114,19 @@ class SketchPolylineCommand(SketchEntityCommand):
     def continues_boundary(self) -> bool:
         """Whether this is another straight run in the current contour."""
         return self.continuation
+
+    def fixed_points(self, curves: list[str]) -> tuple[str, ...]:
+        """Bind literal vertices to actual native line endpoints before fillets."""
+        if not self.preserve_vertices:
+            return ()
+        refs = [f"{curve}.start" for curve in curves]
+        if not self.closed:
+            refs.append(f"{curves[-1]}.end")
+        return tuple(
+            ref
+            for ref, point in zip(refs, self.points, strict=True)
+            if all(isinstance(value, (int, float)) for value in point)
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Return a single native polyline request."""
@@ -190,6 +208,20 @@ class SketchFilletCommand(SketchEntityCommand):
         return {
             "command": "sketch.fillet",
             "params": {"a": self.a, "b": self.b, "radius": self.radius},
+        }
+
+
+@dataclass(frozen=True)
+class SketchFixPointsCommand(Command):
+    """Hold authored literal vertices before constructing dependent fillets."""
+
+    points: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, object]:
+        """Emit native point constraints on observed endpoint references."""
+        return {
+            "command": "sketch.constraint.fix",
+            "params": {"entities": list(self.points), "fixed": True},
         }
 
 

@@ -30,7 +30,7 @@ def test_native_fixed_vertex_fillet_probe():
                 "sketch.line",
                 {"points": [[0, 0], [60, 0], [60, 20], [0, 20]], "closed": True},
             )
-            points = lines["created"]["points"]
+            points = [f"{curve}.start" for curve in lines["curves"]]
             assert points
             fixed = _query(
                 backend, "sketch.constraint.fix", {"entities": points, "fixed": True}
@@ -44,7 +44,9 @@ def test_native_fixed_vertex_fillet_probe():
             _query(backend, "sketch.finish", {})
             _query(backend, "solid.extrude", {"sketch": sketch, "distance": 10})
             (before,) = forge.measure()
-            assert before.volume_mm3 == pytest.approx((1200 - (1 - math.pi / 4) * 25) * 10)
+            assert before.volume_mm3 == pytest.approx(
+                (1200 - (1 - math.pi / 4) * 25) * 10
+            )
             changed = _query(
                 backend, "parameters.change", {"name": "radius_mm", "expression": 8}
             )
@@ -53,6 +55,8 @@ def test_native_fixed_vertex_fillet_probe():
             inspected = _query(backend, "sketch.inspect", {"sketch": sketch})
             (output / "edited-sketch.json").write_text(json.dumps(inspected, indent=2))
             print("edited sketch:", json.dumps(inspected))
-            assert after.volume_mm3 == pytest.approx((1200 - (1 - math.pi / 4) * 64) * 10)
+            assert after.volume_mm3 == pytest.approx(
+                (1200 - (1 - math.pi / 4) * 64) * 10
+            )
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

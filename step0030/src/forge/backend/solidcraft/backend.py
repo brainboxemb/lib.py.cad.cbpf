@@ -28,7 +28,10 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
-from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
+from forge.backend.solidcraft.commands.sketch import (
+    SketchEntityCommand,
+    SketchFixPointsCommand,
+)
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -617,6 +620,13 @@ class SolidCraftBackend(Backend):
             ):
                 raise self._invalid("Invalid or reused sketch curve identities.")
             curves.update(ids)
+            fixed = command.fixed_points(ids)
+            if fixed:
+                constraint = SketchFixPointsCommand(fixed)
+                self._last_commands += (constraint,)
+                observed = self._payload(session.call("execute", constraint.to_dict()))
+                if observed.get("sketch", {}).get("solved") is not True:
+                    raise self._invalid("Native authored vertex constraint did not solve.")
             boundary = boundaries[-1]
             if command.insert_before is not None:
                 verify_curves = True

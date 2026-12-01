@@ -192,3 +192,11 @@ points while changing radius. This is a genuine shape-stability problem,
 not an acceptable approximation. Keep the tests; investigate fixing sharp
 vertices or driving dimensions before native fillets. Added a direct native
 fixed-vertex probe and edited-sketch/trace capture. No change to expected volume.
+
+Native probe 46723408890 proved fixing the original literal vertices before
+filleting retains the correct area after radius change. Production candidate
+now binds literal vertices from actual returned line identities and adds native
+point constraints before fillet commands. Expression coordinates are not
+frozen by a fix. Qualification must verify both literal and mixed cases;
+no historical literal-only command form changes. Native curve identity remains
+separate from point constraints.

@@ -28,10 +28,15 @@ class ContourTranslator(EntityTranslator[ContourIR]):
             )
         dx, dy = entity.position
         points = tuple(_point(v.point, dx, dy) for v in entity.vertices)
+        preserve = any(isinstance(v.radius, ScalarIR) for v in entity.vertices)
         draws: list[SketchEntityCommand] = []
         if all(isinstance(s, LineSegmentIR) for s in entity.segments):
             draws.append(
-                SketchPolylineCommand(points, tuple(s.name for s in entity.segments))
+                SketchPolylineCommand(
+                    points,
+                    tuple(s.name for s in entity.segments),
+                    preserve_vertices=preserve,
+                )
             )
         else:
             i = 0
@@ -59,6 +64,7 @@ class ContourTranslator(EntityTranslator[ContourIR]):
                             tuple(s.name for s in entity.segments[first:i]),
                             closed=False,
                             continuation=bool(draws),
+                            preserve_vertices=preserve,
                         )
                     )
         fillets = tuple(
