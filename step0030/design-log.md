@@ -219,3 +219,10 @@ This resolves the compatible-unit literal ambiguity without implicit display
 unit arithmetic. Tests cover cm/m/in/ft and rad, dependent native geometry,
 parameter table display versus canonical values, and edits. Native capability
 must pass before acceptance.
+
+CADMath candidate restores production names min/max/sqrt/abs/round/floor/atan
+via a public forge.cadmath module with no backend strings, typed FunctionIR,
+canonical evaluation and native lowering. First slice restricts sqrt/round/floor
+to unitless input/output; atan takes a unitless input and returns degrees.
+Min/max/abs preserve compatible dimension roles. Native multi-function edits
+must be qualified; rounding tie behavior still needs an explicit native probe.

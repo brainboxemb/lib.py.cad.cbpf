@@ -1,5 +1,6 @@
 """Backend-independent Python CAD interface."""
 
+from forge import cadmath
 from forge.frontend import (
     ArcBy,
     ArcTo,
@@ -59,6 +60,7 @@ __all__ = [
     "Sketch",
     "Sphere",
     "Vector",
+    "cadmath",
     "component",
     "half",
     "midpoint",

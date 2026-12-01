@@ -2,8 +2,8 @@
 
 from forge.backend.solidcraft.commands.parameters import AddParameterCommand
 from forge.ir.parameter import ParameterIR, unit_role
-from forge.ir.parameter_units import operand_units
-from forge.ir.scalar import BinaryIR, LiteralIR, NegateIR, ScalarIR
+from forge.ir.parameter_units import function_units, operand_units
+from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -65,6 +65,13 @@ def _expression(value: ScalarIR, unit: str) -> str:
         return f"{_number(value.value)} {unit}".rstrip()
     if isinstance(value, ParameterIR):
         return value.name
+    if isinstance(value, FunctionIR):
+        roles = function_units(value, unit)
+        arguments = ", ".join(
+            _expression(arg, role)
+            for arg, role in zip(value.arguments, roles, strict=True)
+        )
+        return f"{value.name}({arguments})"
     if isinstance(value, NegateIR):
         return f"(-{_expression(value.operand, unit)})"
     if isinstance(value, BinaryIR):

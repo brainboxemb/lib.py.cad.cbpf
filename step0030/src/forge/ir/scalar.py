@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import builtins
 import math
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -104,6 +105,65 @@ class BinaryIR(ScalarIR):
             "operator": self.operator,
             "left": self.left.to_dict(),
             "right": self.right.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
+class FunctionIR(ScalarIR):
+    """One named mathematical operation over neutral scalar operands."""
+
+    name: Literal["min", "max", "sqrt", "abs", "round", "floor", "atan"]
+    arguments: tuple[ScalarIR, ...]
+
+    def __post_init__(self) -> None:
+        """Reject invalid operations and arity before lowering."""
+        if self.name in ("min", "max"):
+            valid = len(self.arguments) >= 2
+        else:
+            valid = (
+                self.name in ("sqrt", "abs", "round", "floor", "atan")
+                and len(self.arguments) == 1
+            )
+        if not valid or not all(isinstance(arg, ScalarIR) for arg in self.arguments):
+            raise ForgeError(
+                "INVALID_SCALAR_FUNCTION", self.name, "model_definition"
+            )
+
+    def evaluate(self) -> float:
+        """Evaluate using canonical numbers, with atan returning degrees."""
+        values = tuple(arg.evaluate() for arg in self.arguments)
+        try:
+            match self.name:
+                case "min":
+                    result = builtins.min(values)
+                case "max":
+                    result = builtins.max(values)
+                case "sqrt":
+                    result = math.sqrt(values[0])
+                case "abs":
+                    result = builtins.abs(values[0])
+                case "round":
+                    result = float(builtins.round(values[0]))
+                case "floor":
+                    result = float(math.floor(values[0]))
+                case "atan":
+                    result = math.degrees(math.atan(values[0]))
+        except (ValueError, OverflowError) as error:
+            raise ForgeError(
+                "INVALID_SCALAR_FUNCTION", str(error), "model_definition"
+            ) from error
+        if not math.isfinite(result):
+            raise ForgeError(
+                "INVALID_SCALAR_FUNCTION", "Non-finite result.", "model_definition"
+            )
+        return result
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the operation and dependencies instead of a numeric result."""
+        return {
+            "type": "function",
+            "name": self.name,
+            "arguments": [arg.to_dict() for arg in self.arguments],
         }
 
 

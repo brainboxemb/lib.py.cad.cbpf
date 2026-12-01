@@ -49,6 +49,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/scalar.py": {
+            "builtins",
             "__future__",
             "math",
             "abc",
@@ -62,7 +63,13 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
             "forge.shared.diagnostics",
         },
+        "cadmath.py": {
+            "typing",
+            "forge.frontend.parameters",
+            "forge.ir.scalar",
+        },
         "__init__.py": {
+            "forge",
             "forge.frontend",
             "forge.frontend.component",
             "forge.frontend.parameters",
