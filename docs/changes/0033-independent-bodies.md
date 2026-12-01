@@ -1,6 +1,6 @@
 # Change 0033 — S13 independent solid roots and result cardinality
 
-Status: maintainer approved implementation of the S13 scope on 2026-12-01 (#73); exact syntax below is a proposed implementation choice, review with candidate. S12 candidate run 46603042365 passed and PR #72 merged to dev. Permanent publication is a separate check.
+Status: maintainer approved implementation of the S13 scope on 2026-12-01 (#73); implicit root collection explicitly approved on 2026-12-01. S12 candidate run 46603042365 passed and PR #72 merged to dev. Permanent publication is a separate check.
 
 ## Public intent
 
@@ -8,10 +8,9 @@ Status: maintainer approved implementation of the S13 scope on 2026-12-01 (#73);
 from forge import Box, Cylinder
 base = Box(60, 40, 10)
 pin = Cylinder(d=10, h=30).move(x=40)
-model = (base, pin)
 ```
 
-A nonempty tuple or list of solid Shape values is an ordered collection of independent roots, not a Boolean or Component. A single existing Shape, Sketch or Shape2D remains accepted unchanged. Mixed or nested collections, empty collections and non-Shape items are rejected. No implicit collection from module locals. The tuple/list is ordinary Python, not a public wrapper. Compare production collection conventions before claiming compatibility.
+During model loading, collect successfully created frontend objects in a context-local authoring scope, retaining only unconsumed roots in creation order. Move/at/attach/on/align consume the child only; a target reference does not consume its owner. Boolean operations consume both operand identities, not equal geometry values. Extrusion consumes the source Sketch or independent profile; sketch-owned entities are not roots. Independent roots require no variable name, explicit list or Model wrapper. Preserve explicit `model` selection when present for historical scripts (including existing validation of invalid values); this is a compatibility override, not a requirement for new models. No namespace scanning. Reset scope even on exceptions; no tracking outside loading. Reusing an immutable operand is allowed and does not resurrect its earlier root. Mixed independent planar/solid roots fail closed at native translation until qualified. Copy remains deferred.
 
 ## Execution
 
