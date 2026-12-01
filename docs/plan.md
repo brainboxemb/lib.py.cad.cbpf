@@ -10,14 +10,19 @@ qualification history belongs in log.md; live status belongs in GitHub.
 [Change 0052](changes/0052-parameter-foundation.md) records the maintainer's
 accepted direction: simple flat scripts, then function-based root models,
 eventually OO models, with clear source-loading/parameter/IR/backend ownership.
-Review and qualify each concrete step:
+The initial parameter foundation is accepted on dev.
 
-| Step | Scope |
-| --- | --- |
-| S31 (planned) | Approved `num()` rename; function-root binding subject to separate contract review |
-| S32 (planned) | OO model definitions and component parameter scope; shared/local dependencies |
-
-S29 and S30 are accepted on dev (not promoted to main). S30 final candidate run 46729393522 and permanent dev run 46730930607 passed. The maintainer approved `num()` as the sole public numeric snapshot function, replacing `pv()` without an alias. See [change 0054](changes/0054-num.md). Apply in the next snapshot, not historical steps. The S31 function-root contract proposal is in draft PR #153 and remains subject to review.
+S29–S32 are accepted on dev (not promoted to main). S31 #155 final
+qualification 46736969511 and permanent dev 46737484322 passed; S32
+#159 final qualification 46737992077 and permanent dev qualification
+46738512867 passed (637 tests), squash merged ac8a906f. [Change 0053](changes/0053-function-root-parameters.md)
+selects explicit local function roots; [0054](changes/0054-num.md) uses
+`num()` without an alias. [Change 0055](changes/0055-oo-parameter-scopes.md)
+qualifies explicit local @component roots, ordinary constructors/inherited
+class fields, shared parent inputs, explicit named independent child
+parameters and linked occurrences. Remaining review items: automatic
+child publication/include= and wildcard/alias mapping, body-only class
+roots and automatic parameter binding for imported/implicit roots.
 Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
@@ -38,7 +43,19 @@ selection of exact regions and face-attached cuts. Preserve existing
 production Forge profile selection functionality; do not blindly copy
 the exact_regions boolean into the new public API. Qualify against
 real MFT geometry, native history, hole locations/count and volume.
-No new step number until pattern review is scheduled.
+Native probe #156, run 46734914026 (artifact 15533533957), verified 63
+holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
+9→11 columns produced 77 profiles and preserved 63 existing IDs. Native
+`all` cut grew 63→77; explicit all-except-two cut stayed at 61. Do not
+promise dynamic exclusion; explicit selected curve IDs are static.
+Follow-up run 46738101243 (artifact 15536428610) verified save/reopen;
+reducing 11x7→7x7 preserved 49 surviving IDs, and native all cut reduced
+to 49 holes. Explicit curve selection returned native recompute errors
+when a selected curve was removed. Surface errors, never silently reselect.
+Typed length/length division to a dimensionless count is not yet supported
+in Forge; native derived-count feasibility is investigated separately.
+Draft change 0056 in #161 proposes the pattern/selection contract. No new
+step number until pattern review is scheduled.
 
 ### Carried modeling limitations
 
@@ -55,6 +72,10 @@ No new step number until pattern review is scheduled.
 - Component/Occurrence poses remain rigid; no component mirror API or
   synthetic reflection. Shape-level mirroring and naming/copy are accepted
   in S20/S21. Revisit sketch copying with a concrete use case.
+- S30: symbolic anchors, origin-dependent rotation after symbolic move,
+  general parametric planar Booleans and standalone parameterized face
+  sketches remain deferred. CADMath sqrt/round/floor currently require
+  unitless inputs. Keep unit cancellation as a separate review with patterns.
 
 ### Deferred grounding and rigid-group unlocking
 
@@ -99,4 +120,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S30 are accepted on dev. Permanent S30 qualification 46730930607 passed. Stable source promotion remains separate.
+CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Permanent S32 qualification/publication 46738512867 passed. Stable source promotion remains separate.
