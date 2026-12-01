@@ -545,11 +545,12 @@ class SiteGenerator:
 
 
 def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
+    data = _modeling_presentation(data)
     categories: dict[str, list[dict[str, Any]]] = {}
     titles = {}
     for op in data["operations"]:
         operation_anchor(op["id"])
-        parts = op["id"].split(".")[:-1]
+        parts = op.get("presentation_id", op["id"]).split(".")[:-1]
         for depth, category in enumerate(op["categories"], start=1):
             key = "/".join(parts[:depth])
             if key != category["id"]:
@@ -597,12 +598,41 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
                 ),
             ]
         )
+        if key == "primitives2d" and any(
+            op["id"] == "primitives2d.move" for op in data["operations"]
+        ):
+            body += "\n<span id=\"primitives2d-move\"></span>\n\n[2D transformations](../transformations/#primitives2d-move)\n"
         _page(folder / "api" / key / "_index.md", titles[key], body)
     _page(
         folder / "cheatsheet/index.md",
         "Cheatsheet",
         render_cheatsheet(data, "../api/"),
     )
+
+
+def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
+    """Group historical planar moves with solid transformations in Pages."""
+    operations = data["operations"]
+    planar = next((op for op in operations if op["id"] == "primitives2d.move"), None)
+    if planar is None:
+        return data
+    planar = {
+        **planar,
+        "name": "move (2D)",
+        "presentation_id": "transformations.move2d",
+        "categories": [{"id": "transformations", "title": "Transformations"}],
+    }
+    grouped = []
+    for op in operations:
+        if op["id"] == "primitives2d.move":
+            continue
+        if op["id"] == "transformations.move":
+            grouped.extend([{**op, "name": "move (3D)"}, planar])
+        else:
+            grouped.append(op)
+    if planar not in grouped:
+        grouped.append(planar)
+    return {**data, "operations": grouped}
 
 
 def _page(path: Path, title: str, body: str) -> None:
