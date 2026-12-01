@@ -63,3 +63,6 @@ labels and rounding, instead of duplicating the fluent builder.
 Production mixed-profile lowering emits individual lines; DEV batches
 straight runs. Open chains, center/tangent arcs, explicit constraints
 and old fluent signature compatibility are deferred, not claimed.
+
+See [contour naming and inspection](../design/contour-naming.md) for the
+proposed shared naming contract; earlier id= examples are pending review.

@@ -90,3 +90,6 @@ radii. Test convex/concave corners, adjacent rounding, impossible
 radii, profile identity/closure, exact arcs and extrusion, including
 save/reopen and command counts. Native feasibility still needs runtime
 qualification. No implementation authorized by this example alone.
+
+See [contour naming and inspection](../design/contour-naming.md) for the
+proposed shared semantic naming contract before S26 implementation.
