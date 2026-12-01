@@ -46,3 +46,30 @@ a proposed public naming contract, not yet approved.
   S26 establishes straight names and inspection, S27 generated fillet
   names, S28 mixed arc names. No general parameter/property query.
 
+
+## Alternative: descriptive names from authored operations
+
+Maintainer proposed `Start(0, 0) -> start_0_0` and
+`Right(60) -> right_60` on 2026-12-01. Prefer investigating this
+readable alternative to opaque ordinal defaults before implementing.
+Generate from authored operation and arguments at frontend normalization,
+before converting direction helpers into generic line segments.
+Keep the resulting semantic label in neutral IR. Never regenerate it
+from transformed coordinates or native geometry.
+
+Proposed examples: start_0_0, right_60, up_20, left_40,
+arc_by_5_10_0_20, close. A second occurrence of the same default
+name receives a deterministic suffix (_2, _3, ...). Reserve explicit
+names before assigning automatic ones. Normalize numeric spelling
+consistently (e.g. 60 and 60.0); review negative/fractional values
+and future symbolic expressions. A line's radius does not have to
+be part of its name; retain corner/fillet identity separately.
+The original sharp-vertex labels and Polygon2D default naming
+must be specified consistently with this choice. Generated labels
+are discoverable via the proposed name inspection methods.
+
+Unlike ordinal names, descriptive defaults survive insertion of
+unrelated operations, but changing an authored numeric argument
+can change the name; repeated operations can also change suffixes.
+Use explicit name= for durable downstream references. This is a
+candidate naming policy, not implementation authorization.
