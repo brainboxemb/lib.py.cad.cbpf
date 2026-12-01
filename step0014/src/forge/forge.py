@@ -18,7 +18,6 @@ from forge.ir.model import ModelIR
 from forge.run_log import RunLog
 from forge.shared.diagnostics import ForgeError
 
-
 logging.getLogger("forge").addHandler(logging.NullHandler())
 
 
@@ -59,9 +58,7 @@ class Forge:
         """Return the current or most recently closed logging directory."""
         return self._session_directory
 
-    def configure_logging(
-        self, directory: Path | str, *, level: str = "INFO"
-    ) -> None:
+    def configure_logging(self, directory: Path | str, *, level: str = "INFO") -> None:
         """Enable logging to a new timestamped session under a base directory."""
         if self._active:
             raise ForgeError(
@@ -190,7 +187,9 @@ class Forge:
             try:
                 Path(path).write_bytes(png)
             except OSError as error:
-                raise ForgeError("OUTPUT_WRITE_ERROR", str(error), "screenshot") from error
+                raise ForgeError(
+                    "OUTPUT_WRITE_ERROR", str(error), "screenshot"
+                ) from error
 
     def _load_model(self, path: Path) -> ModelIR:
         try:
@@ -314,7 +313,8 @@ class Forge:
             )
         if self._failed:
             raise ForgeError(
-                "BACKEND_SESSION_FAILED", "Close and reopen the failed session.",
+                "BACKEND_SESSION_FAILED",
+                "Close and reopen the failed session.",
                 "backend_execution",
             )
         return self._backend

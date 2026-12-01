@@ -72,6 +72,4 @@ class RunLog:
 
 class _FileHandler(logging.FileHandler):
     def handleError(self, record: logging.LogRecord) -> None:
-        raise ForgeError(
-            "LOG_WRITE_FAILED", "Cannot write Forge log.", "logging"
-        )
+        raise ForgeError("LOG_WRITE_FAILED", "Cannot write Forge log.", "logging")

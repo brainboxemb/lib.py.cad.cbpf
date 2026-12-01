@@ -42,7 +42,13 @@ def test_layer_dependencies() -> None:
             "forge.ir.model",
             "forge.shared.diagnostics",
         },
-        "run_log.py": {"json", "logging", "datetime", "pathlib", "forge.shared.diagnostics"},
+        "run_log.py": {
+            "json",
+            "logging",
+            "datetime",
+            "pathlib",
+            "forge.shared.diagnostics",
+        },
         "shared/__init__.py": set(),
         "shared/diagnostics.py": {"pathlib"},
         "frontend/__init__.py": {
@@ -197,7 +203,13 @@ def test_layer_dependencies() -> None:
             "forge.ir.cylinder",
             "forge.ir.sphere",
         },
-        "backend/__init__.py": {"abc", "dataclasses", "logging", "pathlib", "forge.ir.model"},
+        "backend/__init__.py": {
+            "abc",
+            "dataclasses",
+            "logging",
+            "pathlib",
+            "forge.ir.model",
+        },
         "backend/solidcraft/__init__.py": {
             "forge.backend.solidcraft.backend",
             "forge.backend.solidcraft.connector",
