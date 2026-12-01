@@ -3,8 +3,8 @@
 import math
 from dataclasses import dataclass
 
-from forge.diagnostics import ForgeError
-from forge.geometry.direction import Direction
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.direction import Direction
 from forge.ir.sketch import ProfileIR, SketchIR
 
 

@@ -12,7 +12,7 @@ from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTr
 from forge.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
 )
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 from forge.ir.sketch import SketchIR
 
 

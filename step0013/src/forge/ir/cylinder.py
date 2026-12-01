@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-from forge.diagnostics import ForgeError
-from forge.geometry import Axis, Vector
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Axis, Vector
 from forge.ir.dimensions import positive_dimension
 
 

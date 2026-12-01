@@ -8,11 +8,11 @@ from dataclasses import replace
 from types import TracebackType
 from typing import Self
 
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 from forge.frontend.authoring import register
 from forge.frontend.shapes.shape import Shape
-from forge.geometry.direction import Direction
-from forge.geometry.plane import Plane
+from forge.shared.geometry.direction import Direction
+from forge.shared.geometry.plane import Plane
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import (

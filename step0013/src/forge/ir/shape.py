@@ -6,9 +6,9 @@ import math
 from dataclasses import dataclass, replace
 from typing import Literal
 
-from forge.diagnostics import ForgeError
-from forge.geometry import Anchor, Axis, Vector
-from forge.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Anchor, Axis, Vector
+from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.extrude import ExtrudeIR

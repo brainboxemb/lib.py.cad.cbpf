@@ -14,7 +14,7 @@ from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 from forge.ir.model import ModelIR
 from forge.ir.sketch import ProfileIR, SketchIR
 

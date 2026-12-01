@@ -8,7 +8,7 @@ from queue import Empty, Queue
 from threading import Thread
 from typing import IO
 
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 
 
 class Connector(ABC):

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 from forge.frontend.authoring import register
-from forge.geometry import Anchor
+from forge.shared.geometry import Anchor
 from forge.ir.shape import AlignmentIR, AttachmentIR, BooleanIR, Reference, ShapeIR
 
 __all__ = ["Shape"]

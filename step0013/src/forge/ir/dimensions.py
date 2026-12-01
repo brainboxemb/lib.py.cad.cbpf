@@ -2,7 +2,7 @@
 
 import math
 
-from forge.diagnostics import invalid_dimension
+from forge.shared.diagnostics import invalid_dimension
 
 
 def positive_dimension(value: float, name: str) -> float:

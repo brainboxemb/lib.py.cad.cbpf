@@ -1,8 +1,8 @@
 """Backend-independent Python CAD interface."""
 
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 from forge.frontend import Box, Circle2D, Cylinder, Rectangle2D, Sketch, Sphere
-from forge.geometry import Anchor, Axis, Direction, Plane, Vector
+from forge.shared.geometry import Anchor, Axis, Direction, Plane, Vector
 from forge.ir.shape import Reference
 
 __all__ = [

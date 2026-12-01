@@ -12,6 +12,9 @@ S12 candidate run 46603042365 passed.
 - Empty and multiple native result identities are represented without guessing.
 - A downstream operation still requires one live body per operand.
 - No components or copy semantics introduced.
+- Shared geometry values, frame math and diagnostics now live in
+  `forge/shared/`; top-level public exports remain unchanged. Internal
+  module paths change; shared modules never import other layers.
 
 ## Carried limitations
 

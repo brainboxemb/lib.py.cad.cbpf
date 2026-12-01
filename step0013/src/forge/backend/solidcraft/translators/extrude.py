@@ -4,9 +4,9 @@ import math
 from dataclasses import dataclass, replace
 
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
-from forge.diagnostics import ForgeError
-from forge.geometry.direction import Direction
-from forge.geometry.plane import Plane
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.direction import Direction
+from forge.shared.geometry.plane import Plane
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.sketch import (
     Boolean2DIR,

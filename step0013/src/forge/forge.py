@@ -7,7 +7,7 @@ from pathlib import Path
 from types import TracebackType
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 from forge.frontend.authoring import collect_roots
 from forge.frontend.shapes.shape import Shape
 from forge.frontend.sketch import Shape2D, Sketch

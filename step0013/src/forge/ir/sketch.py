@@ -5,8 +5,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from forge.diagnostics import ForgeError
-from forge.geometry.plane import Plane
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.plane import Plane
 from forge.ir.dimensions import positive_dimension
 
 
