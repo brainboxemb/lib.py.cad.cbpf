@@ -385,11 +385,6 @@ slices, qualify each snapshot, keep native feasibility limitations explicit.&lt;
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;S33&lt;/td&gt;
-					&lt;td&gt;Sketch patterns&lt;/td&gt;
-					&lt;td&gt;Rectangular, Circular, Mirror; symbolic counts/spacing/angles, derived count; individual suppression where native-qualified&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
 					&lt;td&gt;S34&lt;/td&gt;
 					&lt;td&gt;Profile selection&lt;/td&gt;
 					&lt;td&gt;Exact region selection and explicit subsets/exclusions, including nested contours and holes&lt;/td&gt;
@@ -411,36 +406,23 @@ slices, qualify each snapshot, keep native feasibility limitations explicit.&lt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;h3 data-hextra-search-id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;Sketch patterns and extrusion profile selection (#103)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-patterns-and-extrusion-profile-selection-103&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#sketch-patterns-and-extrusion-profile-selection-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Review after parameter foundation, together with native sketch patterns. MFT acceptance:
-one seed circle, associative rectangular grid (e.g. 9 x 7 at 76 mm),
-extrude/cut all hole profiles except selected grid positions, or select
-only a subset. Keep &lt;code&gt;profiles=&lt;/code&gt; terminology consistent with SolidCraft.
-Candidate API (not final): &lt;code&gt;sketch.extrude(-15, profiles=pattern.exclude([(0, 0), (8, 6)]))&lt;/code&gt;
-and &lt;code&gt;pattern.select([...])&lt;/code&gt;. Indices are pattern-local, zero-based, not
-physical pick coordinates. Do not duplicate pitch calculations or
-individually author the circles. Investigate native pattern instance
-identity, curve-to-profile binding, survival on pitch/count edits,
-selection of exact regions and face-attached cuts. Preserve existing
-production Forge profile selection functionality; do not blindly copy
-the exact_regions boolean into the new public API. Qualify against
-real MFT geometry, native history, hole locations/count and volume.
-Native probe #156, run 46734914026 (artifact 15533533957), verified 63
-holes at 76 mm; pitch change to 70 mm preserved all curve IDs. Expansion
-9→11 columns produced 77 profiles and preserved 63 existing IDs. Native
-&lt;code&gt;all&lt;/code&gt; cut grew 63→77; explicit all-except-two cut stayed at 61. Do not
-promise dynamic exclusion; explicit selected curve IDs are static.
-Follow-up run 46738101243 (artifact 15536428610) verified save/reopen;
-reducing 11x7→7x7 preserved 49 surviving IDs, and native all cut reduced
-to 49 holes. Explicit curve selection returned native recompute errors
-when a selected curve was removed. Surface errors, never silently reselect.
-Typed length/length division to a dimensionless count is not yet supported
-in Forge; native derived-count feasibility is investigated separately.
-Change 0056 in #161 records the S33/S34 direction. Native derived count
-probe 46738946687 passed (132 tests, including mixed cm/mm cancellation).
-True instance suppression remains a required native investigation, not a
-static profile-list workaround. S35–S37 contracts will be refined against
-native evidence before their final acceptance.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;extrusion-profile-selection-and-shape-patterns-103&#34;&gt;Extrusion profile selection and shape patterns (#103)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;extrusion-profile-selection-and-shape-patterns-103&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#extrusion-profile-selection-and-shape-patterns-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;S33 is accepted on dev at 9dfb710c, final run 46744823288 passed 656 tests.
+Rectangular/circular/mirror and mixed-unit derived count are native.
+Generated rectangular single-circle suppression uses native construction;
+retains flags for surviving instances on edit/reopen, can be re-enabled.
+Seed suppression, deleted/recreated suppressed instances, circular
+suppression and chaining suppressed grids are explicit limitations.&lt;/p&gt;
+&lt;p&gt;S34 change &lt;a href=&#34;changes/0057-profile-selection.md&#34;&gt;0057&lt;/a&gt;, candidate #165:
+exact local XY material regions and fixed initial rectangular grid
+select/exclude; native feasibility #164 run 46743892053 passed. Explicit
+curve lists remain fixed after count expansion and can error on deleted
+curves; do not treat as dynamic suppression. Preserve native diagnostics.&lt;/p&gt;
+&lt;p&gt;S35 change &lt;a href=&#34;changes/0058-shape-patterns.md&#34;&gt;0058&lt;/a&gt;: native rectangular,
+circular, open path body patterns and through-cut feature pattern feasibility
+all passed in #164. Next implement typed neutral intent, observed source
+bindings, explicit multi-body result contract and qualification. Do not
+emulate suppression or path copies in Python. S36–S37 follow in order.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;carried-modeling-limitations&#34;&gt;Carried modeling limitations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;carried-modeling-limitations&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#carried-modeling-limitations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;#122: cross-group copy/placement dependencies. No synthetic source rebuild.&lt;/li&gt;
@@ -459,7 +441,7 @@ in S20/S21. Revisit sketch copying with a concrete use case.&lt;/li&gt;
 &lt;li&gt;S30: symbolic anchors, origin-dependent rotation after symbolic move,
 general parametric planar Booleans and standalone parameterized face
 sketches remain deferred. CADMath sqrt/round/floor currently require
-unitless inputs. Keep unit cancellation as a separate review with patterns.&lt;/li&gt;
+unitless inputs. Like-dimension length/length unit cancellation is now qualified in S33.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;Deferred grounding and rigid-group unlocking&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-grounding-and-rigid-group-unlocking&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-grounding-and-rigid-group-unlocking&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer decision 2026-12-01: no standalone locking implementation now.
@@ -493,7 +475,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;CI maintenance -&amp;gt; parameter foundation (#145) -&amp;gt; sketch patterns/profile selection (#103) -&amp;gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S32 are accepted on dev. Permanent S32 qualification/publication 46738512867 passed. Stable source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;CI maintenance -&amp;gt; parameter foundation (#145) -&amp;gt; sketch patterns/profile selection (#103) -&amp;gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S33 are accepted on dev. S33 permanent qualification/publication is tracked in GitHub. Stable source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
