@@ -45,6 +45,11 @@ parameters:
     default: Anchor.CENTER
     default_kind: symbol
     description: Bounds datum after applying the axis direction.
+  - name: name
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Optional authored body name.
 returns: Shape
 return_description: A new solid shape without backend execution.
 examples:

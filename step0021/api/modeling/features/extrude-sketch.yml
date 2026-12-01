@@ -31,6 +31,11 @@ parameters:
     kind: keyword-only
     default: null
     description: Explicit direction for positive scalar magnitude; BOTH is total thickness.
+  - name: name
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Optional authored body name.
 returns: Shape
 return_description: A new solid preserving the original planar source and extent.
 examples:

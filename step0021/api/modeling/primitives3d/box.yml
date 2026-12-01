@@ -36,6 +36,11 @@ parameters:
     default: Anchor.CENTER
     default_kind: symbol
     description: Bounds datum placed at the local origin.
+  - name: name
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Optional authored body name.
 returns: Shape
 return_description: A new solid shape; no backend is executed during construction.
 examples:

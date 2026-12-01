@@ -90,6 +90,7 @@ def test_native_copy_retains_one_source_history_and_independent_geometry():
         json.dumps(
             {
                 "result": "passed",
+                "execution_id": result.execution_id,
                 "observed": [asdict(body) for body in bodies],
                 "source_realizations": 1,
                 "native_copy_count": 1,

@@ -12,6 +12,7 @@ constructors:
   - forge.Cylinder
   - forge.Sphere
 auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction]
+properties: [forge.frontend.primitives3d.shape.Shape.name]
 operations:
   primitives3d.box:
     symbols: [forge.Box.__init__]
@@ -195,3 +196,15 @@ operations:
     evidence_case: nested_components
     native: not verified
     stub: not verified
+  body.copy:
+    symbols: [forge.frontend.primitives3d.shape.Shape.copy]
+    evidence: forge.ir.BodyCopyIR
+    evidence_case: body_copy
+  body.rename:
+    symbols: [forge.frontend.primitives3d.shape.Shape.rename]
+    evidence: forge.ir.BodyRenameIR
+    evidence_case: body_copy
+  body.name:
+    symbols: [forge.frontend.primitives3d.shape.Shape.name]
+    evidence: forge.ir.ShapeIR
+    evidence_case: body_copy
