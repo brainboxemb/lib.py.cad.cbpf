@@ -6,7 +6,6 @@ import pytest
 
 from forge_dev_tools.runtime import prepare
 
-
 IMAGE = "ghcr.io/brainboxemb/cad-solidcraft:v0.3.8"
 
 
