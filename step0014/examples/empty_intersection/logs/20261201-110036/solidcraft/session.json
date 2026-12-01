@@ -75,7 +75,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 6.50834,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 8.628312000000001,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -93,14 +93,14 @@
           "command": "solid.box",
           "params": {
             "length": 10.0,
-            "width": 60.0,
+            "width": 10.0,
             "height": 20.0,
             "corner": [
+              95.0,
               -5.0,
-              -30.0,
               -10.0
             ],
-            "operation": "cut",
+            "operation": "intersect",
             "targets": [
               "Box"
             ]
@@ -116,65 +116,11 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box (1)\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [\n    \"Box (1)\"\n  ],\n  \"feature\": 2,\n  \"ms\": 8.187909,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "the intersection is empty: nothing of `Box` would remain; check that the profile overlaps the body",
             "type": "text"
           }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 4,
-      "method": "tools/call",
-      "params": {
-        "name": "measure",
-        "arguments": {
-          "summary": true
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 4,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          30.0,\n          20.0,\n          5.0\n        ],\n        \"min\": [\n          5.0,\n          -20.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 10000.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -5.0,\n          20.0,\n          5.0\n        ],\n        \"min\": [\n          -30.0,\n          -20.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (1)\",\n      \"volume_mm3\": 10000.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 20000.0\n  }\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 5,
-      "method": "tools/call",
-      "params": {
-        "name": "save",
-        "arguments": {
-          "path": "/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0014/examples/split_cut/model.sc",
-          "overwrite": true
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 5,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"bytes\": 8163,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0014/examples/split_cut/model.sc\"\n}",
-            "type": "text"
-          }
-        ]
+        ],
+        "isError": true
       }
     }
   }
