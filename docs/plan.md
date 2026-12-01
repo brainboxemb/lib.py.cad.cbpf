@@ -14,21 +14,19 @@ Review and qualify each concrete step:
 
 | Step | Scope |
 | --- | --- |
-| S29 | Flat-script automatic parameters, named dependencies, scalar IR, units, arithmetic/helpers, primitive native edit proof |
 | S30 | Symbolic sketches, paths, extrusion, transforms, cadmath and qualified additional units |
 | S31 (planned) | Function-based root models; signature binding and normal helper functions |
 | S32 (planned) | OO model definitions and component parameter scope; shared/local dependencies |
 
-Later step contracts need separate review. Review bound-relative selectors
+S29 has been accepted on dev (not promoted to main). S30 candidate #151
+retains symbolic planar dimensions, contour points and extrusion extents.
+Native plate parameter edits are proven; the corner-radius edit currently
+moves unconstrained contour points, so investigate sharp-corner constraints
+without weakening geometry assertions. Continue with transforms, CADMath
+and additional units after this proof. Later step contracts need separate review. Review bound-relative selectors
 and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.
-
-### CI maintenance (#146, #143)
-
-Prepare each unique runtime once per qualification job; keep per-step
-runtime evidence. Audit integration discovery separately. Restore normal
-newest-step selection for next modeling step.
 
 ### Sketch patterns and extrusion profile selection (#103)
 
