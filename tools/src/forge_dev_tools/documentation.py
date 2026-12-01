@@ -61,6 +61,14 @@ def generate(step: Path, output: Path) -> None:
             "backend_execution": "not present",
             "members": [],
         }
+        if obj.is_function:
+            entry["members"].append(
+                {
+                    "name": obj.name,
+                    "signature": _signature(obj),
+                    "description": obj.docstring.value,
+                }
+            )
         for member_name, member in obj.members.items():
             if member_name.startswith("_") and member_name not in {
                 "__init__",
