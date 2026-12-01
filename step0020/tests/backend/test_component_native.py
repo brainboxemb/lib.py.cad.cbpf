@@ -519,7 +519,7 @@ def test_native_nested_components():
 def test_native_mirror_components():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
     runtime = json.loads((evidence / "runtime.json").read_text())
-    output = evidence / "examples/nested_components"
+    output = evidence / "examples/mirror_components"
     output.mkdir(parents=True, exist_ok=True)
     command = (
         "docker",
@@ -539,7 +539,7 @@ def test_native_mirror_components():
     )
     forge = Forge()
     forge.configure_logging(output / "logs")
-    ir = forge.load_model(STEP / "examples/nested_components/model.py")
+    ir = forge.load_model(STEP / "examples/mirror_components/model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
