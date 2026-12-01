@@ -24,7 +24,7 @@ S12 candidate run 46603042365 passed.
 
 | ID | Limitation | Trigger |
 | --- | --- | --- |
-| S6-L01 | Native split/empty outcome and downstream behavior require live qualification | #44 before independent objects and Components |
+| S6-L01 | Native empty intersection rejected by SolidCraft; downstream multi-body/empty operations unsupported | #44 before broader Boolean support |
 | S6-L03 | Primitive placement resolved before native history | Feature reference proof |
 | S7-L01 | No general rotate or AxisLine | Transform/pattern use case |
 | S8-L01 | Composite bounds anchors deferred | Result bounds/topology |
@@ -46,3 +46,13 @@ This step adds implicit script-root collection to the experiment; no
 claim of production loader compatibility. Existing explicit selection
 and Shape operations remain supported. Component/Occurrence.copy()
 remains deferred. All S12 extrusion and earlier deferred gaps remain.
+
+## Native cardinality evidence
+
+Run 46615310221: independent disjoint and overlapping bodies survived
+save/reopen; split cut produced two closed 10000 mm³ bodies with the
+expected bounds and survived save/reopen. Empty intersection was explicitly
+rejected by SolidCraft (`the intersection is empty`), not represented as a
+successful zero-body result. Preserve the observed rejection and trace as
+an expected native limitation; any other error still fails qualification.
+Issue #44 stays open. No geometry emulation or implicit deletion.

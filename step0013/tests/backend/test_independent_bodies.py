@@ -120,10 +120,14 @@ def test_native_boolean_cardinality(case) -> None:
             forge.save(output / "model.sc")
     except ForgeError as error:
         (output / "verification.json").write_text(
-            json.dumps(
-                {"result": "not_qualified", "diagnostic": str(error)}, indent=2
-            )
+            json.dumps({"result": "not_qualified", "diagnostic": str(error)}, indent=2)
         )
+        if (
+            case == "empty_intersection"
+            and error.code == "BACKEND_COMMAND_FAILED"
+            and "the intersection is empty" in str(error)
+        ):
+            pytest.xfail("SolidCraft explicitly rejects empty intersection (#44)")
         raise
     finally:
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
