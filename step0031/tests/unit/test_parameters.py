@@ -2,6 +2,8 @@ import ast
 
 import pytest
 
+import forge
+
 from forge.frontend.parameters import (
     Expression,
     Parameter,
@@ -107,7 +109,5 @@ def test_num_returns_plain_numbers_without_mutating_expression():
 
 
 def test_no_legacy_numeric_snapshot_alias():
-    import forge
-
     assert not hasattr(forge, "pv")
     assert "pv" not in forge.__all__
