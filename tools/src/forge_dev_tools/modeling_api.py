@@ -156,6 +156,7 @@ def validate_bindings(
         raise ValueError("Unbound public modeling export")
     expected.update(f"{name}.__init__" for name in constructors)
     expected.update(decorators)
+    expected.update(config.get("properties", []))
     for name in constructors:
         constructor = package[name.removeprefix("forge.")]
         if name in owners:
@@ -199,6 +200,16 @@ def validate_bindings(
             raise ValueError(f"Method name mismatch: {op['id']}")
         for symbol in symbols:
             member = package[symbol.removeprefix("forge.")]
+            if op["form"] == "property":
+                if (
+                    symbol != f"{owner_path}.{op['name']}"
+                    or not member.is_attribute
+                    or "property" not in member.labels
+                    or op["parameters"]
+                    or str(member.annotation) != op["returns"]
+                ):
+                    raise ValueError(f"Property contract mismatch: {symbol}")
+                continue
             params = [p for p in member.parameters if p.name != "self"]
             declared = op["parameters"]
             if op["form"] == "binary":
@@ -355,6 +366,8 @@ def _default_matches(actual: str, spec: dict[str, Any]) -> bool:
 
 
 def _syntax(op: dict[str, Any]) -> str:
+    if op["form"] == "property":
+        return f"{op.get('receiver', 'shape')}.{op['name']}"
     names = [p["name"] for p in op["parameters"]]
     if op["form"] == "binary":
         return "\n".join(
