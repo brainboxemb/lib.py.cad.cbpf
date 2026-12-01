@@ -5,25 +5,26 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0023 — Unified rotation call forms (#129)
+### Step0025 — Sketch support planes and explicit through cut (#121)
 
-Approved [change 0047](changes/0047-unified-rotation.md): same Axis/angle
-and keyword-only XYZ rotation for Shape, Component and Occurrence.
-Preserve distinct body and placement semantics. Candidate PR #130;
-qualification pending. S21-L01 (#122) is open: reject copy dependencies
-across separate execution groups or with unsupported inherited offsets
-rather than rebuild source geometry. Production transform() compatibility
-remains a separate review.
+Approved [change 0049](changes/0049-sketch-support-through-cut.md).
+S23 and S24 qualified and merged to dev. Candidate S25 PR #134
+extends Sketch(plane=...) with construction datum and actual Face,
+preserving explicit Boolean operations. Through-all requires
+`plate - sketch.extrude(through_all=True)` on its exact native source.
+No height/property query until parameter design. Child-first
+on/attach/align unchanged; no implicit union. S21-L01 (#122) remains
+open: reject unsupported copy dependencies rather than rebuilding.
 
 ### Subsequent conceptual reviews
 
-| Step | Scope |
-| --- | --- |
-| 0023 | Unified rotation call forms (#129) |
-| 0024 | Shape face reference — approved (#121) |
-| 0025 | Sketch support planes and native through cut (#121) |
-
-Review [S23 rotation](changes/0047-unified-rotation.md) and [topology/attached sketch preparation](design/topology-and-attached-sketch.md) while S23 qualifies. S23 is approved. S24 and S25 approved for implementation: [face selection](changes/0048-shape-face-selection.md) and [explicit extrusion Boolean](changes/0049-sketch-support-through-cut.md). Retain child-first attachment; defer height/property queries until parameters. Subsequent numbering is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
+Sketch patterns/profile selection (#103) after S25. See
+[topology/attached sketch design](design/topology-and-attached-sketch.md).
+S24-L01: general topology selection and Component/Occurrence paths
+remain deferred. S25 candidate limitations: independent finite native
+face extrusions, cross-body/shifted dependencies, composite datums and
+general mixed sketch/solid roots. Review when use cases require them.
+The S15 native schema review is recorded in change 0037; retain that evidence for future joint and grounding reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 S18 must distinguish definition-local geometry from occurrence poses and
 prove that copy inherits the source pose. Review mirroring alongside S18,
 but qualify it separately after rigid placement and hierarchy: a reflection
