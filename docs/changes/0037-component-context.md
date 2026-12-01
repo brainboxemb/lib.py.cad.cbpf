@@ -1,6 +1,6 @@
 # Change 0037 — S15 Component context
 
-Status: proposed for explicit maintainer approval, 2026-12-01. Issue #84.
+Status: approved by maintainer, 2026-12-01. Issue #84.
 Base: S14, dev 790d3022; S1–S14 passed all-step regression at 2910ab29.
 No production Forge or frozen snapshot changes.
 
@@ -15,7 +15,7 @@ from forge import Box, Component, Cylinder
 
 with Component("Bracket") as bracket:
     Box(60, 40, 10)
-    Cylinder(diameter=10, height=20).move(x=45)
+    Cylinder(d=10, h=20).move(x=45)
 
 Box(10, 10, 10).move(x=-50)
 ~~~

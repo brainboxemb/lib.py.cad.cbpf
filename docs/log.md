@@ -147,3 +147,7 @@ S1 backend not applicable, publishing job skipped. Evidence artifact
 15478653814 uploaded. #6 and #69 closed; #22 manual focused verification
 and #44 cardinality remain open. No stable CAD source promotion.
 S15 component context review #84 opened (change 0037, proposed).
+
+## 2026-12-01 — Model logging hierarchy
+
+Change 0038 (#86), PR #87 merged to main 1973f709, dev sync #89 merged at db8e7a5a after successful active-step qualification 46635388694. Pages preview and permanent rendering passed; model results no longer mistake nested logs for model owners. No frozen snapshot edits.
