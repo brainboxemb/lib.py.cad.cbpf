@@ -135,3 +135,15 @@ Candidate run 46621600553: 32 static/tool, 184 unit, 26 integration,
 as an error-diagnostic test, not successful geometry. #44 remains open.
 Maintainer approved maintenance before S15; permanent publication and
 full regression remain to be verified. No stable promotion.
+
+## 2026-12-01 — S14 maintenance and regression acceptance
+
+PR #78 and maintenance #80/#81 integrated. Permanent dev 2910ab29
+qualified (46624601560); build request change 0036 PR #82 merged to main
+and #83 to dev 790d3022. Owner comment /build dev all-steps dispatched
+via run 46630055370; read-only regression 46630068173 passed at 2910ab29.
+Actual job log 142581943437 lists S1–S14 all applicable gates passed;
+S1 backend not applicable, publishing job skipped. Evidence artifact
+15478653814 uploaded. #6 and #69 closed; #22 manual focused verification
+and #44 cardinality remain open. No stable CAD source promotion.
+S15 component context review #84 opened (change 0037, proposed).
