@@ -5,19 +5,18 @@ qualification history belongs in log.md; live status belongs in GitHub.
 
 ## Current work
 
-### Step0017 — Linked component copy (#93)
+### Step0018 — Occurrence placement (#96)
 
-S16 integrated in PR #92 at dev e0619ddf; qualification 46638156268 passed every gate. Permanent dev qualification 46638412473 passed; #90 closed. S17 proposal: [change 0040](changes/0040-linked-component-copy.md), approved by maintainer; implement the linked copy contract. No stable CAD promotion yet; temporary branch cleanup remains separate maintenance.
+S17 qualified in run 46641073672 and merged to dev at 0cd58b2a (PR #95). Permanent dev qualification 46641956689; verify before closing #93. S18 design proposal: [change 0041](changes/0041-occurrence-placement.md), pending explicit approval. Stable CAD promotion remains separate.
 
 ### Subsequent conceptual reviews
 
 | Step | Scope |
 | --- | --- |
-| 0017 | Linked component copy — proposed (#93) |
 | 0018 | Occurrence placement — translation and rotation; relative vs absolute |
 | 0019 | Component locking |
 | 0020 | Nested components |
-| 0021 (provisional) | Mirroring — component/occurrence vs geometry reflection |
+| 0021 (provisional) | Shape-level mirroring — native geometry operation |
 
 The ordering after the decorator is provisional. The S15 native schema review is recorded in change 0037; retain that evidence for copy, placement and locking reviews. See [next modeling use cases](design/modeling-next-use-cases.md).
 S18 must distinguish definition-local geometry from occurrence poses and
@@ -25,10 +24,12 @@ prove that copy inherits the source pose. Review mirroring alongside S18,
 but qualify it separately after rigid placement and hierarchy: a reflection
 changes handedness (determinant -1) and is not an ordinary rigid rotation.
 SolidCraft 0.50.0 exposes solid.mirror and sketch.mirror; MitCAD 0.77.0
-exposes mirror feature and sketch.mirror. No native linked occurrence mirror
-contract has been established from those references. Do not promise linked
-mirrored occurrences or silently deep-copy geometry. Review whether a
-mirrored definition/history feature is needed. Constraints, patterns,
+exposes mirror feature and sketch.mirror. Occurrence placement is strictly rigid; neither Component.mirror nor
+Occurrence.mirror is in scope. To create left/right component variants,
+author the reflected geometry inside a separate component definition using
+a native shape mirror feature. Do not emulate mirroring through placement,
+implicit deep copy or a synthetic component reflection layer. Maintainer
+confirmed this limitation on 2026-12-01; no separate component mirror step. Constraints, patterns,
 History folders, composite bounds anchors and topology remain separate reviews.
 
 ### Deferred Boolean result cardinality (#44)
@@ -61,4 +62,4 @@ to exploratory evidence requires separate review.
 
 ## Ordering
 
-S17 copy -> S18 placement, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S16 are qualified and merged to dev; stable CAD source promotion remains separate.
+S18 placement -> S19 locking, with review and qualification at each boundary. Work in coherent slices, not one PR per operator. Promote dev to main only at an explicitly reviewed meaningful boundary. S1–S17 are candidate-qualified and merged to dev; stable CAD source promotion remains separate.

@@ -180,3 +180,15 @@ S16 permanent dev qualification 46638412473 passed. Maintainer approved
 S17 linked copy, explicitly retaining inherited source pose (no deep copy).
 Rotation is part of S18 placement review; mirror is a separate provisional
 S21 proof, with feasibility reviewed during S18. No mirror API approved yet.
+
+## 2026-12-01 — S17 qualification and mirror scope
+
+S17 candidate fbd00497 qualified in run 46641073672 (41 static/tool,
+211 unit, 35 integration, 57 native, 1 docs; 345 total). PR #95 merged
+at dev 0cd58b2a. Permanent dev qualification 46641956689. Connector
+proofs are now part of the actual integration gate in S17; frozen earlier
+snapshots are unchanged. S18 design review #96 proceeds separately.
+Maintainer confirmed that component/occurrence mirror is not required.
+S21 is shape-level native mirroring only. Left/right components can be
+separately authored from original and reflected geometry. No synthetic
+component reflection or extra step is planned.
