@@ -52,10 +52,12 @@ collections:
     - test_parametric_placement_native.py
   basic-3d:
     - test_basic_3d_native.py
+    - test_round_dimensions_native.py
   dimensioned-constants:
     - test_dimensioned_constants_native.py
 dependencies:
   tests/backend/test_dimensioned_constants_native.py: [dimensioned-constants]
+  tests/backend/test_round_dimensions_native.py: [basic-3d]
   tests/backend/test_basic_3d_native.py: [basic-3d]
   tests/backend/test_parametric_placement_native.py: [placement-parity]
   tests/backend/test_modeled_thread_native.py: [threads-heavy]

@@ -3,20 +3,33 @@
   "name": "Cone",
   "form": "constructor",
   "summary": "Create a native cone with a selectable origin.",
-  "description": "A native cone or frustum. Equal base and top diameters are allowed; either may be wider. The anchor selects the oriented Cartesian bounds, not the axial midpoint. The base diameter and height must be positive. Parameter edits that change an apex into a planar face are not yet qualified. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive.",
+  "description": "A native cone or frustum. Equal base and top diameters are allowed; either may be wider. The anchor selects the oriented Cartesian bounds, not the axial midpoint. The base diameter and height must be positive. Parameter edits that change an apex into a planar face are not yet qualified. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive. Supply exactly one of d and r for the base; supply at most one of top_d and top_r for the top. Either top measure may be mixed with either base measure. Omission of both top measures gives an apex. Explicit zero is valid, including top_r=0. Radius-to-diameter conversion retains symbolic dependencies.",
   "usage": [
     {
       "description": "Create a cone.",
       "code": "from forge import Cone\n\nmodel = Cone(d=40, h=30, top_d=20)\n"
+    },
+    {
+      "description": "Specify base diameter and top radius.",
+      "code": "from forge import Cone\n\nmodel = Cone(d=40, top_r=10, h=30)\n"
     }
   ],
   "parameters": [
     {
       "name": "d",
-      "type": "Scalar",
+      "type": "Scalar | None",
       "unit": "mm",
-      "description": "Positive base diameter.",
-      "kind": "keyword-only"
+      "description": "Positive base diameter; alternative to r.",
+      "kind": "keyword-only",
+      "default": null
+    },
+    {
+      "name": "r",
+      "type": "Scalar | None",
+      "unit": "mm",
+      "description": "Positive base radius; alternative to d.",
+      "kind": "keyword-only",
+      "default": null
     },
     {
       "name": "h",
@@ -27,10 +40,18 @@
     },
     {
       "name": "top_d",
-      "type": "Scalar",
+      "type": "Scalar | None",
       "unit": "mm",
-      "default": 0,
-      "description": "Nonnegative top diameter; zero is an apex.",
+      "default": null,
+      "description": "Nonnegative top diameter; alternative to top_r; omitted top defaults to zero.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "top_r",
+      "type": "Scalar | None",
+      "unit": "mm",
+      "default": null,
+      "description": "Nonnegative top radius; alternative to top_d.",
       "kind": "keyword-only"
     },
     {
@@ -63,6 +84,11 @@
     {
       "name": "Cone",
       "file": "examples/cone/model.py",
+      "expected_file": "examples/cone/expected-ir.yml"
+    },
+    {
+      "name": "Mixed diameter and radius frustum",
+      "file": "examples/cone_mixed_radius/model.py",
       "expected_file": "examples/cone/expected-ir.yml"
     }
   ]

@@ -60,7 +60,7 @@ def test_torus_bottom_symbolic_native_center():
     assert command["command"] == "solid.torus"
     assert command["params"]["major"] == 30
     assert command["params"]["minor"] == "minor_mm"
-    assert command["params"]["center"] == [0, 0, "minor_mm"]
+    assert command["params"]["center"] == [0, 0, "(-(-minor_mm))"]
 
 
 def test_frustum_axis_x_center():
