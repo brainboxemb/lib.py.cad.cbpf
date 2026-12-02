@@ -44,8 +44,6 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S47 | Dimensioned constants | #176; non-editable unit-bearing literals, native dependency proof |
-| S48 | Native straight Slot family | #177; all three constructors |
 | S49 | Input parameters, derived expressions and model authoring | #216; [change 0072](changes/0072-parameter-publication.md); one editable CSG size, agent guide and native edit proof |
 | S50 | Native curved Slot family | #177; [change 0073](changes/0073-curved-slots.md) requires separate API approval; both constructors and full Slot Family verification |
 | S51 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
@@ -88,7 +86,7 @@ Permanent dev publication run 46869500248 started after merge.
 
 ### Priority consumer parity correction (#205)
 
-Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S46 are accepted on dev. Consumer may pin step0046 at 697bfd578ddf5025fde10724b57f8a020264b936; independent exp qualification remains consumer-owned. #210 tracks remaining reference gaps. S47–S48 approved 2026-12-02; see changes 0070–0071.
+Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S48 are accepted on dev. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f after permanent dev publication (run 46957916409); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 implementation #218 supersedes automatic named-derived declarations only from S49 onward.
 
 ### Basic modeling priority and risk-based build scope
 
@@ -275,4 +273,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S44 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S48 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.

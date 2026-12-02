@@ -1,6 +1,6 @@
 # Change 0070 — Dimensioned constants (S47 preparation)
 
-Status: maintainer approved 2026-12-02 (#176). Implementation follows S46 acceptance.
+Status: S47 accepted on dev 2026-12-02 (#176, PR #213; permanent run 46956138929).
 
 The exact consumer intent is `PITCH_MM = 100`, then `cadmath.floor(length_mm / PITCH_MM)` and pattern spacing `PITCH_MM`. The uppercase value is a non-editable dimensional constant, not a native user parameter. Existing suffix vocabulary is recognized case-insensitively. Unsuffixed uppercase names retain ordinary Python values.
 
@@ -15,4 +15,4 @@ Represent a dimension-bearing literal with a typed neutral scalar node carrying 
 - Exact flat script: PITCH_MM=100, length_mm=250, count=cadmath.floor(length_mm/PITCH_MM), native count 2; change length to 350/1000 after save/reopen, counts 3/10; literal pitch spacing stays 100.
 - PITCH_CM=10, PITCH_IN, angular constants and existing unitless suffixes: canonical num(), arithmetic, unit conflict, explicit parameter declaration value, correct rendered units. No user parameter named PITCH_MM or artificial proxy declaration.
 - Unsuffixed uppercase integers remain valid in ordinary Python range/sequence operations. No bool conversion; internal underscore names unaffected. Existing automatic parameter/root/OO tests unchanged.
-- Distinguish invalid dimensional arithmetic at model_definition from unsupported native lowering. Include source/IR/unit tests, native parameter table and geometry evidence. Actual mounting rail #175 remains S50 acceptance after straight/curved slots.
+- Distinguish invalid dimensional arithmetic at model_definition from unsupported native lowering. Include source/IR/unit tests, native parameter table and geometry evidence. Actual mounting rail #175 remains S51 acceptance after straight/curved slots.
