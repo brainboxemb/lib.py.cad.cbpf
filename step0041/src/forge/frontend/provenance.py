@@ -20,19 +20,20 @@ def contours(shape: ShapeIR) -> tuple[ContourIR, ...]:
     while True:
         if isinstance(geometry, BooleanIR) and geometry.operation == "cut":
             geometry = geometry.left.geometry
-            continue
-        if not isinstance(
+        elif isinstance(
             geometry,
-        (
-            BodyCopyIR,
-            BodyMirrorIR,
-            BodyMoveIR,
-            BodyRenameIR,
-            BodyRotateIR,
-            EdgeModifierIR,
-        ),
-    ):
-        geometry = geometry.source.geometry
+            (
+                BodyCopyIR,
+                BodyMirrorIR,
+                BodyMoveIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                EdgeModifierIR,
+            ),
+        ):
+            geometry = geometry.source.geometry
+        else:
+            break
     if not isinstance(geometry, ExtrudeIR):
         return ()
     source = geometry.source
