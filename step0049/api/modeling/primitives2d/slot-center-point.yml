@@ -1,0 +1,40 @@
+{
+  "id": "primitives2d.slot-center-point",
+  "name": "SlotCenterPoint2D",
+  "form": "constructor",
+  "summary": "Create a native straight slot profile.",
+  "description": "The first point is the slot midpoint and the second is one semicircle center. Width is the full cap diameter. Fixed endpoints may have arbitrary direction; symbolic endpoints are limited to a shared horizontal or vertical axis. The native sketch preserves the intended length, center and width during edits. Use the existing Shape2D and Sketch workflows.",
+  "usage": [
+    {
+      "description": "Create and extrude a native slot.",
+      "code": "from forge import SlotCenterPoint2D\n\nmodel = SlotCenterPoint2D((0, 0), (10, 0), 8).extrude(5)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "center",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "First point in local sketch coordinates."
+    },
+    {
+      "name": "end",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "Second point in local sketch coordinates."
+    },
+    {
+      "name": "width",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Positive full slot width."
+    }
+  ],
+  "returns": "SlotCenterPoint2D",
+  "return_description": "One closed native profile.",
+  "examples": [
+    {
+      "name": "SlotCenterPoint2D",
+      "file": "examples/center_point_slot/model.py",
+      "expected_file": "examples/center_point_slot/expected-ir.yml"
+    }
+  ]
+}

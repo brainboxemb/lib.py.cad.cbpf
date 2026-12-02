@@ -158,8 +158,16 @@ class SiteGenerator:
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
                 _modeling_pages(folder, data)
+                revision = data.get("source_sha", "")
+                guide_source = self._source.revision(revision) if revision else None
+                has_guide = self._authoring_page(folder, latest, guide_source)
                 lines[2:2] = [
-                    "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
+                    (
+                        "[Model Authoring Guide](model-authoring/) · "
+                        if has_guide
+                        else ""
+                    )
+                    + "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
                     "",
                 ]
         for step in steps:
@@ -273,6 +281,10 @@ class SiteGenerator:
             )
             if data is not None:
                 _modeling_pages(folder / "steps" / step, data)
+                if not candidate and self._authoring_page(
+                    folder / "steps" / step, step, source
+                ):
+                    lines.append("- [Model Authoring Guide](model-authoring/)")
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
@@ -386,6 +398,15 @@ class SiteGenerator:
         _page(folder / "steps" / step / "_index.md", step, "\n".join(lines))
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         return f"{status} | {totals}"
+
+    def _authoring_page(self, folder: Path, step: str, source: str | None) -> bool:
+        """Render only the authoring guide from the matching source snapshot."""
+        path = f"{step}/model-authoring.md"
+        if not source or path not in self._source.files(source):
+            return False
+        text = self._source.read(source, path)
+        _page(folder / "model-authoring/index.md", "Model Authoring Guide", text)
+        return True
 
     def _model_results(
         self,
