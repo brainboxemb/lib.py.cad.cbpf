@@ -44,26 +44,25 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S41 | Named profile and vertex edge selection | #196; approved read-only named reference collections; provenance, Wall Hook/Corner Bracket |
-| S42 | Patterns and mirrors | #173; start/center/end, mixed patterns, chained sketch mirrors; defer feature mirror/groups |
 | S43 | Native Hole family | #197; simple, counterbore, countersink, threaded; current-face regression and native depth |
-| S44 | Basic 2D shapes | #198; rounded rectangle, ellipse, regular polygon; review signatures |
-| S45 | Basic 3D shapes | #198; cone/frustum, torus; preserve DEV placement semantics |
-| S46 | Dimensioned constants | #176; non-editable unit-bearing literals, native dependency proof |
-| S47 | Native straight Slot family | #177; all three constructors |
-| S48 | Native curved Slot family | #177; both constructors and full Slot Family verification |
-| S49 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
-| S50 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S51 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S52 | Text2D | #198; native text, engraving and raised labels; review |
-| S53 | Shell | Native wall thickness and open faces |
-| S54 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S55 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S56 | Loft | Native sections, exact tapered seam guide |
-| S57 | Sweep | Native profile/path and orientation |
-| S58 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S59 | Parametric anchors | Symbolic relative placement and bounding references |
-| S60 | Component parameters | Publication and scoped child-local naming |
+| S44 | Basic 2D shapes and API documentation | #198; approved rounded rectangle, ellipse, regular polygon, named geometry cleanup |
+| S45 | Primitive parametric placement parity and diagnostics | #205; repair backend lowering, preserve existing API and native dependencies, audit related numeric restrictions |
+| S46 | Basic 3D shapes | #198; cone/frustum, torus; preserve DEV placement semantics |
+| S47 | Dimensioned constants | #176; non-editable unit-bearing literals, native dependency proof |
+| S48 | Native straight Slot family | #177; all three constructors |
+| S49 | Native curved Slot family | #177; both constructors and full Slot Family verification |
+| S50 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
+| S51 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S52 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S53 | Text2D | #198; native text, engraving and raised labels; review |
+| S54 | Shell | Native wall thickness and open faces |
+| S55 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S56 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S57 | Loft | Native sections, exact tapered seam guide |
+| S58 | Sweep | Native profile/path and orientation |
+| S59 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S60 | Remaining associative references | Relative attachment, frame and bounding reference gaps not resolved by S45; scope based on audit |
+| S61 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -89,6 +88,10 @@ run 46866581920 (33/33 native host cases, 14 controller tests).
 Maintainer handoff 2026-12-02: finish the Forge-side integration now;
 perform final accepted-pin testing in the plugin project before S40.
 Permanent dev publication run 46869500248 started after merge.
+
+### Priority consumer parity correction (#205)
+
+Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41 and S42 are accepted on dev; S43/S44 candidates remain under qualification.
 
 ### Basic modeling priority and risk-based build scope
 
