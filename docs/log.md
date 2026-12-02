@@ -531,3 +531,10 @@ lint/format findings were corrected. The original #205 catalog source
 and saved-design edits of all three dimensions passed. Final candidate
 must qualify and merge to dev before the maintainer resumes the CAD
 catalog exp lane. No consumer repository modification is authorized here.
+
+S45 final run 46926184257 passed all 1012 tests and lint, format, mypy
+(136 files; 194.4 seconds). PR #209 squash merged dev
+24400e45779f6b80c97305fc0114663a315a0bc2; #205 closed. Exact consumer
+source and three saved-design edits proved; independent catalog exp
+qualification remains separate. #210 tracks associative reference and
+topology limitations. Maintainer approved S46–S48 on 2026-12-02.

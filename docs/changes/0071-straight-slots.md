@@ -1,6 +1,6 @@
 # Change 0071 — Native straight slot family (S48 preparation)
 
-Status: design preparation for maintainer-approved #177. Depends on accepted S47. Preserve the production constructor vocabulary without introducing a generic slot fallback.
+Status: maintainer approved 2026-12-02 (#177). Implementation follows S47 acceptance. Preserve production constructor vocabulary.
 
 ```python
 SlotCenterToCenter2D(p0, p1, width)

@@ -1,6 +1,6 @@
 # Change 0069 — Basic 3D primitives (S46 preparation)
 
-Status: design preparation, not accepted implementation. #198 records the reviewed constructor vocabulary and explicitly approved Torus direction. Reconcile this change with S45 acceptance before implementation.
+Status: maintainer approved 2026-12-02, including the reviewed Cone and Torus contracts. S45 accepted; implementation authorized.
 
 ## Public modeling contracts
 

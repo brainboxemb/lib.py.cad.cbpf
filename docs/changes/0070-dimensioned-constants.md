@@ -1,6 +1,6 @@
 # Change 0070 — Dimensioned constants (S47 preparation)
 
-Status: design preparation for maintainer-approved #176; no implementation or qualification yet. Dependency: accepted S45 and S46.
+Status: maintainer approved 2026-12-02 (#176). Implementation follows S46 acceptance.
 
 The exact consumer intent is `PITCH_MM = 100`, then `cadmath.floor(length_mm / PITCH_MM)` and pattern spacing `PITCH_MM`. The uppercase value is a non-editable dimensional constant, not a native user parameter. Existing suffix vocabulary is recognized case-insensitively. Unsuffixed uppercase names retain ordinary Python values.
 
