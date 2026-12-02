@@ -784,7 +784,11 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Cannot evaluate native entry expression.")
             else:
                 value = coordinate
-            if type(value) not in (int, float) or not math.isfinite(value):
+            if (
+                not isinstance(value, (int, float))
+                or isinstance(value, bool)
+                or not math.isfinite(value)
+            ):
                 raise self._invalid("Invalid evaluated entry coordinate.")
             coordinates.append(float(value))
         point = (coordinates[0], coordinates[1], coordinates[2])
@@ -799,7 +803,7 @@ class SolidCraftBackend(Backend):
                 {
                     "command": "view.pick",
                     "params": {
-                        "rays": entry_rays(point),
+                        "rays": entry_rays(point, topology),
                         "bodies": [body],
                         "clouds": False,
                     },

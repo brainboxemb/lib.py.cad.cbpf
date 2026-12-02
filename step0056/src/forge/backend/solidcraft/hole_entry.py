@@ -9,27 +9,54 @@ from forge.shared.geometry.frame import XYZ
 
 _RAY_OFFSET = 1e-3
 _POINT_TOLERANCE = 1e-6
-_DIRECTIONS: tuple[XYZ, ...] = (
-    (1, 0, 0),
-    (-1, 0, 0),
-    (0, 1, 0),
-    (0, -1, 0),
-    (0, 0, 1),
-    (0, 0, -1),
-)
 
 
-def entry_rays(point: XYZ) -> list[dict[str, object]]:
-    """Probe the exact BRep at an entry from both sides of each world axis."""
+def entry_rays(point: XYZ, topology: dict[str, Any]) -> list[dict[str, object]]:
+    """Aim rays along observed plane normals; exact native hits decide membership."""
+    faces = topology.get("faces")
+    if not isinstance(faces, list):
+        raise _invalid("Missing native receiver faces.")
+    directions: set[XYZ] = set()
+    for face in faces:
+        if not isinstance(face, dict):
+            raise _invalid("Invalid native receiver face.")
+        normal = face.get("plane_normal")
+        if normal is None:
+            continue
+        reference = face.get("point")
+        if (
+            not isinstance(normal, list)
+            or len(normal) != 3
+            or not isinstance(reference, list)
+            or len(reference) != 3
+            or any(
+                type(value) not in (int, float) or not math.isfinite(value)
+                for value in normal + reference
+            )
+            or not math.isclose(math.hypot(*normal), 1, abs_tol=1e-7)
+        ):
+            raise _invalid("Invalid observed native plane.")
+        distance = math.fsum(
+            (value - origin) * axis
+            for value, origin, axis in zip(point, reference, normal, strict=True)
+        )
+        if abs(distance) <= _POINT_TOLERANCE:
+            directions.add((normal[0], normal[1], normal[2]))
+    if not directions:
+        raise ForgeError(
+            "HOLE_ENTRY_NOT_FOUND",
+            "No observed receiver plane at the hole entry.",
+            "backend_execution",
+        )
     return [
         {
             "origin": [
-                value - _RAY_OFFSET * axis
-                for value, axis in zip(point, direction, strict=True)
+                value + _RAY_OFFSET * axis
+                for value, axis in zip(point, normal, strict=True)
             ],
-            "dir": list(direction),
+            "dir": [-axis for axis in normal],
         }
-        for direction in _DIRECTIONS
+        for normal in sorted(directions)
     ]
 
 
@@ -45,7 +72,7 @@ def validate_entry(
         picks.get("frame") != "rays"
         or picks.get("warnings")
         or not isinstance(hits, list)
-        or len(hits) != len(_DIRECTIONS)
+        or len(hits) != len(entry_rays(point, topology))
         or topology.get("body") != body
         or not isinstance(topology.get("faces"), list)
     ):
