@@ -1,0 +1,10 @@
+id: geometry.edges
+symbol: forge.Edges
+group: Geometric values
+value_type: dataclass
+usage:
+  - description: Select vertical edges or all boundaries of the top face.
+    code: |
+      from forge import Box, Edges, Faces
+      model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL)
+      model = Box(80, 50, 15).fillet(2, edges=Edges.from_faces(Faces.TOP))
