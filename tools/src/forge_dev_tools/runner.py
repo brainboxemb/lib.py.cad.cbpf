@@ -7,11 +7,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import xml.etree.ElementTree as ET
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
+from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 
 
@@ -56,6 +59,7 @@ def main() -> None:
 
 def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
     """Run selected snapshots and report success only for complete green evidence."""
+    started = time.monotonic()
     build = root / "build"
     build.mkdir(exist_ok=True)
     manifests = []
@@ -78,6 +82,7 @@ def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
         "strategy_source": selection.strategy_source,
         "result": "passed" if success else "failed",
         "steps": manifests,
+        "duration_seconds": time.monotonic() - started,
     }
     name = (
         "regression-summary.json" if selection.mode == "all-steps" else "summary.json"
@@ -98,11 +103,15 @@ def run_step(
     runtime_cache: Path,
 ) -> dict[str, Any]:
     """Qualify one step without importing another step's installed package."""
+    started = time.monotonic()
     step = root / name
     output = root / "build" / name
     if output.exists():
         shutil.rmtree(output)
     (output / "tests").mkdir(parents=True)
+    models = plan_models(root, step, selection.model_collections, selection.risk_reason)
+    if models.effective and selection.mode != "focused":
+        raise ValueError("Model collection selection is exploratory only")
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
         dev = Path(directory) / "dev"
         clean = Path(directory) / "clean"
@@ -111,6 +120,7 @@ def run_step(
             "FORGE_CLEAN_PYTHON": _python(clean),
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
+            "FORGE_MODEL_PLAN": json.dumps(asdict(models)),
         }
         checks = _checks(
             root, step, output, layers, dev, clean, selection.strategy, runtime_cache
@@ -143,6 +153,9 @@ def run_step(
             "checks": {key: asdict(value) for key, value in results.items()},
             "python": sys.version.split()[0],
             "dependencies": _dependencies(output),
+            "model_collections": asdict(models),
+            "duration_seconds": time.monotonic() - started,
+            "slowest_tests": _slowest_tests(output),
             "artifacts": sorted(
                 str(path.relative_to(output))
                 for path in output.rglob("*")
@@ -309,6 +322,8 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
+                        "-p",
+                        "forge_dev_tools.model_collections",
                         str(step / "tests/backend"),
                         f"--junitxml={tests / 'backend.xml'}",
                     ),
@@ -361,6 +376,27 @@ def _python(path: Path) -> str:
     return str(path / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
 
 
+def _slowest_tests(output: Path) -> list[dict[str, Any]]:
+    """Read measured testcase durations, retaining the slowest twenty."""
+    rows: list[dict[str, Any]] = []
+    for path in sorted((output / "tests").glob("*.xml")):
+        if path.name == "coverage.xml":
+            continue
+        try:
+            tests = ET.parse(path).iter("testcase")
+        except ET.ParseError:
+            continue
+        for test in tests:
+            rows.append(
+                {
+                    "layer": path.stem,
+                    "test": f"{test.get('classname')}::{test.get('name')}",
+                    "duration_seconds": float(test.get("time", "0")),
+                }
+            )
+    return sorted(rows, key=lambda row: row["duration_seconds"], reverse=True)[:20]
+
+
 def _dependencies(output: Path) -> list[str]:
     path = output / "logs/versions.log"
     if not path.is_file():
@@ -376,6 +412,7 @@ def _job_summary(summary: dict[str, Any]) -> None:
     lines = [
         f"## Forge {summary['mode']}: {summary['result']}",
         f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
+        f"Duration: {summary['duration_seconds']:.1f} seconds",
         "",
         "| Step | Static | Unit | Integration | Docs | Backend | Result |",
         "| --- | --- | --- | --- | --- | --- | --- |",

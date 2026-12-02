@@ -19,6 +19,8 @@ class RunSelection:
     strategy_source: str
     mode: str
     scope: str = "all-steps"
+    model_collections: tuple[str, ...] = ()
+    risk_reason: str = ""
 
 
 def select(
@@ -64,6 +66,8 @@ def select(
     selected_strategy = config.get("run_strategy", "continue-on-error")
     _validate_strategy(selected_strategy)
     source = "ci.yml"
+    models: tuple[str, ...] = ()
+    risk_reason = ""
     override = root / "build.yml"
     if all_steps:
         selected_strategy = "continue-on-error"
@@ -71,7 +75,8 @@ def select(
     elif branch not in {"main", "dev"} and override.exists():
         data = yaml.safe_load(override.read_text(encoding="utf-8"))
         required = {"schema", "branch", "steps", "layers"}
-        if not required <= set(data) <= required | {"run_strategy"}:
+        optional = {"run_strategy", "model_collections", "risk_reason"}
+        if not required <= set(data) <= required | optional:
             raise ValueError("Unknown or missing override keys")
         if data["schema"] != 1 or data["branch"] != branch:
             raise ValueError("Override schema or branch mismatch")
@@ -82,6 +87,27 @@ def select(
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
             source = "build.yml"
+        if "model_collections" in data or "risk_reason" in data:
+            requested = data.get("model_collections")
+            reason = data.get("risk_reason")
+            if (
+                not isinstance(requested, list)
+                or not requested
+                or any(
+                    not isinstance(name, str)
+                    or not re.fullmatch(r"[a-z][a-z0-9_-]*", name)
+                    for name in requested
+                )
+                or len(set(requested)) != len(requested)
+                or not isinstance(reason, str)
+                or not reason.strip()
+                or len(data["steps"]) != 1
+                or "backend" not in data["layers"]
+            ):
+                raise ValueError("Invalid model collections or missing risk reason")
+            if focus and not explicit:
+                models = tuple(requested)
+                risk_reason = reason.strip()
         if focus and not explicit:
             steps = {step: data["layers"] for step in data["steps"]}
     elif focus and not explicit:
@@ -118,7 +144,9 @@ def select(
         if mode == "focused"
         else "all-steps"
     )
-    return RunSelection(steps, selected_strategy, source, mode, scope)
+    return RunSelection(
+        steps, selected_strategy, source, mode, scope, models, risk_reason
+    )
 
 
 def _validate(values: list[str], allowed: tuple[str, ...]) -> None:
