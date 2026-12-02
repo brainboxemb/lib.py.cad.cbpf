@@ -199,9 +199,7 @@ def _initialize(
         else positive_scalar_dimension(dimension_value(depth), "depth"),
     )
     if direction is not None and not isinstance(direction, (Axis, Vector)):
-        raise ForgeError(
-            "INVALID_HOLE", "Expected Axis or Vector.", "model_definition"
-        )
+        raise ForgeError("INVALID_HOLE", "Expected Axis or Vector.", "model_definition")
     object.__setattr__(
         hole, "direction", None if direction is None else direction.unit_vector()
     )

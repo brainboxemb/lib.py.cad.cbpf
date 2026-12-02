@@ -1047,7 +1047,9 @@ class CountersinkIR:
         angle = positive_scalar_dimension(self.angle, "countersink_angle")
         if scalar_value(angle) >= 180:
             raise ForgeError(
-                "INVALID_HOLE", "Expected an angle below 180 degrees.", "model_definition"
+                "INVALID_HOLE",
+                "Expected an angle below 180 degrees.",
+                "model_definition",
             )
         object.__setattr__(self, "angle", angle)
 
@@ -1088,7 +1090,9 @@ class HoleThreadIR:
         if self.ease_out is not None:
             if not self.modeled:
                 raise ForgeError(
-                    "INVALID_HOLE", "Ease-out requires modeled thread.", "model_definition"
+                    "INVALID_HOLE",
+                    "Ease-out requires modeled thread.",
+                    "model_definition",
                 )
             if isinstance(self.ease_out, str):
                 if self.ease_out not in ("standard", "short"):

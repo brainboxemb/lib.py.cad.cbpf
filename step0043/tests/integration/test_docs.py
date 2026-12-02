@@ -50,14 +50,19 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.rotate-component",
         "components.rotate-occurrence",
         "features.chamfer",
+        "features.counterbore-hole",
+        "features.countersink-hole",
         "features.extrude",
         "features.extrude-sketch",
         "features.feature",
         "features.fillet",
+        "features.hole",
+        "features.hole-at",
         "features.shape-circular-pattern",
         "features.shape-linear-pattern",
         "features.shape-path-pattern",
         "features.shape-rectangular-pattern",
+        "features.threaded-hole",
         "transformations.align",
         "transformations.at",
         "transformations.attach",
@@ -118,6 +123,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "Anchor",
         "Axis",
         "Direction",
+        "Depth",
         "Faces",
         "Edges",
         "Plane",
@@ -162,6 +168,15 @@ def test_public_api_and_qualified_evidence() -> None:
         if item["id"].startswith("parameters."):
             assert item["support"]["SolidCraft"] == "observed"
             assert item["support"]["Stub"] == "simulated"
+    for item in data["operations"]:
+        if item["id"] in {
+            "features.hole",
+            "features.hole-at",
+            "features.counterbore-hole",
+            "features.countersink-hole",
+            "features.threaded-hole",
+        }:
+            assert item["support"]["SolidCraft"] == "observed"
     assert "BooleanIR" not in reference
     assert "component(cls=None, *, name=None)" in reference
     assert "component.copy(*, name=None)" in reference
