@@ -509,9 +509,9 @@ class SolidCraftBackend(Backend):
             if step.hole_face is not None:
                 if not isinstance(command, HoleCommand) or target is None:
                     raise self._invalid("Expected one attached native hole.")
-                face = self._resolve_face(step.hole_face, target)
+                hole_support = self._resolve_face(step.hole_face, target)
                 sketch_id, point = self._create_hole_point(
-                    face, command, f"HolePoint{index + 1}"
+                    hole_support, command, f"HolePoint{index + 1}"
                 )
                 sketches.append(sketch_id)
                 command = command.bind_point(sketch_id, point)

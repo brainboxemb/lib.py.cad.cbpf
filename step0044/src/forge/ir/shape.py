@@ -1163,7 +1163,9 @@ class HoleIR:
             object.__setattr__(self, "direction", Vector(*self.direction).unit_vector())
         elif self.face is None:
             raise ForgeError(
-                "INVALID_HOLE", "Absolute placement needs a direction.", "model_definition"
+                "INVALID_HOLE",
+                "Absolute placement needs a direction.",
+                "model_definition",
             )
         options = self.options
         if isinstance(options, (CounterboreIR, CountersinkIR)):

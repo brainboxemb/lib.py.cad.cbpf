@@ -411,8 +411,7 @@ class SketchIR:
                 "model_definition",
             )
         if not isinstance(self.entities, tuple) or not all(
-            isinstance(entity, SketchEntityIR)
-            for entity in self.entities
+            isinstance(entity, SketchEntityIR) for entity in self.entities
         ):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"

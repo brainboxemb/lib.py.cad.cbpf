@@ -35,7 +35,9 @@ def test_native_basic_profiles(case, area, curve_count, construction_count):
         (body,) = forge.measure()
         assert body.closed
         assert body.volume_mm3 == pytest.approx(area * 10)
-        inspected = _query(backend, "sketch.inspect", {"sketch": result.created_sketches[0]})
+        inspected = _query(
+            backend, "sketch.inspect", {"sketch": result.created_sketches[0]}
+        )
         assert (
             sum(not curve.get("construction") for curve in inspected["curves"])
             == curve_count

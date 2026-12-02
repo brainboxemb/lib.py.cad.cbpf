@@ -509,9 +509,9 @@ class SolidCraftBackend(Backend):
             if step.hole_face is not None:
                 if not isinstance(command, HoleCommand) or target is None:
                     raise self._invalid("Expected one attached native hole.")
-                face = self._resolve_face(step.hole_face, target)
+                hole_support = self._resolve_face(step.hole_face, target)
                 sketch_id, point = self._create_hole_point(
-                    face, command, f"HolePoint{index + 1}"
+                    hole_support, command, f"HolePoint{index + 1}"
                 )
                 sketches.append(sketch_id)
                 command = command.bind_point(sketch_id, point)
@@ -863,7 +863,7 @@ class SolidCraftBackend(Backend):
                     or (curves | construction | set(ids)).intersection(auxiliaries)
                 ):
                     raise self._invalid("Invalid auxiliary sketch curve identities.")
-                construction.update(auxiliaries)
+                construction.update(item for item in auxiliaries if isinstance(item, str))
                 verify_curves = True
             curves.update(ids)
             fixed = command.fixed_points(ids)
@@ -934,7 +934,8 @@ class SolidCraftBackend(Backend):
                     }
                     if actual_construction != construction:
                         raise self._invalid(
-                            "Sketch pattern construction identities differ from intent."
+                            f"Sketch construction identities differ: expected {sorted(construction)}, "
+                            f"observed {sorted(actual_construction)}."
                         )
         if face is not None:
             try:

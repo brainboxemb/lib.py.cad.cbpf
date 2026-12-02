@@ -217,7 +217,6 @@ def test_rotation_overload_contract_and_pages(tmp_path: Path) -> None:
         validate_bindings(step, package, operations)
 
 
-
 def test_s44_named_geometry_category(tmp_path: Path) -> None:
     step = ROOT / "step0044"
     if not step.is_dir():
