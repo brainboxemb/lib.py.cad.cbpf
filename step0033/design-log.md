@@ -353,3 +353,17 @@ suppression edit/reopen/re-enable. Type checks and lint passed. Overall
 qualification failed three formatting diffs and a tuple default YAML/source
 contract mismatch. Circular center=None now explicitly means local origin;
 this avoids a tuple/list metadata mismatch without changing geometry.
+
+## 2026-12-02 — approved retrospective pattern API correction (0059)
+
+Maintainer explicitly authorized correction of S33/S34. Linear exposes
+count, spacing, direction (Axis or planar Vector); rectangular exposes
+count=(nx,ny), spacing=pitch or (dx,dy), using sketch-local X/Y. Shared
+or paired alignment/reversal replaces second-axis keywords. Both use the
+existing RectangularPatternIR and native operation. Prior qualified Git
+commits and production Forge remain unchanged. Examples, public metadata,
+unit and native tests migrated. Requalification of both snapshots required.
+
+Combined run 46830503979: all functional gates passed (48 static/tool, 429 unit, 51 integration, 135 native, 1 docs; 664 total).
+Only two Ruff formatting lines in sketch.py failed; applied exact formatter
+output without semantic changes. Final requalification required.

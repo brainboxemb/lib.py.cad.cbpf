@@ -93,14 +93,32 @@ publication and body-only class roots remain separate review items.
 
 ## Sketch patterns
 
-Use one sketch-owned seed and rectangular_pattern(), circular_pattern() or
-mirror() in its active Sketch. Counts include the original. The result
+```python
+from forge import Axis, Circle2D, Plane, Sketch
+
+with Sketch(plane=Plane.XZ) as sketch:
+    seed = Circle2D(d=20)
+    grid = sketch.rectangular_pattern(
+        seed, count=(9, 7), spacing=76, alignment="center",
+        suppress=[(0, 0), (8, 6)],
+    )
+```
+
+The sketch defines the plane; no direction2 or plane argument is needed.
+Use spacing=(76, 80) for unequal pitch. A one-direction row instead uses
+`sketch.linear_pattern(seed, count=5, spacing=40, direction=Axis.X)`.
+Counts include the original. Alignment may be shared or a pair.
+Linear and rectangular patterns share native lowering.
+
+
+Use one sketch-owned seed and linear_pattern(), rectangular_pattern(),
+circular_pattern() or mirror() in its active Sketch. Counts include the original. The result
 can be a source for another operation in the same sketch. Native all-profile
 extrusion follows the pattern; chaining binds the initial source curves and
 new source instances are not implicitly added to a later copy operation.
 Counts and pitch/angle remain editable. Like-dimension division can produce
 unitless counts. Generated rectangular circle instances can be suppressed with suppress=[(i,j), ...].
-Indices increase along authored local directions at the initial count. Seed
+Indices increase along local X/Y at the initial count. Seed
 suppression is rejected because native new copies inherit seed construction.
 Deleted and recreated instances lose suppression; surviving IDs retain it.
 Circular suppression and chaining suppressed grids remain deferred. Profile selection is S34.

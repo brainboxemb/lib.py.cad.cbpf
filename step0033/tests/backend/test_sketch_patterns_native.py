@@ -18,6 +18,7 @@ STEP = Path(__file__).resolve().parents[2]
     ("case", "count", "diameter", "volume", "height"),
     [
         ("rectangular", 63, 20, 700 * 540 * 15, 15),
+        ("linear", 5, 8, 120 * 200 * 10, 10),
         ("circular", 4, 8, 120 * 120 * 10, 10),
         ("mirror", 2, 8, 100 * 80 * 10, 10),
     ],
@@ -50,6 +51,10 @@ def test_native_pattern(case, count, diameter, volume, height):
             change = {"name": "width_cm", "expression": "85 cm"}
             expected_count = 77
             edited_volume = 850 * 540 * 15
+        elif case == "linear":
+            change = {"name": "count_count", "expression": 7}
+            expected_count = 7
+            edited_volume = volume
         elif case == "circular":
             change = {"name": "count_count", "expression": 6}
             expected_count = 6
@@ -67,6 +72,9 @@ def test_native_pattern(case, count, diameter, volume, height):
             assert _table(reopened)["nx_count"]["value"] == 11
             assert set(original).issubset(edited)
             assert all(edited[key] == original[key] for key in original)
+        elif case == "linear":
+            assert sorted(original.values()) == [(0, y) for y in range(-40, 41, 20)]
+            assert sorted(edited.values()) == [(0, y) for y in range(-60, 61, 20)]
         elif case == "mirror":
             assert sorted(edited.values()) == [(0, -25), (0, 25)]
             assert set(edited) == set(original)
@@ -121,8 +129,8 @@ def test_native_rectangular_suppression():
     source = STEP / "examples/sketch_pattern_rectangular/model.py"
     script.write_text(
         source.read_text().replace(
-            'alignment2="center",',
-            'alignment2="center", suppress=[(2, 1), (6, 5)],',
+            'alignment="center",',
+            'alignment="center", suppress=[(2, 1), (6, 5)],',
         )
     )
     forge = Forge()
@@ -175,3 +183,26 @@ def _suppressed(backend, sketch):
         for curve in observed["curves"]
         if curve["type"] == "circle" and curve.get("construction")
     }
+
+
+def test_native_rectangular_unequal_pitches():
+    output, command = _runtime("sketch_pattern_unequal_pitches")
+    script = output / "model.py"
+    source = STEP / "examples/sketch_pattern_rectangular/model.py"
+    script.write_text(
+        source.read_text().replace("spacing=pitch_mm,", "spacing=(pitch_mm, 70),")
+    )
+    forge = Forge()
+    model = forge.load_model(script)
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(model)
+        (sketch,) = result.created_sketches
+        (body,) = forge.measure()
+        _verify(body, 700 * 540 * 15, 63, 20, 15)
+        assert set(_centers(backend, sketch, 63, 20).values()) == {
+            (i * 76, j * 70) for i in range(-4, 5) for j in range(-3, 4)
+        }
+        forge.save(output / "model.sc")
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

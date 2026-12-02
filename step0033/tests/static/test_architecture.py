@@ -246,6 +246,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "forge.shared.geometry.vector",
             "typing",
             "forge.frontend.primitives2d.shape",
             "forge.ir.sketch_pattern",
