@@ -44,7 +44,6 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S39 | Embedded Connector Support | #189 candidate 766 tests green; rebased on accepted S38 at 5917ddea; plugin #6 real Linux host 33/33 passed on identical candidate tree a4b567d8; final gate and pin pending |
 | S40 | SolidCraft 0.53 runtime upgrade | #187, [change 0064](changes/0064-solidcraft-053-runtime.md): after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
 | S41 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
 | S42 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
@@ -72,10 +71,18 @@ S38/S39 deliberately retain #174's explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
 SolidCraft plugin. Document storage/save/load, UI and RustPython interpreter
 patches belong to the plugin, not Forge. S38 #185 ports the earlier isolated candidate 2224be8 after confirming
-its four source-file bases were unchanged. Reconcile with accepted S37
-before final qualification. Change 0062 supersedes the older draft 0061
+its four source-file bases were unchanged. S38 has been reconciled with accepted S37 and qualified. Change 0062 supersedes the older draft 0061
 memory change number. No changes to
 production Forge or the catalog are part of these steps.
+
+S39 #189 accepted on dev 307fe5af after final run 46867629420
+passed all 766 tests (48 static, 488 unit, 51 integration, 178 native,
+1 docs), lint, formatting and typing. Its complete step0039 directory
+is blob-identical to the candidate a4b567d8 tested by plugin #6 in
+run 46866581920 (33/33 native host cases, 14 controller tests).
+Maintainer handoff 2026-12-02: finish the Forge-side integration now;
+perform final accepted-pin testing in the plugin project before S40.
+Permanent dev publication run 46869500248 started after merge.
 
 ### Edge modifiers: current qualification and remaining work
 
@@ -258,4 +265,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S38 are accepted on dev. Follow S39–S53 above; qualify S39 and finish embedded Forge (#174), then S40. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S39 are accepted on dev. The integration handoff is the immutable commit 307fe5af2e1a120f699746ac1f3609514015e233, step0039. The plugin project owns final accepted-pin testing on 0.50.0; do not begin S40 until that handoff is verified. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
