@@ -136,5 +136,7 @@ def test_public_named_edge_reopens_and_follows_width():
         assert changed["errors"] == []
         (actual,) = fresh.measure()
         assert actual.closed
-        assert actual.volume_mm3 == pytest.approx((80 * 40 - 4 * (1 - math.pi / 4)) * 15)
+        assert actual.volume_mm3 == pytest.approx(
+            (80 * 40 - 4 * (1 - math.pi / 4)) * 15
+        )
         fresh.save(output / "edited.sc")
