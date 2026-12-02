@@ -47,7 +47,7 @@ completed qualification history.
 | S52 | Consumer Hole and face-reference parity | #228/#229; [change 0075](changes/0075-hole-reference-parity.md), PR #231; exact Plate, native +, d/r, deferred resolution |
 | S53 | Object-oriented frontend and IR ownership | #210; [change 0077](changes/0077-oo-ir-ownership.md); domain-aligned packages, primitive polymorphism, focused operation/profile ownership |
 | S54 | Common backend execution model and SolidCraft adapter boundary | #210/#44/#122; [change 0076](changes/0076-shared-backend-model.md); shared execution, identity/history and planar selector contracts |
-| S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), draft #235; native probe 46985939564 passed with structured named frames; bounded public same-owner Box TOP/BOTTOM integration e2e21ba, qualification pending; broader #210 remains open |
+| S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), accepted #235 on dev 8bd1691b8c994d742f0101cf21c621a14b27ef36; full exact-head run 46988807526 passed (1272 tests, 289 native); bounded same-owner Box TOP/BOTTOM attachment with symbolic offsets and edit/reopen; broader #210 remains open |
 | S56 | Consumer Bracket and Hole parity | #234/#236/#237; [change 0079](changes/0079-consumer-bracket-hole-edges.md), draft #238; through_all, inferred native entry direction, named segment adjacency, embedded nullable diagnostics, independent Bracket and Plate qualification |
 | S57 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), Mitcad 0.79.0 native evidence, independent connectors |
 | S58 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
@@ -103,7 +103,7 @@ actual face resolution and symbolic references. Port production sample plate,
 Hole family and relevant independent consumer regressions as contracts become
 available. The maintainer approved the shared-backend/adapter/connector direction;
 see [design](design/shared-backend-adapters-connectors.md). S53 first corrects OO frontend and IR ownership at the maintainer's request. S54 is the first
-bounded shared-backend extraction. S55 and S57–S58 remain scope reservations; S56 consumer repair approved 2026-12-02; no broad adapter rewrite
+bounded shared-backend extraction. S55 has qualified bounded public attachment; S57–S58 remain scope reservations; S56 consumer repair approved 2026-12-02; no broad adapter rewrite
 or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.
 
 ### Basic modeling priority and risk-based build scope
@@ -291,4 +291,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S54 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S55 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
