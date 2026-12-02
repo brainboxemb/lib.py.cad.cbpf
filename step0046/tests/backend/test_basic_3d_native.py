@@ -191,6 +191,111 @@ def test_native_primitive_cut(kind):
         assert native["params"]["targets"] == ["Stock"]
 
 
+@pytest.mark.parametrize("kind", ["cone", "torus"])
+@pytest.mark.parametrize("operation", ["join", "intersect"])
+def test_contained_native_primitive_boolean(kind, operation):
+    output, command = _runtime(f"{kind}_{operation}")
+    stock = Box(100, 100, 100, name="Stock")
+    if kind == "cone":
+        tool = Cone(d=40, h=30, top_d=20)
+        volume = _frustum_volume(40, 20, 30)
+        low, high = (-20, -20, -15), (20, 20, 15)
+    else:
+        tool = Torus(major=30, minor=5)
+        volume = 2 * math.pi**2 * 30 * 25
+        low, high = (-35, -35, -5), (35, 35, 5)
+    shape = stock + tool if operation == "join" else stock & tool
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((shape.to_ir(),)))
+        (body,) = forge.measure()
+        if operation == "join":
+            _verify(body, (-50, -50, -50), (50, 50, 50), 100**3)
+        else:
+            _verify(body, low, high, volume)
+        native = backend.last_commands[-1].to_dict()
+        assert native["command"] == "solid." + kind
+        assert native["params"]["operation"] == operation
+        assert native["params"]["targets"] == ["Stock"]
+
+
+@pytest.mark.parametrize("kind", ["cone", "torus"])
+def test_native_primitive_copy_and_component(kind):
+    output, command = _runtime(kind + "_component_copy")
+    primitive = (
+        "Cone(d=40, h=30, top_d=20, name='Source')"
+        if kind == "cone"
+        else "Torus(major=30, minor=5, name='Source')"
+    )
+    forge = Forge()
+    model = forge.load_model(
+        "from forge import Component, Cone, Torus\n"
+        "with Component('Part'):\n"
+        f"    source = {primitive}\n"
+        "    source.copy(name='Copy').move(x=100)\n"
+    )
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(model)
+        (part,) = result.created_components
+        assert set(part.bodies) == {"Source", "Copy"}
+        left, right = sorted(forge.measure(), key=lambda item: item.minimum)
+        assert left.closed and right.closed
+        volume = (
+            _frustum_volume(40, 20, 30)
+            if kind == "cone"
+            else 2 * math.pi**2 * 30 * 25
+        )
+        assert left.volume_mm3 == pytest.approx(volume)
+        assert right.volume_mm3 == pytest.approx(volume)
+        assert right.minimum == pytest.approx(
+            (left.minimum[0] + 100, left.minimum[1], left.minimum[2])
+        )
+        assert right.maximum == pytest.approx(
+            (left.maximum[0] + 100, left.maximum[1], left.maximum[2])
+        )
+        native = [c.to_dict()["command"] for c in backend.last_commands]
+        assert native.count("solid." + kind) == 1
+        forge.save(output / "model.sc")
+
+
+@pytest.mark.parametrize("kind", ["cone", "torus"])
+@pytest.mark.parametrize("operation", ["mirror", "pattern"])
+def test_native_primitive_mirror_and_pattern(kind, operation):
+    from forge import Plane
+
+    output, command = _runtime(f"{kind}_{operation}")
+    if kind == "cone":
+        seed = Cone(d=40, h=30, top_d=20).move(x=50)
+        volume, radius, height = _frustum_volume(40, 20, 30), 20, 15
+    else:
+        seed = Torus(major=30, minor=5).move(x=50)
+        volume, radius, height = 2 * math.pi**2 * 30 * 25, 35, 5
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    shape = (
+        seed.mirror(Plane.YZ)
+        if operation == "mirror"
+        else seed.linear_pattern(count=3, spacing=100, direction=Axis.X)
+    )
+    with forge:
+        forge.execute(ModelIR((shape.to_ir(),)))
+        bodies = sorted(forge.measure(), key=lambda body: body.minimum)
+        centers = [-50] if operation == "mirror" else [50, 150, 250]
+        assert len(bodies) == len(centers)
+        for body, x in zip(bodies, centers, strict=True):
+            _verify(
+                body,
+                (x - radius, -radius, -height),
+                (x + radius, radius, height),
+                volume,
+            )
+
+
 def _frustum_volume(d, top, h):
     return math.pi * h * (d**2 + d * top + top**2) / 12
 
