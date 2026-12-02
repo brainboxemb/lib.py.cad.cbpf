@@ -561,6 +561,7 @@ class SolidCraftBackend(Backend):
                         named_observed[step.named_source],
                         edges["edges"],
                         faces["faces"],
+                        step.named_transforms,
                     )
                     if step.named_source is not None
                     else select_edges(command.selection, edges["edges"], faces["faces"])

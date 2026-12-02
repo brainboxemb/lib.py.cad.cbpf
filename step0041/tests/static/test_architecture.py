@@ -56,6 +56,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry",
             "forge.shared.geometry.frame",
+            "forge.shared.geometry.rotation",
         },
         "frontend/feature.py": {
             "__future__",

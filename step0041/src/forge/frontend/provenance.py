@@ -7,6 +7,7 @@ from forge.ir.shape import (
     BodyMoveIR,
     BodyRenameIR,
     BodyRotateIR,
+    BooleanIR,
     EdgeModifierIR,
     ShapeIR,
 )
@@ -14,10 +15,14 @@ from forge.ir.sketch import ContourIR, ProfileMoveIR, SketchIR
 
 
 def contours(shape: ShapeIR) -> tuple[ContourIR, ...]:
-    """Read direct extrusion contours through single-source wrappers."""
+    """Read authored material contours through wrappers and cuts."""
     geometry = shape.geometry
-    while isinstance(
-        geometry,
+    while True:
+        if isinstance(geometry, BooleanIR) and geometry.operation == "cut":
+            geometry = geometry.left.geometry
+            continue
+        if not isinstance(
+            geometry,
         (
             BodyCopyIR,
             BodyMirrorIR,

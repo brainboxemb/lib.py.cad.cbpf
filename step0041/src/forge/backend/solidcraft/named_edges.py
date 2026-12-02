@@ -4,15 +4,23 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from forge.ir.extrude import ExtrudeIR
-from forge.ir.shape import EdgeModifierIR, ShapeIR
+from forge.ir.shape import (
+    BodyMoveIR,
+    BodyRenameIR,
+    BodyRotateIR,
+    BooleanIR,
+    EdgeModifierIR,
+    ShapeIR,
+)
 from forge.ir.sketch import ContourIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Edges, Plane
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, sub
+from forge.shared.geometry.rotation import Matrix4
 
 if TYPE_CHECKING:
     from forge.backend.solidcraft.translators.extrude import ExtrudePlan
@@ -51,11 +59,19 @@ def plan_named_edges(
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> tuple[NamedPick, ...]:
-    """Plan a bounded unshifted contour extrusion and modifier chain."""
-    while isinstance(source.geometry, EdgeModifierIR):
+    """Plan a direct contour extrusion and supported downstream history."""
+    while True:
         if source.position != (0, 0, 0):
             raise _unsupported()
-        source = source.geometry.source
+        current = source.geometry
+        if isinstance(current, BooleanIR) and current.operation == "cut":
+            source = current.left
+        elif isinstance(
+            current, (EdgeModifierIR, BodyMoveIR, BodyRotateIR, BodyRenameIR)
+        ):
+            source = current.source
+        else:
+            break
     geometry = source.geometry
     if (
         not isinstance(geometry, ExtrudeIR)
@@ -175,18 +191,42 @@ def bind_named_edges(
     observed: dict[NamedPick, ObservedPick],
     edges: list[dict[str, Any]],
     faces: list[dict[str, Any]],
+    transforms: tuple[Matrix4, ...] = (),
 ) -> tuple[int, ...]:
     """Rebind exact original native face-pair lineage on the current body."""
     result: list[int] = []
     for pick in picks:
         if pick not in observed:
             raise _invalid(f"Missing observed source for {pick.name!r}.")
-        edge = _match(observed[pick], edges, faces)
+        current = observed[pick]
+        for matrix in transforms:
+            current = replace(
+                current,
+                start=_transform(matrix, current.start),
+                end=_transform(matrix, current.end),
+                center=(
+                    None
+                    if current.center is None
+                    else _transform(matrix, current.center)
+                ),
+            )
+        edge = _match(current, edges, faces)
         index = edge["index"]
         if type(index) is not int or index < 0 or index in result:
             raise _invalid("Invalid or repeated native named edge.")
         result.append(index)
     return tuple(result)
+
+
+def _transform(matrix: Matrix4, point: XYZ) -> XYZ:
+    """Map expected source coordinates by the already planned rigid move."""
+    x, y, z = point
+    a, b, c = matrix[:3]
+    return (
+        a[0] * x + a[1] * y + a[2] * z + a[3],
+        b[0] * x + b[1] * y + b[2] * z + b[3],
+        c[0] * x + c[1] * y + c[2] * z + c[3],
+    )
 
 
 def _match(
@@ -288,7 +328,7 @@ def _at(frame: Frame, point: Any, extent: float) -> XYZ:
 def _unsupported() -> ForgeError:
     return ForgeError(
         "BACKEND_UNSUPPORTED_OPERATION",
-        "Named selection currently requires an unshifted single contour extrusion.",
+        "Named selection requires a qualified single material contour extrusion.",
         "backend_translation",
     )
 

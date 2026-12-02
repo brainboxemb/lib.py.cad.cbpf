@@ -1,3 +1,3 @@
 # Step0041 — Named edge selection
 
-Candidate snapshot from accepted S40. Read-only named contour collections and named native selectors. Initial qualification covers unshifted single contour extrusions; native observed curve and edge provenance is under test. Other transforms, Boolean provenance and ambiguous cases remain unqualified. See #196 and change 0065.
+Candidate snapshot from accepted S40. Read-only named contour collections and named native selectors using actual sketch curve IDs and exact observed native geometry. The initial straight, curved and rounded extrusion selection, named modifier chains and native parameter edit/reopen passed. Additional bounded material history through literal moves, rotations, renames and cuts, and the Wall Hook-derived model are under qualification. New cutter contour provenance, pattern, mirror, copy, symbolic body transforms and general multi-contour history remain unsupported. See #196 and change 0065.

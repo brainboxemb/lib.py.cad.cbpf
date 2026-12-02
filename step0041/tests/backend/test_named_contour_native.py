@@ -1,5 +1,6 @@
 """Native named picks against independent geometry evidence."""
 
+import json
 import math
 
 import pytest
@@ -7,9 +8,13 @@ from test_parameters_native import _query, _runtime
 
 from forge import (
     ArcTo,
+    Axis,
     Close,
+    Cylinder,
     Direction,
     Edges,
+    Faces,
+    ForgeError,
     LineTo,
     Parameter,
     Path2D,
@@ -19,6 +24,7 @@ from forge import (
     Start,
 )
 from forge.backend.solidcraft import SolidCraftBackend
+from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.forge import Forge
 from forge.ir.model import ModelIR
 
@@ -140,3 +146,110 @@ def test_public_named_edge_reopens_and_follows_width():
             (80 * 40 - 4 * (1 - math.pi / 4)) * 15
         )
         fresh.save(output / "edited.sc")
+
+
+@pytest.mark.parametrize("history", ["move", "rotate", "cut", "rename"])
+def test_named_material_history(history):
+    output, command = _runtime("named_history_" + history)
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    volume = 60 * 40 * 15
+    if history == "move":
+        body = body.move(10, -20, 7)
+    elif history == "rotate":
+        body = body.rotate(Axis.Y, 45)
+    elif history == "cut":
+        body = body - Cylinder(d=8, h=30).move(30, 20, 7.5)
+        volume -= math.pi * 16 * 15
+    else:
+        body = body.rename("NamedPlate")
+    assert body.vertices.names == ("a", "b", "c", "d")
+    model = body.fillet(2, edges=Edges.from_vertices(body.vertices["b"]))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((model.to_ir(),)))
+        (actual,) = forge.measure()
+        assert actual.closed
+        assert actual.volume_mm3 == pytest.approx(volume - 60 * (1 - math.pi / 4))
+        (modifier,) = [
+            c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
+        ]
+        assert len(modifier.references) == 1
+        forge.save(output / "model.sc")
+
+
+def test_removed_vertex_fails_closed():
+    output, command = _runtime("named_removed_vertex")
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    body = body.fillet(2, edges=Edges.from_vertices("b"))
+    model = body.fillet(1, edges=Edges.from_vertices("b"))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge, pytest.raises(ForgeError, match="surviving exact edge"):
+        forge.execute(ModelIR((model.to_ir(),)))
+    modifiers = [
+        c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
+    ]
+    assert len(modifiers) == 1
+
+
+def test_wall_hook_derived_edge_history():
+    expected = _wall_hook_derived_edge_history("points")
+    actual = _wall_hook_derived_edge_history("named")
+    assert actual == pytest.approx(expected)
+
+
+def _wall_hook_derived_edge_history(mode):
+    output, command = _runtime("named_wall_hook_" + mode)
+    world = (
+        ("back_lower", (0, 0)),
+        ("diagonal_lower", (6, 0)),
+        ("diagonal_upper", (32, 26)),
+        ("outer_tip_upper", (32, 42)),
+        ("inner_tip_upper", (26, 42)),
+        ("inner_tip_lower", (26, 32)),
+        ("inner_back_corner", (6, 32)),
+        ("back_upper_inner", (6, 57)),
+        ("back_upper_outer", (0, 57)),
+    )
+    with Sketch(plane=Plane.XZ) as outline:
+        Polygon2D([(name, (x, -z)) for name, (x, z) in world])
+    body = outline.extrude(15, dir=Direction.BOTH)
+    selection = (
+        Edges.from_vertices(*body.vertices.names)
+        if mode == "named"
+        else [(x, 0, z) for _, (x, z) in world]
+    )
+    body = body.fillet(2, edges=selection)
+    diagonal = 6 * math.sqrt(2)
+    window = ((6, diagonal), (26 - (diagonal - 6), 26), (6, 26))
+    with Sketch(plane=Plane.XZ) as sketch:
+        Polygon2D([(x, -z) for x, z in window])
+    body = body - sketch.extrude(15, dir=Direction.BOTH)
+    body = body.fillet(2, edges=[(x, 0, z) for x, z in window])
+    model = body.chamfer(1.5, edges=Edges.from_faces(Faces.FRONT, Faces.BACK))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((model.to_ir(),)))
+        (actual,) = forge.measure()
+        assert actual.closed
+        assert actual.minimum == pytest.approx((0, -7.5, 0))
+        assert actual.maximum == pytest.approx((32, 7.5, 57))
+        assert 0 < actual.volume_mm3 < 15 * 32 * 57
+        modifiers = [
+            c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
+        ]
+        assert len(modifiers) == 3
+        if mode == "named":
+            assert len(modifiers[0].references) == len(world)
+        forge.save(output / "model.sc")
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    return actual.volume_mm3

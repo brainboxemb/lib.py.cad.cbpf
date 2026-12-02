@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 import pytest
 
-from forge import Box, Edges, Polygon2D, Sketch
+from forge import Box, Edges, ForgeError, Polygon2D, Sketch
 
 
 def test_named_collections():
@@ -53,8 +53,6 @@ def test_named_selector_ownership_and_wildcards():
     selected = body.chamfer(1, edges=Edges.from_profile("*", sides="both"))
     assert selected.to_ir().geometry.edges.names == ("a", "b", "c")
     other = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
-    from forge import ForgeError
-
     with pytest.raises(ForgeError):
         body.fillet(2, edges=Edges.from_vertices(other.vertices["b"]))
 
@@ -75,3 +73,19 @@ def test_named_reference_after_sketch_entity_move():
     reference = profile.vertices["b"]
     result = body.fillet(2, edges=Edges.from_vertices(reference))
     assert result.to_ir().geometry.edges.names == ("b",)
+
+
+def test_invalid_and_ambiguous_named_selectors():
+    profile = Polygon2D([("a", (0, 0)), ("b", (20, 0)), ("c", (0, 20))])
+    body = profile.extrude(10)
+    with pytest.raises(ForgeError):
+        Edges.from_vertices()
+    with pytest.raises(ForgeError):
+        Edges.from_profile(body.vertices["a"])
+    with pytest.raises(ForgeError):
+        body.fillet(2, edges=Edges.from_vertices("missing*"))
+    with Sketch() as sketch:
+        Polygon2D([("a", (0, 0)), ("b", (20, 0)), ("c", (0, 20))])
+        Polygon2D([("a", (40, 0)), ("b", (60, 0)), ("c", (40, 20))])
+    with pytest.raises(ForgeError, match="same name"):
+        _ = sketch.extrude(10).vertices
