@@ -21,8 +21,13 @@ def select_edges(
     selection: Edges, edges: list[dict[str, Any]], faces: list[dict[str, Any]]
 ) -> tuple[int, ...]:
     """Bind the owner-local selector to actual native edge indices."""
-    by_name = {face.get("name"): face for face in faces}
-    if not faces or len(by_name) != len(faces) or None in by_name:
+    by_name: dict[str, dict[str, Any]] = {}
+    for face in faces:
+        name = face.get("name")
+        if not isinstance(name, str) or name in by_name:
+            raise _invalid("Missing or repeated native face names.")
+        by_name[name] = face
+    if not by_name:
         raise _invalid("Missing or repeated native face names.")
     chosen: set[str] = set()
     if selection.kind in ("faces", "pair"):
