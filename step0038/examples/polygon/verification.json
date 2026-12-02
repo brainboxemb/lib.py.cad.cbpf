@@ -1,0 +1,585 @@
+{
+  "execution_id": "a674dbb4-8e74-42e6-b9a0-46dae8ad9eea",
+  "result": "passed",
+  "area_mm2": 1600,
+  "volume_mm3": 0,
+  "draw_commands": 1,
+  "vertices": 6,
+  "execute_seconds": 0.0029425059999965697,
+  "observed": {
+    "constraints": [
+      {
+        "id": "k1",
+        "name": "Coincident",
+        "p": 0,
+        "q": 1,
+        "type": "coincident"
+      }
+    ],
+    "curves": [
+      {
+        "construction": false,
+        "end": "l1.end",
+        "end_at": [
+          60.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l1",
+        "start": "l1.start",
+        "start_at": [
+          0.0,
+          0.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l2.end",
+        "end_at": [
+          60.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l2",
+        "start": "l1.end",
+        "start_at": [
+          60.0,
+          0.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l3.end",
+        "end_at": [
+          20.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l3",
+        "start": "l2.end",
+        "start_at": [
+          60.0,
+          20.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l4.end",
+        "end_at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4",
+        "start": "l3.end",
+        "start_at": [
+          20.0,
+          20.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l5.end",
+        "end_at": [
+          0.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l5",
+        "start": "l4.end",
+        "start_at": [
+          20.0,
+          40.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l1.start",
+        "end_at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l6",
+        "start": "l5.end",
+        "start_at": [
+          0.0,
+          40.0
+        ],
+        "type": "line"
+      }
+    ],
+    "dof": 10,
+    "failing": [],
+    "fully_constrained": false,
+    "id": 1,
+    "links": [],
+    "name": "Outline",
+    "planar_dof": 10,
+    "plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "points": [
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "fully_constrained": true,
+        "id": "origin",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": true,
+        "id": "l1.start",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l1.end",
+        "link": null,
+        "world": [
+          60.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l2.end",
+        "link": null,
+        "world": [
+          60.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l3.end",
+        "link": null,
+        "world": [
+          20.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4.end",
+        "link": null,
+        "world": [
+          20.0,
+          40.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l5.end",
+        "link": null,
+        "world": [
+          0.0,
+          40.0,
+          0.0
+        ]
+      }
+    ],
+    "profiles": [
+      {
+        "area_mm2": 1600.0,
+        "centroid_sketch": [
+          25.0,
+          15.0
+        ],
+        "curves": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6"
+        ],
+        "holes": [],
+        "index": 0
+      }
+    ],
+    "profiles_3d": [],
+    "status": "solved",
+    "visible": true,
+    "wire_constraints": [],
+    "wires": [],
+    "wires_solve": null,
+    "world_plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "reopened": {
+    "constraints": [
+      {
+        "id": "k1",
+        "name": "Coincident",
+        "p": 0,
+        "q": 1,
+        "type": "coincident"
+      }
+    ],
+    "curves": [
+      {
+        "construction": false,
+        "end": "l1.end",
+        "end_at": [
+          60.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l1",
+        "start": "l1.start",
+        "start_at": [
+          0.0,
+          0.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l2.end",
+        "end_at": [
+          60.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l2",
+        "start": "l1.end",
+        "start_at": [
+          60.0,
+          0.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l3.end",
+        "end_at": [
+          20.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l3",
+        "start": "l2.end",
+        "start_at": [
+          60.0,
+          20.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l4.end",
+        "end_at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4",
+        "start": "l3.end",
+        "start_at": [
+          20.0,
+          20.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l5.end",
+        "end_at": [
+          0.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l5",
+        "start": "l4.end",
+        "start_at": [
+          20.0,
+          40.0
+        ],
+        "type": "line"
+      },
+      {
+        "construction": false,
+        "end": "l1.start",
+        "end_at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l6",
+        "start": "l5.end",
+        "start_at": [
+          0.0,
+          40.0
+        ],
+        "type": "line"
+      }
+    ],
+    "dof": 10,
+    "failing": [],
+    "fully_constrained": false,
+    "id": 1,
+    "links": [],
+    "name": "Outline",
+    "planar_dof": 10,
+    "plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "points": [
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "fully_constrained": true,
+        "id": "origin",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": true,
+        "id": "l1.start",
+        "link": null,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          0.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l1.end",
+        "link": null,
+        "world": [
+          60.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          60.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l2.end",
+        "link": null,
+        "world": [
+          60.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          20.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l3.end",
+        "link": null,
+        "world": [
+          20.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          20.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l4.end",
+        "link": null,
+        "world": [
+          20.0,
+          40.0,
+          0.0
+        ]
+      },
+      {
+        "at": [
+          0.0,
+          40.0
+        ],
+        "fixed": false,
+        "fully_constrained": false,
+        "id": "l5.end",
+        "link": null,
+        "world": [
+          0.0,
+          40.0,
+          0.0
+        ]
+      }
+    ],
+    "profiles": [
+      {
+        "area_mm2": 1600.0,
+        "centroid_sketch": [
+          25.0,
+          15.0
+        ],
+        "curves": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6"
+        ],
+        "holes": [],
+        "index": 0
+      }
+    ],
+    "profiles_3d": [],
+    "status": "solved",
+    "visible": true,
+    "wire_constraints": [],
+    "wires": [],
+    "wires_solve": null,
+    "world_plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  }
+}
