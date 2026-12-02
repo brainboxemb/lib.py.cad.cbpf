@@ -1,0 +1,34 @@
+id: components.at-component
+name: at
+form: method
+receiver: component
+summary: Set the absolute origin; preserve orientation unless explicitly supplied.
+description: |
+  Set the absolute origin; preserve orientation unless explicitly supplied.
+  The component definition remains unchanged; returns the same handle.
+usage:
+  - description: Place linked occurrences independently.
+    code: |
+      from forge import Box, Component
+      
+      with Component("Bracket") as bracket:
+          Box(60, 40, 10).move(x=10)
+      
+      early = bracket.copy()
+      bracket.move(x=-100).rotate(z=90)
+      right = bracket.copy()
+      right.move(x=200)
+      right.rotate(x=90)
+      right.at(x=120, rotation=(0, 0, 0))
+      bracket.at(x=-120)
+parameters:
+  - {name: x, type: float, default: 0, unit: mm, description: X coordinate.}
+  - {name: y, type: float, default: 0, unit: mm, description: Y coordinate.}
+  - {name: z, type: float, default: 0, unit: mm, description: Z coordinate.}
+  - {name: rotation, type: "tuple[float, float, float] | None", kind: keyword-only, default: null, description: Absolute XYZ degrees or preserve orientation.}
+returns: Component
+return_description: The same placement handle.
+examples:
+  - name: Ordered occurrence placement
+    file: examples/occurrence_placement/model.py
+    expected_file: examples/occurrence_placement/expected-ir.yml
