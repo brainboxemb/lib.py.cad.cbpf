@@ -1,0 +1,5 @@
+# Step0055 design log
+
+Technical investigation under change 0078. Production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Preserve the accepted S54 public API and runtime. Exercise native SolidCraft 0.53.0 named face frames and symbolic move on an aligned child; query actual identities, verify bounds, volume and history before and after independent saved-design edits. This is a feasibility probe, not proof of generalized attach/on/align, not an accepted step, and not approval for a public semantics change. Full reference/placement design in docs/design/associative-placement-s55.md. No production modification.
+
+Native feasibility run 46985939564 passed all 1269 tests, including structured actual face frames and native target/child height and offset edits. Added bounded same-owner Box TOP/BOTTOM public attachment route, preserving both body identities and symbolic surface offsets; other existing relative placement paths retain previous semantics. New non-square child native proof and full ready-PR gate pending. This is not generalized placement or alignment support.

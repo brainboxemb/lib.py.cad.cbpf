@@ -1,0 +1,842 @@
+"""Plan ordered solid Booleans and body moves without executing CAD."""
+
+import math
+from dataclasses import dataclass, field, replace
+from typing import Any
+
+from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.commands.align import AlignCommand
+from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from forge.backend.solidcraft.commands.hole import HoleCommand
+from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
+from forge.backend.solidcraft.pattern_alignment import native_alignment
+from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
+from forge.backend.solidcraft.translators.parameters import native_scalar
+from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
+from forge.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
+from forge.backend.solidcraft.translators.primitives3d.cylinder import (
+    CylinderTranslator,
+)
+from forge.backend.solidcraft.translators.primitives3d.primitive import (
+    PrimitiveTranslator,
+)
+from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
+from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
+from forge.ir.dimensions import literal_dimension
+from forge.ir.extrude import ExtrudeIR
+from forge.ir.model import ModelIR
+from forge.ir.primitives3d import BoxIR
+from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
+from forge.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
+    BodyCopyIR,
+    BodyMirrorIR,
+    BodyMoveIR,
+    BodyPatternIR,
+    BodyRenameIR,
+    BodyRotateIR,
+    BooleanIR,
+    CounterboreIR,
+    CountersinkIR,
+    Depth,
+    EdgeModifierIR,
+    Face,
+    HoleIR,
+    HoleThreadIR,
+    ScalarXYZ,
+    ShapeIR,
+)
+from forge.ir.sketch import SketchIR
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Faces
+from forge.shared.geometry.rotation import Matrix4, about_point
+
+
+@dataclass(frozen=True)
+class AttachmentPlan:
+    """Nonconsuming support dependency and exact authored face selectors."""
+
+    support: int
+    child_face: Face
+    target_face: Face
+
+
+@dataclass(frozen=True)
+class PlannedCommand:
+    """One native command with indices of prior observed body results."""
+
+    command: Command
+    target: int | None = None
+    tool: int | None = None
+    extrusion: ExtrudePlan | None = None
+    expected_name: str | None = None
+    named_feature: str | None = None
+    pattern_path: SketchIR | None = None
+    named_picks: tuple[NamedPick, ...] = ()
+    named_source: int | None = None
+    named_transforms: tuple[Matrix4, ...] = ()
+    hole_face: Face | None = None
+    attachment: AttachmentPlan | None = None
+
+    def bind(self, results: list[str]) -> Command:
+        """Resolve dependency indices against preceding observed body results.
+
+        Args:
+            results: Actual native body identities in command order.
+
+        Returns:
+            The command with its required native inputs bound.
+        """
+        target = results[self.target] if self.target is not None else None
+        tool = results[self.tool] if self.tool is not None else None
+        return self.command.bind(target, tool)
+
+
+class ShapeTranslator:
+    """Preserve dependencies and local placements in a pure command plan."""
+
+    def __init__(self) -> None:
+        """Install supported 3D primitive translators for this instance."""
+        translators: list[PrimitiveTranslator[Any]] = [
+            BoxTranslator(),
+            ConeTranslator(),
+            CylinderTranslator(),
+            SphereTranslator(),
+            TorusTranslator(),
+        ]
+        self._extrude = ExtrudeTranslator()
+        self._translators = {item.geometry_type: item for item in translators}
+
+    def translate(self, model: ModelIR) -> list[PlannedCommand]:
+        """Plan independent solid roots in declaration order."""
+        return self.plan_model(model)[0]
+
+    def plan_model(
+        self, model: ModelIR
+    ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
+        """Return ordered commands and the final result index of each root."""
+        commands: list[PlannedCommand] = []
+        roots: list[int] = []
+        copies = _CopyPlan()
+        names = set()
+        for obj in model.objects:
+            if isinstance(obj, ShapeIR):
+                if obj.name is not None:
+                    if obj.name in names:
+                        raise ForgeError(
+                            "DUPLICATE_BODY_NAME",
+                            f"Duplicate final body name: {obj.name}.",
+                            "model_definition",
+                        )
+                    names.add(obj.name)
+                copies.collect(obj)
+        if not model.objects:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Expected at least one solid root.",
+                "backend_translation",
+            )
+        realized: dict[int, int] = {}
+        root_ids = {id(obj) for obj in model.objects}
+        for obj in model.objects:
+            if not isinstance(obj, ShapeIR):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Mixed or multiple planar roots are not supported.",
+                    "backend_translation",
+                )
+            attached = self._native_root_attachment(
+                obj, realized, root_ids, commands, copies
+            )
+            index = (
+                self._realize(obj, (0, 0, 0), commands, copies)
+                if attached is None
+                else attached
+            )
+            roots.append(index)
+            realized[id(obj)] = index
+        for index in dict.fromkeys(copies.results.values()):
+            if index not in roots and _available(index, commands):
+                commands.append(PlannedCommand(RemoveCommand(), index))
+        for step in commands:
+            for dependency in (step.target, step.tool):
+                if dependency is None:
+                    continue
+                command = commands[dependency].command
+                if (
+                    isinstance(command, PatternCommand)
+                    and command.feature_source is None
+                ):
+                    raise _copy_error(
+                        "Body pattern results are terminal; multi-body operations are deferred."
+                    )
+        if any(not _available(index, commands) for index in roots):
+            raise _copy_error("A final body was consumed by a later operation.")
+        return commands, tuple(roots)
+
+    def validate_copy_groups(self, groups: list[ModelIR]) -> None:
+        """Reject shared copy dependencies across separately executed groups."""
+        seen: set[int] = set()
+        tracked: set[int] = set()
+        for group in groups:
+            copies = _CopyPlan()
+            for obj in group.objects:
+                if isinstance(obj, ShapeIR):
+                    copies.collect(obj)
+            current = set(copies.dependencies)
+            current.update(
+                id(copy)
+                for dependents in copies.dependencies.values()
+                for copy in dependents
+            )
+            if current.intersection(seen) or tracked.intersection(copies.seen):
+                raise _copy_error(
+                    "Copy dependencies across component or placement boundaries "
+                    "are not supported."
+                )
+            seen.update(copies.seen)
+            tracked.update(current)
+
+    def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
+        """Plan one root, including any source cleanup operations."""
+        return self.translate(ModelIR((shape,)))
+
+    def _native_root_attachment(
+        self,
+        shape: ShapeIR,
+        realized: dict[int, int],
+        root_ids: set[int],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int | None:
+        """Use native history for the qualified same-owner cardinal Box case."""
+        geometry = shape.geometry
+        if not isinstance(geometry, AttachmentIR):
+            return None
+        support, child = geometry.target.owner, geometry.child.owner
+        support_index = realized.get(id(support))
+        if (
+            support_index is None
+            or not isinstance(support.geometry, BoxIR)
+            or not isinstance(child.geometry, BoxIR)
+            or geometry.target.name != "top"
+            or geometry.child.name != "bottom"
+            or shape.position != (0, 0, 0)
+            or shape.name != child.name
+            or id(child) in root_ids
+            or id(child) in copies.dependencies
+            or id(shape) in copies.dependencies
+        ):
+            return None
+        source = self._realize(child, (0, 0, 0), commands, copies)
+        commands.append(
+            PlannedCommand(
+                AlignCommand(),
+                source,
+                attachment=AttachmentPlan(
+                    support_index, Face(child, Faces.BOTTOM), Face(support, Faces.TOP)
+                ),
+            )
+        )
+        offset = geometry.surface_offset
+        if offset is not None and offset != (0, 0):
+            x, y = offset
+            commands.append(
+                PlannedCommand(
+                    MoveCommand((native_scalar(x), native_scalar(y), 0), None),
+                    len(commands) - 1,
+                )
+            )
+        return len(commands) - 1
+
+    def _realize(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Schedule native copies immediately after their exact source exists."""
+        key = id(shape)
+        tracked = key in copies.dependencies or isinstance(shape.geometry, BodyCopyIR)
+        if tracked and parent != (0, 0, 0):
+            raise _copy_error(
+                "Copy dependencies require unshifted owner-local sources."
+            )
+        if key in copies.results:
+            index = copies.results[key]
+            if not _available(index, commands):
+                raise _copy_error("A copied source handle has already been consumed.")
+            return index
+        if isinstance(shape.geometry, BodyCopyIR):
+            self._realize(shape.geometry.source, (0, 0, 0), commands, copies)
+            return copies.results[key]
+        try:
+            index = self._realize_geometry(shape, parent, commands, copies)
+        except ForgeError as error:
+            if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+                raise
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"Numeric-only native lowering for {type(shape.geometry).__name__}.",
+                "backend_translation",
+                details={
+                    "cause": error.code,
+                    "operation": type(shape.geometry).__name__,
+                },
+            ) from error
+        if shape.feature_name is not None:
+            if shape.feature_name in copies.named_features:
+                raise _copy_error("Duplicate named feature in owner.")
+            copies.named_features[shape.feature_name] = index
+            commands[index] = replace(commands[index], named_feature=shape.feature_name)
+        if tracked:
+            copies.results[key] = index
+            self._emit_copies(shape, index, commands, copies)
+        return index
+
+    def _emit_copies(
+        self,
+        source: ShapeIR,
+        index: int,
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> None:
+        for copy in copies.dependencies.get(id(source), []):
+            if copy.position != (0, 0, 0):
+                raise _copy_error(
+                    "Move a copied body using an explicit move operation."
+                )
+            commands.append(PlannedCommand(CopyBodyCommand(copy.name), index))
+            result = len(commands) - 1
+            copies.results[id(copy)] = result
+            self._emit_copies(copy, result, commands, copies)
+
+    def _realize_geometry(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Append a subtree's commands and return its final result index.
+
+        The parent offset is accumulated once. Composite moves are native
+        operations on an already realized body, not flattened transforms.
+        """
+        geometry = shape.geometry
+        if type(geometry) in self._translators or isinstance(
+            geometry, (AttachmentIR, AlignmentIR)
+        ):
+            primitive = shape.primitive_geometry()
+            translator = self._primitive_translator(primitive)
+            name = shape.name
+            if name is None:
+                name = translator.name
+                if commands:
+                    name += str(len(commands) + 1)
+            commands.append(
+                PlannedCommand(
+                    translator.translate(
+                        primitive, _primitive_position(shape, parent), "new", name
+                    ),
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
+        position = _position(shape, parent)
+        if isinstance(geometry, BodyPatternIR):
+            if parent != (0, 0, 0) or shape.position != (0, 0, 0):
+                raise _copy_error("Pattern requires an unshifted owner-local source.")
+            source = self._realize(geometry.source, parent, commands, copies)
+            feature_index = None
+            if geometry.feature is not None:
+                feature_index = copies.named_features.get(geometry.feature)
+                if feature_index is None:
+                    raise _copy_error("Missing named feature in source history.")
+            params: dict[str, object] = {
+                "alignment": native_alignment(geometry.alignment[0]),
+                "reversed": geometry.reversed[0],
+            }
+            if geometry.kind == "path":
+                params = {
+                    "count": native_scalar(geometry.counts[0], ""),
+                    "spacing": native_scalar(geometry.spacing[0]),
+                    "orientation": "identical",
+                }
+                kind = "path"
+            elif geometry.kind == "circular":
+                params.update(
+                    count=native_scalar(geometry.counts[0], ""),
+                    angle=native_scalar(geometry.angle, "deg"),
+                    axis={"dir": list(geometry.direction)},
+                )
+                kind = "circular"
+            else:
+                params.update(
+                    count1=native_scalar(geometry.counts[0], ""),
+                    spacing1=native_scalar(geometry.spacing[0]),
+                    dir1=list(geometry.direction),
+                )
+                kind = "rectangular"
+                if geometry.kind == "rectangular":
+                    assert geometry.direction2 is not None
+                    params.update(
+                        count2=native_scalar(geometry.counts[1], ""),
+                        spacing2=native_scalar(geometry.spacing[1]),
+                        dir2=list(geometry.direction2),
+                        alignment2=native_alignment(geometry.alignment[1]),
+                        reversed2=geometry.reversed[1],
+                    )
+            count = math.prod(int(scalar_value(v)) for v in geometry.counts)
+            commands.append(
+                PlannedCommand(
+                    PatternCommand(kind, params, count, feature_index),
+                    source,
+                    pattern_path=geometry.path,
+                )
+            )
+            return len(commands) - 1
+        if isinstance(geometry, BodyRotateIR):
+            source = self._realize(geometry.source, (0, 0, 0), commands, copies)
+            pivot = geometry.source.origin_coordinates()
+            if any(isinstance(value, ScalarIR) for value in (*geometry.angles, *pivot)):
+                native_pivot = (
+                    native_scalar(pivot[0]),
+                    native_scalar(pivot[1]),
+                    native_scalar(pivot[2]),
+                )
+                result = source
+                axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+                for axis, angle in zip(axes, geometry.angles, strict=True):
+                    if angle != 0:
+                        rotation = RotateCommand(
+                            None,
+                            axis=axis,
+                            angle=native_scalar(angle, "deg"),
+                            origin=native_pivot,
+                        )
+                        commands.append(PlannedCommand(rotation, result))
+                        result = len(commands) - 1
+            else:
+                x, y, z = geometry.angles
+                matrix = about_point(
+                    (literal_dimension(x), literal_dimension(y), literal_dimension(z)),
+                    (
+                        literal_dimension(pivot[0]),
+                        literal_dimension(pivot[1]),
+                        literal_dimension(pivot[2]),
+                    ),
+                )
+                commands.append(PlannedCommand(RotateCommand(matrix), source))
+                result = len(commands) - 1
+            if position != (0, 0, 0):
+                commands.append(PlannedCommand(MoveCommand(position, None), result))
+                result = len(commands) - 1
+            return result
+        if isinstance(geometry, BodyRenameIR):
+            source = self._realize(geometry.source, position, commands, copies)
+            if geometry.source.name == geometry.name:
+                return source
+            commands.append(PlannedCommand(RenameBodyCommand(geometry.name), source))
+            return len(commands) - 1
+        if isinstance(geometry, BodyMirrorIR):
+            source = self._realize(geometry.source, (0, 0, 0), commands, copies)
+            if shape.name is not None:
+                # A removed body's name remains reserved by its history.
+                # Rename the source before reflecting it, then create the
+                # native mirror directly under the released authored name.
+                temporary = copies.mirror_source_name(shape.name, len(commands))
+                commands.append(PlannedCommand(RenameBodyCommand(temporary), source))
+                source = len(commands) - 1
+            commands.append(
+                PlannedCommand(
+                    MirrorCommand(geometry.plane, result_name=shape.name),
+                    source,
+                    expected_name=shape.name,
+                )
+            )
+            mirrored = len(commands) - 1
+            commands.append(PlannedCommand(RemoveCommand(), source))
+            if position != (0, 0, 0):
+                commands.append(PlannedCommand(MoveCommand(position, None), mirrored))
+                return len(commands) - 1
+            return mirrored
+        if isinstance(geometry, HoleIR):
+            if geometry.face is not None and position != (0, 0, 0):
+                raise _copy_error("Attached holes require an unshifted receiver.")
+            source = self._realize(geometry.source, position, commands, copies)
+            x, y, z = geometry.entry
+            px, py, pz = position
+            commands.append(
+                PlannedCommand(
+                    HoleCommand(
+                        (
+                            native_scalar(add_scalar(x, px)),
+                            native_scalar(add_scalar(y, py)),
+                            native_scalar(add_scalar(z, pz)),
+                        ),
+                        geometry.direction,
+                        None
+                        if geometry.diameter is None
+                        else native_scalar(geometry.diameter),
+                        None
+                        if isinstance(geometry.depth, Depth)
+                        else native_scalar(geometry.depth),
+                        options=_hole_options(geometry),
+                    ),
+                    source,
+                    expected_name=shape.name,
+                    hole_face=geometry.face,
+                )
+            )
+            return len(commands) - 1
+        if isinstance(geometry, EdgeModifierIR):
+            if geometry.flip:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Chamfer flip is not qualified on SolidCraft 0.50.0 (#184).",
+                    "backend_translation",
+                )
+            picks = (
+                plan_named_edges(
+                    geometry.source, geometry.edges, position, self._extrude.translate
+                )
+                if geometry.edges.kind in ("vertices", "profile")
+                else ()
+            )
+            source = self._realize(geometry.source, position, commands, copies)
+            provenance, transforms = (
+                _named_origin(commands, source) if picks else (None, ())
+            )
+            commands.append(
+                PlannedCommand(
+                    EdgeModifierCommand(
+                        native_scalar(geometry.size),
+                        geometry.edges,
+                        kind=geometry.kind,
+                        distance2=(
+                            None
+                            if geometry.distance2 is None
+                            else native_scalar(geometry.distance2)
+                        ),
+                        flip=geometry.flip,
+                    ),
+                    source,
+                    expected_name=shape.name,
+                    named_picks=picks,
+                    named_source=provenance,
+                    named_transforms=transforms,
+                )
+            )
+            return len(commands) - 1
+        if isinstance(geometry, BodyMoveIR):
+            source = self._realize(geometry.source, position, commands, copies)
+            dx, dy, dz = geometry.offset
+            move = MoveCommand(
+                (native_scalar(dx), native_scalar(dy), native_scalar(dz)), None
+            )
+            commands.append(PlannedCommand(move, source))
+            return len(commands) - 1
+        if isinstance(geometry, ExtrudeIR):
+            if geometry.through_all or (
+                isinstance(geometry.source, SketchIR)
+                and isinstance(geometry.source.plane, Face)
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Use a native face extrusion on its exact Boolean source.",
+                    "backend_translation",
+                )
+            extrusion = self._extrude.translate(geometry, f"Profile{len(commands) + 1}")
+            command = replace(extrusion.command, body_name=shape.name)
+            commands.append(
+                PlannedCommand(command, extrusion=extrusion, expected_name=shape.name)
+            )
+            if position != (0, 0, 0):
+                commands.append(
+                    PlannedCommand(MoveCommand(position, None), len(commands) - 1)
+                )
+            return len(commands) - 1
+        if not isinstance(geometry, BooleanIR):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No solid translator for {type(geometry).__name__}.",
+                "backend_translation",
+            )
+        right_geometry = geometry.right.geometry
+        if (
+            isinstance(right_geometry, ExtrudeIR)
+            and isinstance(right_geometry.source, SketchIR)
+            and isinstance(right_geometry.source.plane, Face)
+        ):
+            if (
+                right_geometry.source.plane.owner is not geometry.left
+                or geometry.operation not in {"join", "cut"}
+                or position != (0, 0, 0)
+                or geometry.right.position != (0, 0, 0)
+                or geometry.right.name is not None
+                or id(geometry.right) in copies.dependencies
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Face extrusion requires the exact unshifted Boolean source.",
+                    "backend_translation",
+                )
+            left = self._realize(geometry.left, position, commands, copies)
+            extrusion = self._extrude.translate(right_geometry)
+            command = replace(extrusion.command, operation=geometry.operation)
+            commands.append(
+                PlannedCommand(
+                    command, left, extrusion=extrusion, expected_name=shape.name
+                )
+            )
+            return len(commands) - 1
+        # A union can use its completed right subtree as the native target.
+        # This preserves the authored grouping without a temporary primitive body.
+        if (
+            geometry.operation == "join"
+            and shape.name is None
+            and id(geometry.left) not in copies.dependencies
+            and not isinstance(
+                geometry.left.geometry,
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    BodyCopyIR,
+                    BodyRenameIR,
+                    BodyPatternIR,
+                    EdgeModifierIR,
+                    HoleIR,
+                    BodyRotateIR,
+                    ExtrudeIR,
+                ),
+            )
+            and isinstance(geometry.right.geometry, BooleanIR)
+        ):
+            right = self._realize(geometry.right, position, commands, copies)
+            return self._apply(geometry.left, position, "join", right, commands, copies)
+        left = self._realize(geometry.left, position, commands, copies)
+        return self._apply(
+            geometry.right, position, geometry.operation, left, commands, copies
+        )
+
+    def _apply(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        operation: str,
+        target: int,
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Apply a primitive directly or realize a composite tool then combine.
+
+        The returned index identifies the operation's observed result.
+        """
+        geometry = shape.geometry
+        if id(shape) not in copies.dependencies and not isinstance(
+            geometry,
+            (
+                BooleanIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyPatternIR,
+                EdgeModifierIR,
+                HoleIR,
+                BodyRotateIR,
+                ExtrudeIR,
+            ),
+        ):
+            primitive = shape.primitive_geometry()
+            translator = self._primitive_translator(primitive)
+            commands.append(
+                PlannedCommand(
+                    translator.translate(
+                        primitive, _primitive_position(shape, parent), operation, None
+                    ),
+                    target,
+                )
+            )
+        else:
+            tool = self._realize(shape, parent, commands, copies)
+            commands.append(PlannedCommand(CombineCommand(operation), target, tool))
+        return len(commands) - 1
+
+    def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:
+        """Select a registered translator or fail before executing commands."""
+        translator = self._translators.get(type(geometry))
+        if translator is None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No solid translator for {type(geometry).__name__}.",
+                "backend_translation",
+            )
+        return translator
+
+
+@dataclass
+class _CopyPlan:
+    """Track only explicit copy dependencies by authored object identity."""
+
+    dependencies: dict[int, list[ShapeIR]] = field(default_factory=dict)
+    results: dict[int, int] = field(default_factory=dict)
+    seen: set[int] = field(default_factory=set)
+    names: set[str] = field(default_factory=set)
+    named_features: dict[str, int] = field(default_factory=dict)
+
+    def collect(self, shape: ShapeIR) -> None:
+        if id(shape) in self.seen:
+            return
+        self.seen.add(id(shape))
+        if shape.name is not None:
+            self.names.add(shape.name)
+        geometry = shape.geometry
+        if isinstance(geometry, BodyCopyIR):
+            self.dependencies.setdefault(id(geometry.source), []).append(shape)
+        if isinstance(
+            geometry,
+            (
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyRotateIR,
+                BodyPatternIR,
+                EdgeModifierIR,
+                HoleIR,
+            ),
+        ):
+            self.collect(geometry.source)
+        elif isinstance(geometry, BooleanIR):
+            self.collect(geometry.left)
+            self.collect(geometry.right)
+
+    def mirror_source_name(self, name: str, index: int) -> str:
+        """Reserve a deterministic temporary historical source label."""
+        while True:
+            candidate = f"__forge_mirror_{index}_{name[:80]}"
+            if candidate not in self.names:
+                self.names.add(candidate)
+                return candidate
+            index += 1
+
+
+def _named_origin(
+    commands: list[PlannedCommand], source: int
+) -> tuple[int, tuple[Matrix4, ...]]:
+    """Trace exact target history and retain only supported rigid transforms."""
+    transforms: list[Matrix4] = []
+    while True:
+        step = commands[source]
+        command = step.command
+        if step.extrusion is not None and step.target is None:
+            return source, tuple(reversed(transforms))
+        if isinstance(command, MoveCommand):
+            x, y, z = command.offset
+            if not all(isinstance(value, (int, float)) for value in (x, y, z)):
+                raise _named_history_error("Symbolic body moves are not qualified.")
+            assert isinstance(x, (int, float))
+            assert isinstance(y, (int, float))
+            assert isinstance(z, (int, float))
+            transforms.append(((1, 0, 0, x), (0, 1, 0, y), (0, 0, 1, z), (0, 0, 0, 1)))
+        elif isinstance(command, RotateCommand):
+            if command.matrix is None:
+                raise _named_history_error("Symbolic body rotations are not qualified.")
+            transforms.append(command.matrix)
+        elif not isinstance(
+            command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
+        ) and (getattr(command, "operation", None) != "cut"):
+            raise _named_history_error("Unsupported named material history.")
+        if step.target is None:
+            raise _named_history_error("Missing observed extrusion source.")
+        source = step.target
+
+
+def _named_history_error(message: str) -> ForgeError:
+    return ForgeError("BACKEND_UNSUPPORTED_OPERATION", message, "backend_translation")
+
+
+def _available(index: int, commands: list[PlannedCommand]) -> bool:
+    return not any(
+        step.tool == index
+        or (
+            step.target == index
+            and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
+        )
+        for step in commands[index + 1 :]
+    )
+
+
+def _copy_error(message: str) -> ForgeError:
+    return ForgeError("INVALID_BODY_COPY", message, "backend_translation")
+
+
+def _position(
+    shape: ShapeIR, parent: tuple[float, float, float]
+) -> tuple[float, float, float]:
+    if not isinstance(shape, ShapeIR):
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Expected a typed ShapeIR.",
+            "backend_translation",
+        )
+    x, y, z = parent
+    try:
+        px, py, pz = shape.center_position()
+    except ForgeError as error:
+        if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+            raise
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Native placement requires a numeric relative reference frame.",
+            "backend_translation",
+            details={"geometry": type(shape.geometry).__name__},
+        ) from error
+    return (x + px, y + py, z + pz)
+
+
+def _primitive_position(
+    shape: ShapeIR, parent: tuple[float, float, float]
+) -> ScalarXYZ:
+    x, y, z = parent
+    if isinstance(shape.geometry, (AttachmentIR, AlignmentIR)):
+        return _position(shape, parent)
+    px, py, pz = shape.primitive_center_coordinates()
+    return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
+
+
+def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:
+    options = geometry.options
+    params: dict[str, object] = {}
+    if isinstance(options, CounterboreIR):
+        params.update(
+            type="counterbore",
+            cb_diameter=native_scalar(options.diameter),
+            cb_depth=native_scalar(options.depth),
+        )
+    elif isinstance(options, CountersinkIR):
+        params.update(
+            type="countersink",
+            cs_diameter=native_scalar(options.diameter),
+            cs_angle=native_scalar(options.angle, "deg"),
+        )
+    elif isinstance(options, HoleThreadIR):
+        params.update(thread=options.thread, hand=options.hand, modeled=options.modeled)
+        if options.depth is not None:
+            params["thread_depth"] = native_scalar(options.depth)
+        if options.ease_out is not None:
+            params["ease_out"] = (
+                options.ease_out
+                if isinstance(options.ease_out, str)
+                else native_scalar(options.ease_out)
+            )
+    return tuple(params.items())
