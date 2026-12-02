@@ -30,6 +30,10 @@ def test_edge_modifier(kind, selector):
             edges = _query(backend, "model.edges", {"body": body})["edges"]
             faces = _query(backend, "model.faces", {"body": body})["faces"]
             evidence.update(edges=edges, faces=faces)
+            (unmodified,) = forge.measure()
+            evidence["unmodified"] = asdict(unmodified)
+            top = next(f for f in faces if f["plane_normal"] == [0, 0, 1])
+            planar = {f["name"] for f in faces if f["plane_normal"] is not None}
             if selector == "vertical":
                 chosen = [
                     e for e in edges
@@ -37,15 +41,18 @@ def test_edge_modifier(kind, selector):
                     and abs(e["end"][2] - e["start"][2]) > 14
                     and math.dist(e["start"][:2], e["end"][:2]) < 1e-6
                     and abs(e["length"] - 15) < 1e-6
+                    and len(set(e["name"].split("|"))) == 2
+                    and set(e["name"].split("|")) <= planar
                 ]
                 assert len(chosen) == 4
             elif selector == "top":
-                chosen = [e for e in edges if abs(e["mid"][2] - 7.5) < 1e-6]
+                chosen = [e for e in edges if top["name"] in e["name"].split("|")]
                 assert len(chosen) == 4
             else:
+                cylinder = next(f for f in faces if f.get("cylinder"))
                 chosen = [
-                    e for e in edges if abs(e["mid"][2] - 7.5) < 1e-6
-                    and abs(e["length"] - 12 * math.pi) < 1e-5
+                    e for e in edges
+                    if set(e["name"].split("|")) == {top["name"], cylinder["name"]}
                 ]
                 assert len(chosen) == 1
             evidence["selected"] = chosen
@@ -56,6 +63,8 @@ def test_edge_modifier(kind, selector):
                 "tangent_chain": False,
                 "radius" if kind == "fillet" else "distance": "edge_mm",
             }
+            if selector == "hole":
+                params["edges"] = [[6, 0, 7.5]]
             if kind == "fillet":
                 params["fit"] = "exact"
             response = _query(backend, f"solid.{kind}", params)
@@ -65,7 +74,7 @@ def test_edge_modifier(kind, selector):
             (measured,) = forge.measure()
             evidence["before"] = asdict(measured)
             assert measured.closed
-            _volume(measured.volume_mm3, kind, selector, 2)
+            _volume(measured.volume_mm3, kind, selector, 2, unmodified.volume_mm3)
             forge.save(output / "model.sc")
             forge.screenshot(output / "preview.png")
         finally:
@@ -83,7 +92,7 @@ def test_edge_modifier(kind, selector):
             (edited,) = fresh.measure()
             assert edited.closed and edited.name == body
             assert edited.volume_mm3 < measured.volume_mm3
-            _volume(edited.volume_mm3, kind, selector, 3)
+            _volume(edited.volume_mm3, kind, selector, 3, unmodified.volume_mm3)
             evidence["after"] = asdict(edited)
             evidence["edited_feature"] = _query(reopened, "timeline.inspect", {"feature": response["feature"]})
             fresh.save(output / "edited.sc")
@@ -109,13 +118,11 @@ def test_oversized_fillet_rejected():
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
-def _volume(volume, kind, selector, radius):
-    base = 80 * 50 * 15
+def _volume(volume, kind, selector, radius, base):
     if selector == "vertical":
         removal = 4 * 15 * radius ** 2 * (1 - math.pi / 4 if kind == "fillet" else .5)
         assert volume == pytest.approx(base - removal)
     elif selector == "hole":
-        base -= math.pi * 6 ** 2 * 15
         if kind == "chamfer":
             removal = math.pi * radius ** 2 * (6 + radius / 3)
             assert volume == pytest.approx(base - removal)
