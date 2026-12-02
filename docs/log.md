@@ -485,3 +485,28 @@ swap: two top-side tests passed, both vertical swap assertions fail
 by documented tie behavior. Keep explicit Forge rejection until contract
 review. Plugin project owns final 0.53 pin, cross-platform host tests,
 and outstanding RustPython source-location diagnostic parity.
+
+## 2026-12-02 — S41–S43 accepted and consumer parity priority
+
+S41 #200 accepted on dev 190a41dd after full active-step run 46901728765
+(805 tests). S42 #203 accepted on dev d3e0525a after current-head run
+46904815734 (821 tests). Native named edge selection, patterns and mirrors;
+feature mirror and grouped feature patterns remain deferred. Historical
+snapshots unchanged.
+
+S43 #204 final ready-for-review run 46919333347 passed lint, format, mypy
+(130 source files), 51 static/tool, 528 unit, 51 integration, 213 native,
+1 docs (844 tests). Squash merged dev 70ebed8baeab222313a353a370acbbe6e4d709f2;
+exact accepted tree identical to tested 720f3ddb. Native blind/through-all,
+counterbore, countersink and threaded holes, absolute and attached-face
+placement, upstream height edit, named feature patterns, independent rotated
+receiver isolation and modeled left-hand thread. Heavy modeled thread has a
+separate collection. The draft wording in S43 README predates final acceptance;
+actual YAML contracts, native evidence and this log supersede that wording.
+No historical snapshot edits or stable promotion.
+
+#207 merged main 6259dd69: S45 placement parity correction (#205) before
+Cone/Torus; finish S44 first. Consumer regression is valid public input rejected
+by numeric backend lowering, not a SolidCraft kernel failure. S44 #206 is
+unaccepted; native rounded-rectangle radius recompute and polygon construction
+identities under investigation. Maintain strict geometry checks.
