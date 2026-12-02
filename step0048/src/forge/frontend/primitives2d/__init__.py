@@ -20,6 +20,11 @@ from forge.frontend.primitives2d.rectangle import Rectangle2D
 from forge.frontend.primitives2d.regular_polygon import RegularPolygon2D
 from forge.frontend.primitives2d.rounded_rectangle import RoundedRectangle2D
 from forge.frontend.primitives2d.shape import Shape2D
+from forge.frontend.primitives2d.slot import (
+    SlotCenterPoint2D,
+    SlotCenterToCenter2D,
+    SlotOverall2D,
+)
 
 __all__ = [
     "ArcBy",
@@ -40,4 +45,7 @@ __all__ = [
     "Ellipse2D",
     "RegularPolygon2D",
     "Shape2D",
+    "SlotCenterPoint2D",
+    "SlotCenterToCenter2D",
+    "SlotOverall2D",
 ]

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
 from forge.ir.scalar import ScalarIR, scalar_value
@@ -374,6 +374,46 @@ class ProfileMoveIR(ProfileIR):
         }
 
 
+@dataclass(frozen=True)
+class StraightSlot2DIR(ProfileIR):
+    """Native straight slot with authored measurement convention."""
+
+    construction: Literal["center_to_center", "overall", "center_point"]
+    p0: tuple[float | ScalarIR, float | ScalarIR]
+    p1: tuple[float | ScalarIR, float | ScalarIR]
+    width: float | ScalarIR
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate points, width and nondegenerate material boundary."""
+        if self.construction not in ("center_to_center", "overall", "center_point"):
+            raise _invalid_contour("Unknown straight slot construction.")
+        _validate_position(self.p0)
+        _validate_position(self.p1)
+        _validate_position(self.position)
+        object.__setattr__(
+            self, "width", positive_scalar_dimension(self.width, "width")
+        )
+        x0, y0 = (scalar_value(v) for v in self.p0)
+        x1, y1 = (scalar_value(v) for v in self.p1)
+        length = math.hypot(x1 - x0, y1 - y0)
+        if length == 0 or (
+            self.construction == "overall" and length <= scalar_value(self.width)
+        ):
+            raise _invalid_contour("Degenerate slot or overall length not above width.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the two authored points and their measurement convention."""
+        return {
+            "type": "straight_slot2d",
+            "construction": self.construction,
+            "p0": [dimension_dict(v) for v in self.p0],
+            "p1": [dimension_dict(v) for v in self.p1],
+            "width": dimension_dict(self.width),
+            "position": [dimension_dict(v) for v in self.position],
+        }
+
+
 SketchEntityIR = (
     Rectangle2DIR
     | Circle2DIR
@@ -381,6 +421,7 @@ SketchEntityIR = (
     | RoundedRectangle2DIR
     | Ellipse2DIR
     | RegularPolygon2DIR
+    | StraightSlot2DIR
 )
 
 
