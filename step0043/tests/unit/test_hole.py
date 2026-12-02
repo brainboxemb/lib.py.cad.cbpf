@@ -2,7 +2,18 @@
 
 import pytest
 
-from forge import Box, Depth, ForgeError, Hole, Parameter, Vector, feature
+from forge import (
+    Box,
+    CounterboreHole,
+    CountersinkHole,
+    Depth,
+    ForgeError,
+    Hole,
+    Parameter,
+    ThreadedHole,
+    Vector,
+    feature,
+)
 from forge.backend.solidcraft.translators import ShapeTranslator
 from forge.ir.model import ModelIR
 
@@ -54,3 +65,31 @@ def test_hole_requires_placement_and_direction():
         Box(60, 40, 10) - Hole(d=6)
     with pytest.raises(ForgeError):
         Hole(d=6).at(0, 0, 5)
+
+
+@pytest.mark.parametrize(
+    ("hole", "expected"),
+    [
+        (
+            CounterboreHole(
+                d=6, counterbore_d=12, counterbore_depth=3, direction=Vector(0, 0, -1)
+            ),
+            {"type": "counterbore", "cb_diameter": 12, "cb_depth": 3},
+        ),
+        (
+            CountersinkHole(d=6, countersink_d=12, direction=Vector(0, 0, -1)),
+            {"type": "countersink", "cs_diameter": 12, "cs_angle": 90},
+        ),
+        (
+            ThreadedHole(thread="M6", depth=8, direction=Vector(0, 0, -1)),
+            {"thread": "M6", "hand": "right", "modeled": False, "depth": 8},
+        ),
+    ],
+)
+def test_native_hole_options(hole, expected):
+    model = Box(60, 40, 10) - hole.at(0, 0, 5)
+    plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    params = plan[1].bind(["Plate"]).to_dict()["params"]
+    assert all(params[key] == value for key, value in expected.items())
+    if isinstance(hole, ThreadedHole):
+        assert "diameter" not in params

@@ -12,9 +12,10 @@ class HoleCommand(Command):
 
     position: tuple[float | str, float | str, float | str]
     direction: XYZ
-    diameter: float | str
+    diameter: float | str | None
     depth: float | str | None = None
     body: str | None = None
+    options: tuple[tuple[str, object], ...] = ()
 
     def bind(self, target: str | None, tool: str | None) -> "HoleCommand":
         """Bind the one live receiver; no independent tool body exists."""
@@ -29,9 +30,11 @@ class HoleCommand(Command):
         params: dict[str, object] = {
             "position": list(self.position),
             "direction": list(self.direction),
-            "diameter": self.diameter,
             "targets": [self.body],
         }
+        if self.diameter is not None:
+            params["diameter"] = self.diameter
+        params.update(self.options)
         if self.depth is not None:
             params["depth"] = self.depth
         return {"command": "solid.hole", "params": params}

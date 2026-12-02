@@ -9,6 +9,7 @@ def test_layer_dependencies() -> None:
         "frontend/hole.py": {
             "__future__",
             "dataclasses",
+            "typing",
             "forge.frontend.parameters",
             "forge.ir.dimensions",
             "forge.ir.shape",

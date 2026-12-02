@@ -1004,14 +1004,126 @@ class Depth(Enum):
 
 
 @dataclass(frozen=True)
+class CounterboreIR:
+    """Cylindrical recess dimensions for a drilled hole."""
+
+    diameter: ScalarValue
+    depth: ScalarValue
+
+    def __post_init__(self) -> None:
+        """Validate positive recess dimensions."""
+        object.__setattr__(
+            self, "diameter", positive_scalar_dimension(self.diameter, "counterbore_d")
+        )
+        object.__setattr__(
+            self, "depth", positive_scalar_dimension(self.depth, "counterbore_depth")
+        )
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the recess dimensions."""
+        return {
+            "type": "counterbore",
+            "diameter": dimension_dict(self.diameter),
+            "depth": dimension_dict(self.depth),
+        }
+
+
+@dataclass(frozen=True)
+class CountersinkIR:
+    """Conical recess diameter and included angle in degrees."""
+
+    diameter: ScalarValue
+    angle: ScalarValue
+
+    def __post_init__(self) -> None:
+        """Validate the initial diameter and included angle."""
+        object.__setattr__(
+            self, "diameter", positive_scalar_dimension(self.diameter, "countersink_d")
+        )
+        angle = positive_scalar_dimension(self.angle, "countersink_angle")
+        if scalar_value(angle) >= 180:
+            raise ForgeError(
+                "INVALID_HOLE", "Expected an angle below 180 degrees.", "model_definition"
+            )
+        object.__setattr__(self, "angle", angle)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the recess diameter and included angle."""
+        return {
+            "type": "countersink",
+            "diameter": dimension_dict(self.diameter),
+            "angle": dimension_dict(self.angle),
+        }
+
+
+@dataclass(frozen=True)
+class HoleThreadIR:
+    """Native tapped-hole designation and optional modeled groove."""
+
+    thread: str
+    hand: Literal["right", "left"] = "right"
+    depth: ScalarValue | None = None
+    modeled: bool = False
+    ease_out: ScalarValue | Literal["standard", "short"] | None = None
+
+    def __post_init__(self) -> None:
+        """Validate thread options independent of the native standard table."""
+        if (
+            not isinstance(self.thread, str)
+            or not self.thread.strip()
+            or self.hand not in ("right", "left")
+            or type(self.modeled) is not bool
+        ):
+            raise ForgeError(
+                "INVALID_HOLE", "Invalid tapped-hole options.", "model_definition"
+            )
+        if self.depth is not None:
+            object.__setattr__(
+                self, "depth", positive_scalar_dimension(self.depth, "thread_depth")
+            )
+        if self.ease_out is not None:
+            if not self.modeled:
+                raise ForgeError(
+                    "INVALID_HOLE", "Ease-out requires modeled thread.", "model_definition"
+                )
+            if isinstance(self.ease_out, str):
+                if self.ease_out not in ("standard", "short"):
+                    raise ForgeError(
+                        "INVALID_HOLE", "Unknown thread ease-out.", "model_definition"
+                    )
+            else:
+                object.__setattr__(
+                    self,
+                    "ease_out",
+                    positive_scalar_dimension(self.ease_out, "ease_out"),
+                )
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the authored thread and groove options."""
+        return {
+            "type": "threaded",
+            "thread": self.thread,
+            "hand": self.hand,
+            "depth": None if self.depth is None else dimension_dict(self.depth),
+            "modeled": self.modeled,
+            "ease_out": (
+                self.ease_out
+                if isinstance(self.ease_out, str) or self.ease_out is None
+                else dimension_dict(self.ease_out)
+            ),
+        }
+
+
+@dataclass(frozen=True)
 class HoleIR:
     """Ordered drilling operation on exactly one source body."""
 
     source: ShapeIR
-    diameter: ScalarValue
+    diameter: ScalarValue | None
     depth: ScalarValue | Depth
     entry: ScalarXYZ
     direction: XYZ
+    options: CounterboreIR | CountersinkIR | HoleThreadIR | None = None
 
     def __post_init__(self) -> None:
         """Validate initial dimensions and retain symbolic entry coordinates."""
@@ -1019,22 +1131,59 @@ class HoleIR:
             raise ForgeError(
                 "INVALID_HOLE", "Expected one receiver body.", "model_definition"
             )
-        object.__setattr__(
-            self, "diameter", positive_scalar_dimension(self.diameter, "diameter")
-        )
-        if self.depth is not Depth.THROUGH_ALL:
+        if self.diameter is not None:
+            object.__setattr__(
+                self, "diameter", positive_scalar_dimension(self.diameter, "diameter")
+            )
+        elif not isinstance(self.options, HoleThreadIR):
+            raise ForgeError(
+                "INVALID_HOLE", "Expected a drill diameter.", "model_definition"
+            )
+        if not isinstance(self.depth, Depth):
             object.__setattr__(
                 self, "depth", positive_scalar_dimension(self.depth, "depth")
             )
         object.__setattr__(self, "entry", _scalar_coordinates(*self.entry))
         object.__setattr__(self, "direction", Vector(*self.direction).unit_vector())
+        options = self.options
+        if isinstance(options, (CounterboreIR, CountersinkIR)):
+            if self.diameter is None or scalar_value(options.diameter) <= scalar_value(
+                self.diameter
+            ):
+                raise ForgeError(
+                    "INVALID_HOLE",
+                    "Recess diameter must exceed drill diameter.",
+                    "model_definition",
+                )
+        if isinstance(options, CounterboreIR) and not isinstance(self.depth, Depth):
+            if scalar_value(options.depth) >= scalar_value(self.depth):
+                raise ForgeError(
+                    "INVALID_HOLE",
+                    "Counterbore depth must be less than drill depth.",
+                    "model_definition",
+                )
+        if isinstance(options, HoleThreadIR) and options.depth is not None:
+            if not isinstance(self.depth, Depth) and scalar_value(
+                options.depth
+            ) > scalar_value(self.depth):
+                raise ForgeError(
+                    "INVALID_HOLE", "Thread exceeds drill depth.", "model_definition"
+                )
+        if options is not None and not isinstance(
+            options, (CounterboreIR, CountersinkIR, HoleThreadIR)
+        ):
+            raise ForgeError(
+                "INVALID_HOLE", "Expected typed hole options.", "model_definition"
+            )
 
     def to_dict(self) -> dict[str, object]:
         """Retain the receiver, entry and dimensions, not backend identifiers."""
         return {
             "type": "hole",
             "source": self.source.to_dict(),
-            "diameter": dimension_dict(self.diameter),
+            "diameter": (
+                None if self.diameter is None else dimension_dict(self.diameter)
+            ),
             "depth": (
                 self.depth.value
                 if isinstance(self.depth, Depth)
@@ -1042,6 +1191,7 @@ class HoleIR:
             ),
             "entry": [dimension_dict(value) for value in self.entry],
             "direction": list(self.direction),
+            "options": None if self.options is None else self.options.to_dict(),
         }
 
 

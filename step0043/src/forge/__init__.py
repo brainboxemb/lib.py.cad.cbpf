@@ -26,7 +26,7 @@ from forge.frontend import (
 )
 from forge.frontend.component import ChildReference, Occurrence, component
 from forge.frontend.feature import Feature, feature
-from forge.frontend.hole import Hole
+from forge.frontend.hole import CounterboreHole, CountersinkHole, Hole, ThreadedHole
 from forge.frontend.parameters import Parameter, half, midpoint, num
 from forge.ir.shape import Depth, Face, Reference
 from forge.shared.diagnostics import ForgeError
@@ -79,6 +79,9 @@ __all__ = [
     "Direction",
     "Depth",
     "Hole",
+    "CounterboreHole",
+    "CountersinkHole",
+    "ThreadedHole",
     "Face",
     "Edges",
     "Faces",

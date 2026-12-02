@@ -35,10 +35,13 @@ from forge.ir.shape import (
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
+    CounterboreIR,
+    CountersinkIR,
     Depth,
     EdgeModifierIR,
-    HoleIR,
     Face,
+    HoleIR,
+    HoleThreadIR,
     ShapeIR,
 )
 from forge.ir.sketch import SketchIR
@@ -356,10 +359,13 @@ class ShapeTranslator:
                             native_scalar(add_scalar(z, pz)),
                         ),
                         geometry.direction,
-                        native_scalar(geometry.diameter),
+                        None
+                        if geometry.diameter is None
+                        else native_scalar(geometry.diameter),
                         None
                         if isinstance(geometry.depth, Depth)
                         else native_scalar(geometry.depth),
+                        options=_hole_options(geometry),
                     ),
                     source,
                     expected_name=shape.name,
@@ -670,3 +676,31 @@ def _position(
     x, y, z = parent
     px, py, pz = shape.center_position()
     return (x + px, y + py, z + pz)
+
+
+def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:
+    options = geometry.options
+    params: dict[str, object] = {}
+    if isinstance(options, CounterboreIR):
+        params.update(
+            type="counterbore",
+            cb_diameter=native_scalar(options.diameter),
+            cb_depth=native_scalar(options.depth),
+        )
+    elif isinstance(options, CountersinkIR):
+        params.update(
+            type="countersink",
+            cs_diameter=native_scalar(options.diameter),
+            cs_angle=native_scalar(options.angle, "deg"),
+        )
+    elif isinstance(options, HoleThreadIR):
+        params.update(thread=options.thread, hand=options.hand, modeled=options.modeled)
+        if options.depth is not None:
+            params["thread_depth"] = native_scalar(options.depth)
+        if options.ease_out is not None:
+            params["ease_out"] = (
+                options.ease_out
+                if isinstance(options.ease_out, str)
+                else native_scalar(options.ease_out)
+            )
+    return tuple(params.items())
