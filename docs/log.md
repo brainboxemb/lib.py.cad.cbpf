@@ -405,3 +405,15 @@ seed suppression affects newly generated copies. Do not emulate unsupported
 behavior. Circular suppression and chained suppressed grids deferred.
 S34/S35 feasibility #164 run 46743892053 passed 136 backend tests.
 S34 implementation candidate #165; no promotion to main.
+
+## 2026-12-02 — Pattern API correction and basic modeling priority
+
+Change 0059 #166 accepted on main. Retrospective S33/S34 correction #165
+passed combined final qualification 46831413141 (664/676 tests) and squash
+merged dev b2eeef92. Permanent qualification/publication pending. The
+maintainer approved explicit named feature references in S35 via
+with feature("hole") as hole, separating body results from history
+operations; suppression/configuration remain separate future contracts.
+The maintainer requested basic model breadth before deeper parametrization:
+S36 solid fillet, S37 solid chamfer; former S36/S37 move to S38/S39.
+No existing accepted snapshots renumbered. No source promotion to main.
