@@ -90,3 +90,15 @@ Keep fail-closed Forge contract in S40 pending separate review of
 deterministic face choice and qualification of native top-side flip.
 Official release specifies design format 76; preserve original old
 documents when saving migrated copies in 0.53.
+
+Final qualification 46875530619 passed 48 static, 497 unit, 51
+integration, 180 native and one documentation test (777 total), lint,
+format and mypy. Actual published S39 saved-design migration succeeded,
+including edit and save/reopen, with original bytes unchanged. S40 #193
+squash merged dev d5eec1513d35057227e54950d51bc641b64a52c4.
+The subsequent independent flip probe 46875786785 passed both top-side
+index/point orientation cases (181 passed, two vertical swap assertions
+failed). Thus the native up/down chooser is confirmed, but Forge retains
+the bounded flip rejection until its contract is reviewed.
+Plugin project may now pin accepted S40; its separate 0.53 host and
+diagnostic qualification remain outstanding. No plugin source edits.
