@@ -89,8 +89,12 @@ def test_local_hole_selection_uses_actual_modified_receiver():
         {
             "body": "Observed",
             "faces": [
-                {"index": 4, "plane_normal": [0, 0, 1],
-                 "point": [10, 5, 5], "exact": True}
+                {
+                    "index": 4,
+                    "plane_normal": [0, 0, 1],
+                    "point": [10, 5, 5],
+                    "exact": True,
+                }
             ],
         },
     )
@@ -106,8 +110,12 @@ def test_local_cylinder_axis_is_not_component_top():
         {
             "body": "Observed",
             "faces": [
-                {"index": 2, "plane_normal": [1, 0, 0],
-                 "point": [10, 0, 0], "exact": True}
+                {
+                    "index": 2,
+                    "plane_normal": [1, 0, 0],
+                    "point": [10, 0, 0],
+                    "exact": True,
+                }
             ],
         },
     )

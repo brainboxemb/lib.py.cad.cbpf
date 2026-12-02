@@ -4,10 +4,10 @@ import pytest
 
 from forge import (
     Box,
-    Edges,
     CounterboreHole,
     CountersinkHole,
     Depth,
+    Edges,
     ForgeError,
     Hole,
     Parameter,
@@ -109,12 +109,10 @@ def test_face_hole_receiver_identity():
 
 def test_radius_alternatives_and_symbolic_identity():
     assert Hole(r=3) == Hole(d=6)
-    assert CounterboreHole(
-        r=3, counterbore_r=6, counterbore_depth=3
-    ) == CounterboreHole(d=6, counterbore_d=12, counterbore_depth=3)
-    assert CountersinkHole(r=3, countersink_r=6) == CountersinkHole(
-        d=6, countersink_d=12
+    assert CounterboreHole(r=3, counterbore_r=6, counterbore_depth=3) == CounterboreHole(
+        d=6, counterbore_d=12, counterbore_depth=3
     )
+    assert CountersinkHole(r=3, countersink_r=6) == CountersinkHole(d=6, countersink_d=12)
     assert ThreadedHole(thread="M6", r=2.5) == ThreadedHole(thread="M6", d=5)
     assert ThreadedHole(thread="M6").diameter is None
     plate = Box(60, 40, 10)
@@ -133,8 +131,12 @@ def test_radius_alternatives_and_symbolic_identity():
         (CounterboreHole, {"d": 6, "counterbore_depth": 3}),
         (
             CounterboreHole,
-            {"d": 6, "counterbore_d": 12, "counterbore_r": 6,
-             "counterbore_depth": 3},
+            {
+                "d": 6,
+                "counterbore_d": 12,
+                "counterbore_r": 6,
+                "counterbore_depth": 3,
+            },
         ),
         (CountersinkHole, {"d": 6, "countersink_d": 12, "countersink_r": 6}),
         (ThreadedHole, {"thread": "M6", "d": 5, "r": 2.5}),
