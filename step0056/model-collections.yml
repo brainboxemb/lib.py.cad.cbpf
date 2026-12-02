@@ -43,6 +43,8 @@ collections:
     - test_runtime_migration.py
     - test_session_notifications_native.py
   holes:
+    - test_hole_inferred_direction_native.py
+    - test_consumer_bracket_native.py
     - test_hole_native.py
     - test_consumer_plate_native.py
   basic-2d:
@@ -68,6 +70,8 @@ collections:
   native-placement-probe:
     - test_native_placement_probe.py
 dependencies:
+  tests/backend/test_hole_inferred_direction_native.py: [holes]
+  tests/backend/test_consumer_bracket_native.py: [holes, edges]
   tests/backend/test_native_placement_probe.py: [native-placement-probe]
   tests/backend/test_mounting_rail_native.py: [mounting-rail]
   tests/backend/test_curved_slots_native.py: [curved-slots]
