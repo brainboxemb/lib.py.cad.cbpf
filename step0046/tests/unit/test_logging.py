@@ -43,7 +43,7 @@ def test_load_failure_keeps_diagnostic(tmp_path):
     forge = Forge()
     forge.configure_logging(tmp_path, level="WARNING")
     with pytest.raises(ForgeError) as caught:
-        forge.load_file_model(STEP / "examples/unsupported_cone/model.py")
+        forge.load_file_model(STEP / "examples/unsupported_shell/model.py")
     directory = forge.session_directory
     records = json.loads((directory / "diagnostics.json").read_text())
     assert records == [{**caught.value.to_dict(), "severity": "ERROR"}]

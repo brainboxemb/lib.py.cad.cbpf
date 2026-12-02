@@ -184,7 +184,12 @@ def round_dimension(
         factor = 2.0
     elif d is not None and as_radius:
         factor = 0.5
-    return scale_scalar(scalar, factor)
+    if factor == 1:
+        return scalar
+    try:
+        return scale_scalar(scalar, factor)
+    except OverflowError as error:
+        raise invalid_dimension(label, "finite") from error
 
 
 def bind_parameter(name: str, value: object) -> object:
