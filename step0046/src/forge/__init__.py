@@ -8,6 +8,7 @@ from forge.frontend import (
     Circle2D,
     Close,
     Component,
+    Cone,
     Cylinder,
     Down,
     Ellipse2D,
@@ -25,6 +26,7 @@ from forge.frontend import (
     SketchProfileSelection,
     Sphere,
     Start,
+    Torus,
     Up,
 )
 from forge.frontend.component import ChildReference, Occurrence, component
@@ -84,6 +86,7 @@ __all__ = [
     "ChildReference",
     "Circle2D",
     "Component",
+    "Cone",
     "Cylinder",
     "Direction",
     "Depth",
@@ -110,6 +113,7 @@ __all__ = [
     "SketchPattern",
     "SketchProfileSelection",
     "Sphere",
+    "Torus",
     "Vector",
     "cadmath",
     "component",
