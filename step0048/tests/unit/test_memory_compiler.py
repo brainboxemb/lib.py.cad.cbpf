@@ -16,6 +16,8 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
     "name",
     [
         "absolute_box",
+        "cone",
+        "torus",
         "parameter_box",
         "sketch_plate",
         "extrude_cut",

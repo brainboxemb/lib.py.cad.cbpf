@@ -538,6 +538,7 @@ def test_layer_dependencies() -> None:
             "forge.ir",
         },
         "frontend/primitives3d/sphere.py": {
+            "forge.shared.diagnostics",
             "forge.frontend.parameters",
             "forge.frontend.primitives3d.shape",
             "forge.ir",

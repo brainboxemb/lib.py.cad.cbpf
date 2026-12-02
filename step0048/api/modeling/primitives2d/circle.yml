@@ -5,6 +5,7 @@ summary: Create a centered circle independently or in the active sketch.
 description: |
   Create a centered circle independently or in the active sketch. Sketch coordinates are local to the selected plane.
   Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit.
+  Supply exactly one of d (diameter) or r (radius). Both preserve symbolic dependencies.
   No solid is produced.
   Coordinates, dimensions and corner radii accept symbolic scalars.
 usage:
@@ -19,7 +20,8 @@ usage:
       
       model = sketch
 parameters:
-  - {name: d, type: Scalar, kind: keyword-only, unit: mm, description: Positive diameter.}
+  - {name: d, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: Positive diameter; alternative to r.}
+  - {name: r, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: Positive radius; alternative to d.}
 returns: Circle2D
 return_description: The authored object.
 examples:
@@ -29,3 +31,6 @@ examples:
   - name: Editable plate with movable hole
     file: examples/parameter_plate/model.py
     expected_file: examples/parameter_plate/expected-ir.yml
+  - name: Plate sketch with radius and diameter circles
+    file: examples/sketch_plate_radius/model.py
+    expected_file: examples/sketch_plate/expected-ir.yml

@@ -51,9 +51,9 @@ class ConeIR:
         axis.unit_vector()
         object.__setattr__(self, "axis", axis)
 
-    def support_intervals(self) -> tuple[
-        tuple[Scalar, Scalar], tuple[Scalar, Scalar], tuple[Scalar, Scalar]
-    ]:
+    def support_intervals(
+        self,
+    ) -> tuple[tuple[Scalar, Scalar], tuple[Scalar, Scalar], tuple[Scalar, Scalar]]:
         """Return world coordinate bounds relative to the native base center."""
         axis = self.axis
         if isinstance(axis, str):

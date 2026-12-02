@@ -1291,9 +1291,7 @@ def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
 
 
-def _primitive_anchor_offset(
-    geometry: PrimitiveIR, anchor: Anchor
-) -> ScalarXYZ:
+def _primitive_anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> ScalarXYZ:
     """Calculate the oriented bounds offset as backend-neutral scalar values."""
     extents: ScalarXYZ
     if isinstance(geometry, BoxIR):

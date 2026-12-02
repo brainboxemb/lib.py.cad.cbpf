@@ -16,8 +16,12 @@ class TorusIR:
 
     def __post_init__(self) -> None:
         """Validate the positive radii and ring topology."""
-        object.__setattr__(self, "major", positive_scalar_dimension(self.major, "major"))
-        object.__setattr__(self, "minor", positive_scalar_dimension(self.minor, "minor"))
+        object.__setattr__(
+            self, "major", positive_scalar_dimension(self.major, "major")
+        )
+        object.__setattr__(
+            self, "minor", positive_scalar_dimension(self.minor, "minor")
+        )
         if scalar_value(self.minor) >= scalar_value(self.major):
             raise invalid_dimension("minor", "smaller than major")
 
