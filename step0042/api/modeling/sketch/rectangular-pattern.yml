@@ -4,6 +4,8 @@ form: method
 receiver: sketch
 summary: Create an associative rectangular sketch pattern.
 description: |
+  Alignment is start, center or end; the original stays fixed. Reversal
+  flips placement and the extra side of an even centered count.
   Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts
   include the original and may be symbolic. A scalar spacing uses the
   same pitch in both directions; spacing=(dx, dy) sets unequal pitches.
@@ -41,7 +43,7 @@ parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
   - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Original-inclusive counts along local X and Y.}
   - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or X/Y pitches in mm.}
-  - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: right, description: Shared or X/Y original alignment.}
+  - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: Shared or X/Y original alignment.}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Shared or X/Y reversal.}
   - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial generated circle positions to suppress.}
 returns: SketchPattern

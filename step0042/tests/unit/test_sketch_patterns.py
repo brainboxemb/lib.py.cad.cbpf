@@ -132,7 +132,7 @@ def test_rectangular_pairs_and_shared_spacing():
             seed,
             count=(5, 3),
             spacing=(40, 30),
-            alignment=("center", "right"),
+            alignment=("center", "start"),
             reversed=(False, True),
         )
     operation = sketch.to_ir().patterns[0]
@@ -170,3 +170,24 @@ def test_rectangular_requires_two_counts():
         with Sketch() as sketch:
             seed = Circle2D(d=8)
             sketch.rectangular_pattern(seed, count=5, spacing=40)
+
+
+@pytest.mark.parametrize(
+    "public,native", [("start", "right"), ("center", "center"), ("end", "left")]
+)
+def test_alignment_is_neutral_until_native_lowering(public, native):
+    with Sketch() as sketch:
+        seed = Circle2D(d=4).move(x=20)
+        sketch.linear_pattern(seed, count=4, spacing=10, alignment=public)
+        sketch.circular_pattern(seed, count=3, angle=90, alignment=public)
+    for pattern in sketch.to_ir().patterns:
+        assert pattern.alignment == public
+        assert translate_pattern(pattern).params["alignment"] == native
+
+
+@pytest.mark.parametrize("old", ["left", "right", "invalid"])
+def test_old_public_alignment_is_rejected(old):
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            seed = Circle2D(d=4)
+            sketch.linear_pattern(seed, count=4, spacing=10, alignment=old)

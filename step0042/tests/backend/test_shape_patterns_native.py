@@ -30,6 +30,8 @@ def test_shape_pattern(kind):
         result = forge.execute(model)
         before = forge.measure()
         _verify(before, kind, 4)
+        if kind == "feature":
+            _assert_hole_centers(backend, before[0].name, 4)
         if kind == "path":
             assert _centers(before) == {(0, 0, 0), (30, 0, 0), (60, 0, 0), (90, 0, 0)}
         forge.save(output / "model.sc")
@@ -48,6 +50,8 @@ def test_shape_pattern(kind):
         assert changed["errors"] == []
         after = fresh.measure()
         _verify(after, kind, 4 if kind == "path" else 6)
+        if kind == "feature":
+            _assert_hole_centers(reopened, after[0].name, 6)
         if kind == "path":
             assert _centers(after) == {(0, 0, 0), (50, 0, 0), (100, 0, 0), (120, 30, 0)}
         fresh.save(output / "edited.sc")
@@ -96,3 +100,13 @@ def _centers(bodies):
         tuple(round((lo + hi) / 2, 6) for lo, hi in zip(b.minimum, b.maximum))
         for b in bodies
     }
+
+
+def _assert_hole_centers(backend, body, count):
+    faces = _query(backend, "model.faces", {"body": body})["faces"]
+    actual = {
+        tuple(round(value, 6) for value in face["cylinder"]["origin"][:2])
+        for face in faces
+        if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(4)
+    }
+    assert actual == {(-60 + i * 30, 0) for i in range(count)}
