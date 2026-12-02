@@ -14,7 +14,7 @@ def test_dimensioned_constant_pattern_count():
         "from forge import Box, Parameter, cadmath\n"
         "PITCH_MM = 100\n"
         "length_mm = 250\n"
-        "count = Parameter(\"count\", cadmath.floor(length_mm / PITCH_MM))\n"
+        'count = Parameter("count", cadmath.floor(length_mm / PITCH_MM))\n'
         "model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM)\n"
     )
     assert [p.name for p in model.parameters] == ["length_mm", "count"]
@@ -52,7 +52,7 @@ def test_module_constant_canonical_number(name, value, canonical):
 def test_constant_parameter_display_units_are_not_double_scaled():
     model = Forge().load_model(
         "from forge import Box, Parameter, num\nPITCH_CM = 10\n"
-        "width_cm = Parameter(\"width_cm\", PITCH_CM)\n"
+        'width_cm = Parameter("width_cm", PITCH_CM)\n'
         "assert num(width_cm) == 100\nBox(width_cm, 20, 10)\n"
     )
     (parameter,) = model.parameters

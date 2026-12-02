@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING, Protocol
 from forge.frontend.component_parameters import select_component_root
 from forge.frontend.parameters import Parameter, bind_parameter, track_num_reads
 from forge.ir.model import ModelIR
-from forge.ir.parameter import ParameterIR
 from forge.model_parser import (
     module_writes,
     parse_model_bytes,
@@ -77,9 +76,8 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
     def bind(name: str, value: object) -> object:
         result = bind_parameter(name, value)
         if isinstance(result, Parameter):
-            assert isinstance(result.ir, ParameterIR)
             register_declaration(declarations, result)
-            if result.ir.name != name:
+            if declarations.get(name) is not result:
                 return result
             if len(writes.get(name, [])) > 1:
                 error = ForgeError(

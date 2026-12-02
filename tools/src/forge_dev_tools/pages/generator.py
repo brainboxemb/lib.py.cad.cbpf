@@ -399,9 +399,7 @@ class SiteGenerator:
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         return f"{status} | {totals}"
 
-    def _authoring_page(
-        self, folder: Path, step: str, source: str | None
-    ) -> bool:
+    def _authoring_page(self, folder: Path, step: str, source: str | None) -> bool:
         """Render only the authoring guide from the matching source snapshot."""
         path = f"{step}/model-authoring.md"
         if not source or path not in self._source.files(source):
