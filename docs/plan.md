@@ -59,7 +59,7 @@ completed qualification history.
 | S57 | Loft | Native sections, exact tapered seam guide |
 | S58 | Sweep | Native profile/path and orientation |
 | S59 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S60 | Remaining associative references | Relative attachment, frame and bounding reference gaps not resolved by S45; scope based on audit |
+| S60 | Remaining associative references | #210; relative attachment, frame and topology gaps not resolved by S45; reprioritize on consumer evidence |
 | S61 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
