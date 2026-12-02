@@ -32,7 +32,7 @@ def literal_dimension(value: float | ScalarIR) -> float:
     if isinstance(value, ScalarIR):
         raise ForgeError(
             "SYMBOLIC_GEOMETRY_UNSUPPORTED",
-            "Symbolic bounds references and non-center anchors require a later step.",
+            "This numeric geometry operation cannot resolve a symbolic coordinate.",
             "model_definition",
         )
     return value

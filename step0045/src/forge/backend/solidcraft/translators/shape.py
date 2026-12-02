@@ -28,6 +28,8 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
     BodyMoveIR,
@@ -239,8 +241,11 @@ class ShapeTranslator:
         operations on an already realized body, not flattened transforms.
         """
         geometry = shape.geometry
-        if type(geometry) in self._translators:
-            translator = self._primitive_translator(geometry)
+        if type(geometry) in self._translators or isinstance(
+            geometry, (AttachmentIR, AlignmentIR)
+        ):
+            primitive = shape.primitive_geometry()
+            translator = self._primitive_translator(primitive)
             name = shape.name
             if name is None:
                 name = translator.name
@@ -249,7 +254,7 @@ class ShapeTranslator:
             commands.append(
                 PlannedCommand(
                     translator.translate(
-                        geometry, _primitive_position(shape, parent), "new", name
+                        primitive, _primitive_position(shape, parent), "new", name
                     ),
                     expected_name=shape.name,
                 )
@@ -310,8 +315,13 @@ class ShapeTranslator:
             return len(commands) - 1
         if isinstance(geometry, BodyRotateIR):
             source = self._realize(geometry.source, (0, 0, 0), commands, copies)
-            pivot = geometry.source.origin_position()
-            if any(isinstance(angle, ScalarIR) for angle in geometry.angles):
+            pivot = geometry.source.origin_coordinates()
+            if any(isinstance(value, ScalarIR) for value in (*geometry.angles, *pivot)):
+                native_pivot = (
+                    native_scalar(pivot[0]),
+                    native_scalar(pivot[1]),
+                    native_scalar(pivot[2]),
+                )
                 result = source
                 axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
                 for axis, angle in zip(axes, geometry.angles, strict=True):
@@ -320,7 +330,7 @@ class ShapeTranslator:
                             None,
                             axis=axis,
                             angle=native_scalar(angle, "deg"),
-                            origin=pivot,
+                            origin=native_pivot,
                         )
                         commands.append(PlannedCommand(rotation, result))
                         result = len(commands) - 1
@@ -328,7 +338,11 @@ class ShapeTranslator:
                 x, y, z = geometry.angles
                 matrix = about_point(
                     (literal_dimension(x), literal_dimension(y), literal_dimension(z)),
-                    pivot,
+                    (
+                        literal_dimension(pivot[0]),
+                        literal_dimension(pivot[1]),
+                        literal_dimension(pivot[2]),
+                    ),
                 )
                 commands.append(PlannedCommand(RotateCommand(matrix), source))
                 result = len(commands) - 1
@@ -461,20 +475,11 @@ class ShapeTranslator:
                 )
             return len(commands) - 1
         if not isinstance(geometry, BooleanIR):
-            geometry = shape.primitive_geometry()
-            translator = self._primitive_translator(geometry)
-            name = translator.name
-            if shape.name is not None:
-                name = shape.name
-            elif commands:
-                name += str(len(commands) + 1)
-            commands.append(
-                PlannedCommand(
-                    translator.translate(geometry, position, "new", name),
-                    expected_name=shape.name,
-                )
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No solid translator for {type(geometry).__name__}.",
+                "backend_translation",
             )
-            return len(commands) - 1
         right_geometry = geometry.right.geometry
         if (
             isinstance(right_geometry, ExtrudeIR)
@@ -712,6 +717,8 @@ def _position(
 
 def _primitive_position(shape: ShapeIR, parent: tuple[float, float, float]) -> ScalarXYZ:
     x, y, z = parent
+    if isinstance(shape.geometry, (AttachmentIR, AlignmentIR)):
+        return _position(shape, parent)
     px, py, pz = shape.primitive_center_coordinates()
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
 

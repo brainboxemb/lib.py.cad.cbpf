@@ -118,6 +118,20 @@ def _entity(source: ProfileIR) -> Entity:
 
 
 def _contains(outer: Entity, inner: Entity) -> bool:
+    """Require literal topology for this bounded planar Boolean lowering."""
+    try:
+        return _literal_contains(outer, inner)
+    except ForgeError as error:
+        if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+            raise
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Symbolic 2D Boolean containment is not qualified; use native sketch profiles.",
+            "backend_translation",
+        ) from error
+
+
+def _literal_contains(outer: Entity, inner: Entity) -> bool:
     """Recognize strict containment for the current two primitive families."""
     if not isinstance(outer, (Circle2DIR, Rectangle2DIR)) or not isinstance(
         inner, (Circle2DIR, Rectangle2DIR)

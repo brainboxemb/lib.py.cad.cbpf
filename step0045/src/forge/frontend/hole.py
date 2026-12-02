@@ -94,7 +94,7 @@ class Hole:
                     "Expected a cardinal face datum.",
                     "model_definition",
                 ) from error
-            normal = target.owner.local_frame().vector(
+            normal = target.owner.orientation_frame().vector(
                 {
                     Faces.TOP: (0, 0, 1),
                     Faces.BOTTOM: (0, 0, -1),

@@ -14,7 +14,7 @@ class RotateCommand(BodyCommand):
     body_name: str | None = None
     axis: tuple[float, float, float] | None = None
     angle: float | str | None = None
-    origin: tuple[float, float, float] | None = None
+    origin: tuple[float | str, float | str, float | str] | None = None
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the observed body identity."""
