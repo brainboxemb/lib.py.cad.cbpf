@@ -1,0 +1,27 @@
+id: booleans.union2d
+name: Union 2D
+form: binary
+operators: ["+","|"]
+summary: Combine both planar material areas. A contained circle does not create a hole.
+description: |
+  Combine both planar material areas. A contained circle does not create a hole.
+  Use independent 2D values, not an active Sketch context.
+  The operands remain unchanged. S11 preserves the authored Boolean tree;
+  native material realization is deferred to S12 extrusion.
+usage:
+  - description: Compose independent planar material.
+    code: |
+      from forge import Circle2D, Rectangle2D
+
+      rectangle = Rectangle2D(60, 40)
+      circle = Circle2D(d=20)
+      model = rectangle + circle
+parameters:
+  - {name: a, type: Shape2D, description: Left planar operand.}
+  - {name: b, type: Shape2D, description: Right planar operand.}
+returns: Shape2D
+return_description: An independent planar material expression.
+examples:
+  - name: Union 2D
+    file: examples/union2d/model.py
+    expected_file: examples/union2d/expected-ir.yml
