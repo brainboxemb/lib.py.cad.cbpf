@@ -11,7 +11,6 @@ from test_parameters_native import _query, _runtime, _table
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
-
 @pytest.mark.parametrize(
     ("case", "sweep"),
     [("arc_center_slot", 120), ("arc_three_point_slot", 180)],
@@ -28,9 +27,7 @@ def test_curved_slot_examples(case, sweep):
         result = forge.execute(model)
         (body,) = forge.measure()
         assert body.closed
-        assert body.volume_mm3 == pytest.approx(
-            80 * 80 * 5 - _area(20, sweep, 6) * 5
-        )
+        assert body.volume_mm3 == pytest.approx(80 * 80 * 5 - _area(20, sweep, 6) * 5)
         observed = _query(
             backend, "sketch.inspect", {"sketch": result.created_sketches[0]}
         )
@@ -43,8 +40,12 @@ def test_curved_slot_examples(case, sweep):
     )
     (output / "verification.json").write_text(
         json.dumps(
-            {"result": "passed", "execution_id": result.execution_id,
-             "bodies": [asdict(body)], "sketch": observed},
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(body)],
+                "sketch": observed,
+            },
             indent=2,
         )
     )
@@ -93,8 +94,16 @@ def test_symbolic_radius_width_sweep_after_reopen():
     [
         ("end", "SlotArcCenter2D((0, 0), (20, 0), width_mm, end=(0, 10))", 90),
         ("major", "SlotArcCenter2D((0, 0), (20, 0), width_mm, sweep=270)", 270),
-        ("clockwise", "SlotArcThreePoint2D((20, 0), (0, -20), (-20, 0), width_mm)", 180),
-        ("three_major", "SlotArcThreePoint2D((20, 0), (-20, 0), (0, 20), width_mm)", 270),
+        (
+            "clockwise",
+            "SlotArcThreePoint2D((20, 0), (0, -20), (-20, 0), width_mm)",
+            180,
+        ),
+        (
+            "three_major",
+            "SlotArcThreePoint2D((20, 0), (-20, 0), (0, 20), width_mm)",
+            270,
+        ),
     ],
 )
 def test_curved_width_edits_and_fixed_placement(case, constructor, sweep):
@@ -193,7 +202,6 @@ def _construction_arc(sketch):
     assert len(arcs) == 1
     arc = arcs[0]
     return arc["id"], round(arc["radius"], 6)
-
 
 def _area(radius, sweep, width):
     return radius * math.radians(sweep) * width + math.pi * (width / 2) ** 2

@@ -481,7 +481,9 @@ class CurvedSlot2DIR(ProfileIR):
         else:
             raise _invalid_contour("Unknown curved slot construction.")
         if not math.isfinite(radius) or not 0 < sweep < 360:
-            raise _invalid_contour("Expected finite radius and sweep between 0 and 360.")
+            raise _invalid_contour(
+                "Expected finite radius and sweep between 0 and 360."
+            )
         return radius, sweep
 
     def to_dict(self) -> dict[str, object]:
@@ -494,7 +496,9 @@ class CurvedSlot2DIR(ProfileIR):
             "position": [dimension_dict(v) for v in self.position],
         }
         for name, point in (
-            ("center", self.center), ("through", self.through), ("end", self.end)
+            ("center", self.center),
+            ("through", self.through),
+            ("end", self.end),
         ):
             if point is not None:
                 result[name] = [dimension_dict(v) for v in point]

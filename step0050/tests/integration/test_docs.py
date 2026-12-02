@@ -203,8 +203,8 @@ def test_public_api_and_qualified_evidence() -> None:
     for item in data["operations"]:
         if item["id"] in {
             "primitives2d.slot-arc-center",
-        "primitives2d.slot-arc-three-point",
-        "primitives2d.slot-center-point",
+            "primitives2d.slot-arc-three-point",
+            "primitives2d.slot-center-point",
             "primitives2d.slot-center-to-center",
             "primitives2d.slot-overall",
             "primitives3d.cone",

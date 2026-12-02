@@ -9,7 +9,9 @@ from forge.ir.model import ModelIR
 
 def test_symbolic_radius_and_sweep():
     slot = SlotArcCenter2D(
-        (0, 0), (Parameter("radius_mm", 30), 0), Parameter("width_mm", 6),
+        (0, 0),
+        (Parameter("radius_mm", 30), 0),
+        Parameter("width_mm", 6),
         sweep=Parameter("angle_deg", 120),
     )
     model = ModelIR((slot.extrude(5).to_ir(),))

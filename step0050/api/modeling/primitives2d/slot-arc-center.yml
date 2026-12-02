@@ -18,17 +18,23 @@
     {
       "name": "width",
       "type": "Scalar",
-      "description": "Full slot width."
+      "description": "Full slot width.",
+      "unit": "mm"
     },
     {
       "name": "end",
       "type": "tuple[Scalar, Scalar] | None",
-      "description": "Optional end direction."
+      "description": "Optional end direction.",
+      "kind": "keyword-only",
+      "default": null
     },
     {
       "name": "sweep",
       "type": "Scalar | None",
-      "description": "Optional counter-clockwise angle in degrees."
+      "description": "Optional counter-clockwise angle in degrees.",
+      "kind": "keyword-only",
+      "default": null,
+      "unit": "deg"
     }
   ],
   "returns": "SlotArcCenter2D",
