@@ -11,14 +11,16 @@ from forge.ir.shape import (
     CounterboreIR,
     CountersinkIR,
     Depth,
+    Face,
     HoleIR,
     HoleThreadIR,
+    Reference,
     ScalarValue,
     ScalarXYZ,
     ShapeIR,
 )
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Axis, Vector
+from forge.shared.geometry import Axis, Faces, Vector
 from forge.shared.geometry.frame import XYZ
 
 
@@ -68,6 +70,63 @@ class Hole:
             self,
             (dimension_value(x), dimension_value(y), dimension_value(z)),
             self.direction,
+        )
+
+    def on(
+        self, target: Face | Reference, *, x: Scalar = 0, y: Scalar = 0
+    ) -> PlacedHole:
+        """Place one hole in an exact receiver's attached face sketch.
+
+        Args:
+            target: Actual planar face or unambiguous cardinal datum.
+            x: Face-local X offset in mm.
+            y: Face-local Y offset in mm.
+
+        Returns:
+            A placed operation bound to the receiver snapshot.
+        """
+        if isinstance(target, Reference):
+            try:
+                selector = Faces(target.name)
+            except ValueError as error:
+                raise ForgeError(
+                    "INVALID_HOLE", "Expected a cardinal face datum.", "model_definition"
+                ) from error
+            normal = target.owner.local_frame().vector(
+                {
+                    Faces.TOP: (0, 0, 1),
+                    Faces.BOTTOM: (0, 0, -1),
+                    Faces.LEFT: (-1, 0, 0),
+                    Faces.RIGHT: (1, 0, 0),
+                    Faces.FRONT: (0, -1, 0),
+                    Faces.BACK: (0, 1, 0),
+                }[selector]
+            )
+            directions = {
+                (0, 0, 1): Faces.TOP,
+                (0, 0, -1): Faces.BOTTOM,
+                (-1, 0, 0): Faces.LEFT,
+                (1, 0, 0): Faces.RIGHT,
+                (0, -1, 0): Faces.FRONT,
+                (0, 1, 0): Faces.BACK,
+            }
+            cardinal = tuple(round(v, 9) for v in normal)
+            if cardinal not in directions:
+                raise ForgeError(
+                    "INVALID_HOLE",
+                    "Expected a cardinal face normal.",
+                    "model_definition",
+                )
+            target = Face(target.owner, directions[cardinal])
+        if not isinstance(target, Face):
+            raise ForgeError(
+                "INVALID_HOLE", "Expected a planar face.", "model_definition"
+            )
+        return PlacedHole(
+            self,
+            (dimension_value(x), dimension_value(y), 0),
+            self.direction,
+            target,
         )
 
 
@@ -161,7 +220,8 @@ class PlacedHole:
 
     hole: Hole
     entry: ScalarXYZ
-    direction: XYZ
+    direction: XYZ | None
+    face: Face | None = None
 
     def to_ir(self, source: ShapeIR) -> HoleIR:
         """Bind the operation to the exact authored receiver."""
@@ -172,6 +232,7 @@ class PlacedHole:
             self.entry,
             self.direction,
             self.hole.options,
+            self.face,
         )
 
 

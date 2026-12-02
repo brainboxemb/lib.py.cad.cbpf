@@ -1130,8 +1130,9 @@ class HoleIR:
     diameter: ScalarValue | None
     depth: ScalarValue | Depth
     entry: ScalarXYZ
-    direction: XYZ
+    direction: XYZ | None
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None = None
+    face: Face | None = None
 
     def __post_init__(self) -> None:
         """Validate initial dimensions and retain symbolic entry coordinates."""
@@ -1152,7 +1153,18 @@ class HoleIR:
                 self, "depth", positive_scalar_dimension(self.depth, "depth")
             )
         object.__setattr__(self, "entry", _scalar_coordinates(*self.entry))
-        object.__setattr__(self, "direction", Vector(*self.direction).unit_vector())
+        if self.face is not None and (
+            not isinstance(self.face, Face) or self.face.owner is not self.source
+        ):
+            raise ForgeError(
+                "INVALID_HOLE", "Expected the exact receiver face.", "model_definition"
+            )
+        if self.direction is not None:
+            object.__setattr__(self, "direction", Vector(*self.direction).unit_vector())
+        elif self.face is None:
+            raise ForgeError(
+                "INVALID_HOLE", "Absolute placement needs a direction.", "model_definition"
+            )
         options = self.options
         if isinstance(options, (CounterboreIR, CountersinkIR)):
             if self.diameter is None or scalar_value(options.diameter) <= scalar_value(
@@ -1186,7 +1198,7 @@ class HoleIR:
 
     def to_dict(self) -> dict[str, object]:
         """Retain the receiver, entry and dimensions, not backend identifiers."""
-        return {
+        result: dict[str, object] = {
             "type": "hole",
             "source": self.source.to_dict(),
             "diameter": (
@@ -1198,9 +1210,12 @@ class HoleIR:
                 else dimension_dict(self.depth)
             ),
             "entry": [dimension_dict(value) for value in self.entry],
-            "direction": list(self.direction),
+            "direction": None if self.direction is None else list(self.direction),
             "options": None if self.options is None else self.options.to_dict(),
         }
+        if self.face is not None:
+            result["face"] = self.face.selector.value
+        return result
 
 
 def body_label(name: str | None) -> str | None:

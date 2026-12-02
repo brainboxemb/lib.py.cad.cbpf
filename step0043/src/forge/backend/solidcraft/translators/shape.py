@@ -63,6 +63,7 @@ class PlannedCommand:
     named_picks: tuple[NamedPick, ...] = ()
     named_source: int | None = None
     named_transforms: tuple[Matrix4, ...] = ()
+    hole_face: Face | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -347,6 +348,8 @@ class ShapeTranslator:
                 return len(commands) - 1
             return mirrored
         if isinstance(geometry, HoleIR):
+            if geometry.face is not None and position != (0, 0, 0):
+                raise _copy_error("Attached holes require an unshifted receiver.")
             source = self._realize(geometry.source, position, commands, copies)
             x, y, z = geometry.entry
             px, py, pz = position
@@ -369,6 +372,7 @@ class ShapeTranslator:
                     ),
                     source,
                     expected_name=shape.name,
+                    hole_face=geometry.face,
                 )
             )
             return len(commands) - 1

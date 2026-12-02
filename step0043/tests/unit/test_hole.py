@@ -93,3 +93,13 @@ def test_native_hole_options(hole, expected):
     assert all(params[key] == value for key, value in expected.items())
     if isinstance(hole, ThreadedHole):
         assert "diameter" not in params
+
+
+def test_face_hole_receiver_identity():
+    plate = Box(60, 40, 10)
+    hole = Hole(d=6).on(plate.top, x=10, y=5)
+    plan = ShapeTranslator().translate(ModelIR(((plate - hole).to_ir(),)))
+    assert plan[1].hole_face is not None
+    assert plan[1].hole_face.owner is plate.to_ir()
+    with pytest.raises(ForgeError):
+        Box(60, 40, 10) - hole

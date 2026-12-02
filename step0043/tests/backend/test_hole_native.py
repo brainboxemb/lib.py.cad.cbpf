@@ -47,12 +47,12 @@ def test_native_hole(depth):
         assert after.volume_mm3 == pytest.approx(total - math.pi * 16 * length)
 
 
-@pytest.mark.parametrize("kind", ["simple", "counterbore", "countersink", "threaded"])
+@pytest.mark.parametrize("kind", ["simple", "counterbore", "countersink", "threaded", "face"])
 def test_native_hole_variants(kind):
     case = "hole_" + kind
     output, command = _runtime(case)
     folder = Path(__file__).resolve().parents[2] / "examples" / case
-    if kind == "simple":
+    if kind in {"simple", "face"}:
         expected_removed = math.pi * 9 * 10
     elif kind == "counterbore":
         expected_removed = math.pi * (36 * 3 + 9 * 7)
@@ -88,3 +88,21 @@ def test_native_hole_variants(kind):
         )
     )
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
+def test_face_hole_follows_upstream_height():
+    output, command = _runtime("hole_face_parameter")
+    plate = Box(60, 40, Parameter("height_mm", 10), name="Plate")
+    model = plate - Hole(d=6, depth=4).on(plate.top)
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((model.to_ir(),)))
+        (before,) = forge.measure()
+        assert before.volume_mm3 == pytest.approx(24000 - math.pi * 9 * 4)
+        changed = _query(
+            backend, "parameters.change", {"name": "height_mm", "expression": 14}
+        )
+        assert changed["errors"] == []
+        (after,) = forge.measure()
+        assert after.volume_mm3 == pytest.approx(33600 - math.pi * 9 * 4)

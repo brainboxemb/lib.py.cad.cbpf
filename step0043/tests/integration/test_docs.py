@@ -58,6 +58,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "features.fillet",
         "features.hole",
         "features.hole-at",
+        "features.hole-on",
         "features.shape-circular-pattern",
         "features.shape-linear-pattern",
         "features.shape-path-pattern",
@@ -172,6 +173,7 @@ def test_public_api_and_qualified_evidence() -> None:
         if item["id"] in {
             "features.hole",
             "features.hole-at",
+            "features.hole-on",
             "features.counterbore-hole",
             "features.countersink-hole",
             "features.threaded-hole",
