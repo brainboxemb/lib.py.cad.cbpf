@@ -53,3 +53,5 @@ not necessary to ask again for routine implementation choices.
 
 No automatic merge service or change to branch protection is authorized by
 this guidance. All merges remain explicit, evidence-based repository actions.
+
+For generating CAD model files (rather than developing Forge itself), read [model authoring](docs/model-authoring.md) and the qualified snapshot API reference first. Do not assume a proposed or newer contract is available in an older consumer pin.
