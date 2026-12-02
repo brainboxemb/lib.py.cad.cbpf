@@ -1,3 +1,5 @@
 # S44 — Basic planar shapes
 
 Change 0067 / #198 approved. Public contracts committed first. New native 2D entities preserve symbolic size intent, construction-curve identity and existing sketch/standalone extrusion ownership. Named contour properties replace obsolete frontend name methods. Internal IR name helpers remain. Regular polygon supports only even literal topology; symbolic center unsupported. Ellipse axis-crossing edits unqualified. General planar Boolean lowering and broader named references remain deferred. Candidate depends on unaccepted S43; reconcile exact predecessor before qualification/merge. Carry existing unresolved issues forward.
+
+Run 46918778395: all unit/integration and tooling tests passed, 216 native passed and 3 failed. Polygon returns two construction curves (c1/c2), while the adapter tracked only support_circle. Bind all added curves from created.curves and verify exact disjoint boundary/construction sets against native inspection; no ignored IDs. Radius edit of rounded rectangle changes the outside envelope, so direct raw native probes are retained for diagnosis. No relaxed geometric tolerances.

@@ -19,7 +19,7 @@ from forge.ir.model import ModelIR
     [
         ("rounded_rectangle2d", 60 * 40 - (4 - math.pi) * 25, 8, 1),
         ("ellipse2d", math.pi * 30 * 15, 1, 0),
-        ("regular_polygon2d", 6 * 6.5**2 * math.tan(math.pi / 6), 6, 1),
+        ("regular_polygon2d", 6 * 6.5**2 * math.tan(math.pi / 6), 6, 2),
     ],
 )
 def test_native_basic_profiles(case, area, curve_count, construction_count):

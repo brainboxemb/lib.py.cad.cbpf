@@ -863,7 +863,24 @@ class SolidCraftBackend(Backend):
                     or (curves | construction | set(ids)).intersection(auxiliaries)
                 ):
                     raise self._invalid("Invalid auxiliary sketch curve identities.")
-                construction.update(item for item in auxiliaries if isinstance(item, str))
+                created_entities = result.get("created")
+                added_curves = (
+                    created_entities.get("curves")
+                    if isinstance(created_entities, dict)
+                    else None
+                )
+                if (
+                    not isinstance(added_curves, list)
+                    or not all(isinstance(item, str) and item for item in added_curves)
+                    or len(set(added_curves)) != len(added_curves)
+                    or not set(ids).union(auxiliaries).issubset(added_curves)
+                    or (curves | construction).intersection(added_curves)
+                ):
+                    raise self._invalid("Invalid native sketch creation evidence.")
+                # The polygon also returns an auxiliary tangent line via
+                # created.curves. Every added ID outside its boundary must
+                # be independently confirmed as construction by inspect.
+                construction.update(set(added_curves) - set(ids))
                 verify_curves = True
             curves.update(ids)
             fixed = command.fixed_points(ids)
