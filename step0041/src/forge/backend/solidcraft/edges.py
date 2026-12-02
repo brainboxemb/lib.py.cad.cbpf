@@ -31,14 +31,14 @@ def select_edges(
         raise _invalid("Missing or repeated native face names.")
     chosen: set[str] = set()
     if selection.kind in ("faces", "pair"):
-        for face in selection.faces:
+        for cardinal_face in selection.faces:
             matches = [
                 record
                 for record in faces
-                if _matches_normal(record.get("plane_normal"), _NORMALS[face])
+                if _matches_normal(record.get("plane_normal"), _NORMALS[cardinal_face])
             ]
             if len(matches) != 1 or matches[0].get("exact") is not True:
-                raise _invalid(f"Expected one exact {face.value} face.")
+                raise _invalid(f"Expected one exact {cardinal_face.value} face.")
             chosen.add(matches[0]["name"])
     elif selection.kind not in ("vertical", "horizontal", "all", "parallel"):
         raise _invalid("Expected a semantic edge selector.")
