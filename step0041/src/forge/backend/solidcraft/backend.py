@@ -39,6 +39,7 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
 )
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import select_edges
+from forge.backend.solidcraft.named_edges import bind_named_edges
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -536,7 +537,9 @@ class SolidCraftBackend(Backend):
                     )
                 )
                 command = command.bind_edges(
-                    select_edges(command.selection, edges["edges"], faces["faces"])
+                    bind_named_edges(step.named_picks, edges["edges"], faces["faces"])
+                    if step.named_picks
+                    else select_edges(command.selection, edges["edges"], faces["faces"])
                 )
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))

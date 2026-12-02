@@ -10,6 +10,7 @@ from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveComman
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
@@ -52,6 +53,7 @@ class PlannedCommand:
     expected_name: str | None = None
     named_feature: str | None = None
     pattern_path: SketchIR | None = None
+    named_picks: tuple[NamedPick, ...] = ()
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -342,6 +344,11 @@ class ShapeTranslator:
                     "Chamfer flip is not qualified on SolidCraft 0.50.0 (#184).",
                     "backend_translation",
                 )
+            picks = (
+                plan_named_edges(geometry.source, geometry.edges, position)
+                if geometry.edges.kind in ("vertices", "profile")
+                else ()
+            )
             source = self._realize(geometry.source, position, commands, copies)
             commands.append(
                 PlannedCommand(
@@ -358,6 +365,7 @@ class ShapeTranslator:
                     ),
                     source,
                     expected_name=shape.name,
+                    named_picks=picks,
                 )
             )
             return len(commands) - 1

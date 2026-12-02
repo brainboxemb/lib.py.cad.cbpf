@@ -15,3 +15,14 @@ usage:
     code: |
       from forge import Box, FRONT, LEFT
       model = Box(80, 50, 15).fillet(2, edges=FRONT + LEFT)
+  - description: Select authored extrusion edges by names or typed references.
+    code: |
+      from forge import Edges, Polygon2D
+      body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+      vertex = body.vertices["b"]
+      model = body.fillet(2, edges=Edges.from_vertices(vertex))
+  - description: Select matching profile boundary edges on both extrusion ends.
+    code: |
+      from forge import Edges, Polygon2D
+      body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+      model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))

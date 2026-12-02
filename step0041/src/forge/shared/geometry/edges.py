@@ -9,6 +9,7 @@ from typing import ClassVar, Literal
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.anchor import Anchor
 from forge.shared.geometry.axis import Axis
+from forge.shared.geometry.contour_reference import SegmentReference, VertexReference
 from forge.shared.geometry.faces import Faces
 from forge.shared.geometry.vector import Vector
 
@@ -18,11 +19,15 @@ class Edges:
     """Semantic edge selection in the owning component's coordinates."""
 
     kind: Literal[
-        "vertical", "horizontal", "all", "parallel", "faces", "pair", "points"
+        "vertical", "horizontal", "all", "parallel", "faces", "pair", "points",
+        "vertices", "profile"
     ]
     faces: tuple[Faces, ...] = ()
     points: tuple[tuple[float, float, float], ...] = ()
     direction: tuple[float, float, float] | None = None
+
+    names: tuple[str | VertexReference | SegmentReference, ...] = ()
+    sides: Literal["both", "start", "end"] = "both"
 
     VERTICAL: ClassVar[Edges]
     HORIZONTAL: ClassVar[Edges]
@@ -90,6 +95,26 @@ class Edges:
                 and len(set(self.points)) == len(self.points)
             )
         )
+        if self.kind in ("vertices", "profile"):
+            reference_type = (
+                VertexReference if self.kind == "vertices" else SegmentReference
+            )
+            valid = (
+                not self.faces
+                and not self.points
+                and self.direction is None
+                and bool(self.names)
+                and isinstance(self.names, tuple)
+                and all(
+                    (isinstance(name, str) and bool(name.strip()))
+                    or isinstance(name, reference_type)
+                    for name in self.names
+                )
+                and self.sides in ("both", "start", "end")
+                and (self.kind != "vertices" or self.sides == "both")
+            )
+        elif self.names or self.sides != "both":
+            valid = False
         if not valid:
             raise ForgeError(
                 "INVALID_EDGE_SELECTION",
@@ -127,6 +152,20 @@ class Edges:
         )
         return cls("pair", faces=faces)
 
+    @classmethod
+    def from_vertices(cls, *names: str | VertexReference) -> Edges:
+        """Select extrusion edges from named theoretical vertices."""
+        return cls("vertices", names=names)
+
+    @classmethod
+    def from_profile(
+        cls,
+        *names: str | SegmentReference,
+        sides: Literal["both", "start", "end"] = "both",
+    ) -> Edges:
+        """Select profile boundary edges at the extrusion's extent ends."""
+        return cls("profile", names=names, sides=sides)
+
     def to_dict(self) -> dict[str, object]:
         """Retain the semantic selection for inspection."""
         result: dict[str, object] = {
@@ -136,6 +175,12 @@ class Edges:
         }
         if self.direction is not None:
             result["direction"] = list(self.direction)
+        if self.names:
+            result["names"] = [
+                name if isinstance(name, str) else name.name for name in self.names
+            ]
+            if self.kind == "profile":
+                result["sides"] = self.sides
         return result
 
 

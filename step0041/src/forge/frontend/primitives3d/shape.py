@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
@@ -540,6 +542,36 @@ class Shape:
             selection = Edges.from_anchor(edges)
         else:
             selection = edges
+        if isinstance(selection, Edges) and selection.kind in ("vertices", "profile"):
+            collection = (
+                self.vertices if selection.kind == "vertices" else self.segments
+            )
+            names: list[str] = []
+            for item in selection.names:
+                if isinstance(item, str):
+                    if item in collection:
+                        matches = [item]
+                    else:
+                        matches = [
+                            name for name in collection if fnmatchcase(name, item)
+                        ]
+                else:
+                    actual = collection.get(item.name)
+                    matches = (
+                        [item.name]
+                        if actual is not None
+                        and actual.source is item.source
+                        and actual.index == item.index
+                        else []
+                    )
+                if not matches:
+                    raise ForgeError(
+                        "INVALID_EDGE_SELECTION",
+                        "Unknown named edge or reference from another contour.",
+                        "model_definition",
+                    )
+                names.extend(name for name in matches if name not in names)
+            selection = replace(selection, names=tuple(names))
         result = Shape(
             ShapeIR(
                 EdgeModifierIR(

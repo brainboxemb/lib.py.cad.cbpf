@@ -38,3 +38,16 @@ def test_sketch_extrusion_collections():
     body = sketch.extrude(10)
     assert body.vertices.names == ("a", "b", "c")
     assert body.segments.names == ("a", "b", "c")
+
+def test_named_selector_ownership_and_wildcards():
+    profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
+    body = profile.extrude(15)
+    selected = body.fillet(2, edges=Edges.from_vertices(body.vertices["b"]))
+    assert selected.to_ir().geometry.edges.names == ("b",)
+    selected = body.chamfer(1, edges=Edges.from_profile("*", sides="end"))
+    assert selected.to_ir().geometry.edges.names == ("a", "b", "c")
+    other = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
+    from forge import ForgeError
+
+    with pytest.raises(ForgeError):
+        body.fillet(2, edges=Edges.from_vertices(other.vertices["b"]))

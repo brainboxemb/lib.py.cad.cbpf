@@ -1,37 +1,11 @@
 """Read-only collections of authored contour references."""
 
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
 from typing import TypeVar
 
 from forge.ir.sketch import ContourIR
 from forge.shared.diagnostics import ForgeError
-
-
-@dataclass(frozen=True, eq=False)
-class VertexReference:
-    """A named theoretical vertex, not a native B-rep vertex."""
-
-    source: ContourIR
-    index: int
-
-    @property
-    def name(self) -> str:
-        """Return the authored name."""
-        return self.source.vertices[self.index].name
-
-
-@dataclass(frozen=True, eq=False)
-class SegmentReference:
-    """A named authored contour segment, not a native edge."""
-
-    source: ContourIR
-    index: int
-
-    @property
-    def name(self) -> str:
-        """Return the authored name."""
-        return self.source.segments[self.index].name
+from forge.shared.geometry.contour_reference import SegmentReference, VertexReference
 
 
 T = TypeVar("T", VertexReference, SegmentReference)
@@ -42,7 +16,7 @@ class NamedReferences(Mapping[str, T]):
 
     def __init__(self, references: tuple[T, ...]) -> None:
         """Index references without accepting ambiguous names."""
-        self._references = {reference.name: reference for reference in references}
+        self._references: dict[str, T] = {reference.name: reference for reference in references}
         if len(self._references) != len(references):
             raise ForgeError(
                 "AMBIGUOUS_CONTOUR_NAME",
@@ -71,12 +45,20 @@ class NamedReferences(Mapping[str, T]):
 def vertices(contours: tuple[ContourIR, ...]) -> NamedReferences[VertexReference]:
     """Collect vertex references in contour order."""
     return NamedReferences(
-        tuple(VertexReference(c, i) for c in contours for i in range(len(c.vertices)))
+        tuple(
+            VertexReference(c, i, vertex.name)
+            for c in contours
+            for i, vertex in enumerate(c.vertices)
+        )
     )
 
 
 def segments(contours: tuple[ContourIR, ...]) -> NamedReferences[SegmentReference]:
     """Collect segment references in contour order."""
     return NamedReferences(
-        tuple(SegmentReference(c, i) for c in contours for i in range(len(c.segments)))
+        tuple(
+            SegmentReference(c, i, segment.name)
+            for c in contours
+            for i, segment in enumerate(c.segments)
+        )
     )
