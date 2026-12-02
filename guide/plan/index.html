@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="852">
+	<meta itemprop="wordCount" content="909">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -3196,7 +3196,13 @@ slices, qualify each snapshot, keep native feasibility limitations explicit.</p>
 	</tbody>
 </table>
 <h3 data-hextra-search-id="extrusion-profile-selection-and-shape-patterns-103">Extrusion profile selection and shape patterns (#103)<span class="hx:absolute hx:-mt-20" id="extrusion-profile-selection-and-shape-patterns-103"></span>
-    <a href="#extrusion-profile-selection-and-shape-patterns-103" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>S33 is accepted on dev at 9dfb710c, final run 46744823288 passed 656 tests.
+    <a href="#extrusion-profile-selection-and-shape-patterns-103" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><a href="changes/0059-pattern-api.md">Change 0059</a>: maintainer approved simplified
+pattern API and retrospective S33/S34 correction on 2026-12-02. Linear
+uses direction, rectangular uses count/spacing pairs and the sketch plane
+(or explicit Plane on a shape), circular uses center/axis, path uses path.
+Requalify and republish both affected steps, then continue S35 with the
+same public contract. Improve region selection examples and native previews.</p>
+<p>S33 is accepted on dev at 9dfb710c, final run 46744823288 passed 656 tests.
 Rectangular/circular/mirror and mixed-unit derived count are native.
 Generated rectangular single-circle suppression uses native construction;
 retains flags for surviving instances on edit/reopen, can be re-enabled.
@@ -3386,7 +3392,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.afac137014ef2696f290f3f6ae617672e9a4d0a00e508a38e8fd78f7e4325dfb.js" integrity="sha256-r6wTcBTvJpbykPP2rmF2cumk0KAOUIo46P149&#43;QyXfs="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.768466c06f19efa58fda5125eefe0ab385feeceab378776b20f825ff45e3f277.js" integrity="sha256-doRmwG8Z76WP2lEl7v4Ks4X&#43;7OqzeHdrIPgl/0Xj8nc="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
