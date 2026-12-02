@@ -1,0 +1,53 @@
+{
+  "id": "primitives3d.hole",
+  "name": "Hole",
+  "form": "constructor",
+  "summary": "Create a simple blind or through-all hole.",
+  "description": "Create a simple blind or through-all hole. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair.",
+  "usage": [
+    {
+      "description": "Drill the named plate.",
+      "code": "from forge import Box, Hole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + Hole(\n    d=6, direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "d",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Drill diameter in mm; alternative to r.",
+      "default": null
+    },
+    {
+      "name": "r",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Drill radius in mm; alternative to d.",
+      "default": null
+    },
+    {
+      "name": "depth",
+      "type": "Scalar | Depth",
+      "kind": "keyword-only",
+      "description": "Positive drill depth or through-all.",
+      "default": "Depth.THROUGH_ALL",
+      "default_kind": "symbol"
+    },
+    {
+      "name": "direction",
+      "type": "Axis | Vector | None",
+      "kind": "keyword-only",
+      "description": "Inward direction for absolute entry placement.",
+      "default": null
+    }
+  ],
+  "returns": "Hole",
+  "return_description": "A hole operation awaiting placement.",
+  "examples": [
+    {
+      "name": "hole_simple",
+      "file": "examples/hole_simple/model.py",
+      "expected_file": "examples/hole_simple/expected-ir.yml"
+    }
+  ]
+}
