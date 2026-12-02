@@ -118,9 +118,17 @@ class ShapeTranslator:
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
         for step in commands:
-            for index in (step.target, step.tool):
-                if index is not None and isinstance(commands[index].command, PatternCommand) and commands[index].command.feature_source is None:
-                    raise _copy_error("Body pattern results are terminal; multi-body operations are deferred.")
+            for dependency in (step.target, step.tool):
+                if dependency is None:
+                    continue
+                command = commands[dependency].command
+                if (
+                    isinstance(command, PatternCommand)
+                    and command.feature_source is None
+                ):
+                    raise _copy_error(
+                        "Body pattern results are terminal; multi-body operations are deferred."
+                    )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
         return commands, tuple(roots)
@@ -226,27 +234,38 @@ class ShapeTranslator:
                 if feature_index is None:
                     raise _copy_error("Missing named feature in source history.")
             params: dict[str, object] = {
-                "alignment": geometry.alignment[0], "reversed": geometry.reversed[0],
+                "alignment": geometry.alignment[0],
+                "reversed": geometry.reversed[0],
             }
             if geometry.kind == "circular":
-                params.update(count=native_scalar(geometry.counts[0], ""),
-                              angle=native_scalar(geometry.angle, "deg"),
-                              axis={"dir": list(geometry.direction)})
+                params.update(
+                    count=native_scalar(geometry.counts[0], ""),
+                    angle=native_scalar(geometry.angle, "deg"),
+                    axis={"dir": list(geometry.direction)},
+                )
                 kind = "circular"
             else:
-                params.update(count1=native_scalar(geometry.counts[0], ""),
-                              spacing1=native_scalar(geometry.spacing[0]),
-                              dir1=list(geometry.direction))
+                params.update(
+                    count1=native_scalar(geometry.counts[0], ""),
+                    spacing1=native_scalar(geometry.spacing[0]),
+                    dir1=list(geometry.direction),
+                )
                 kind = "rectangular"
                 if geometry.kind == "rectangular":
                     assert geometry.direction2 is not None
-                    params.update(count2=native_scalar(geometry.counts[1], ""),
-                                  spacing2=native_scalar(geometry.spacing[1]),
-                                  dir2=list(geometry.direction2),
-                                  alignment2=geometry.alignment[1],
-                                  reversed2=geometry.reversed[1])
+                    params.update(
+                        count2=native_scalar(geometry.counts[1], ""),
+                        spacing2=native_scalar(geometry.spacing[1]),
+                        dir2=list(geometry.direction2),
+                        alignment2=geometry.alignment[1],
+                        reversed2=geometry.reversed[1],
+                    )
             count = math.prod(int(scalar_value(v)) for v in geometry.counts)
-            commands.append(PlannedCommand(PatternCommand(kind, params, count, feature_index), source))
+            commands.append(
+                PlannedCommand(
+                    PatternCommand(kind, params, count, feature_index), source
+                )
+            )
             return len(commands) - 1
         if isinstance(geometry, BodyRotateIR):
             source = self._realize(geometry.source, (0, 0, 0), commands, copies)
@@ -475,7 +494,15 @@ class _CopyPlan:
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         if isinstance(
-            geometry, (BodyCopyIR, BodyRenameIR, BodyMoveIR, BodyMirrorIR, BodyRotateIR, BodyPatternIR)
+            geometry,
+            (
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyRotateIR,
+                BodyPatternIR,
+            ),
         ):
             self.collect(geometry.source)
         elif isinstance(geometry, BooleanIR):

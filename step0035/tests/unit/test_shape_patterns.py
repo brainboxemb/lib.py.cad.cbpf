@@ -7,7 +7,9 @@ from forge.backend.solidcraft.translators.shape import ShapeTranslator
 
 
 def test_grid_plane_and_count():
-    model = Box(10, 6, 4).rectangular_pattern(count=(3, 2), spacing=(30, 20), plane=Plane.XZ)
+    model = Box(10, 6, 4).rectangular_pattern(
+        count=(3, 2), spacing=(30, 20), plane=Plane.XZ
+    )
     plan = ShapeTranslator().translate_shape(model.to_ir())
     command = plan[-1].command.bind("seed", None).to_dict()
     assert command["params"]["dir1"] == [1, 0, 0]

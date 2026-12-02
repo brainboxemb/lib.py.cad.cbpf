@@ -229,7 +229,9 @@ class ShapeIR:
         if isinstance(geometry, BooleanIR):
             ox, oy, oz = geometry.left.origin_position()
             return (x + ox, y + oy, z + oz)
-        if isinstance(geometry, (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR)):
+        if isinstance(
+            geometry, (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR)
+        ):
             return add(geometry.source.origin_position(), self.position)
         if isinstance(geometry, BodyMirrorIR):
             return add(geometry.origin_position(), self.position)
@@ -559,17 +561,32 @@ class BodyPatternIR:
             or any(a not in ("left", "center", "right") for a in self.alignment)
             or any(type(v) is not bool for v in self.reversed)
         ):
-            raise ForgeError("INVALID_SHAPE_PATTERN", "Invalid pattern arguments.", "model_definition")
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Invalid pattern arguments.",
+                "model_definition",
+            )
         if any(isinstance(v, bool) for v in (*self.counts, *self.spacing, self.angle)):
-            raise ForgeError("INVALID_SHAPE_PATTERN", "Expected numeric quantities.", "model_definition")
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Expected numeric quantities.",
+                "model_definition",
+            )
         counts = [float(scalar_value(v)) for v in self.counts]
         if (
             any(not math.isfinite(v) or not v.is_integer() or v < 1 for v in counts)
             or not 2 <= math.prod(counts) <= 500
-            or any(not math.isfinite(scalar_value(v)) or scalar_value(v) <= 0 for v in self.spacing)
+            or any(
+                not math.isfinite(scalar_value(v)) or scalar_value(v) <= 0
+                for v in self.spacing
+            )
             or not 0 < abs(scalar_value(self.angle)) <= 360
         ):
-            raise ForgeError("INVALID_SHAPE_PATTERN", "Invalid count, pitch or angle.", "model_definition")
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Invalid count, pitch or angle.",
+                "model_definition",
+            )
         if self.feature is not None:
             self.feature_source()
 
@@ -585,7 +602,11 @@ class BodyPatternIR:
             else:
                 break
         if self.feature is None or len(matches) != 1:
-            raise ForgeError("INVALID_FEATURE", "Expected one named cut in the source history.", "model_definition")
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Expected one named cut in the source history.",
+                "model_definition",
+            )
         return matches[0]
 
     def to_dict(self) -> dict[str, object]:

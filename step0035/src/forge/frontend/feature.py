@@ -14,6 +14,7 @@ class Feature:
     """Context handle referring to one authored cut, not its body result."""
 
     def __init__(self, name: str) -> None:
+        """Initialize an unbound semantic feature label."""
         label = body_label(name)
         if label is None:
             raise _invalid("Expected a feature name.")
@@ -22,19 +23,26 @@ class Feature:
         self._token: Token[Feature | None] | None = None
 
     def __enter__(self) -> Feature:
+        """Begin the scope for exactly one cut."""
         if _ACTIVE.get() is not None or self._intent is not None:
             raise _invalid("Feature contexts cannot nest or be reused.")
         self._token = _ACTIVE.set(self)
         return self
 
-    def __exit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        tb: TracebackType | None,
+    ) -> None:
+        """Restore the prior context and reject empty feature scopes."""
         assert self._token is not None
         _ACTIVE.reset(self._token)
         self._token = None
         if exc_type is None and self._intent is None:
             raise _invalid("Feature context must contain one cut.")
 
-    def reference(self, source: ShapeIR) -> str:
+    def _reference(self, source: ShapeIR) -> str:
         """Resolve this exact authored operation on the source's left history."""
         if self._intent is not None and self._token is None:
             current = source
@@ -60,8 +68,14 @@ def capture_feature(intent: ShapeIR) -> ShapeIR:
     scope = _ACTIVE.get()
     if scope is None:
         return intent
-    if scope._intent is not None or not isinstance(intent.geometry, BooleanIR) or intent.geometry.operation != "cut":
-        raise _invalid("Feature context must contain exactly one cut; author helpers outside.")
+    if (
+        scope._intent is not None
+        or not isinstance(intent.geometry, BooleanIR)
+        or intent.geometry.operation != "cut"
+    ):
+        raise _invalid(
+            "Feature context must contain exactly one cut; author helpers outside."
+        )
     result = replace(intent, feature_name=scope._name)
     scope._intent = result
     return result

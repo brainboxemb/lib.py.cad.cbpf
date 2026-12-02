@@ -380,3 +380,10 @@ output without semantic changes. Final requalification required.
 ## S35 candidate
 
 Approved named feature context and linear/grid/circular patterns. No speculative history framework; only one named cut in the left history. Native binding uses observed timeline identity. Path authoring remains open. Production comparison 538faa7e: use named feature handles instead of passing an entire Shape as feature. Multi-body patterns terminal. Qualification pending.
+
+First S35 run 46835121169: all 441 unit, 51 integration and 144 native
+backend tests passed, including named cylinder-cut feature count 4→6,
+linear/circular/rectangular body edits and save/reopen. Static tooling
+failed one public export registration check, two mypy errors and lint/
+format. Apply exact formatter diff, register Feature result type and
+correct narrowing. Final qualification pending. Path authoring remains open.

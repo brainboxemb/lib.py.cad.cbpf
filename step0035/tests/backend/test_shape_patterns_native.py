@@ -35,17 +35,28 @@ def test_shape_pattern(kind):
     fresh.configure_backend(reopened)
     with fresh:
         _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        changed = _query(reopened, "parameters.change", {"name": "count_count", "expression": 6})
+        changed = _query(
+            reopened, "parameters.change", {"name": "count_count", "expression": 6}
+        )
         assert changed["errors"] == []
         after = fresh.measure()
         _verify(after, kind, 6)
         fresh.save(output / "edited.sc")
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
-    (output / "execution.json").write_text(json.dumps({**asdict(result), "status": "passed"}, indent=2))
-    (output / "verification.json").write_text(json.dumps({
-        "result": "passed", "execution_id": result.execution_id,
-        "bodies": [asdict(b) for b in before], "edited": [asdict(b) for b in after],
-    }, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(b) for b in before],
+                "edited": [asdict(b) for b in after],
+            },
+            indent=2,
+        )
+    )
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 
@@ -54,14 +65,21 @@ def _verify(bodies, kind, count):
     assert all(body.closed for body in bodies)
     if kind == "feature":
         assert len(bodies) == 1
-        assert bodies[0].volume_mm3 == pytest.approx(200 * 80 * 10 - count * math.pi * 16 * 10)
+        assert bodies[0].volume_mm3 == pytest.approx(
+            200 * 80 * 10 - count * math.pi * 16 * 10
+        )
     else:
         assert len(bodies) == count * (2 if kind == "rectangular" else 1)
         assert all(body.volume_mm3 == pytest.approx(240) for body in bodies)
-        centers = {tuple(round((lo + hi) / 2, 6) for lo, hi in zip(b.minimum, b.maximum)) for b in bodies}
+        centers = {
+            tuple(round((lo + hi) / 2, 6) for lo, hi in zip(b.minimum, b.maximum))
+            for b in bodies
+        }
         if kind == "linear":
             assert centers == {(i * 30, 0, 0) for i in range(count)}
         elif kind == "rectangular":
-            assert centers == {(i * 30, j * 20, 0) for i in range(count) for j in range(2)}
+            assert centers == {
+                (i * 30, j * 20, 0) for i in range(count) for j in range(2)
+            }
         else:
             assert all(math.hypot(x, y) == pytest.approx(30) for x, y, _ in centers)

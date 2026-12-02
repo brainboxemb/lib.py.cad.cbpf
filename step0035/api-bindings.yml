@@ -1,6 +1,6 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
-method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection]
+method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature]
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature]
 decorators: [forge.component]
 function_modules: [forge.cadmath]
@@ -432,7 +432,7 @@ operations:
 
   features.feature:
     symbols: [forge.feature]
-    return_type: forge.Feature
+    value_return: Feature
     evidence: forge.Feature
     evidence_case: shape_pattern_feature
     stub: not verified

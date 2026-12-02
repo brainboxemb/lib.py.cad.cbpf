@@ -485,7 +485,10 @@ class SolidCraftBackend(Backend):
                     sketch_id,
                     selected or tuple(curves[i] for i in step.extrusion.selected),
                 )
-            if isinstance(command, PatternCommand) and command.feature_source is not None:
+            if (
+                isinstance(command, PatternCommand)
+                and command.feature_source is not None
+            ):
                 command = command.bind_feature(named[command.feature_source])
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
@@ -493,7 +496,15 @@ class SolidCraftBackend(Backend):
                 identity = response.get("feature")
                 if type(identity) is not int:
                     raise self._invalid("Missing named native feature identity.")
-                observed = self._payload(session.call("execute", {"command": "timeline.inspect", "params": {"feature": identity}}))
+                observed = self._payload(
+                    session.call(
+                        "execute",
+                        {
+                            "command": "timeline.inspect",
+                            "params": {"feature": identity},
+                        },
+                    )
+                )
                 name = observed.get("name")
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
@@ -529,8 +540,14 @@ class SolidCraftBackend(Backend):
                     isinstance(command, (MoveCommand, RotateCommand)),
                 )
             if isinstance(command, PatternCommand):
-                if len(identities) != (1 if command.feature_source is not None else command.count) or target not in identities:
-                    raise self._invalid("Native pattern cardinality or identity mismatch.")
+                if (
+                    len(identities)
+                    != (1 if command.feature_source is not None else command.count)
+                    or target not in identities
+                ):
+                    raise self._invalid(
+                        "Native pattern cardinality or identity mismatch."
+                    )
                 identity = response.get("feature")
                 if type(identity) is not int:
                     raise self._invalid("Missing native pattern feature identity.")

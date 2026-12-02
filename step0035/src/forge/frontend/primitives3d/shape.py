@@ -341,47 +341,97 @@ class Shape:
         return Reference(self._intent, "back")
 
     def linear_pattern(
-        self, *, count: Scalar, spacing: Scalar, direction: Axis | Vector = Axis.X,
-        alignment: str = "right", reversed: bool = False, feature: Feature | None = None,
+        self,
+        *,
+        count: Scalar,
+        spacing: Scalar,
+        direction: Axis | Vector = Axis.X,
+        alignment: str = "right",
+        reversed: bool = False,
+        feature: Feature | None = None,
     ) -> Shape:
         """Repeat the body or a named cut along one owner-local direction."""
-        return self._pattern(BodyPatternIR(
-            self._intent, "linear", (dimension_value(count),),
-            (dimension_value(spacing),), direction.unit_vector(),
-            alignment=(alignment,), reversed=(reversed,),
-            feature=None if feature is None else feature.reference(self._intent),
-        ))
+        return self._pattern(
+            BodyPatternIR(
+                self._intent,
+                "linear",
+                (dimension_value(count),),
+                (dimension_value(spacing),),
+                direction.unit_vector(),
+                alignment=(alignment,),
+                reversed=(reversed,),
+                feature=None if feature is None else feature._reference(self._intent),
+            )
+        )
 
     def rectangular_pattern(
-        self, *, count: tuple[Scalar, Scalar], spacing: Scalar | tuple[Scalar, Scalar],
-        plane: Plane = Plane.XY, alignment: str | tuple[str, str] = "right",
-        reversed: bool | tuple[bool, bool] = False, feature: Feature | None = None,
+        self,
+        *,
+        count: tuple[Scalar, Scalar],
+        spacing: Scalar | tuple[Scalar, Scalar],
+        plane: Plane = Plane.XY,
+        alignment: str | tuple[str, str] = "right",
+        reversed: bool | tuple[bool, bool] = False,
+        feature: Feature | None = None,
     ) -> Shape:
         """Repeat the body or a named cut on two axes of an owner-local plane."""
-        if not isinstance(count, tuple) or len(count) != 2 or not isinstance(plane, Plane):
-            raise ForgeError("INVALID_SHAPE_PATTERN", "Expected count pair and Plane.", "model_definition")
+        if (
+            not isinstance(count, tuple)
+            or len(count) != 2
+            or not isinstance(plane, Plane)
+        ):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Expected count pair and Plane.",
+                "model_definition",
+            )
         pitch = spacing if isinstance(spacing, tuple) else (spacing, spacing)
         align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
         reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
-        axes = {Plane.XY: (Axis.X, Axis.Y), Plane.XZ: (Axis.X, Axis.Z), Plane.YZ: (Axis.Y, Axis.Z)}
+        axes = {
+            Plane.XY: (Axis.X, Axis.Y),
+            Plane.XZ: (Axis.X, Axis.Z),
+            Plane.YZ: (Axis.Y, Axis.Z),
+        }
         first, second = axes[plane]
-        return self._pattern(BodyPatternIR(
-            self._intent, "rectangular", tuple(dimension_value(v) for v in count),
-            tuple(dimension_value(v) for v in pitch), first.unit_vector(), second.unit_vector(),
-            alignment=align, reversed=reverse,
-            feature=None if feature is None else feature.reference(self._intent),
-        ))
+        return self._pattern(
+            BodyPatternIR(
+                self._intent,
+                "rectangular",
+                tuple(dimension_value(v) for v in count),
+                tuple(dimension_value(v) for v in pitch),
+                first.unit_vector(),
+                second.unit_vector(),
+                alignment=align,
+                reversed=reverse,
+                feature=None if feature is None else feature._reference(self._intent),
+            )
+        )
 
     def circular_pattern(
-        self, *, count: Scalar, angle: Scalar = 360, axis: Axis | Vector = Axis.Z,
-        alignment: str = "right", reversed: bool = False, feature: Feature | None = None,
+        self,
+        *,
+        count: Scalar,
+        angle: Scalar = 360,
+        axis: Axis | Vector = Axis.Z,
+        alignment: str = "right",
+        reversed: bool = False,
+        feature: Feature | None = None,
     ) -> Shape:
         """Repeat the body or a named cut around an axis through the owner origin."""
-        return self._pattern(BodyPatternIR(
-            self._intent, "circular", (dimension_value(count),), (), axis.unit_vector(),
-            angle=dimension_value(angle), alignment=(alignment,), reversed=(reversed,),
-            feature=None if feature is None else feature.reference(self._intent),
-        ))
+        return self._pattern(
+            BodyPatternIR(
+                self._intent,
+                "circular",
+                (dimension_value(count),),
+                (),
+                axis.unit_vector(),
+                angle=dimension_value(angle),
+                alignment=(alignment,),
+                reversed=(reversed,),
+                feature=None if feature is None else feature._reference(self._intent),
+            )
+        )
 
     def to_ir(self) -> ShapeIR:
         """Return the immutable intent; no second tree is built."""
