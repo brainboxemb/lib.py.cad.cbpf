@@ -101,6 +101,75 @@ def test_flip_from_identical_saved_source(pick_kind):
         (output / "flip-binding.json").write_text(json.dumps(evidence, indent=2))
 
 
+@pytest.mark.parametrize("pick_kind", ["index", "point"])
+def test_flip_top_side_uses_native_up_down_chooser(pick_kind):
+    output, command = _runtime("native_flip_053_top_" + pick_kind)
+    initial = SolidCraftBackend(command, workspace=output)
+    forge = Forge()
+    forge.configure_backend(initial)
+    with forge:
+        (body,) = forge.execute(ModelIR((Box(80, 50, 15).to_ir(),))).created_bodies
+        forge.save(output / "source.sc")
+    evidence = {}
+    try:
+        for flip in (False, True):
+            backend = SolidCraftBackend(command, workspace=output)
+            fresh = Forge()
+            fresh.configure_backend(backend)
+            with fresh:
+                _query(backend, "doc.open", {"path": str(output / "source.sc")})
+                edges = _query(backend, "model.edges", {"body": body})["edges"]
+                (edge,) = [
+                    edge
+                    for edge in edges
+                    if all(
+                        p[1] == pytest.approx(25) and p[2] == pytest.approx(7.5)
+                        for p in (edge["start"], edge["end"])
+                    )
+                ]
+                picks = (
+                    [{"body": body, "index": edge["index"]}]
+                    if pick_kind == "index"
+                    else [[0, 25, 7.5]]
+                )
+                params = {
+                    "body": body,
+                    "edges": picks,
+                    "distance": 2,
+                    "distance2": 4,
+                    "flip": flip,
+                    "tangent_chain": False,
+                }
+                reply = _query(backend, "solid.chamfer", params)
+                assert reply["changed_bodies"] == [body]
+                faces = _query(backend, "model.faces", {"body": body})["faces"]
+                (normal,) = [
+                    face["plane_normal"]
+                    for face in faces
+                    if face.get("exact") is True
+                    and face.get("plane_normal") is not None
+                    and abs(face["plane_normal"][0]) < 1e-7
+                    and all(abs(v) > 1e-7 for v in face["plane_normal"][1:])
+                ]
+                length = math.hypot(2, 4)
+                expected = (
+                    [0, 2 / length, 4 / length]
+                    if flip
+                    else [0, 4 / length, 2 / length]
+                )
+                evidence[str(flip)] = {
+                    "normal": normal, "expected": expected,
+                    "params": params, "trace": backend.trace,
+                }
+                assert normal == pytest.approx(expected)
+                (measured,) = fresh.measure()
+                assert measured.closed
+                assert measured.volume_mm3 == pytest.approx(59680)
+                fresh.save(output / f"flip_{flip}.sc")
+    finally:
+        (output / "flip-top-side.json").write_text(json.dumps(evidence, indent=2))
+
+
 def _normal(backend, body, distance, distance2):
     faces = _query(backend, "model.faces", {"body": body})["faces"]
     (normal,) = [
