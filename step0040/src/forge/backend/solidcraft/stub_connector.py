@@ -55,18 +55,16 @@ class StubConnector(Connector):
 
     def receive(self) -> str:
         """Return the next scripted response line."""
-        if self._pending is None:
+        if not self._pending:
             raise self._mismatch("No scripted response available.")
-        response = self._pending
-        self._pending = None
-        return response
+        return self._pending.pop(0)
 
     def close(self) -> None:
         """Release the session and reject incomplete fixture consumption."""
         if not self._active:
             return
         self._active = False
-        if self._index != len(self._exchanges) or self._pending is not None:
+        if self._index != len(self._exchanges) or self._pending:
             raise self._mismatch("Unused fixture exchanges or unread response.")
 
     @staticmethod

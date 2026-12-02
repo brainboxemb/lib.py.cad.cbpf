@@ -7,7 +7,6 @@ from forge.backend.solidcraft.connector import Connector
 from forge.shared.diagnostics import ForgeError
 from forge.shared.logging import Logger, get_logger
 
-
 _MAX_NOTIFICATIONS = 1024
 
 
@@ -107,7 +106,6 @@ class SolidCraftSession:
             )
         return result
 
-
     def _receive_response(self, method: str) -> dict[str, Any]:
         # A server notification is not a response to the pending request.
         # Keep it in the actual wire trace and continue to the matching ID.
@@ -129,6 +127,8 @@ class SolidCraftSession:
                 or response.get("jsonrpc") != "2.0"
                 or type(response.get("id")) is not int
                 or response["id"] != self._id
+                or "method" in response
+                or ("result" in response) == ("error" in response)
             ):
                 raise ForgeError(
                     "BACKEND_INVALID_RESPONSE",
@@ -153,8 +153,5 @@ def _is_notification(message: object) -> bool:
         and "id" not in message
         and "result" not in message
         and "error" not in message
-        and (
-            "params" not in message
-            or isinstance(message["params"], (dict, list))
-        )
+        and ("params" not in message or isinstance(message["params"], (dict, list)))
     )
