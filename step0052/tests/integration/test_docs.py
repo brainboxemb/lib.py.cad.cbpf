@@ -85,6 +85,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "body.rename",
         "body.segments",
         "body.vertices",
+        "booleans.add",
         "booleans.cut",
         "booleans.cut2d",
         "booleans.intersect",

@@ -91,8 +91,11 @@ operations:
     symbols: [forge.frontend.primitives3d.shape.Shape.move]
     evidence: forge.ir.BodyMoveIR
     evidence_case: moved_join
+  booleans.add:
+    symbols: [forge.frontend.primitives3d.shape.Shape.__add__]
+    evidence: forge.frontend.primitives3d.shape.Shape
   booleans.union:
-    symbols: [forge.frontend.primitives3d.shape.Shape.__add__, forge.frontend.primitives3d.shape.Shape.__or__]
+    symbols: [forge.frontend.primitives3d.shape.Shape.__or__]
     evidence: forge.frontend.primitives3d.shape.Shape
   booleans.cut:
     symbols: [forge.frontend.primitives3d.shape.Shape.__sub__]

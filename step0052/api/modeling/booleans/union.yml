@@ -1,13 +1,13 @@
 id: booleans.union
 name: Union
 form: binary
-operators: ["+", "|"]
+operators: ["|"]
 summary: Combine shapes into a single geometry.
 description: |
-  Use + or | between two Shapes to form a Boolean union.
-  Both operators have the same meaning for Shape operands. Apply a placed
-  native Hole using +; this is not a Boolean union and | is solid-only. The result is a new
-  composite Shape; neither original operand is changed.
+  Use | between two Shapes to form a Boolean union. The result is a new
+  composite Shape; neither original operand is changed. The + operator
+  also joins two Shapes, and additionally applies placed hole primitives.
+  The | operator accepts solid operands only.
 
   Chain multiple unions to build one part. Parentheses specify
   the composition order. The result can be moved like a primitive.

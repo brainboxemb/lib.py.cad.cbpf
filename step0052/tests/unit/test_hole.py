@@ -109,10 +109,12 @@ def test_face_hole_receiver_identity():
 
 def test_radius_alternatives_and_symbolic_identity():
     assert Hole(r=3) == Hole(d=6)
-    assert CounterboreHole(r=3, counterbore_r=6, counterbore_depth=3) == CounterboreHole(
-        d=6, counterbore_d=12, counterbore_depth=3
+    assert CounterboreHole(
+        r=3, counterbore_r=6, counterbore_depth=3
+    ) == CounterboreHole(d=6, counterbore_d=12, counterbore_depth=3)
+    assert CountersinkHole(r=3, countersink_r=6) == CountersinkHole(
+        d=6, countersink_d=12
     )
-    assert CountersinkHole(r=3, countersink_r=6) == CountersinkHole(d=6, countersink_d=12)
     assert ThreadedHole(thread="M6", r=2.5) == ThreadedHole(thread="M6", d=5)
     assert ThreadedHole(thread="M6").diameter is None
     plate = Box(60, 40, 10)
@@ -160,3 +162,11 @@ def test_hole_application_after_fillet_preserves_exact_receiver():
         plate - placed
     with pytest.raises(TypeError):
         plate | placed
+
+
+def test_hole_family_is_owned_by_primitives3d():
+    from forge.frontend import primitives3d
+
+    for constructor in (Hole, CounterboreHole, CountersinkHole, ThreadedHole):
+        assert constructor is getattr(primitives3d, constructor.__name__)
+        assert constructor.__module__ == "forge.frontend.primitives3d.hole"

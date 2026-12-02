@@ -73,7 +73,7 @@ def test_symbolic_center_retains_correct_initial_extent():
 
 def test_symbolic_reference_orientation_does_not_read_numeric_bounds():
     plate = Box(60, 40, Parameter("height_mm", 10), anchor=Anchor.BOTTOM)
-    result = plate - Hole(d=6).on(plate.top)
+    result = plate + Hole(d=6).on(plate.top)
     plan = ShapeTranslator().translate(ModelIR((result.to_ir(),)))
     assert plan[-1].hole_face is not None
     assert plan[-1].hole_face.owner is plate.to_ir()
