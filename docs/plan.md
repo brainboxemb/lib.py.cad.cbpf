@@ -47,19 +47,20 @@ completed qualification history.
 | S52 | Consumer Hole and face-reference parity | #228/#229; [change 0075](changes/0075-hole-reference-parity.md), PR #231; exact Plate, native +, d/r, deferred resolution |
 | S53 | Object-oriented frontend and IR ownership | #210; [change 0077](changes/0077-oo-ir-ownership.md); domain-aligned packages, primitive polymorphism, focused operation/profile ownership |
 | S54 | Common backend execution model and SolidCraft adapter boundary | #210/#44/#122; [change 0076](changes/0076-shared-backend-model.md); shared execution, identity/history and planar selector contracts |
-| S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), draft #235; actual topology and symbolic attach/align, review |
-| S56 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), Mitcad 0.79.0 native evidence, independent connectors |
-| S57 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
-| S58 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S59 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S60 | Text2D | #198; native text, engraving and raised labels; review |
-| S61 | Shell | Native wall thickness and open faces |
-| S62 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S63 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S64 | Loft | Native sections, exact tapered seam guide |
-| S65 | Sweep | Native profile/path and orientation |
-| S66 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S67 | Component parameters | Publication and scoped child-local naming |
+| S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), draft #235; initial native probe 46984762327 rejected bare face name as joint origin; structured frame retry 32481a3; actual topology and symbolic attach/align, review |
+| S56 | Consumer Bracket and Hole parity | #234/#236; change 0079; through_all, inferred native entry direction, named segment adjacency, independent Bracket and Plate qualification |
+| S57 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), Mitcad 0.79.0 native evidence, independent connectors |
+| S58 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
+| S59 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S60 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S61 | Text2D | #198; native text, engraving and raised labels; review |
+| S62 | Shell | Native wall thickness and open faces |
+| S63 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S64 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S65 | Loft | Native sections, exact tapered seam guide |
+| S66 | Sweep | Native profile/path and orientation |
+| S67 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S68 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -102,7 +103,7 @@ actual face resolution and symbolic references. Port production sample plate,
 Hole family and relevant independent consumer regressions as contracts become
 available. The maintainer approved the shared-backend/adapter/connector direction;
 see [design](design/shared-backend-adapters-connectors.md). S53 first corrects OO frontend and IR ownership at the maintainer's request. S54 is the first
-bounded shared-backend extraction. S55–S57 remain scope reservations; no broad adapter rewrite
+bounded shared-backend extraction. S55 and S57–S58 remain scope reservations; S56 consumer repair approved 2026-12-02; no broad adapter rewrite
 or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.
 
 ### Basic modeling priority and risk-based build scope
@@ -201,7 +202,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S66 for the full
+pattern/mirror contracts are identified early; reserve S67 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
