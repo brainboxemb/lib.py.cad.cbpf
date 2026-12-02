@@ -1,4 +1,4 @@
-"""Bounded named extrusion picks matched against observed native edges."""
+"""Bind named extrusion provenance to observed native topology."""
 
 from __future__ import annotations
 
@@ -6,27 +6,43 @@ import math
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
+
 from forge.ir.extrude import ExtrudeIR
-from forge.ir.scalar import scalar_value
 from forge.ir.shape import EdgeModifierIR, ShapeIR
-from forge.ir.sketch import ContourIR, LineSegmentIR
+from forge.ir.sketch import ContourIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Edges, Plane
+from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, sub
 
 if TYPE_CHECKING:
     from forge.backend.solidcraft.translators.extrude import ExtrudePlan
 
-XYZ = tuple[float, float, float]
 _TOL = 1e-6
 
 
 @dataclass(frozen=True)
 class NamedPick:
-    """One exact expected straight source edge, with semantic label."""
+    """A semantic source vertex or segment and its extrusion bounds."""
+
+    name: str
+    kind: str
+    curve: str
+    previous: str
+    lower: float
+    upper: float
+    extent: float | None = None
+
+
+@dataclass(frozen=True)
+class ObservedPick:
+    """One native history boundary, supported by its initial edge geometry."""
 
     name: str
     start: XYZ
     end: XYZ
+    center: XYZ | None = None
+    radius: float | None = None
+    edge_name: str | None = None
 
 
 def plan_named_edges(
@@ -58,19 +74,7 @@ def plan_named_edges(
     ):
         raise _unsupported()
     contour = plan.sketch.entities[0]
-    plane = plan.sketch.plane
     lower, upper = geometry.bounds()
-    x_offset, y_offset = (scalar_value(v) for v in contour.position)
-
-    def point(index: int, extent: float) -> XYZ:
-        x, y = (scalar_value(v) for v in contour.vertices[index].point)
-        x, y = x + x_offset, y + y_offset
-        if plane is Plane.XY:
-            return (x, y, extent)
-        if plane is Plane.XZ:
-            return (x, extent, -y)
-        return (extent, x, y)
-
     result: list[NamedPick] = []
     for name in selection.names:
         if not isinstance(name, str):
@@ -82,67 +86,204 @@ def plan_named_edges(
             if len(matches) != 1 or contour.vertices[matches[0]].radius is not None:
                 raise _unsupported()
             index = matches[0]
-            result.append(NamedPick(name, point(index, lower), point(index, upper)))
+            result.append(
+                NamedPick(
+                    name,
+                    "vertex",
+                    contour.segments[index].name,
+                    contour.segments[index - 1].name,
+                    lower,
+                    upper,
+                )
+            )
         else:
-            matches = [
-                i
-                for i, segment in enumerate(contour.segments)
-                if segment.name == name and isinstance(segment, LineSegmentIR)
-            ]
-            if len(matches) != 1:
-                raise _unsupported()
-            index = matches[0]
-            following = (index + 1) % len(contour.vertices)
-            if any(contour.vertices[i].radius is not None for i in (index, following)):
+            if name not in contour.segment_names():
                 raise _unsupported()
             for extent in (lower, upper):
                 result.append(
-                    NamedPick(name, point(index, extent), point(following, extent))
+                    NamedPick(name, "profile", name, "", lower, upper, extent)
                 )
     return tuple(result)
 
 
+def observe_named_edges(
+    picks: tuple[NamedPick, ...],
+    bindings: dict[str, str],
+    sketch: dict[str, Any],
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+) -> dict[NamedPick, ObservedPick]:
+    """Observe actual sketch curve IDs, endpoints and exact native face pairs."""
+    plane = sketch["plane"]
+    x, y = _xyz(plane["x_dir"]), _xyz(plane["y_dir"])
+    frame = Frame(_xyz(plane["origin"]), x, y, cross(x, y))
+    curves = {curve["id"]: curve for curve in sketch["curves"]}
+    result: dict[NamedPick, ObservedPick] = {}
+    for pick in picks:
+        curve = curves.get(bindings.get(pick.curve))
+        if not curve or curve.get("construction") or curve["type"] not in ("line", "arc"):
+            raise _invalid(f"Missing native profile curve {pick.curve!r}.")
+        if pick.kind == "vertex":
+            previous = curves.get(bindings.get(pick.previous))
+            if not previous or previous.get("construction"):
+                raise _invalid(f"Missing native adjacent curve for {pick.name!r}.")
+            common = set((curve["start"], curve["end"])) & {
+                previous["start"],
+                previous["end"],
+            }
+            if len(common) != 1:
+                raise _invalid(f"No unique surviving sketch vertex {pick.name!r}.")
+            point_id = next(iter(common))
+            local = curve["start_at"] if curve["start"] == point_id else curve["end_at"]
+            observed = ObservedPick(
+                pick.name,
+                _at(frame, local, pick.lower),
+                _at(frame, local, pick.upper),
+            )
+        else:
+            assert pick.extent is not None
+            center = None
+            radius = None
+            if curve["type"] == "arc":
+                center = _at(frame, curve["center_at"], pick.extent)
+                radius = float(curve["radius"])
+            observed = ObservedPick(
+                pick.name,
+                _at(frame, curve["start_at"], pick.extent),
+                _at(frame, curve["end_at"], pick.extent),
+                center,
+                radius,
+            )
+        edge = _match(observed, edges, faces)
+        result[pick] = ObservedPick(
+            observed.name,
+            observed.start,
+            observed.end,
+            observed.center,
+            observed.radius,
+            edge["name"],
+        )
+    return result
+
+
 def bind_named_edges(
     picks: tuple[NamedPick, ...],
+    observed: dict[NamedPick, ObservedPick],
     edges: list[dict[str, Any]],
     faces: list[dict[str, Any]],
 ) -> tuple[int, ...]:
-    """Bind each pick to one exact native straight edge, never guess."""
-    exact = {face["name"] for face in faces if face.get("exact") is True}
+    """Rebind exact original native face-pair lineage on the current body."""
     result: list[int] = []
     for pick in picks:
-        matches = []
-        for edge in edges:
-            name = edge.get("name")
-            if not isinstance(name, str):
+        if pick not in observed:
+            raise _invalid(f"Missing observed source for {pick.name!r}.")
+        edge = _match(observed[pick], edges, faces)
+        index = edge["index"]
+        if type(index) is not int or index < 0 or index in result:
+            raise _invalid("Invalid or repeated native named edge.")
+        result.append(index)
+    return tuple(result)
+
+
+def _match(
+    pick: ObservedPick,
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+) -> dict[str, Any]:
+    exact = {face["name"]: face for face in faces if face.get("exact") is True}
+    matches = []
+    for edge in edges:
+        name = edge.get("name")
+        if not isinstance(name, str) or (
+            pick.edge_name is not None and name != pick.edge_name
+        ):
+            continue
+        adjacent = set(name.split("|"))
+        if len(adjacent) != 2 or not adjacent <= set(exact):
+            continue
+        a, b = edge.get("start"), edge.get("end")
+        if not isinstance(a, list) or not isinstance(b, list):
+            continue
+        if len(a) != 3 or len(b) != 3:
+            continue
+        if pick.center is None:
+            chord = math.dist(a, b)
+            if not math.isclose(edge["length"], chord, abs_tol=_TOL):
                 continue
-            adjacent = set(name.split("|"))
-            if len(adjacent) != 2 or not adjacent <= exact:
-                continue
-            a, b = edge.get("start"), edge.get("end")
-            if not isinstance(a, list) or not isinstance(b, list):
-                continue
-            if len(a) != 3 or len(b) != 3:
-                continue
+            if pick.edge_name is None:
+                direct = math.dist(a, pick.start) < _TOL and math.dist(b, pick.end) < _TOL
+                reverse = math.dist(b, pick.start) < _TOL and math.dist(a, pick.end) < _TOL
+                match = direct or reverse
+            else:
+                # A surviving exact face pair may have been shortened by a
+                # preceding fillet. It must still be a subset of the source.
+                match = all(_on_segment(_xyz(p), pick.start, pick.end) for p in (a, b))
+        else:
             direct = math.dist(a, pick.start) < _TOL and math.dist(b, pick.end) < _TOL
             reverse = math.dist(b, pick.start) < _TOL and math.dist(a, pick.end) < _TOL
-            if (direct or reverse) and math.isclose(
-                edge["length"], math.dist(pick.start, pick.end), abs_tol=_TOL
-            ):
-                matches.append(edge["index"])
-        if len(matches) != 1 or type(matches[0]) is not int or matches[0] in result:
-            raise ForgeError(
-                "INVALID_EDGE_SELECTION",
-                f"Expected one surviving exact edge for {pick.name!r}.",
-                "backend_execution",
+            # The exact cylinder proves a circular extrusion boundary.
+            # Do not infer circularity from endpoint positions alone.
+            match = (direct or reverse) and any(
+                _circular_support(pick, exact[n]) for n in adjacent
             )
-        result.append(matches[0])
-    return tuple(result)
+        if match:
+            matches.append(edge)
+    if len(matches) != 1:
+        raise _invalid(f"Expected one surviving exact edge for {pick.name!r}.")
+    return matches[0]
+
+
+def _on_segment(point: XYZ, start: XYZ, end: XYZ) -> bool:
+    direction = sub(end, start)
+    length = math.hypot(*direction)
+    if length <= _TOL:
+        return False
+    offset = sub(point, start)
+    fraction = dot(offset, direction) / (length * length)
+    return (
+        -_TOL <= fraction <= 1 + _TOL
+        and math.hypot(*cross(offset, direction)) / length < _TOL
+    )
+
+
+def _circular_support(pick: ObservedPick, face: dict[str, Any]) -> bool:
+    cylinder = face.get("cylinder")
+    if not cylinder or pick.center is None or pick.radius is None:
+        return False
+    origin, axis = _xyz(cylinder["origin"]), _xyz(cylinder["axis"])
+    return (
+        math.isclose(cylinder["radius"], pick.radius, abs_tol=_TOL)
+        and math.hypot(*cross(sub(pick.center, origin), axis)) < _TOL
+    )
+
+
+def _xyz(value: Any) -> XYZ:
+    if (
+        not isinstance(value, (list, tuple))
+        or len(value) != 3
+        or not all(type(v) in (float, int) and math.isfinite(v) for v in value)
+    ):
+        raise _invalid("Invalid observed native XYZ coordinate.")
+    return (float(value[0]), float(value[1]), float(value[2]))
+
+
+def _at(frame: Frame, point: Any, extent: float) -> XYZ:
+    if (
+        not isinstance(point, list)
+        or len(point) != 2
+        or not all(type(v) in (float, int) and math.isfinite(v) for v in point)
+    ):
+        raise _invalid("Invalid observed native sketch point.")
+    return add(frame.point, frame.vector((point[0], point[1], extent)))
 
 
 def _unsupported() -> ForgeError:
     return ForgeError(
         "BACKEND_UNSUPPORTED_OPERATION",
-        "Named selection currently requires an unshifted straight contour extrusion.",
+        "Named selection currently requires an unshifted single contour extrusion.",
         "backend_translation",
     )
+
+
+def _invalid(message: str) -> ForgeError:
+    return ForgeError("INVALID_EDGE_SELECTION", message, "backend_execution")

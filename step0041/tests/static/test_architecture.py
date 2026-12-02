@@ -51,11 +51,11 @@ def test_layer_dependencies() -> None:
             "typing",
             "forge.backend.solidcraft.translators.extrude",
             "forge.ir.extrude",
-            "forge.ir.scalar",
             "forge.ir.shape",
             "forge.ir.sketch",
             "forge.shared.diagnostics",
             "forge.shared.geometry",
+            "forge.shared.geometry.frame",
         },
         "frontend/feature.py": {
             "__future__",

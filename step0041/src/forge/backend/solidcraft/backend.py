@@ -41,7 +41,12 @@ from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import select_edges
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
-from forge.backend.solidcraft.named_edges import bind_named_edges
+from forge.backend.solidcraft.named_edges import (
+    NamedPick,
+    ObservedPick,
+    bind_named_edges,
+    observe_named_edges,
+)
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from forge.backend.solidcraft.translators.parameters import translate_parameters
@@ -484,7 +489,17 @@ class SolidCraftBackend(Backend):
         sketches: list[int] = []
         features: list[int] = []
         named: dict[int, str] = {}
+        required: dict[int, tuple[NamedPick, ...]] = {}
+        observed: dict[int, dict[NamedPick, ObservedPick]] = {}
+        for step in plan:
+            if step.named_source is not None:
+                current = required.get(step.named_source, ())
+                required[step.named_source] = tuple(
+                    dict.fromkeys((*current, *step.named_picks))
+                )
         for index, step in enumerate(plan):
+            source_bindings: dict[str, str] = {}
+            source_sketch: int | None = None
             target = self._single_result(results, step.target, live)
             tool = self._single_result(results, step.tool, live)
             command = step.command.bind(target, tool)
@@ -498,8 +513,12 @@ class SolidCraftBackend(Backend):
                         raise self._invalid("Missing observed face support body.")
                     face = self._resolve_face(sketch.plane, target)
                 sketch_id, curves, normal_sign, selected = self._create_sketch(
-                    sketch, face, step.extrusion.pattern_selection
+                    sketch,
+                    face,
+                    step.extrusion.pattern_selection,
+                    source_bindings if index in required else None,
                 )
+                source_sketch = sketch_id
                 if command.through_all and normal_sign < 0:
                     command = replace(command, direction="positive")
                 sketches.append(sketch_id)
@@ -537,8 +556,13 @@ class SolidCraftBackend(Backend):
                     )
                 )
                 command = command.bind_edges(
-                    bind_named_edges(step.named_picks, edges["edges"], faces["faces"])
-                    if step.named_picks
+                    bind_named_edges(
+                        step.named_picks,
+                        observed[step.named_source],
+                        edges["edges"],
+                        faces["faces"],
+                    )
+                    if step.named_source is not None
                     else select_edges(command.selection, edges["edges"], faces["faces"])
                 )
             self._last_commands += (command,)
@@ -642,6 +666,33 @@ class SolidCraftBackend(Backend):
             if tool is not None:
                 live.remove(tool)
             live.update(identities)
+            if index in required:
+                if source_sketch is None or len(identities) != 1:
+                    raise self._invalid("Missing named extrusion source identity.")
+                name = identities[0]
+                sketch_data = self._payload(
+                    session.call(
+                        "execute",
+                        {"command": "sketch.inspect", "params": {"sketch": source_sketch}},
+                    )
+                )
+                edge_data = self._payload(
+                    session.call(
+                        "execute", {"command": "model.edges", "params": {"body": name}}
+                    )
+                )
+                face_data = self._payload(
+                    session.call(
+                        "execute", {"command": "model.faces", "params": {"body": name}}
+                    )
+                )
+                observed[index] = observe_named_edges(
+                    required[index],
+                    source_bindings,
+                    sketch_data,
+                    edge_data["edges"],
+                    face_data["faces"],
+                )
             results.append(identities)
         final = tuple(name for root in roots for name in results[root])
         if len(final) != len(set(final)) or live != set(final):
@@ -684,6 +735,7 @@ class SolidCraftBackend(Backend):
         sketch: SketchIR,
         face: NativeFace | None = None,
         selection: PatternProfileSelectionIR | None = None,
+        named_bindings: dict[str, str] | None = None,
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         session = self._require_session()
         commands = self._sketch_translator.translate(sketch, face)
@@ -762,6 +814,10 @@ class SolidCraftBackend(Backend):
                 if len(names) != expected or set(names).intersection(bindings):
                     raise self._invalid("Invalid semantic curve binding.")
                 bindings.update(zip(names, ids, strict=True))
+                if named_bindings is not None:
+                    if set(names).intersection(named_bindings):
+                        raise self._invalid("Ambiguous named contour binding.")
+                    named_bindings.update(zip(names, ids, strict=True))
                 self._logger.info(
                     "Sketch %s contour %s bindings: %s",
                     identity,

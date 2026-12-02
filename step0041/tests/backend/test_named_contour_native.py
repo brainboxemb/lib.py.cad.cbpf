@@ -33,3 +33,31 @@ def test_named_edges(plane, kind):
         assert actual.closed
         assert actual.volume_mm3 == pytest.approx(60 * 40 * 15 - removed)
         forge.save(output / "model.sc")
+
+
+def test_consumer_corner_bracket_named_chain():
+    output, command = _runtime("named_corner_bracket")
+    with Sketch(plane=Plane.XZ) as sketch:
+        Polygon2D(
+            [
+                ("inside", (0, 0)),
+                ("tip", (60, 0)),
+                ("o_tip", (60, -12)),
+                ("o_top", (-12, -12)),
+                ("o_back", (-12, 60)),
+                ("v_tip", (0, 60)),
+            ]
+        )
+    body = sketch.extrude(24, dir=Direction.BOTH)
+    body = body.fillet(4, edges=Edges.from_vertices("inside"))
+    model = body.chamfer(1, edges=Edges.from_profile("o_*"))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((model.to_ir(),)))
+        (actual,) = forge.measure()
+        assert actual.closed
+        assert actual.minimum == pytest.approx((-12, -12, -60))
+        assert actual.maximum == pytest.approx((60, 12, 12))
+        forge.save(output / "model.sc")

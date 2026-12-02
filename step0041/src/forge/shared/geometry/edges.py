@@ -167,7 +167,7 @@ class Edges:
     def from_profile(
         cls,
         *names: str | SegmentReference,
-        sides: Literal["both", "start", "end"] = "both",
+        sides: Literal["both"] = "both",
     ) -> Edges:
         """Select profile boundary edges at the extrusion's extent ends."""
         return cls("profile", names=names, sides=sides)

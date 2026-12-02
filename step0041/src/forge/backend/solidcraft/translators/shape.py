@@ -54,6 +54,7 @@ class PlannedCommand:
     named_feature: str | None = None
     pattern_path: SketchIR | None = None
     named_picks: tuple[NamedPick, ...] = ()
+    named_source: int | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -352,6 +353,14 @@ class ShapeTranslator:
                 else ()
             )
             source = self._realize(geometry.source, position, commands, copies)
+            provenance = source
+            if picks:
+                while isinstance(commands[provenance].command, EdgeModifierCommand):
+                    prior = commands[provenance].target
+                    assert prior is not None
+                    provenance = prior
+                if commands[provenance].extrusion is None:
+                    raise _copy_error("Missing direct extrusion provenance.")
             commands.append(
                 PlannedCommand(
                     EdgeModifierCommand(
@@ -368,6 +377,7 @@ class ShapeTranslator:
                     source,
                     expected_name=shape.name,
                     named_picks=picks,
+                    named_source=provenance if picks else None,
                 )
             )
             return len(commands) - 1
