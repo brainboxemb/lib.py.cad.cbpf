@@ -1,11 +1,11 @@
 # Change 0069 — Basic 3D primitives (S46 preparation)
 
-Status: maintainer approved 2026-12-02, including the reviewed Cone and Torus contracts. S45 accepted; implementation authorized.
+Status: accepted on dev 2026-12-02, PR #212, commit 697bfd578ddf5025fde10724b57f8a020264b936; see log.md for full qualification.
 
 ## Public modeling contracts
 
 ```python
-Cone(*, d, h, top_d=0, axis=Axis.Z, anchor=Anchor.CENTER, name=None)
+Cone(*, d=None, r=None, h, top_d=None, top_r=None, axis=Axis.Z, anchor=Anchor.CENTER, name=None)
 Torus(*, major, minor, anchor=Anchor.CENTER, name=None)
 ```
 
@@ -33,3 +33,7 @@ Native names, Boolean operands and ordered transformations use existing command/
 - Save/reopen, edit d/h/top_d for positive frustum, major/minor for torus; preserve selected datum and original user parameters, no replay. Test extrema changes for a diagonal frustum. Changing topology from apex to positive top diameter is unqualified until observed. Record native command, bounds, volume, closed status, exact identity and parameter table.
 - Compare production cone-boolean and native-torus models at pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, but use DEV placement contracts and independently derived analytic expectations.
 - Full active-step gate before merge; preserve S45 and earlier snapshots. Carry #179, #184, #205 follow-up reference limitations and the later Shell-dependent tube family forward.
+
+## Approved round primitive size consistency (2026-12-02)
+
+Maintainer approved radius/diameter alternatives in S46. Circle2D and Cylinder accept exactly one of `d` or `r`; Sphere accepts exactly one of legacy positional/keyword `radius`, `r` or `d`. Cone accepts exactly one base size (`d`/`r`) and at most one top size (`top_d`/`top_r`), omitted top is zero, mixed base/top conventions allowed. Existing Sphere(10) remains radius 10, never diameter. Keep Torus major/minor and corner radius vocabulary unchanged. Normalize in frontend only using typed symbolic arithmetic, preserve existing IR/backend contracts and all previous syntax. Reject conflicting/missing sizes and invalid booleans/dimensions. Add YAML-first examples, equivalence and validation tests, native radius/diameter edits after save/reopen, unchanged anchor and no proxy parameters. Preserve S45 and earlier snapshots; propagate accepted S46 changes into S47/S48 before their qualification.

@@ -44,7 +44,6 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S46 | Basic 3D shapes | #198; cone/frustum, torus; preserve DEV placement semantics |
 | S47 | Dimensioned constants | #176; non-editable unit-bearing literals, native dependency proof |
 | S48 | Native straight Slot family | #177; all three constructors |
 | S49 | Native curved Slot family | #177; both constructors and full Slot Family verification |
@@ -88,7 +87,7 @@ Permanent dev publication run 46869500248 started after merge.
 
 ### Priority consumer parity correction (#205)
 
-Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S45 are accepted on dev. Consumer may pin step0045 at 24400e45779f6b80c97305fc0114663a315a0bc2; independent exp qualification remains consumer-owned. #210 tracks remaining reference gaps. S46–S48 approved 2026-12-02; see changes 0069–0071.
+Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S46 are accepted on dev. Consumer may pin step0046 at 697bfd578ddf5025fde10724b57f8a020264b936; independent exp qualification remains consumer-owned. #210 tracks remaining reference gaps. S47–S48 approved 2026-12-02; see changes 0070–0071.
 
 ### Basic modeling priority and risk-based build scope
 
