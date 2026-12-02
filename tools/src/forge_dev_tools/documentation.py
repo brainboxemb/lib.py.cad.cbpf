@@ -37,6 +37,15 @@ def generate(step: Path, output: Path) -> None:
         if symbol in concepts:
             raise ValueError(f"Duplicate geometry concept: {symbol}")
         concepts[symbol] = concept
+    for name, target in bindings.get("value_aliases", {}).items():
+        if name in concepts:
+            raise ValueError(f"Duplicate value alias concept: {name}")
+        owner = target.rsplit(".", 1)[0]
+        concepts[name] = {
+            "concept": concepts[owner]["concept"],
+            "group": concepts[owner]["group"],
+            "alias_of": target,
+        }
     symbols = {f"forge.{name}" for name in package.exports or []}
     for module in ("ir", "forge", *config.get("modules", [])):
         symbols.update(
@@ -55,12 +64,14 @@ def generate(step: Path, output: Path) -> None:
             "canonical_symbol": obj.canonical_path,
             "source": str(Path(obj.filepath).relative_to(step)),
             "line": obj.lineno,
-            "description": obj.docstring.value,
+            "description": obj.docstring.value if obj.docstring else "",
             "concept": concept["concept"],
             "group": concept["group"],
             "backend_execution": "not present",
             "members": [],
         }
+        if "alias_of" in concept:
+            entry["alias_of"] = concept["alias_of"]
         if obj.is_function:
             entry["members"].append(
                 {

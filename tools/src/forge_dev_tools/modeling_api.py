@@ -154,6 +154,20 @@ def validate_bindings(
     if not module_functions <= functions:
         raise ValueError("Unbound module function export")
     result_types = set(config.get("result_types", []))
+    aliases = config.get("value_aliases", {})
+    for name, target in aliases.items():
+        owner, _, member = target.rpartition(".")
+        if (
+            owner not in auxiliary
+            or name in constructors | auxiliary | decorators | result_types | functions
+            or name in function_modules
+            or not name.startswith("forge.")
+            or not package[name.removeprefix("forge.")].is_attribute
+            or not package[owner.removeprefix("forge.")][member].is_attribute
+            or str(package[name.removeprefix("forge.")].value)
+            != target.removeprefix("forge.")
+        ):
+            raise ValueError(f"Invalid public value alias: {name}")
     if (
         constructors & auxiliary
         or decorators & (constructors | auxiliary)
@@ -168,6 +182,7 @@ def validate_bindings(
         | result_types
         | (functions - module_functions)
         | function_modules
+        | set(aliases)
         != exported - {"forge.ForgeError"}
     ):
         raise ValueError("Unbound public modeling export")
