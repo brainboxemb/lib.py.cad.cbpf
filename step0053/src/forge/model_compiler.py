@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from forge.frontend.authoring import collect_roots
-from forge.frontend.component import Component, Occurrence
+from forge.frontend.components.component import Component, Occurrence
 from forge.frontend.primitives2d.shape import Shape2D
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import Sketch

@@ -1,6 +1,6 @@
 """Public frontend modeling objects."""
 
-from forge.frontend.component import Component
+from forge.frontend.components.component import Component
 from forge.frontend.primitives2d import (
     ArcBy,
     ArcTo,

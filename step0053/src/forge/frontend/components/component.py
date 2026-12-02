@@ -16,12 +16,12 @@ from forge.frontend.authoring import (
     register_placement,
     require_copy_source,
 )
-from forge.frontend.component_parameters import (
+from forge.frontend.components.parameters import (
     instantiate_component,
     take_root_binding,
 )
 from forge.frontend.primitives3d.shape import Shape
-from forge.frontend.rotation import rotation_arguments
+from forge.frontend.transformations.rotation import rotation_arguments
 from forge.frontend.sketch import active_sketch
 from forge.ir.component import (
     ComponentIR,
