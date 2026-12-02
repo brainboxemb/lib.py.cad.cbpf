@@ -1,0 +1,3 @@
+# Step0041 — Named edge selection
+
+Successor snapshot of S40. Read-only named contour collections and named native selectors using actual sketch curve IDs and exact observed native geometry. Direct straight, curved and rounded extrusion selection, modifier chains, native parameter edit/reopen, literal move/rotate/rename and surviving original contour edges after a cut passed focused native qualification. Wall Hook-derived model qualification pending. New cutter contour provenance, pattern, mirror, copy, symbolic body transforms and general multi-contour history remain unsupported. See #196 and change 0065.

@@ -1,0 +1,93 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_pattern",
+        "source": {
+          "geometry": {
+            "type": "box",
+            "length": 10,
+            "width": 6,
+            "height": 4
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "kind": "rectangular",
+        "counts": [
+          {
+            "type": "parameter",
+            "name": "count_count",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 4
+            }
+          },
+          2
+        ],
+        "spacing": [
+          {
+            "type": "parameter",
+            "name": "pitch_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 30
+            }
+          },
+          20
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "direction2": [
+          0,
+          1,
+          0
+        ],
+        "angle": 360,
+        "alignment": [
+          "right",
+          "right"
+        ],
+        "reversed": [
+          false,
+          false
+        ],
+        "feature": null
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "count_count",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 4
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "pitch_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 30
+      }
+    }
+  ]
+}
