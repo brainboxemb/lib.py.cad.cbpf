@@ -218,7 +218,9 @@ class Sketch:
             Handle to the associative grid and its original source.
         """
         if not isinstance(count, tuple) or len(count) != 2:
-            raise _scope_error("Expected count=(nx, ny); use linear_pattern for a row.")
+            raise _scope_error(
+                "Expected count=(nx, ny); use linear_pattern for a row."
+            )
         pitch = spacing if isinstance(spacing, tuple) else (spacing, None)
         align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
         reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
@@ -228,7 +230,9 @@ class Sketch:
             or len(reverse) != 2
             or (isinstance(spacing, tuple) and spacing[1] is None)
         ):
-            raise _scope_error("Expected two values for each rectangular pattern pair.")
+            raise _scope_error(
+                "Expected two values for each rectangular pattern pair."
+            )
         operation = RectangularPatternIR(
             self._pattern_source(source),
             dimension_value(count[0]),

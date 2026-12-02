@@ -183,3 +183,26 @@ def _suppressed(backend, sketch):
         for curve in observed["curves"]
         if curve["type"] == "circle" and curve.get("construction")
     }
+
+
+def test_native_rectangular_unequal_pitches():
+    output, command = _runtime("sketch_pattern_unequal_pitches")
+    script = output / "model.py"
+    source = STEP / "examples/sketch_pattern_rectangular/model.py"
+    script.write_text(
+        source.read_text().replace("spacing=pitch_mm,", "spacing=(pitch_mm, 70),")
+    )
+    forge = Forge()
+    model = forge.load_model(script)
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(model)
+        (sketch,) = result.created_sketches
+        (body,) = forge.measure()
+        _verify(body, 700 * 540 * 15, 63, 20, 15)
+        assert set(_centers(backend, sketch, 63, 20).values()) == {
+            (i * 76, j * 70) for i in range(-4, 5) for j in range(-3, 4)
+        }
+        forge.save(output / "model.sc")
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

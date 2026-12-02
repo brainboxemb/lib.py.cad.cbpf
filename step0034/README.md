@@ -127,7 +127,19 @@ Circular suppression and chaining suppressed grids remain deferred.
 
 With nested closed regions, `sketch.extrude(10, profiles=[(x, y)])`
 selects the exact native material region containing a fixed sketch-local
-point. For a single-circle rectangular grid, `grid.select([(0, 0)])` and
+point. It is not a region of interest or a search radius.
+
+For a centered 60 x 40 rectangle and diameter-8 circle:
+
+| profiles | Material |
+| --- | --- |
+| `[(-20, 0)]` | Plate with a hole |
+| `[(0, 0)]` | Only the circular disk |
+| `[(-20, 0), (0, 0)]` | Entire rectangle without a hole |
+
+See the three `profile_points_*` executable examples and native previews.
+
+For a single-circle rectangular grid, `grid.select([(0, 0)])` and
 `grid.exclude([(0, 0)])` select an initial set of observed native curves.
 Use `profiles=None` to retain the original default. These selections are
 not dynamic suppression: newly generated curves are not selected, and

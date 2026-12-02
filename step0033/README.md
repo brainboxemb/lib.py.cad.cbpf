@@ -94,6 +94,8 @@ publication and body-only class roots remain separate review items.
 ## Sketch patterns
 
 ```python
+from forge import Axis, Circle2D, Plane, Sketch
+
 with Sketch(plane=Plane.XZ) as sketch:
     seed = Circle2D(d=20)
     grid = sketch.rectangular_pattern(

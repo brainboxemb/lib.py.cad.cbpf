@@ -9,7 +9,14 @@ description: |
   exact native Face support body; no independent infinite solid.
   A scalar distance follows the sketch normal (negative reverses it).
   Direction.BOTH splits total thickness equally. A tuple defines independent
-  signed extent bounds spanning zero. Explicit profiles select exact native regions by fixed local XY points or grid positions.
+  signed extent bounds spanning zero.
+  Explicit profiles select the closed material region containing each local
+  XY point; a point is not a radius or a selection area. Nested boundaries
+  divide the sketch into distinct regions. In a centered 60 x 40 rectangle
+  with a centered diameter-8 circle, (-20, 0) selects the outer region
+  (plate with hole), (0, 0) selects the disk, and both points select the
+  entire rectangle. Pattern handles select fixed initial grid identities;
+  unlike suppress, they do not change the sketch.
   Independent profiles use XY. Explicit Sketch preserves the authored plane.
   Native support is restricted to simple closed sketch regions and strictly
   nested pairs of rectangles/circles until general planar regions are proven.
@@ -25,6 +32,39 @@ usage:
           Circle2D(d=8)
       
       model = sketch.extrude(40)
+  - description: Plate with a hole
+    code: |
+      from forge import Circle2D, Rectangle2D, Sketch
+      
+      hole_mm = 8
+      
+      with Sketch("Plate") as sketch:
+          Rectangle2D(60, 40)
+          Circle2D(d=hole_mm)
+      
+      model = sketch.extrude(10, profiles=[(-20, 0)])
+  - description: Only the circular disk
+    code: |
+      from forge import Circle2D, Rectangle2D, Sketch
+      
+      hole_mm = 8
+      
+      with Sketch("Plate") as sketch:
+          Rectangle2D(60, 40)
+          Circle2D(d=hole_mm)
+      
+      model = sketch.extrude(10, profiles=[(0, 0)])
+  - description: Entire rectangle without a hole
+    code: |
+      from forge import Circle2D, Rectangle2D, Sketch
+      
+      hole_mm = 8
+      
+      with Sketch("Plate") as sketch:
+          Rectangle2D(60, 40)
+          Circle2D(d=hole_mm)
+      
+      model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 parameters:
   - name: distance
     type: "Scalar | tuple[float, float] | None"
@@ -66,3 +106,12 @@ examples:
   - name: Editable plate with movable hole
     file: examples/parameter_plate/model.py
     expected_file: examples/parameter_plate/expected-ir.yml
+  - name: Plate with a hole
+    file: examples/profile_points_outside/model.py
+    expected_file: examples/profile_points_outside/expected-ir.yml
+  - name: Only the circular disk
+    file: examples/profile_points_inside/model.py
+    expected_file: examples/profile_points_inside/expected-ir.yml
+  - name: Entire rectangle without a hole
+    file: examples/profile_points_both/model.py
+    expected_file: examples/profile_points_both/expected-ir.yml

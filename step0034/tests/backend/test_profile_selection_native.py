@@ -65,35 +65,23 @@ def test_grid_selection(method, holes):
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 
 
-@pytest.mark.parametrize(
-    ("points", "region"),
-    [
-        ("[(-20, 0)]", "outside"),
-        ("[(0, 0)]", "inside"),
-        ("[(-20, 0), (0, 0)]", "both"),
-    ],
-)
-def test_exact_nested_points(points, region):
-    output, command = _runtime(f"profile_points_{region}")
-    script = output / "model.py"
-    script.write_text(
-        "from forge import Circle2D, Rectangle2D, Sketch\n"
-        "hole_mm = 8\n"
-        "with Sketch() as sketch:\n"
-        "    Rectangle2D(60, 40)\n"
-        "    Circle2D(d=hole_mm)\n"
-        f"model = sketch.extrude(10, profiles={points})\n"
-    )
+@pytest.mark.parametrize("region", ["outside", "inside", "both"])
+def test_exact_nested_points(region):
+    name = f"profile_points_{region}"
+    output, command = _runtime(name)
+    folder = STEP / "examples" / name
     forge = Forge()
-    model = forge.load_model(script)
+    model = forge.load_model(folder / "model.py")
+    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
-        forge.execute(model)
-        assert sum(b.volume_mm3 for b in forge.measure()) == pytest.approx(
-            _volume(region, 8)
-        )
+        result = forge.execute(model)
+        before = forge.measure()
+        assert all(body.closed for body in before)
+        assert sum(b.volume_mm3 for b in before) == pytest.approx(_volume(region, 8))
         forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
     fresh = Forge()
     reopened = SolidCraftBackend(command, workspace=output)
     fresh.configure_backend(reopened)
@@ -103,9 +91,27 @@ def test_exact_nested_points(points, region):
             reopened, "parameters.change", {"name": "hole_mm", "expression": "12 mm"}
         )
         assert changed["errors"] == []
-        assert sum(b.volume_mm3 for b in fresh.measure()) == pytest.approx(
-            _volume(region, 12)
+        after = fresh.measure()
+        assert all(body.closed for body in after)
+        assert sum(b.volume_mm3 for b in after) == pytest.approx(_volume(region, 12))
+        fresh.save(output / "edited.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(body) for body in before],
+                "edited": [asdict(body) for body in after],
+            },
+            indent=2,
         )
+    )
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 
 
 def _volume(region, diameter):
