@@ -42,6 +42,13 @@ slices, qualify each snapshot, keep native feasibility limitations explicit.
 
 ### Extrusion profile selection and shape patterns (#103)
 
+[Change 0059](changes/0059-pattern-api.md): maintainer approved simplified
+pattern API and retrospective S33/S34 correction on 2026-12-02. Linear
+uses direction, rectangular uses count/spacing pairs and the sketch plane
+(or explicit Plane on a shape), circular uses center/axis, path uses path.
+Requalify and republish both affected steps, then continue S35 with the
+same public contract. Improve region selection examples and native previews.
+
 S33 is accepted on dev at 9dfb710c, final run 46744823288 passed 656 tests.
 Rectangular/circular/mirror and mixed-unit derived count are native.
 Generated rectangular single-circle suppression uses native construction;
