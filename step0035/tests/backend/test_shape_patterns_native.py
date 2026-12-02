@@ -14,7 +14,9 @@ from forge.forge import Forge
 STEP = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "feature", "path"])
+@pytest.mark.parametrize(
+    "kind", ["linear", "rectangular", "circular", "feature", "path"]
+)
 def test_shape_pattern(kind):
     name = f"shape_pattern_{kind}"
     output, command = _runtime(name)
@@ -47,9 +49,7 @@ def test_shape_pattern(kind):
         after = fresh.measure()
         _verify(after, kind, 4 if kind == "path" else 6)
         if kind == "path":
-            assert _centers(after) == {
-                (0, 0, 0), (50, 0, 0), (100, 0, 0), (120, 30, 0)
-            }
+            assert _centers(after) == {(0, 0, 0), (50, 0, 0), (100, 0, 0), (120, 30, 0)}
         fresh.save(output / "edited.sc")
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
     (output / "execution.json").write_text(
