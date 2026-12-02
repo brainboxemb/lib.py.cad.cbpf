@@ -36,7 +36,7 @@ from forge.frontend import (
 )
 from forge.frontend.component import ChildReference, Occurrence, component
 from forge.frontend.feature import Feature, feature
-from forge.frontend.hole import (
+from forge.frontend.primitives3d import (
     CounterboreHole,
     CountersinkHole,
     Hole,

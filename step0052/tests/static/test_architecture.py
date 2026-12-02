@@ -6,7 +6,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "frontend/hole.py": {
+        "frontend/primitives3d/hole.py": {
             "__future__",
             "dataclasses",
             "typing",
@@ -212,7 +212,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
-            "forge.frontend.hole",
+            "forge.frontend.primitives3d",
             "forge.frontend.feature",
             "forge",
             "forge.frontend",
@@ -496,6 +496,7 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives3d.torus",
             "forge.frontend.primitives3d.sphere",
             "forge.frontend.primitives3d.shape",
+            "forge.frontend.primitives3d.hole",
         },
         "frontend/primitives3d/box.py": {
             "forge.frontend.parameters",
@@ -504,7 +505,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
-            "forge.frontend.hole",
+            "forge.frontend.primitives3d.hole",
             "forge.frontend.named_references",
             "forge.frontend.provenance",
             "dataclasses",

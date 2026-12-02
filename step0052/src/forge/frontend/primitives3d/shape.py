@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.frontend.feature import Feature, capture_feature
-from forge.frontend.hole import Hole, PlacedHole
+from forge.frontend.primitives3d.hole import Hole, PlacedHole
 from forge.frontend.named_references import (
     NamedReferences,
     SegmentReference,
