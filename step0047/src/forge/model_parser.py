@@ -62,6 +62,7 @@ def dimensioned_constant_candidates(
             and target.id.isupper()
             and unit_from_name(target.id) not in (None, "")
         ):
+            assert isinstance(node, (ast.Assign, ast.AnnAssign))
             candidates.append(node)
     return tuple(candidates)
 
