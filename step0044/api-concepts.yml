@@ -1,0 +1,494 @@
+modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
+symbols:
+  forge.Box:
+    concept: primitives3d.box
+    group: Primitives 3D
+    example: examples/model.py
+    ir_evidence: ../examples/single_box/ir.json
+    execution_evidence: ../examples/single_box/execution.json
+    verification_evidence: ../examples/single_box/verification.json
+    stub_evidence: ../examples/stub_single_box/execution.json
+  forge.ir.BoxIR:
+    concept: inspection.box-ir
+    group: IR inspection
+  forge.forge.Forge:
+    concept: execution.load-model
+    group: Engine
+  forge.ir.ModelIR:
+    concept: inspection.model-ir
+    group: IR inspection
+  forge.ForgeError:
+    concept: diagnostics.errors
+    group: Diagnostics
+  forge.backend.solidcraft.Connector:
+    concept: execution.connector
+    group: Transport
+  forge.backend.solidcraft.SolidCraftConnector:
+    concept: execution.native-connector
+    group: Transport
+  forge.backend.solidcraft.EmbeddedConnector:
+    concept: execution.embedded-connector
+    group: Transport
+  forge.backend.solidcraft.StubConnector:
+    concept: execution.scripted-connector
+    group: Transport
+    stub_evidence: ../examples/stub_single_box/execution.json
+  forge.backend.solidcraft.SolidCraftBackend:
+    concept: execution.solidcraft-backend
+    group: Backends
+  forge.frontend.primitives3d.shape.Shape:
+    concept: modeling.boolean-join
+    group: Boolean operations
+    example: examples/join/model.py
+    ir_evidence: ../examples/join/ir.json
+    execution_evidence: ../examples/join/execution.json
+    verification_evidence: ../examples/join/verification.json
+    stub_evidence: ../examples/stub_join/execution.json
+  forge.ir.AlignmentIR:
+    concept: inspection.alignment-ir
+    group: IR inspection
+  forge.ir.AttachmentIR:
+    concept: inspection.attachment-ir
+    group: IR inspection
+    example: examples/attach_side/model.py
+    ir_evidence: ../examples/attach_side/ir.json
+    execution_evidence: ../examples/attach_side/execution.json
+    verification_evidence: ../examples/attach_side/verification.json
+    stub_evidence: ../examples/stub_attach_side/execution.json
+  forge.ir.BodyMoveIR:
+    concept: inspection.body-move-ir
+    group: IR inspection
+    example: examples/moved_join/model.py
+    ir_evidence: ../examples/moved_join/ir.json
+    execution_evidence: ../examples/moved_join/execution.json
+    verification_evidence: ../examples/moved_join/verification.json
+    stub_evidence: ../examples/stub_moved_join/execution.json
+  forge.ir.BooleanIR:
+    concept: inspection.boolean-ir
+    group: IR inspection
+  forge.ir.ShapeIR:
+    concept: inspection.placed-shape
+    group: IR inspection
+    example: examples/move/model.py
+    ir_evidence: ../examples/move/ir.json
+    execution_evidence: ../examples/move/execution.json
+    verification_evidence: ../examples/move/verification.json
+    stub_evidence: ../examples/stub_move/execution.json
+  forge.Cylinder:
+    concept: primitives3d.cylinder
+    group: Primitives 3D
+    example: examples/cylinder_diagonal/model.py
+    ir_evidence: ../examples/cylinder_diagonal/ir.json
+    execution_evidence: ../examples/cylinder_diagonal/execution.json
+    verification_evidence: ../examples/cylinder_diagonal/verification.json
+    stub_evidence: ../examples/stub_cylinder_diagonal/execution.json
+  forge.Sphere:
+    concept: primitives3d.sphere
+    group: Primitives 3D
+    example: examples/sphere/model.py
+    ir_evidence: ../examples/sphere/ir.json
+    execution_evidence: ../examples/sphere/execution.json
+    verification_evidence: ../examples/sphere/verification.json
+    stub_evidence: ../examples/stub_sphere/execution.json
+  forge.ir.CylinderIR:
+    concept: inspection.cylinder-ir
+    group: IR inspection
+  forge.ir.SphereIR:
+    concept: inspection.sphere-ir
+    group: IR inspection
+  forge.Sketch:
+    concept: sketch.sketch
+    group: Sketch
+    example: examples/sketch_plate/model.py
+    ir_evidence: ../examples/sketch_plate/ir.json
+    execution_evidence: ../examples/sketch_plate/execution.json
+    verification_evidence: ../examples/sketch_plate/verification.json
+    stub_evidence: ../examples/stub_sketch_plate/execution.json
+  forge.Rectangle2D:
+    concept: primitives2d.rectangle
+    group: Primitives 2D
+  forge.Circle2D:
+    concept: primitives2d.circle
+    group: Primitives 2D
+  forge.ir.SketchIR:
+    concept: inspection.sketch-ir
+    group: IR inspection
+  forge.ir.Rectangle2DIR:
+    concept: inspection.rectangle2d-ir
+    group: IR inspection
+  forge.ir.Circle2DIR:
+    concept: inspection.circle2d-ir
+    group: IR inspection
+  forge.ir.ExtrudeIR:
+    concept: inspection.extrude-ir
+    group: IR inspection
+    example: examples/extrude_positive/model.py
+    ir_evidence: ../examples/extrude_positive/ir.json
+    execution_evidence: ../examples/extrude_positive/execution.json
+    verification_evidence: ../examples/extrude_positive/verification.json
+  forge.Component:
+    concept: components.component
+    group: Components
+    example: examples/component_context/model.py
+    ir_evidence: ../examples/component_context/ir.json
+    execution_evidence: ../examples/component_context/execution.json
+    verification_evidence: ../examples/component_context/verification.json
+    stub_evidence: ../examples/stub_component_context/execution.json
+  forge.ir.ComponentIR:
+    concept: inspection.component-ir
+    group: IR inspection
+  forge.component:
+    concept: components.decorator
+    group: Components
+    example: examples/component_decorator/model.py
+    ir_evidence: ../examples/component_decorator/ir.json
+    execution_evidence: ../examples/component_decorator/execution.json
+    verification_evidence: ../examples/component_decorator/verification.json
+    stub_evidence: ../examples/stub_component_decorator/execution.json
+  forge.Occurrence:
+    concept: components.copy
+    group: Components
+    example: examples/linked_copy/model.py
+    ir_evidence: ../examples/linked_copy/ir.json
+    execution_evidence: ../examples/linked_copy/execution.json
+    verification_evidence: ../examples/linked_copy/verification.json
+    stub_evidence: ../examples/stub_linked_copy/execution.json
+  forge.ir.OccurrenceIR:
+    concept: inspection.occurrence-ir
+    group: IR inspection
+  forge.ir.PlacementIR:
+    concept: inspection.placement-ir
+    group: IR inspection
+    example: examples/occurrence_placement/model.py
+    ir_evidence: ../examples/occurrence_placement/ir.json
+    execution_evidence: ../examples/occurrence_placement/execution.json
+    verification_evidence: ../examples/occurrence_placement/verification.json
+    stub_evidence: ../examples/stub_occurrence_placement/execution.json
+  forge.ChildReference:
+    concept: components.child-reference
+    group: Components
+    example: examples/nested_components/model.py
+    ir_evidence: ../examples/nested_components/ir.json
+  forge.ir.BodyMirrorIR:
+    concept: inspection.body-mirror-ir
+    group: IR inspection
+    example: examples/mirror_shape/model.py
+    ir_evidence: ../examples/mirror_shape/ir.json
+    execution_evidence: ../examples/mirror_shape/execution.json
+    verification_evidence: ../examples/mirror_shape/verification.json
+    stub_evidence: ../examples/stub_mirror_shape/execution.json
+  forge.ir.BodyCopyIR:
+    concept: inspection.body-copy-ir
+    group: IR inspection
+  forge.ir.BodyRenameIR:
+    concept: inspection.body-rename-ir
+    group: IR inspection
+  forge.ir.BodyRotateIR:
+    concept: inspection.body-rotate-ir
+    group: IR inspection
+    example: examples/rotate_shape/model.py
+    ir_evidence: ../examples/rotate_shape/ir.json
+    execution_evidence: ../examples/rotate_shape/execution.json
+    verification_evidence: ../examples/rotate_shape/verification.json
+    stub_evidence: ../examples/stub_rotate_shape/execution.json
+  forge.Face:
+    concept: body.face
+    group: Geometric references
+    example: examples/face_selection/model.py
+    ir_evidence: ../examples/face_selection/ir.json
+    execution_evidence: ../examples/face_selection/execution.json
+    verification_evidence: ../examples/face_selection/verification.json
+  forge.Polygon2D:
+    concept: primitives2d.polygon
+    group: Primitives 2D
+    example: examples/polygon/model.py
+    ir_evidence: ../examples/polygon/ir.json
+    execution_evidence: ../examples/polygon/execution.json
+    verification_evidence: ../examples/polygon/verification.json
+    stub_evidence: ../examples/stub_polygon/execution.json
+  forge.ir.ContourIR:
+    concept: inspection.contour-ir
+    group: IR inspection
+  forge.ir.ContourVertexIR:
+    concept: inspection.contour-vertex-ir
+    group: IR inspection
+  forge.ir.LineSegmentIR:
+    concept: inspection.line-segment-ir
+    group: IR inspection
+  forge.ArcBy:
+    concept: primitives2d.arc-by
+    group: Primitives 2D
+    example: examples/path_mixed/model.py
+    ir_evidence: ../examples/path_mixed/ir.json
+    execution_evidence: ../examples/path_mixed/execution.json
+    verification_evidence: ../examples/path_mixed/verification.json
+    stub_evidence: ../examples/stub_path_mixed/execution.json
+  forge.ArcTo:
+    concept: primitives2d.arc-to
+    group: Primitives 2D
+    example: examples/path_absolute/model.py
+    ir_evidence: ../examples/path_absolute/ir.json
+    execution_evidence: ../examples/path_absolute/execution.json
+    verification_evidence: ../examples/path_absolute/verification.json
+    stub_evidence: ../examples/stub_path_absolute/execution.json
+  forge.Close:
+    concept: primitives2d.close
+    group: Primitives 2D
+    example: examples/path_mixed/model.py
+    ir_evidence: ../examples/path_mixed/ir.json
+    execution_evidence: ../examples/path_mixed/execution.json
+    verification_evidence: ../examples/path_mixed/verification.json
+    stub_evidence: ../examples/stub_path_mixed/execution.json
+  forge.Down:
+    concept: primitives2d.down
+    group: Primitives 2D
+    example: examples/path_absolute/model.py
+    ir_evidence: ../examples/path_absolute/ir.json
+    execution_evidence: ../examples/path_absolute/execution.json
+    verification_evidence: ../examples/path_absolute/verification.json
+    stub_evidence: ../examples/stub_path_absolute/execution.json
+  forge.Left:
+    concept: primitives2d.left
+    group: Primitives 2D
+    example: examples/path_mixed/model.py
+    ir_evidence: ../examples/path_mixed/ir.json
+    execution_evidence: ../examples/path_mixed/execution.json
+    verification_evidence: ../examples/path_mixed/verification.json
+    stub_evidence: ../examples/stub_path_mixed/execution.json
+  forge.LineBy:
+    concept: primitives2d.line-by
+    group: Primitives 2D
+    example: examples/path_absolute/model.py
+    ir_evidence: ../examples/path_absolute/ir.json
+    execution_evidence: ../examples/path_absolute/execution.json
+    verification_evidence: ../examples/path_absolute/verification.json
+    stub_evidence: ../examples/stub_path_absolute/execution.json
+  forge.LineTo:
+    concept: primitives2d.line-to
+    group: Primitives 2D
+    example: examples/path_absolute/model.py
+    ir_evidence: ../examples/path_absolute/ir.json
+    execution_evidence: ../examples/path_absolute/execution.json
+    verification_evidence: ../examples/path_absolute/verification.json
+    stub_evidence: ../examples/stub_path_absolute/execution.json
+  forge.Path2D:
+    concept: primitives2d.path
+    group: Primitives 2D
+    example: examples/path_mixed/model.py
+    ir_evidence: ../examples/path_mixed/ir.json
+    execution_evidence: ../examples/path_mixed/execution.json
+    verification_evidence: ../examples/path_mixed/verification.json
+    stub_evidence: ../examples/stub_path_mixed/execution.json
+  forge.Right:
+    concept: primitives2d.right
+    group: Primitives 2D
+    example: examples/path_mixed/model.py
+    ir_evidence: ../examples/path_mixed/ir.json
+    execution_evidence: ../examples/path_mixed/execution.json
+    verification_evidence: ../examples/path_mixed/verification.json
+    stub_evidence: ../examples/stub_path_mixed/execution.json
+  forge.Start:
+    concept: primitives2d.start
+    group: Primitives 2D
+    example: examples/path_mixed/model.py
+    ir_evidence: ../examples/path_mixed/ir.json
+    execution_evidence: ../examples/path_mixed/execution.json
+    verification_evidence: ../examples/path_mixed/verification.json
+    stub_evidence: ../examples/stub_path_mixed/execution.json
+  forge.Up:
+    concept: primitives2d.up
+    group: Primitives 2D
+    example: examples/path_mixed/model.py
+    ir_evidence: ../examples/path_mixed/ir.json
+    execution_evidence: ../examples/path_mixed/execution.json
+    verification_evidence: ../examples/path_mixed/verification.json
+    stub_evidence: ../examples/stub_path_mixed/execution.json
+  forge.ir.ArcThroughSegmentIR:
+    concept: inspection.arc-through-segment-ir
+    group: IR inspection
+  forge.Parameter:
+    concept: parameters.parameter
+    group: Parameters
+    example: examples/parameter_box/model.py
+    ir_evidence: ../examples/parameter_box/ir.json
+    execution_evidence: ../examples/parameter_box/execution.json
+    verification_evidence: ../examples/parameter_box/verification.json
+    stub_evidence: ../examples/stub_parameter_box/execution.json
+  forge.half:
+    concept: parameters.half
+    group: Parameters
+    example: examples/parameter_box/model.py
+    ir_evidence: ../examples/parameter_box/ir.json
+    execution_evidence: ../examples/parameter_box/execution.json
+    verification_evidence: ../examples/parameter_box/verification.json
+    stub_evidence: ../examples/stub_parameter_box/execution.json
+  forge.midpoint:
+    concept: parameters.midpoint
+    group: Parameters
+    example: examples/parameter_box/model.py
+    ir_evidence: ../examples/parameter_box/ir.json
+    execution_evidence: ../examples/parameter_box/execution.json
+    verification_evidence: ../examples/parameter_box/verification.json
+    stub_evidence: ../examples/stub_parameter_box/execution.json
+  forge.num:
+    concept: parameters.num
+    group: Parameters
+    example: examples/parameter_box/model.py
+    ir_evidence: ../examples/parameter_box/ir.json
+    execution_evidence: ../examples/parameter_box/execution.json
+    verification_evidence: ../examples/parameter_box/verification.json
+    stub_evidence: ../examples/stub_parameter_box/execution.json
+  forge.cadmath:
+    concept: cadmath
+    group: CADMath
+  forge.cadmath.min:
+    concept: cadmath.min
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.max:
+    concept: cadmath.max
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.sqrt:
+    concept: cadmath.sqrt
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.abs:
+    concept: cadmath.abs
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.round:
+    concept: cadmath.round
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.floor:
+    concept: cadmath.floor
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.atan:
+    concept: cadmath.atan
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.SketchPattern:
+    concept: sketch.rectangular-pattern
+    group: Sketch
+    example: examples/sketch_pattern_rectangular/model.py
+    ir_evidence: ../examples/sketch_pattern_rectangular/ir.json
+    execution_evidence: ../examples/sketch_pattern_rectangular/execution.json
+    verification_evidence: ../examples/sketch_pattern_rectangular/verification.json
+  forge.SketchProfileSelection:
+    concept: sketch.select
+    group: Sketch
+    example: examples/profile_grid_select/model.py
+    ir_evidence: ../examples/profile_grid_select/ir.json
+    execution_evidence: ../examples/profile_grid_select/execution.json
+    verification_evidence: ../examples/profile_grid_select/verification.json
+  forge.Feature:
+    concept: features.feature
+    group: Features
+    example: examples/shape_pattern_feature/model.py
+    ir_evidence: ../examples/shape_pattern_feature/ir.json
+    execution_evidence: ../examples/shape_pattern_feature/execution.json
+    verification_evidence: ../examples/shape_pattern_feature/verification.json
+  forge.feature:
+    concept: features.feature
+    group: Features
+    example: examples/shape_pattern_feature/model.py
+    ir_evidence: ../examples/shape_pattern_feature/ir.json
+    execution_evidence: ../examples/shape_pattern_feature/execution.json
+    verification_evidence: ../examples/shape_pattern_feature/verification.json
+  forge.ir.BodyPatternIR:
+    concept: inspection.body-pattern-ir
+    group: IR inspection
+    example: examples/shape_pattern_linear/model.py
+    ir_evidence: ../examples/shape_pattern_linear/ir.json
+    execution_evidence: ../examples/shape_pattern_linear/execution.json
+    verification_evidence: ../examples/shape_pattern_linear/verification.json
+
+  forge.ir.EdgeModifierIR:
+    concept: inspection.edge-modifier-ir
+    group: IR inspection
+    example: examples/fillet_vertical/model.py
+    ir_evidence: ../examples/fillet_vertical/ir.json
+    execution_evidence: ../examples/fillet_vertical/execution.json
+    verification_evidence: ../examples/fillet_vertical/verification.json
+
+  forge.Hole:
+    concept: features.hole
+    group: Features
+    example: examples/hole_simple/model.py
+    ir_evidence: ../examples/hole_simple/ir.json
+    execution_evidence: ../examples/hole_simple/execution.json
+    verification_evidence: ../examples/hole_simple/verification.json
+  forge.CounterboreHole:
+    concept: features.counterbore-hole
+    group: Features
+    example: examples/hole_counterbore/model.py
+    ir_evidence: ../examples/hole_counterbore/ir.json
+    execution_evidence: ../examples/hole_counterbore/execution.json
+    verification_evidence: ../examples/hole_counterbore/verification.json
+  forge.CountersinkHole:
+    concept: features.countersink-hole
+    group: Features
+    example: examples/hole_countersink/model.py
+    ir_evidence: ../examples/hole_countersink/ir.json
+    execution_evidence: ../examples/hole_countersink/execution.json
+    verification_evidence: ../examples/hole_countersink/verification.json
+  forge.ThreadedHole:
+    concept: features.threaded-hole
+    group: Features
+    example: examples/hole_threaded/model.py
+    ir_evidence: ../examples/hole_threaded/ir.json
+    execution_evidence: ../examples/hole_threaded/execution.json
+    verification_evidence: ../examples/hole_threaded/verification.json
+  forge.PlacedHole:
+    concept: features.hole-at
+    group: Features
+  forge.ir.HoleIR:
+    concept: inspection.hole-ir
+    group: IR inspection
+
+  forge.RoundedRectangle2D:
+    concept: primitives2d.rounded-rectangle
+    group: Primitives 2D
+    example: examples/rounded_rectangle2d/model.py
+    ir_evidence: ../examples/rounded_rectangle2d/ir.json
+    execution_evidence: ../examples/rounded_rectangle2d/execution.json
+    verification_evidence: ../examples/rounded_rectangle2d/verification.json
+
+  forge.Ellipse2D:
+    concept: primitives2d.ellipse
+    group: Primitives 2D
+    example: examples/ellipse2d/model.py
+    ir_evidence: ../examples/ellipse2d/ir.json
+    execution_evidence: ../examples/ellipse2d/execution.json
+    verification_evidence: ../examples/ellipse2d/verification.json
+
+  forge.RegularPolygon2D:
+    concept: primitives2d.regular-polygon
+    group: Primitives 2D
+    example: examples/regular_polygon2d/model.py
+    ir_evidence: ../examples/regular_polygon2d/ir.json
+    execution_evidence: ../examples/regular_polygon2d/execution.json
+    verification_evidence: ../examples/regular_polygon2d/verification.json

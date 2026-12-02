@@ -560,7 +560,15 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     links = [
         f"- [{_cell(titles[key])}]({key}/)" for key in categories if "/" not in key
     ]
-    links = _shape_overviews(folder, data) + links
+    overviews = _shape_overviews(data)
+    for slug, (title, body) in overviews.items():
+        if slug not in categories:
+            _page(folder / "api" / slug / "_index.md", title, body)
+    links = [
+        f"- [{title}]({slug}/)"
+        for slug, (title, _) in overviews.items()
+        if slug not in categories
+    ] + links
     geometry = data.get("geometry_types", [])
     if geometry:
         links.append("- [Geometry](geometry/)")
@@ -606,6 +614,8 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
                 '\n<span id="primitives2d-move"></span>\n\n'
                 "[2D transformations](../transformations/#primitives2d-move)\n"
             )
+        if key in overviews:
+            body = overviews[key][1] + "\n\n" + body
         _page(folder / "api" / key / "_index.md", titles[key], body)
     _page(
         folder / "cheatsheet/index.md",
@@ -614,9 +624,9 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     )
 
 
-def _shape_overviews(folder: Path, data: dict[str, Any]) -> list[str]:
+def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
     """Index operations by documented implementation owner, without duplicating them."""
-    links = []
+    overviews = {}
     for name, slug, primitive in (
         ("Shape", "shape", "primitives3d"),
         ("Shape2D", "shape2d", "primitives2d"),
@@ -666,9 +676,8 @@ def _shape_overviews(folder: Path, data: dict[str, Any]) -> list[str]:
             lines.append(
                 f"| [{label}](../{category}/#{anchor}) | `{syntax}` | {summary} |"
             )
-        _page(folder / "api" / slug / "_index.md", name, "\n".join(lines))
-        links.append(f"- [{name}]({slug}/)")
-    return links
+        overviews[slug] = (name, "\n".join(lines))
+    return overviews
 
 
 def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:

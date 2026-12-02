@@ -215,3 +215,26 @@ def test_rotation_overload_contract_and_pages(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="Parameter contract mismatch"):
         validate_bindings(step, package, operations)
+
+
+def test_s44_named_geometry_category(tmp_path: Path) -> None:
+    step = ROOT / "step0044"
+    if not step.is_dir():
+        pytest.skip("S44 not present")
+    generate(step, tmp_path)
+    data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
+    _modeling_pages(tmp_path, data)
+    api = tmp_path / "api"
+    overview = (api / "shape2d/_index.md").read_text(encoding="utf-8")
+    named = (api / "shape2d/named-geometry/_index.md").read_text(encoding="utf-8")
+    primitives = (api / "primitives2d/_index.md").read_text(encoding="utf-8")
+    index = (api / "_index.md").read_text(encoding="utf-8")
+    assert "[Named Geometry](named-geometry/)" in overview
+    assert "[primitives](../primitives2d/)" in overview
+    assert "profile.segments" in named
+    assert "profile.vertices" in named
+    assert "profile.segment_names()" not in named
+    assert "profile.vertex_names()" not in named
+    assert "RoundedRectangle2D(" in primitives
+    assert "profile.segments" not in primitives
+    assert index.count("](shape2d/)") == 1
