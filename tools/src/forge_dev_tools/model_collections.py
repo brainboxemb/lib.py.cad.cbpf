@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -32,14 +33,22 @@ def plan_models(
     previous = root / f"step{int(step.name[4:]) - 1:04d}"
     if not previous.is_dir() or not _isolated_pr(root, step):
         return ModelPlan(requested, (), reason, "Unproven isolated snapshot change")
+    if not (previous / "runtime.yml").is_file() or not (step / "runtime.yml").is_file():
+        return ModelPlan(requested, (), reason, "Runtime pin is unavailable")
     if (previous / "runtime.yml").read_bytes() != (step / "runtime.yml").read_bytes():
         return ModelPlan(requested, (), reason, "Runtime pin changed")
+    if not _same_build_config(previous, step):
+        return ModelPlan(requested, (), reason, "Build configuration changed")
     changed = _changed_paths(previous, step)
     required = {"core", *requested}
     for path in changed:
         if _shared(path) or path not in dependencies:
             return ModelPlan(requested, (), reason, f"Broad or unmapped change: {path}")
         required.update(dependencies[path])
+        if path.startswith("tests/backend/"):
+            required.update(
+                name for name, files in groups.items() if Path(path).name in files
+            )
     if not required <= set(groups):
         raise ValueError("Missing required model collection")
     return ModelPlan(requested, tuple(sorted(required)), reason)
@@ -50,7 +59,11 @@ def load_config(
 ) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     """Validate collection membership and exact source dependency declarations."""
     raw = yaml.safe_load((step / "model-collections.yml").read_text(encoding="utf-8"))
-    if not isinstance(raw, dict) or set(raw) != {"schema", "collections", "dependencies"}:
+    if not isinstance(raw, dict) or set(raw) != {
+        "schema",
+        "collections",
+        "dependencies",
+    }:
         raise ValueError("Invalid model collection schema")
     groups, dependencies = raw["collections"], raw["dependencies"]
     if raw["schema"] != 1 or not isinstance(groups, dict) or "core" not in groups:
@@ -87,7 +100,9 @@ def load_config(
     return groups, dependencies
 
 
-def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+def pytest_collection_modifyitems(
+    config: pytest.Config, items: list[pytest.Item]
+) -> None:
     """Filter only an explicit exploratory backend run and retain every node ID."""
     raw = os.environ.get("FORGE_MODEL_PLAN")
     if not raw:
@@ -130,6 +145,13 @@ def _isolated_pr(root: Path, step: Path) -> bool:
         ).split()
         if len(parents) != 3:
             return False
+        existing = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", parents[1], step.name],
+            cwd=root,
+            text=True,
+        ).strip()
+        if existing:
+            return False
         paths = subprocess.check_output(
             ["git", "diff", "--name-only", parents[1], parents[0]],
             cwd=root,
@@ -138,10 +160,21 @@ def _isolated_pr(root: Path, step: Path) -> bool:
     except (OSError, subprocess.CalledProcessError):
         return False
     return bool(paths) and all(
-        path.startswith((step.name + "/", "docs/"))
-        or path in {"build.yml", "ci.yml"}
+        path.startswith((step.name + "/", "docs/")) or path in {"build.yml", "ci.yml"}
         for path in paths
     )
+
+
+def _same_build_config(previous: Path, step: Path) -> bool:
+    """Only the project name may differ between otherwise equal build configs."""
+    try:
+        before = tomllib.loads((previous / "pyproject.toml").read_text())
+        after = tomllib.loads((step / "pyproject.toml").read_text())
+        before["project"].pop("name", None)
+        after["project"].pop("name", None)
+    except (OSError, KeyError, TypeError, ValueError):
+        return False
+    return before == after
 
 
 def _changed_paths(previous: Path, step: Path) -> tuple[str, ...]:
@@ -149,7 +182,8 @@ def _changed_paths(previous: Path, step: Path) -> tuple[str, ...]:
         return {
             path.relative_to(owner).as_posix(): path
             for folder in ("src", "tests/backend")
-            for path in (owner / folder).rglob("*.py")
+            for path in (owner / folder).rglob("*")
+            if path.is_file() and "__pycache__" not in path.parts
         }
 
     before, after = files(previous), files(step)

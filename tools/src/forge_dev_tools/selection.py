@@ -144,7 +144,9 @@ def select(
         if mode == "focused"
         else "all-steps"
     )
-    return RunSelection(steps, selected_strategy, source, mode, scope, models, risk_reason)
+    return RunSelection(
+        steps, selected_strategy, source, mode, scope, models, risk_reason
+    )
 
 
 def _validate(values: list[str], allowed: tuple[str, ...]) -> None:

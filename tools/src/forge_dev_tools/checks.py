@@ -75,6 +75,8 @@ class CheckRunner:
         print(output, flush=True)
         if completed.returncode:
             return CheckResult(
-                "failed", f"Exit status {completed.returncode}", time.monotonic() - started
+                "failed",
+                f"Exit status {completed.returncode}",
+                time.monotonic() - started,
             )
         return CheckResult("passed", duration_seconds=time.monotonic() - started)

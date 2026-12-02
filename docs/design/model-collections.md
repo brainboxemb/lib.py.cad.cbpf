@@ -24,3 +24,7 @@ selection report records collected, selected and omitted node IDs; the manifest
 records the risk decision, check durations, total duration and slowest tests.
 No existing historical model is disabled. A collection map needs review when
 introduced for an active snapshot; this tooling PR is not a reduction of gates.
+
+The reduced run is restricted to a new snapshot not present at the merge base.
+Package build configuration differences other than the snapshot project name
+escalate to full. Changed backend test files add their own collections.

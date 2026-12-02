@@ -15,6 +15,9 @@ def owners(tmp_path):
         (owner / "src/forge/frontend").mkdir(parents=True)
         (owner / "tests/backend").mkdir(parents=True)
         (owner / "runtime.yml").write_text("runtime: same\n")
+        (owner / "pyproject.toml").write_text(
+            f'[project]\nname = "{owner.name}"\nversion = "1"\n'
+        )
         (owner / "src/forge/frontend/local.py").write_text("x = 1\n")
         for name in ("core", "edge", "heavy"):
             (owner / f"tests/backend/test_{name}.py").write_text(
@@ -31,10 +34,13 @@ def owners(tmp_path):
 
 def test_local_selection_and_escalation(tmp_path, owners, monkeypatch):
     _, after = owners
-    monkeypatch.setattr("forge_dev_tools.model_collections._isolated_pr", lambda *_: True)
+    monkeypatch.setattr(
+        "forge_dev_tools.model_collections._isolated_pr", lambda *_: True
+    )
     (after / "src/forge/frontend/local.py").write_text("x = 2\n")
     result = plan_models(tmp_path, after, ("edges",), "local")
     assert result.effective == ("core", "edges")
+    assert plan_models(tmp_path, after, ("edges",), "local").effective
     (after / "src/forge/ir").mkdir()
     (after / "src/forge/ir/change.py").write_text("x = 2\n")
     result = plan_models(tmp_path, after, ("edges",), "local")
