@@ -48,9 +48,12 @@ def select_edges(
         observed.add(index)
         if not isinstance(name, str):
             raise _invalid("Missing native edge adjacency.")
-        adjacent = set(name.split("|"))
-        if not adjacent <= set(by_name):
-            raise _invalid("Unresolved native edge adjacency.")
+        adjacent = adjacent_faces(name, set(by_name))
+        if adjacent is None:
+            raise _invalid(
+                f"Unresolved native edge adjacency: {name!r}; "
+                f"observed faces: {sorted(by_name)!r}."
+            )
         if len(adjacent) == 1:
             # SolidCraft seam representation, qualified on cylinders.
             continue
@@ -80,6 +83,23 @@ def select_edges(
     if selection.kind == "pair" and len(result) != 1:
         raise _invalid("Expected one shared edge of the two cardinal faces.")
     return tuple(result)
+
+
+def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
+    """Resolve the separator using complete observed names, not split tokens.
+
+    Fillet history can embed separators in the names of its own faces.
+    Accept only a unique exact decomposition, including single-face seams.
+    """
+    matches: set[frozenset[str]] = set()
+    if name in names:
+        matches.add(frozenset((name,)))
+    for i, char in enumerate(name):
+        if char == "|" and name[:i] in names and name[i + 1 :] in names:
+            matches.add(frozenset((name[:i], name[i + 1 :])))
+    if len(matches) != 1:
+        return None
+    return next(iter(matches))
 
 
 def _matches_normal(normal: object, expected: tuple[int, int, int]) -> bool:
