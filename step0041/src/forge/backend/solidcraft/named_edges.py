@@ -121,7 +121,11 @@ def observe_named_edges(
     result: dict[NamedPick, ObservedPick] = {}
     for pick in picks:
         curve = curves.get(bindings.get(pick.curve))
-        if not curve or curve.get("construction") or curve["type"] not in ("line", "arc"):
+        if (
+            not curve
+            or curve.get("construction")
+            or curve["type"] not in ("line", "arc")
+        ):
             raise _invalid(f"Missing native profile curve {pick.curve!r}.")
         if pick.kind == "vertex":
             previous = curves.get(bindings.get(pick.previous))
@@ -211,8 +215,12 @@ def _match(
             if not math.isclose(edge["length"], chord, abs_tol=_TOL):
                 continue
             if pick.edge_name is None:
-                direct = math.dist(a, pick.start) < _TOL and math.dist(b, pick.end) < _TOL
-                reverse = math.dist(b, pick.start) < _TOL and math.dist(a, pick.end) < _TOL
+                direct = (
+                    math.dist(a, pick.start) < _TOL and math.dist(b, pick.end) < _TOL
+                )
+                reverse = (
+                    math.dist(b, pick.start) < _TOL and math.dist(a, pick.end) < _TOL
+                )
                 match = direct or reverse
             else:
                 # A surviving exact face pair may have been shortened by a

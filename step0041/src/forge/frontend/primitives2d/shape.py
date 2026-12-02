@@ -54,7 +54,7 @@ class Shape2D:
         dx, dy = dimension_value(x), dimension_value(y)
         if self._owner is not None:
             assert self._index is not None
-            self._owner._move(self._index, dx, dy)
+            self._entity = self._owner._move(self._index, dx, dy)
             return self
         require_owned(self)
         moved = ProfileMoveIR(self._entity, (dx, dy))

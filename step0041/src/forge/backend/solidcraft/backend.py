@@ -490,7 +490,7 @@ class SolidCraftBackend(Backend):
         features: list[int] = []
         named: dict[int, str] = {}
         required: dict[int, tuple[NamedPick, ...]] = {}
-        observed: dict[int, dict[NamedPick, ObservedPick]] = {}
+        named_observed: dict[int, dict[NamedPick, ObservedPick]] = {}
         for step in plan:
             if step.named_source is not None:
                 current = required.get(step.named_source, ())
@@ -558,7 +558,7 @@ class SolidCraftBackend(Backend):
                 command = command.bind_edges(
                     bind_named_edges(
                         step.named_picks,
-                        observed[step.named_source],
+                        named_observed[step.named_source],
                         edges["edges"],
                         faces["faces"],
                     )
@@ -673,7 +673,10 @@ class SolidCraftBackend(Backend):
                 sketch_data = self._payload(
                     session.call(
                         "execute",
-                        {"command": "sketch.inspect", "params": {"sketch": source_sketch}},
+                        {
+                            "command": "sketch.inspect",
+                            "params": {"sketch": source_sketch},
+                        },
                     )
                 )
                 edge_data = self._payload(
@@ -686,7 +689,7 @@ class SolidCraftBackend(Backend):
                         "execute", {"command": "model.faces", "params": {"body": name}}
                     )
                 )
-                observed[index] = observe_named_edges(
+                named_observed[index] = observe_named_edges(
                     required[index],
                     source_bindings,
                     sketch_data,

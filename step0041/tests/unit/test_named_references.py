@@ -57,3 +57,21 @@ def test_named_selector_ownership_and_wildcards():
 
     with pytest.raises(ForgeError):
         body.fillet(2, edges=Edges.from_vertices(other.vertices["b"]))
+
+
+def test_rounded_segments_include_native_fillet_labels():
+    profile = Polygon2D([("a", (0, 0, 3)), ("b", (60, 0)), ("c", (0, 40))])
+    body = profile.extrude(15)
+    assert profile.segments.names == ("fillet_a", "a", "b", "c")
+    assert body.segments.names == profile.segment_names()
+    assert body.segments["fillet_a"].name == "fillet_a"
+
+
+def test_named_reference_after_sketch_entity_move():
+    with Sketch() as sketch:
+        profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
+        profile.move(10, 5)
+    body = sketch.extrude(15)
+    reference = profile.vertices["b"]
+    result = body.fillet(2, edges=Edges.from_vertices(reference))
+    assert result.to_ir().geometry.edges.names == ("b",)

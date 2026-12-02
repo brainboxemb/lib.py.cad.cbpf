@@ -58,8 +58,8 @@ def segments(contours: tuple[ContourIR, ...]) -> NamedReferences[SegmentReferenc
     """Collect segment references in contour order."""
     return NamedReferences(
         tuple(
-            SegmentReference(c, i, segment.name)
+            SegmentReference(c, i, name)
             for c in contours
-            for i, segment in enumerate(c.segments)
+            for i, name in enumerate(c.segment_names())
         )
     )
