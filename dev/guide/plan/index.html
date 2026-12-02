@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="2137">
+	<meta itemprop="wordCount" content="2208">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -3682,11 +3682,6 @@ completed qualification history.</p>
 	</thead>
 	<tbody>
 			<tr>
-					<td>S40</td>
-					<td>SolidCraft 0.53 runtime upgrade</td>
-					<td>#187, <a href="changes/0064-solidcraft-053-runtime.md">change 0064</a>: after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior</td>
-			</tr>
-			<tr>
 					<td>S41</td>
 					<td>Named profile and vertex edge selection</td>
 					<td>from_profile(&hellip;, sides=&ldquo;both&rdquo;), from_vertices(&hellip;), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen</td>
@@ -3789,7 +3784,7 @@ runs 46865697803 and 46866365520 (734 tests). Native two-distance geometry and p
 shown the required orientation exchange with index picks. Do not mark
 flip qualified from volume or a stored flag alone. The 0.50.0 candidate
 explicitly rejects flip=True at native translation while preserving the IR
-and public parameter. Re-test on 0.53; no synthetic geometry workaround.</p>
+and public parameter. Retested on 0.53 in #194: same result for index and point picks. Upstream kernel explicitly chooses the face leaning most up (down with flip); equal lean uses the same topological first face for both values. Vertical tie behavior is intentional, not evidence of a kernel defect. Top/side native orientation tests passed for point and index picks in run 46875786785, confirming the documented chooser. Preserve Forge fail-closed restriction until the public contract is reconciled. No synthetic geometry workaround.</p>
 <p>S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
 inside the SolidCraft backend. Horizontal includes curved edges lying
@@ -3929,7 +3924,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S39 are accepted on dev. The integration handoff is the immutable commit 307fe5af2e1a120f699746ac1f3609514015e233, step0039. The plugin project owns final accepted-pin testing on 0.50.0; do not begin S40 until that handoff is verified. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S40 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
 
           
         </div>
@@ -4051,7 +4046,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.ae218bc45163c786aa333fd9bcdff1b60e379269ba37362f53e29e52fae33f22.js" integrity="sha256-riGLxFFjx4aqMz/ZvN/xtg43kmm6NzYvU&#43;KeUvrjPyI="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.aee59b31785ff94062167cac14af4d7b71fb9084c20b3e23e0f84fdc078e9411.js" integrity="sha256-ruWbMXhf&#43;UBiFnysFK9Ne3H7kITCCz4j4PhP3AeOlBE="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
