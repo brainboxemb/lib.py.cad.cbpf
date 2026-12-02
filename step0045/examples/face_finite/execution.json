@@ -1,0 +1,77 @@
+{
+  "execution_id": "0c390b9c-84e8-4426-9cf4-89edab6731ac",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Plate"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    2
+  ],
+  "created_features": [
+    3
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -30.0,
+          -20.0,
+          -5.0
+        ],
+        "body_name": "Plate"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Hole",
+        "plane": {
+          "face": [
+            -16.055512754639892,
+            -6.055512754639893,
+            5.0
+          ],
+          "body": "Plate",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 2,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 5,
+        "targets": [
+          "Plate"
+        ]
+      }
+    }
+  ]
+}
