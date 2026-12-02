@@ -33,7 +33,11 @@ def test_native_associative_frame_probe():
             aligned = _query(
                 backend,
                 "solid.align",
-                {"bodies": ["Child"], "from_frame": bottom, "to_frame": top},
+                {
+                    "bodies": ["Child"],
+                    "from_frame": {"face": bottom, "body": "Child"},
+                    "to_frame": {"face": top, "body": "Target"},
+                },
             )
             print("native align response:", json.dumps(aligned))
             assert aligned["created_bodies"] == []
@@ -77,7 +81,9 @@ def test_native_associative_frame_probe():
                 assert changed["errors"] == []
                 _verify(fresh, *expected)
             history = _query(reopened, "timeline.inspect", {"feature": feature})
-            (output / "alignment-history.json").write_text(json.dumps(history, indent=2))
+            (output / "alignment-history.json").write_text(
+                json.dumps(history, indent=2)
+            )
             fresh.save(output / "edited.sc")
         finally:
             (output / "reopen-session.json").write_text(
