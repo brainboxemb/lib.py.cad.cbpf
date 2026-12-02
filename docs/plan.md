@@ -28,70 +28,139 @@ and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.
 
-### Pattern development (#103)
+### Consumer-driven modeling and embedded Forge (#103, #174–177)
 
-Maintainer approved the roadmap on 2026-12-01 and reprioritized basic solid
-modeling on 2026-12-02. Implement coherent
-slices, qualify each snapshot, keep native feasibility limitations explicit.
+Replanning proposal, 2026-12-02, consolidating the maintainer's approved
+edge selection, pattern naming, dimensioned constants, native slot family,
+flat mounting rail and embedded-Forge requirements. Basic modeling remains
+consumer-driven. Preserve each accepted historical snapshot, keep native
+topology resolution inside the backend, and qualify each new step before
+merging to dev. Step numbers after S37 below are proposed reservations, not
+approval of unreviewed public contracts.
 
-| Step | Scope | Acceptance |
+S35 is accepted on dev (#168, head 127b39fc; final qualification
+46836743544 and subsequent run 46837182640 succeeded). It provides native
+body patterns and a bounded named linear cut pattern. Broader feature
+groups, instance suppression and open-path grammar are not yet qualified.
+
+| Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S35 | Shape patterns | Native rectangular, circular and path feature/body patterns; investigate instance suppression |
-| S36 | Solid fillet | Native edge rounding, shared practical edge selectors, editable radius |
-| S37 | Solid chamfer | Native edge beveling, shared edge selectors, editable distance |
-| S38 | Parametric anchors | Symbolic anchors, relative placement and bounding references |
-| S39 | Component parameters | Automatic explicit publication and scoped naming of child-local parameters |
+| S36 | Solid fillet and shared basic edge selectors | #172: ALL, VERTICAL, HORIZONTAL, parallel(Axis/Vector), all twelve cardinal pairs, face boundaries, explicit picks; actual native identities, owner-frame and editable-radius/size tests |
+| S37 | Solid chamfer | Same selector contract; equal distance, then two-distance and flip using native evidence. No implicit tangent-chain change |
+| S38 | Memory-based model compiler | #174 A: source bytes and logical filename; same IR as file loader, injectable diagnostics, no required filesystem |
+| S39 | Embedded backend transport | #174 B: injected native command session, observed identities and errors; standalone JSON-RPC adapter retained; real WIT host evidence in plugin repo |
+| S40 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
+| S41 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
+| S42 | Dimensioned constants | #176: native literal feasibility first; PITCH_MM remains non-editable, suffix units and cancellation retained, no extra native user parameter |
+| S43 | Native straight Slot family | #177: center-to-center, overall, center-point; native slots, sketch/profile operations, parameter edits and patterns |
+| S44 | Native curved Slot family | #177: arc-three-point and arc-center (end or sweep); native constraints, exact arcs, full Slot Family verification |
+| S45 | Flat parametric M8 mounting rail | #175: 27 x length x 1.25, 3 hole families, editable length changes 250/350/150/1000 mm, exact slots and native patterns; publish permanent example |
+| S46 | Shell | Consumer-driven enclosure, native wall thickness and open faces; public contract review |
+| S47 | Revolve | Native profile/axis contract; review |
+| S48 | Loft | Native sections and solid result; review |
+| S49 | Sweep | Native profile/path and orientation; review |
+| S50 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
+| S51 | Component parameters | Previously S39; publication and scoped child-local naming; review |
 
-### Extrusion profile selection and shape patterns (#103)
+S38/S39 deliberately retain #174's explicitly approved immediate priority
+after S36/S37. This removes the need to keep patching Forge inside the
+SolidCraft plugin. Document storage/save/load, UI and RustPython interpreter
+patches belong to the plugin, not Forge. Rebase the isolated candidate
+2224be8 onto the accepted predecessor; reconcile its draft change number
+with edge design #170 rather than blindly cherry-picking. No changes to
+production Forge or the catalog are part of these steps.
 
-[Change 0059](changes/0059-pattern-api.md): maintainer approved simplified
-pattern API and retrospective S33/S34 correction on 2026-12-02. Linear
-uses direction, rectangular uses count/spacing pairs and the sketch plane
-(or explicit Plane on a shape), circular uses center/axis, path uses path.
-Requalify and republish both affected steps, then continue S35 with the
-same public contract. Improve region selection examples and native previews.
+### Edge modifiers: current qualification and remaining work
 
-S33 is accepted on dev at 9dfb710c, final run 46744823288 passed 656 tests.
-Rectangular/circular/mirror and mixed-unit derived count are native.
-Generated rectangular single-circle suppression uses native construction;
-retains flags for surviving instances on edit/reopen, can be re-enabled.
-Seed suppression, deleted/recreated suppressed instances, circular
-suppression and chaining suppressed grids are explicit limitations.
+[Change 0060](changes/0060-basic-solid-modeling-priority.md) establishes
+basic modeling priority. Expanded change proposal #170 (draft, run
+46842485945 passed) specifies semantic selection and backend-only topology
+resolution. Raw native feasibility #169 at e08f2f9b passed 163 backend tests,
+including twelve cardinal pairs, rotated box groups and horizontal cylinder
+and drilled-plate edges. The newest #169 head includes an experimental rail
+test and is red; do not confuse that with the successful earlier proof.
 
-S34 change [0057](changes/0057-profile-selection.md), accepted #165 on dev
-at b2eeef92. Combined S33/S34 final qualification 46831413141 passed all
-gates after formatting correction (664/676 tests respectively); permanent
-qualification/publication pending at this observation. S34:
-exact local XY material regions and fixed initial rectangular grid
-select/exclude; native feasibility #164 run 46743892053 passed. Explicit
-curve lists remain fixed after count expansion and can error on deleted
-curves; do not treat as dynamic suppression. Preserve native diagnostics.
+S36 #172 current head 47889390, run 46844738649: 450 unit and 169 native
+backend tests passed, but static/integration gates failed. Resolve lint/type
+diagnostics, public export binding, Stepdown ordering of EdgeModifierIR,
+and stale S35 package assertion in the independent-install test. Re-run
+all required gates and docs at the exact final head; no merge while red.
 
-S35 change [0058](changes/0058-shape-patterns.md): native rectangular,
-circular, open path body patterns and through-cut feature pattern feasibility
-all passed in #164. Next implement typed neutral intent, observed source
-bindings, explicit multi-body result contract and qualification. Do not
-emulate suppression or path copies in Python. The maintainer approved the
-explicit named `with feature("hole") as hole:` reference contract on
-2026-12-02; use `plate.linear_pattern(feature=hole, ...)` for history
-patterns and omit feature= for body patterns. Path authoring still needs
-concrete review.
+S36/S37 use one backend-neutral edge selection contract. Native lookup,
+adjacency, tolerances, curve classification and identity binding stay
+inside the SolidCraft backend. Horizontal includes curved edges lying
+in horizontal planes; no endpoint-only inference of arbitrary curve
+planarity. Exclude native seams only on qualified evidence. Fail on
+ambiguous selection and unclassified cases rather than silently dropping
+geometry. S40 restores named sketch provenance with the existing neutral
+contour IR; do not introduce a second CAD kernel. Compare against production
+pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 and consumer catalog
+brainboxemb/2026-011-02.cad.solidcraft. Use Plate/Sample Plate, Simple MFT,
+Wall Hook, Corner Bracket, Benchdog Clamp and asymmetric chamfer examples.
+Tangent chaining needs a concrete consumer and explicit default review.
 
-### Basic solid modeling before deeper parametrization
+### Pattern and parameter follow-up
 
-[Change 0060](changes/0060-basic-solid-modeling-priority.md): maintainer
-requested fillet/chamfer ahead of the previously planned S36/S37.
-Prioritize breadth for useful simple parts. S36/S37 are native solid edge
-modifiers, not sketch corner rounding (S27). Share a small edge-selection
-contract rather than a general topology-query framework. Compare existing
-production Forge behavior, prove native edge identity and edit/reopen,
-then review the concrete public API. S38/S39 retain the postponed
-parametric-anchor and component-parameter scope; no accepted snapshot is
-renumbered. Revisit priority after basic modeling acceptance.
+[Change 0059](changes/0059-pattern-api.md) establishes linear direction,
+rectangular count/spacing pairs and plane, circular center/axis, and path.
+[Change 0057](changes/0057-profile-selection.md) and
+[0058](changes/0058-shape-patterns.md) retain the bounded profile selection
+and body/feature pattern contracts. S33/S34 are accepted; preserve the
+qualified suppression limits (single-circle generated rectangular instances;
+no seed suppression, deleted/recreated suppressed instances, circular
+suppression or chaining suppressed grids). Explicit profile curve lists
+are fixed on count changes, not dynamic suppression.
 
-[Change 0061](changes/0061-edge-modifiers.md) describes the bounded shared
-edge selector and solid modifiers. Native feasibility probe #169 in progress;
-initial modes are constant-radius fillet and equal-distance chamfer.
+#173 replaces public right/left alignment values with start/end, keeps
+center and default forward Axis.X, and maps legacy backend vocabulary
+only at translation. No compatibility alias is required for DEV.
+#176 requires uppercase unit-bearing constants such as PITCH_MM to keep
+units without becoming editable parameters. First probe SolidCraft directly
+with floor(length_mm / (100 mm)) and native length edits; the observed
+initial failure is in Forge's unit resolver before transport, not evidence
+of a SolidCraft limitation. Preserve unsuffixed numeric constant semantics;
+review typed constant representation before implementation.
+
+### Slots and M8 mounting rail
+
+#177 restores the five production constructors with their existing
+semantics: SlotCenterToCenter2D, SlotOverall2D, SlotCenterPoint2D,
+SlotArcThreePoint2D and SlotArcCenter2D. Use native sketch.slot commands,
+neutral typed IR and observed boundary/construction identities. Qualify
+move, profile and sketch extrusion, straight symbolic endpoints and width,
+pattern/mirror and native edit within supported limits. Curved point
+parameters and symbolic diagonal endpoints require their own feasibility
+evidence. Do not silently substitute polygonal approximation or Path2D.
+
+#175 uses the catalog's actual pitch: round diameter 12.5 at Y=12.5 and
+62.5; longitudinal slot 10 x 6.4 at 37.5; transverse slot 15 x 8.4 at
+87.5; repeats every 100 mm from the fixed Y=0 start. No sheet-metal folds
+yet. Initial strategy: three native sketch patterns (pitch 50/100/100)
+with counts derived from one length parameter; accept full openings even
+in partial repeat units (explicit proposed policy). Required hole counts
+(round/longitudinal/transverse) at 150, 250, 350, 1000 mm are 3/2/1,
+5/3/2, 7/4/3, 20/10/10 respectively. Qualify dimensions, exact radii,
+positions, volume and save/reopen length edits with no Python recompilation.
+Reassess behavior near minimum supported lengths and openings touching the
+end before claiming arbitrary lengths. Grouped four-source feature patterns
+are a later separate enhancement if needed for old Forge parity.
+
+Experimental #169 run 46844442806 failed on units. Replacing uppercase
+pitch with explicit length parameters moved past the unit resolver;
+46844845045 failed on native sketch pattern construction identities
+(163 other backend tests passed). Diagnose native replies and per-pattern
+construction tracking without weakening checks; determine whether the
+issue is mixed source types, multiple patterns, or a backend limitation.
+Use native Slot constructors in the final consumer example, not the
+temporary Path2D probe. Keep raw experiments separate from accepted steps.
+
+### Deferred scope
+
+Later, revisit native grouped feature patterns, shape instance suppression,
+sheet metal, holes and other production modeling gaps through concrete
+consumer models. Do not imply full production API parity from the above
+roadmap. Shell, Revolve, Loft, Sweep and deeper parameter work retain
+separate design and qualification reviews.
 
 ### Carried modeling limitations
 
@@ -156,4 +225,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-CI maintenance -> parameter foundation (#145) -> sketch patterns/profile selection (#103) -> remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S34 are accepted on dev. Corrected S33/S34 permanent qualification/publication is tracked in GitHub. Stable source promotion remains separate.
+S1–S35 are accepted on dev. Follow the proposed S36–S51 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
