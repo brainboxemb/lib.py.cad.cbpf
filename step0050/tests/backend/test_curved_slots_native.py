@@ -11,6 +11,7 @@ from test_parameters_native import _query, _runtime, _table
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
+
 @pytest.mark.parametrize(
     ("case", "sweep"),
     [("arc_center_slot", 120), ("arc_three_point_slot", 180)],
@@ -88,7 +89,6 @@ def test_symbolic_radius_width_sweep_after_reopen():
         fresh.save(output / "edited.sc")
 
 
-
 @pytest.mark.parametrize(
     ("case", "constructor", "sweep"),
     [
@@ -161,7 +161,7 @@ def test_curved_slot_pattern_and_selection(operation):
             "    grid = sketch.linear_pattern(seed, count=2, spacing=60, "
             "direction=Axis.X)\n"
         )
-    suffix = ", profiles=grid.select([(1, 0)])" if operation == "selection" else ""
+    suffix = ", profiles=[(80, 25)]" if operation == "selection" else ""
     model = forge.load_model(
         source + f"model = plate - sketch.extrude(through_all=True{suffix})\n"
     )
@@ -196,12 +196,11 @@ def test_curved_slot_pattern_and_selection(operation):
 
 
 def _construction_arc(sketch):
-    arcs = [
-        c for c in sketch["curves"] if c.get("construction") and c["type"] == "arc"
-    ]
+    arcs = [c for c in sketch["curves"] if c.get("construction") and c["type"] == "arc"]
     assert len(arcs) == 1
     arc = arcs[0]
     return arc["id"], round(arc["radius"], 6)
+
 
 def _area(radius, sweep, width):
     return radius * math.radians(sweep) * width + math.pi * (width / 2) ** 2

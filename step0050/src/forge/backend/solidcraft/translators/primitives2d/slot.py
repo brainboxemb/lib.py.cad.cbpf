@@ -111,17 +111,31 @@ class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
             ):
                 raise _unsupported_curved_slot()
             radius_expr = add_scalar(entity.start[0], scale_scalar(center[0], -1))
+        kind = entity.construction
+        if kind == "arc_three_point":
+            a, b, d = (points[key] for key in ("start", "through", "end"))
+            bx, by = b[0] - a[0], b[1] - a[1]
+            dx, dy = d[0] - a[0], d[1] - a[1]
+            cross = bx * dy - by * dx
+            u, v = bx * bx + by * by, dx * dx + dy * dy
+            center = [
+                a[0] + (dy * u - by * v) / (2 * cross),
+                a[1] + (bx * v - dx * u) / (2 * cross),
+            ]
+            # Native center arcs run CCW; reverse clockwise authored endpoints.
+            points = {"center": center, "start": a if cross > 0 else d}
+            kind = "arc_center"
         dimensions: dict[str, float | str] = {}
         seed_sweep = None
-        if entity.construction == "arc_center":
+        if kind == "arc_center":
             dimensions["radius"] = native_scalar(radius_expr)
             dimensions["sweep"] = native_scalar(
                 entity.sweep if entity.sweep is not None else sweep, "deg"
             )
-            if entity.sweep is not None:
+            if entity.sweep is not None or entity.construction == "arc_three_point":
                 seed_sweep = sweep
         return SketchCurvedSlotCommand(
-            entity.construction,
+            kind,
             points,
             native_scalar(entity.width),
             dimensions,
