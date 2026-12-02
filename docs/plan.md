@@ -47,9 +47,9 @@ completed qualification history.
 | S52 | Consumer Hole and face-reference parity | #228/#229; [change 0075](changes/0075-hole-reference-parity.md), PR #231; exact Plate, native +, d/r, deferred resolution |
 | S53 | Object-oriented frontend and IR ownership | #210; [change 0077](changes/0077-oo-ir-ownership.md); domain-aligned packages, primitive polymorphism, focused operation/profile ownership |
 | S54 | Common backend execution model and SolidCraft adapter boundary | #210/#44/#122; [change 0076](changes/0076-shared-backend-model.md); shared execution, identity/history and planar selector contracts |
-| S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), symbolic attach/align, native solid.align feasibility, actual topology, explicit capability gaps |
+| S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), draft #235; actual topology and symbolic attach/align, review |
 | S56 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), Mitcad 0.79.0 native evidence, independent connectors |
-| S57 | Composition qualification | Audit matrix, independent consumer and production regressions; risk-based mandatory gate |
+| S57 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
 | S58 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
 | S59 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
 | S60 | Text2D | #198; native text, engraving and raised labels; review |
