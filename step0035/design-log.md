@@ -391,3 +391,7 @@ correct narrowing. Final qualification pending. Path authoring remains open.
 Path candidate uses one completed principal-plane unrounded closed contour,
 ordered observed curves, native identical orientation and associative pitch.
 No open-path authoring change. Proof and review #171; not accepted yet.
+
+Second S35 run 46835699675 passed static/types and all functional tests;
+API generation failed missing concept mappings for forge.feature and
+BodyPatternIR. Corrected actual export inventory and path fixture names.

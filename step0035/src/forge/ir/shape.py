@@ -596,7 +596,9 @@ class BodyPatternIR:
                 or len(path.entities) != 1
                 or not isinstance(path.entities[0], ContourIR)
                 or path.patterns
-                or any(vertex.radius is not None for vertex in path.entities[0].vertices)
+                or any(
+                    vertex.radius is not None for vertex in path.entities[0].vertices
+                )
             ):
                 raise ForgeError(
                     "INVALID_SHAPE_PATTERN",
@@ -604,7 +606,9 @@ class BodyPatternIR:
                     "model_definition",
                 )
         elif self.path is not None:
-            raise ForgeError("INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition")
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition"
+            )
         if self.feature is not None:
             self.feature_source()
 

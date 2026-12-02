@@ -47,7 +47,9 @@ def test_shape_pattern(kind):
         after = fresh.measure()
         _verify(after, kind, 4 if kind == "path" else 6)
         if kind == "path":
-            assert _centers(after) == {(0, 0, 0), (50, 0, 0), (100, 0, 0), (120, 30, 0)}
+            assert _centers(after) == {
+                (0, 0, 0), (50, 0, 0), (100, 0, 0), (120, 30, 0)
+            }
         fresh.save(output / "edited.sc")
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
     (output / "execution.json").write_text(

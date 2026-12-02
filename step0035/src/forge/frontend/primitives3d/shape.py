@@ -455,7 +455,9 @@ class Shape:
 
         if not isinstance(path, Sketch):
             raise ForgeError(
-                "INVALID_SHAPE_PATTERN", "Expected a completed Sketch path.", "model_definition"
+                "INVALID_SHAPE_PATTERN",
+                "Expected a completed Sketch path.",
+                "model_definition",
             )
         require_owned(self, path)
         intent = BodyPatternIR(
