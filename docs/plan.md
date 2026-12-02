@@ -44,8 +44,7 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S38 | Source-first model loading | #185; prior qualified 759 tests; rebased on accepted S37, final run 46867087283 |
-| S39 | Embedded Connector Support | #189 candidate 766 tests green; plugin #6 real Linux host 33/33 passed at a4b567d8; final accepted predecessor and pin pending |
+| S39 | Embedded Connector Support | #189 candidate 766 tests green; rebased on accepted S38 at 5917ddea; plugin #6 real Linux host 33/33 passed on identical candidate tree a4b567d8; final gate and pin pending |
 | S40 | SolidCraft 0.53 runtime upgrade | #187, [change 0064](changes/0064-solidcraft-053-runtime.md): after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
 | S41 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
 | S42 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
@@ -259,4 +258,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S37 are accepted on dev. Follow S38–S53 above; qualify and merge S38/S39 in order, finish embedded Forge (#174), then S40. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S38 are accepted on dev. Follow S39–S53 above; qualify S39 and finish embedded Forge (#174), then S40. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
