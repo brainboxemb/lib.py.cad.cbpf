@@ -83,10 +83,27 @@ feature; future multi-feature selection and suppressed=True/configuration
 behavior require separate qualification. Same distinction applies circular/path patterns. Components remain a
 separate occurrence contract (S32), not implicit body patterns.
 
-Path source requires ordered native curve references to a real sketch;
-current public sketch geometry is predominantly closed contours. Prove a
-closed contour path first and review a minimal open path authoring contract
-if needed. Do not lower a path to manually sampled transforms.
+Path source requires ordered native curve references to a real sketch.
+For the already approved path= argument, use a completed Sketch containing
+one existing closed Path2D/Polygon2D contour on a principal plane.
+This is the bounded first implementation, not a new path authoring API:
+
+```python
+with Sketch("Path") as path:
+    Polygon2D([(0, 0), (120, 0), (120, 60), (0, 60)])
+
+seed = Box(10, 6, 4)
+model = seed.path_pattern(path=path, count=4, spacing=30)
+```
+
+The native path follows authored contour order, uses the observed curve
+IDs of that sketch, and keeps copy orientation identical. Count includes
+the seed, spacing is along the path. Do not silently add an open contour
+to the existing closed Path2D contract. Open-path authoring, face-attached
+paths, multiple boundaries, rounded-path ordering, tangent orientation
+and shifted path starts require later review. The previous native open
+two-segment probe is evidence of kernel ability, not public authoring
+support. Do not lower a path to manually sampled transforms.
 
 ## Qualification plan
 
@@ -105,6 +122,7 @@ if needed. Do not lower a path to manually sampled transforms.
   naming; original-inclusive counts; compare old Forge syntax and limitations.
   Native per-instance suppression remains feasibility item.
 
-REQ-002/008/012/013/014/016/021/024/027. Named feature references and core pattern signatures are approved; path
-authoring and other remaining scope boundaries require concrete review.
-No speculative configuration or general history framework.
+REQ-002/008/012/013/014/016/021/024/027. Named feature references and core pattern signatures are approved. Initial
+path= uses an existing closed contour sketch; open path authoring is a
+separate design decision. No speculative configuration or general history
+framework. The path binding candidate must pass native qualification.
