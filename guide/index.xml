@@ -373,17 +373,16 @@ and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;consumer-driven-modeling-and-embedded-forge-103-174177&#34;&gt;Consumer-driven modeling and embedded Forge (#103, #174–177)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;consumer-driven-modeling-and-embedded-forge-103-174177&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#consumer-driven-modeling-and-embedded-forge-103-174177&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Replanning proposal, 2026-12-02, consolidating the maintainer&amp;rsquo;s approved
+    &lt;a href=&#34;#consumer-driven-modeling-and-embedded-forge-103-174177&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer-approved replanning, 2026-12-02, consolidating the maintainer&amp;rsquo;s approved
 edge selection, pattern naming, dimensioned constants, native slot family,
 flat mounting rail and embedded-Forge requirements. Basic modeling remains
 consumer-driven. Preserve each accepted historical snapshot, keep native
 topology resolution inside the backend, and qualify each new step before
 merging to dev. Step numbers after S37 below are proposed reservations, not
 approval of unreviewed public contracts.&lt;/p&gt;
-&lt;p&gt;S35 is accepted on dev (#168, head 127b39fc; final qualification
-46836743544 and subsequent run 46837182640 succeeded). It provides native
-body patterns and a bounded named linear cut pattern. Broader feature
-groups, instance suppression and open-path grammar are not yet qualified.&lt;/p&gt;
+&lt;p&gt;S35 and S36 are accepted on dev. Broader feature groups, instance
+suppression and open-path grammar remain unqualified; see log.md for
+completed qualification history.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -394,19 +393,14 @@ groups, instance suppression and open-path grammar are not yet qualified.&lt;/p&
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;S36&lt;/td&gt;
-					&lt;td&gt;Solid fillet and shared basic edge selectors&lt;/td&gt;
-					&lt;td&gt;#172: ALL, VERTICAL, HORIZONTAL, parallel(Axis/Vector), all twelve cardinal pairs, face boundaries, explicit picks; actual native identities, owner-frame and editable-radius/size tests&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
 					&lt;td&gt;S37&lt;/td&gt;
 					&lt;td&gt;Solid chamfer&lt;/td&gt;
-					&lt;td&gt;Same selector contract; equal distance, then two-distance and flip using native evidence. No implicit tangent-chain change&lt;/td&gt;
+					&lt;td&gt;#182 candidate on accepted S36; same selectors, equal/two-distance chamfer; #184 native flip orientation blocker&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S38&lt;/td&gt;
 					&lt;td&gt;Memory-based model compiler&lt;/td&gt;
-					&lt;td&gt;#174 A: source bytes and logical filename; same IR as file loader, injectable diagnostics, no required filesystem&lt;/td&gt;
+					&lt;td&gt;#185 candidate, &lt;a href=&#34;changes/0062-memory-based-model-compiler.md&#34;&gt;change 0062&lt;/a&gt;; #174 A: source bytes, logical diagnostics, file/memory IR parity, no required filesystem&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S39&lt;/td&gt;
@@ -483,23 +477,25 @@ groups, instance suppression and open-path grammar are not yet qualified.&lt;/p&
 &lt;p&gt;S38/S39 deliberately retain #174&amp;rsquo;s explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
 SolidCraft plugin. Document storage/save/load, UI and RustPython interpreter
-patches belong to the plugin, not Forge. Rebase the isolated candidate
-2224be8 onto the accepted predecessor; reconcile its draft change number
-with edge design #170 rather than blindly cherry-picking. No changes to
+patches belong to the plugin, not Forge. S38 #185 ports the earlier isolated candidate 2224be8 after confirming
+its four source-file bases were unchanged. Reconcile with accepted S37
+before final qualification. Change 0062 supersedes the older draft 0061
+memory change number. No changes to
 production Forge or the catalog are part of these steps.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;edge-modifiers-current-qualification-and-remaining-work&#34;&gt;Edge modifiers: current qualification and remaining work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;edge-modifiers-current-qualification-and-remaining-work&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#edge-modifiers-current-qualification-and-remaining-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;changes/0060-basic-solid-modeling-priority.md&#34;&gt;Change 0060&lt;/a&gt; establishes
-basic modeling priority. Expanded change proposal #170 (draft, run
-46842485945 passed) specifies semantic selection and backend-only topology
-resolution. Raw native feasibility #169 at e08f2f9b passed 163 backend tests,
+basic modeling priority. &lt;a href=&#34;changes/0061-edge-modifiers.md&#34;&gt;Change 0061&lt;/a&gt; (#170, merged main)
+specifies semantic selection and backend-only topology resolution. Raw native feasibility #169 at e08f2f9b passed 163 backend tests,
 including twelve cardinal pairs, rotated box groups and horizontal cylinder
-and drilled-plate edges. The newest #169 head includes an experimental rail
-test and is red; do not confuse that with the successful earlier proof.&lt;/p&gt;
-&lt;p&gt;S36 #172 current head 47889390, run 46844738649: 450 unit and 169 native
-backend tests passed, but static/integration gates failed. Resolve lint/type
-diagnostics, public export binding, Stepdown ordering of EdgeModifierIR,
-and stale S35 package assertion in the independent-install test. Re-run
-all required gates and docs at the exact final head; no merge while red.&lt;/p&gt;
+and drilled-plate edges. Rail probe is isolated in #179. Newest #169 is red on native flip
+orientation, not baseline edge selection.&lt;/p&gt;
+&lt;p&gt;S36 #172 merged to dev a7fc5eae after current-head runs 46856580450
+and 46857735311 passed. S37 candidate #182 now uses the accepted S36
+predecessor. Native two-distance geometry and parameter edit/reopen work;
+#184 tracks flip: direct native tests on identical saved source have not
+shown the required orientation exchange with index picks. Do not mark
+flip qualified from volume or a stored flag alone. No workaround or
+public compatibility change without review.&lt;/p&gt;
 &lt;p&gt;S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
 inside the SolidCraft backend. Horizontal includes curved edges lying
@@ -526,10 +522,10 @@ are fixed on count changes, not dynamic suppression.&lt;/p&gt;
 center and default forward Axis.X, and maps legacy backend vocabulary
 only at translation. No compatibility alias is required for DEV.
 #176 requires uppercase unit-bearing constants such as PITCH_MM to keep
-units without becoming editable parameters. First probe SolidCraft directly
-with floor(length_mm / (100 mm)) and native length edits; the observed
-initial failure is in Forge&amp;rsquo;s unit resolver before transport, not evidence
-of a SolidCraft limitation. Preserve unsuffixed numeric constant semantics;
+units without becoming editable parameters. Direct SolidCraft probe #169 succeeded in runs 46856866588 and
+46857946005: floor(length_mm / (100 mm)) stays unitless and recomputes
+on native length edits without a pitch parameter. Remaining implementation
+is Forge-side typed constant handling. Preserve unsuffixed numeric constant semantics;
 review typed constant representation before implementation.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;slots-and-m8-mounting-rail&#34;&gt;Slots and M8 mounting rail&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;slots-and-m8-mounting-rail&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#slots-and-m8-mounting-rail&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;#177 restores the five production constructors with their existing
@@ -639,7 +635,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1–S35 are accepted on dev. Follow the proposed S36–S52 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1–S36 are accepted on dev. Follow S37–S52 above; qualify S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>

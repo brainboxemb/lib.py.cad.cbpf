@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="2003">
+	<meta itemprop="wordCount" content="1971">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -3383,17 +3383,16 @@ and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.</p>
 <h3 data-hextra-search-id="consumer-driven-modeling-and-embedded-forge-103-174177">Consumer-driven modeling and embedded Forge (#103, #174–177)<span class="hx:absolute hx:-mt-20" id="consumer-driven-modeling-and-embedded-forge-103-174177"></span>
-    <a href="#consumer-driven-modeling-and-embedded-forge-103-174177" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Replanning proposal, 2026-12-02, consolidating the maintainer&rsquo;s approved
+    <a href="#consumer-driven-modeling-and-embedded-forge-103-174177" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer-approved replanning, 2026-12-02, consolidating the maintainer&rsquo;s approved
 edge selection, pattern naming, dimensioned constants, native slot family,
 flat mounting rail and embedded-Forge requirements. Basic modeling remains
 consumer-driven. Preserve each accepted historical snapshot, keep native
 topology resolution inside the backend, and qualify each new step before
 merging to dev. Step numbers after S37 below are proposed reservations, not
 approval of unreviewed public contracts.</p>
-<p>S35 is accepted on dev (#168, head 127b39fc; final qualification
-46836743544 and subsequent run 46837182640 succeeded). It provides native
-body patterns and a bounded named linear cut pattern. Broader feature
-groups, instance suppression and open-path grammar are not yet qualified.</p>
+<p>S35 and S36 are accepted on dev. Broader feature groups, instance
+suppression and open-path grammar remain unqualified; see log.md for
+completed qualification history.</p>
 <table>
 	<thead>
 			<tr>
@@ -3404,19 +3403,14 @@ groups, instance suppression and open-path grammar are not yet qualified.</p>
 	</thead>
 	<tbody>
 			<tr>
-					<td>S36</td>
-					<td>Solid fillet and shared basic edge selectors</td>
-					<td>#172: ALL, VERTICAL, HORIZONTAL, parallel(Axis/Vector), all twelve cardinal pairs, face boundaries, explicit picks; actual native identities, owner-frame and editable-radius/size tests</td>
-			</tr>
-			<tr>
 					<td>S37</td>
 					<td>Solid chamfer</td>
-					<td>Same selector contract; equal distance, then two-distance and flip using native evidence. No implicit tangent-chain change</td>
+					<td>#182 candidate on accepted S36; same selectors, equal/two-distance chamfer; #184 native flip orientation blocker</td>
 			</tr>
 			<tr>
 					<td>S38</td>
 					<td>Memory-based model compiler</td>
-					<td>#174 A: source bytes and logical filename; same IR as file loader, injectable diagnostics, no required filesystem</td>
+					<td>#185 candidate, <a href="changes/0062-memory-based-model-compiler.md">change 0062</a>; #174 A: source bytes, logical diagnostics, file/memory IR parity, no required filesystem</td>
 			</tr>
 			<tr>
 					<td>S39</td>
@@ -3493,23 +3487,25 @@ groups, instance suppression and open-path grammar are not yet qualified.</p>
 <p>S38/S39 deliberately retain #174&rsquo;s explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
 SolidCraft plugin. Document storage/save/load, UI and RustPython interpreter
-patches belong to the plugin, not Forge. Rebase the isolated candidate
-2224be8 onto the accepted predecessor; reconcile its draft change number
-with edge design #170 rather than blindly cherry-picking. No changes to
+patches belong to the plugin, not Forge. S38 #185 ports the earlier isolated candidate 2224be8 after confirming
+its four source-file bases were unchanged. Reconcile with accepted S37
+before final qualification. Change 0062 supersedes the older draft 0061
+memory change number. No changes to
 production Forge or the catalog are part of these steps.</p>
 <h3 data-hextra-search-id="edge-modifiers-current-qualification-and-remaining-work">Edge modifiers: current qualification and remaining work<span class="hx:absolute hx:-mt-20" id="edge-modifiers-current-qualification-and-remaining-work"></span>
     <a href="#edge-modifiers-current-qualification-and-remaining-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><a href="changes/0060-basic-solid-modeling-priority.md">Change 0060</a> establishes
-basic modeling priority. Expanded change proposal #170 (draft, run
-46842485945 passed) specifies semantic selection and backend-only topology
-resolution. Raw native feasibility #169 at e08f2f9b passed 163 backend tests,
+basic modeling priority. <a href="changes/0061-edge-modifiers.md">Change 0061</a> (#170, merged main)
+specifies semantic selection and backend-only topology resolution. Raw native feasibility #169 at e08f2f9b passed 163 backend tests,
 including twelve cardinal pairs, rotated box groups and horizontal cylinder
-and drilled-plate edges. The newest #169 head includes an experimental rail
-test and is red; do not confuse that with the successful earlier proof.</p>
-<p>S36 #172 current head 47889390, run 46844738649: 450 unit and 169 native
-backend tests passed, but static/integration gates failed. Resolve lint/type
-diagnostics, public export binding, Stepdown ordering of EdgeModifierIR,
-and stale S35 package assertion in the independent-install test. Re-run
-all required gates and docs at the exact final head; no merge while red.</p>
+and drilled-plate edges. Rail probe is isolated in #179. Newest #169 is red on native flip
+orientation, not baseline edge selection.</p>
+<p>S36 #172 merged to dev a7fc5eae after current-head runs 46856580450
+and 46857735311 passed. S37 candidate #182 now uses the accepted S36
+predecessor. Native two-distance geometry and parameter edit/reopen work;
+#184 tracks flip: direct native tests on identical saved source have not
+shown the required orientation exchange with index picks. Do not mark
+flip qualified from volume or a stored flag alone. No workaround or
+public compatibility change without review.</p>
 <p>S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
 inside the SolidCraft backend. Horizontal includes curved edges lying
@@ -3536,10 +3532,10 @@ are fixed on count changes, not dynamic suppression.</p>
 center and default forward Axis.X, and maps legacy backend vocabulary
 only at translation. No compatibility alias is required for DEV.
 #176 requires uppercase unit-bearing constants such as PITCH_MM to keep
-units without becoming editable parameters. First probe SolidCraft directly
-with floor(length_mm / (100 mm)) and native length edits; the observed
-initial failure is in Forge&rsquo;s unit resolver before transport, not evidence
-of a SolidCraft limitation. Preserve unsuffixed numeric constant semantics;
+units without becoming editable parameters. Direct SolidCraft probe #169 succeeded in runs 46856866588 and
+46857946005: floor(length_mm / (100 mm)) stays unitless and recomputes
+on native length edits without a pitch parameter. Remaining implementation
+is Forge-side typed constant handling. Preserve unsuffixed numeric constant semantics;
 review typed constant representation before implementation.</p>
 <h3 data-hextra-search-id="slots-and-m8-mounting-rail">Slots and M8 mounting rail<span class="hx:absolute hx:-mt-20" id="slots-and-m8-mounting-rail"></span>
     <a href="#slots-and-m8-mounting-rail" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>#177 restores the five production constructors with their existing
@@ -3649,7 +3645,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S35 are accepted on dev. Follow the proposed S36–S52 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S36 are accepted on dev. Follow S37–S52 above; qualify S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
 
           
         </div>
@@ -3771,7 +3767,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.d2e417b608c495ee165b57f18299ae625364b1eaa691babc91a94161ff0e7bd3.js" integrity="sha256-0uQXtgjEle4WW1fxgpmuYlNkseqmkbq8kalBYf8Oe9M="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.3feb5542e058a3555d4573812b5a41c77532043fb196a39e04d5bebe73772d0d.js" integrity="sha256-P&#43;tVQuBYo1VdRXOBK1pBx3UyBD&#43;xlqOeBNW&#43;vnN3LQ0="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
