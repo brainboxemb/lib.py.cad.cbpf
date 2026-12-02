@@ -201,6 +201,117 @@ class SketchRegularPolygonCommand(SketchEntityCommand):
 
 
 @dataclass(frozen=True)
+class SketchStraightSlotCommand(SketchEntityCommand):
+    """Draw a native slot with authored measurement and location dimensions."""
+
+    curve_count = 4
+    kind: str
+    p0: tuple[float, float]
+    p1: tuple[float, float]
+    width: float | str
+    length: float | str
+    midpoint: tuple[float | str, float | str] | None = None
+    axis: str | None = None
+
+    @property
+    def construction_keys(self) -> tuple[str, ...]:
+        """Identify the native centerline separately from the boundary."""
+        return ("centre_line",)
+
+    def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
+        """Constrain symbolic midpoint coordinates without extra user parameters."""
+        if self.midpoint is None:
+            return ()
+        centre_line = result.get("centre_line")
+        middle = result.get("middle")
+        if not isinstance(centre_line, str) or not isinstance(middle, str):
+            raise ValueError("Missing native slot centerline or midpoint.")
+        if self.axis not in ("horizontal", "vertical"):
+            raise ValueError("Expected a qualified slot orientation.")
+        commands: list[Command] = [
+            SketchSlotAlignmentCommand(self.axis, line=centre_line)
+        ]
+        x, y = self.midpoint
+        for direction, coordinate, align in (
+            ("horizontal", x, "vertical"),
+            ("vertical", y, "horizontal"),
+        ):
+            if coordinate == 0:
+                commands.append(
+                    SketchSlotAlignmentCommand(align, points=("origin", middle))
+                )
+            else:
+                value = (
+                    f"abs({coordinate})"
+                    if isinstance(coordinate, str)
+                    else abs(coordinate)
+                )
+                commands.append(SketchSlotLocationCommand(middle, direction, value))
+        return tuple(commands)
+
+    def to_dict(self) -> dict[str, object]:
+        """Use the native dimensioned creator; numeric points are solver seeds."""
+        first, second = (
+            ("center", "end") if self.kind == "center_point" else ("p0", "p1")
+        )
+        return {
+            "command": "sketch.draw.dimensioned",
+            "params": {
+                "command": f"sketch.slot.{self.kind}",
+                "params": {
+                    first: list(self.p0),
+                    second: list(self.p1),
+                    "width": self.width,
+                    "connect": False,
+                },
+                "dimensions": {"length": self.length},
+                "locate": self.midpoint is None,
+            },
+        }
+
+
+@dataclass(frozen=True)
+class SketchSlotAlignmentCommand(Command):
+    """Constrain a slot line or the origin-to-midpoint direction."""
+
+    mode: str
+    line: str | None = None
+    points: tuple[str, str] | None = None
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the native horizontal/vertical constraint."""
+        params: dict[str, object] = {"mode": self.mode}
+        if self.line is not None:
+            params["line"] = self.line
+        elif self.points is not None:
+            params["points"] = list(self.points)
+        else:
+            raise ValueError("Expected a line or two point identities.")
+        return {"command": "sketch.constraint.horizontal_vertical", "params": params}
+
+
+@dataclass(frozen=True)
+class SketchSlotLocationCommand(Command):
+    """Drive one midpoint coordinate with a length expression."""
+
+    point: str
+    direction: str
+    value: float | str
+
+    def to_dict(self) -> dict[str, object]:
+        """Dimension the midpoint from the actual sketch origin."""
+        return {
+            "command": "sketch.dimension",
+            "params": {
+                "entities": ["origin", self.point],
+                "type": self.direction,
+                "value": self.value,
+                "scale_sketch": False,
+            },
+        }
+
+
+@dataclass(frozen=True)
 class SketchPolylineCommand(SketchEntityCommand):
     """Draw one entire closed contour with ordered semantic names."""
 
