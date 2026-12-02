@@ -39,9 +39,9 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
 )
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import select_edges
-from forge.backend.solidcraft.named_edges import bind_named_edges
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
+from forge.backend.solidcraft.named_edges import bind_named_edges
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from forge.backend.solidcraft.translators.parameters import translate_parameters

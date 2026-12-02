@@ -1,16 +1,20 @@
 """Bounded named extrusion picks matched against observed native edges."""
 
-import math
-from dataclasses import dataclass
-from typing import Any
+from __future__ import annotations
 
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
+import math
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.scalar import scalar_value
 from forge.ir.shape import EdgeModifierIR, ShapeIR
 from forge.ir.sketch import ContourIR, LineSegmentIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Edges, Plane
+
+if TYPE_CHECKING:
+    from forge.backend.solidcraft.translators.extrude import ExtrudePlan
 
 XYZ = tuple[float, float, float]
 _TOL = 1e-6
@@ -26,7 +30,10 @@ class NamedPick:
 
 
 def plan_named_edges(
-    source: ShapeIR, selection: Edges, position: XYZ
+    source: ShapeIR,
+    selection: Edges,
+    position: XYZ,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> tuple[NamedPick, ...]:
     """Plan a bounded unshifted contour extrusion and modifier chain."""
     while isinstance(source.geometry, EdgeModifierIR):
@@ -42,7 +49,7 @@ def plan_named_edges(
         or position != (0, 0, 0)
     ):
         raise _unsupported()
-    plan = ExtrudeTranslator().translate(geometry)
+    plan = translate(geometry)
     if (
         len(plan.sketch.entities) != 1
         or plan.sketch.patterns
@@ -88,13 +95,7 @@ def plan_named_edges(
             following = (index + 1) % len(contour.vertices)
             if any(contour.vertices[i].radius is not None for i in (index, following)):
                 raise _unsupported()
-            start, end = (upper, lower) if upper == 0 else (lower, upper)
-            extents = (
-                (start, end)
-                if selection.sides == "both"
-                else (start if selection.sides == "start" else end,)
-            )
-            for extent in extents:
+            for extent in (lower, upper):
                 result.append(
                     NamedPick(name, point(index, extent), point(following, extent))
                 )
@@ -123,12 +124,8 @@ def bind_named_edges(
                 continue
             if len(a) != 3 or len(b) != 3:
                 continue
-            direct = (
-                math.dist(a, pick.start) < _TOL and math.dist(b, pick.end) < _TOL
-            )
-            reverse = (
-                math.dist(b, pick.start) < _TOL and math.dist(a, pick.end) < _TOL
-            )
+            direct = math.dist(a, pick.start) < _TOL and math.dist(b, pick.end) < _TOL
+            reverse = math.dist(b, pick.start) < _TOL and math.dist(a, pick.end) < _TOL
             if (direct or reverse) and math.isclose(
                 edge["length"], math.dist(pick.start, pick.end), abs_tol=_TOL
             ):

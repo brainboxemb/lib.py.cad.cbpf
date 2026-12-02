@@ -345,7 +345,9 @@ class ShapeTranslator:
                     "backend_translation",
                 )
             picks = (
-                plan_named_edges(geometry.source, geometry.edges, position)
+                plan_named_edges(
+                    geometry.source, geometry.edges, position, self._extrude.translate
+                )
                 if geometry.edges.kind in ("vertices", "profile")
                 else ()
             )

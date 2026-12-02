@@ -19,15 +19,22 @@ class Edges:
     """Semantic edge selection in the owning component's coordinates."""
 
     kind: Literal[
-        "vertical", "horizontal", "all", "parallel", "faces", "pair", "points",
-        "vertices", "profile"
+        "vertical",
+        "horizontal",
+        "all",
+        "parallel",
+        "faces",
+        "pair",
+        "points",
+        "vertices",
+        "profile",
     ]
     faces: tuple[Faces, ...] = ()
     points: tuple[tuple[float, float, float], ...] = ()
     direction: tuple[float, float, float] | None = None
 
     names: tuple[str | VertexReference | SegmentReference, ...] = ()
-    sides: Literal["both", "start", "end"] = "both"
+    sides: Literal["both"] = "both"
 
     VERTICAL: ClassVar[Edges]
     HORIZONTAL: ClassVar[Edges]
@@ -110,8 +117,7 @@ class Edges:
                     or isinstance(name, reference_type)
                     for name in self.names
                 )
-                and self.sides in ("both", "start", "end")
-                and (self.kind != "vertices" or self.sides == "both")
+                and self.sides == "both"
             )
         elif self.names or self.sides != "both":
             valid = False

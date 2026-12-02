@@ -7,7 +7,6 @@ from forge.ir.sketch import ContourIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.contour_reference import SegmentReference, VertexReference
 
-
 T = TypeVar("T", VertexReference, SegmentReference)
 
 
@@ -16,7 +15,9 @@ class NamedReferences(Mapping[str, T]):
 
     def __init__(self, references: tuple[T, ...]) -> None:
         """Index references without accepting ambiguous names."""
-        self._references: dict[str, T] = {reference.name: reference for reference in references}
+        self._references: dict[str, T] = {
+            reference.name: reference for reference in references
+        }
         if len(self._references) != len(references):
             raise ForgeError(
                 "AMBIGUOUS_CONTOUR_NAME",

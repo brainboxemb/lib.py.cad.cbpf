@@ -12,7 +12,12 @@ def test_named_collections():
         [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
     )
     body = profile.extrude(15)
-    for collection in (profile.vertices, profile.segments, body.vertices, body.segments):
+    for collection in (
+        profile.vertices,
+        profile.segments,
+        body.vertices,
+        body.segments,
+    ):
         assert isinstance(collection, Mapping)
         assert collection.names == ("a", "b", "c", "d")
         assert tuple(collection.keys()) == collection.names
@@ -39,12 +44,13 @@ def test_sketch_extrusion_collections():
     assert body.vertices.names == ("a", "b", "c")
     assert body.segments.names == ("a", "b", "c")
 
+
 def test_named_selector_ownership_and_wildcards():
     profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
     body = profile.extrude(15)
     selected = body.fillet(2, edges=Edges.from_vertices(body.vertices["b"]))
     assert selected.to_ir().geometry.edges.names == ("b",)
-    selected = body.chamfer(1, edges=Edges.from_profile("*", sides="end"))
+    selected = body.chamfer(1, edges=Edges.from_profile("*", sides="both"))
     assert selected.to_ir().geometry.edges.names == ("a", "b", "c")
     other = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
     from forge import ForgeError
