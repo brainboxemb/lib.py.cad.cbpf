@@ -852,9 +852,19 @@ class SolidCraftBackend(Backend):
                 or len(ids) != expected
                 or not all(isinstance(item, str) and item for item in ids)
                 or len(set(ids)) != expected
-                or curves.intersection(ids)
+                or (curves | construction).intersection(ids)
             ):
                 raise self._invalid("Invalid or reused sketch curve identities.")
+            if command.construction_keys:
+                auxiliaries = [result.get(key) for key in command.construction_keys]
+                if (
+                    not all(isinstance(item, str) and item for item in auxiliaries)
+                    or len(set(auxiliaries)) != len(auxiliaries)
+                    or (curves | construction | set(ids)).intersection(auxiliaries)
+                ):
+                    raise self._invalid("Invalid auxiliary sketch curve identities.")
+                construction.update(auxiliaries)
+                verify_curves = True
             curves.update(ids)
             fixed = command.fixed_points(ids)
             if fixed:
@@ -916,7 +926,7 @@ class SolidCraftBackend(Backend):
                     raise self._invalid(
                         "Sketch did not preserve observed normal curve identities."
                     )
-                if sketch.patterns:
+                if sketch.patterns or construction:
                     actual_construction = {
                         curve["id"]
                         for curve in inspected["curves"]

@@ -15,17 +15,17 @@ from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
-    ContourIR,
     ProfileIR,
     ProfileMoveIR,
     Rectangle2DIR,
+    SketchEntityIR,
     SketchIR,
 )
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.plane import Plane
 
-Entity = Rectangle2DIR | Circle2DIR | ContourIR
+Entity = SketchEntityIR
 
 
 @dataclass(frozen=True)
@@ -107,7 +107,7 @@ class ExtrudeTranslator:
 
 
 def _entity(source: ProfileIR) -> Entity:
-    if isinstance(source, (Circle2DIR, Rectangle2DIR, ContourIR)):
+    if isinstance(source, SketchEntityIR):
         return source
     if isinstance(source, ProfileMoveIR):
         entity = _entity(source.source)
@@ -119,7 +119,9 @@ def _entity(source: ProfileIR) -> Entity:
 
 def _contains(outer: Entity, inner: Entity) -> bool:
     """Recognize strict containment for the current two primitive families."""
-    if isinstance(outer, ContourIR) or isinstance(inner, ContourIR):
+    if not isinstance(outer, (Circle2DIR, Rectangle2DIR)) or not isinstance(
+        inner, (Circle2DIR, Rectangle2DIR)
+    ):
         raise _unsupported()
     dx = abs(
         literal_dimension(outer.position[0]) - literal_dimension(inner.position[0])

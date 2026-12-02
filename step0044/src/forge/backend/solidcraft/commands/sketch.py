@@ -49,6 +49,11 @@ class SketchEntityCommand(Command):
         """Return the existing semantic segment preceding which to insert."""
         return None
 
+    @property
+    def construction_keys(self) -> tuple[str, ...]:
+        """Native response fields identifying auxiliary construction curves."""
+        return ()
+
     def fixed_points(self, curves: list[str]) -> tuple[str, ...]:
         """Return observed point references that must retain their coordinates."""
         return ()
@@ -87,6 +92,80 @@ class SketchCircleCommand(SketchEntityCommand):
         return {
             "command": "sketch.circle.center",
             "params": {"center": list(self.center), "diameter": self.diameter},
+        }
+
+
+@dataclass(frozen=True)
+class SketchRoundedRectangleCommand(SketchEntityCommand):
+    """Draw four exact line/arc pairs with a construction diagonal."""
+
+    curve_count = 8
+    p0: tuple[float | str, float | str]
+    p1: tuple[float | str, float | str]
+    radius: float | str
+
+    @property
+    def construction_keys(self) -> tuple[str, ...]:
+        """Identify the native construction diagonal."""
+        return ("diagonal",)
+
+    def to_dict(self) -> dict[str, object]:
+        """Return native rounded rectangle geometry."""
+        return {
+            "command": "sketch.rectangle.rounded",
+            "params": {"p0": list(self.p0), "p1": list(self.p1), "radius": self.radius},
+        }
+
+
+@dataclass(frozen=True)
+class SketchEllipseCommand(SketchEntityCommand):
+    """Draw one exact ellipse without auxiliary axes."""
+
+    curve_count = 1
+    center: tuple[float | str, float | str]
+    major: tuple[float | str, float | str]
+    minor_radius: float | str
+
+    def to_dict(self) -> dict[str, object]:
+        """Return native ellipse geometry."""
+        return {
+            "command": "sketch.ellipse",
+            "params": {
+                "center": list(self.center),
+                "major": list(self.major),
+                "minor_radius": self.minor_radius,
+                "axes": False,
+            },
+        }
+
+
+@dataclass(frozen=True)
+class SketchRegularPolygonCommand(SketchEntityCommand):
+    """Draw native equal straight sides around a construction support circle."""
+
+    center: tuple[float, float]
+    diameter: float | str
+    sides: int
+
+    @property
+    def curve_count(self) -> int:
+        """Return the number of material boundary edges."""
+        return self.sides
+
+    @property
+    def construction_keys(self) -> tuple[str, ...]:
+        """Identify the native construction support circle."""
+        return ("support_circle",)
+
+    def to_dict(self) -> dict[str, object]:
+        """Return native polygon geometry measured across flats."""
+        return {
+            "command": "sketch.polygon.circumscribed",
+            "params": {
+                "center": list(self.center),
+                "diameter": self.diameter,
+                "sides": self.sides,
+            },
         }
 
 

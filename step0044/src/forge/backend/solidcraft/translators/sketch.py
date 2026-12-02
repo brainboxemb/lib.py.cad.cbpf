@@ -12,9 +12,16 @@ from forge.backend.solidcraft.translators.primitives2d.circle import CircleTrans
 from forge.backend.solidcraft.translators.primitives2d.contour import (
     ContourTranslator,
 )
+from forge.backend.solidcraft.translators.primitives2d.ellipse import EllipseTranslator
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from forge.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
+)
+from forge.backend.solidcraft.translators.primitives2d.regular_polygon import (
+    RegularPolygonTranslator,
+)
+from forge.backend.solidcraft.translators.primitives2d.rounded_rectangle import (
+    RoundedRectangleTranslator,
 )
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from forge.ir.shape import Face, Reference
@@ -31,6 +38,9 @@ class SketchTranslator:
             RectangleTranslator(),
             CircleTranslator(),
             ContourTranslator(),
+            RoundedRectangleTranslator(),
+            EllipseTranslator(),
+            RegularPolygonTranslator(),
         ]
         self._translators = {item.geometry_type: item for item in translators}
 
