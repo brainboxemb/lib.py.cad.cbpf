@@ -1,10 +1,27 @@
 # Change 0073 — Native curved slot family (S50)
 
-Status: proposed; explicit API approval still required. Depends on accepted S49.
+Status: maintainer approved 2026-12-02 (#177). Preserve both signatures; investigate expanded symbolic support during S50. Final qualification follows accepted S49.
 
 ```python
 SlotArcThreePoint2D(start, through, end, width)
 SlotArcCenter2D(center, start, width, *, end=None, sweep=None)
 ```
 
-Preserve production vocabulary (#177, pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5). Local fixed numeric points in mm; positive full width (cap diameter), including symbolic length. Three points select a centreline arc including valid major and clockwise arcs. Center/start determine radius; exactly one end direction or positive counter-clockwise sweep in degrees (0 < sweep < 360). SolidCraft 0.53 treats end as direction, not an independent radius; project to start radius. Reject degenerate points, collinear triples, zero/full sweep, inner-radius collapse and self-intersection. No new radius/sweep parameterization until separately reviewed; no silent baking. Use native sketch.slot.arc_three_point / arc_center and observed boundary/construction IDs; qualify width edits, fixed radius/sweep/placement, Sketch/standalone extrusion, pattern/mirror and full five-constructor Slot Family. Analytic non-overlapping area R * abs(theta_rad) * width + pi*(width/2)^2. Investigate existing saved-volume discrepancy without relaxing tolerances. No implementation authorized until approved.
+Preserve production vocabulary (#177, pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5). Local fixed numeric points in mm; positive full width (cap diameter), including symbolic length. Three points select a centreline arc including valid major and clockwise arcs. Center/start determine radius; exactly one end direction or positive counter-clockwise sweep in degrees (0 < sweep < 360). SolidCraft 0.53 treats end as direction, not an independent radius; project to start radius. Reject degenerate points, collinear triples, zero/full sweep, inner-radius collapse and self-intersection. The maintainer approved expanding parametrization where native evidence permits. Keep fixed numeric points and symbolic width as the minimum compatibility contract. Investigate symbolic center/start/end/through coordinates and sweep, especially radius and sweep through sketch.draw.dimensioned. Target SlotArcCenter2D((0, 0), (radius_mm, 0), width_mm, sweep=angle_deg), all three inputs associative after save/reopen. No silent baking: reject unsupported symbolic sites explicitly, document limitations and report evidence. Preserve authored neutral expressions and native construction identities; do not introduce new signatures or editable proxy parameters. Use native sketch.slot.arc_three_point / arc_center and observed boundary/construction IDs; qualify width edits, fixed radius/sweep/placement, Sketch/standalone extrusion, pattern/mirror and full five-constructor Slot Family. Analytic non-overlapping area R * abs(theta_rad) * width + pi*(width/2)^2. Investigate existing saved-volume discrepancy without relaxing tolerances. Implementation and qualification authorized; report any remaining unsupported symbolic fields rather than claiming parity.
+
+## Expanded target example
+
+```python
+from forge import SlotArcCenter2D
+
+radius_mm = 30
+width_mm = 6
+angle_deg = 120
+thickness_mm = 5
+
+model = SlotArcCenter2D(
+    center=(0, 0), start=(radius_mm, 0), width=width_mm, sweep=angle_deg,
+).extrude(thickness_mm)
+```
+
+Qualify radius, width and sweep edits independently; check centreline and boundary radii, sweep, area/volume and placement; if native constraints cannot retain a particular dependency, report the exact failure. No extra native user parameter for derived positions. Test both minor/major arcs and explicit end direction; reject invalid geometry rather than silently altering intent.
