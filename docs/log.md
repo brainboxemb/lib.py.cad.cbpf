@@ -576,3 +576,18 @@ underscores. The source guide and plan PR #217 merged to main at b1d9fadb.
 S49 candidate #218 and version-aware Pages renderer #219 are not yet
 qualified at this observation. Curved-slot proposal 0073 awaits separate
 API approval.
+
+## 2026-12-02 — S49 acceptance and S50 curved-slot candidate
+
+S49 PR #218 final full qualification 46961323913 passed: 53 static/tool,
+838 unit, 51 integration, 274 native and one docs test (1217 total).
+Merged to dev at 0fc733202d383400181aee9d96ec6c083ec29b40. Permanent dev
+run 46962282081 started; do not claim publication until verified. CSG single
+input size_mm, native 50-to-80 edit, unnamed pattern count and executable
+model-authoring guide passed. Prior failures were migrated IR expectations
+and clean-install package metadata; no geometry tolerances were weakened.
+S48 permanent dev run 46957916409 passed. S50 approved change 0073 and
+material-removal examples (#221/#223) merged to main. Candidate #222 adds
+both curved constructors and all five cut examples plus family plate;
+expanded symbolic, geometry and pattern qualification pending. No stable
+CAD source promotion or historical edits.
