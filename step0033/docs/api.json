@@ -933,7 +933,7 @@
       "symbol": "forge.Sketch",
       "canonical_symbol": "forge.frontend.sketch.Sketch",
       "source": "src/forge/frontend/sketch.py",
-      "line": 36,
+      "line": 37,
       "description": "Collect ordered 2D entities in a single authoring context.",
       "concept": "sketch.sketch",
       "group": "Sketch",
@@ -955,9 +955,14 @@
           "description": "Extrude this completed planar source into a solid.\n\nArgs:\n    distance: Signed length or independent signed extent bounds in mm.\n    through_all: Deferred through extent for a same-source subtraction.\n    dir: Optional explicit direction; BOTH means total thickness.\n    name: Optional authored body name.\n\nReturns:\n    An extrusion Shape, or a deferred through-all tool for subtraction."
         },
         {
+          "name": "linear_pattern",
+          "signature": "linear_pattern(source: Shape2D | SketchPattern, count: Scalar, spacing: Scalar, direction: Axis | Vector, alignment: str, reversed: bool) -> SketchPattern",
+          "description": "Repeat sketch geometry along one local in-plane direction.\n\nArgs:\n    source: Earlier geometry in this Sketch.\n    count: Original-inclusive number of instances.\n    spacing: Distance between adjacent instances in mm.\n    direction: Local Axis.X, Axis.Y or nonzero planar Vector.\n    alignment: Left, center or right position of the original.\n    reversed: Reverse the direction.\n\nReturns:\n    Handle to the associative row and its original source."
+        },
+        {
           "name": "rectangular_pattern",
-          "signature": "rectangular_pattern(source: Shape2D | SketchPattern, count: Scalar, spacing: Scalar, count2: Scalar, spacing2: Scalar | None, direction: Axis | tuple[float, float], direction2: Axis | tuple[float, float] | None, alignment: str, alignment2: str, reversed: bool, reversed2: bool, suppress: list[tuple[int, int]] | None) -> SketchPattern",
-          "description": "Repeat sketch geometry in a native associative rectangular grid."
+          "signature": "rectangular_pattern(source: Shape2D | SketchPattern, count: tuple[Scalar, Scalar], spacing: Scalar | tuple[Scalar, Scalar], alignment: str | tuple[str, str], reversed: bool | tuple[bool, bool], suppress: list[tuple[int, int]] | None) -> SketchPattern",
+          "description": "Repeat geometry along the two orthogonal local sketch axes.\n\nArgs:\n    source: Earlier geometry in this Sketch.\n    count: Original-inclusive counts along local X and Y.\n    spacing: Shared pitch or (X pitch, Y pitch) in mm.\n    alignment: Shared alignment or (X alignment, Y alignment).\n    reversed: Shared reversal or (X reversal, Y reversal).\n    suppress: Initial generated circle positions to omit, by (i, j).\n\nReturns:\n    Handle to the associative grid and its original source."
         },
         {
           "name": "circular_pattern",
@@ -981,7 +986,7 @@
       "symbol": "forge.SketchPattern",
       "canonical_symbol": "forge.frontend.sketch.SketchPattern",
       "source": "src/forge/frontend/sketch.py",
-      "line": 241,
+      "line": 298,
       "description": "Handle for a source and its generated sketch curves.",
       "concept": "sketch.rectangular-pattern",
       "group": "Sketch",

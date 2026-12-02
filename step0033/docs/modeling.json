@@ -4089,7 +4089,230 @@
         {
           "symbol": "forge.Sketch.circular_pattern",
           "source": "src/forge/frontend/sketch.py",
-          "line": 170
+          "line": 227
+        }
+      ]
+    },
+    {
+      "id": "sketch.linear-pattern",
+      "name": "linear_pattern",
+      "form": "method",
+      "receiver": "sketch",
+      "summary": "Create an associative row of sketch geometry.",
+      "description": "Count includes the original. Count and pitch may be symbolic.\nDirection is local to the sketch, independent of its world plane.\nAxis.X and Axis.Y are principal directions; Vector(x, y, 0) permits\narbitrary nonzero in-plane directions. Alignment locates the original.\nFor a two-direction grid use rectangular_pattern instead.\n",
+      "usage": [
+        {
+          "description": "Create one row of editable holes.",
+          "code": "from forge import Axis, Box, Circle2D, Faces, Sketch\n\ncount_count = 5\npitch_mm = 20\n\nplate = Box(120, 200, 10)\nwith Sketch(\"Linear holes\", plane=plate.face(Faces.TOP)) as sketch:\n    seed = Circle2D(d=8)\n    sketch.linear_pattern(\n        seed,\n        count=count_count,\n        spacing=pitch_mm,\n        direction=Axis.Y,\n        alignment=\"center\",\n    )\n\nmodel = plate - sketch.extrude(through_all=True)\n"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "source",
+          "type": "Shape2D | SketchPattern",
+          "description": "Earlier geometry in this Sketch."
+        },
+        {
+          "name": "count",
+          "type": "Scalar",
+          "kind": "keyword-only",
+          "description": "Original-inclusive number of instances."
+        },
+        {
+          "name": "spacing",
+          "type": "Scalar",
+          "kind": "keyword-only",
+          "description": "Pitch in mm."
+        },
+        {
+          "name": "direction",
+          "type": "Axis | Vector",
+          "kind": "keyword-only",
+          "default": "Axis.X",
+          "default_kind": "symbol",
+          "description": "Local in-plane direction."
+        },
+        {
+          "name": "alignment",
+          "type": "str",
+          "kind": "keyword-only",
+          "default": "right",
+          "description": "Original position within the row."
+        },
+        {
+          "name": "reversed",
+          "type": "bool",
+          "kind": "keyword-only",
+          "default": false,
+          "description": "Reverse the row direction."
+        }
+      ],
+      "returns": "SketchPattern",
+      "return_description": "Owner-local source and generated curves for later sketch operations.",
+      "examples": [
+        {
+          "name": "Linear holes",
+          "file": "examples/sketch_pattern_linear/model.py",
+          "expected_file": "examples/sketch_pattern_linear/expected-ir.yml",
+          "code": "from forge import Axis, Box, Circle2D, Faces, Sketch\n\ncount_count = 5\npitch_mm = 20\n\nplate = Box(120, 200, 10)\nwith Sketch(\"Linear holes\", plane=plate.face(Faces.TOP)) as sketch:\n    seed = Circle2D(d=8)\n    sketch.linear_pattern(\n        seed,\n        count=count_count,\n        spacing=pitch_mm,\n        direction=Axis.Y,\n        alignment=\"center\",\n    )\n\nmodel = plate - sketch.extrude(through_all=True)\n",
+          "expected": {
+            "type": "model",
+            "objects": [
+              {
+                "geometry": {
+                  "type": "boolean",
+                  "operation": "cut",
+                  "left": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 120,
+                      "width": 200,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "right": {
+                    "geometry": {
+                      "type": "extrude",
+                      "source": {
+                        "type": "sketch",
+                        "name": "Linear holes",
+                        "plane": {
+                          "type": "face",
+                          "owner": {
+                            "geometry": {
+                              "type": "box",
+                              "length": 120,
+                              "width": 200,
+                              "height": 10
+                            },
+                            "position": [
+                              0,
+                              0,
+                              0
+                            ]
+                          },
+                          "selector": "top"
+                        },
+                        "entities": [
+                          {
+                            "type": "circle2d",
+                            "diameter": 8,
+                            "position": [
+                              0,
+                              0
+                            ]
+                          }
+                        ],
+                        "patterns": [
+                          {
+                            "type": "rectangular_pattern",
+                            "source": {
+                              "kind": "entity",
+                              "index": 0
+                            },
+                            "count": {
+                              "type": "parameter",
+                              "name": "count_count",
+                              "unit": "",
+                              "expression": {
+                                "type": "literal",
+                                "value": 5
+                              }
+                            },
+                            "spacing": {
+                              "type": "parameter",
+                              "name": "pitch_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 20
+                              }
+                            },
+                            "count2": 1,
+                            "spacing2": null,
+                            "direction": [
+                              0,
+                              1
+                            ],
+                            "direction2": null,
+                            "alignment": "center",
+                            "alignment2": "right",
+                            "reversed": false,
+                            "reversed2": false
+                          }
+                        ]
+                      },
+                      "distance": null,
+                      "direction": null,
+                      "through_all": true
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "type": "parameter",
+                "name": "count_count",
+                "unit": "",
+                "expression": {
+                  "type": "literal",
+                  "value": 5
+                }
+              },
+              {
+                "type": "parameter",
+                "name": "pitch_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 20
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "categories": [
+        {
+          "id": "sketch",
+          "title": "Sketch",
+          "description": "Named sketch authoring contexts.",
+          "order": 15
+        }
+      ],
+      "syntax": "sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='right', reversed=False)",
+      "support": {
+        "Frontend": "available",
+        "SolidCraft": "observed",
+        "Stub": "not verified"
+      },
+      "evidence": {
+        "ir_evidence": "../examples/sketch_pattern_linear/ir.json",
+        "execution_evidence": "../examples/sketch_pattern_linear/execution.json",
+        "verification_evidence": "../examples/sketch_pattern_linear/verification.json",
+        "example_1_ir": "../api-examples/sketch.linear-pattern/1.json"
+      },
+      "implementation": [
+        {
+          "symbol": "forge.Sketch.linear_pattern",
+          "source": "src/forge/frontend/sketch.py",
+          "line": 138
         }
       ]
     },
@@ -4271,7 +4494,7 @@
         {
           "symbol": "forge.Sketch.mirror",
           "source": "src/forge/frontend/sketch.py",
-          "line": 191
+          "line": 248
         }
       ]
     },
@@ -4281,11 +4504,11 @@
       "form": "method",
       "receiver": "sketch",
       "summary": "Create an associative rectangular sketch pattern.",
-      "description": "Counts include the original. Counts and spacings may be symbolic.\nOmitted spacing2 uses spacing; omitted direction2 is perpendicular.\nAlignment locates the original. Later operations bind current source curves.\nsuppress omits selected generated circle instances via construction geometry.\nInitial zero-based indices increase along the authored local directions.\nSurviving instances retain construction across native edits. Deleted and\nrecreated instances lose suppression. Seed suppression and chaining a\nsuppressed grid are rejected. This is not a dynamic complement.\n",
+      "description": "Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts\ninclude the original and may be symbolic. A scalar spacing uses the\nsame pitch in both directions; spacing=(dx, dy) sets unequal pitches.\nAlignment and reversal accept a shared value or an X/Y pair.\nFor one direction use linear_pattern. Later operations bind initial curves.\nsuppress omits selected generated circle instances via construction geometry.\nInitial zero-based indices increase along the authored local directions.\nSurviving instances retain construction across native edits. Deleted and\nrecreated instances lose suppression. Seed suppression and chaining a\nsuppressed grid are rejected. This is not a dynamic complement.\n",
       "usage": [
         {
           "description": "Create an associative rectangular sketch pattern.",
-          "code": "from forge import Box, Circle2D, Faces, Sketch, cadmath\n\nwidth_cm = 70\nmargin_mm = 40\npitch_mm = 76\nny_count = 7\nnx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1\nhole_mm = 20\n\nplate = Box(width_cm, 540, 15)\nwith Sketch(\"Hole grid\", plane=plate.face(Faces.TOP)) as sketch:\n    seed = Circle2D(d=hole_mm)\n    sketch.rectangular_pattern(\n        seed,\n        count=nx_count,\n        count2=ny_count,\n        spacing=pitch_mm,\n        alignment=\"center\",\n        alignment2=\"center\",\n    )\n\nmodel = plate - sketch.extrude(through_all=True)\n"
+          "code": "from forge import Box, Circle2D, Faces, Sketch, cadmath\n\nwidth_cm = 70\nmargin_mm = 40\npitch_mm = 76\nny_count = 7\nnx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1\nhole_mm = 20\n\nplate = Box(width_cm, 540, 15)\nwith Sketch(\"Hole grid\", plane=plate.face(Faces.TOP)) as sketch:\n    seed = Circle2D(d=hole_mm)\n    sketch.rectangular_pattern(\n        seed,\n        count=(nx_count, ny_count),\n        spacing=pitch_mm,\n        alignment=\"center\",\n    )\n\nmodel = plate - sketch.extrude(through_all=True)\n"
         }
       ],
       "parameters": [
@@ -4296,72 +4519,29 @@
         },
         {
           "name": "count",
-          "type": "Scalar",
+          "type": "tuple[Scalar, Scalar]",
           "kind": "keyword-only",
-          "description": "First original-inclusive count."
+          "description": "Original-inclusive counts along local X and Y."
         },
         {
           "name": "spacing",
-          "type": "Scalar",
+          "type": "Scalar | tuple[Scalar, Scalar]",
           "kind": "keyword-only",
-          "description": "First pitch in mm."
-        },
-        {
-          "name": "count2",
-          "type": "Scalar",
-          "kind": "keyword-only",
-          "default": 1,
-          "description": "Second original-inclusive count."
-        },
-        {
-          "name": "spacing2",
-          "type": "Scalar | None",
-          "kind": "keyword-only",
-          "default": null,
-          "description": "Second pitch in mm."
-        },
-        {
-          "name": "direction",
-          "type": "Axis | tuple[float, float]",
-          "kind": "keyword-only",
-          "default": "Axis.X",
-          "default_kind": "symbol",
-          "description": "First local direction."
-        },
-        {
-          "name": "direction2",
-          "type": "Axis | tuple[float, float] | None",
-          "kind": "keyword-only",
-          "default": null,
-          "description": "Second local direction."
+          "description": "Shared pitch or X/Y pitches in mm."
         },
         {
           "name": "alignment",
-          "type": "str",
+          "type": "str | tuple[str, str]",
           "kind": "keyword-only",
           "default": "right",
-          "description": "First source alignment."
-        },
-        {
-          "name": "alignment2",
-          "type": "str",
-          "kind": "keyword-only",
-          "default": "right",
-          "description": "Second source alignment."
+          "description": "Shared or X/Y original alignment."
         },
         {
           "name": "reversed",
-          "type": "bool",
+          "type": "bool | tuple[bool, bool]",
           "kind": "keyword-only",
           "default": false,
-          "description": "Reverse first direction."
-        },
-        {
-          "name": "reversed2",
-          "type": "bool",
-          "kind": "keyword-only",
-          "default": false,
-          "description": "Reverse second direction."
+          "description": "Shared or X/Y reversal."
         },
         {
           "name": "suppress",
@@ -4378,7 +4558,7 @@
           "name": "Create an associative rectangular sketch pattern.",
           "file": "examples/sketch_pattern_rectangular/model.py",
           "expected_file": "examples/sketch_pattern_rectangular/expected-ir.yml",
-          "code": "from forge import Box, Circle2D, Faces, Sketch, cadmath\n\nwidth_cm = 70\nmargin_mm = 40\npitch_mm = 76\nny_count = 7\nnx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1\nhole_mm = 20\n\nplate = Box(width_cm, 540, 15)\nwith Sketch(\"Hole grid\", plane=plate.face(Faces.TOP)) as sketch:\n    seed = Circle2D(d=hole_mm)\n    sketch.rectangular_pattern(\n        seed,\n        count=nx_count,\n        count2=ny_count,\n        spacing=pitch_mm,\n        alignment=\"center\",\n        alignment2=\"center\",\n    )\n\nmodel = plate - sketch.extrude(through_all=True)\n",
+          "code": "from forge import Box, Circle2D, Faces, Sketch, cadmath\n\nwidth_cm = 70\nmargin_mm = 40\npitch_mm = 76\nny_count = 7\nnx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1\nhole_mm = 20\n\nplate = Box(width_cm, 540, 15)\nwith Sketch(\"Hole grid\", plane=plate.face(Faces.TOP)) as sketch:\n    seed = Circle2D(d=hole_mm)\n    sketch.rectangular_pattern(\n        seed,\n        count=(nx_count, ny_count),\n        spacing=pitch_mm,\n        alignment=\"center\",\n    )\n\nmodel = plate - sketch.extrude(through_all=True)\n",
           "expected": {
             "type": "model",
             "objects": [
@@ -4694,7 +4874,7 @@
           "order": 15
         }
       ],
-      "syntax": "sketch.rectangular_pattern(source, *, count, spacing, count2=1, spacing2=None, direction=Axis.X, direction2=None, alignment='right', alignment2='right', reversed=False, reversed2=False, suppress=None)",
+      "syntax": "sketch.rectangular_pattern(source, *, count, spacing, alignment='right', reversed=False, suppress=None)",
       "support": {
         "Frontend": "available",
         "SolidCraft": "observed",
@@ -4710,7 +4890,7 @@
         {
           "symbol": "forge.Sketch.rectangular_pattern",
           "source": "src/forge/frontend/sketch.py",
-          "line": 137
+          "line": 176
         }
       ]
     },
@@ -4894,7 +5074,7 @@
         {
           "symbol": "forge.Sketch.__init__",
           "source": "src/forge/frontend/sketch.py",
-          "line": 39
+          "line": 40
         }
       ]
     },
@@ -7906,7 +8086,7 @@
         {
           "symbol": "forge.Sketch.extrude",
           "source": "src/forge/frontend/sketch.py",
-          "line": 100
+          "line": 101
         }
       ]
     },

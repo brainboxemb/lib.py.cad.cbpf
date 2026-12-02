@@ -1,0 +1,97 @@
+{
+  "execution_id": "c50fb7d6-833d-48c7-ae7c-94fe83fc1d3d",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Left",
+    "Right"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [
+    2,
+    3
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 20.0,
+        "height": 30.0,
+        "operation": "new",
+        "corner": [
+          -5.0,
+          -10.0,
+          -15.0
+        ],
+        "body_name": "Left"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Left"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "Right"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Right"
+        ],
+        "matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Right"
+        ],
+        "translate": [
+          40.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

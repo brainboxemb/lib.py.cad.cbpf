@@ -1,0 +1,1439 @@
+# API reference
+
+## forge.Anchor
+
+Select the minimum, midpoint or maximum of the oriented bounds on each axis.
+
+### `__add__(other: object) -> Anchor`
+
+Combine selectors on distinct axes, rejecting repeated selections.
+
+- `vector: tuple[int, int, int]`
+## forge.ArcBy
+
+Draw an exact circular arc through relative coordinates.
+
+### `__init__(through: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar], name: str | None) -> None`
+
+Define an arc through a point and ending at a point.
+
+Args:
+    through: Relative XY point on the arc.
+    end: Relative XY endpoint.
+    name: Optional semantic arc name.
+
+## forge.ArcTo
+
+Draw an exact circular arc through absolute coordinates.
+
+### `__init__(through: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar], name: str | None) -> None`
+
+Define an arc through a point and ending at a point.
+
+Args:
+    through: Absolute XY point on the arc.
+    end: Absolute XY endpoint.
+    name: Optional semantic arc name.
+
+## forge.Axis
+
+Select the positive Cartesian direction in the applicable frame.
+
+### `unit_vector() -> tuple[float, float, float]`
+
+Return the unit Cartesian direction.
+
+## forge.Box
+
+A rectangular solid intent, centered by default.
+
+Dimensions are in millimeters. Construction does not execute geometry.
+
+### `__init__(length: Scalar, width: Scalar, height: Scalar, anchor: Anchor | str, name: str | None) -> None`
+
+Create a box intent.
+
+Args:
+    length: Positive dimension along X.
+    width: Positive dimension along Y.
+    height: Positive dimension along Z.
+    anchor: Bounds datum placed at the local origin.
+    name: Optional authored body name.
+
+Raises:
+    ForgeError: A dimension is not a finite positive number.
+
+## forge.ChildReference
+
+Read-only semantic occurrence path; no native handles or mutation.
+
+### `child(name: str) -> ChildReference`
+
+Select exactly one direct child by semantic name.
+
+### `__init__(path: tuple[ComponentIR | OccurrenceIR, ...]) -> None`
+
+
+
+- `path: tuple[ComponentIR | OccurrenceIR, ...]`
+- `name: str`
+## forge.Circle2D
+
+Create one centered circle, optionally in an active sketch.
+
+### `__init__(d: Scalar) -> None`
+
+Register a circle.
+
+Args:
+    d: Diameter in mm.
+
+## forge.Close
+
+Close the path with a straight segment if necessary.
+
+### `__init__(radius: Scalar | None, name: str | None) -> None`
+
+Close the path.
+
+Args:
+    radius: Optional rounding into the closing line.
+    name: Optional closing line name.
+
+## forge.Component
+
+Own independently authored solid shapes, not a Boolean shape.
+
+### `__init__(name: str, occurrence_name: str | None) -> None`
+
+Create a named, single-use component context.
+
+Args:
+    name: User-facing component definition name.
+    occurrence_name: Optional semantic label of its first occurrence.
+
+### `copy(name: str | None) -> Occurrence`
+
+Create a linked occurrence with an optional new semantic name.
+
+### `child(name: str) -> ChildReference`
+
+Find a named direct child without changing its placement.
+
+### `move(x: float, y: float, z: float) -> Component`
+
+Translate this placement in parent axes, in mm.
+
+### `rotate(axis: Axis | None, angle: float | None, x: float | None, y: float | None, z: float | None) -> Component`
+
+Rotate about this origin in parent axes using degrees.
+
+Args:
+    axis: Principal parent axis, together with angle.
+    angle: Degrees about axis.
+    x: Rotation about parent X; omitted means zero.
+    y: Rotation about parent Y; omitted means zero.
+    z: Rotation about parent Z; omitted means zero.
+
+Returns:
+    The same placement handle, without changing its definition.
+
+Raises:
+    ForgeError: Invalid or mixed rotation forms, or invalid angles.
+
+### `at(x: float, y: float, z: float, rotation: tuple[float, float, float] | None) -> Component`
+
+Set absolute origin and optionally absolute XYZ orientation.
+
+### `to_ir() -> ComponentIR`
+
+Return the completed immutable component definition.
+
+## forge.Cylinder
+
+A cylinder centered by default, with an oriented bounds anchor.
+
+### `__init__(d: Scalar, h: Scalar, axis: Axis | Vector | str, anchor: Anchor | str, name: str | None) -> None`
+
+Create a cylinder without executing geometry.
+
+Args:
+    d: Positive diameter in millimeters.
+    h: Positive axial height in millimeters.
+    axis: Principal Axis, uppercase axis token or nonzero Cartesian Vector.
+    anchor: Bounds datum selected after orientation.
+    name: Optional authored body name.
+
+## forge.Direction
+
+Direction of an extrusion relative to the authored sketch normal.
+
+## forge.Down
+
+Draw a relative line down along a sketch axis.
+
+### `__init__(distance: Scalar, radius: Scalar | None, name: str | None) -> None`
+
+Draw a line of positive length.
+
+Args:
+    distance: Positive length in mm.
+    radius: Optional rounding of the transition into this line.
+    name: Optional semantic segment name.
+
+## forge.Face
+
+An unresolved native planar face on an exact authored Shape snapshot.
+
+### `__init__(owner: ShapeIR, selector: Faces) -> None`
+
+
+
+- `owner: ShapeIR`
+- `selector: Faces`
+## forge.Faces
+
+Select an actual planar surface by its outward owner-local cardinal normal.
+
+## forge.ForgeError
+
+A failure with a stable code and optional model source location.
+
+### `__init__(code: str, message: str, phase: str, details: dict[str, object] | None) -> None`
+
+Initialize an actionable diagnostic.
+
+Args:
+    code: Stable machine-readable error code.
+    message: Human-readable explanation.
+    phase: Phase where the failure occurred.
+    details: Additional structured context.
+
+### `locate(path: Path, line: int | None, column: int | None) -> None`
+
+Attach a known source location without overwriting existing context.
+
+### `to_dict() -> dict[str, object]`
+
+Return the diagnostic for structured consumers.
+
+### `render() -> str`
+
+Return a concise human-readable diagnostic.
+
+- `location: dict[str, object] | None`
+## forge.Left
+
+Draw a relative line left along a sketch axis.
+
+### `__init__(distance: Scalar, radius: Scalar | None, name: str | None) -> None`
+
+Draw a line of positive length.
+
+Args:
+    distance: Positive length in mm.
+    radius: Optional rounding of the transition into this line.
+    name: Optional semantic segment name.
+
+## forge.LineBy
+
+Draw a line by a relative XY displacement.
+
+### `__init__(dx: Scalar, dy: Scalar, radius: Scalar | None, name: str | None) -> None`
+
+Draw a line by a relative XY displacement.
+
+Args:
+    dx: Relative X coordinate in mm.
+    dy: Relative Y coordinate in mm.
+    radius: Optional transition radius at the theoretical start.
+    name: Optional semantic segment name.
+
+## forge.LineTo
+
+Draw a line to an absolute sketch-local point.
+
+### `__init__(x: Scalar, y: Scalar, radius: Scalar | None, name: str | None) -> None`
+
+Draw a line to an absolute sketch-local point.
+
+Args:
+    x: Absolute X coordinate in mm.
+    y: Absolute Y coordinate in mm.
+    radius: Optional transition radius at the theoretical start.
+    name: Optional semantic segment name.
+
+## forge.Occurrence
+
+A distinct placement of an existing component definition.
+
+### `__init__(_source: ComponentIR | OccurrenceIR, name: str | None) -> None`
+
+Initialize an occurrence from its internal source intent.
+
+### `copy(name: str | None) -> Occurrence`
+
+Create a linked occurrence with an optional new semantic name.
+
+### `child(name: str) -> ChildReference`
+
+Find a named direct child in this occurrence path.
+
+### `move(x: float, y: float, z: float) -> Occurrence`
+
+Translate this placement in parent axes, in mm.
+
+### `rotate(axis: Axis | None, angle: float | None, x: float | None, y: float | None, z: float | None) -> Occurrence`
+
+Rotate about this origin in parent axes using degrees.
+
+Args:
+    axis: Principal parent axis, together with angle.
+    angle: Degrees about axis.
+    x: Rotation about parent X; omitted means zero.
+    y: Rotation about parent Y; omitted means zero.
+    z: Rotation about parent Z; omitted means zero.
+
+Returns:
+    The same placement handle, without changing its definition.
+
+Raises:
+    ForgeError: Invalid or mixed rotation forms, or invalid angles.
+
+### `at(x: float, y: float, z: float, rotation: tuple[float, float, float] | None) -> Occurrence`
+
+Set absolute origin and optionally absolute XYZ orientation.
+
+### `to_ir() -> OccurrenceIR`
+
+Return the neutral linked occurrence intent.
+
+## forge.Parameter
+
+An explicitly named editable or dependent model parameter.
+
+### `__init__(name: str, value: Scalar, unit: str | None) -> None`
+
+Create a named declaration, retaining its input expression.
+
+Args:
+    name: Public identifier.
+    value: Literal or symbolic expression defining the parameter.
+    unit: Optional explicit unit; otherwise infer from the name or use.
+
+## forge.Path2D
+
+Create one closed contour from declarative connected elements.
+
+### `__init__(elements: Sequence[PathElement]) -> None`
+
+Create a closed path.
+
+Args:
+    elements: Ordered Start, line/arc elements and final Close.
+
+## forge.Plane
+
+Select a right-handed standard sketch frame. Sketch coordinates are local to the plane.
+
+## forge.Polygon2D
+
+Create a closed contour from ordered local XY vertices.
+
+### `__init__(points: Sequence[tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar] | tuple[str, tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar]]]) -> None`
+
+Create a closed polygon.
+
+Args:
+    points: Named or unnamed vertices; names also label outgoing edges.
+
+## forge.Rectangle2D
+
+Create one centered rectangle, optionally in an active sketch.
+
+### `__init__(length: Scalar, width: Scalar) -> None`
+
+Register a rectangle with positive local X and Y dimensions.
+
+Args:
+    length: Local X size in mm.
+    width: Local Y size in mm.
+
+## forge.Reference
+
+An object-owned named datum; its frame follows the owner snapshot.
+
+### `frame() -> Frame`
+
+Resolve the point and outward-facing frame from the owner.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize the semantic reference and its immutable owner.
+
+### `__init__(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back']) -> None`
+
+
+
+- `owner: ShapeIR`
+- `name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back']`
+## forge.Right
+
+Draw a relative line right along a sketch axis.
+
+### `__init__(distance: Scalar, radius: Scalar | None, name: str | None) -> None`
+
+Draw a line of positive length.
+
+Args:
+    distance: Positive length in mm.
+    radius: Optional rounding of the transition into this line.
+    name: Optional semantic segment name.
+
+## forge.Sketch
+
+Collect ordered 2D entities in a single authoring context.
+
+### `__init__(name: str, plane: Plane | Reference | Face) -> None`
+
+Create a named sketch on a plane, object datum or native face.
+
+Args:
+    name: User-facing sketch name.
+    plane: Local coordinate plane.
+
+### `to_ir() -> SketchIR`
+
+Return the completed immutable sketch.
+
+Raises:
+    ForgeError: The context has not successfully completed.
+
+### `extrude(distance: Scalar | tuple[float, float] | None, through_all: bool, dir: Direction | None, name: str | None, profiles: list[tuple[float, float]] | SketchProfileSelection | None) -> Shape`
+
+Extrude this completed planar source into a solid.
+
+Args:
+    distance: Signed length or independent signed extent bounds in mm.
+    through_all: Deferred through extent for a same-source subtraction.
+    dir: Optional explicit direction; BOTH means total thickness.
+    name: Optional authored body name.
+    profiles: Exact closed regions containing local XY points, or an
+        owner-local grid selection.
+
+Returns:
+    An extrusion Shape, or a deferred through-all tool for subtraction.
+
+### `linear_pattern(source: Shape2D | SketchPattern, count: Scalar, spacing: Scalar, direction: Axis | Vector, alignment: str, reversed: bool) -> SketchPattern`
+
+Repeat sketch geometry along one local in-plane direction.
+
+Args:
+    source: Earlier geometry in this Sketch.
+    count: Original-inclusive number of instances.
+    spacing: Distance between adjacent instances in mm.
+    direction: Local Axis.X, Axis.Y or nonzero planar Vector.
+    alignment: Left, center or right position of the original.
+    reversed: Reverse the direction.
+
+Returns:
+    Handle to the associative row and its original source.
+
+### `rectangular_pattern(source: Shape2D | SketchPattern, count: tuple[Scalar, Scalar], spacing: Scalar | tuple[Scalar, Scalar], alignment: str | tuple[str, str], reversed: bool | tuple[bool, bool], suppress: list[tuple[int, int]] | None) -> SketchPattern`
+
+Repeat geometry along the two orthogonal local sketch axes.
+
+Args:
+    source: Earlier geometry in this Sketch.
+    count: Original-inclusive counts along local X and Y.
+    spacing: Shared pitch or (X pitch, Y pitch) in mm.
+    alignment: Shared alignment or (X alignment, Y alignment).
+    reversed: Shared reversal or (X reversal, Y reversal).
+    suppress: Initial generated circle positions to omit, by (i, j).
+
+Returns:
+    Handle to the associative grid and its original source.
+
+### `circular_pattern(source: Shape2D | SketchPattern, count: Scalar, center: tuple[float, float] | None, angle: Scalar, alignment: str, reversed: bool) -> SketchPattern`
+
+Repeat sketch geometry around a fixed local center.
+
+### `mirror(source: Shape2D | SketchPattern, axis: Axis) -> SketchPattern`
+
+Create native symmetric copies across a sketch-local X or Y axis.
+
+## forge.SketchPattern
+
+Handle for a source and its generated sketch curves.
+
+### `select(indices: list[tuple[int, int]]) -> SketchProfileSelection`
+
+Select initial normal grid positions for extrusion.
+
+### `exclude(indices: list[tuple[int, int]]) -> SketchProfileSelection`
+
+Select remaining initial normal grid positions for extrusion.
+
+### `__init__(_owner: Sketch, _index: int) -> None`
+
+
+
+## forge.SketchProfileSelection
+
+Owner-local selection for a subsequent sketch extrusion.
+
+### `__init__(_owner: Sketch, _intent: PatternProfileSelectionIR) -> None`
+
+
+
+## forge.Sphere
+
+A sphere centered by default, with a bounds anchor.
+
+### `__init__(radius: Scalar, anchor: Anchor | str, name: str | None) -> None`
+
+Create a sphere without executing geometry.
+
+Args:
+    radius: Positive radius in millimeters.
+    anchor: Bounds datum placed at the local origin.
+    name: Optional authored body name.
+
+## forge.Start
+
+Set the initial sketch-local point.
+
+### `__init__(x: Scalar, y: Scalar, radius: Scalar | None, name: str | None) -> None`
+
+Set the initial sketch-local point.
+
+Args:
+    x: Absolute X coordinate in mm.
+    y: Absolute Y coordinate in mm.
+    radius: Optional transition radius at the theoretical start.
+    name: Optional semantic vertex name.
+
+## forge.Up
+
+Draw a relative line up along a sketch axis.
+
+### `__init__(distance: Scalar, radius: Scalar | None, name: str | None) -> None`
+
+Draw a line of positive length.
+
+Args:
+    distance: Positive length in mm.
+    radius: Optional rounding of the transition into this line.
+    name: Optional semantic segment name.
+
+## forge.Vector
+
+A finite Cartesian vector retaining its original magnitude.
+
+Components are not angles. A zero vector is valid, but not a direction.
+
+### `unit_vector() -> tuple[float, float, float]`
+
+Return the unit direction without changing this vector.
+
+### `__init__(x: float, y: float, z: float) -> None`
+
+
+
+- `x: float`
+- `y: float`
+- `z: float`
+## forge.backend.solidcraft.Connector
+
+Transport only; no model, command or protocol interpretation.
+
+### `open() -> None`
+
+Open the transport.
+
+### `send(line: str) -> None`
+
+Send one serialized message.
+
+### `receive() -> str`
+
+Receive one serialized message or raise a transport error.
+
+### `close() -> None`
+
+Release transport resources.
+
+## forge.backend.solidcraft.SolidCraftBackend
+
+Own a persistent native session and its supported operations.
+
+### `__init__(command: tuple[str, ...], workspace: Path | None, connector: Connector | None) -> None`
+
+Configure the executable and native filesystem permission boundary.
+
+### `configure_logging(logger: logging.Logger) -> None`
+
+Use the owning Forge session's logger.
+
+### `write_session_evidence(directory: Path) -> None`
+
+Write exact protocol exchanges and captured runtime diagnostics.
+
+### `open() -> None`
+
+Start a new native design session if not already active.
+
+### `close() -> None`
+
+Release the session without saving or changing the design.
+
+### `execute(model: ModelIR) -> ExecutionResult`
+
+Translate and execute geometry; return actual native identities.
+
+### `measure() -> tuple[BodyMeasurement, ...]`
+
+Query actual geometry without altering the active design.
+
+### `save(path: Path) -> None`
+
+Save the native design only when explicitly requested.
+
+### `screenshot(view: str, width: int, height: int, grid: bool, axes: bool) -> bytes`
+
+Request a PNG using the supplied options; do not write files.
+
+- `trace: tuple[dict[str, Any], ...]`
+- `stderr: str`
+- `last_commands: tuple[Command, ...]`
+## forge.backend.solidcraft.SolidCraftConnector
+
+Own the native subprocess, stdio and bounded response wait.
+
+### `__init__(command: tuple[str, ...], workspace: Path, timeout: float) -> None`
+
+Configure native process startup and response timeout.
+
+### `open() -> None`
+
+Start the native process.
+
+### `send(line: str) -> None`
+
+Send one line to the active native process.
+
+### `receive() -> str`
+
+Read a response within the configured timeout.
+
+### `close() -> None`
+
+Close stdin and stop the process within a bounded interval.
+
+## forge.backend.solidcraft.StubConnector
+
+Replay independently authored request/response exchanges exactly.
+
+### `__init__(exchanges: list[dict[str, Any]]) -> None`
+
+Copy the expected wire messages without inspecting CAD intent.
+
+### `open() -> None`
+
+Start a fresh scripted session.
+
+### `send(line: str) -> None`
+
+Check the serialized request against the next fixture.
+
+### `receive() -> str`
+
+Return the next scripted response line.
+
+### `close() -> None`
+
+Release the session and reject incomplete fixture consumption.
+
+## forge.cadmath
+
+Symbolic CAD mathematics over ordinary numbers or editable parameters.
+
+### `min(values: Scalar) -> Scalar`
+
+Return the smallest of at least two scalar values.
+
+### `max(values: Scalar) -> Scalar`
+
+Return the largest of at least two scalar values.
+
+### `sqrt(value: Scalar) -> Scalar`
+
+Return the nonnegative square root of a unitless value.
+
+### `abs(value: Scalar) -> Scalar`
+
+Return the magnitude, preserving the dimensional role.
+
+### `round(value: Scalar) -> Scalar`
+
+Round to the nearest integer, with ties away from zero.
+
+### `floor(value: Scalar) -> Scalar`
+
+Round a unitless value down to an integer.
+
+### `atan(value: Scalar) -> Scalar`
+
+Return the inverse tangent of a unitless value, in degrees.
+
+## forge.cadmath.abs
+
+Return the magnitude, preserving the dimensional role.
+
+### `abs(value: Scalar) -> Scalar`
+
+Return the magnitude, preserving the dimensional role.
+
+## forge.cadmath.atan
+
+Return the inverse tangent of a unitless value, in degrees.
+
+### `atan(value: Scalar) -> Scalar`
+
+Return the inverse tangent of a unitless value, in degrees.
+
+## forge.cadmath.floor
+
+Round a unitless value down to an integer.
+
+### `floor(value: Scalar) -> Scalar`
+
+Round a unitless value down to an integer.
+
+## forge.cadmath.max
+
+Return the largest of at least two scalar values.
+
+### `max(values: Scalar) -> Scalar`
+
+Return the largest of at least two scalar values.
+
+## forge.cadmath.min
+
+Return the smallest of at least two scalar values.
+
+### `min(values: Scalar) -> Scalar`
+
+Return the smallest of at least two scalar values.
+
+## forge.cadmath.round
+
+Round to the nearest integer, with ties away from zero.
+
+### `round(value: Scalar) -> Scalar`
+
+Round to the nearest integer, with ties away from zero.
+
+## forge.cadmath.sqrt
+
+Return the nonnegative square root of a unitless value.
+
+### `sqrt(value: Scalar) -> Scalar`
+
+Return the nonnegative square root of a unitless value.
+
+## forge.component
+
+Turn a class with build() into a component authoring factory.
+
+Args:
+    cls: Model class with build(), a constructor or declared fields.
+    name: Optional definition name instead of the class name.
+
+Returns:
+    A component factory, or a decorator constructing such factories.
+
+### `component(cls: type | None, name: str | None) -> Callable[..., Component] | Callable[[type], Callable[..., Component]]`
+
+Turn a class with build() into a component authoring factory.
+
+Args:
+    cls: Model class with build(), a constructor or declared fields.
+    name: Optional definition name instead of the class name.
+
+Returns:
+    A component factory, or a decorator constructing such factories.
+
+## forge.forge.Forge
+
+Load model intent and control an optional configured CAD backend.
+
+### `__init__() -> None`
+
+Create a backend-free Forge instance.
+
+### `configure_logging(directory: Path | str, level: str) -> None`
+
+Enable logging to a new timestamped session under a base directory.
+
+### `configure_backend(backend: Backend) -> None`
+
+Select a backend without opening its runtime.
+
+Args:
+    backend: Backend implementation to use for subsequent operations.
+
+Raises:
+    ForgeError: A backend session is already active.
+
+### `open() -> None`
+
+Start the configured backend once; no backend is also valid.
+
+### `close() -> None`
+
+Close the active backend, if any.
+
+### `load_model(path: Path) -> ModelIR`
+
+Execute a trusted Python file and collect independent geometry roots.
+
+Args:
+    path: Path to the Python model script.
+
+Returns:
+    The backend-independent model representation.
+
+Raises:
+    ForgeError: The script cannot be loaded or has no valid model.
+
+### `execute(model: ModelIR) -> ExecutionResult`
+
+Execute model intent without implicit output or measurement.
+
+### `measure() -> tuple[BodyMeasurement, ...]`
+
+Measure geometry in the active design.
+
+### `save(path: Path | str) -> None`
+
+Save the active native design to an explicitly chosen path.
+
+### `screenshot(path: Path | str, view: str, width: int, height: int, grid: bool, axes: bool) -> None`
+
+Capture an image with caller-selected settings and destination.
+
+- `session_directory: Path | None`
+## forge.frontend.primitives3d.shape.Shape
+
+A geometry object with shared placement and composition operations.
+
+### `__init__(intent: ShapeIR) -> None`
+
+Own one immutable backend-neutral shape definition.
+
+### `__add__(other: Shape) -> Shape`
+
+Create a composite Shape by Boolean union.
+
+### `__or__(other: Shape) -> Shape`
+
+Alias for Boolean union (+).
+
+### `__sub__(other: Shape) -> Shape`
+
+Subtract the right shape from the left shape.
+
+### `__and__(other: Shape) -> Shape`
+
+Keep the geometry shared by both shapes.
+
+### `move(x: Scalar, y: Scalar, z: Scalar) -> Shape`
+
+Return a new Shape at a relative XYZ displacement in mm.
+
+Primitive moves set initial placement; composite moves preserve
+an ordered body operation in history.
+
+Args:
+    x: Relative displacement along X.
+    y: Relative displacement along Y.
+    z: Relative displacement along Z.
+
+Returns:
+    A translated shape without modifying the original.
+
+### `rotate(axis: Axis | None, angle: Scalar | None, x: Scalar | None, y: Scalar | None, z: Scalar | None) -> Shape`
+
+Rotate around the authored origin, using axis-angle or keyword XYZ.
+
+Args:
+    axis: One principal owner axis, together with angle.
+    angle: Degrees about axis.
+    x: Rotation about owner X in degrees; omitted means zero.
+    y: Rotation about owner Y in degrees; omitted means zero.
+    z: Rotation about owner Z in degrees; omitted means zero.
+
+Returns:
+    A new shape retaining the source origin, name and native history.
+
+Raises:
+    ForgeError: Invalid or mixed rotation forms, or invalid angles.
+
+### `mirror(plane: Plane) -> Shape`
+
+Reflect this shape across a named plane of its owning component.
+
+Args:
+    plane: XY, XZ or YZ plane through the owner origin.
+
+Returns:
+    A new reflected shape replacing the source among authored roots.
+
+### `rename(name: str) -> Shape`
+
+Return an immutable handle with a new authored body name.
+
+Args:
+    name: Nonempty new body name.
+
+Returns:
+    A renamed shape replacing the source among authored roots.
+
+### `copy(name: str | None) -> Shape`
+
+Return an independent copy without consuming the source body.
+
+Args:
+    name: Optional authored name for the independent copy.
+
+Returns:
+    A new shape retaining an explicit source dependency.
+
+### `at(x: Scalar, y: Scalar, z: Scalar, anchor: Anchor | str | None) -> Shape`
+
+Return a shape positioned at absolute XYZ coordinates in mm.
+
+Args:
+    x: Absolute X coordinate.
+    y: Absolute Y coordinate.
+    z: Absolute Z coordinate.
+    anchor: Primitive bounds datum; None uses the inherited local origin.
+
+Returns:
+    A new positioned shape, preserving its original local datum.
+
+Raises:
+    ForgeError: Invalid coordinates or an explicit composite anchor.
+
+### `attach(target: Reference, child: Reference) -> Shape`
+
+Mate two object-owned datums, returning a new positioned child.
+
+Args:
+    target: Reference on the target primitive.
+    child: Reference on this exact immutable shape.
+
+Returns:
+    A new shape with coincident points and opposed outward normals.
+
+Raises:
+    ForgeError: Invalid ownership or unsupported attachment.
+
+### `on(target: Reference, x: float, y: float) -> Shape`
+
+Place the local bottom on a target datum with local XY offsets.
+
+Args:
+    target: Cardinal datum on the target primitive.
+    x: Offset along the target's local X tangent in mm.
+    y: Offset along the target's local Y tangent in mm.
+
+Returns:
+    A new oriented child, without an implicit Boolean.
+
+### `align(target: Reference, child: Reference) -> Shape`
+
+Align parallel datum planes while retaining child orientation.
+
+Args:
+    target: Cardinal reference on the target primitive.
+    child: Cardinal reference on this exact immutable shape.
+
+Returns:
+    A new child translated only along the target normal.
+
+Raises:
+    ForgeError: Invalid ownership or nonparallel datum planes.
+
+### `face(selector: Faces) -> Face`
+
+Select an actual planar face by its owner-local outward normal.
+
+Args:
+    selector: One of the six cardinal Faces values.
+
+Returns:
+    An immutable unresolved face reference, not a construction datum.
+
+### `to_ir() -> ShapeIR`
+
+Return the immutable intent; no second tree is built.
+
+- `name: str | None`
+- `origin: Reference`
+- `center: Reference`
+- `top: Reference`
+- `bottom: Reference`
+- `left: Reference`
+- `right: Reference`
+- `front: Reference`
+- `back: Reference`
+## forge.half
+
+Return one half, preserving symbolic dependencies.
+
+### `half(value: Scalar) -> Scalar`
+
+Return one half, preserving symbolic dependencies.
+
+## forge.ir.AlignmentIR
+
+Align two parallel datum planes without rotating the child.
+
+### `center_frame() -> Frame`
+
+Translate the canonical child frame along the target normal.
+
+### `origin_position() -> XYZ`
+
+Preserve the authored origin relative to the child.
+
+### `effective_geometry() -> BoxIR | CylinderIR | SphereIR`
+
+Retain the original primitive geometry and orientation.
+
+### `displacement() -> XYZ`
+
+Project the reference-point difference onto the target normal.
+
+### `to_dict() -> dict[str, object]`
+
+Retain both authored reference snapshots.
+
+### `__init__(target: Reference, child: Reference) -> None`
+
+
+
+- `target: Reference`
+- `child: Reference`
+## forge.ir.ArcThroughSegmentIR
+
+An exact three-point arc, from its vertex to the next vertex.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize exact arc intent, not a polyline approximation.
+
+### `__init__(name: str, through: tuple[float | ScalarIR, float | ScalarIR]) -> None`
+
+
+
+- `name: str`
+- `through: tuple[float | ScalarIR, float | ScalarIR]`
+## forge.ir.AttachmentIR
+
+Position and orient a child primitive using two owned references.
+
+### `center_frame() -> Frame`
+
+Map the canonical child frame to the mating target frame.
+
+### `origin_position() -> XYZ`
+
+Move the child's authored constructor origin with its geometry.
+
+### `effective_geometry() -> BoxIR | CylinderIR | SphereIR`
+
+Return the transformed primitive supported by the current proof.
+
+### `to_dict() -> dict[str, object]`
+
+Preserve both reference dependencies, not just resolved coordinates.
+
+### `__init__(target: Reference, child: Reference, surface_offset: tuple[float, float] | None) -> None`
+
+
+
+- `target: Reference`
+- `child: Reference`
+- `surface_offset: tuple[float, float] | None`
+## forge.ir.BodyCopyIR
+
+An independent native copy of an authored source body.
+
+### `to_dict() -> dict[str, object]`
+
+Retain the source dependency for inspection.
+
+### `__init__(source: ShapeIR) -> None`
+
+
+
+- `source: ShapeIR`
+## forge.ir.BodyMirrorIR
+
+An ordered reflection of one previously constructed body.
+
+### `origin_position() -> XYZ`
+
+Reflect the authored datum without evaluating geometry.
+
+### `to_dict() -> dict[str, object]`
+
+Retain the native reflection dependency.
+
+### `__init__(source: ShapeIR, plane: Plane) -> None`
+
+
+
+- `source: ShapeIR`
+- `plane: Plane`
+## forge.ir.BodyMoveIR
+
+An ordered relative translation of a previously constructed body.
+
+### `to_dict() -> dict[str, object]`
+
+Retain the source history and relative displacement.
+
+### `__init__(source: ShapeIR, offset: ScalarXYZ) -> None`
+
+
+
+- `source: ShapeIR`
+- `offset: ScalarXYZ`
+## forge.ir.BodyRenameIR
+
+A native body rename retaining its source geometry.
+
+### `to_dict() -> dict[str, object]`
+
+Retain the source dependency and requested label.
+
+### `__init__(source: ShapeIR, name: str) -> None`
+
+
+
+- `source: ShapeIR`
+- `name: str`
+## forge.ir.BodyRotateIR
+
+Ordered rigid body rotation about the source's authored origin.
+
+### `to_dict() -> dict[str, object]`
+
+Retain the source and degrees, not native identities.
+
+### `__init__(source: ShapeIR, angles: ScalarXYZ) -> None`
+
+
+
+- `source: ShapeIR`
+- `angles: ScalarXYZ`
+## forge.ir.BooleanIR
+
+Composite geometry with an ordered target and tool Shape.
+
+### `to_dict() -> dict[str, object]`
+
+Preserve the authored dependency tree.
+
+### `__init__(left: ShapeIR, right: ShapeIR, operation: Literal['join', 'cut', 'intersect']) -> None`
+
+
+
+- `left: ShapeIR`
+- `right: ShapeIR`
+- `operation: Literal['join', 'cut', 'intersect']`
+## forge.ir.BoxIR
+
+Immutable box centered on the XYZ origin, in millimeters.
+
+Attributes:
+    length: Positive X dimension.
+    width: Positive Y dimension.
+    height: Positive Z dimension.
+
+### `to_dict() -> dict[str, object]`
+
+Return the box inspection representation.
+
+### `__init__(length: float | ScalarIR, width: float | ScalarIR, height: float | ScalarIR) -> None`
+
+
+
+- `length: float | ScalarIR`
+- `width: float | ScalarIR`
+- `height: float | ScalarIR`
+## forge.ir.Circle2DIR
+
+Circle in sketch-local coordinates.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize authored geometry.
+
+### `__init__(diameter: float | ScalarIR, position: tuple[float | ScalarIR, float | ScalarIR]) -> None`
+
+
+
+- `diameter: float | ScalarIR`
+- `position: tuple[float | ScalarIR, float | ScalarIR]`
+## forge.ir.ComponentIR
+
+A local solid definition with one implicit identity occurrence.
+
+### `to_dict() -> dict[str, object]`
+
+Return the definition without native identities.
+
+### `__init__(name: str, objects: tuple[ShapeIR | ComponentIR | OccurrenceIR | PlacementIR, ...], occurrence_name: str | None) -> None`
+
+
+
+- `name: str`
+- `objects: tuple[ShapeIR | ComponentIR | OccurrenceIR | PlacementIR, ...]`
+- `occurrence_name: str | None`
+## forge.ir.ContourIR
+
+One closed ordered contour, with names local to this owner.
+
+### `segment_names() -> tuple[str, ...]`
+
+Return boundary names including intended fillet arcs.
+
+### `to_dict() -> dict[str, object]`
+
+Preserve authored topology, names and local placement.
+
+### `__init__(vertices: tuple[ContourVertexIR, ...], segments: tuple[LineSegmentIR | ArcThroughSegmentIR, ...], position: tuple[float | ScalarIR, float | ScalarIR]) -> None`
+
+
+
+- `vertices: tuple[ContourVertexIR, ...]`
+- `segments: tuple[LineSegmentIR | ArcThroughSegmentIR, ...]`
+- `position: tuple[float | ScalarIR, float | ScalarIR]`
+## forge.ir.ContourVertexIR
+
+One theoretical vertex of an authored contour.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize the authored vertex.
+
+### `__init__(point: tuple[float | ScalarIR, float | ScalarIR], name: str, radius: float | ScalarIR | None) -> None`
+
+
+
+- `point: tuple[float | ScalarIR, float | ScalarIR]`
+- `name: str`
+- `radius: float | ScalarIR | None`
+## forge.ir.CylinderIR
+
+A centered cylinder with an authored Cartesian axis direction.
+
+### `to_dict() -> dict[str, object]`
+
+Return dimensions and the authored axis without losing magnitude.
+
+### `__init__(diameter: float | ScalarIR, height: float | ScalarIR, axis: Axis | Vector | str) -> None`
+
+
+
+- `diameter: float | ScalarIR`
+- `height: float | ScalarIR`
+- `axis: Axis | Vector | str`
+## forge.ir.ExtrudeIR
+
+One solid extrusion from an immutable sketch or planar expression.
+
+### `bounds() -> tuple[float, float]`
+
+Resolve signed extent along the sketch normal.
+
+### `to_dict() -> dict[str, object]`
+
+Retain authored distance convention and source dependency.
+
+### `__init__(source: SketchIR | ProfileIR, distance: float | ScalarIR | tuple[float, float] | None, direction: Direction | None, through_all: bool, profiles: ProfileSelectionIR | None) -> None`
+
+
+
+- `source: SketchIR | ProfileIR`
+- `distance: float | ScalarIR | tuple[float, float] | None`
+- `direction: Direction | None`
+- `through_all: bool`
+- `profiles: ProfileSelectionIR | None`
+## forge.ir.LineSegmentIR
+
+One straight segment from its vertex to the next vertex.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize the authored segment.
+
+### `__init__(name: str) -> None`
+
+
+
+- `name: str`
+## forge.ir.ModelIR
+
+Ordered immutable collection of model geometry and placement actions.
+
+### `to_dict() -> dict[str, object]`
+
+Return inspection data with owner-local references.
+
+### `__init__(objects: tuple[ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR, ...]) -> None`
+
+
+
+- `objects: tuple[ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR, ...]`
+- `parameters: tuple[ParameterIR, ...]`
+## forge.ir.OccurrenceIR
+
+Linked copy referring to an earlier definition or occurrence.
+
+### `to_dict(source_index: int) -> dict[str, object]`
+
+Serialize a model-local source reference, not a native ID.
+
+### `__init__(source: ComponentIR | OccurrenceIR, name: str | None) -> None`
+
+
+
+- `source: ComponentIR | OccurrenceIR`
+- `name: str | None`
+## forge.ir.PlacementIR
+
+An ordered rigid placement action, not a component definition.
+
+### `to_dict(target_index: int) -> dict[str, object]`
+
+Serialize target reference and ordered operation.
+
+### `__init__(target: ComponentIR | OccurrenceIR, operation: str, xyz: tuple[float, float, float], rotation: tuple[float, float, float] | None) -> None`
+
+
+
+- `target: ComponentIR | OccurrenceIR`
+- `operation: str`
+- `xyz: tuple[float, float, float]`
+- `rotation: tuple[float, float, float] | None`
+## forge.ir.Rectangle2DIR
+
+Centered rectangle in sketch-local coordinates.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize authored geometry.
+
+### `__init__(length: float | ScalarIR, width: float | ScalarIR, position: tuple[float | ScalarIR, float | ScalarIR]) -> None`
+
+
+
+- `length: float | ScalarIR`
+- `width: float | ScalarIR`
+- `position: tuple[float | ScalarIR, float | ScalarIR]`
+## forge.ir.ShapeIR
+
+One primitive or composite geometry with local XYZ position.
+
+### `translated(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR`
+
+Return the same geometry at a relative displacement.
+
+### `rotated(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR`
+
+Rotate about the authored origin, preserving an ordered native feature.
+
+### `positioned(x: ScalarValue, y: ScalarValue, z: ScalarValue, anchor: Anchor | str | None) -> ShapeIR`
+
+Place the selected datum absolutely, retaining the constructor datum.
+
+### `origin_position() -> tuple[float, float, float]`
+
+Resolve the authored local origin, independent of native identity.
+
+### `center_position() -> tuple[float, float, float]`
+
+Resolve the centered geometry position without backend knowledge.
+
+### `local_frame() -> Frame`
+
+Return the primitive's canonical center frame in model coordinates.
+
+### `primitive_geometry() -> BoxIR | CylinderIR | SphereIR`
+
+Resolve the primitive dimensions and orientation for lowering.
+
+### `to_dict() -> dict[str, object]`
+
+Return inspectable geometry, datum and local placement.
+
+### `__init__(geometry: BoxIR | CylinderIR | SphereIR | ExtrudeIR | BooleanIR | BodyMoveIR | BodyMirrorIR | BodyCopyIR | BodyRenameIR | BodyRotateIR | AttachmentIR | AlignmentIR, position: tuple[float, float, float], anchor: Anchor | str, name: str | None) -> None`
+
+
+
+- `geometry: BoxIR | CylinderIR | SphereIR | ExtrudeIR | BooleanIR | BodyMoveIR | BodyMirrorIR | BodyCopyIR | BodyRenameIR | BodyRotateIR | AttachmentIR | AlignmentIR`
+- `position: tuple[float, float, float]`
+- `anchor: Anchor | str`
+- `name: str | None`
+## forge.ir.SketchIR
+
+One named sketch containing ordered authored entities.
+
+Entity identity is its index within this immutable owner.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize independently of any solid or extrusion.
+
+### `__init__(name: str, plane: Plane | Reference | Face, entities: tuple[Rectangle2DIR | Circle2DIR | ContourIR, ...], patterns: tuple[SketchOperationIR, ...]) -> None`
+
+
+
+- `name: str`
+- `plane: Plane | Reference | Face`
+- `entities: tuple[Rectangle2DIR | Circle2DIR | ContourIR, ...]`
+- `patterns: tuple[SketchOperationIR, ...]`
+## forge.ir.SphereIR
+
+A centered sphere defined by its positive radius in millimeters.
+
+### `to_dict() -> dict[str, object]`
+
+Return the sphere inspection representation.
+
+### `__init__(radius: float | ScalarIR) -> None`
+
+
+
+- `radius: float | ScalarIR`
+## forge.midpoint
+
+Return the mean of two values without flattening expressions.
+
+### `midpoint(a: Scalar, b: Scalar) -> Scalar`
+
+Return the mean of two values without flattening expressions.
+
+## forge.num
+
+Return a concrete number without changing the original expression.
+
+### `num(value: Scalar) -> int | float`
+
+Return a concrete number without changing the original expression.

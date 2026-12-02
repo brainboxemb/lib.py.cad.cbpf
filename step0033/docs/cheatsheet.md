@@ -38,8 +38,9 @@ Snapshot: **step0033**
 | Operation | Syntax | Description |
 | --- | --- | --- |
 | [circular_pattern](modeling.md#sketch-circular-pattern) | `sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='right', reversed=False)` | Create an associative circular sketch pattern. |
+| [linear_pattern](modeling.md#sketch-linear-pattern) | `sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='right', reversed=False)` | Create an associative row of sketch geometry. |
 | [mirror](modeling.md#sketch-mirror) | `sketch.mirror(source, axis)` | Mirror sketch curves with native symmetry constraints. |
-| [rectangular_pattern](modeling.md#sketch-rectangular-pattern) | `sketch.rectangular_pattern(source, *, count, spacing, count2=1, spacing2=None, direction=Axis.X, direction2=None, alignment='right', alignment2='right', reversed=False, reversed2=False, suppress=None)` | Create an associative rectangular sketch pattern. |
+| [rectangular_pattern](modeling.md#sketch-rectangular-pattern) | `sketch.rectangular_pattern(source, *, count, spacing, alignment='right', reversed=False, suppress=None)` | Create an associative rectangular sketch pattern. |
 | [Sketch](modeling.md#sketch-sketch) | `Sketch(name='Sketch', plane=Plane.XY)` | Collect ordered 2D geometry on a plane, datum or native face. |
 
 ## Components
@@ -422,6 +423,28 @@ with Sketch("Circular holes", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
+**linear_pattern**
+
+```python
+from forge import Axis, Box, Circle2D, Faces, Sketch
+
+count_count = 5
+pitch_mm = 20
+
+plate = Box(120, 200, 10)
+with Sketch("Linear holes", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=8)
+    sketch.linear_pattern(
+        seed,
+        count=count_count,
+        spacing=pitch_mm,
+        direction=Axis.Y,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True)
+```
+
 **mirror**
 
 ```python
@@ -455,11 +478,9 @@ with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
     seed = Circle2D(d=hole_mm)
     sketch.rectangular_pattern(
         seed,
-        count=nx_count,
-        count2=ny_count,
+        count=(nx_count, ny_count),
         spacing=pitch_mm,
         alignment="center",
-        alignment2="center",
     )
 
 model = plate - sketch.extrude(through_all=True)

@@ -1575,6 +1575,87 @@ model = plate - sketch.extrude(through_all=True)
 - [Verification Evidence](../examples/sketch_pattern_circular/verification.json)
 - [Example 1 Ir](../api-examples/sketch.circular-pattern/1.json)
 
+### linear_pattern {#sketch-linear-pattern}
+
+Count includes the original. Count and pitch may be symbolic. Direction is local to the sketch, independent of its world plane. Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits arbitrary nonzero in-plane directions. Alignment locates the original. For a two-direction grid use rectangular_pattern instead.
+
+
+```python
+sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='right', reversed=False)
+```
+
+**Usage**
+
+Create one row of editable holes.
+
+```python
+from forge import Axis, Box, Circle2D, Faces, Sketch
+
+count_count = 5
+pitch_mm = 20
+
+plate = Box(120, 200, 10)
+with Sketch("Linear holes", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=8)
+    sketch.linear_pattern(
+        seed,
+        count=count_count,
+        spacing=pitch_mm,
+        direction=Axis.Y,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| count | Scalar | — | Required | Original-inclusive number of instances.  |
+| spacing | Scalar | — | Required | Pitch in mm.  |
+| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) | — | Axis.X | Local in-plane direction.  |
+| alignment | str | — | right | Original position within the row.  |
+| reversed | bool | — | False | Reverse the row direction.  |
+
+**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+
+**Complete examples**
+
+**Linear holes**
+
+```python
+from forge import Axis, Box, Circle2D, Faces, Sketch
+
+count_count = 5
+pitch_mm = 20
+
+plate = Box(120, 200, 10)
+with Sketch("Linear holes", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=8)
+    sketch.linear_pattern(
+        seed,
+        count=count_count,
+        spacing=pitch_mm,
+        direction=Axis.Y,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](../examples/sketch_pattern_linear/ir.json)
+- [Execution Evidence](../examples/sketch_pattern_linear/execution.json)
+- [Verification Evidence](../examples/sketch_pattern_linear/verification.json)
+- [Example 1 Ir](../api-examples/sketch.linear-pattern/1.json)
+
 ### mirror {#sketch-mirror}
 
 Creates constrained copies across local Axis.X or Axis.Y. Source geometry and generated curves remain distinct. Mirroring a previous pattern binds its initial native source curves.
@@ -1642,11 +1723,11 @@ model = plate - sketch.extrude(through_all=True)
 
 ### rectangular_pattern {#sketch-rectangular-pattern}
 
-Counts include the original. Counts and spacings may be symbolic. Omitted spacing2 uses spacing; omitted direction2 is perpendicular. Alignment locates the original. Later operations bind current source curves. suppress omits selected generated circle instances via construction geometry. Initial zero-based indices increase along the authored local directions. Surviving instances retain construction across native edits. Deleted and recreated instances lose suppression. Seed suppression and chaining a suppressed grid are rejected. This is not a dynamic complement.
+Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts include the original and may be symbolic. A scalar spacing uses the same pitch in both directions; spacing=(dx, dy) sets unequal pitches. Alignment and reversal accept a shared value or an X/Y pair. For one direction use linear_pattern. Later operations bind initial curves. suppress omits selected generated circle instances via construction geometry. Initial zero-based indices increase along the authored local directions. Surviving instances retain construction across native edits. Deleted and recreated instances lose suppression. Seed suppression and chaining a suppressed grid are rejected. This is not a dynamic complement.
 
 
 ```python
-sketch.rectangular_pattern(source, *, count, spacing, count2=1, spacing2=None, direction=Axis.X, direction2=None, alignment='right', alignment2='right', reversed=False, reversed2=False, suppress=None)
+sketch.rectangular_pattern(source, *, count, spacing, alignment='right', reversed=False, suppress=None)
 ```
 
 **Usage**
@@ -1668,11 +1749,9 @@ with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
     seed = Circle2D(d=hole_mm)
     sketch.rectangular_pattern(
         seed,
-        count=nx_count,
-        count2=ny_count,
+        count=(nx_count, ny_count),
         spacing=pitch_mm,
         alignment="center",
-        alignment2="center",
     )
 
 model = plate - sketch.extrude(through_all=True)
@@ -1681,16 +1760,10 @@ model = plate - sketch.extrude(through_all=True)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | Scalar | — | Required | First original-inclusive count.  |
-| spacing | Scalar | — | Required | First pitch in mm.  |
-| count2 | Scalar | — | 1 | Second original-inclusive count.  |
-| spacing2 | Scalar &#124; None | — | None | Second pitch in mm.  |
-| direction | [Axis](#geometry-axis) &#124; tuple&#91;float, float&#93; | — | Axis.X | First local direction.  |
-| direction2 | [Axis](#geometry-axis) &#124; tuple&#91;float, float&#93; &#124; None | — | None | Second local direction.  |
-| alignment | str | — | right | First source alignment.  |
-| alignment2 | str | — | right | Second source alignment.  |
-| reversed | bool | — | False | Reverse first direction.  |
-| reversed2 | bool | — | False | Reverse second direction.  |
+| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Original-inclusive counts along local X and Y.  |
+| spacing | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | — | Required | Shared pitch or X/Y pitches in mm.  |
+| alignment | str &#124; tuple&#91;str, str&#93; | — | right | Shared or X/Y original alignment.  |
+| reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Shared or X/Y reversal.  |
 | suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial generated circle positions to suppress.  |
 
 **Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
@@ -1714,11 +1787,9 @@ with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
     seed = Circle2D(d=hole_mm)
     sketch.rectangular_pattern(
         seed,
-        count=nx_count,
-        count2=ny_count,
+        count=(nx_count, ny_count),
         spacing=pitch_mm,
         alignment="center",
-        alignment2="center",
     )
 
 model = plate - sketch.extrude(through_all=True)

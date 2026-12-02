@@ -422,9 +422,35 @@ Args:
 Returns:
     An extrusion Shape, or a deferred through-all tool for subtraction.
 
-### `rectangular_pattern(source: Shape2D | SketchPattern, count: Scalar, spacing: Scalar, count2: Scalar, spacing2: Scalar | None, direction: Axis | tuple[float, float], direction2: Axis | tuple[float, float] | None, alignment: str, alignment2: str, reversed: bool, reversed2: bool, suppress: list[tuple[int, int]] | None) -> SketchPattern`
+### `linear_pattern(source: Shape2D | SketchPattern, count: Scalar, spacing: Scalar, direction: Axis | Vector, alignment: str, reversed: bool) -> SketchPattern`
 
-Repeat sketch geometry in a native associative rectangular grid.
+Repeat sketch geometry along one local in-plane direction.
+
+Args:
+    source: Earlier geometry in this Sketch.
+    count: Original-inclusive number of instances.
+    spacing: Distance between adjacent instances in mm.
+    direction: Local Axis.X, Axis.Y or nonzero planar Vector.
+    alignment: Left, center or right position of the original.
+    reversed: Reverse the direction.
+
+Returns:
+    Handle to the associative row and its original source.
+
+### `rectangular_pattern(source: Shape2D | SketchPattern, count: tuple[Scalar, Scalar], spacing: Scalar | tuple[Scalar, Scalar], alignment: str | tuple[str, str], reversed: bool | tuple[bool, bool], suppress: list[tuple[int, int]] | None) -> SketchPattern`
+
+Repeat geometry along the two orthogonal local sketch axes.
+
+Args:
+    source: Earlier geometry in this Sketch.
+    count: Original-inclusive counts along local X and Y.
+    spacing: Shared pitch or (X pitch, Y pitch) in mm.
+    alignment: Shared alignment or (X alignment, Y alignment).
+    reversed: Shared reversal or (X reversal, Y reversal).
+    suppress: Initial generated circle positions to omit, by (i, j).
+
+Returns:
+    Handle to the associative grid and its original source.
 
 ### `circular_pattern(source: Shape2D | SketchPattern, count: Scalar, center: tuple[float, float] | None, angle: Scalar, alignment: str, reversed: bool) -> SketchPattern`
 
