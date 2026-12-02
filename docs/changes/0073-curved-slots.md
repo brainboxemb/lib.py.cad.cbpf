@@ -25,3 +25,7 @@ model = SlotArcCenter2D(
 ```
 
 Qualify radius, width and sweep edits independently; check centreline and boundary radii, sweep, area/volume and placement; if native constraints cannot retain a particular dependency, report the exact failure. No extra native user parameter for derived positions. Test both minor/major arcs and explicit end direction; reject invalid geometry rather than silently altering intent.
+
+## Material-removal examples (maintainer approved 2026-12-02)
+
+All five public slot constructor examples must illustrate an actual cut through an existing plate. Include the complete five-constructor Slot Family plate using the production example coordinates. Keep the existing straight standalone native edit tests, and curved standalone native tests, as distinct geometry and cutter evidence. A slot constructor is a neutral closed 2D profile; positive extrusion is valid (for example a matching key or an independent Boolean tool), not an error or warning. Through-all without a target and invalid geometry remain errors. Explain this distinction before the API reference in the versioned Model Authoring Guide. No modifications to accepted historical snapshots. Verify the cut volumes and observed boundary identities, including the independent saved-volume tolerance of 0.02 mm³ for the full family.
