@@ -1,3 +1,3 @@
-# Step0043 — Hole family
+# Step0044 — Basic planar shapes
 
-Draft successor to accepted S42. First slice: native absolute-entry simple blind and through-all holes, counterbore, countersink and threaded variants with receiver identity and symbolic dimensions. Face placement and qualification remain pending. See #197 and change 0066.
+Draft successor to S43. Native RoundedRectangle2D, Ellipse2D and RegularPolygon2D with YAML-first public contracts; Shape 2D named geometry documentation and removal of redundant contour name methods. See change 0067 and #198. Qualification pending; reconcile with accepted S43 before merge.

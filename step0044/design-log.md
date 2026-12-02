@@ -1,5 +1,3 @@
-# S43 — Hole family
+# S44 — Basic planar shapes
 
-Change 0066 and #197: native target-dependent hole operations; no independent cylinder cutter. First slice implements explicit absolute entry and direction, simple blind/through-all depth, and named feature intent. Native qualification pending. Added typed native counterbore, countersink and thread options; tests cover initial analytic geometry and command binding. Face placement and native qualification remain pending. Carry forward unresolved S42 items, including #179 and deferred feature mirror/groups. Preserve historical snapshots.
-
-Run 46909278929 qualified all four absolute-entry constructors. Added face-relative YAML contract, native attached sketch point implementation and parameter-following regression; qualification pending. Explicit native direction behavior and modeled threads require further proof.
+Change 0067 / #198 approved. Public contracts committed first. New native 2D entities preserve symbolic size intent, construction-curve identity and existing sketch/standalone extrusion ownership. Named contour properties replace obsolete frontend name methods. Internal IR name helpers remain. Regular polygon supports only even literal topology; symbolic center unsupported. Ellipse axis-crossing edits unqualified. General planar Boolean lowering and broader named references remain deferred. Candidate depends on unaccepted S43; reconcile exact predecessor before qualification/merge. Carry existing unresolved issues forward.
