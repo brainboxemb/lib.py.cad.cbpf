@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "simulated": false,
+  "execution_id": "aa88fe10-02b9-45ef-ae23-a4236786b2d5",
+  "translated_commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile1",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          30.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 20.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 40,
+        "profiles": [
+          {
+            "curves": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "command_types": [
+    "SketchCreateCommand",
+    "SketchRectangleCommand",
+    "SketchCircleCommand",
+    "SketchFinishCommand",
+    "ExtrudeCommand"
+  ]
+}
