@@ -21,7 +21,7 @@ from forge.ir.model import ModelIR
 @pytest.mark.parametrize("depth", [Depth.THROUGH_ALL, 4])
 def test_native_hole_plan(depth):
     body = Box(60, 40, 10, name="Plate")
-    drilled = body - Hole(d=6, depth=depth, direction=Vector(0, 0, -2)).at(0, 0, 5)
+    drilled = body + Hole(d=6, depth=depth, direction=Vector(0, 0, -2)).at(0, 0, 5)
     plan = ShapeTranslator().translate(ModelIR((drilled.to_ir(),)))
     assert len(plan) == 2
     params = {
@@ -43,7 +43,7 @@ def test_native_hole_plan(depth):
 def test_parameter_and_named_hole():
     body = Box(60, 40, 10)
     with feature("mount") as mount:
-        drilled = body - Hole(d=Parameter("bore_mm", 6), direction=Vector(0, 0, -1)).at(
+        drilled = body + Hole(d=Parameter("bore_mm", 6), direction=Vector(0, 0, -1)).at(
             0, 0, 5
         )
     patterned = drilled.linear_pattern(feature=mount, count=3, spacing=15)
@@ -62,7 +62,7 @@ def test_invalid_hole_diameter(d):
 
 def test_hole_requires_placement_and_direction():
     with pytest.raises(ForgeError):
-        Box(60, 40, 10) - Hole(d=6)
+        Box(60, 40, 10) + Hole(d=6)
     with pytest.raises(ForgeError):
         Hole(d=6).at(0, 0, 5)
 
@@ -87,7 +87,7 @@ def test_hole_requires_placement_and_direction():
     ],
 )
 def test_native_hole_options(hole, expected):
-    model = Box(60, 40, 10) - hole.at(0, 0, 5)
+    model = Box(60, 40, 10) + hole.at(0, 0, 5)
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     params = plan[1].bind(["Plate"]).to_dict()["params"]
     assert all(params[key] == value for key, value in expected.items())
@@ -98,8 +98,8 @@ def test_native_hole_options(hole, expected):
 def test_face_hole_receiver_identity():
     plate = Box(60, 40, 10)
     hole = Hole(d=6).on(plate.top, x=10, y=5)
-    plan = ShapeTranslator().translate(ModelIR(((plate - hole).to_ir(),)))
+    plan = ShapeTranslator().translate(ModelIR(((plate + hole).to_ir(),)))
     assert plan[1].hole_face is not None
     assert plan[1].hole_face.owner is plate.to_ir()
     with pytest.raises(ForgeError):
-        Box(60, 40, 10) - hole
+        Box(60, 40, 10) + hole
