@@ -25,6 +25,7 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.axis import Axis
 from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.plane import Plane
+from forge.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
     from forge.frontend.primitives2d.shape import Shape2D
@@ -134,35 +135,91 @@ class Sketch:
         register(result, self)
         return result
 
-    def rectangular_pattern(
+    def linear_pattern(
         self,
         source: Shape2D | SketchPattern,
         *,
         count: Scalar,
         spacing: Scalar,
-        count2: Scalar = 1,
-        spacing2: Scalar | None = None,
-        direction: Axis | tuple[float, float] = Axis.X,
-        direction2: Axis | tuple[float, float] | None = None,
+        direction: Axis | Vector = Axis.X,
         alignment: str = "right",
-        alignment2: str = "right",
         reversed: bool = False,
-        reversed2: bool = False,
-        suppress: list[tuple[int, int]] | None = None,
     ) -> SketchPattern:
-        """Repeat sketch geometry in a native associative rectangular grid."""
+        """Repeat sketch geometry along one local in-plane direction.
+
+        Args:
+            source: Earlier geometry in this Sketch.
+            count: Original-inclusive number of instances.
+            spacing: Distance between adjacent instances in mm.
+            direction: Local Axis.X, Axis.Y or nonzero planar Vector.
+            alignment: Left, center or right position of the original.
+            reversed: Reverse the direction.
+
+        Returns:
+            Handle to the associative row and its original source.
+        """
         operation = RectangularPatternIR(
             self._pattern_source(source),
             dimension_value(count),
             dimension_value(spacing),
-            dimension_value(count2),
-            None if spacing2 is None else dimension_value(spacing2),
+            1,
+            None,
             _pattern_direction(direction),
-            None if direction2 is None else _pattern_direction(direction2),
+            None,
             alignment,
-            alignment2,
+            "right",
             reversed,
-            reversed2,
+            False,
+        )
+        return self._add_pattern(operation)
+
+    def rectangular_pattern(
+        self,
+        source: Shape2D | SketchPattern,
+        *,
+        count: tuple[Scalar, Scalar],
+        spacing: Scalar | tuple[Scalar, Scalar],
+        alignment: str | tuple[str, str] = "right",
+        reversed: bool | tuple[bool, bool] = False,
+        suppress: list[tuple[int, int]] | None = None,
+    ) -> SketchPattern:
+        """Repeat geometry along the two orthogonal local sketch axes.
+
+        Args:
+            source: Earlier geometry in this Sketch.
+            count: Original-inclusive counts along local X and Y.
+            spacing: Shared pitch or (X pitch, Y pitch) in mm.
+            alignment: Shared alignment or (X alignment, Y alignment).
+            reversed: Shared reversal or (X reversal, Y reversal).
+            suppress: Initial generated circle positions to omit, by (i, j).
+
+        Returns:
+            Handle to the associative grid and its original source.
+        """
+        if not isinstance(count, tuple) or len(count) != 2:
+            raise _scope_error("Expected count=(nx, ny); use linear_pattern for a row.")
+        pitch = spacing if isinstance(spacing, tuple) else (spacing, None)
+        align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
+        reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
+        if (
+            len(pitch) != 2
+            or len(align) != 2
+            or len(reverse) != 2
+            or (isinstance(spacing, tuple) and spacing[1] is None)
+        ):
+            raise _scope_error("Expected two values for each rectangular pattern pair.")
+        operation = RectangularPatternIR(
+            self._pattern_source(source),
+            dimension_value(count[0]),
+            dimension_value(pitch[0]),
+            dimension_value(count[1]),
+            None if pitch[1] is None else dimension_value(pitch[1]),
+            (1, 0),
+            None,
+            align[0],
+            align[1],
+            reverse[0],
+            reverse[1],
             () if suppress is None else tuple(suppress),
         )
         return self._add_pattern(operation)
@@ -251,13 +308,14 @@ def active_sketch() -> Sketch | None:
     return _ACTIVE.get()
 
 
-def _pattern_direction(direction: Axis | tuple[float, float]) -> tuple[float, float]:
+def _pattern_direction(direction: Axis | Vector) -> tuple[float, float]:
     if direction is Axis.X:
         return (1, 0)
     if direction is Axis.Y:
         return (0, 1)
-    if isinstance(direction, tuple):
-        return direction
+    if isinstance(direction, Vector) and direction.z == 0:
+        x, y, _ = direction.unit_vector()
+        return (x, y)
     raise _scope_error("Pattern direction must lie in the sketch plane.")
 
 

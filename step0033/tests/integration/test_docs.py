@@ -28,6 +28,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives3d.cylinder",
         "primitives3d.sphere",
         "sketch.circular-pattern",
+        "sketch.linear-pattern",
         "sketch.mirror",
         "sketch.rectangular-pattern",
         "sketch.sketch",
@@ -82,6 +83,8 @@ def test_public_api_and_qualified_evidence() -> None:
         for path in item["evidence"].values():
             assert (docs / path).is_file()
     reference = (docs / "modeling.md").read_text(encoding="utf-8")
+    assert "sketch.linear_pattern(" in reference
+    assert "sketch.rectangular_pattern(" in reference
     assert "shape.move(x=0, y=0, z=0)" in reference
     assert "shape.rotate(axis, angle)" in reference
     assert "shape.rotate(*, x=0, y=0, z=0)" in reference
