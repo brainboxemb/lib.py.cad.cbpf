@@ -538,3 +538,19 @@ S45 final run 46926184257 passed all 1012 tests and lint, format, mypy
 source and three saved-design edits proved; independent catalog exp
 qualification remains separate. #210 tracks associative reference and
 topology limitations. Maintainer approved S46–S48 on 2026-12-02.
+
+## 2026-12-02 — S46 accepted
+
+PR #212 accepted on dev 697bfd578ddf5025fde10724b57f8a020264b936.
+Exact qualified head 0b6a094f063b2994e731215401a5f99306cde6b9,
+root tree 90bebff91fbe717f3afae7c8d2ac9992c0ead707, S46 subtree
+27aca1809295dbe78a683cfd95095120d230bd30. Run 46949231404 passed all
+1177 tests (52 tooling, 815 unit, 51 integration, 258 native, 1 docs),
+Ruff lint/format and mypy 144 files, 234.9 seconds. Native Cone/Torus,
+exact oriented bounds, saved parameter edits, booleans, copies, components,
+mirrors and patterns. Approved r/d alternatives for Circle2D, Cylinder,
+Cone and Sphere preserve positional Sphere radius and typed parameter
+arithmetic. Relative attachment and apex topology edits remain unqualified.
+#198 closed; no stable promotion or consumer repository changes.
+S47 reconciled on the exact accepted S46 subtree at bfc27088, pending
+full qualification. S48 remains a separate candidate.
