@@ -1,0 +1,103 @@
+{
+  "execution_id": "fd03ebd0-2006-4cf0-aada-04025de38197",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Body1"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    1
+  ],
+  "created_features": [
+    2
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 60.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth_mm",
+        "expression": 40.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "offset_mm",
+        "expression": -10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Plate",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          "(0 mm + (width_mm) / 2)",
+          "(0 mm + (depth_mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "offset_mm",
+          0
+        ],
+        "diameter": "hole_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "height_mm"
+      }
+    }
+  ]
+}

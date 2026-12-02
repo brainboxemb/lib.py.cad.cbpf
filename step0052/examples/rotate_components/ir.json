@@ -1,0 +1,84 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Frame",
+      "objects": [
+        {
+          "type": "component",
+          "name": "Left",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": 10.0,
+                "width": 20.0,
+                "height": 30.0
+              },
+              "position": [
+                12.0,
+                18.0,
+                20.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "component",
+          "name": "Right",
+          "objects": [
+            {
+              "geometry": {
+                "type": "body_rotate",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 10.0,
+                    "width": 20.0,
+                    "height": 30.0
+                  },
+                  "position": [
+                    12.0,
+                    18.0,
+                    20.0
+                  ]
+                },
+                "angles": [
+                  0.0,
+                  0.0,
+                  90.0
+                ]
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 1,
+          "operation": "move",
+          "xyz": [
+            0.0,
+            50.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "placement",
+      "target": 0,
+      "operation": "move",
+      "xyz": [
+        100.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
