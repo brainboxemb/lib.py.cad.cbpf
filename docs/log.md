@@ -466,3 +466,22 @@ accepted source pin and merge order still required.
 WIT retains commands@0.2 with documentation-only delta. Production
 Forge #1038 reports 334/335 verification stages passed; native slot
 volume difference retained as known finding. No runtime change yet.
+
+## 2026-12-02 — S40 SolidCraft 0.53 accepted
+
+Maintainer authorized the separate upgrade after plugin S39 pin.
+S40 #193 final run 46875530619: 48 static, 497 unit, 51 integration,
+180 native and one docs test passed (777 total); lint, format, mypy
+green. Merged dev d5eec1513d35057227e54950d51bc641b64a52c4.
+Runtime v0.3.10, SolidCraft 0.53.0, digest
+sha256:4176c24f7ee45c0074bad51574efe0a7beced4bf5eb18963414f9c303e1a2550.
+Initial runtime-only native failures were caused by MCP resource
+notifications between matching replies. Fixed standalone session only,
+with strict ID/notification tests and retained actual wire evidence.
+Opened actual S39 0.50 saved design and verified edit/save/reopen in
+0.53. Old snapshots and modeling expectations unchanged.
+Native #194 probe clarified flip as up/down face choice, not unconditional
+swap: two top-side tests passed, both vertical swap assertions fail
+by documented tie behavior. Keep explicit Forge rejection until contract
+review. Plugin project owns final 0.53 pin, cross-platform host tests,
+and outstanding RustPython source-location diagnostic parity.
