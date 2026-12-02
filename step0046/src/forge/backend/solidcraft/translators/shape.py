@@ -16,6 +16,7 @@ from forge.backend.solidcraft.pattern_alignment import native_alignment
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
+from forge.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
     CylinderTranslator,
 )
@@ -23,6 +24,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
+from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
@@ -89,8 +91,10 @@ class ShapeTranslator:
         """Install supported 3D primitive translators for this instance."""
         translators: list[PrimitiveTranslator[Any]] = [
             BoxTranslator(),
+            ConeTranslator(),
             CylinderTranslator(),
             SphereTranslator(),
+            TorusTranslator(),
         ]
         self._extrude = ExtrudeTranslator()
         self._translators = {item.geometry_type: item for item in translators}
