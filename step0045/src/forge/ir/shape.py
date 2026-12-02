@@ -246,7 +246,7 @@ class ShapeIR:
         ):
             return _sum_coordinates(geometry.source.origin_coordinates(), self.position)
         if isinstance(geometry, BodyMirrorIR):
-            return add(geometry.origin_position(), self.position)
+            return _sum_coordinates(geometry.origin_coordinates(), self.position)
         if isinstance(geometry, BodyMoveIR):
             return _sum_coordinates(
                 _sum_coordinates(geometry.source.origin_coordinates(), geometry.offset),
@@ -476,13 +476,18 @@ class BodyMirrorIR:
             )
 
     def origin_position(self) -> XYZ:
-        """Reflect the authored datum without evaluating geometry."""
-        x, y, z = self.source.origin_position()
+        """Read a numeric reflected datum for numeric inspection."""
+        x, y, z = self.origin_coordinates()
+        return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Reflect the authored datum without evaluating symbolic coordinates."""
+        x, y, z = self.source.origin_coordinates()
         if self.plane is Plane.XY:
-            return (x, y, -z)
+            return (x, y, scale_scalar(z, -1))
         if self.plane is Plane.XZ:
-            return (x, -y, z)
-        return (-x, y, z)
+            return (x, scale_scalar(y, -1), z)
+        return (scale_scalar(x, -1), y, z)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the native reflection dependency."""

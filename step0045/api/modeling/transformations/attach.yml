@@ -15,7 +15,9 @@ description: |
 
   Current proof covers primitives and Cartesian box rotations. References
   retain immutable owner snapshots in IR. SolidCraft resolves the placement
-  and axis at command generation; persistent native reference constraints,
+  and axis at command generation. Symbolic relative reference coordinates
+  are not yet qualified; valid intent may report a backend translation
+  limitation. Persistent native reference constraints,
   composite references, custom handles and offsets are not established.
 usage:
   - description: Automatically orient a cylinder against a box side.

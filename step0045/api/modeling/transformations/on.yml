@@ -4,6 +4,8 @@ form: method
 summary: Place the local bottom on a target datum.
 description: |
   Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets and composite references are unsupported.
+  Symbolic relative reference coordinates are not yet qualified; the backend
+  reports a placement limitation rather than invalid dimensions.
 usage:
   - description: Place the local bottom on a target datum.
     code: |
