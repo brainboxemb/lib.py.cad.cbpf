@@ -27,7 +27,7 @@ def test_invalid_points(points):
 def test_pattern_subset_and_complement():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
-        grid = sketch.rectangular_pattern(seed, count=3, spacing=20)
+        grid = sketch.rectangular_pattern(seed, count=(3, 1), spacing=20)
     source = sketch.to_ir()
     assert grid.select([(0, 0)])._intent.selected_indices(source) == ((0, 0),)
     assert grid.exclude([(0, 0)])._intent.selected_indices(source) == (
@@ -42,7 +42,7 @@ def test_other_sketch_is_rejected():
         # Pattern source remains owner-local.
     with Sketch() as first:
         seed = Circle2D(d=8)
-        grid = first.rectangular_pattern(seed, count=3, spacing=20)
+        grid = first.rectangular_pattern(seed, count=(3, 1), spacing=20)
     with Sketch() as second:
         Circle2D(d=8)
     with pytest.raises(ForgeError):

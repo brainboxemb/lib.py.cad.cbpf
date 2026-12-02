@@ -4,9 +4,11 @@ form: method
 receiver: sketch
 summary: Create an associative rectangular sketch pattern.
 description: |
-  Counts include the original. Counts and spacings may be symbolic.
-  Omitted spacing2 uses spacing; omitted direction2 is perpendicular.
-  Alignment locates the original. Later operations bind current source curves.
+  Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts
+  include the original and may be symbolic. A scalar spacing uses the
+  same pitch in both directions; spacing=(dx, dy) sets unequal pitches.
+  Alignment and reversal accept a shared value or an X/Y pair.
+  For one direction use linear_pattern. Later operations bind initial curves.
   suppress omits selected generated circle instances via construction geometry.
   Initial zero-based indices increase along the authored local directions.
   Surviving instances retain construction across native edits. Deleted and
@@ -29,26 +31,18 @@ usage:
           seed = Circle2D(d=hole_mm)
           sketch.rectangular_pattern(
               seed,
-              count=nx_count,
-              count2=ny_count,
+              count=(nx_count, ny_count),
               spacing=pitch_mm,
               alignment="center",
-              alignment2="center",
           )
       
       model = plate - sketch.extrude(through_all=True)
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
-  - {name: count, type: "Scalar", kind: keyword-only, description: First original-inclusive count.}
-  - {name: spacing, type: "Scalar", kind: keyword-only, description: First pitch in mm.}
-  - {name: count2, type: "Scalar", kind: keyword-only, default: 1, description: Second original-inclusive count.}
-  - {name: spacing2, type: "Scalar | None", kind: keyword-only, default: null, description: Second pitch in mm.}
-  - {name: direction, type: "Axis | tuple[float, float]", kind: keyword-only, default: Axis.X, default_kind: symbol, description: First local direction.}
-  - {name: direction2, type: "Axis | tuple[float, float] | None", kind: keyword-only, default: null, description: Second local direction.}
-  - {name: alignment, type: "str", kind: keyword-only, default: right, description: First source alignment.}
-  - {name: alignment2, type: "str", kind: keyword-only, default: right, description: Second source alignment.}
-  - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse first direction.}
-  - {name: reversed2, type: "bool", kind: keyword-only, default: false, description: Reverse second direction.}
+  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Original-inclusive counts along local X and Y.}
+  - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or X/Y pitches in mm.}
+  - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: right, description: Shared or X/Y original alignment.}
+  - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Shared or X/Y reversal.}
   - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial generated circle positions to suppress.}
 returns: SketchPattern
 return_description: Owner-local source and generated curves for later sketch operations.

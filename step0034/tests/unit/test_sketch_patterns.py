@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Axis, Circle2D, ForgeError, Parameter, Sketch, cadmath
+from forge import Axis, Circle2D, ForgeError, Parameter, Sketch, Vector, cadmath
 from forge.backend.solidcraft.translators.sketch import SketchTranslator
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from forge.ir.model import ModelIR
@@ -15,7 +15,7 @@ def test_typed_grid_and_derived_count():
     count = Parameter("count_count", cadmath.floor((width - 2 * margin) / pitch) + 1)
     with Sketch() as sketch:
         seed = Circle2D(d=20)
-        sketch.rectangular_pattern(seed, count=count, spacing=pitch, count2=7)
+        sketch.rectangular_pattern(seed, count=(count, 7), spacing=pitch)
     model = ModelIR((sketch.to_ir(),))
     assert {p.name: (p.unit, p.evaluate()) for p in model.parameters} == {
         "width_cm": ("cm", 700),
@@ -53,7 +53,7 @@ def test_invalid_count(count):
     with pytest.raises(ForgeError):
         with Sketch() as sketch:
             seed = Circle2D(d=8)
-            sketch.rectangular_pattern(seed, count=count, spacing=20)
+            sketch.linear_pattern(seed, count=count, spacing=20)
 
 
 def test_wrong_owner_and_closed_scope():
@@ -61,7 +61,7 @@ def test_wrong_owner_and_closed_scope():
         seed = Circle2D(d=8)
     with pytest.raises(ForgeError):
         with Sketch() as sketch:
-            sketch.rectangular_pattern(seed, count=3, spacing=20)
+            sketch.linear_pattern(seed, count=3, spacing=20)
     with pytest.raises(ForgeError):
         other.circular_pattern(seed, count=3)
 
@@ -69,7 +69,7 @@ def test_wrong_owner_and_closed_scope():
 def test_dimension_mismatch_rejected():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
-        sketch.rectangular_pattern(seed, count=Parameter("length_mm", 3), spacing=20)
+        sketch.linear_pattern(seed, count=Parameter("length_mm", 3), spacing=20)
     with pytest.raises(ForgeError, match="requires"):
         ModelIR((sketch.to_ir(),))
 
@@ -77,7 +77,7 @@ def test_dimension_mismatch_rejected():
 def test_incompatible_ratio_rejected():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
-        sketch.rectangular_pattern(
+        sketch.linear_pattern(
             seed,
             count=Parameter("length_mm", 60) / Parameter("angle_deg", 20),
             spacing=20,
@@ -91,11 +91,9 @@ def test_grid_binding_uses_observed_positions_not_return_order():
         seed = Circle2D(d=8)
         sketch.rectangular_pattern(
             seed,
-            count=3,
-            count2=3,
+            count=(3, 3),
             spacing=20,
             alignment="center",
-            alignment2="center",
             suppress=[(0, 0), (2, 2)],
         )
     pattern = sketch.to_ir().patterns[0]
@@ -120,10 +118,55 @@ def test_invalid_suppression(indices):
             seed = Circle2D(d=8)
             sketch.rectangular_pattern(
                 seed,
-                count=3,
-                count2=3,
+                count=(3, 3),
                 spacing=20,
                 alignment="center",
-                alignment2="center",
                 suppress=indices,
             )
+
+
+def test_rectangular_pairs_and_shared_spacing():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.rectangular_pattern(
+            seed,
+            count=(5, 3),
+            spacing=(40, 30),
+            alignment=("center", "right"),
+            reversed=(False, True),
+        )
+    operation = sketch.to_ir().patterns[0]
+    command = translate_pattern(operation).bind_source([["seed"]], [])
+    assert command.copies == 14
+    params = command.to_dict()["params"]
+    assert params["spacing"] == 40
+    assert params["spacing2"] == 30
+    assert params["alignment"] == "center"
+    assert params["alignment2"] == "right"
+    assert params["reversed2"] is True
+
+
+def test_linear_vector_and_local_direction():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.linear_pattern(seed, count=5, spacing=40, direction=Vector(1, 1, 0))
+    command = translate_pattern(sketch.to_ir().patterns[0]).bind_source([["seed"]], [])
+    assert command.copies == 4
+    params = command.to_dict()["params"]
+    assert params["dir"] == pytest.approx([2**-0.5, 2**-0.5])
+    assert params["count2"] == 1
+
+
+@pytest.mark.parametrize("direction", [Axis.Z, Vector(1, 0, 1), Vector(0, 0, 0)])
+def test_invalid_linear_direction(direction):
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            seed = Circle2D(d=8)
+            sketch.linear_pattern(seed, count=5, spacing=40, direction=direction)
+
+
+def test_rectangular_requires_two_counts():
+    with pytest.raises(ForgeError, match="count"):
+        with Sketch() as sketch:
+            seed = Circle2D(d=8)
+            sketch.rectangular_pattern(seed, count=5, spacing=40)

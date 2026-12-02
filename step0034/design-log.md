@@ -362,3 +362,13 @@ pattern probes). Explicit points use exact native region selection;
 rectangular grid subsets bind initial observed circle identities, never
 rebuild geometry or approximate containment. Grid selection is not
 suppression. Circular, multi-curve and mixed selectors remain deferred.
+
+## 2026-12-02 — approved retrospective pattern API correction (0059)
+
+Maintainer explicitly authorized correction of S33/S34. Linear exposes
+count, spacing, direction (Axis or planar Vector); rectangular exposes
+count=(nx,ny), spacing=pitch or (dx,dy), using sketch-local X/Y. Shared
+or paired alignment/reversal replaces second-axis keywords. Both use the
+existing RectangularPatternIR and native operation. Prior qualified Git
+commits and production Forge remain unchanged. Examples, public metadata,
+unit and native tests migrated. Requalification of both snapshots required.
