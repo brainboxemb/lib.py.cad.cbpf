@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge import Anchor, Axis, Box, Cylinder, Parameter, Sphere, Vector
+from forge import Anchor, Axis, Box, Cylinder, Hole, Parameter, Sphere, Vector
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -139,3 +139,27 @@ def _verify(body, low, high, volume):
     assert body.minimum == pytest.approx(low, abs=1e-6)
     assert body.maximum == pytest.approx(high, abs=1e-6)
     assert body.volume_mm3 == pytest.approx(volume)
+
+
+def test_face_hole_on_parametric_bottom_anchored_box():
+    output, command = _runtime("anchor_edit_hole")
+    plate = Box(40, 30, Parameter("height_mm", 10), anchor=Anchor.BOTTOM)
+    drilled = plate - Hole(d=6).on(plate.top)
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((drilled.to_ir(),)))
+        for height in (10, 14):
+            changed = _query(
+                backend,
+                "parameters.change",
+                {"name": "height_mm", "expression": height},
+            )
+            assert changed["errors"] == []
+            _verify(
+                forge.measure()[0],
+                (-20, -15, 0),
+                (20, 15, height),
+                (1200 - math.pi * 9) * height,
+            )
