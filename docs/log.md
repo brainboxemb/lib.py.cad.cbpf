@@ -437,3 +437,32 @@ S37 chamfer #182 and S38 compiler #185 are dependent candidates, not
 accepted. #169 direct native dimensional constant proof passed, but
 native chamfer flip orientation evidence remains red (#184). Rail
 investigation #179 separate; no edits to historical accepted snapshots.
+
+## 2026-12-02 — S37 accepted; real embedded Forge proof
+
+S37 #182 a286c865 passed 48 static, 456 unit, 51 integration, 178 native,
+1 docs (734 total) in runs 46865697803 and 46866365520; merged dev
+945b8dc2. Equal and asymmetric chamfer qualified, flip=True explicitly
+rejected on 0.50.0 until #184 native orientation proof. S38/S39 bounded
+candidate runs 46865702174 (759 tests) and 46865713972 (766 tests) green.
+S38 rebased on accepted S37 at 7bdf82c6; exact final gate 46867087283
+passed and squash merged dev 6c7874a3. S39 candidate rebased on accepted
+S38 at 5917ddea (identical S39 snapshot tree 4ecf25c2). Final gate 46867629420 passed (766 tests), and S39 #189 squash
+merged dev 307fe5af2e1a120f699746ac1f3609514015e233. Complete step0039
+snapshot checked identical to the plugin-qualified a4b567d8 tree.
+Plugin project owns final pin/retest. S40 remains gated on that result.
+
+Plugin #6 run 46866581920 passed 33/33 real Linux host cases, 14
+controller tests, six exact independent CPython IR comparisons, actual
+box and parameter-box, native parameter edit, plate sketch/extrude,
+component ownership, measure, denied command and rollback. Component
+14,326,029 bytes; SHA256 0533b6fbd9906df120421611cf2b935f5d56beed0c82b871aca05e7d456c660c.
+Pin S39 candidate a4b567d8. No local Forge patches; standalone logging
+and pathlib unavailable by design in this embedded probe. Final
+accepted source pin and merge order still required.
+
+#190 and #191 merged main. Change 0064 reserves S40 for SolidCraft
+0.53.0 / runtime v0.3.10; later unaccepted numbers shift by one. Official
+WIT retains commands@0.2 with documentation-only delta. Production
+Forge #1038 reports 334/335 verification stages passed; native slot
+volume difference retained as known finding. No runtime change yet.
