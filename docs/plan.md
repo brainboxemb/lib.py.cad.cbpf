@@ -47,26 +47,25 @@ completed qualification history.
 | S37 | Solid chamfer | #182 bounded candidate: equal/two-distance chamfer; flip=True fails closed on 0.50.0, #184 re-probe on 0.53 |
 | S38 | Source-first model loading | #185 candidate; [change 0062](changes/0062-memory-based-model-compiler.md); load_model(source), load_file_model(path), source/file IR parity; prior head 758 tests passed |
 | S39 | Embedded Connector Support | #189 implementation candidate, [change 0063](changes/0063-embedded-connector-support.md); direct WIT-compatible runner with shared backend, real host candidate plugin #6 |
-| S39a | SolidCraft 0.53 runtime upgrade | #187: after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
-| S40 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
-| S41 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
-| S42 | Dimensioned constants | #176: native literal feasibility first; PITCH_MM remains non-editable, suffix units and cancellation retained, no extra native user parameter |
-| S43 | Native straight Slot family | #177: center-to-center, overall, center-point; native slots, sketch/profile operations, parameter edits and patterns |
-| S44 | Native curved Slot family | #177: arc-three-point and arc-center (end or sweep); native constraints, exact arcs, full Slot Family verification |
-| S45 | Flat parametric M8 mounting rail | #175: 27 x length x 1.25, 3 hole families, editable length changes 250/350/150/1000 mm, exact slots and native patterns; publish permanent example |
-| S46 | Shell | Consumer-driven enclosure, native wall thickness and open faces; public contract review |
-| S47 | Revolve | Native profile/axis contract; review |
-| S48 | Loft | Native sections and solid result; review |
-| S49 | Sweep | Native profile/path and orientation; review |
-| S50 | HUB75 Center Coupler | #180: permanent consumer model; native patterns/mirrors, geometry parity, parameter edits and measured simplification |
-| S51 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
-| S52 | Component parameters | Previously S39; publication and scoped child-local naming; review |
+| S40 | SolidCraft 0.53 runtime upgrade | #187, [change 0064](changes/0064-solidcraft-053-runtime.md): after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
+| S41 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
+| S42 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
+| S43 | Dimensioned constants | #176: native literal feasibility first; PITCH_MM remains non-editable, suffix units and cancellation retained, no extra native user parameter |
+| S44 | Native straight Slot family | #177: center-to-center, overall, center-point; native slots, sketch/profile operations, parameter edits and patterns |
+| S45 | Native curved Slot family | #177: arc-three-point and arc-center (end or sweep); native constraints, exact arcs, full Slot Family verification |
+| S46 | Flat parametric M8 mounting rail | #175: 27 x length x 1.25, 3 hole families, editable length changes 250/350/150/1000 mm, exact slots and native patterns; publish permanent example |
+| S47 | Shell | Consumer-driven enclosure, native wall thickness and open faces; public contract review |
+| S48 | Revolve | Native profile/axis contract; review |
+| S49 | Loft | Native sections and solid result; review |
+| S50 | Sweep | Native profile/path and orientation; review |
+| S51 | HUB75 Center Coupler | #180: permanent consumer model; native patterns/mirrors, geometry parity, parameter edits and measured simplification |
+| S52 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
+| S53 | Component parameters | Previously S39; publication and scoped child-local naming; review |
 
-S39a is a separate compatibility milestone, not a feature expansion.
+S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Maintainer reports the new Docker images are built and undergoing
-production Forge regression tests; exact pins/results still need verification. If a
-numeric snapshot is required, allocate the next free step number at execution
-and update later reservations. Keep historical runtime pins unchanged.
+production Forge regression tests; exact pins/results still need verification. CI requires numeric step names, so reserve step0040 and shift later
+unaccepted reservations by one. Keep historical runtime pins unchanged.
 
 S38/S39 deliberately retain #174's explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
@@ -101,7 +100,7 @@ inside the SolidCraft backend. Horizontal includes curved edges lying
 in horizontal planes; no endpoint-only inference of arbitrary curve
 planarity. Exclude native seams only on qualified evidence. Fail on
 ambiguous selection and unclassified cases rather than silently dropping
-geometry. S40 restores named sketch provenance with the existing neutral
+geometry. S41 restores named sketch provenance with the existing neutral
 contour IR; do not introduce a second CAD kernel. Compare against production
 pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 and consumer catalog
 brainboxemb/2026-011-02.cad.solidcraft. Use Plate/Sample Plate, Simple MFT,
@@ -168,8 +167,8 @@ temporary Path2D probe. Keep raw experiments separate from accepted steps.
 Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
-as independent authority. Investigate during S41 so missing native
-pattern/mirror contracts are identified early; reserve S50 for the full
+as independent authority. Investigate during S42 so missing native
+pattern/mirror contracts are identified early; reserve S51 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
@@ -258,4 +257,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S36 are accepted on dev. Follow S37–S52 above; qualify S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S36 are accepted on dev. Follow S37–S53 above; qualify S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
