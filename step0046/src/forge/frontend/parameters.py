@@ -9,8 +9,15 @@ from dataclasses import dataclass
 from typing import Literal, TypeAlias
 
 from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
-from forge.shared.diagnostics import ForgeError
+from forge.ir.scalar import (
+    BinaryIR,
+    FunctionIR,
+    LiteralIR,
+    NegateIR,
+    ScalarIR,
+    scale_scalar,
+)
+from forge.shared.diagnostics import ForgeError, invalid_dimension
 
 
 @dataclass(frozen=True, eq=False)
@@ -150,6 +157,34 @@ def midpoint(a: Scalar, b: Scalar) -> Scalar:
 def dimension_value(value: Scalar) -> float | ScalarIR:
     """Convert an authored scalar into the neutral dimension input."""
     return value.ir if isinstance(value, Expression) else value
+
+
+def round_dimension(
+    r: Scalar | None,
+    d: Scalar | None,
+    *,
+    as_radius: bool = False,
+    allow_omitted: bool = False,
+    label: str = "size",
+) -> float | ScalarIR:
+    """Normalize one authored radius or diameter without freezing expressions."""
+    if r is not None and d is not None:
+        raise invalid_dimension(label, "exactly one radius or diameter")
+    if r is None and d is None:
+        if allow_omitted:
+            return 0
+        raise invalid_dimension(label, "one radius or diameter")
+    value = r if r is not None else d
+    assert value is not None
+    scalar = dimension_value(value)
+    if isinstance(scalar, bool) or not isinstance(scalar, (int, float, ScalarIR)):
+        raise invalid_dimension(label, "a number or scalar expression (not bool)")
+    factor = 1.0
+    if r is not None and not as_radius:
+        factor = 2.0
+    elif d is not None and as_radius:
+        factor = 0.5
+    return scale_scalar(scalar, factor)
 
 
 def bind_parameter(name: str, value: object) -> object:
