@@ -105,7 +105,7 @@ def _face_name(backend, body, normal):
     return name
 
 
-def _verify(forge, height, child_height, offset):
+def _verify(forge, height, child_height, offset, depth=8):
     bodies = {body.name: body for body in forge.measure()}
     print("measured bodies:", json.dumps([asdict(body) for body in bodies.values()]))
     assert set(bodies) == {"Target", "Child"}
@@ -114,6 +114,65 @@ def _verify(forge, height, child_height, offset):
     assert target.minimum == pytest.approx((-20, -15, 0))
     assert target.maximum == pytest.approx((20, 15, height))
     assert target.volume_mm3 == pytest.approx(1200 * height)
-    assert child.minimum == pytest.approx((offset - 4, -4, height))
-    assert child.maximum == pytest.approx((offset + 4, 4, height + child_height))
-    assert child.volume_mm3 == pytest.approx(64 * child_height)
+    assert child.minimum == pytest.approx((offset - 4, -depth / 2, height))
+    assert child.maximum == pytest.approx(
+        (offset + 4, depth / 2, height + child_height)
+    )
+    assert child.volume_mm3 == pytest.approx(8 * depth * child_height)
+
+
+def test_public_native_attachment_preserves_symbolic_dependencies():
+    output, command = _runtime("native_public_attachment")
+    target = Box(
+        40, 30, Parameter("target_height_mm", 10), anchor=Anchor.BOTTOM, name="Target"
+    )
+    child = Box(
+        8, 6, Parameter("child_height_mm", 5), anchor=Anchor.BOTTOM, name="Child"
+    ).move(z=30)
+    placed = child.on(target.top, x=Parameter("offset_mm", 2))
+    model = ModelIR((target.to_ir(), placed.to_ir()))
+    assert {parameter.name for parameter in model.parameters} == {
+        "target_height_mm",
+        "child_height_mm",
+        "offset_mm",
+    }
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    design = output / "model.sc"
+    with forge:
+        try:
+            result = forge.execute(model)
+            assert set(result.created_bodies) == {"Target", "Child"}
+            commands = [c.to_dict() for c in backend.last_commands]
+            (align,) = [c for c in commands if c["command"] == "solid.align"]
+            assert align["params"]["bodies"] == ["Child"]
+            assert align["params"]["from_frame"]["body"] == "Child"
+            assert align["params"]["to_frame"]["body"] == "Target"
+            assert commands[-1]["params"]["translate"] == ["offset_mm", 0, 0]
+            _verify(forge, 10, 5, 2, depth=6)
+            forge.save(design)
+        finally:
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        try:
+            _query(reopened, "doc.open", {"path": str(design.resolve())})
+            for name, value, expected in (
+                ("target_height_mm", 14, (14, 5, 2)),
+                ("child_height_mm", 7, (14, 7, 2)),
+                ("offset_mm", 4, (14, 7, 4)),
+            ):
+                changed = _query(
+                    reopened, "parameters.change", {"name": name, "expression": value}
+                )
+                assert changed["errors"] == []
+                _verify(fresh, *expected, depth=6)
+            fresh.save(output / "edited.sc")
+        finally:
+            (output / "reopen-session.json").write_text(
+                json.dumps(reopened.trace, indent=2)
+            )

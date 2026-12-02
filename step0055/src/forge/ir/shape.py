@@ -828,7 +828,7 @@ class AttachmentIR:
 
     target: Reference
     child: Reference
-    surface_offset: tuple[float, float] | None = None
+    surface_offset: tuple[ScalarValue, ScalarValue] | None = None
 
     def __post_init__(self) -> None:
         """Reject self-attachment and unsupported repeated attachment."""
@@ -869,9 +869,8 @@ class AttachmentIR:
                     "model_definition",
                 )
             x, y = self.surface_offset
-            object.__setattr__(
-                self, "surface_offset", (coordinate(x, "x"), coordinate(y, "y"))
-            )
+            sx, sy, _ = scalar_coordinates(x, y, 0)
+            object.__setattr__(self, "surface_offset", (sx, sy))
         self.effective_geometry()
 
     def center_frame(self) -> Frame:
@@ -929,14 +928,18 @@ class AttachmentIR:
             "child": self.child.to_dict(),
         }
         if self.surface_offset is not None:
-            result["surface_offset"] = list(self.surface_offset)
+            result["surface_offset"] = [
+                dimension_dict(value) for value in self.surface_offset
+            ]
         return result
 
     def _target_frame(self) -> Frame:
         frame = self.target.frame()
         if self.surface_offset is not None:
             x, y = self.surface_offset
-            frame = frame.translated(frame.vector((x, y, 0)))
+            frame = frame.translated(
+                frame.vector((literal_dimension(x), literal_dimension(y), 0))
+            )
         return frame.mated()
 
 

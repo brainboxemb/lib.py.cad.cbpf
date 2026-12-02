@@ -4,8 +4,7 @@ form: method
 summary: Place the local bottom on a target datum.
 description: |
   Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets and composite references are unsupported.
-  Symbolic relative reference coordinates are not yet qualified; the backend
-  reports a placement limitation rather than invalid dimensions.
+  Symbolic dimensions and offsets are supported in the bounded native Box TOP/BOTTOM case when the exact target is an earlier separate root in the same owner. Other relative placement paths remain numeric-only and report backend capability limits.
 usage:
   - description: Place the local bottom on a target datum.
     code: |
@@ -16,8 +15,8 @@ usage:
       model = plate + pin.on(plate.top, x=10, y=5)
 parameters:
   - {name: target, type: Reference, description: Cardinal reference on the target primitive.}
-  - {name: x, type: float, kind: keyword-only, default: 0, unit: mm, description: Local X offset.}
-  - {name: y, type: float, kind: keyword-only, default: 0, unit: mm, description: Local Y offset.}
+  - {name: x, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local X offset.}
+  - {name: y, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local Y offset.}
 returns: Shape
 return_description: A newly positioned child, without an implicit Boolean.
 examples:

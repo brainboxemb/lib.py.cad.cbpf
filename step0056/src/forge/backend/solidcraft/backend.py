@@ -19,6 +19,7 @@ from forge.backend import (
 )
 from forge.backend.execution import BodyExecution
 from forge.backend.solidcraft.commands import Command, MoveCommand
+from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
     CopyOccurrenceCommand,
@@ -508,6 +509,28 @@ class SolidCraftBackend(Backend):
             tool = execution.operand(step.tool)
             live = execution.live
             command = step.command.bind(target, tool)
+            if step.attachment is not None:
+                if not isinstance(command, AlignCommand) or target is None:
+                    raise self._invalid("Expected one native attachment.")
+                support = execution.operand(step.attachment.support)
+                if support is None or support == target:
+                    raise self._invalid("Expected a distinct live attachment support.")
+                child_face = self._resolve_face(step.attachment.child_face, target)
+                support_face = self._resolve_face(step.attachment.target_face, support)
+                if (
+                    not child_face.exact
+                    or not support_face.exact
+                    or child_face.name is None
+                    or support_face.name is None
+                ):
+                    raise ForgeError(
+                        "BACKEND_UNSUPPORTED_OPERATION",
+                        "Native attachment requires exact named faces.",
+                        "backend_execution",
+                    )
+                command = command.bind_frames(
+                    child_face.name, support, support_face.name
+                )
             if step.hole_face is not None:
                 if not isinstance(command, HoleCommand) or target is None:
                     raise self._invalid("Expected one attached native hole.")
@@ -633,8 +656,20 @@ class SolidCraftBackend(Backend):
                     target,
                     tool,
                     live,
-                    isinstance(command, (MoveCommand, RotateCommand)),
+                    isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
                 )
+            if isinstance(command, AlignCommand):
+                if (
+                    identities != (target,)
+                    or response.get("changed_bodies") != [target]
+                    or response.get("created_bodies") != []
+                    or response.get("removed_bodies") != []
+                ):
+                    raise self._invalid("Alignment must preserve both live bodies.")
+                feature = response.get("feature")
+                if type(feature) is not int or feature < 0:
+                    raise self._invalid("Missing native alignment feature identity.")
+                features.append(feature)
             if isinstance(command, HoleCommand):
                 if identities != (target,) or response.get("changed_bodies") != [
                     target

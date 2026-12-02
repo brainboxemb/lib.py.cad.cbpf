@@ -283,7 +283,7 @@ class Shape:
         register(result, self)
         return result
 
-    def on(self, target: Reference, *, x: float = 0, y: float = 0) -> Shape:
+    def on(self, target: Reference, *, x: Scalar = 0, y: Scalar = 0) -> Shape:
         """Place the local bottom on a target datum with local XY offsets.
 
         Args:
@@ -298,7 +298,12 @@ class Shape:
         if isinstance(target, Reference):
             require_owned(target.owner)
         result = Shape(
-            ShapeIR(AttachmentIR(target, self.bottom, (x, y)), name=self.name)
+            ShapeIR(
+                AttachmentIR(
+                    target, self.bottom, (dimension_value(x), dimension_value(y))
+                ),
+                name=self.name,
+            )
         )
         register(result, self)
         return result
