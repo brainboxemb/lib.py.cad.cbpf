@@ -1,0 +1,18 @@
+# Change 0065 — Basic modeling priority and risk-based qualification
+
+Status: maintainer approved roadmap and risk-based model collection direction 2026-12-02. Individual new API signatures remain subject to review. Implementation and qualification pending.
+
+## Approved next work
+
+- S41 #196: named vertex/segment collections on Polygon2D, Path2D and Shape. Read-only mapping with ordered immutable .names, lookup by name, keys/values/items, membership and len. Typed semantic references, no native IDs or live backend needed. Preserve existing contour name methods. Edges.from_vertices/from_profile accept names/wildcards and typed references with ownership validation. Retain authored provenance through qualified chains; unavailable or ambiguous native edges fail closed.
+- S42 #173: start/center/end, actual positions and original identity, mixed sketch pattern construction identity and chained sketch mirrors. Feature mirror and multi-feature patterns deferred unless a concrete consumer proves need.
+- Prioritize Hole family #197 and basic 2D/3D shapes #198; preserve full Slot Family #177 and M8 rail #175, then open paths/arcs, sketch modifiers, text, Shell/tubes and advanced solid features. See plan for reservations. Production Hole regression #1029 is mandatory. New signatures and unqualified native options are not automatically approved.
+- HUB75 #180: saved Medium reference proves four guide profiles are reflections across X/Z; bushing pair is a half-turn, mounting cuts and locating joins are native revolves; seam is native loft. Prefer these operations over speculative feature grouping. Compare independent geometry and native edits across dimensions later.
+
+## Risk-based model collection and timing
+
+S40 permanent run 46876163863 measured 3m16s wall time, qualify composite 2m56s (Actions timestamps). Existing active-step default already avoids rebuilding historical snapshots. Preserve complete active-step qualification at merge initially; focused work can explicitly select model collections rather than every CAD example. Add a validated configuration and deterministic selection report with selected/omitted tests, risk justification, source revision, runtime pin, duration and gate scope. Proposed collections: core smoke; primitives/transforms; sketch/profile; patterns/mirrors; edges/modifiers; holes; consumer models; expensive models. Selection must be based on impacted contracts and dependencies, not failures or convenience. Shared IR/compiler/backend/transport/runtime changes, uncertain dependency coverage, or changed selection tooling require broad/full regression. No disabling tests, tolerance changes or relabeling skipped evidence. Keep full suite discoverable and explicitly runnable; record per-test duration from JUnit, slowest cases, total and selected build times. Consider a focused iteration threshold of 5 minutes as a working target (not a hard timeout). A reduced focused run is exploratory and not a full acceptance claim. If later risk-based merge qualification is desired, require reviewed coverage policy and independent complete regression before release/publication. Preserve prior published artifacts with original provenance. Do not start a parallel runner lane solely for speed.
+
+## Acceptance
+
+Validate selection config including unknown/empty collections, dependency escalation, no false green, evidence and timing. Compare focused/full measured times and test counts. Use existing active-step and focused mechanisms, not a second runner. Record implementation as a separate CI change before altering gates. No production Forge or historical snapshot edits.

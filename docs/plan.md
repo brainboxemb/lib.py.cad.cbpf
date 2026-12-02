@@ -44,19 +44,26 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S41 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
-| S42 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
-| S43 | Dimensioned constants | #176: native literal feasibility first; PITCH_MM remains non-editable, suffix units and cancellation retained, no extra native user parameter |
-| S44 | Native straight Slot family | #177: center-to-center, overall, center-point; native slots, sketch/profile operations, parameter edits and patterns |
-| S45 | Native curved Slot family | #177: arc-three-point and arc-center (end or sweep); native constraints, exact arcs, full Slot Family verification |
-| S46 | Flat parametric M8 mounting rail | #175: 27 x length x 1.25, 3 hole families, editable length changes 250/350/150/1000 mm, exact slots and native patterns; publish permanent example |
-| S47 | Shell | Consumer-driven enclosure, native wall thickness and open faces; public contract review |
-| S48 | Revolve | Native profile/axis contract; review |
-| S49 | Loft | Native sections and solid result; review |
-| S50 | Sweep | Native profile/path and orientation; review |
-| S51 | HUB75 Center Coupler | #180: permanent consumer model; native patterns/mirrors, geometry parity, parameter edits and measured simplification |
-| S52 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
-| S53 | Component parameters | Previously S39; publication and scoped child-local naming; review |
+| S41 | Named profile and vertex edge selection | #196; approved read-only named reference collections; provenance, Wall Hook/Corner Bracket |
+| S42 | Patterns and mirrors | #173; start/center/end, mixed patterns, chained sketch mirrors; defer feature mirror/groups |
+| S43 | Native Hole family | #197; simple, counterbore, countersink, threaded; current-face regression and native depth |
+| S44 | Basic 2D shapes | #198; rounded rectangle, ellipse, regular polygon; review signatures |
+| S45 | Basic 3D shapes | #198; cone/frustum, torus; preserve DEV placement semantics |
+| S46 | Dimensioned constants | #176; non-editable unit-bearing literals, native dependency proof |
+| S47 | Native straight Slot family | #177; all three constructors |
+| S48 | Native curved Slot family | #177; both constructors and full Slot Family verification |
+| S49 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
+| S50 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S51 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S52 | Text2D | #198; native text, engraving and raised labels; review |
+| S53 | Shell | Native wall thickness and open faces |
+| S54 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S55 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S56 | Loft | Native sections, exact tapered seam guide |
+| S57 | Sweep | Native profile/path and orientation |
+| S58 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S59 | Parametric anchors | Symbolic relative placement and bounding references |
+| S60 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -82,6 +89,10 @@ run 46866581920 (33/33 native host cases, 14 controller tests).
 Maintainer handoff 2026-12-02: finish the Forge-side integration now;
 perform final accepted-pin testing in the plugin project before S40.
 Permanent dev publication run 46869500248 started after merge.
+
+### Basic modeling priority and risk-based build scope
+
+Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
 ### Edge modifiers: current qualification and remaining work
 
@@ -175,7 +186,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S51 for the full
+pattern/mirror contracts are identified early; reserve S58 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
@@ -196,7 +207,7 @@ separate future requirement. Do not edit the production consumer.
 ### Deferred scope
 
 Later, revisit native grouped feature patterns, shape instance suppression,
-sheet metal, holes and other production modeling gaps through concrete
+sheet metal and other production modeling gaps through concrete
 consumer models. Do not imply full production API parity from the above
 roadmap. Shell, Revolve, Loft, Sweep and deeper parameter work retain
 separate design and qualification reviews.
