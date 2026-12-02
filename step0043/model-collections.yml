@@ -44,8 +44,11 @@ collections:
     - test_session_notifications_native.py
   holes:
     - test_hole_native.py
+  threads-heavy:
+    - test_modeled_thread_native.py
 dependencies:
-  src/forge/backend/solidcraft/commands/hole.py: [holes]
+  tests/backend/test_modeled_thread_native.py: [threads-heavy]
+  src/forge/backend/solidcraft/commands/hole.py: [holes, threads-heavy]
   tests/backend/test_hole_native.py: [holes]
   src/forge/backend/solidcraft/pattern_alignment.py: [patterns]
   src/forge/backend/solidcraft/translators/sketch_pattern.py: [patterns]

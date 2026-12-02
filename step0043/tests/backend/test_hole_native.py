@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Box, Depth, Hole, Parameter, Vector
+from forge import Box, Depth, Faces, Hole, Parameter, Vector, feature
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -109,3 +109,50 @@ def test_face_hole_follows_upstream_height():
         assert changed["errors"] == []
         (after,) = forge.measure()
         assert after.volume_mm3 == pytest.approx(33600 - math.pi * 9 * 4)
+
+
+@pytest.mark.parametrize("placement", ["absolute", "face"])
+def test_named_hole_pattern(placement):
+    output, command = _runtime("native_hole_pattern_" + placement)
+    plate = Box(80, 40, 10, name="Plate")
+    operation = (
+        Hole(d=6, direction=Vector(0, 0, -1)).at(-20, 0, 5)
+        if placement == "absolute"
+        else Hole(d=6).on(plate.top, x=-20)
+    )
+    with feature("mounting_hole") as mounting_hole:
+        drilled = plate - operation
+    model = drilled.linear_pattern(feature=mounting_hole, count=3, spacing=20)
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((model.to_ir(),)))
+        (body,) = forge.measure()
+        assert body.name == "Plate"
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(32000 - 3 * math.pi * 9 * 10)
+        faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(3)
+        }
+        assert centers == {(-20, 0), (0, 0), (20, 0)}
+        forge.save(output / "model.sc")
+
+
+def test_rotated_face_hole_and_independent_target():
+    output, command = _runtime("native_hole_rotated")
+    plate = Box(60, 40, 10, name="Plate").rotate(y=90)
+    neighbor = Box(10, 40, 60, name="Neighbor").move(x=20)
+    model = plate - Hole(d=6).on(plate.face(Faces.RIGHT))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((neighbor.to_ir(), model.to_ir())))
+        bodies = {body.name: body for body in forge.measure()}
+        assert bodies["Plate"].volume_mm3 == pytest.approx(24000 - math.pi * 9 * 10)
+        assert bodies["Neighbor"].volume_mm3 == pytest.approx(24000)
+        assert all(body.closed for body in bodies.values())
