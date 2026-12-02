@@ -45,17 +45,20 @@ completed qualification history.
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
 | S51 | Flat parametric M8 mounting rail | #175; [change 0074](changes/0074-mounting-rail.md); exact native patterns/slots; length edits 150/250/350/1000 mm |
-| S52 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S53 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S54 | Text2D | #198; native text, engraving and raised labels; review |
-| S55 | Shell | Native wall thickness and open faces |
-| S56 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S57 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S58 | Loft | Native sections, exact tapered seam guide |
-| S59 | Sweep | Native profile/path and orientation |
-| S60 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S61 | Remaining associative references | #210; relative attachment, frame and topology gaps not resolved by S45; reprioritize on consumer evidence |
-| S62 | Component parameters | Publication and scoped child-local naming |
+| S52 | Consumer Hole and face-reference parity | #228/#229; [change 0075](changes/0075-hole-reference-parity.md), PR #231; exact Plate, native +, d/r, deferred resolution |
+| S53 | Attachment, alignment and placement | #210; preserve semantic relations and symbolic values; native resolution; bounded design review |
+| S54 | Feature history, identity and residual layer boundaries | #210/#44/#122; separate semantic identity from backend feasibility, review |
+| S55 | Composition qualification | Audit matrix, independent consumer and production regressions; risk-based mandatory gate |
+| S56 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S57 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S58 | Text2D | #198; native text, engraving and raised labels; review |
+| S59 | Shell | Native wall thickness and open faces |
+| S60 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S61 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S62 | Loft | Native sections, exact tapered seam guide |
+| S63 | Sweep | Native profile/path and orientation |
+| S64 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S65 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -84,7 +87,20 @@ Permanent dev publication run 46869500248 started after merge.
 
 ### Priority consumer parity correction (#205)
 
-Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S50 are accepted on dev. S50 #222 merged at b7524f72399ae7d02f68bcdf35bc7f2909fa038d following full qualification 46965380798 (1237 tests). S51 #225 initial 286 native tests passed, including the complete rail edit sequence; final qualification remains pending. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f (permanent dev run 46957916409 passed); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 passed). S49 supersedes automatic named-derived declarations only from S49 onward.
+Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S50 are accepted on dev. S50 #222 merged at b7524f72399ae7d02f68bcdf35bc7f2909fa038d following full qualification 46965380798 (1237 tests). S51 #225 initial 286 native tests passed, including the complete rail edit sequence; exact-head read-only run 46967052514 passed; integration to dev still pending at audit checkpoint. S52 #231 is stacked and must not merge before accepted S51. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f (permanent dev run 46957916409 passed); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 passed). S49 supersedes automatic named-derived declarations only from S49 onward.
+
+### Architecture and composition repair (#210, #228, #229)
+
+Maintainer requested implementation after the 2026-12-02 audit. See
+[audit](audits/composition-architecture-s51.md) and
+[production parity](audits/production-forge-parity-s51.md), including production
+v0.30.1 fix #1029/#1032. Correct misallocated geometry responsibilities before
+unrelated feature expansion. S52 is the approved first slice; do not infer
+general composite placement support from Plate alone. Preserve native through-all,
+actual face resolution and symbolic references. Port production sample plate,
+Hole family and relevant independent consumer regressions as contracts become
+available. S53–S55 are review reservations; record detailed scope before
+implementation. Production and consumer repositories are read-only from this task.
 
 ### Basic modeling priority and risk-based build scope
 
@@ -182,7 +198,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S60 for the full
+pattern/mirror contracts are identified early; reserve S64 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
