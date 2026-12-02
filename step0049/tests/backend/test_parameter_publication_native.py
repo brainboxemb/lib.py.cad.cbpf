@@ -1,5 +1,8 @@
 """Prove a single published input drives the full native CSG model."""
 
+import json
+from dataclasses import asdict
+
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
@@ -28,11 +31,13 @@ def test_csg_cube_single_parameter_save_reopen():
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
-        forge.execute(model)
+        result = forge.execute(model)
+        assert not result.simulated
         assert set(_table(backend)) == {"size_mm"}
         (before,) = forge.measure()
         assert before.closed and before.volume_mm3 > 0
         forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
     fresh = Forge()
     reopened = SolidCraftBackend(command, workspace=output)
     fresh.configure_backend(reopened)
@@ -51,3 +56,22 @@ def test_csg_cube_single_parameter_save_reopen():
         assert after.volume_mm3 == pytest.approx(before.volume_mm3 * scale**3)
         assert after.minimum == pytest.approx(tuple(v * scale for v in before.minimum))
         assert after.maximum == pytest.approx(tuple(v * scale for v in before.maximum))
+        fresh.save(output / "edited.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(before)],
+                "after_edit": [asdict(after)],
+                "published_parameters": ["size_mm"],
+            },
+            indent=2,
+        )
+    )
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))

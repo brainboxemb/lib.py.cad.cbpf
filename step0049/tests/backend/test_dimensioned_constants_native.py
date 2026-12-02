@@ -62,6 +62,41 @@ def test_dimensioned_constants_native_pattern():
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 
 
+def test_unnamed_derived_pattern_count():
+    output, command = _runtime("unnamed_derived_pattern_count")
+    forge = Forge()
+    model = forge.load_model(
+        "from forge import Axis, Box, cadmath\n"
+        "PITCH_MM = 100\n"
+        "length_mm = 250\n"
+        "count = cadmath.floor(length_mm / PITCH_MM)\n"
+        "model = Box(10, 6, 4).linear_pattern("
+        "count=count, spacing=PITCH_MM, direction=Axis.X)\n"
+    )
+    assert [p.name for p in model.parameters] == ["length_mm"]
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(model)
+        assert set(_table(backend)) == {"length_mm"}
+        _verify(forge.measure(), 2)
+        forge.save(output / "model.sc")
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        for length, count in ((350, 3), (1000, 10)):
+            changed = _query(
+                reopened,
+                "parameters.change",
+                {"name": "length_mm", "expression": length},
+            )
+            assert changed["errors"] == []
+            assert set(_table(reopened)) == {"length_mm"}
+            _verify(fresh.measure(), count)
+
+
 def test_fixed_noncanonical_dimension_and_derived_count():
     output, command = _runtime("dimensioned_constant_cm")
     forge = Forge()

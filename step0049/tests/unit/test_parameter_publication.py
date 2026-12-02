@@ -1,5 +1,8 @@
 """Automatic declarations are inputs, not aliases for expressions."""
 
+import re
+from pathlib import Path
+
 from forge.forge import Forge
 
 
@@ -38,3 +41,17 @@ def test_dimensioned_constant_alias_is_not_an_input():
     )
     assert model.parameters == ()
     assert model.objects[0].geometry.length.evaluate() == 100
+
+
+def test_authoring_guide_examples_are_executable():
+    path = Path(__file__).resolve().parents[2] / "model-authoring.md"
+    examples = re.findall(r"```python\n(.*?)```", path.read_text(), re.DOTALL)
+    expected = [
+        {"size_mm"},
+        {"width_mm", "thickness_mm"},
+        {"width_mm", "thickness_mm"},
+    ]
+    assert len(examples) == len(expected)
+    for source, names in zip(examples, expected, strict=True):
+        model = Forge().load_model(source)
+        assert {p.name for p in model.parameters} == names

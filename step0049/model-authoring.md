@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Version:** target S49 (change 0072, approved design; implementation and qualification pending). S29–S48 automatically name public derived assignments; do not assume S49 behavior on older snapshots. Select the actual qualified snapshot before generating code.
+**Version:** S49 (change 0072). Use this contract only with matching qualified S49 or later evidence. S29–S48 automatically name public derived assignments; do not assume S49 behavior on older snapshots. Select the actual qualified snapshot before generating code.
 
 ## Structure of a Forge model file
 
@@ -26,9 +26,9 @@ hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
 model = body - (hole_x + hole_y + hole_z)
 ```
 
-Only size_mm should be published in S49. The radius expressions are associative, not separately named inputs.
+Only size_mm is intended to be published in S49. The radius expressions are associative, not separately named inputs.
 
-## Parameter and Python rules (S49 target)
+## Parameter and Python rules (S49)
 
 | Form | Meaning |
 | --- | --- |

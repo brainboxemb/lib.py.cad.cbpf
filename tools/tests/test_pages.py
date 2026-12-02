@@ -400,3 +400,18 @@ def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
     index = (api / "_index.md").read_text()
     assert "[Shape](shape/)" in index
     assert "[Shape2D](shape2d/)" in index
+
+
+def test_model_authoring_uses_qualified_snapshot(tmp_path: Path, monkeypatch) -> None:
+    reader = GitSource(tmp_path)
+    source = "a" * 40
+    path = "step0049/model-authoring.md"
+    monkeypatch.setattr(reader, "files", lambda ref: [path] if ref == source else [])
+    monkeypatch.setattr(reader, "read", lambda ref, path: "Qualified authoring rules")
+    generator = SiteGenerator(reader, "owner/repo")
+    assert not generator._authoring_page(tmp_path, "step0048", source)
+    assert not generator._authoring_page(tmp_path, "step0049", "b" * 40)
+    assert not generator._authoring_page(tmp_path, "step0049", None)
+    assert generator._authoring_page(tmp_path, "step0049", source)
+    page = (tmp_path / "model-authoring/index.md").read_text(encoding="utf-8")
+    assert "Qualified authoring rules" in page
