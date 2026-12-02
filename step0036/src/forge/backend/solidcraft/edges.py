@@ -6,7 +6,6 @@ from typing import Any
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Edges, Faces
 
-
 _TOL = 1e-7
 _NORMALS = {
     Faces.TOP: (0, 0, 1),
@@ -29,7 +28,8 @@ def select_edges(
     if selection.kind in ("faces", "pair"):
         for face in selection.faces:
             matches = [
-                record for record in faces
+                record
+                for record in faces
                 if _matches_normal(record.get("plane_normal"), _NORMALS[face])
             ]
             if len(matches) != 1 or matches[0].get("exact") is not True:
@@ -65,7 +65,9 @@ def select_edges(
         elif selection.kind == "horizontal":
             match = _horizontal(edge, [by_name[n] for n in adjacent])
         else:
-            direction = (0.0, 0.0, 1.0) if selection.kind == "vertical" else selection.direction
+            direction = (
+                (0.0, 0.0, 1.0) if selection.kind == "vertical" else selection.direction
+            )
             assert direction is not None
             delta = _straight_direction(edge)
             match = delta is not None and math.isclose(
@@ -104,7 +106,8 @@ def _straight_direction(edge: dict[str, Any]) -> tuple[float, float, float] | No
     chord = math.hypot(x, y, z)
     length = edge.get("length")
     if (
-        chord <= _TOL or not isinstance(length, (int, float))
+        chord <= _TOL
+        or not isinstance(length, (int, float))
         or not math.isclose(length, chord, rel_tol=_TOL, abs_tol=_TOL)
     ):
         return None
@@ -116,7 +119,9 @@ def _horizontal(edge: dict[str, Any], faces: list[dict[str, Any]]) -> bool:
     # when it is an arc or circle and the reported length is approximate.
     if any(
         f.get("exact") is True
-        and any(_matches_normal(f.get("plane_normal"), n) for n in ((0, 0, 1), (0, 0, -1)))
+        and any(
+            _matches_normal(f.get("plane_normal"), n) for n in ((0, 0, 1), (0, 0, -1))
+        )
         for f in faces
     ):
         return True
@@ -124,11 +129,17 @@ def _horizontal(edge: dict[str, Any], faces: list[dict[str, Any]]) -> bool:
     if delta is not None:
         return abs(delta[2]) < _TOL
     start, end = edge.get("start"), edge.get("end")
-    if isinstance(start, list) and isinstance(end, list) and len(start) == len(end) == 3:
+    if (
+        isinstance(start, list)
+        and isinstance(end, list)
+        and len(start) == len(end) == 3
+    ):
         if abs(start[2] - end[2]) > _TOL:
             return False
     # Endpoints alone cannot establish planarity of an arbitrary curve.
-    raise _invalid("Cannot prove horizontal membership for an unclassified curved edge.")
+    raise _invalid(
+        "Cannot prove horizontal membership for an unclassified curved edge."
+    )
 
 
 def _invalid(message: str) -> ForgeError:

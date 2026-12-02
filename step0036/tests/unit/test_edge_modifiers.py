@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Anchor, Axis, Box, Edges, Faces, ForgeError, FRONT, LEFT, Vector
+from forge import FRONT, LEFT, Anchor, Axis, Box, Edges, Faces, ForgeError, Vector
 from forge.backend.solidcraft.edges import select_edges
 
 
@@ -33,8 +33,20 @@ def test_select_edges_excludes_seams_and_includes_hole_rim():
         {"name": "hole", "exact": True, "plane_normal": None},
     ]
     edges = [
-        {"index": 5, "name": "x|y", "start": [1, 1, 0], "end": [1, 1, 10], "length": 10},
-        {"index": 6, "name": "hole", "start": [0, 0, 0], "end": [0, 0, 10], "length": 10},
+        {
+            "index": 5,
+            "name": "x|y",
+            "start": [1, 1, 0],
+            "end": [1, 1, 10],
+            "length": 10,
+        },
+        {
+            "index": 6,
+            "name": "hole",
+            "start": [0, 0, 0],
+            "end": [0, 0, 10],
+            "length": 10,
+        },
         {"index": 7, "name": "top|hole"},
         {"index": 8, "name": "top|x"},
     ]
@@ -63,15 +75,41 @@ def test_group_selection_with_curved_adjacency():
         {"name": "hole", "exact": True, "plane_normal": None},
     ]
     edges = [
-        {"index": 1, "name": "x|hole", "start": [1, 1, 0], "end": [1, 1, 10], "length": 10},
-        {"index": 2, "name": "hole", "start": [0, 0, 0], "end": [0, 0, 10], "length": 10},
+        {
+            "index": 1,
+            "name": "x|hole",
+            "start": [1, 1, 0],
+            "end": [1, 1, 10],
+            "length": 10,
+        },
+        {
+            "index": 2,
+            "name": "hole",
+            "start": [0, 0, 0],
+            "end": [0, 0, 10],
+            "length": 10,
+        },
         {"index": 3, "name": "top|hole"},
-        {"index": 4, "name": "top|y", "start": [0, 1, 10], "end": [5, 1, 10], "length": 5},
-        {"index": 5, "name": "x|y", "start": [1, 1, 0], "end": [1, 1, 10], "length": 10},
+        {
+            "index": 4,
+            "name": "top|y",
+            "start": [0, 1, 10],
+            "end": [5, 1, 10],
+            "length": 5,
+        },
+        {
+            "index": 5,
+            "name": "x|y",
+            "start": [1, 1, 0],
+            "end": [1, 1, 10],
+            "length": 10,
+        },
     ]
     assert select_edges(Edges.VERTICAL, edges, faces) == (1, 5)
     assert select_edges(Edges.parallel(Axis.Z), edges, faces) == (1, 5)
     assert select_edges(Edges.parallel(Axis.X), edges, faces) == (4,)
     assert select_edges(Edges.HORIZONTAL, edges, faces) == (3, 4)
     assert select_edges(Edges.ALL, edges, faces) == (1, 3, 4, 5)
-    assert select_edges(Edges.from_anchor(Anchor.RIGHT + Anchor.BACK), edges, faces) == (5,)
+    assert select_edges(
+        Edges.from_anchor(Anchor.RIGHT + Anchor.BACK), edges, faces
+    ) == (5,)

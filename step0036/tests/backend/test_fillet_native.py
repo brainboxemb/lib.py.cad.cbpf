@@ -42,7 +42,9 @@ def test_fillet(kind, initial, edited):
     fresh.configure_backend(reopened)
     with fresh:
         _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        changed = _query(reopened, "parameters.change", {"name": "radius_mm", "expression": 3})
+        changed = _query(
+            reopened, "parameters.change", {"name": "radius_mm", "expression": 3}
+        )
         assert changed["errors"] == []
         after = fresh.measure()
         assert len(after) == 1 and after[0].closed
@@ -54,10 +56,15 @@ def test_fillet(kind, initial, edited):
         json.dumps({**asdict(result), "status": "passed"}, indent=2)
     )
     (output / "verification.json").write_text(
-        json.dumps({
-            "result": "passed", "execution_id": result.execution_id,
-            "bodies": [asdict(b) for b in before], "edited": [asdict(b) for b in after],
-        }, indent=2)
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(b) for b in before],
+                "edited": [asdict(b) for b in after],
+            },
+            indent=2,
+        )
     )
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))

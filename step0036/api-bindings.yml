@@ -27,6 +27,13 @@ constructors:
   - forge.Cylinder
   - forge.Sphere
 auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction, forge.Faces, forge.Edges]
+value_aliases:
+  forge.TOP: forge.Anchor.TOP
+  forge.BOTTOM: forge.Anchor.BOTTOM
+  forge.LEFT: forge.Anchor.LEFT
+  forge.RIGHT: forge.Anchor.RIGHT
+  forge.FRONT: forge.Anchor.FRONT
+  forge.BACK: forge.Anchor.BACK
 properties: [forge.frontend.primitives3d.shape.Shape.name]
 operations:
   primitives3d.box:

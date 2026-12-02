@@ -8,7 +8,11 @@ from typing import Literal
 
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
-from forge.ir.dimensions import dimension_dict, literal_dimension, positive_scalar_dimension
+from forge.ir.dimensions import (
+    dimension_dict,
+    literal_dimension,
+    positive_scalar_dimension,
+)
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.sketch import ContourIR, SketchIR
@@ -235,7 +239,8 @@ class ShapeIR:
             ox, oy, oz = geometry.left.origin_position()
             return (x + ox, y + oy, z + oz)
         if isinstance(
-            geometry, (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR, EdgeModifierIR)
+            geometry,
+            (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR, EdgeModifierIR),
         ):
             return add(geometry.source.origin_position(), self.position)
         if isinstance(geometry, BodyMirrorIR):
@@ -926,6 +931,35 @@ class AlignmentIR:
         }
 
 
+@dataclass(frozen=True)
+class EdgeModifierIR:
+    """One native exact edge-rounding operation and its authored selection."""
+
+    source: ShapeIR
+    size: ScalarValue
+    edges: Edges
+
+    def __post_init__(self) -> None:
+        """Validate the source, positive radius and selection."""
+        if not isinstance(self.source, ShapeIR) or not isinstance(self.edges, Edges):
+            raise ForgeError(
+                "INVALID_EDGE_MODIFIER",
+                "Expected a shape and edge selector.",
+                "model_definition",
+            )
+        object.__setattr__(self, "size", positive_scalar_dimension(self.size, "radius"))
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain selection intent rather than transient native edge indices."""
+        return {
+            "type": "edge_modifier",
+            "kind": "fillet",
+            "source": self.source.to_dict(),
+            "size": dimension_dict(self.size),
+            "edges": self.edges.to_dict(),
+        }
+
+
 def body_label(name: str | None) -> str | None:
     """Normalize an authored body label, independently of native identity."""
     if name is None:
@@ -1014,30 +1048,3 @@ def _scalar_rotation_angles(
             "Rotation angles must be finite numeric degrees (not bool).",
             "model_definition",
         ) from error
-
-
-@dataclass(frozen=True)
-class EdgeModifierIR:
-    """One native exact edge-rounding operation and its authored selection."""
-
-    source: ShapeIR
-    size: ScalarValue
-    edges: Edges
-
-    def __post_init__(self) -> None:
-        """Validate the source, positive radius and selection."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(self.edges, Edges):
-            raise ForgeError(
-                "INVALID_EDGE_MODIFIER", "Expected a shape and edge selector.", "model_definition"
-            )
-        object.__setattr__(self, "size", positive_scalar_dimension(self.size, "radius"))
-
-    def to_dict(self) -> dict[str, object]:
-        """Retain selection intent rather than transient native edge indices."""
-        return {
-            "type": "edge_modifier",
-            "kind": "fillet",
-            "source": self.source.to_dict(),
-            "size": dimension_dict(self.size),
-            "edges": self.edges.to_dict(),
-        }

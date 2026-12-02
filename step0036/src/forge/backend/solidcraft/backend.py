@@ -500,12 +500,21 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Expected one native path contour.")
                 sketches.append(path_id)
                 command = command.bind_path(path_id, boundaries[0])
-            if isinstance(command, EdgeModifierCommand) and command.selection.kind != "points":
+            if (
+                isinstance(command, EdgeModifierCommand)
+                and command.selection.kind != "points"
+            ):
                 edges = self._payload(
-                    session.call("execute", {"command": "model.edges", "params": {"body": target}})
+                    session.call(
+                        "execute",
+                        {"command": "model.edges", "params": {"body": target}},
+                    )
                 )
                 faces = self._payload(
-                    session.call("execute", {"command": "model.faces", "params": {"body": target}})
+                    session.call(
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
+                    )
                 )
                 command = command.bind_edges(
                     select_edges(command.selection, edges["edges"], faces["faces"])
@@ -560,11 +569,17 @@ class SolidCraftBackend(Backend):
                     isinstance(command, (MoveCommand, RotateCommand)),
                 )
             if isinstance(command, EdgeModifierCommand):
-                if identities != (target,) or response.get("changed_bodies") != [target]:
-                    raise self._invalid("Edge modifier must retain exactly one target body.")
+                if identities != (target,) or response.get("changed_bodies") != [
+                    target
+                ]:
+                    raise self._invalid(
+                        "Edge modifier must retain exactly one target body."
+                    )
                 identity = response.get("feature")
                 if type(identity) is not int or identity < 0:
-                    raise self._invalid("Missing native edge modifier feature identity.")
+                    raise self._invalid(
+                        "Missing native edge modifier feature identity."
+                    )
                 features.append(identity)
             if isinstance(command, PatternCommand):
                 if (

@@ -32,12 +32,31 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
-TOP, BOTTOM = Anchor.TOP, Anchor.BOTTOM
-LEFT, RIGHT = Anchor.LEFT, Anchor.RIGHT
-FRONT, BACK = Anchor.FRONT, Anchor.BACK
+TOP: Anchor = Anchor.TOP
+"""Alias for Anchor.TOP."""
+
+BOTTOM: Anchor = Anchor.BOTTOM
+"""Alias for Anchor.BOTTOM."""
+
+LEFT: Anchor = Anchor.LEFT
+"""Alias for Anchor.LEFT."""
+
+RIGHT: Anchor = Anchor.RIGHT
+"""Alias for Anchor.RIGHT."""
+
+FRONT: Anchor = Anchor.FRONT
+"""Alias for Anchor.FRONT."""
+
+BACK: Anchor = Anchor.BACK
+"""Alias for Anchor.BACK."""
 
 __all__ = [
-    "TOP", "BOTTOM", "LEFT", "RIGHT", "FRONT", "BACK",
+    "TOP",
+    "BOTTOM",
+    "LEFT",
+    "RIGHT",
+    "FRONT",
+    "BACK",
     "ArcBy",
     "ArcTo",
     "Close",

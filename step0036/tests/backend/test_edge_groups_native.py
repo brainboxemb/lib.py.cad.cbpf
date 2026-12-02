@@ -13,13 +13,17 @@ from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.forge import Forge
 from forge.ir.model import ModelIR
 
-
 _CARDINALS = (
-    Anchor.LEFT, Anchor.RIGHT, Anchor.FRONT,
-    Anchor.BACK, Anchor.TOP, Anchor.BOTTOM,
+    Anchor.LEFT,
+    Anchor.RIGHT,
+    Anchor.FRONT,
+    Anchor.BACK,
+    Anchor.TOP,
+    Anchor.BOTTOM,
 )
 _PAIRS = [
-    a + b for a, b in combinations(_CARDINALS, 2)
+    a + b
+    for a, b in combinations(_CARDINALS, 2)
     if sum(x * y for x, y in zip(a.vector, b.vector)) == 0
 ]
 
@@ -81,7 +85,9 @@ def test_public_edge_groups(case, selector, expected):
         assert body.closed and 0 < body.volume_mm3 < volume
         _assert_picks(backend, expected)
         if case in ("vertical", "parallel_x", "rotated", "diagonal"):
-            length = {"vertical": 15, "parallel_x": 80, "rotated": 50, "diagonal": 80}[case]
+            length = {"vertical": 15, "parallel_x": 80, "rotated": 50, "diagonal": 80}[
+                case
+            ]
             assert body.volume_mm3 == pytest.approx(
                 volume - 4 * length * (1 - math.pi / 4)
             )
@@ -107,9 +113,14 @@ def test_edge_binding_survives_upstream_dimension_edit():
     with fresh:
         _query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for height_mm in (25, 10):
-            changed = _query(reopened, "parameters.change", {
-                "name": "height_mm", "expression": height_mm,
-            })
+            changed = _query(
+                reopened,
+                "parameters.change",
+                {
+                    "name": "height_mm",
+                    "expression": height_mm,
+                },
+            )
             assert changed["errors"] == []
             (body,) = fresh.measure()
             assert body.closed
@@ -122,6 +133,8 @@ def test_edge_binding_survives_upstream_dimension_edit():
 
 
 def _assert_picks(backend, count):
-    (modifier,) = [c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)]
+    (modifier,) = [
+        c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
+    ]
     assert len(modifier.references) == count
     assert len(set(modifier.references)) == count

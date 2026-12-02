@@ -7,16 +7,26 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 def test_layer_dependencies() -> None:
     allowed = {
         "shared/geometry/edges.py": {
-            "__future__", "math", "dataclasses", "typing",
-            "forge.shared.diagnostics", "forge.shared.geometry.faces",
-            "forge.shared.geometry.anchor", "forge.shared.geometry.axis",
+            "__future__",
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.faces",
+            "forge.shared.geometry.anchor",
+            "forge.shared.geometry.axis",
             "forge.shared.geometry.vector",
         },
         "backend/solidcraft/edges.py": {
-            "math", "typing", "forge.shared.diagnostics", "forge.shared.geometry",
+            "math",
+            "typing",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
         },
         "backend/solidcraft/commands/edge_modifier.py": {
-            "dataclasses", "forge.backend.solidcraft.commands.command", "forge.shared.geometry",
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+            "forge.shared.geometry",
         },
         "frontend/feature.py": {
             "__future__",
