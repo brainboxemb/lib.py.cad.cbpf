@@ -11,7 +11,7 @@ from forge.ir.cylinder import CylinderIR
 from forge.ir.dimensions import dimension_dict, literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
-from forge.ir.sketch import SketchIR
+from forge.ir.sketch import ContourIR, SketchIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
@@ -539,7 +539,7 @@ class BodyPatternIR:
     """Repeat one body or one explicitly named operation in its history."""
 
     source: ShapeIR
-    kind: Literal["linear", "rectangular", "circular"]
+    kind: Literal["linear", "rectangular", "circular", "path"]
     counts: tuple[ScalarValue, ...]
     spacing: tuple[ScalarValue, ...]
     direction: XYZ
@@ -548,12 +548,13 @@ class BodyPatternIR:
     alignment: tuple[str, ...] = ("right",)
     reversed: tuple[bool, ...] = (False,)
     feature: str | None = None
+    path: SketchIR | None = None
 
     def __post_init__(self) -> None:
         """Validate original-inclusive quantities and one source history."""
         axes = 2 if self.kind == "rectangular" else 1
         if (
-            self.kind not in ("linear", "rectangular", "circular")
+            self.kind not in ("linear", "rectangular", "circular", "path")
             or len(self.counts) != axes
             or len(self.spacing) != (0 if self.kind == "circular" else axes)
             or len(self.alignment) != axes
@@ -587,6 +588,23 @@ class BodyPatternIR:
                 "Invalid count, pitch or angle.",
                 "model_definition",
             )
+        if self.kind == "path":
+            path = self.path
+            if (
+                not isinstance(path, SketchIR)
+                or not isinstance(path.plane, Plane)
+                or len(path.entities) != 1
+                or not isinstance(path.entities[0], ContourIR)
+                or path.patterns
+                or any(vertex.radius is not None for vertex in path.entities[0].vertices)
+            ):
+                raise ForgeError(
+                    "INVALID_SHAPE_PATTERN",
+                    "Path requires one unrounded closed contour on a principal sketch plane.",
+                    "model_definition",
+                )
+        elif self.path is not None:
+            raise ForgeError("INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition")
         if self.feature is not None:
             self.feature_source()
 
@@ -611,7 +629,7 @@ class BodyPatternIR:
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored pattern quantities, never native IDs."""
-        return {
+        result: dict[str, object] = {
             "type": "body_pattern",
             "source": self.source.to_dict(),
             "kind": self.kind,
@@ -624,6 +642,9 @@ class BodyPatternIR:
             "reversed": list(self.reversed),
             "feature": self.feature,
         }
+        if self.path is not None:
+            result["path"] = self.path.to_dict()
+        return result
 
 
 @dataclass(frozen=True)

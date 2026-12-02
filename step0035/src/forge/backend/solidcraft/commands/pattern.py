@@ -26,12 +26,22 @@ class PatternCommand(Command):
         """Bind the observed native feature name."""
         return replace(self, feature=name)
 
+    def bind_path(self, sketch: int, curves: tuple[str, ...]) -> "PatternCommand":
+        """Bind ordered observed curve identities from the authored path."""
+        if self.kind != "path" or not curves or len(set(curves)) != len(curves):
+            raise ValueError("Invalid native path source.")
+        return replace(
+            self, params={**self.params, "path_sketch": sketch, "path": list(curves)}
+        )
+
     def to_dict(self) -> dict[str, object]:
         """Serialize the native pattern operation."""
         if self.body is None or (
             self.feature_source is not None and self.feature is None
         ):
             raise ValueError("Missing observed pattern source.")
+        if self.kind == "path" and "path" not in self.params:
+            raise ValueError("Missing observed path curves.")
         source = (
             {"bodies": [self.body]}
             if self.feature is None

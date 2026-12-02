@@ -14,7 +14,7 @@ from forge.forge import Forge
 STEP = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "feature"])
+@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "feature", "path"])
 def test_shape_pattern(kind):
     name = f"shape_pattern_{kind}"
     output, command = _runtime(name)
@@ -28,6 +28,8 @@ def test_shape_pattern(kind):
         result = forge.execute(model)
         before = forge.measure()
         _verify(before, kind, 4)
+        if kind == "path":
+            assert _centers(before) == {(0, 0, 0), (30, 0, 0), (60, 0, 0), (90, 0, 0)}
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
     fresh = Forge()
@@ -35,12 +37,17 @@ def test_shape_pattern(kind):
     fresh.configure_backend(reopened)
     with fresh:
         _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        changed = _query(
-            reopened, "parameters.change", {"name": "count_count", "expression": 6}
+        change = (
+            {"name": "pitch_mm", "expression": 50}
+            if kind == "path"
+            else {"name": "count_count", "expression": 6}
         )
+        changed = _query(reopened, "parameters.change", change)
         assert changed["errors"] == []
         after = fresh.measure()
-        _verify(after, kind, 6)
+        _verify(after, kind, 4 if kind == "path" else 6)
+        if kind == "path":
+            assert _centers(after) == {(0, 0, 0), (50, 0, 0), (100, 0, 0), (120, 30, 0)}
         fresh.save(output / "edited.sc")
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
     (output / "execution.json").write_text(
@@ -71,15 +78,19 @@ def _verify(bodies, kind, count):
     else:
         assert len(bodies) == count * (2 if kind == "rectangular" else 1)
         assert all(body.volume_mm3 == pytest.approx(240) for body in bodies)
-        centers = {
-            tuple(round((lo + hi) / 2, 6) for lo, hi in zip(b.minimum, b.maximum))
-            for b in bodies
-        }
+        centers = _centers(bodies)
         if kind == "linear":
             assert centers == {(i * 30, 0, 0) for i in range(count)}
         elif kind == "rectangular":
             assert centers == {
                 (i * 30, j * 20, 0) for i in range(count) for j in range(2)
             }
-        else:
+        elif kind == "circular":
             assert all(math.hypot(x, y) == pytest.approx(30) for x, y, _ in centers)
+
+
+def _centers(bodies):
+    return {
+        tuple(round((lo + hi) / 2, 6) for lo, hi in zip(b.minimum, b.maximum))
+        for b in bodies
+    }

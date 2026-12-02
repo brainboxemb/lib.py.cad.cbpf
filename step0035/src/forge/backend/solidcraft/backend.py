@@ -490,6 +490,14 @@ class SolidCraftBackend(Backend):
                 and command.feature_source is not None
             ):
                 command = command.bind_feature(named[command.feature_source])
+            if step.pattern_path is not None:
+                if not isinstance(command, PatternCommand):
+                    raise self._invalid("Expected path pattern command.")
+                path_id, boundaries, _, _ = self._create_sketch(step.pattern_path)
+                if len(boundaries) != 1:
+                    raise self._invalid("Expected one native path contour.")
+                sketches.append(path_id)
+                command = command.bind_path(path_id, boundaries[0])
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
             if step.named_feature is not None:

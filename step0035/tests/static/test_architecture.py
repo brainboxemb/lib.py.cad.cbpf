@@ -353,6 +353,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.sketch",
             "forge.frontend.feature",
             "forge.frontend.parameters",
             "forge.frontend.rotation",

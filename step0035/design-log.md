@@ -387,3 +387,7 @@ linear/circular/rectangular body edits and save/reopen. Static tooling
 failed one public export registration check, two mypy errors and lint/
 format. Apply exact formatter diff, register Feature result type and
 correct narrowing. Final qualification pending. Path authoring remains open.
+
+Path candidate uses one completed principal-plane unrounded closed contour,
+ordered observed curves, native identical orientation and associative pitch.
+No open-path authoring change. Proof and review #171; not accepted yet.

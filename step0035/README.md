@@ -147,4 +147,4 @@ deleting selected identities can invalidate native history.
 
 ## S35 candidate
 
-Body patterns are terminal multi-body results; feature patterns reference one named cut. Path and suppression remain pending. See change 0058/0059.
+Body patterns are terminal multi-body results; feature patterns reference one named cut. Path uses an existing closed unrounded contour sketch; open path authoring and instance suppression remain deferred. See change 0058/0059.

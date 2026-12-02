@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import overload
+from typing import TYPE_CHECKING, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.frontend.feature import Feature, capture_feature
@@ -23,6 +23,10 @@ from forge.ir.shape import (
 )
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
+
+if TYPE_CHECKING:
+    from forge.frontend.sketch import Sketch
+
 
 __all__ = ["Shape"]
 
@@ -432,6 +436,40 @@ class Shape:
                 feature=None if feature is None else feature._reference(self._intent),
             )
         )
+
+    def path_pattern(
+        self,
+        *,
+        path: Sketch,
+        count: Scalar,
+        spacing: Scalar,
+        feature: Feature | None = None,
+    ) -> Shape:
+        """Repeat a body or named cut along one completed contour sketch.
+
+        The original is included. Spacing is measured along the path.
+        The initial contract retains identical orientation and uses a
+        principal-plane, unrounded, closed Polygon2D/Path2D contour.
+        """
+        from forge.frontend.sketch import Sketch
+
+        if not isinstance(path, Sketch):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN", "Expected a completed Sketch path.", "model_definition"
+            )
+        require_owned(self, path)
+        intent = BodyPatternIR(
+            self._intent,
+            "path",
+            (dimension_value(count),),
+            (dimension_value(spacing),),
+            (1, 0, 0),
+            feature=None if feature is None else feature._reference(self._intent),
+            path=path.to_ir(),
+        )
+        result = Shape(ShapeIR(intent))
+        register(result, self, path)
+        return result
 
     def to_ir(self) -> ShapeIR:
         """Return the immutable intent; no second tree is built."""

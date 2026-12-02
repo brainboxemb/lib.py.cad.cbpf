@@ -49,6 +49,7 @@ class PlannedCommand:
     extrusion: ExtrudePlan | None = None
     expected_name: str | None = None
     named_feature: str | None = None
+    pattern_path: SketchIR | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -237,7 +238,14 @@ class ShapeTranslator:
                 "alignment": geometry.alignment[0],
                 "reversed": geometry.reversed[0],
             }
-            if geometry.kind == "circular":
+            if geometry.kind == "path":
+                params = {
+                    "count": native_scalar(geometry.counts[0], ""),
+                    "spacing": native_scalar(geometry.spacing[0]),
+                    "orientation": "identical",
+                }
+                kind = "path"
+            elif geometry.kind == "circular":
                 params.update(
                     count=native_scalar(geometry.counts[0], ""),
                     angle=native_scalar(geometry.angle, "deg"),
@@ -263,7 +271,9 @@ class ShapeTranslator:
             count = math.prod(int(scalar_value(v)) for v in geometry.counts)
             commands.append(
                 PlannedCommand(
-                    PatternCommand(kind, params, count, feature_index), source
+                    PatternCommand(kind, params, count, feature_index),
+                    source,
+                    pattern_path=geometry.path,
                 )
             )
             return len(commands) - 1
