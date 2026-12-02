@@ -417,3 +417,23 @@ operations; suppression/configuration remain separate future contracts.
 The maintainer requested basic model breadth before deeper parametrization:
 S36 solid fillet, S37 solid chamfer; former S36/S37 move to S38/S39.
 No existing accepted snapshots renumbered. No source promotion to main.
+
+## 2026-12-02 — S35/S36 accepted, consumer and embedded roadmap
+
+S35 #168 merged dev after native body patterns and bounded named linear
+cut pattern passed qualification 46836743544 and 46837182640. S36 #172
+current head b2df170b passed lint, format, mypy (119 source files), 48
+static/tool, 450 unit, 51 integration, 169 native and 1 documentation
+test (719 total) in run 46856580450. Ready-for-review qualification
+46857735311 also succeeded; squash merged dev a7fc5eae. Public fillet
+selector vocabulary: ALL, VERTICAL, HORIZONTAL, parallel(Axis/Vector),
+12 cardinal pairs, face boundaries and explicit picks; actual native
+edge/face evidence and binding remain within backend. Exact radius,
+parameter edits and save/reopen verified. No stable source promotion.
+
+Canonical plan #178 merged main; edge design #170 and Center Coupler
+addition #181 merged main. Memory compiler change 0062 #183 merged main.
+S37 chamfer #182 and S38 compiler #185 are dependent candidates, not
+accepted. #169 direct native dimensional constant proof passed, but
+native chamfer flip orientation evidence remains red (#184). Rail
+investigation #179 separate; no edits to historical accepted snapshots.
