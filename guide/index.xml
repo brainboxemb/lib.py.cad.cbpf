@@ -465,11 +465,16 @@ groups, instance suppression and open-path grammar are not yet qualified.&lt;/p&
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S50&lt;/td&gt;
+					&lt;td&gt;HUB75 Center Coupler&lt;/td&gt;
+					&lt;td&gt;#180: permanent consumer model; native patterns/mirrors, geometry parity, parameter edits and measured simplification&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S51&lt;/td&gt;
 					&lt;td&gt;Parametric anchors&lt;/td&gt;
 					&lt;td&gt;Previously S38; symbolic relative placement and bounding references; review&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;S51&lt;/td&gt;
+					&lt;td&gt;S52&lt;/td&gt;
 					&lt;td&gt;Component parameters&lt;/td&gt;
 					&lt;td&gt;Previously S39; publication and scoped child-local naming; review&lt;/td&gt;
 			&lt;/tr&gt;
@@ -555,6 +560,27 @@ construction tracking without weakening checks; determine whether the
 issue is mixed source types, multiple patterns, or a backend limitation.
 Use native Slot constructors in the final consumer example, not the
 temporary Path2D probe. Keep raw experiments separate from accepted steps.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;hub75-center-coupler-180&#34;&gt;HUB75 Center Coupler (#180)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;hub75-center-coupler-180&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#hub75-center-coupler-180&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Permanent consumer qualification, requested 2026-12-02. Catalog
+models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
+(Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
+as independent authority. Investigate during S41 so missing native
+pattern/mirror contracts are identified early; reserve S50 for the full
+baseline after required modeling operations are qualified.&lt;/p&gt;
+&lt;p&gt;Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
+guide), reference ticks and holes off. Reuse repeated guide regions,
+paired bushing clearances, mounting bores and locator pad/pin stacks
+where geometry proves symmetry. A diagonal pair may need a half-turn
+rather than a single mirror. Preserve the tapered seam guide and source
+asymmetries. Later qualify reference ticks and blind tapered reference
+holes independently; avoid Python-generated copies when native
+associative patterns are possible. Compare geometry to pinned native
+reference, inspect counts/positions and feature history, test upstream
+parameter changes and save/reopen, measure code size, command count and
+runtime. Review actual gaps (grouped feature patterns, feature mirror,
+tapered geometry, etc.) before implementation; do not assume these
+contracts already exist. Full configuration table parity remains a
+separate future requirement. Do not edit the production consumer.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;deferred-scope&#34;&gt;Deferred scope&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;deferred-scope&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#deferred-scope&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Later, revisit native grouped feature patterns, shape instance suppression,
 sheet metal, holes and other production modeling gaps through concrete
@@ -613,7 +639,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1–S35 are accepted on dev. Follow the proposed S36–S51 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1–S35 are accepted on dev. Follow the proposed S36–S52 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
