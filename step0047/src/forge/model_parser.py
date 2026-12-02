@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 from typing import TYPE_CHECKING
 
+from forge.ir.parameter import unit_from_name
 from forge.shared.diagnostics import ForgeError
 
 if TYPE_CHECKING:
@@ -39,6 +40,28 @@ def parameter_candidates(
             and not target.id.isupper()
         ):
             assert isinstance(node, (ast.Assign, ast.AnnAssign))
+            candidates.append(node)
+    return tuple(candidates)
+
+
+def dimensioned_constant_candidates(
+    tree: ast.Module,
+) -> tuple[ast.Assign | ast.AnnAssign, ...]:
+    """Find uppercase direct module assignments with a dimensional suffix."""
+    candidates: list[ast.Assign | ast.AnnAssign] = []
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            target = node.target
+        else:
+            continue
+        if (
+            isinstance(target, ast.Name)
+            and not target.id.startswith("_")
+            and target.id.isupper()
+            and unit_from_name(target.id) not in (None, "")
+        ):
             candidates.append(node)
     return tuple(candidates)
 

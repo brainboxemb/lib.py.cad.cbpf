@@ -136,6 +136,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "model_parser.py": {
+            "forge.ir.parameter",
             "__future__",
             "ast",
             "typing",
