@@ -70,8 +70,13 @@ class ShapeIR:
             )
         object.__setattr__(self, "name", body_label(self.name))
         if self.feature_name is not None:
-            if not isinstance(self.geometry, BooleanIR) or self.geometry.operation != "cut":
-                raise ForgeError("INVALID_FEATURE", "Expected one cut.", "model_definition")
+            if (
+                not isinstance(self.geometry, BooleanIR)
+                or self.geometry.operation != "cut"
+            ):
+                raise ForgeError(
+                    "INVALID_FEATURE", "Expected one cut.", "model_definition"
+                )
             body_label(self.feature_name)
         anchor = _anchor(self.anchor)
         if (
@@ -84,7 +89,7 @@ class ShapeIR:
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
-                BodyRotateIR,
+                    BodyRotateIR,
                     AttachmentIR,
                     AlignmentIR,
                     ExtrudeIR,
@@ -252,7 +257,7 @@ class ShapeIR:
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
-                BodyRotateIR,
+                    BodyRotateIR,
                     ExtrudeIR,
                 ),
             )
@@ -392,7 +397,7 @@ class BodyMoveIR:
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
-                BodyRotateIR,
+                    BodyRotateIR,
                     ExtrudeIR,
                 ),
             )
@@ -555,6 +560,8 @@ class BodyPatternIR:
             or any(type(v) is not bool for v in self.reversed)
         ):
             raise ForgeError("INVALID_SHAPE_PATTERN", "Invalid pattern arguments.", "model_definition")
+        if any(isinstance(v, bool) for v in (*self.counts, *self.spacing, self.angle)):
+            raise ForgeError("INVALID_SHAPE_PATTERN", "Expected numeric quantities.", "model_definition")
         counts = [float(scalar_value(v)) for v in self.counts]
         if (
             any(not math.isfinite(v) or not v.is_integer() or v < 1 for v in counts)

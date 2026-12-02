@@ -1,5 +1,7 @@
 """Explicit named history references, initially for one authored cut."""
 
+from __future__ import annotations
+
 from contextvars import ContextVar, Token
 from dataclasses import replace
 from types import TracebackType
@@ -19,7 +21,7 @@ class Feature:
         self._intent: ShapeIR | None = None
         self._token: Token[Feature | None] | None = None
 
-    def __enter__(self) -> "Feature":
+    def __enter__(self) -> Feature:
         if _ACTIVE.get() is not None or self._intent is not None:
             raise _invalid("Feature contexts cannot nest or be reused.")
         self._token = _ACTIVE.set(self)

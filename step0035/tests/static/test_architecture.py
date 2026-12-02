@@ -6,7 +6,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "frontend/feature.py": {"contextvars", "dataclasses", "types", "forge.ir.shape", "forge.shared.diagnostics"},
+        "frontend/feature.py": {"__future__", "contextvars", "dataclasses", "types", "forge.ir.shape", "forge.shared.diagnostics"},
         "backend/solidcraft/commands/pattern.py": {"dataclasses", "forge.backend.solidcraft.commands.command"},
         "ir/parameter_units.py": {
             "forge.ir.sketch_pattern",

@@ -1,8 +1,8 @@
 """Plan ordered solid Booleans and body moves without executing CAD."""
 
+import math
 from dataclasses import dataclass, field, replace
 from typing import Any
-import math
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
@@ -425,6 +425,7 @@ class ShapeTranslator:
                 BodyMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
+                BodyPatternIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
