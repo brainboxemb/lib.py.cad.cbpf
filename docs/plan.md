@@ -59,8 +59,9 @@ groups, instance suppression and open-path grammar are not yet qualified.
 | S47 | Revolve | Native profile/axis contract; review |
 | S48 | Loft | Native sections and solid result; review |
 | S49 | Sweep | Native profile/path and orientation; review |
-| S50 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
-| S51 | Component parameters | Previously S39; publication and scoped child-local naming; review |
+| S50 | HUB75 Center Coupler | #180: permanent consumer model; native patterns/mirrors, geometry parity, parameter edits and measured simplification |
+| S51 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
+| S52 | Component parameters | Previously S39; publication and scoped child-local naming; review |
 
 S38/S39 deliberately retain #174's explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
@@ -154,6 +155,30 @@ issue is mixed source types, multiple patterns, or a backend limitation.
 Use native Slot constructors in the final consumer example, not the
 temporary Path2D probe. Keep raw experiments separate from accepted steps.
 
+### HUB75 Center Coupler (#180)
+
+Permanent consumer qualification, requested 2026-12-02. Catalog
+models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
+(Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
+as independent authority. Investigate during S41 so missing native
+pattern/mirror contracts are identified early; reserve S50 for the full
+baseline after required modeling operations are qualified.
+
+Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
+guide), reference ticks and holes off. Reuse repeated guide regions,
+paired bushing clearances, mounting bores and locator pad/pin stacks
+where geometry proves symmetry. A diagonal pair may need a half-turn
+rather than a single mirror. Preserve the tapered seam guide and source
+asymmetries. Later qualify reference ticks and blind tapered reference
+holes independently; avoid Python-generated copies when native
+associative patterns are possible. Compare geometry to pinned native
+reference, inspect counts/positions and feature history, test upstream
+parameter changes and save/reopen, measure code size, command count and
+runtime. Review actual gaps (grouped feature patterns, feature mirror,
+tapered geometry, etc.) before implementation; do not assume these
+contracts already exist. Full configuration table parity remains a
+separate future requirement. Do not edit the production consumer.
+
 ### Deferred scope
 
 Later, revisit native grouped feature patterns, shape instance suppression,
@@ -225,4 +250,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S35 are accepted on dev. Follow the proposed S36–S51 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S35 are accepted on dev. Follow the proposed S36–S52 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
