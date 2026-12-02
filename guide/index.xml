@@ -395,17 +395,17 @@ completed qualification history.&lt;/p&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S37&lt;/td&gt;
 					&lt;td&gt;Solid chamfer&lt;/td&gt;
-					&lt;td&gt;#182 candidate on accepted S36; same selectors, equal/two-distance chamfer; #184 native flip orientation blocker&lt;/td&gt;
+					&lt;td&gt;#182 bounded candidate: equal/two-distance chamfer; flip=True fails closed on 0.50.0, #184 re-probe on 0.53&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S38&lt;/td&gt;
-					&lt;td&gt;Memory-based model compiler&lt;/td&gt;
-					&lt;td&gt;#185 candidate, &lt;a href=&#34;changes/0062-memory-based-model-compiler.md&#34;&gt;change 0062&lt;/a&gt;; #174 A: source bytes, logical diagnostics, file/memory IR parity, no required filesystem&lt;/td&gt;
+					&lt;td&gt;Source-first model loading&lt;/td&gt;
+					&lt;td&gt;#185 candidate; &lt;a href=&#34;changes/0062-memory-based-model-compiler.md&#34;&gt;change 0062&lt;/a&gt;; load_model(source), load_file_model(path), source/file IR parity; prior head 758 tests passed&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S39&lt;/td&gt;
-					&lt;td&gt;Embedded backend transport&lt;/td&gt;
-					&lt;td&gt;#174 B: injected native command session, observed identities and errors; standalone JSON-RPC adapter retained; real WIT host evidence in plugin repo&lt;/td&gt;
+					&lt;td&gt;Embedded Connector Support&lt;/td&gt;
+					&lt;td&gt;#189 implementation candidate, &lt;a href=&#34;changes/0063-embedded-connector-support.md&#34;&gt;change 0063&lt;/a&gt;; direct WIT-compatible runner with shared backend, real host candidate plugin #6&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S39a&lt;/td&gt;
@@ -479,7 +479,9 @@ completed qualification history.&lt;/p&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;S39a is a separate compatibility milestone, not a feature expansion. If a
+&lt;p&gt;S39a is a separate compatibility milestone, not a feature expansion.
+Maintainer reports the new Docker images are built and undergoing
+production Forge regression tests; exact pins/results still need verification. If a
 numeric snapshot is required, allocate the next free step number at execution
 and update later reservations. Keep historical runtime pins unchanged.&lt;/p&gt;
 &lt;p&gt;S38/S39 deliberately retain #174&amp;rsquo;s explicitly approved immediate priority
@@ -502,8 +504,9 @@ and 46857735311 passed. S37 candidate #182 now uses the accepted S36
 predecessor. Native two-distance geometry and parameter edit/reopen work;
 #184 tracks flip: direct native tests on identical saved source have not
 shown the required orientation exchange with index picks. Do not mark
-flip qualified from volume or a stored flag alone. No workaround or
-public compatibility change without review.&lt;/p&gt;
+flip qualified from volume or a stored flag alone. The 0.50.0 candidate
+explicitly rejects flip=True at native translation while preserving the IR
+and public parameter. Re-test on 0.53; no synthetic geometry workaround.&lt;/p&gt;
 &lt;p&gt;S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
 inside the SolidCraft backend. Horizontal includes curved edges lying

@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="2030">
+	<meta itemprop="wordCount" content="2057">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -3424,17 +3424,17 @@ completed qualification history.</p>
 			<tr>
 					<td>S37</td>
 					<td>Solid chamfer</td>
-					<td>#182 candidate on accepted S36; same selectors, equal/two-distance chamfer; #184 native flip orientation blocker</td>
+					<td>#182 bounded candidate: equal/two-distance chamfer; flip=True fails closed on 0.50.0, #184 re-probe on 0.53</td>
 			</tr>
 			<tr>
 					<td>S38</td>
-					<td>Memory-based model compiler</td>
-					<td>#185 candidate, <a href="changes/0062-memory-based-model-compiler.md">change 0062</a>; #174 A: source bytes, logical diagnostics, file/memory IR parity, no required filesystem</td>
+					<td>Source-first model loading</td>
+					<td>#185 candidate; <a href="changes/0062-memory-based-model-compiler.md">change 0062</a>; load_model(source), load_file_model(path), source/file IR parity; prior head 758 tests passed</td>
 			</tr>
 			<tr>
 					<td>S39</td>
-					<td>Embedded backend transport</td>
-					<td>#174 B: injected native command session, observed identities and errors; standalone JSON-RPC adapter retained; real WIT host evidence in plugin repo</td>
+					<td>Embedded Connector Support</td>
+					<td>#189 implementation candidate, <a href="changes/0063-embedded-connector-support.md">change 0063</a>; direct WIT-compatible runner with shared backend, real host candidate plugin #6</td>
 			</tr>
 			<tr>
 					<td>S39a</td>
@@ -3508,7 +3508,9 @@ completed qualification history.</p>
 			</tr>
 	</tbody>
 </table>
-<p>S39a is a separate compatibility milestone, not a feature expansion. If a
+<p>S39a is a separate compatibility milestone, not a feature expansion.
+Maintainer reports the new Docker images are built and undergoing
+production Forge regression tests; exact pins/results still need verification. If a
 numeric snapshot is required, allocate the next free step number at execution
 and update later reservations. Keep historical runtime pins unchanged.</p>
 <p>S38/S39 deliberately retain #174&rsquo;s explicitly approved immediate priority
@@ -3531,8 +3533,9 @@ and 46857735311 passed. S37 candidate #182 now uses the accepted S36
 predecessor. Native two-distance geometry and parameter edit/reopen work;
 #184 tracks flip: direct native tests on identical saved source have not
 shown the required orientation exchange with index picks. Do not mark
-flip qualified from volume or a stored flag alone. No workaround or
-public compatibility change without review.</p>
+flip qualified from volume or a stored flag alone. The 0.50.0 candidate
+explicitly rejects flip=True at native translation while preserving the IR
+and public parameter. Re-test on 0.53; no synthetic geometry workaround.</p>
 <p>S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
 inside the SolidCraft backend. Horizontal includes curved edges lying
@@ -3794,7 +3797,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.3f9e17010fcc60bb680450785490a9e09dfa1b79916f58e4d41ec6314d7fe0e4.js" integrity="sha256-P54XAQ/MYLtoBFB4VJCp4J36G3mRb1jk1B7GMU1/4OQ="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.886087eab8ed3489cc76fc50f6d8a604525c5dce6df2214cb933f665c19dfd8d.js" integrity="sha256-iGCH6rjtNInMdvxQ9timBFJcXc5t8iFMuTP2ZcGd/Y0="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
