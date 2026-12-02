@@ -31,7 +31,7 @@ def test_consumer_plate_native():
             assert len(holes) == 1
             assert "depth" not in holes[0]["params"]
             assert sum(c["command"] == "solid.fillet" for c in commands) == 1
-            assert sum(c["command"] == "solid.rectangular_pattern" for c in commands) == 1
+            assert sum(c["command"] == "solid.pattern.rectangular" for c in commands) == 1
             forge.save(design)
             forge.screenshot(output / "preview.png")
         finally:
