@@ -554,3 +554,25 @@ arithmetic. Relative attachment and apex topology edits remain unqualified.
 #198 closed; no stable promotion or consumer repository changes.
 S47 reconciled on the exact accepted S46 subtree at bfc27088, pending
 full qualification. S48 remains a separate candidate.
+
+## 2026-12-02 — S47/S48 acceptance and S49 correction
+
+S47 PR #213 merged to dev at 69eaa86a1e82764871248218199dc3b6e5f72883.
+Candidate 46952459183 passed all active-step layers (1190 tests); permanent
+dev run 46956138929 passed. Uppercase dimensioned constants retain units,
+without editable native parameters. Native pitch/count edits passed.
+S48 PR #214 reconciled against accepted S47 without altering the step0047
+tree. Final ready-for-review run 46956965025 passed 52 static/tool,
+834 unit, 51 integration, 272 native and 1 documentation test (1210 total).
+Merged to dev at 1e304a6fca26073698487a32d53e0b0902dacf3f; permanent dev run
+46957916409 pending at this observation. Three straight slot constructors
+are qualified; the full five-constructor family and curved slots remain
+future work. No stable CAD source promotion.
+
+Maintainer approved correction #216 / change 0072 (S49), inserted before
+curved slots (S50) and mounting rail (S51). The user wants one editable
+size_mm and unnamed associative derived radii in the CSG cube, without
+underscores. The source guide and plan PR #217 merged to main at b1d9fadb.
+S49 candidate #218 and version-aware Pages renderer #219 are not yet
+qualified at this observation. Curved-slot proposal 0073 awaits separate
+API approval.
