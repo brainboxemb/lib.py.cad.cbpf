@@ -4,7 +4,7 @@
   "form": "method",
   "receiver": "hole",
   "summary": "Place a hole at an absolute surface entry.",
-  "description": "Return a placed hole operation at the XYZ point in receiver-owner coordinates. The point must lie on the actual receiving surface. When direction is omitted, the CAD backend resolves the inward surface normal. Native through-all depth starts at this entry.",
+  "description": "Return a placed hole operation at the XYZ point in receiver-owner coordinates. The point must lie on the actual receiving surface. When direction is omitted, the CAD backend resolves the inward surface normal. Native through-all depth starts at this entry. Initial inferred-direction execution requires one actual planar face interior. Missing or ambiguous edge/corner entries fail explicitly. Native saved-design edits retain original coordinate expressions; Forge's initial query guard is not rerun by independent CAD edits.",
   "usage": [
     {
       "description": "Drill a centered plate.",

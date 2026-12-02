@@ -330,6 +330,13 @@ def test_layer_dependencies() -> None:
         },
         "shared/geometry/rotation.py": {"math"},
         "shared/geometry/faces.py": {"enum"},
+        "backend/solidcraft/hole_entry.py": {
+            "math",
+            "typing",
+            "forge.backend.references",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.frame",
+        },
         "backend/solidcraft/faces.py": {
             "forge.backend.references",
             "math",
@@ -863,6 +870,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.hole_entry",
             "forge.backend.execution",
             "collections.abc",
             "forge.backend.solidcraft.commands.hole",

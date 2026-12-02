@@ -72,6 +72,26 @@ def select_planar_face(
     return matches[0]
 
 
+def require_unique_entry(
+    candidates: Iterable[FaceHandle], *, boundary: bool
+) -> FaceHandle:
+    """Require one observed face interior, not an ambiguous edge or vertex."""
+    identities = set(candidates)
+    if boundary or len(identities) > 1:
+        raise ForgeError(
+            "AMBIGUOUS_HOLE_ENTRY",
+            "Hole entry lies on an ambiguous surface boundary; specify direction.",
+            "backend_execution",
+        )
+    if not identities:
+        raise ForgeError(
+            "HOLE_ENTRY_NOT_FOUND",
+            "No actual receiver face was observed at the hole entry.",
+            "backend_execution",
+        )
+    return next(iter(identities))
+
+
 def _local_normal(reference: Face, normal: XYZ) -> XYZ:
     """Resolve the authored frame, not the geometry of the selected face."""
     owner = reference.owner
