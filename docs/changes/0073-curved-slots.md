@@ -1,6 +1,6 @@
 # Change 0073 — Native curved slot family (S50)
 
-Status: maintainer approved 2026-12-02 (#177). Preserve both signatures; investigate expanded symbolic support during S50. Final qualification follows accepted S49.
+Status: S50 accepted on dev 2026-12-02 (#177, PR #222; full qualification 46965380798). Preserve both signatures; investigate expanded symbolic support during S50. Final qualification follows accepted S49.
 
 ```python
 SlotArcThreePoint2D(start, through, end, width)
@@ -29,3 +29,7 @@ Qualify radius, width and sweep edits independently; check centreline and bounda
 ## Material-removal examples (maintainer approved 2026-12-02)
 
 All five public slot constructor examples must illustrate an actual cut through an existing plate. Include the complete five-constructor Slot Family plate using the production example coordinates. Keep the existing straight standalone native edit tests, and curved standalone native tests, as distinct geometry and cutter evidence. A slot constructor is a neutral closed 2D profile; positive extrusion is valid (for example a matching key or an independent Boolean tool), not an error or warning. Through-all without a target and invalid geometry remain errors. Explain this distinction before the API reference in the versioned Model Authoring Guide. No modifications to accepted historical snapshots. Verify the cut volumes and observed boundary identities, including the independent saved-volume tolerance of 0.02 mm³ for the full family.
+
+## Accepted implementation boundary
+
+The authored three-point construction remains in neutral IR. For fixed numeric three-point arcs, backend lowering computes the equivalent circular centre/radius/sweep and uses native sketch.slot.arc_center via sketch.draw.dimensioned. Clockwise endpoint order is reversed only for the equivalent CCW native material boundary. Direct native three-point width editing produced a 0.00855 mm³ discrepancy in two cases; equivalent dimensioned center-arc lowering passes without changing the prior tolerances. The independent family saved-volume tolerance stays 0.02 mm³. Symbolic width is supported for both constructors; center-form symbolic radius uses fixed center and positive X-axis start with sweep, and symbolic sweep is supported. General symbolic points or symbolic position are not qualified and fail explicitly. Native pattern and mirror and exact pick-point region selection passed; index-based grid selection retains its single-circle limitation. All five public examples cut a plate.

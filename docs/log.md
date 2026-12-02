@@ -591,3 +591,21 @@ material-removal examples (#221/#223) merged to main. Candidate #222 adds
 both curved constructors and all five cut examples plus family plate;
 expanded symbolic, geometry and pattern qualification pending. No stable
 CAD source promotion or historical edits.
+
+## 2026-12-02 — S50 acceptance and S51 rail evidence
+
+S50 #222 final candidate 46965380798: Ruff, mypy (146 files), 53 static/tool,
+847 unit, 51 integration, 285 native and 1 documentation test passed (1237).
+Merged to dev at b7524f72399ae7d02f68bcdf35bc7f2909fa038d. Permanent dev
+publication must be checked separately. Both native arc constructors, width,
+center-form radius and sweep edits, pattern/mirror, point selection, all five
+through-cut examples and complete family passed. Fixed three-point lowering
+uses equivalent native dimensioned center arc to preserve exact width-edit
+geometry. No tolerance relaxation. General symbolic points and index-based
+slot grid selection remain unsupported; see change 0073.
+S51 #225 initial run 46965010910 passed all 286 native tests including the
+flat rail at lengths 250, 350, 150 and 1000 with a single editable length_mm,
+fixed Y=0, exact opening positions, radii, counts and absolute volume tolerance
+0.0001 mm³. Inherited mypy correction and rail Ruff formatting applied;
+reconciled to accepted S50 (identical snapshot tree). Final ready-review
+qualification pending. No source promotion to main or historical edits.
