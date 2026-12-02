@@ -1,0 +1,19 @@
+id: geometry.faces
+symbol: forge.Faces
+group: Geometric values
+value_type: enum
+description: Select an actual planar surface by its outward owner-local cardinal normal.
+values:
+  - {name: TOP, value: top, description: Positive Z.}
+  - {name: BOTTOM, value: bottom, description: Negative Z.}
+  - {name: LEFT, value: left, description: Negative X.}
+  - {name: RIGHT, value: right, description: Positive X.}
+  - {name: FRONT, value: front, description: Negative Y.}
+  - {name: BACK, value: back, description: Positive Y.}
+usage:
+  - description: Select the top face of a plate.
+    code: |
+      from forge import Box, Faces
+
+      plate = Box(60, 40, 10)
+      face = plate.face(Faces.TOP)

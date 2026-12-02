@@ -1,0 +1,209 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "box",
+        "length": {
+          "type": "parameter",
+          "name": "inner_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "binary",
+            "operator": "-",
+            "left": {
+              "type": "parameter",
+              "name": "width_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 60
+              }
+            },
+            "right": {
+              "type": "binary",
+              "operator": "*",
+              "left": {
+                "type": "literal",
+                "value": 2
+              },
+              "right": {
+                "type": "parameter",
+                "name": "wall_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 3
+                }
+              }
+            }
+          }
+        },
+        "width": {
+          "type": "binary",
+          "operator": "/",
+          "left": {
+            "type": "binary",
+            "operator": "+",
+            "left": {
+              "type": "parameter",
+              "name": "width_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 60
+              }
+            },
+            "right": {
+              "type": "parameter",
+              "name": "inner_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "parameter",
+                  "name": "width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 60
+                  }
+                },
+                "right": {
+                  "type": "binary",
+                  "operator": "*",
+                  "left": {
+                    "type": "literal",
+                    "value": 2
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "wall_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "literal",
+            "value": 2
+          }
+        },
+        "height": {
+          "type": "binary",
+          "operator": "*",
+          "left": {
+            "type": "binary",
+            "operator": "/",
+            "left": {
+              "type": "parameter",
+              "name": "height_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 10
+              }
+            },
+            "right": {
+              "type": "literal",
+              "value": 2
+            }
+          },
+          "right": {
+            "type": "parameter",
+            "name": "scale_ratio",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 2
+            }
+          }
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 60
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "wall_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 3
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "inner_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "binary",
+        "operator": "-",
+        "left": {
+          "type": "parameter",
+          "name": "width_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 60
+          }
+        },
+        "right": {
+          "type": "binary",
+          "operator": "*",
+          "left": {
+            "type": "literal",
+            "value": 2
+          },
+          "right": {
+            "type": "parameter",
+            "name": "wall_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "scale_ratio",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 2
+      }
+    }
+  ]
+}
