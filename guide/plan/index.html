@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="2375">
+	<meta itemprop="wordCount" content="2364">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -4085,11 +4085,6 @@ completed qualification history.</p>
 	</thead>
 	<tbody>
 			<tr>
-					<td>S46</td>
-					<td>Basic 3D shapes</td>
-					<td>#198; cone/frustum, torus; preserve DEV placement semantics</td>
-			</tr>
-			<tr>
 					<td>S47</td>
 					<td>Dimensioned constants</td>
 					<td>#176; non-editable unit-bearing literals, native dependency proof</td>
@@ -4189,7 +4184,7 @@ Maintainer handoff 2026-12-02: finish the Forge-side integration now;
 perform final accepted-pin testing in the plugin project before S40.
 Permanent dev publication run 46869500248 started after merge.</p>
 <h3 data-hextra-search-id="priority-consumer-parity-correction-205">Priority consumer parity correction (#205)<span class="hx:absolute hx:-mt-20" id="priority-consumer-parity-correction-205"></span>
-    <a href="#priority-consumer-parity-correction-205" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid <code>Box(length_mm, width_mm, height_mm, anchor=BOTTOM)</code> input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See <a href="changes/0068-parametric-placement-parity.md">change 0068</a>. S41–S45 are accepted on dev. Consumer may pin step0045 at 24400e45779f6b80c97305fc0114663a315a0bc2; independent exp qualification remains consumer-owned. #210 tracks remaining reference gaps. S46–S48 approved 2026-12-02; see changes 0069–0071.</p>
+    <a href="#priority-consumer-parity-correction-205" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid <code>Box(length_mm, width_mm, height_mm, anchor=BOTTOM)</code> input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See <a href="changes/0068-parametric-placement-parity.md">change 0068</a>. S41–S46 are accepted on dev. Consumer may pin step0046 at 697bfd578ddf5025fde10724b57f8a020264b936; independent exp qualification remains consumer-owned. #210 tracks remaining reference gaps. S47–S48 approved 2026-12-02; see changes 0070–0071.</p>
 <h3 data-hextra-search-id="basic-modeling-priority-and-risk-based-build-scope">Basic modeling priority and risk-based build scope<span class="hx:absolute hx:-mt-20" id="basic-modeling-priority-and-risk-based-build-scope"></span>
     <a href="#basic-modeling-priority-and-risk-based-build-scope" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer approved the priority expansion on 2026-12-02. See <a href="changes/0065-basic-modeling-and-risk-based-ci.md">change 0065</a>. S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.</p>
 <h3 data-hextra-search-id="edge-modifiers-current-qualification-and-remaining-work">Edge modifiers: current qualification and remaining work<span class="hx:absolute hx:-mt-20" id="edge-modifiers-current-qualification-and-remaining-work"></span>
@@ -4468,7 +4463,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.145ed496b96a3eaaa26d226b95970a56bb3d73ab33fdbaa1d65a4b8878d0c486.js" integrity="sha256-FF7UlrlqPqqibSJrlZcKVrs9c6sz/bqh1lpLiHjQxIY="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.158c209875f3d0ed9ae8f131e6ae5ec8c73f44215f35478a31faec115e7dc6cc.js" integrity="sha256-FYwgmHXz0O2a6PEx5q5eyMc/RCFfNUeKMfrsEV59xsw="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
