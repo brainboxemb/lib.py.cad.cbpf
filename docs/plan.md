@@ -47,6 +47,7 @@ completed qualification history.
 | S37 | Solid chamfer | #182 candidate on accepted S36; same selectors, equal/two-distance chamfer; #184 native flip orientation blocker |
 | S38 | Memory-based model compiler | #185 candidate, [change 0062](changes/0062-memory-based-model-compiler.md); #174 A: source bytes, logical diagnostics, file/memory IR parity, no required filesystem |
 | S39 | Embedded backend transport | #174 B: injected native command session, observed identities and errors; standalone JSON-RPC adapter retained; real WIT host evidence in plugin repo |
+| S39a | SolidCraft 0.53 runtime upgrade | #187: after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
 | S40 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
 | S41 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
 | S42 | Dimensioned constants | #176: native literal feasibility first; PITCH_MM remains non-editable, suffix units and cancellation retained, no extra native user parameter |
@@ -60,6 +61,10 @@ completed qualification history.
 | S50 | HUB75 Center Coupler | #180: permanent consumer model; native patterns/mirrors, geometry parity, parameter edits and measured simplification |
 | S51 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
 | S52 | Component parameters | Previously S39; publication and scoped child-local naming; review |
+
+S39a is a separate compatibility milestone, not a feature expansion. If a
+numeric snapshot is required, allocate the next free step number at execution
+and update later reservations. Keep historical runtime pins unchanged.
 
 S38/S39 deliberately retain #174's explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
