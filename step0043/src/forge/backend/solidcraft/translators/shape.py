@@ -636,9 +636,9 @@ def _named_origin(
             if command.matrix is None:
                 raise _named_history_error("Symbolic body rotations are not qualified.")
             transforms.append(command.matrix)
-        elif not isinstance(command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)) and (
-            getattr(command, "operation", None) != "cut"
-        ):
+        elif not isinstance(
+            command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
+        ) and (getattr(command, "operation", None) != "cut"):
             raise _named_history_error("Unsupported named material history.")
         if step.target is None:
             raise _named_history_error("Missing observed extrusion source.")

@@ -71,14 +71,11 @@ def capture_feature(intent: ShapeIR) -> ShapeIR:
     scope = _ACTIVE.get()
     if scope is None:
         return intent
-    if (
-        scope._intent is not None
-        or (
-            not isinstance(intent.geometry, HoleIR)
-            and (
-                not isinstance(intent.geometry, BooleanIR)
-                or intent.geometry.operation != "cut"
-            )
+    if scope._intent is not None or (
+        not isinstance(intent.geometry, HoleIR)
+        and (
+            not isinstance(intent.geometry, BooleanIR)
+            or intent.geometry.operation != "cut"
         )
     ):
         raise _invalid(

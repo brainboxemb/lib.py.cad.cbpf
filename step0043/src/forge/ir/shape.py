@@ -79,12 +79,9 @@ class ShapeIR:
             )
         object.__setattr__(self, "name", body_label(self.name))
         if self.feature_name is not None:
-            if (
-                not isinstance(self.geometry, HoleIR)
-                and (
-                    not isinstance(self.geometry, BooleanIR)
-                    or self.geometry.operation != "cut"
-                )
+            if not isinstance(self.geometry, HoleIR) and (
+                not isinstance(self.geometry, BooleanIR)
+                or self.geometry.operation != "cut"
             ):
                 raise ForgeError(
                     "INVALID_FEATURE", "Expected one cut.", "model_definition"
@@ -249,7 +246,14 @@ class ShapeIR:
             return (x + ox, y + oy, z + oz)
         if isinstance(
             geometry,
-            (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR, EdgeModifierIR, HoleIR),
+            (
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                BodyPatternIR,
+                EdgeModifierIR,
+                HoleIR,
+            ),
         ):
             return add(geometry.source.origin_position(), self.position)
         if isinstance(geometry, BodyMirrorIR):

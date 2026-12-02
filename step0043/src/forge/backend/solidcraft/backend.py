@@ -24,8 +24,8 @@ from forge.backend.solidcraft.commands.component import (
     PlaceOccurrenceCommand,
 )
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
@@ -617,7 +617,9 @@ class SolidCraftBackend(Backend):
                     isinstance(command, (MoveCommand, RotateCommand)),
                 )
             if isinstance(command, HoleCommand):
-                if identities != (target,) or response.get("changed_bodies") != [target]:
+                if identities != (target,) or response.get("changed_bodies") != [
+                    target
+                ]:
                     raise self._invalid("Hole must retain exactly one target body.")
                 identity = response.get("feature")
                 if type(identity) is not int or identity < 0:

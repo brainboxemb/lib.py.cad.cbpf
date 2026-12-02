@@ -182,6 +182,10 @@ def _initialize(
     direction: Axis | Vector | None,
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None,
 ) -> None:
+    if d is None and not isinstance(options, HoleThreadIR):
+        raise ForgeError(
+            "INVALID_HOLE", "Expected a drill diameter.", "model_definition"
+        )
     object.__setattr__(
         hole,
         "diameter",
