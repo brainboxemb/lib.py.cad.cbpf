@@ -32,3 +32,20 @@ def test_collinear_points():
 def test_end_direction():
     slot = SlotArcCenter2D((0, 0), (20, 0), 6, end=(0, 10))
     assert slot.to_ir().arc_geometry() == pytest.approx((20, 90))
+
+
+def test_symbolic_through_point_is_not_silently_baked():
+    slot = SlotArcThreePoint2D((20, 0), (0, Parameter("height_mm", 20)), (-20, 0), 6)
+    with pytest.raises(ForgeError) as caught:
+        CurvedSlotTranslator().translate(slot.to_ir())
+    assert caught.value.phase == "backend_translation"
+
+
+def test_major_clockwise_arc():
+    slot = SlotArcThreePoint2D((20, 0), (-20, 0), (0, 20), 6)
+    assert slot.to_ir().arc_geometry() == pytest.approx((20, 270))
+
+
+def test_width_cannot_collapse_inner_radius():
+    with pytest.raises(ForgeError):
+        SlotArcCenter2D((0, 0), (20, 0), 40, sweep=90)
