@@ -1,0 +1,20 @@
+id: primitives2d.vertex-names
+name: vertex_names
+form: method
+receiver: profile
+summary: Read contour-local vertex names.
+description: Return semantic names in contour order without a backend.
+usage:
+  - description: Inspect a polygon's authored names.
+    code: |
+      from forge import Polygon2D
+      profile = Polygon2D([(0, 0), (10, 0), (0, 10)])
+      print(profile.vertex_names())
+      model = profile.extrude(5)
+parameters: []
+returns: "tuple[str, ...]"
+return_description: Immutable ordered semantic names.
+examples:
+  - name: Named polygon
+    file: examples/polygon/model.py
+    expected_file: examples/polygon/expected-ir.yml

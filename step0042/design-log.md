@@ -1,0 +1,3 @@
+# S42 — Patterns and mirrors
+
+Approved public alignment replacement in #173 and change 0065: start (default), center, end; no left/right compatibility aliases, original fixed, native legacy vocabulary internal. Existing path pattern has no alignment argument. Retain native sketch mirror and pattern chaining. Candidate from S41 PR #200 head 4a02c4a5, must reconcile with accepted predecessor before final qualification; never merge out of order. Shared IR change requires full backend regression. Mixed-pattern construction identity issue #179 and placement tests pending. No unsupported feature mirror or multi-feature group implementation.
