@@ -44,6 +44,7 @@ collections:
     - test_session_notifications_native.py
   holes:
     - test_hole_native.py
+    - test_consumer_plate_native.py
   basic-2d:
     - test_basic_2d_native.py
   threads-heavy:
@@ -78,6 +79,7 @@ dependencies:
   tests/backend/test_basic_2d_native.py: [basic-2d]
   src/forge/backend/solidcraft/commands/hole.py: [holes, threads-heavy]
   tests/backend/test_hole_native.py: [holes]
+  tests/backend/test_consumer_plate_native.py: [holes, edges, patterns]
   src/forge/backend/solidcraft/pattern_alignment.py: [patterns]
   src/forge/backend/solidcraft/translators/sketch_pattern.py: [patterns]
   src/forge/backend/solidcraft/sketch_grid.py: [patterns]
