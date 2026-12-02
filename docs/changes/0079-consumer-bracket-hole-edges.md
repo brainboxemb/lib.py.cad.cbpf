@@ -1,0 +1,17 @@
+# Change 0079 — S56 consumer Bracket, Hole and named-edge parity
+
+Status: maintainer approved 2026-12-02, after S55. #234/#236, catalog #331. Production v0.30.1 pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, accepted DEV S54 c68b93183c1587849f79d848193485c9bb9f4e0f. No production or consumer edits. S55 must be accepted before S56 merge. Shift Mitcad to S57 and composition gate to S58.
+
+## Hole family
+
+All four constructors accept numeric depth and keyword through_all. Omitted both or explicit true with no depth means native through-all; numeric depth alone or explicit false with positive depth means blind. Reject explicit false without depth, non-bool flag, and true with numeric depth. Remove public Depth.THROUGH_ALL spelling in this snapshot; retain internal extent representation and IR serialization. Keep symbolic dimensions, d/r alternatives, native feature identities and existing default behavior.
+
+Absolute .at with no direction records unresolved entry on exact receiver. SolidCraft 0.53 solid.hole explicitly documents position on actual face, native inward default, symbolic entry expressions and exact targets. Omit direction and depth where appropriate; do not reconstruct normal from nominal bounds or use a global Z default. Qualify actual inward drilling and fail-closed missing/ambiguous surface behavior; if native ambiguity is not rejected, obtain stronger kernel selection evidence or explicitly bound support. No guessed face. Explicit direction remains supported; native semantics documented. Keep attached sketch path and existing Plate edit evidence.
+
+## Named segment adjacency
+
+Edges.between(a,b) retains two exact segment names, distinct and nonempty. Resolve unique shared authored vertex using contour identity and ordered endpoint connectivity, including closure. No coordinate coincidence between separate contours, wildcard expansion or arbitrary vertex choice. Reuse existing named vertex native provenance binding; reject absent, duplicate, nonadjacent, rounded/removed or ambiguous surviving edges. Native topology and actual edge selection remain backend responsibilities. Preserve user-facing selector intent in inspection where possible, no public API duplication.
+
+## Qualification
+
+All existing tests and fixtures migrate active public extent syntax only; historical snapshots unchanged. Native Bracket uses XZ L-profile, named edge fillet and two separate absolute holes at (25,-15,0), (25,-45,0); independent bounds, volume, bore centers, correct entry and native feature history; save/reopen and independent dimension edits. Add positive/negative/rotated entry normal, invalid/off-face/ambiguous cases, all depth variants, symbolic coordinates and explicit override tests; add adjacency reversal, closure, duplicate names, nonadjacent, actual edge provenance and parameter edits. Preserve Plate exact seven parameters and existing full native edit sequence. Full current-head qualification before merge; no implicit new generalized TOP or attachment capability.
