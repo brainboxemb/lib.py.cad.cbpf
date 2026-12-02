@@ -118,12 +118,12 @@ class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
             dx, dy = d[0] - a[0], d[1] - a[1]
             cross = bx * dy - by * dx
             u, v = bx * bx + by * by, dx * dx + dy * dy
-            center = [
+            numeric_center = [
                 a[0] + (dy * u - by * v) / (2 * cross),
                 a[1] + (bx * v - dx * u) / (2 * cross),
             ]
             # Native center arcs run CCW; reverse clockwise authored endpoints.
-            points = {"center": center, "start": a if cross > 0 else d}
+            points = {"center": numeric_center, "start": a if cross > 0 else d}
             kind = "arc_center"
         dimensions: dict[str, float | str] = {}
         seed_sweep = None

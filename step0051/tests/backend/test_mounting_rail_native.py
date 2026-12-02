@@ -49,9 +49,7 @@ def test_mounting_rail_length_drives_all_openings():
                     {"name": "length_mm", "expression": length},
                 )
                 assert changed["errors"] == []
-                evidence[str(length)] = _verify(
-                    fresh, reopened, sketch, length, counts
-                )
+                evidence[str(length)] = _verify(fresh, reopened, sketch, length, counts)
                 fresh.save(output / f"length-{length}.sc")
                 fresh.screenshot(output / f"length-{length}.png")
         finally:
@@ -106,9 +104,7 @@ def _verify(forge, backend, sketch, length, counts):
         (3.2, [(0, 37.5 + i * 100 + d) for i in range(nl) for d in (-1.8, 1.8)]),
         (4.2, [(x, 87.5 + i * 100) for i in range(nt) for x in (-3.3, 3.3)]),
     ):
-        selected = [
-            c for c in arcs if math.isclose(c["radius"], radius, abs_tol=1e-6)
-        ]
+        selected = [c for c in arcs if math.isclose(c["radius"], radius, abs_tol=1e-6)]
         actual = sorted(tuple(round(v, 6) for v in c["center_at"]) for c in selected)
         assert actual == sorted(tuple(round(v, 6) for v in p) for p in centers)
     return {
