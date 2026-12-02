@@ -7,6 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
+from forge.backend.solidcraft.edges import adjacent_faces
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.shape import (
     BodyMoveIR,
@@ -242,8 +243,8 @@ def _match(
             pick.edge_name is not None and name != pick.edge_name
         ):
             continue
-        adjacent = set(name.split("|"))
-        if len(adjacent) != 2 or not adjacent <= set(exact):
+        adjacent = adjacent_faces(name, set(exact))
+        if adjacent is None or len(adjacent) != 2:
             continue
         a, b = edge.get("start"), edge.get("end")
         if not isinstance(a, list) or not isinstance(b, list):

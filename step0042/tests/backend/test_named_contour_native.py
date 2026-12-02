@@ -235,19 +235,21 @@ def _wall_hook_derived_edge_history(mode):
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
-    with forge:
-        forge.execute(ModelIR((model.to_ir(),)))
-        (actual,) = forge.measure()
-        assert actual.closed
-        assert actual.minimum == pytest.approx((0, -7.5, 0))
-        assert actual.maximum == pytest.approx((32, 7.5, 57))
-        assert 0 < actual.volume_mm3 < 15 * 32 * 57
-        modifiers = [
-            c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
-        ]
-        assert len(modifiers) == 3
-        if mode == "named":
-            assert len(modifiers[0].references) == len(world)
-        forge.save(output / "model.sc")
-    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    return actual.volume_mm3
+    try:
+        with forge:
+            forge.execute(ModelIR((model.to_ir(),)))
+            (actual,) = forge.measure()
+            assert actual.closed
+            assert actual.minimum == pytest.approx((0, -7.5, 0))
+            assert actual.maximum == pytest.approx((32, 7.5, 57))
+            assert 0 < actual.volume_mm3 < 15 * 32 * 57
+            modifiers = [
+                c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
+            ]
+            assert len(modifiers) == 3
+            if mode == "named":
+                assert len(modifiers[0].references) == len(world)
+            forge.save(output / "model.sc")
+            return actual.volume_mm3
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

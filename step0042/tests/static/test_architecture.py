@@ -44,6 +44,7 @@ def test_layer_dependencies() -> None:
         },
         "shared/geometry/contour_reference.py": {"dataclasses"},
         "backend/solidcraft/named_edges.py": {
+            "forge.backend.solidcraft.edges",
             "__future__",
             "collections.abc",
             "math",
