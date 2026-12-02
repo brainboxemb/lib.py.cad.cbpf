@@ -104,7 +104,9 @@ class EmbeddedConnector:
                 "backend_execution",
                 details=details,
             )
-        if "error" in result:
+        # A successful feature inspection can contain nullable diagnostics.
+        # Preserve its payload; only a non-null error retains failure semantics.
+        if result.get("error") is not None:
             raise ForgeError(
                 "BACKEND_COMMAND_FAILED",
                 str(result["error"]),
