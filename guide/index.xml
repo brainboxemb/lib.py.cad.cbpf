@@ -393,16 +393,6 @@ completed qualification history.&lt;/p&gt;
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;S44&lt;/td&gt;
-					&lt;td&gt;Basic 2D shapes and API documentation&lt;/td&gt;
-					&lt;td&gt;#198; approved rounded rectangle, ellipse, regular polygon, named geometry cleanup&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;S45&lt;/td&gt;
-					&lt;td&gt;Primitive parametric placement parity and diagnostics&lt;/td&gt;
-					&lt;td&gt;#205; repair backend lowering, preserve existing API and native dependencies, audit related numeric restrictions&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
 					&lt;td&gt;S46&lt;/td&gt;
 					&lt;td&gt;Basic 3D shapes&lt;/td&gt;
 					&lt;td&gt;#198; cone/frustum, torus; preserve DEV placement semantics&lt;/td&gt;
@@ -475,7 +465,7 @@ completed qualification history.&lt;/p&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S60&lt;/td&gt;
 					&lt;td&gt;Remaining associative references&lt;/td&gt;
-					&lt;td&gt;Relative attachment, frame and bounding reference gaps not resolved by S45; scope based on audit&lt;/td&gt;
+					&lt;td&gt;#210; relative attachment, frame and topology gaps not resolved by S45; reprioritize on consumer evidence&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S61&lt;/td&gt;
@@ -507,7 +497,7 @@ Maintainer handoff 2026-12-02: finish the Forge-side integration now;
 perform final accepted-pin testing in the plugin project before S40.
 Permanent dev publication run 46869500248 started after merge.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;priority-consumer-parity-correction-205&#34;&gt;Priority consumer parity correction (#205)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;priority-consumer-parity-correction-205&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#priority-consumer-parity-correction-205&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid &lt;code&gt;Box(length_mm, width_mm, height_mm, anchor=BOTTOM)&lt;/code&gt; input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See &lt;a href=&#34;changes/0068-parametric-placement-parity.md&#34;&gt;change 0068&lt;/a&gt;. S41–S43 are accepted on dev; S44 is under qualification.&lt;/p&gt;
+    &lt;a href=&#34;#priority-consumer-parity-correction-205&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid &lt;code&gt;Box(length_mm, width_mm, height_mm, anchor=BOTTOM)&lt;/code&gt; input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See &lt;a href=&#34;changes/0068-parametric-placement-parity.md&#34;&gt;change 0068&lt;/a&gt;. S41–S45 are accepted on dev. Consumer may pin step0045 at 24400e45779f6b80c97305fc0114663a315a0bc2; independent exp qualification remains consumer-owned. #210 tracks remaining reference gaps. S46–S48 approved 2026-12-02; see changes 0069–0071.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;basic-modeling-priority-and-risk-based-build-scope&#34;&gt;Basic modeling priority and risk-based build scope&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;basic-modeling-priority-and-risk-based-build-scope&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#basic-modeling-priority-and-risk-based-build-scope&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved the priority expansion on 2026-12-02. See &lt;a href=&#34;changes/0065-basic-modeling-and-risk-based-ci.md&#34;&gt;change 0065&lt;/a&gt;. S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;edge-modifiers-current-qualification-and-remaining-work&#34;&gt;Edge modifiers: current qualification and remaining work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;edge-modifiers-current-qualification-and-remaining-work&#34;&gt;&lt;/span&gt;
@@ -664,7 +654,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1–S43 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;S1–S44 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
