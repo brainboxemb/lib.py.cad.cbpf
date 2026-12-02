@@ -1,5 +1,8 @@
 # Change 0056 — Associative rectangular sketch patterns and profile selection
 
+> Public pattern signatures are superseded by approved [change 0059](0059-pattern-api.md).
+> Earlier native evidence remains valid; the internal IR and lowering are unchanged.
+
 Status: maintainer approved roadmap and implementation on 2026-12-01.
 S33 owns sketch patterns (rectangular, circular, mirror) and typed derived
 counts; S34 owns profile selection. S35–S37 tracked in canonical plan.
@@ -45,8 +48,8 @@ board = Box(840, 540, 15)
 with Sketch("Hole grid", plane=board.face(Faces.TOP)) as sketch:
     seed = Circle2D(d=hole_mm)
     grid = sketch.rectangular_pattern(
-        seed, count=nx_count, spacing=pitch_mm,
-        count2=ny_count, alignment="center", alignment2="center",
+        seed, count=(nx_count, ny_count), spacing=pitch_mm,
+        alignment="center",
     )
 
 model = board - sketch.extrude(through_all=True)
@@ -93,8 +96,8 @@ extrusion profile selection. Candidate spelling, qualify before exposing:
 
 ```python
 grid = sketch.rectangular_pattern(
-    seed, count=9, count2=7, spacing=76,
-    alignment="center", alignment2="center",
+    seed, count=(9, 7), spacing=76,
+    alignment="center",
     suppress=[(0, 0), (8, 6)],
 )
 ```

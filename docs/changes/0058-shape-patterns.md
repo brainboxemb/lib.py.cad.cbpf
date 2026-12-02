@@ -1,5 +1,8 @@
 # Change 0058 — S35 native shape patterns
 
+> Public pattern signatures are superseded by approved [change 0059](0059-pattern-api.md).
+> Earlier native evidence remains valid; the internal IR and lowering are unchanged.
+
 Status: roadmap approved 2026-12-01; native feasibility passed; detailed implementation pending.
 Depends on accepted S33/S34. Do not silently extend single-body downstream
 contracts to multi-body results.
@@ -37,7 +40,12 @@ whole bodies from a repeated native cut feature.
 
 ```python
 seed = Box(20, 10, 5)
-model = seed.rectangular_pattern(count=5, spacing=40)
+model = seed.linear_pattern(count=5, spacing=40, direction=Axis.X)
+
+# Two directions in a named plane:
+model = seed.rectangular_pattern(
+    count=(5, 3), spacing=(40, 30), plane=Plane.XY
+)
 ```
 
 A body pattern creates multiple distinct native bodies and one native
@@ -49,7 +57,8 @@ rather than assume a body or flatten a native copy to a rebuild.
 plate = Box(200, 80, 10)
 # Preserve an authored reference to the actual cut already applied to plate.
 cut = plate - Cylinder(d=8, h=20)
-model = cut.rectangular_pattern(feature=cut, count=4, spacing=30)
+model = cut.linear_pattern(feature=cut, count=4, spacing=30,
+                           direction=Axis.X)
 ```
 
 This feature spelling is a candidate, not an accepted API. Need a stable
@@ -78,7 +87,7 @@ if needed. Do not lower a path to manually sampled transforms.
   terminal body pattern, actual native source bindings and result validation.
   Preserve existing copy and Boolean behavior; explicit unsupported downstream
   multi-body operation diagnostics.
-- API and examples: consistent rectangular_pattern/circular_pattern/path_pattern
+- API and examples: consistent linear_pattern/rectangular_pattern/circular_pattern/path_pattern
   naming; original-inclusive counts; compare old Forge syntax and limitations.
   Native per-instance suppression remains feasibility item.
 
