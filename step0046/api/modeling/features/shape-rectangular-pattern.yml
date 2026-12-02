@@ -1,0 +1,35 @@
+id: features.shape-rectangular-pattern
+name: rectangular_pattern
+form: method
+summary: Create a native rectangular body or feature pattern.
+description: |
+  Alignment is start, center or end; the original stays fixed. Reversal
+  flips placement and the extra side of an even centered count.
+  Counts include the original. Without feature=, copies are distinct bodies
+  and the result is terminal. With feature=, repeat one named cut in the
+  source history. No per-instance suppression is qualified.
+usage:
+  - description: Pattern a body.
+    code: |
+      from forge import Box, Plane
+      
+      count_count = 4
+      pitch_mm = 30
+      
+      seed = Box(10, 6, 4)
+      model = seed.rectangular_pattern(
+          count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
+      )
+parameters:
+  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Counts along plane letters.}
+  - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared or paired pitches.}
+  - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Owner-local grid plane.}
+  - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: Start (default), center or end position of the original.}
+  - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Reverse direction.}
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Repeat the named cut instead of copying the body.}
+returns: Shape
+return_description: Pattern result.
+examples:
+  - name: rectangular pattern
+    file: examples/shape_pattern_rectangular/model.py
+    expected_file: examples/shape_pattern_rectangular/expected-ir.yml
