@@ -1,0 +1,303 @@
+{
+  "execution_id": "b24792d6-a1c0-4caf-91e6-845976281f46",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "FixtureBody"
+  ],
+  "simulated": true,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "connector": "stub",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "parameters.add",
+            "params": {
+              "name": "width_mm",
+              "expression": 60.0,
+              "unit": "mm"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"name\":\"width_mm\",\"unit\":\"mm\",\"value\":60,\"display_value\":60}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "parameters.add",
+            "params": {
+              "name": "wall_mm",
+              "expression": 3.0,
+              "unit": "mm"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"name\":\"wall_mm\",\"unit\":\"mm\",\"value\":3,\"display_value\":3}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "parameters.add",
+            "params": {
+              "name": "inner_mm",
+              "expression": "(width_mm - (2 * wall_mm))",
+              "unit": "mm"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"name\":\"inner_mm\",\"unit\":\"mm\",\"value\":54,\"display_value\":54}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "parameters.add",
+            "params": {
+              "name": "height_mm",
+              "expression": 10.0,
+              "unit": "mm"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"name\":\"height_mm\",\"unit\":\"mm\",\"value\":10,\"display_value\":10}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "parameters.add",
+            "params": {
+              "name": "scale_ratio",
+              "expression": 2.0,
+              "unit": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"name\":\"scale_ratio\",\"unit\":\"\",\"value\":2,\"display_value\":2}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.box",
+            "params": {
+              "length": "inner_mm",
+              "width": "((width_mm + inner_mm) / 2)",
+              "height": "((height_mm / 2) * scale_ratio)",
+              "operation": "new",
+              "center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "body_name": "Box"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"FixtureBody\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 60.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_mm",
+        "expression": "(width_mm - (2 * wall_mm))",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "scale_ratio",
+        "expression": 2.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "inner_mm",
+        "width": "((width_mm + inner_mm) / 2)",
+        "height": "((height_mm / 2) * scale_ratio)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    }
+  ]
+}
