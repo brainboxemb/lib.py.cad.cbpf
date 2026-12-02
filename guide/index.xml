@@ -408,6 +408,11 @@ completed qualification history.&lt;/p&gt;
 					&lt;td&gt;#174 B: injected native command session, observed identities and errors; standalone JSON-RPC adapter retained; real WIT host evidence in plugin repo&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
+					&lt;td&gt;S39a&lt;/td&gt;
+					&lt;td&gt;SolidCraft 0.53 runtime upgrade&lt;/td&gt;
+					&lt;td&gt;#187: after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
 					&lt;td&gt;S40&lt;/td&gt;
 					&lt;td&gt;Named profile and vertex edge selection&lt;/td&gt;
 					&lt;td&gt;from_profile(&amp;hellip;, sides=&amp;ldquo;both&amp;rdquo;), from_vertices(&amp;hellip;), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen&lt;/td&gt;
@@ -474,6 +479,9 @@ completed qualification history.&lt;/p&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
+&lt;p&gt;S39a is a separate compatibility milestone, not a feature expansion. If a
+numeric snapshot is required, allocate the next free step number at execution
+and update later reservations. Keep historical runtime pins unchanged.&lt;/p&gt;
 &lt;p&gt;S38/S39 deliberately retain #174&amp;rsquo;s explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
 SolidCraft plugin. Document storage/save/load, UI and RustPython interpreter
