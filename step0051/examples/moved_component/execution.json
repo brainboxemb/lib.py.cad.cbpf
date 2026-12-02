@@ -1,0 +1,120 @@
+{
+  "execution_id": "7f62ed7d-f8c1-4516-9c26-7bb8cfd538c0",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Neighbor",
+    "Plate"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    5
+  ],
+  "created_features": [
+    6
+  ],
+  "created_components": [
+    {
+      "component": 1,
+      "occurrence": 2,
+      "name": "Part",
+      "bodies": [
+        "Neighbor",
+        "Plate"
+      ],
+      "grounded": true,
+      "parent": 0,
+      "occurrence_name": null
+    }
+  ],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Part",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -15.0,
+          -15.0
+        ],
+        "body_name": "Neighbor"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -15.0,
+          -2.0
+        ],
+        "body_name": "Plate"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Hole",
+        "plane": {
+          "face": [
+            3.9444872453601074,
+            -1.0555127546398921,
+            8.0
+          ],
+          "body": "Plate",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          10,
+          5
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Plate"
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

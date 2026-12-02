@@ -1,0 +1,251 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.53.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 10.0,
+            "width": 20.0,
+            "height": 30.0,
+            "operation": "new",
+            "corner": [
+              -5.0,
+              -10.0,
+              -15.0
+            ],
+            "body_name": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.6016939999999997,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Box"
+            ],
+            "matrix": [
+              [
+                0.7071067811865476,
+                -0.7071067811865475,
+                0.0,
+                0.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865476,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 0.087742,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          10.606601717798213,\n          10.606601717798213,\n          15.0\n        ],\n        \"min\": [\n          -10.606601717798213,\n          -10.606601717798213,\n          -15.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 6000.000000000002\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 6000.000000000002\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0051/examples/rotate_45/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 12295,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0051/examples/rotate_45/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "screenshot",
+        "arguments": {
+          "view": "iso",
+          "width": 720,
+          "height": 540,
+          "grid": false,
+          "axes": false
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAtAAAAIcCAYAAADffZlTAAAnKklEQVR4Ae3AA6AkWZbG8f937o3IzKdyS2Oubdu2bdu2bdu2bWmMnpZKr54yMyLu+Xa3anqmhztr1a/u7i/NVVddddVVV1111VVXXfWiILjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelERXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qKjmqquuuuqqq6666qqrrnoRUTFXXXXVVVddddVVV1111YuG4Kqrrrrqqquuuuqqq656UVHBXHXVVVddddVVV1111VUvEoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFdVcddVVV1111VVXXXXVVS8igquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oqJirrrrqqquuuuqqq6666kVDcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4oK5qqrrrrqqquuuuqqq656kRBcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxXVXHXVVVddddVVV1111VUvIoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oqJirrrqqquuuuqqq6666qoXDcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWiopqrrrrqqquuuuqqq6666kVEBXPVVVddddVVV1111VVXvUgIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuKirnqqquuuuqqq6666qqrXjQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelERXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UVHPVVVddddVVV1111VVXvYgIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aKictVVV131v9T+/j61Vl40QuJFJCT+BULiBZLEv8Q2kgCwjSRsACMJG8BIwgYwkgCwjSQAbJB4vmzzgtgA5oWxAcyLwgYwL4ppmtje3uaqq6666n8hKlddddVV/0u92Zu9Jba56n8fSfzu7/4WV1111VX/C1G56qqrrvpfyjZv8EZvwkMf/nAADGCeD/PczBUyWFxhnosBAQDmRWVzmcRlNpdJYPNsAsyzCTDPJsA8mwDzbAIZzDMJBGAwgEA8mwHxLxEAYEA8iwCDAAOIy8T9BJhnE88iwCAAwdOe8hR+7Vd+iauuuuqq/6WoXHXVVVf9L7Zz7BhnrrmWq/73OHf2LFddddVV/4tRwVx11VVXXXXVfz1z1VVXXfW/EBVz1VVXXXXVVf/1zFVXXXXV/0YEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelFRueqqq676X8xcddVVV1111X8pKlddddVV/4uJq/63MVddddVV/6tRueqqq6666qr/QuKqq6666n81qrnqqquuuuqq/3rmqquuuup/JYKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVlauuuuqq/8XMVf/bmKuuuuqq/9UIrrrqqquuuuqqq6666qoXFZWrrrrqqv/FxFX/24irrrrqqv/VCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlRUzFVXXXXV/1rmqv9tzDOZq6666qr/jQiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oqKCueqqq67630pc9b+NuJ+56qqrrvpfiOCqq6666qqrrrrqqquuelFRzVVXXXXVVVf91zNXXXXVVf8rEVx11VVXXXXVVVddddVVLyoqV1111VX/i5mr/rcxV1111VX/qxFcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRUXlqquuuup/MXHV/zbiqquuuup/NYKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qKhcddVVV/0vZq7638ZcddVVV/2vRnDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFRVz1VVXXfW/lrjqfxvxTOaqq6666n8jgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oqOaqq6666qqr/uuZq6666qr/lahcddVVV/0vZq7638ZcddVVV/2vRnDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFZWrrrrqqv/FxFX/24irrrrqqv/VqGCuuuqqq6666r+eueqqq676X4jgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyoqV1111VX/i5mr/rcxV1111VX/qxFcddVVV1111VVXXXXVVS8qKlddddVV/4uJq/63EVddddVV/6sRXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qKiYq6666qqrrvqvZ6666qqr/jeimquuuuqq/73MVf/bmCvMVVddddX/SlSuuuqqq/4XE1ddddVVV131X4rKVVddddVVV/0XElddddVV/6sRXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpRUcFcddVVV1111X89c9VVV131vxDBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLimpz1VVXXXXVVf/lbK666qqr/jciuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelERXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFNVddddVVV131X89cddVVV/2vRHDVVVddddVVV1111VVXvaiomKuuuuqqq676r2euuuqqq/43ooK56qqrrrrqqv965qqrrrrqfyGCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvaioXHXVVVddddV/KXHVVVdd9b8Ylauuuuqqq676L2Wuuuqqq/4Xo3LVVVdd9b+ZxFVXXXXVVVf9F6Jy1VVXXfW/mc1V/8uIq6666qr/zQiuuuqqq6666qqrrrrqqhcVlauuuuqqq676r2Suuuqqq/43o3LVVVddddVV/6XEVVddddX/YlSuuuqqq/43k7jqqquuuuqq/0IEV1111VVXXXXVVVddddWLimquuuqqq6666r+QuMxcddVVV/2vRHDVVVddddVVV1111VVXvaioXHXVVVf9b2au+l/HXHXVVVf9L0blqquuuup/M3HV/zriqquuuup/MSrmqquuuuqqq/7rmauuuuqq/40Irrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuKCuaqq6666qqr/uuZq6666qr/hahcddVVV1111X8hcdVVV131vxrBVVddddVVV1111VVXXfWionLVVVddddVV/4XMVVddddX/agRXXXXVVVddddVVV1111YuKaq666qqrrrrqv5656qqrrvpficpVV1111f9i4qqrrrrqqqv+SxFcddVVV1111VVXXXXVVS8qKlddddVVV131X0hcddVVV/2vRnDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFRVz1VVXXXXVVf/1zFVXXXXV/0YEV1111VVXXXXVVVddddWLispVV1111VVX/RcyV1111VX/qxFcddVVV1111VVXXXXVVS8qKlddddVVV131X0hcddVVV/2vRuWqq6666n8xc9VVV1111VX/pahcddVVV1111X8hc9VVV131vxrBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlRUY6666qqr/re66447CInLBBhAgEGAeYHMswkwz4cBARgQGMAgwPwvJMBcJoENABIAGBDPlwBzhfiXCDCXSVxmA3DXHXcAYMxVV1111f9CVK666qqr/hf74z/8fSRhrhD/2wkwVwgE2IBAgA0ACATYgECADQgE2PxPZZurrrrqqv/FqFx11VVX/S/2qq/+Gtx8yy1c9b/H7bfdxh/83u9y1VVXXfW/FMFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qKuaqq6666qqr/uuZq6666qr/jQiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpRUbnqqquu+l/NXPW/jbnqqquu+l+Maq666qqrrrrqv5656qqrrvpficpVV1111f9q4qr/bcRVV1111f9iBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRQVz1VVXXXXVVf/1zFVXXXXV/0IEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelFRMVddddVV/4uZq/63MZeZq6666qr/jQiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oqJy1VVXXfW/mrjqfxtx1VVXXfW/GMFVV1111VVXXXXVVVdd9aKimquuuuqqq676r2euuuqqq/5XIrjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelFRueqqq676X81c9b+Nueqqq676X4zgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvaioXHXVVVf9ryau+t9GXHXVVVf9L0Zw1VVXXXXVVVddddVVV72oqJirrrrqqquu+q9nrrrqqqv+N6Jy1VVXXfW/mrnqfxtz1VVXXfW/GBXMVVddddVVV/3XM1ddddVV/wsRXHXVVVddddVVV1111VUvKqq56qqrrrrqqv965qqrrrrqfyWCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aKictVVV131v5q46n8bcdVVV131vxjBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlRUrrrqqqv+VzNX/W9jrrrqqqv+FyO46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyoq5qqrrrrqqqv+65mrrrrqqv+NqOaqq6666qqr/uuZq6666qr/lQiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oqJy1VVXXfW/mrjqfxtx1VVXXfW/GMFVV1111VVXXXXVVVdd9aKigrnqqquu+t/LXPW/jbnCXHXVVVf9L0Rw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWionLVVVdd9b+Yuep/G3PVVVdd9b8alauuuuqq/8XEVf/biKuuuuqq/9UIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVFSuuuqqq/5XE1f9byOuuuqqq/4Xo9pcddVVV1111X85m6uuuuqq/40Irrrqqquuuuqqq6666qoXFZWrrrrqqv/VzFX/25irrrrqqv/FCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlRUrrrqqqv+FzNX/W9jrrrqqqv+VyO46qqrrrrqqquuuuqqq15UVK666qqr/hcTV/1vI6666qqr/lejctVVV131v5m56n8bc9VVV131vxkVzFVXXXXV/1riqv9txDOZq6666qr/hQiuuuqqq6666qqrrrrqqhcVlauuuuqq/9XEVf/biKuuuuqq/8WoXHXVVVf9r2au+t/GXHXVVVf9L0Zw1VVXXXXVVVddddVVV72oqOaqq6666qqr/uuZq6666qr/laiYq6666qqrrvqvZ6666qqr/jciuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWionLVVVdd9b+auOp/G3HVVVdd9b8YwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4pqrrrqqquuuuq/nrnqqquu+l+J4Kqrrrrqqquuuuqqq656UVHBXHXVVVddddV/PXPVVVdd9b8Qlauuuuqq/9XMVf/bmKuuuuqq/8WomKuuuuqqq676r2euuuqqq/43Irjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelERXHXVVVddddVVV1111VUvKipXXXXVVf+riav+txFXXXXVVf+LEVx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aKimquuuuqqq676r2euuuqqq/5XIrjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelERXHXVVVddddVVV1111VUvKirmqquuuuqqq/7rmauuuuqq/42oXHXVVVf9r2au+t/GXHXVVVf9L0Zw1VVXXXXVVVddddVVV72oqGCuuuqqq/73Elf9byOuMFddddVV/wsRXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oqKaq6666qqrrvqvZ6666qqr/lciuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oqJirrrrqqquu+q9nrrrqqqv+NyK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFdWYq6666qqrrvqvZsxVV1111f9CBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVFTMVVddddVVV/3XM1ddddVV/xsRXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oqKaq6666qqrrvqvZ6666qqr/lciuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qKpirrrrqqquu+q9nrrrqqqv+FyK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyoq5qqrrrrqfzFz1f825jJz1VVXXfW/EcFVV1111VVXXXXVVVdd9aKictVVV131v5q46n8bcdVVV131vxjBVVddddVVV1111VVXXfWiopqrrrrqqquu+q9nrrrqqqv+VyK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpRUbnqqquu+l/NXPW/jbnqqquu+l+M4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oqFx11VVX/a8mrvrfRlx11VVX/S9GcNVVV1111VVXXXXVVVe9qKhcddVVV/2vZq7638ZcddVVV/0vRgVz1VVXXXXVVf/1zFVXXXXV/0JUzFVXXXXVVVf91zNXXXXVVf8bEVx11VVXXXXVVVddddVVLyqqueqqq6666qr/euaqq6666n8lgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelERXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UVJurrrrqqquu+i9nc9VVV131vxGVq6666qr/zcxV/9uYq6666qr/zahcddVVV/0vZq7638ZcddVVV/2vRuWqq6666n8zcdX/NuKqq6666n8zKpirrrrqqv+txFX/24j7mauuuuqq/4UIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656UVG56qqrrvrfzFz1v4256qqrrvrfjMpVV1111f9i5qr/bcxVV1111f9qBFddddVVV1111VVXXXXVi4rKVVddddX/ZuKq/23EVVddddX/ZgRXXXXVVVddddVVV1111YuKaq666qqr/vcSV/1vI64wV1111VX/K1ExV1111VVXXfVfz1x11VVX/W9EcNVVV1111VVXXXXVVVe9qKhcddVVV/1vZq7638ZcddVVV/1vRnDVVVddddVVV1111VVXvaioXHXVVVf9L2au+t/GXHXVVVf9r0Zw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxWVq6666qr/zcRV/9uIq6666qr/zQiuuuqqq6666qqrrrrqqhcVFcxVV1111f9W4qr/bcT9zFVXXXXV/0IEV1111VVXXXXVVVddddWLispVV1111f9m5qr/bcxVV1111f9mBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpRUc1VV1111f9e5qr/bcwV5qqrrrrqfyWCq6666qqrrrrqqquuuupFReWqq6666n8zcdX/NuKqq6666n8zKuaqq6666qqr/uuZq6666qr/jQiuuuqqq6666qqrrrrqqhcVlauuuuqq/8XEVf/biKuuuuqq/9UIrrrqqquuuuqqq6666qoXFZWrrrrqqv/NzFX/25irrrrqqv/NCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWionLVVVdd9b+Yuep/G3PVVVdd9b8awVVXXXXVVVddddVVV131oqJy1VVXXfW/mbjqfxtx1VVXXfW/GcFVV1111VVXXXXVVVdd9aKimquuuuqqq676r2euuuqqq/5XonLVVVdd9b+YuOp/G3HVVVdd9b8aFcxVV1111VVX/dczV1111VX/C1G56qqrrvrfzFz1v4256qqrrvrfjOCqq6666qqrrrrqqquuelFRMVddddVVV131X89cddVVV/1vROWqq6666n8xc9X/Nuaqq6666n81gquuuuqqq6666qqrrrrqRUXlqquuuup/M3HV/zbiqquuuup/M4Krrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qKhcddVVV/0vJq7630ZcddVVV/2vRnDVVVddddVVV1111VVXvaioXHXVVVf9b2au+t/GXHXVVVf9b0Zw1VVXXXXVVVddddVVV72oqOaqq6666qqr/uuZq6666qr/lQiuuuqqq6666qqrrrrqqhcVlauuuuqq/8UsrvpfxuKqq6666n8zgquuuuqqq6666qqrrrrqRUVw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxUVc9VVV131v5a46n8b8Uzmqquuuup/IyqYq6666qqrrvqvZ6666qqr/heictVVV131v9jh4RGXdne5n3luBgDEs9j8a5krxLOZBzIAIJ7NYEA8k7jCYK4QgACDeTbxbOYKAQgwlxkQgLjCPJt4NnOFABBgnk08JwPiRSSeDwEgwDybuOLo8Iirrrrqqv/FqFx11VVX/S8lib/+y7/gr7nqfxtJXHXVVVf9L4X++nG3mquuuuqq/4UODw8ppfAvEc8kAPGiEIDEv0QCEC+IACRsAyDA/McSYK6QBDbmhTE2/zIb86IymMvMv6y1xubmJlddddVV/wtRueqqq676X2pzc5Orrrrqqquu+i9GcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcV1Vx11VVXXXXVVVddddVVLyKCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qKuaqq6666qqrrrrqqquuetEQXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qAiuuuqqq6666qqrrrrqqhcVFcxVV1111VVXXXXVVVdd9SKhmquuuuqqq6666qqrrrrqRURw1VVXXXXVVVddddVVV72oCK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLiuCqq6666qqrrrrqqquuelERXHXVVVddddVVV1111VUvKoKrrrrqqquuuuqqq6666kVFcNVVV1111VVXXXXVVVe9qKiYq6666qqrrrrqqquuuupFQ3DVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVFRz1VVXXXXVVVddddVVV72ICK666qqrrrrqqquuuuqqFxXBVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlQEV1111VVXXXXVVVddddWLigrmqquuuuqqq6666qqrrnqREFx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aKiYq666qqrrrrqqquuuuqqFw3BVVddddVVV1111VVXXfWiIrjqqquuuuqqq6666qqrXlRUc9VVV1111VVXXXXVVVe9iAiuuuqqq6666qqrrrrqqhcVwVVXXXXVVVddddVVV131oiK46qqrrrrqqquuuuqqq15UBFddddVVV1111VVXXXXVi4rgqquuuuqqq6666qqrrnpREVx11VVXXXXVVVddddVVLyqCq6666qqrrrrqqquuuupFRXDVVVddddVVV1111VVXvagIrrrqqquuuuqqq6666qoXFcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVFQwV1111VVXXXXVVVddddWLhOCqq6666qqrrrrqqquuelFRMVddddVVV1111VVXXXXVi4Zqrrrqqquuuuqqq6666qoXEcFVV1111VVXXXXVVVdd9aIiuOqqq6666qqrrrrqqqteVARXXXXVVVddddVVV1111YuK4Kqrrrrqqquuuuqqq656URFcddVVV1111VVXXXXVVS8qgquuuuqqq6666qqrrrrqRcU/ArM/xl4ZB1+DAAAAAElFTkSuQmCC",
+            "mimeType": "image/png",
+            "type": "image"
+          },
+          {
+            "text": "{\"bytes\":10083,\"height\":540,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":720}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
