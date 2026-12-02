@@ -44,9 +44,9 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S37 | Solid chamfer | #182 candidate on accepted S36; same selectors, equal/two-distance chamfer; #184 native flip orientation blocker |
-| S38 | Memory-based model compiler | #185 candidate, [change 0062](changes/0062-memory-based-model-compiler.md); #174 A: source bytes, logical diagnostics, file/memory IR parity, no required filesystem |
-| S39 | Embedded backend transport | #174 B: injected native command session, observed identities and errors; standalone JSON-RPC adapter retained; real WIT host evidence in plugin repo |
+| S37 | Solid chamfer | #182 bounded candidate: equal/two-distance chamfer; flip=True fails closed on 0.50.0, #184 re-probe on 0.53 |
+| S38 | Source-first model loading | #185 candidate; [change 0062](changes/0062-memory-based-model-compiler.md); load_model(source), load_file_model(path), source/file IR parity; prior head 768 tests passed |
+| S39 | Embedded Connector Support | #189 implementation candidate, [change 0063](changes/0063-embedded-connector-support.md); direct WIT-compatible runner with shared backend, real host candidate plugin #6 |
 | S39a | SolidCraft 0.53 runtime upgrade | #187: after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
 | S40 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
 | S41 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
@@ -62,7 +62,9 @@ completed qualification history.
 | S51 | Parametric anchors | Previously S38; symbolic relative placement and bounding references; review |
 | S52 | Component parameters | Previously S39; publication and scoped child-local naming; review |
 
-S39a is a separate compatibility milestone, not a feature expansion. If a
+S39a is a separate compatibility milestone, not a feature expansion.
+Maintainer reports the new Docker images are built and undergoing
+production Forge regression tests; exact pins/results still need verification. If a
 numeric snapshot is required, allocate the next free step number at execution
 and update later reservations. Keep historical runtime pins unchanged.
 
@@ -89,8 +91,9 @@ and 46857735311 passed. S37 candidate #182 now uses the accepted S36
 predecessor. Native two-distance geometry and parameter edit/reopen work;
 #184 tracks flip: direct native tests on identical saved source have not
 shown the required orientation exchange with index picks. Do not mark
-flip qualified from volume or a stored flag alone. No workaround or
-public compatibility change without review.
+flip qualified from volume or a stored flag alone. The 0.50.0 candidate
+explicitly rejects flip=True at native translation while preserving the IR
+and public parameter. Re-test on 0.53; no synthetic geometry workaround.
 
 S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
