@@ -89,6 +89,10 @@ then review the concrete public API. S38/S39 retain the postponed
 parametric-anchor and component-parameter scope; no accepted snapshot is
 renumbered. Revisit priority after basic modeling acceptance.
 
+[Change 0061](changes/0061-edge-modifiers.md) describes the bounded shared
+edge selector and solid modifiers. Native feasibility probe #169 in progress;
+initial modes are constant-radius fillet and equal-distance chamfer.
+
 ### Carried modeling limitations
 
 - #122: cross-group copy/placement dependencies. No synthetic source rebuild.
