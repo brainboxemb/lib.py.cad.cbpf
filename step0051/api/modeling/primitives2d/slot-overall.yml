@@ -1,0 +1,40 @@
+{
+  "id": "primitives2d.slot-overall",
+  "name": "SlotOverall2D",
+  "form": "constructor",
+  "summary": "Create a native straight slot profile.",
+  "description": "The two points are the overall axial endpoints; overall length must exceed width. Width is the full cap diameter. Fixed endpoints may have arbitrary direction; symbolic endpoints are limited to a shared horizontal or vertical axis. The native sketch preserves the intended length, center and width during edits. Use the existing Shape2D and Sketch workflows.",
+  "usage": [
+    {
+      "description": "Cut a slot through a plate.",
+      "code": "from forge import Box, Faces, Sketch, SlotOverall2D\n\nplate = Box(80, 80, 5)\nwith Sketch(\"Slots\", plane=plate.face(Faces.TOP)) as sketch:\n    SlotOverall2D((-15, 0), (15, 0), 8)\n\nmodel = plate - sketch.extrude(through_all=True)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "p0",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "First point in local sketch coordinates."
+    },
+    {
+      "name": "p1",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "Second point in local sketch coordinates."
+    },
+    {
+      "name": "width",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Positive full slot width."
+    }
+  ],
+  "returns": "SlotOverall2D",
+  "return_description": "One closed native profile.",
+  "examples": [
+    {
+      "name": "SlotOverall2D cut in plate",
+      "file": "examples/overall_slot/model.py",
+      "expected_file": "examples/overall_slot/expected-ir.yml"
+    }
+  ]
+}
