@@ -158,8 +158,16 @@ class SiteGenerator:
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
                 _modeling_pages(folder, data)
+                revision = data.get("source_sha", "")
+                guide_source = self._source.revision(revision) if revision else None
+                has_guide = self._authoring_page(folder, latest, guide_source)
                 lines[2:2] = [
-                    "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
+                    (
+                        "[Model Authoring Guide](model-authoring/) · "
+                        if has_guide
+                        else ""
+                    )
+                    + "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
                     "",
                 ]
         for step in steps:
@@ -273,6 +281,10 @@ class SiteGenerator:
             )
             if data is not None:
                 _modeling_pages(folder / "steps" / step, data)
+                if not candidate and self._authoring_page(
+                    folder / "steps" / step, step, source
+                ):
+                    lines.append("- [Model Authoring Guide](model-authoring/)")
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
@@ -386,6 +398,17 @@ class SiteGenerator:
         _page(folder / "steps" / step / "_index.md", step, "\n".join(lines))
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         return f"{status} | {totals}"
+
+    def _authoring_page(
+        self, folder: Path, step: str, source: str | None
+    ) -> bool:
+        """Render only the authoring guide from the matching source snapshot."""
+        path = f"{step}/model-authoring.md"
+        if not source or path not in self._source.files(source):
+            return False
+        text = self._source.read(source, path)
+        _page(folder / "model-authoring/index.md", "Model Authoring Guide", text)
+        return True
 
     def _model_results(
         self,
@@ -560,7 +583,15 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     links = [
         f"- [{_cell(titles[key])}]({key}/)" for key in categories if "/" not in key
     ]
-    links = _shape_overviews(folder, data) + links
+    overviews = _shape_overviews(data)
+    for slug, (title, body) in overviews.items():
+        if slug not in categories:
+            _page(folder / "api" / slug / "_index.md", title, body)
+    links = [
+        f"- [{title}]({slug}/)"
+        for slug, (title, _) in overviews.items()
+        if slug not in categories
+    ] + links
     geometry = data.get("geometry_types", [])
     if geometry:
         links.append("- [Geometry](geometry/)")
@@ -606,6 +637,8 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
                 '\n<span id="primitives2d-move"></span>\n\n'
                 "[2D transformations](../transformations/#primitives2d-move)\n"
             )
+        if key in overviews:
+            body = overviews[key][1] + "\n\n" + body
         _page(folder / "api" / key / "_index.md", titles[key], body)
     _page(
         folder / "cheatsheet/index.md",
@@ -614,9 +647,9 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     )
 
 
-def _shape_overviews(folder: Path, data: dict[str, Any]) -> list[str]:
+def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
     """Index operations by documented implementation owner, without duplicating them."""
-    links = []
+    overviews = {}
     for name, slug, primitive in (
         ("Shape", "shape", "primitives3d"),
         ("Shape2D", "shape2d", "primitives2d"),
@@ -660,15 +693,14 @@ def _shape_overviews(folder: Path, data: dict[str, Any]) -> list[str]:
             category = op.get("presentation_id", op["id"]).rsplit(".", 1)[0]
             category = category.replace(".", "/")
             anchor = operation_anchor(op["id"])
-            syntax = _cell(op["syntax"])
+            syntax = _cell(op["syntax"].replace("\n", " / "))
             label = _cell(op["name"])
             summary = _cell(op.get("summary", op["description"]))
             lines.append(
                 f"| [{label}](../{category}/#{anchor}) | `{syntax}` | {summary} |"
             )
-        _page(folder / "api" / slug / "_index.md", name, "\n".join(lines))
-        links.append(f"- [{name}]({slug}/)")
-    return links
+        overviews[slug] = (name, "\n".join(lines))
+    return overviews
 
 
 def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
