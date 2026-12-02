@@ -46,19 +46,20 @@ completed qualification history.
 | --- | --- | --- |
 | S47 | Dimensioned constants | #176; non-editable unit-bearing literals, native dependency proof |
 | S48 | Native straight Slot family | #177; all three constructors |
-| S49 | Native curved Slot family | #177; both constructors and full Slot Family verification |
-| S50 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
-| S51 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S52 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S53 | Text2D | #198; native text, engraving and raised labels; review |
-| S54 | Shell | Native wall thickness and open faces |
-| S55 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S56 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S57 | Loft | Native sections, exact tapered seam guide |
-| S58 | Sweep | Native profile/path and orientation |
-| S59 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S60 | Remaining associative references | #210; relative attachment, frame and topology gaps not resolved by S45; reprioritize on consumer evidence |
-| S61 | Component parameters | Publication and scoped child-local naming |
+| S49 | Input parameters, derived expressions and model authoring | #216; [change 0072](changes/0072-parameter-publication.md); one editable CSG size, agent guide and native edit proof |
+| S50 | Native curved Slot family | #177; [change 0073](changes/0073-curved-slots.md) requires separate API approval; both constructors and full Slot Family verification |
+| S51 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
+| S52 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S53 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S54 | Text2D | #198; native text, engraving and raised labels; review |
+| S55 | Shell | Native wall thickness and open faces |
+| S56 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S57 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S58 | Loft | Native sections, exact tapered seam guide |
+| S59 | Sweep | Native profile/path and orientation |
+| S60 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S61 | Remaining associative references | #210; relative attachment, frame and topology gaps not resolved by S45; reprioritize on consumer evidence |
+| S62 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -185,7 +186,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S58 for the full
+pattern/mirror contracts are identified early; reserve S60 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
