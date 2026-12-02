@@ -416,3 +416,9 @@ backend tests passed, including the native dimensional literal test
 without a pitch parameter (#176). Follow-up #169 compares point and index
 picks on an identical saved source and inspects the native definition.
 Do not declare flip qualified merely from an unchanged volume.
+
+S37 initial registered qualification 46858443310 passed 455 unit,
+51 integration, 178 native and one docs test; lint/format and static
+dependency registration failed. Correct exact formatter output and
+register the typed command's typing import. Native flip orientation
+remains separately blocked by #184 despite the successful volume tests.

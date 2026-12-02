@@ -96,9 +96,7 @@ def test_chamfer_uses_shared_selection(case, selector, count):
         (body,) = forge.measure()
         assert body.closed and body.volume_mm3 > 0
         (modifier,) = [
-            cmd
-            for cmd in backend.last_commands
-            if isinstance(cmd, EdgeModifierCommand)
+            cmd for cmd in backend.last_commands if isinstance(cmd, EdgeModifierCommand)
         ]
         payload = modifier.to_dict()
         assert payload["command"] == "solid.chamfer"

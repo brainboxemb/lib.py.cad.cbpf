@@ -958,10 +958,14 @@ class EdgeModifierIR:
                 "model_definition",
             )
         dimension = "radius" if self.kind == "fillet" else "distance"
-        object.__setattr__(self, "size", positive_scalar_dimension(self.size, dimension))
+        object.__setattr__(
+            self, "size", positive_scalar_dimension(self.size, dimension)
+        )
         if self.distance2 is not None:
             object.__setattr__(
-                self, "distance2", positive_scalar_dimension(self.distance2, "distance2")
+                self,
+                "distance2",
+                positive_scalar_dimension(self.distance2, "distance2"),
             )
 
     def to_dict(self) -> dict[str, object]:
