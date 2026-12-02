@@ -55,3 +55,38 @@ bytes. Current S39 pin a4b567d8 adds the fail-closed chamfer boundary
 and static/doc fixes; expanded host run 46866581920 is pending.
 Accept S37/S38/S39 in order and requalify the final pinned plugin
 before switching versions.
+
+## Qualification results — 2026-12-02
+
+Maintainer explicitly authorized DEV upgrade after accepted S39 pin in
+the plugin project. Its latest current-host cross-platform qualification
+46873204989 passed 38/39 on each platform; the one remaining case is
+RustPython syntax/runtime source-location diagnostic parity, not native
+model generation. Do not claim a green plugin baseline or waive its
+separate acceptance gate.
+
+S40 #193 uses the observed Docker digest
+sha256:4176c24f7ee45c0074bad51574efe0a7beced4bf5eb18963414f9c303e1a2550.
+Initial runtime-only run 46874027313: 177 native failures caused by
+standalone MCP notification/reply interleaving. The standalone session
+now traces server notifications separately, consumes valid notification
+envelopes until the matching request ID, bounds the count and continues
+to reject malformed responses. Embedded transport, frontend, IR and
+geometry expectations unchanged. Run 46874819238 passed all 179 native
+tests, including real resource notifications; one unit cleanup-order
+failure and one formatting failure corrected. Add cross-version
+migration test using exact published S39 saved design blob
+9321633857e86c7a473c9cce8b5a85cd996b2816. Final gate pending.
+
+Native #194 run 46874865346: both vertical-edge orientation assertions
+fail for index and point picks; all 179 other native tests passed.
+Upstream v0.53.0 crates/kernel/src/blend.rs lines 1244–1273 and
+2466–2487, and crates/kernel/src/blend_smlib.rs lines 410–411 explain
+that native flip selects the face leaning most up/down. If both faces
+lean alike, the first topological face wins for either direction.
+The upstream test explicitly requires that behavior on a vertical
+edge. This is native semantics, not an established kernel regression.
+Keep fail-closed Forge contract in S40 pending separate review of
+deterministic face choice and qualification of native top-side flip.
+Official release specifies design format 76; preserve original old
+documents when saving migrated copies in 0.53.
