@@ -121,9 +121,7 @@ class CurvedSlot2DIR(ProfileIR):
         else:
             raise invalid_contour("Unknown curved slot construction.")
         if not math.isfinite(radius) or not 0 < sweep < 360:
-            raise invalid_contour(
-                "Expected finite radius and sweep between 0 and 360."
-            )
+            raise invalid_contour("Expected finite radius and sweep between 0 and 360.")
         return radius, sweep
 
     def to_dict(self) -> dict[str, object]:
