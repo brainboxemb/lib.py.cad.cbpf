@@ -1,0 +1,33 @@
+id: features.fillet
+name: fillet
+form: method
+summary: Round selected edges with a native exact constant radius.
+description: |
+  Select owner-relative vertical, horizontal, parallel or all edges, a cardinal
+  pair, face boundaries or explicit XYZ picks. Curved horizontal membership
+  requires exact native planar evidence. No automatic tangent chaining.
+usage:
+  - description: Round the four vertical edges of a rectangular block.
+    code: |
+      from forge import Box, Edges
+      model = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL)
+  - description: Round the upper circular rim of a drilled plate.
+    code: |
+      from forge import Box, Cylinder
+      plate = Box(80, 50, 15) - Cylinder(d=12, h=30)
+      model = plate.fillet(2, edges=[(6, 0, 7.5)])
+parameters:
+  - {name: radius, type: Scalar, description: Positive radius in mm.}
+  - {name: edges, type: "Edges | Anchor | list[tuple[float, float, float]]", kind: keyword-only, default: Edges.VERTICAL, default_kind: symbol, description: Semantic edge selection or fixed XYZ picks.}
+returns: Shape
+return_description: One rounded body.
+examples:
+  - name: Vertical edges
+    file: examples/fillet_vertical/model.py
+    expected_file: examples/fillet_vertical/expected-ir.yml
+  - name: Top face edges
+    file: examples/fillet_top/model.py
+    expected_file: examples/fillet_top/expected-ir.yml
+  - name: Hole rim
+    file: examples/fillet_hole/model.py
+    expected_file: examples/fillet_hole/expected-ir.yml
