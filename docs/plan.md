@@ -45,7 +45,7 @@ completed qualification history.
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
 | S37 | Solid chamfer | #182 bounded candidate: equal/two-distance chamfer; flip=True fails closed on 0.50.0, #184 re-probe on 0.53 |
-| S38 | Source-first model loading | #185 candidate; [change 0062](changes/0062-memory-based-model-compiler.md); load_model(source), load_file_model(path), source/file IR parity; prior head 768 tests passed |
+| S38 | Source-first model loading | #185 candidate; [change 0062](changes/0062-memory-based-model-compiler.md); load_model(source), load_file_model(path), source/file IR parity; prior head 758 tests passed |
 | S39 | Embedded Connector Support | #189 implementation candidate, [change 0063](changes/0063-embedded-connector-support.md); direct WIT-compatible runner with shared backend, real host candidate plugin #6 |
 | S39a | SolidCraft 0.53 runtime upgrade | #187: after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
 | S40 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
