@@ -6,19 +6,16 @@ from dataclasses import dataclass
 from typing import Literal
 
 from forge.frontend.parameters import Scalar, dimension_value, round_dimension
+from forge.ir.coordinates import ScalarValue, ScalarXYZ
 from forge.ir.dimensions import positive_scalar_dimension
-from forge.ir.shape import (
+from forge.ir.primitives3d.hole import (
     CounterboreIR,
     CountersinkIR,
     Depth,
-    Face,
     HoleIR,
     HoleThreadIR,
-    Reference,
-    ScalarValue,
-    ScalarXYZ,
-    ShapeIR,
 )
+from forge.ir.shape import Face, Reference, ShapeIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Axis, Faces, Vector
 from forge.shared.geometry.frame import XYZ

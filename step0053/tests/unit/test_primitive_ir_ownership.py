@@ -19,9 +19,7 @@ def test_primitive_owns_neutral_support(shape, extent):
     primitive = shape.to_ir().geometry
     assert isinstance(primitive, PrimitiveGeometryIR)
     assert primitive.half_extents() == pytest.approx(extent)
-    assert primitive.anchor_offset(Anchor.BOTTOM) == pytest.approx(
-        (0, 0, -extent[2])
-    )
+    assert primitive.anchor_offset(Anchor.BOTTOM) == pytest.approx((0, 0, -extent[2]))
     assert shape.to_ir().orientation_frame() == primitive.orientation_frame()
 
 

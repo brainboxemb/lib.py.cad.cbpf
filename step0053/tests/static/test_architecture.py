@@ -7,6 +7,8 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 def test_layer_dependencies() -> None:
     allowed = {
         "frontend/primitives3d/hole.py": {
+            "forge.ir.coordinates",
+            "forge.ir.primitives3d.hole",
             "__future__",
             "dataclasses",
             "typing",
@@ -88,6 +90,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "ir/parameter_units.py": {
+            "forge.ir.primitives2d.slot",
+            "forge.ir.primitives3d.hole",
             "forge.ir.sketch",
             "forge.ir.sketch_pattern",
             "forge.ir.shape",
@@ -755,7 +759,28 @@ def test_layer_dependencies() -> None:
         },
         "ir/operations/__init__.py": set(),
         "ir/operations/origin.py": {"__future__", "abc", "typing", "forge.ir.shape"},
+        "ir/coordinates.py": {
+            "math",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
+        },
+        "ir/primitives3d/hole.py": {
+            "__future__",
+            "dataclasses",
+            "enum",
+            "typing",
+            "forge.ir.coordinates",
+            "forge.ir.dimensions",
+            "forge.ir.operations.origin",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+            "forge.shared.geometry.frame",
+            "forge.ir.shape",
+        },
         "ir/shape.py": {
+            "forge.ir.coordinates",
+            "forge.ir.primitives3d.hole",
             "forge.ir.operations.origin",
             "enum",
             "forge.ir.scalar",
