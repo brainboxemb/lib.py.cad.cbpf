@@ -510,3 +510,24 @@ Cone/Torus; finish S44 first. Consumer regression is valid public input rejected
 by numeric backend lowering, not a SolidCraft kernel failure. S44 #206 is
 unaccepted; native rounded-rectangle radius recompute and polygon construction
 identities under investigation. Maintain strict geometry checks.
+
+## 2026-12-02 — S44 accepted, S45 consumer proof
+
+S44 #206 accepted on dev db42600d5ea56d3e9d064373f3515c0eba639553.
+Exact accepted root tree 770ddbf74788c7e9f413de95e01998d0f2966052 is
+identical to tested 9dcc2237. Run 46923364598 passed lint, format, mypy
+(136 source files), 52 static/tooling, 537 unit, 51 integration, 224 native
+and 1 docs (865 tests; 152.8 seconds). YAML-first new planar constructors,
+Shape 2D / Named Geometry navigation and removal of duplicate contour
+methods. Rounded rectangle native constraints preserve its outside size
+when the radius changes; independent width/depth/radius edits and mixed
+sketch tests passed. Regular polygon construction support and tangent
+line are independently verified against native inspection. No historical
+snapshot changes or stable source promotion.
+
+S45 #209 preliminary run 46923793888 at a09bb28c passed all 1012 tests
+(52 tooling, 675 unit, 51 integration, 233 native, 1 docs) and mypy;
+lint/format findings were corrected. The original #205 catalog source
+and saved-design edits of all three dimensions passed. Final candidate
+must qualify and merge to dev before the maintainer resumes the CAD
+catalog exp lane. No consumer repository modification is authorized here.

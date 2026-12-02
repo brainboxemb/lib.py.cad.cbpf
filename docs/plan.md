@@ -44,7 +44,6 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S44 | Basic 2D shapes and API documentation | #198; approved rounded rectangle, ellipse, regular polygon, named geometry cleanup |
 | S45 | Primitive parametric placement parity and diagnostics | #205; repair backend lowering, preserve existing API and native dependencies, audit related numeric restrictions |
 | S46 | Basic 3D shapes | #198; cone/frustum, torus; preserve DEV placement semantics |
 | S47 | Dimensioned constants | #176; non-editable unit-bearing literals, native dependency proof |
@@ -90,7 +89,7 @@ Permanent dev publication run 46869500248 started after merge.
 
 ### Priority consumer parity correction (#205)
 
-Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S43 are accepted on dev; S44 is under qualification.
+Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S44 are accepted on dev. S45 preliminary native consumer qualification succeeded; final current-head qualification is required before consumer handoff. The catalog experiment should remain pinned until S45 is accepted.
 
 ### Basic modeling priority and risk-based build scope
 
@@ -277,4 +276,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S43 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S44 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
