@@ -1,0 +1,12 @@
+id: geometry.reference
+symbol: forge.Reference
+group: Geometric values
+value_type: dataclass
+usage:
+  - description: Use object-owned named references without manually constructing them.
+    code: |
+      from forge import Box, Cylinder
+
+      box = Box(60, 40, 10)
+      cyl = Cylinder(d=8, h=20)
+      model = box + cyl.attach(box.right, cyl.bottom)
