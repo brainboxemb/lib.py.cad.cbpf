@@ -45,8 +45,8 @@ completed qualification history.
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
 | S52 | Consumer Hole and face-reference parity | #228/#229; [change 0075](changes/0075-hole-reference-parity.md), PR #231; exact Plate, native +, d/r, deferred resolution |
-| S53 | Common backend execution model and first adapter boundary | #210; [change 0076](changes/0076-shared-backend-model.md); shared live identity/result and planar selector contracts, no public API break |
-| S54 | SolidCraft adapter responsibility extraction | #210/#44/#122; move remaining generic execution/history policy based on real use cases |
+| S53 | Object-oriented IR ownership | #210; [change 0077](changes/0077-oo-ir-ownership.md); primitive polymorphism, focused operation/profile ownership and neutral dependency contracts |
+| S54 | Common backend execution model and SolidCraft adapter boundary | #210/#44/#122; [change 0076](changes/0076-shared-backend-model.md); shared execution, identity/history and planar selector contracts |
 | S55 | Associative reference and placement resolution | #210; symbolic attach/align, actual topology, explicit capability gaps |
 | S56 | Second CAD adapter feasibility | REQ-015; Mitcad native evidence, independent connectors |
 | S57 | Composition qualification | Audit matrix, independent consumer and production regressions; risk-based mandatory gate |
@@ -101,8 +101,8 @@ general composite placement support from Plate alone. Preserve native through-al
 actual face resolution and symbolic references. Port production sample plate,
 Hole family and relevant independent consumer regressions as contracts become
 available. The maintainer approved the shared-backend/adapter/connector direction;
-see [design](design/shared-backend-adapters-connectors.md). S53 is the first
-bounded extraction. S54–S57 remain scope reservations; no broad adapter rewrite
+see [design](design/shared-backend-adapters-connectors.md). S53 first corrects OO IR ownership at the maintainer's request. S54 is the first
+bounded shared-backend extraction. S54–S57 remain scope reservations; no broad adapter rewrite
 or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.
 
 ### Basic modeling priority and risk-based build scope
