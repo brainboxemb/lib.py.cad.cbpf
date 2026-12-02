@@ -543,7 +543,9 @@ class SolidCraftBackend(Backend):
                 isinstance(command, PatternCommand)
                 and command.feature_source is not None
             ):
-                command = command.bind_feature(execution.feature(command.feature_source))
+                command = command.bind_feature(
+                    execution.feature(command.feature_source)
+                )
             if step.pattern_path is not None:
                 if not isinstance(command, PatternCommand):
                     raise self._invalid("Expected path pattern command.")
