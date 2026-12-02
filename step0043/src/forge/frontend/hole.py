@@ -90,7 +90,9 @@ class Hole:
                 selector = Faces(target.name)
             except ValueError as error:
                 raise ForgeError(
-                    "INVALID_HOLE", "Expected a cardinal face datum.", "model_definition"
+                    "INVALID_HOLE",
+                    "Expected a cardinal face datum.",
+                    "model_definition",
                 ) from error
             normal = target.owner.local_frame().vector(
                 {
@@ -102,7 +104,7 @@ class Hole:
                     Faces.BACK: (0, 1, 0),
                 }[selector]
             )
-            directions = {
+            directions: dict[tuple[float, ...], Faces] = {
                 (0, 0, 1): Faces.TOP,
                 (0, 0, -1): Faces.BOTTOM,
                 (-1, 0, 0): Faces.LEFT,

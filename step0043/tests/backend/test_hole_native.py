@@ -47,7 +47,9 @@ def test_native_hole(depth):
         assert after.volume_mm3 == pytest.approx(total - math.pi * 16 * length)
 
 
-@pytest.mark.parametrize("kind", ["simple", "counterbore", "countersink", "threaded", "face"])
+@pytest.mark.parametrize(
+    "kind", ["simple", "counterbore", "countersink", "threaded", "face"]
+)
 def test_native_hole_variants(kind):
     case = "hole_" + kind
     output, command = _runtime(case)
@@ -88,6 +90,7 @@ def test_native_hole_variants(kind):
         )
     )
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
 
 def test_face_hole_follows_upstream_height():
     output, command = _runtime("hole_face_parameter")

@@ -49,6 +49,7 @@ class HoleCommand(Command):
             params["depth"] = self.depth
         return {"command": "solid.hole", "params": params}
 
+
 @dataclass(frozen=True)
 class HolePointCommand(Command):
     """Draw a sketch point without constructing a material profile."""
