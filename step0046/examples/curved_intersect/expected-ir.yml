@@ -1,0 +1,40 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "intersect",
+        "left": {
+          "geometry": {
+            "type": "cylinder",
+            "diameter": 30,
+            "height": 10,
+            "axis": "Z"
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "sphere",
+            "radius": 10
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

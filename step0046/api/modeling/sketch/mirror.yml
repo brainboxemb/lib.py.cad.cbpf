@@ -1,0 +1,32 @@
+id: sketch.mirror
+name: mirror
+form: method
+receiver: sketch
+summary: Mirror sketch curves with native symmetry constraints.
+description: |
+  Creates constrained copies across local Axis.X or Axis.Y. Source geometry
+  and generated curves remain distinct. Mirroring a previous pattern binds
+  its initial native source curves.
+usage:
+  - description: Mirror sketch curves with native symmetry constraints.
+    code: |
+      from forge import Axis, Box, Circle2D, Faces, Sketch
+      
+      position_mm = 20
+      hole_mm = 8
+      
+      plate = Box(100, 80, 10)
+      with Sketch("Mirrored holes", plane=plate.face(Faces.TOP)) as sketch:
+          seed = Circle2D(d=hole_mm).move(y=position_mm)
+          sketch.mirror(seed, Axis.X)
+      
+      model = plate - sketch.extrude(through_all=True)
+parameters:
+  - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
+  - {name: axis, type: Axis, description: Local X or Y axis.}
+returns: SketchPattern
+return_description: Owner-local source and generated curves for later sketch operations.
+examples:
+  - name: Mirror sketch curves with native symmetry constraints.
+    file: examples/sketch_pattern_mirror/model.py
+    expected_file: examples/sketch_pattern_mirror/expected-ir.yml
