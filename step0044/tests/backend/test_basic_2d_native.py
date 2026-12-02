@@ -221,3 +221,37 @@ def test_rounded_rectangle_with_other_sketch_geometry():
             assert body.volume_mm3 == pytest.approx(area * 10)
             assert body.minimum == pytest.approx((-30, -20, 0), abs=1e-6)
             assert body.maximum == pytest.approx((30, 20, 10), abs=1e-6)
+
+
+def test_rounded_rectangle_all_symbolic_dimensions():
+    output, command = _runtime("rounded_rectangle_all_dimensions")
+    width = Parameter("width_mm", 60)
+    depth = Parameter("depth_mm", 40)
+    radius = Parameter("radius_mm", 5)
+    profile = RoundedRectangle2D(width, depth, radius=radius).move(2, 3)
+    model = ModelIR((profile.extrude(10).to_ir(),))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(model)
+        forge.save(output / "model.sc")
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        for name, value, w, d, r in (
+            ("width_mm", 70, 70, 40, 5),
+            ("depth_mm", 50, 70, 50, 5),
+            ("radius_mm", 8, 70, 50, 8),
+        ):
+            response = _query(
+                reopened, "parameters.change", {"name": name, "expression": value}
+            )
+            assert response["errors"] == []
+            (body,) = fresh.measure()
+            assert body.closed
+            assert body.volume_mm3 == pytest.approx((w * d - (4 - math.pi) * r**2) * 10)
+            assert body.minimum == pytest.approx((2 - w / 2, 3 - d / 2, 0), abs=1e-6)
+            assert body.maximum == pytest.approx((2 + w / 2, 3 + d / 2, 10), abs=1e-6)
