@@ -7,8 +7,6 @@ from dataclasses import asdict
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge import ArcTo, Axis, Circle2D, Close, LineTo, Path2D, Rectangle2D, Sketch, Start
-from forge import cadmath
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
@@ -20,11 +18,11 @@ from forge.forge import Forge
 MODEL = """from forge import ArcTo, Axis, Circle2D, Close, LineTo, Path2D, Rectangle2D, Sketch, Start, cadmath
 
 length_mm = 250
-ROUND_PITCH_MM = 50
-REPEAT_PITCH_MM = 100
-round_count = cadmath.floor((length_mm - 18.75) / ROUND_PITCH_MM) + 1
-longitudinal_count = cadmath.floor((length_mm - 42.5) / REPEAT_PITCH_MM) + 1
-transverse_count = cadmath.floor((length_mm - 91.7) / REPEAT_PITCH_MM) + 1
+round_pitch_mm = 50
+repeat_pitch_mm = 100
+round_count = cadmath.floor((length_mm - 18.75) / round_pitch_mm) + 1
+longitudinal_count = cadmath.floor((length_mm - 42.5) / repeat_pitch_mm) + 1
+transverse_count = cadmath.floor((length_mm - 91.7) / repeat_pitch_mm) + 1
 
 with Sketch("Flat mounting rail") as sketch:
     Rectangle2D(27, length_mm).move(y=length_mm / 2)
@@ -45,9 +43,9 @@ with Sketch("Flat mounting rail") as sketch:
         ArcTo(through=(-7.5, 0), end=(-3.3, -4.2)),
         Close(),
     ]).move(y=87.5)
-    sketch.linear_pattern(round_hole, count=round_count, spacing=ROUND_PITCH_MM, direction=Axis.Y)
-    sketch.linear_pattern(longitudinal_slot, count=longitudinal_count, spacing=REPEAT_PITCH_MM, direction=Axis.Y)
-    sketch.linear_pattern(transverse_slot, count=transverse_count, spacing=REPEAT_PITCH_MM, direction=Axis.Y)
+    sketch.linear_pattern(round_hole, count=round_count, spacing=round_pitch_mm, direction=Axis.Y)
+    sketch.linear_pattern(longitudinal_slot, count=longitudinal_count, spacing=repeat_pitch_mm, direction=Axis.Y)
+    sketch.linear_pattern(transverse_slot, count=transverse_count, spacing=repeat_pitch_mm, direction=Axis.Y)
 
 model = sketch.extrude(1.25)
 """
