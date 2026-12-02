@@ -45,7 +45,7 @@ completed qualification history.
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
 | S50 | Native curved Slot family | #177; [change 0073](changes/0073-curved-slots.md) maintainer approved 2026-12-02; both constructors, expanded symbolic feasibility and full Slot Family verification |
-| S51 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
+| S51 | Flat parametric M8 mounting rail | #175; [change 0074](changes/0074-mounting-rail.md); exact native patterns/slots; length edits 150/250/350/1000 mm |
 | S52 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
 | S53 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
 | S54 | Text2D | #198; native text, engraving and raised labels; review |
@@ -85,7 +85,7 @@ Permanent dev publication run 46869500248 started after merge.
 
 ### Priority consumer parity correction (#205)
 
-Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S49 are accepted on dev. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f after permanent dev publication (run 46957916409); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 pending at this observation). S49 supersedes automatic named-derived declarations only from S49 onward.
+Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S49 are accepted on dev. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f (permanent dev run 46957916409 passed); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 passed). S49 supersedes automatic named-derived declarations only from S49 onward.
 
 ### Basic modeling priority and risk-based build scope
 
