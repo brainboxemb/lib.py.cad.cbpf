@@ -373,7 +373,8 @@ and sketch patterns after the scalar foundation; later review order follows
 concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code;
 use focused module tests, end-to-end examples and native edit/save/reopen proof.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;pattern-development-103&#34;&gt;Pattern development (#103)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;pattern-development-103&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#pattern-development-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved the following roadmap on 2026-12-01. Implement coherent
+    &lt;a href=&#34;#pattern-development-103&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer approved the roadmap on 2026-12-01 and reprioritized basic solid
+modeling on 2026-12-02. Implement coherent
 slices, qualify each snapshot, keep native feasibility limitations explicit.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -385,22 +386,27 @@ slices, qualify each snapshot, keep native feasibility limitations explicit.&lt;
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;S34&lt;/td&gt;
-					&lt;td&gt;Profile selection&lt;/td&gt;
-					&lt;td&gt;Exact region selection and explicit subsets/exclusions, including nested contours and holes&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
 					&lt;td&gt;S35&lt;/td&gt;
 					&lt;td&gt;Shape patterns&lt;/td&gt;
 					&lt;td&gt;Native rectangular, circular and path feature/body patterns; investigate instance suppression&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S36&lt;/td&gt;
+					&lt;td&gt;Solid fillet&lt;/td&gt;
+					&lt;td&gt;Native edge rounding, shared practical edge selectors, editable radius&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S37&lt;/td&gt;
+					&lt;td&gt;Solid chamfer&lt;/td&gt;
+					&lt;td&gt;Native edge beveling, shared edge selectors, editable distance&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S38&lt;/td&gt;
 					&lt;td&gt;Parametric anchors&lt;/td&gt;
 					&lt;td&gt;Symbolic anchors, relative placement and bounding references&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;S37&lt;/td&gt;
+					&lt;td&gt;S39&lt;/td&gt;
 					&lt;td&gt;Component parameters&lt;/td&gt;
 					&lt;td&gt;Automatic explicit publication and scoped naming of child-local parameters&lt;/td&gt;
 			&lt;/tr&gt;
@@ -419,7 +425,10 @@ Generated rectangular single-circle suppression uses native construction;
 retains flags for surviving instances on edit/reopen, can be re-enabled.
 Seed suppression, deleted/recreated suppressed instances, circular
 suppression and chaining suppressed grids are explicit limitations.&lt;/p&gt;
-&lt;p&gt;S34 change &lt;a href=&#34;changes/0057-profile-selection.md&#34;&gt;0057&lt;/a&gt;, candidate #165:
+&lt;p&gt;S34 change &lt;a href=&#34;changes/0057-profile-selection.md&#34;&gt;0057&lt;/a&gt;, accepted #165 on dev
+at b2eeef92. Combined S33/S34 final qualification 46831413141 passed all
+gates after formatting correction (664/676 tests respectively); permanent
+qualification/publication pending at this observation. S34:
 exact local XY material regions and fixed initial rectangular grid
 select/exclude; native feasibility #164 run 46743892053 passed. Explicit
 curve lists remain fixed after count expansion and can error on deleted
@@ -428,7 +437,21 @@ curves; do not treat as dynamic suppression. Preserve native diagnostics.&lt;/p&
 circular, open path body patterns and through-cut feature pattern feasibility
 all passed in #164. Next implement typed neutral intent, observed source
 bindings, explicit multi-body result contract and qualification. Do not
-emulate suppression or path copies in Python. S36–S37 follow in order.&lt;/p&gt;
+emulate suppression or path copies in Python. The maintainer approved the
+explicit named &lt;code&gt;with feature(&amp;quot;hole&amp;quot;) as hole:&lt;/code&gt; reference contract on
+2026-12-02; use &lt;code&gt;plate.linear_pattern(feature=hole, ...)&lt;/code&gt; for history
+patterns and omit feature= for body patterns. Path authoring still needs
+concrete review.&lt;/p&gt;
+&lt;h3 data-hextra-search-id=&#34;basic-solid-modeling-before-deeper-parametrization&#34;&gt;Basic solid modeling before deeper parametrization&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;basic-solid-modeling-before-deeper-parametrization&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#basic-solid-modeling-before-deeper-parametrization&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;changes/0060-basic-solid-modeling-priority.md&#34;&gt;Change 0060&lt;/a&gt;: maintainer
+requested fillet/chamfer ahead of the previously planned S36/S37.
+Prioritize breadth for useful simple parts. S36/S37 are native solid edge
+modifiers, not sketch corner rounding (S27). Share a small edge-selection
+contract rather than a general topology-query framework. Compare existing
+production Forge behavior, prove native edge identity and edit/reopen,
+then review the concrete public API. S38/S39 retain the postponed
+parametric-anchor and component-parameter scope; no accepted snapshot is
+renumbered. Revisit priority after basic modeling acceptance.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;carried-modeling-limitations&#34;&gt;Carried modeling limitations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;carried-modeling-limitations&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#carried-modeling-limitations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;#122: cross-group copy/placement dependencies. No synthetic source rebuild.&lt;/li&gt;
@@ -481,7 +504,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordering&#34;&gt;Ordering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordering&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;CI maintenance -&amp;gt; parameter foundation (#145) -&amp;gt; sketch patterns/profile selection (#103) -&amp;gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S33 are accepted on dev. S33 permanent qualification/publication is tracked in GitHub. Stable source promotion remains separate.&lt;/p&gt;
+    &lt;a href=&#34;#ordering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;CI maintenance -&amp;gt; parameter foundation (#145) -&amp;gt; sketch patterns/profile selection (#103) -&amp;gt; remaining feature reviews. Qualify each boundary; promote dev to main only after explicit review. S1–S34 are accepted on dev. Corrected S33/S34 permanent qualification/publication is tracked in GitHub. Stable source promotion remains separate.&lt;/p&gt;
 
       </description>
     </item>
