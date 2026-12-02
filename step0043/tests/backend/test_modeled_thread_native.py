@@ -2,7 +2,6 @@
 
 import math
 
-import pytest
 from test_parameters_native import _runtime
 
 from forge import Box, ThreadedHole, Vector
