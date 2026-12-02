@@ -45,7 +45,7 @@ completed qualification history.
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
 | S49 | Input parameters, derived expressions and model authoring | #216; [change 0072](changes/0072-parameter-publication.md); one editable CSG size, agent guide and native edit proof |
-| S50 | Native curved Slot family | #177; [change 0073](changes/0073-curved-slots.md) requires separate API approval; both constructors and full Slot Family verification |
+| S50 | Native curved Slot family | #177; [change 0073](changes/0073-curved-slots.md) maintainer approved 2026-12-02; both constructors, expanded symbolic feasibility and full Slot Family verification |
 | S51 | Flat parametric M8 mounting rail | #175; exact native patterns/slots; length edits 150/250/350/1000 mm |
 | S52 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
 | S53 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
