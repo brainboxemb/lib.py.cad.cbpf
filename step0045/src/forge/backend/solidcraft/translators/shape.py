@@ -209,7 +209,10 @@ class ShapeTranslator:
                 "BACKEND_UNSUPPORTED_OPERATION",
                 f"Numeric-only native lowering for {type(shape.geometry).__name__}.",
                 "backend_translation",
-                details={"cause": error.code, "operation": type(shape.geometry).__name__},
+                details={
+                    "cause": error.code,
+                    "operation": type(shape.geometry).__name__,
+                },
             ) from error
         if shape.feature_name is not None:
             if shape.feature_name in copies.named_features:
