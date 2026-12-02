@@ -45,7 +45,7 @@ completed qualification history.
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
 | S52 | Consumer Hole and face-reference parity | #228/#229; [change 0075](changes/0075-hole-reference-parity.md), PR #231; exact Plate, native +, d/r, deferred resolution |
-| S53 | Object-oriented IR ownership | #210; [change 0077](changes/0077-oo-ir-ownership.md); primitive polymorphism, focused operation/profile ownership and neutral dependency contracts |
+| S53 | Object-oriented frontend and IR ownership | #210; [change 0077](changes/0077-oo-ir-ownership.md); domain-aligned packages, primitive polymorphism, focused operation/profile ownership |
 | S54 | Common backend execution model and SolidCraft adapter boundary | #210/#44/#122; [change 0076](changes/0076-shared-backend-model.md); shared execution, identity/history and planar selector contracts |
 | S55 | Associative reference and placement resolution | #210; symbolic attach/align, actual topology, explicit capability gaps |
 | S56 | Second CAD adapter feasibility | REQ-015; Mitcad native evidence, independent connectors |
