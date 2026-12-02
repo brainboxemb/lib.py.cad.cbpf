@@ -422,3 +422,13 @@ S37 initial registered qualification 46858443310 passed 455 unit,
 dependency registration failed. Correct exact formatter output and
 register the typed command's typing import. Native flip orientation
 remains separately blocked by #184 despite the successful volume tests.
+
+S37 current-head qualification 46859223690 passed 48 static, 455 unit,
+51 integration, 178 native and one docs test. The native flip assertion
+in independent #169 remains red. To keep the approved plugin/0.53
+sequence independent of this unqualified option, bound S37's native
+contract to equal and asymmetric distances without flip. Preserve the
+public parameter and neutral IR intent, explicitly reject flip=True at
+SolidCraft 0.50.0 translation; do not silently produce the wrong bevel
+or substitute geometry. Requalify the bounded candidate. #184 remains
+open for direct orientation proof on 0.53; revisit the gate then.

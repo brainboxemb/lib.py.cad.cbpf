@@ -4,8 +4,9 @@ form: method
 summary: Bevel selected edges with native equal or unequal setbacks.
 description: |
   Uses the same semantic owner-local selection as fillet.
-  distance2 specifies a second adjacent-face setback; flip swaps the
-  native adjacent-face order. No automatic tangent chaining.
+  distance2 specifies a second adjacent-face setback. The neutral flip
+  intent is retained but SolidCraft 0.50.0 rejects flip=True pending native
+  orientation qualification (#184). No automatic tangent chaining.
 usage:
   - description: Bevel all vertical edges.
     code: |
@@ -14,11 +15,11 @@ usage:
   - description: Specify asymmetric setbacks for one cardinal edge.
     code: |
       from forge import Box, FRONT, LEFT
-      model = Box(80, 50, 15).chamfer(2, distance2=4, flip=True, edges=FRONT + LEFT)
+      model = Box(80, 50, 15).chamfer(2, distance2=4, edges=FRONT + LEFT)
 parameters:
   - {name: distance, type: Scalar, description: Positive setback in mm.}
   - {name: distance2, type: "Scalar | None", kind: keyword-only, default: null, description: Optional second positive setback in mm.}
-  - {name: flip, type: bool, kind: keyword-only, default: false, description: Swap the native adjacent-face setback order when distance2 is supplied.}
+  - {name: flip, type: bool, kind: keyword-only, default: false, description: Request reversed setback order; not yet qualified on SolidCraft 0.50.0.}
   - {name: edges, type: "Edges | Anchor | list[tuple[float, float, float]]", kind: keyword-only, default: Edges.VERTICAL, default_kind: symbol, description: Semantic selection or fixed XYZ picks.}
 returns: Shape
 return_description: One beveled body.

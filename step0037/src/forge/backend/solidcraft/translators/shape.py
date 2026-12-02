@@ -336,6 +336,12 @@ class ShapeTranslator:
                 return len(commands) - 1
             return mirrored
         if isinstance(geometry, EdgeModifierIR):
+            if geometry.flip:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Chamfer flip is not qualified on SolidCraft 0.50.0 (#184).",
+                    "backend_translation",
+                )
             source = self._realize(geometry.source, position, commands, copies)
             commands.append(
                 PlannedCommand(

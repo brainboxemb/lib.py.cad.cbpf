@@ -138,3 +138,13 @@ def test_asymmetric_chamfer_intent():
     assert geometry["distance2"] == 4
     assert geometry["flip"] is True
     assert geometry["edges"]["kind"] == "pair"
+
+
+def test_unqualified_native_flip_is_rejected_before_geometry_plan():
+    from forge.backend.solidcraft.translators import ShapeTranslator
+    from forge.ir.model import ModelIR
+
+    model = Box(80, 50, 15).chamfer(2, distance2=4, flip=True, edges=FRONT + LEFT)
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"

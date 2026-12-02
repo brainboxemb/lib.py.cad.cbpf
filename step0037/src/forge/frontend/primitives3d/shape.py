@@ -497,7 +497,8 @@ class Shape:
     ) -> Shape:
         """Bevel selected edges with equal or two independent setbacks in mm.
 
-        With distance2, flip exchanges the native adjacent-face order.
+        With distance2, flip requests reversed native adjacent-face order.
+        SolidCraft 0.50.0 rejects flip=True until orientation is qualified.
         The same owner-local selection vocabulary as fillet is used.
         """
         return self._edge_modifier("chamfer", distance, edges, distance2, flip)
