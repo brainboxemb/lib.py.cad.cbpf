@@ -1,0 +1,27 @@
+id: features.hole-on
+name: on
+form: method
+receiver: hole
+summary: Place a native hole on an actual planar face.
+description: |
+  Select the exact receiver's Face, or its unambiguous cardinal datum.
+  Offsets x and y are local to the attached native face sketch. By default
+  drill into the face; an explicit direction is passed to the native single
+  hole. The sketch point follows upstream face and parameter changes.
+  Ambiguous or missing faces and different receiver snapshots are rejected.
+usage:
+  - description: Drill a plate using a face-relative entry.
+    code: |
+      from forge import Box, Hole
+      plate = Box(60, 40, 10)
+      model = plate - Hole(d=6).on(plate.top, x=10, y=5)
+parameters:
+  - {name: target, type: "Face | Reference", description: Exact receiver face or cardinal datum.}
+  - {name: x, type: Scalar, kind: keyword-only, default: 0, description: Face-local X offset in mm.}
+  - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Face-local Y offset in mm.}
+returns: PlacedHole
+return_description: Placed operation; subtract it from the exact receiver.
+examples:
+  - name: Face hole
+    file: examples/hole_face/model.py
+    expected_file: examples/hole_face/expected-ir.yml
