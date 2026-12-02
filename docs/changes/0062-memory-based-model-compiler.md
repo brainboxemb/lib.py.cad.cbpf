@@ -5,12 +5,29 @@ canonical plan #178. S38 follows accepted S37; no historical snapshot edits.
 
 ## Contract
 
+Maintainer approved the public application API on 2026-12-02:
+
+```python
+forge = Forge()
+ir = forge.load_model(source, filename="model.py")  # str or bytes
+ir = forge.load_file_model(path)                   # Path or str
+```
+
+Source text/bytes are always source, never guessed to be a path. Missing
+filename uses "<model>"; it is a logical diagnostic label. The file adapter
+reads bytes and delegates to the public source API. No compatibility alias
+for the old path-taking load_model in this DEV snapshot. Migrate CLI,
+tests, examples, application documentation and plugin integration.
+Importing/constructing Forge and loading source must work without the
+standalone logging/pathlib modules; lazy-load the file/session adapters
+only when requested. Preserve normal standalone logging and diagnostics.
+
 Provide one internal `forge.model_compiler.compile_model_source(data, filename, *, logger=None)`
 entry point that consumes trusted Python source bytes and a logical name,
 not a physical path. The file loader delegates to the same compiler.
 Preserve existing preprocessing, explicit/implicit roots, function and
 component parameter scope, feature names, symbolic expressions and IR.
-No new public modeling exports or backend dependency. The compiler does
+No new consumer modeling exports or compiler backend dependency. The compiler does
 not open, save or rebuild a native document.
 
 Separate application I/O: type-only path and logging imports must not
