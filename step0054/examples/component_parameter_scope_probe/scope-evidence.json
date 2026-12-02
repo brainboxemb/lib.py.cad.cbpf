@@ -1,0 +1,914 @@
+{
+  "ir": {
+    "type": "model",
+    "objects": [
+      {
+        "type": "component",
+        "name": "Left",
+        "objects": [
+          {
+            "geometry": {
+              "type": "box",
+              "length": {
+                "type": "parameter",
+                "name": "shared_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 60.0
+                }
+              },
+              "width": {
+                "type": "parameter",
+                "name": "left__depth_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 40.0
+                }
+              },
+              "height": 10.0
+            },
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "type": "placement",
+        "target": 0,
+        "operation": "at",
+        "xyz": [
+          -100.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "type": "occurrence",
+        "source": 0,
+        "name": "Copy"
+      },
+      {
+        "type": "placement",
+        "target": 2,
+        "operation": "at",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "type": "component",
+        "name": "Right",
+        "objects": [
+          {
+            "geometry": {
+              "type": "box",
+              "length": {
+                "type": "parameter",
+                "name": "shared_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 60.0
+                }
+              },
+              "width": {
+                "type": "parameter",
+                "name": "right__depth_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 30.0
+                }
+              },
+              "height": 10.0
+            },
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "type": "placement",
+        "target": 4,
+        "operation": "at",
+        "xyz": [
+          100.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "type": "parameter",
+        "name": "shared_mm",
+        "unit": "mm",
+        "expression": {
+          "type": "literal",
+          "value": 60.0
+        }
+      },
+      {
+        "type": "parameter",
+        "name": "left__depth_mm",
+        "unit": "mm",
+        "expression": {
+          "type": "literal",
+          "value": 40.0
+        }
+      },
+      {
+        "type": "parameter",
+        "name": "right__depth_mm",
+        "unit": "mm",
+        "expression": {
+          "type": "literal",
+          "value": 30.0
+        }
+      }
+    ]
+  },
+  "execution": {
+    "execution_id": "c78c742f-0bdb-4603-9d1a-f6a0cf6b6cb7",
+    "backend": "solidcraft",
+    "created_bodies": [
+      "Box",
+      "Body1"
+    ],
+    "simulated": false,
+    "created_sketches": [],
+    "created_features": [],
+    "created_components": [
+      {
+        "component": 1,
+        "occurrence": 2,
+        "name": "Left",
+        "bodies": [
+          "Box"
+        ],
+        "grounded": true,
+        "parent": 0,
+        "occurrence_name": null
+      },
+      {
+        "component": 5,
+        "occurrence": 6,
+        "name": "Right",
+        "bodies": [
+          "Body1"
+        ],
+        "grounded": false,
+        "parent": 0,
+        "occurrence_name": null
+      }
+    ],
+    "created_occurrences": [
+      {
+        "component": 1,
+        "occurrence": 4,
+        "source": 2,
+        "parent": 0,
+        "name": "Copy"
+      }
+    ],
+    "placements": [
+      {
+        "occurrence": 2,
+        "transform": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -100.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "occurrence": 4,
+        "transform": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "occurrence": 6,
+        "transform": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            100.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  },
+  "before": {
+    "active": 0,
+    "active_path": [],
+    "components": [
+      {
+        "bodies": [],
+        "children": [
+          {
+            "component": 1,
+            "grounded": true,
+            "id": 2,
+            "name": "Left:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "component": 1,
+            "grounded": false,
+            "id": 4,
+            "name": "Left:2",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "component": 5,
+            "grounded": false,
+            "id": 6,
+            "name": "Right:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "construction": [],
+        "features": [],
+        "id": 0,
+        "name": "Untitled",
+        "occurrences": [],
+        "parent": null,
+        "sketches": []
+      },
+      {
+        "bodies": [
+          "Box"
+        ],
+        "children": [],
+        "construction": [],
+        "features": [
+          "Box1"
+        ],
+        "id": 1,
+        "name": "Left",
+        "occurrences": [
+          {
+            "component": 1,
+            "grounded": true,
+            "id": 2,
+            "name": "Left:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "component": 1,
+            "grounded": false,
+            "id": 4,
+            "name": "Left:2",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "parent": 0,
+        "sketches": []
+      },
+      {
+        "bodies": [
+          "Body1"
+        ],
+        "children": [],
+        "construction": [],
+        "features": [
+          "Box2"
+        ],
+        "id": 5,
+        "name": "Right",
+        "occurrences": [
+          {
+            "component": 5,
+            "grounded": false,
+            "id": 6,
+            "name": "Right:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "parent": 0,
+        "sketches": []
+      }
+    ],
+    "pending_moves": []
+  },
+  "shared_edit": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 32000.0,
+      "minimum": [
+        -140.0,
+        -20.0,
+        -5.0
+      ],
+      "maximum": [
+        -60.0,
+        20.0,
+        5.0
+      ]
+    },
+    {
+      "name": "Box (Left:2)",
+      "closed": true,
+      "volume_mm3": 32000.0,
+      "minimum": [
+        -40.0,
+        -20.0,
+        -5.0
+      ],
+      "maximum": [
+        40.0,
+        20.0,
+        5.0
+      ]
+    },
+    {
+      "name": "Body1",
+      "closed": true,
+      "volume_mm3": 24000.0,
+      "minimum": [
+        60.0,
+        -15.0,
+        -5.0
+      ],
+      "maximum": [
+        140.0,
+        15.0,
+        5.0
+      ]
+    }
+  ],
+  "local_edit": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 40000.0,
+      "minimum": [
+        -140.0,
+        -25.0,
+        -5.0
+      ],
+      "maximum": [
+        -60.0,
+        25.0,
+        5.0
+      ]
+    },
+    {
+      "name": "Box (Left:2)",
+      "closed": true,
+      "volume_mm3": 39999.99999999999,
+      "minimum": [
+        -40.0,
+        -25.0,
+        -5.0
+      ],
+      "maximum": [
+        40.0,
+        25.0,
+        5.0
+      ]
+    },
+    {
+      "name": "Body1",
+      "closed": true,
+      "volume_mm3": 24000.0,
+      "minimum": [
+        60.0,
+        -15.0,
+        -5.0
+      ],
+      "maximum": [
+        140.0,
+        15.0,
+        5.0
+      ]
+    }
+  ],
+  "after": {
+    "active": 0,
+    "active_path": [],
+    "components": [
+      {
+        "bodies": [],
+        "children": [
+          {
+            "component": 1,
+            "grounded": true,
+            "id": 2,
+            "name": "Left:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "component": 1,
+            "grounded": false,
+            "id": 4,
+            "name": "Left:2",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "component": 5,
+            "grounded": false,
+            "id": 6,
+            "name": "Right:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "construction": [],
+        "features": [],
+        "id": 0,
+        "name": "model",
+        "occurrences": [],
+        "parent": null,
+        "sketches": []
+      },
+      {
+        "bodies": [
+          "Box"
+        ],
+        "children": [],
+        "construction": [],
+        "features": [
+          "Box1"
+        ],
+        "id": 1,
+        "name": "Left",
+        "occurrences": [
+          {
+            "component": 1,
+            "grounded": true,
+            "id": 2,
+            "name": "Left:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "component": 1,
+            "grounded": false,
+            "id": 4,
+            "name": "Left:2",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "parent": 0,
+        "sketches": []
+      },
+      {
+        "bodies": [
+          "Body1"
+        ],
+        "children": [],
+        "construction": [],
+        "features": [
+          "Box2"
+        ],
+        "id": 5,
+        "name": "Right",
+        "occurrences": [
+          {
+            "component": 5,
+            "grounded": false,
+            "id": 6,
+            "name": "Right:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                100.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "parent": 0,
+        "sketches": []
+      }
+    ],
+    "pending_moves": []
+  },
+  "parameters": {
+    "shared_mm": {
+      "comment": "",
+      "display_value": 80.0,
+      "error": null,
+      "expression": "80",
+      "favorite": false,
+      "name": "shared_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d1",
+        "d4"
+      ],
+      "uses": [],
+      "value": 80.0
+    },
+    "left__depth_mm": {
+      "comment": "",
+      "display_value": 50.0,
+      "error": null,
+      "expression": "50",
+      "favorite": false,
+      "name": "left__depth_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d2"
+      ],
+      "uses": [],
+      "value": 50.0
+    },
+    "right__depth_mm": {
+      "comment": "",
+      "display_value": 30.0,
+      "error": null,
+      "expression": "30",
+      "favorite": false,
+      "name": "right__depth_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d5"
+      ],
+      "uses": [],
+      "value": 30.0
+    }
+  }
+}
