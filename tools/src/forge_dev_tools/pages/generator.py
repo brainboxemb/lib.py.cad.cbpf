@@ -158,8 +158,20 @@ class SiteGenerator:
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
                 _modeling_pages(folder, data)
+                guide = f"{latest}/model-authoring.md"
+                if head and guide in source_files:
+                    _page(
+                        folder / "model-authoring/index.md",
+                        "Model Authoring Guide",
+                        self._source.read(head, guide),
+                    )
                 lines[2:2] = [
-                    "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
+                    (
+                        "[Model Authoring Guide](model-authoring/) · "
+                        if head and guide in source_files
+                        else ""
+                    )
+                    + "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
                     "",
                 ]
         for step in steps:
@@ -273,6 +285,14 @@ class SiteGenerator:
             )
             if data is not None:
                 _modeling_pages(folder / "steps" / step, data)
+                guide = f"{step}/model-authoring.md"
+                if source and guide in files and not candidate:
+                    _page(
+                        folder / "steps" / step / "model-authoring/index.md",
+                        "Model Authoring Guide",
+                        self._source.read(source, guide),
+                    )
+                    lines.append("- [Model Authoring Guide](model-authoring/)")
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
