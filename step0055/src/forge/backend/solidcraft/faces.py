@@ -19,6 +19,7 @@ class NativeFace:
     point: XYZ
     normal: XYZ
     exact: bool
+    name: str | None = None
 
 
 def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeFace:
@@ -51,7 +52,10 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
     exact = entry.get("exact")
     if type(exact) is not bool:
         raise _invalid("Missing native face history indicator.")
-    return NativeFace(body, index, _xyz(entry["point"]), actual, exact)
+    name = entry.get("name")
+    if name is not None and (not isinstance(name, str) or not name):
+        raise _invalid("Invalid native face name.")
+    return NativeFace(body, index, _xyz(entry["point"]), actual, exact, name)
 
 
 def _xyz(value: object) -> XYZ:

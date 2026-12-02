@@ -5,6 +5,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
@@ -28,6 +29,7 @@ from forge.backend.solidcraft.translators.primitives3d.torus import TorusTransla
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
+from forge.ir.primitives3d import BoxIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
     AlignmentIR,
@@ -51,7 +53,17 @@ from forge.ir.shape import (
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Faces
 from forge.shared.geometry.rotation import Matrix4, about_point
+
+
+@dataclass(frozen=True)
+class AttachmentPlan:
+    """Nonconsuming support dependency and exact authored face selectors."""
+
+    support: int
+    child_face: Face
+    target_face: Face
 
 
 @dataclass(frozen=True)
@@ -69,6 +81,7 @@ class PlannedCommand:
     named_source: int | None = None
     named_transforms: tuple[Matrix4, ...] = ()
     hole_face: Face | None = None
+    attachment: AttachmentPlan | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -128,6 +141,8 @@ class ShapeTranslator:
                 "Expected at least one solid root.",
                 "backend_translation",
             )
+        realized: dict[int, int] = {}
+        root_ids = {id(obj) for obj in model.objects}
         for obj in model.objects:
             if not isinstance(obj, ShapeIR):
                 raise ForgeError(
@@ -135,7 +150,16 @@ class ShapeTranslator:
                     "Mixed or multiple planar roots are not supported.",
                     "backend_translation",
                 )
-            roots.append(self._realize(obj, (0, 0, 0), commands, copies))
+            attached = self._native_root_attachment(
+                obj, realized, root_ids, commands, copies
+            )
+            index = (
+                self._realize(obj, (0, 0, 0), commands, copies)
+                if attached is None
+                else attached
+            )
+            roots.append(index)
+            realized[id(obj)] = index
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
@@ -181,6 +205,54 @@ class ShapeTranslator:
     def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
         """Plan one root, including any source cleanup operations."""
         return self.translate(ModelIR((shape,)))
+
+    def _native_root_attachment(
+        self,
+        shape: ShapeIR,
+        realized: dict[int, int],
+        root_ids: set[int],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int | None:
+        """Use native history for the qualified same-owner cardinal Box case."""
+        geometry = shape.geometry
+        if not isinstance(geometry, AttachmentIR):
+            return None
+        support, child = geometry.target.owner, geometry.child.owner
+        support_index = realized.get(id(support))
+        if (
+            support_index is None
+            or not isinstance(support.geometry, BoxIR)
+            or not isinstance(child.geometry, BoxIR)
+            or geometry.target.name != "top"
+            or geometry.child.name != "bottom"
+            or shape.position != (0, 0, 0)
+            or shape.name != child.name
+            or id(child) in root_ids
+            or id(child) in copies.dependencies
+            or id(shape) in copies.dependencies
+        ):
+            return None
+        source = self._realize(child, (0, 0, 0), commands, copies)
+        commands.append(
+            PlannedCommand(
+                AlignCommand(),
+                source,
+                attachment=AttachmentPlan(
+                    support_index, Face(child, Faces.BOTTOM), Face(support, Faces.TOP)
+                ),
+            )
+        )
+        offset = geometry.surface_offset
+        if offset is not None and offset != (0, 0):
+            x, y = offset
+            commands.append(
+                PlannedCommand(
+                    MoveCommand((native_scalar(x), native_scalar(y), 0), None),
+                    len(commands) - 1,
+                )
+            )
+        return len(commands) - 1
 
     def _realize(
         self,
