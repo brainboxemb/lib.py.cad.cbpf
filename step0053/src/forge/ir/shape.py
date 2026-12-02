@@ -7,8 +7,8 @@ from dataclasses import dataclass, replace
 from typing import Literal
 
 from forge.ir.coordinates import (
-    ScalarValue as ScalarValue,
-    ScalarXYZ as ScalarXYZ,
+    ScalarValue,
+    ScalarXYZ,
     coordinate,
     scalar_coordinates,
     scalar_rotation_angles,
@@ -22,17 +22,42 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from forge.ir.primitives3d.hole import (
-    CounterboreIR as CounterboreIR,
-    CountersinkIR as CountersinkIR,
-    Depth as Depth,
+    CounterboreIR,
+    CountersinkIR,
+    Depth,
     HoleIR,
-    HoleThreadIR as HoleThreadIR,
+    HoleThreadIR,
 )
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
+
+__all__ = [
+    "AlignmentIR",
+    "AttachmentIR",
+    "BodyCopyIR",
+    "BodyMirrorIR",
+    "BodyMoveIR",
+    "BodyPatternIR",
+    "BodyRenameIR",
+    "BodyRotateIR",
+    "BooleanIR",
+    "CounterboreIR",
+    "CountersinkIR",
+    "Depth",
+    "EdgeModifierIR",
+    "Face",
+    "HoleIR",
+    "HoleThreadIR",
+    "PrimitiveIR",
+    "Reference",
+    "ScalarValue",
+    "ScalarXYZ",
+    "ShapeIR",
+    "body_label",
+]
 
 PrimitiveIR = BoxIR | ConeIR | CylinderIR | SphereIR | TorusIR
 

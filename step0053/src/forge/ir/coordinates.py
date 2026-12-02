@@ -30,6 +30,7 @@ def coordinate(value: float, name: str) -> float:
 
 def scalar_coordinates(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ScalarXYZ:
     """Validate authored coordinates without discarding expressions."""
+
     def checked(value: ScalarValue, name: str) -> ScalarValue:
         if isinstance(value, ScalarIR):
             coordinate(scalar_value(value), name)
@@ -39,9 +40,7 @@ def scalar_coordinates(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Scalar
     return checked(x, "x"), checked(y, "y"), checked(z, "z")
 
 
-def scalar_rotation_angles(
-    x: ScalarValue, y: ScalarValue, z: ScalarValue
-) -> ScalarXYZ:
+def scalar_rotation_angles(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ScalarXYZ:
     """Validate authored rotation angles in degrees."""
     try:
         return scalar_coordinates(x, y, z)
