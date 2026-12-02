@@ -9,6 +9,8 @@ def test_layer_dependencies() -> None:
         "shared/geometry/edges.py": {
             "__future__", "math", "dataclasses", "typing",
             "forge.shared.diagnostics", "forge.shared.geometry.faces",
+            "forge.shared.geometry.anchor", "forge.shared.geometry.axis",
+            "forge.shared.geometry.vector",
         },
         "backend/solidcraft/edges.py": {
             "math", "typing", "forge.shared.diagnostics", "forge.shared.geometry",

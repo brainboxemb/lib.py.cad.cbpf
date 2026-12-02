@@ -478,7 +478,7 @@ class Shape:
         self,
         radius: Scalar,
         *,
-        edges: Edges | list[tuple[float, float, float]] = Edges.VERTICAL,
+        edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
     ) -> Shape:
         """Round selected edges with one exact radius in mm.
 
@@ -486,7 +486,12 @@ class Shape:
         fixed locations in the owning component's coordinates.
         """
         require_owned(self)
-        selection = Edges("points", points=tuple(edges)) if isinstance(edges, list) else edges
+        if isinstance(edges, list):
+            selection = Edges("points", points=tuple(edges))
+        elif isinstance(edges, Anchor):
+            selection = Edges.from_anchor(edges)
+        else:
+            selection = edges
         result = Shape(
             ShapeIR(
                 EdgeModifierIR(self._intent, dimension_value(radius), selection),

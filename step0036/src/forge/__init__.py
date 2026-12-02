@@ -31,7 +31,13 @@ from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
 
+# Cardinal selectors share the existing Anchor composition vocabulary.
+TOP, BOTTOM = Anchor.TOP, Anchor.BOTTOM
+LEFT, RIGHT = Anchor.LEFT, Anchor.RIGHT
+FRONT, BACK = Anchor.FRONT, Anchor.BACK
+
 __all__ = [
+    "TOP", "BOTTOM", "LEFT", "RIGHT", "FRONT", "BACK",
     "ArcBy",
     "ArcTo",
     "Close",
