@@ -1,0 +1,50 @@
+id: parameters.parameter
+name: Parameter
+form: constructor
+summary: Declare an explicit named scalar.
+description: |
+  Direct public numeric assignments in a model script loaded by Forge become
+  named parameters. Use Parameter explicitly for programmatic construction
+  or to control the name and unit. Expressions remain symbolic.
+  A lowercase name is public; uppercase constants and leading underscores
+  are not automatically published. Only geometry-reachable declarations
+  become native parameters. Geometry uses canonical mm and degrees; an explicit display unit or suffix
+  (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table.
+  A numeric declaration uses its declared unit, whereas arithmetic literals
+  in dimensional expressions are canonical mm or degrees. num() returns the
+  canonical value. Unitless scaling factors use an empty unit.
+  A local plain function explicitly selected by model = function(...) has
+  its public numeric arguments bound once, including defaults and overrides.
+  Ordinary helper calls, local assignments and bare calls stay Python.
+  An explicitly selected local @component class also exposes its public
+  numeric constructor inputs or class fields. Ordinary child calls retain
+  literal defaults and passed symbolic inputs; use an explicit named
+  Parameter for an independent child-local dimension.
+usage:
+  - description: Declare an editable length explicitly.
+    code: |
+      from forge import Box, Parameter
+
+      width_mm = Parameter("width_mm", 60)
+      Box(width_mm, 40, 10)
+parameters:
+  - name: name
+    type: str
+    description: Public identifier.
+  - name: value
+    type: Scalar
+    description: Numeric default or symbolic dependency.
+  - name: unit
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Explicit unit or infer from suffix and use.
+returns: Parameter
+return_description: Named symbolic scalar, not a native geometry object.
+examples:
+  - name: Editable centered box
+    file: examples/parameter_box/model.py
+    expected_file: examples/parameter_box/expected-ir.yml
+  - name: Function-based editable plate
+    file: examples/parameter_plate_function/model.py
+    expected_file: examples/parameter_plate_function/expected-ir.yml
