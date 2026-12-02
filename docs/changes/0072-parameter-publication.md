@@ -1,6 +1,6 @@
 # Change 0072 — Input parameters versus derived expressions (S49)
 
-Status: maintainer approved 2026-12-02 (#216). Insert after S48, before curved slots (now S50) and mounting rail (S51). This supersedes automatic named-dependent binding in changes 0052 and 0053 from S49 onward. Historical snapshots remain unchanged.
+Status: S49 accepted on dev 2026-12-02 (#216, PR #218, final run 46961323913). Insert after S48, before curved slots (now S50) and mounting rail (S51). This supersedes automatic named-dependent binding in changes 0052 and 0053 from S49 onward. Historical snapshots remain unchanged.
 
 ## Contract
 
