@@ -102,3 +102,73 @@ def test_profile_parameter_edit(kind):
         assert changed["errors"] == []
         (after,) = fresh.measure()
         assert after.volume_mm3 == pytest.approx(edited * 10)
+
+
+@pytest.mark.parametrize("kind", ["polygon", "rounded", "rounded_expression"])
+def test_direct_native_basic_profile_contract(kind):
+    """Diagnose actual construction IDs and constraints without Forge lowering."""
+    output, command = _runtime("native_basic_probe_" + kind)
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        _query(
+            backend,
+            "parameters.add",
+            {"name": "size_mm", "expression": 10, "unit": "mm"},
+        )
+        sketch = _query(
+            backend, "sketch.create", {"name": "Probe", "plane": "XY"}
+        )["sketch"]
+        if kind == "polygon":
+            result = _query(
+                backend,
+                "sketch.polygon.circumscribed",
+                {"center": [0, 0], "diameter": "size_mm", "sides": 6},
+            )
+            expected_area = 6 * 5**2 * math.tan(math.pi / 6)
+        else:
+            corners = (
+                {
+                    "p0": ["-28 mm + size_mm - size_mm", "-17 mm"],
+                    "p1": ["32 mm + size_mm - size_mm", "23 mm"],
+                }
+                if kind == "rounded_expression"
+                else {"p0": [-28, -17], "p1": [32, 23]}
+            )
+            result = _query(
+                backend,
+                "sketch.rectangle.rounded",
+                {**corners, "radius": "size_mm"},
+            )
+            expected_area = 2400 - (4 - math.pi) * 100
+        before = _query(backend, "sketch.inspect", {"sketch": sketch})
+        _query(backend, "sketch.finish", {})
+        _query(backend, "solid.extrude", {"sketch": sketch, "distance": 10})
+        assert forge.measure()[0].volume_mm3 == pytest.approx(expected_area * 10)
+        changed = _query(
+            backend, "parameters.change", {"name": "size_mm", "expression": 12}
+        )
+        after = _query(backend, "sketch.inspect", {"sketch": sketch})
+        report = {"draw": result, "before": before, "change": changed, "after": after}
+        (output / "probe.json").write_text(json.dumps(report, indent=2))
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+        assert changed["errors"] == [], json.dumps(report)
+        if kind == "polygon":
+            material = {
+                c["id"] for c in before["curves"] if not c.get("construction")
+            }
+            construction = {
+                c["id"] for c in before["curves"] if c.get("construction")
+            }
+            assert material == set(result["curves"]), json.dumps(report)
+            assert construction == set(result["created"]["curves"]) - material, (
+                json.dumps(report)
+            )
+            assert result["support_circle"] in construction
+            expected = 6 * 6**2 * math.tan(math.pi / 6)
+        else:
+            expected = 2400 - (4 - math.pi) * 144
+        assert forge.measure()[0].volume_mm3 == pytest.approx(expected * 10), (
+            json.dumps(report)
+        )
