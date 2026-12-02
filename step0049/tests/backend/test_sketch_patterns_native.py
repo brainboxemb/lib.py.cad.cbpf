@@ -69,7 +69,13 @@ def test_native_pattern(case, count, diameter, volume, height):
         _verify(after, edited_volume, expected_count, diameter, height)
         edited = _centers(reopened, sketch, expected_count, diameter)
         if case == "rectangular":
-            assert _table(reopened)["nx_count"]["value"] == 11
+            assert set(_table(reopened)) == {
+                "width_cm",
+                "margin_mm",
+                "pitch_mm",
+                "ny_count",
+                "hole_mm",
+            }
             assert set(original).issubset(edited)
             assert all(edited[key] == original[key] for key in original)
         elif case == "linear":
