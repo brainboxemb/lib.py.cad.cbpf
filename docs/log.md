@@ -447,7 +447,10 @@ rejected on 0.50.0 until #184 native orientation proof. S38/S39 bounded
 candidate runs 46865702174 (759 tests) and 46865713972 (766 tests) green.
 S38 rebased on accepted S37 at 7bdf82c6; exact final gate 46867087283
 passed and squash merged dev 6c7874a3. S39 candidate rebased on accepted
-S38 at 5917ddea (identical S39 snapshot tree 4ecf25c2). Final gate pending.
+S38 at 5917ddea (identical S39 snapshot tree 4ecf25c2). Final gate 46867629420 passed (766 tests), and S39 #189 squash
+merged dev 307fe5af2e1a120f699746ac1f3609514015e233. Complete step0039
+snapshot checked identical to the plugin-qualified a4b567d8 tree.
+Plugin project owns final pin/retest. S40 remains gated on that result.
 
 Plugin #6 run 46866581920 passed 33/33 real Linux host cases, 14
 controller tests, six exact independent CPython IR comparisons, actual
