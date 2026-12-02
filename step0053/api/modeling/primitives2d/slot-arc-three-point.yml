@@ -3,7 +3,7 @@
   "name": "SlotArcThreePoint2D",
   "form": "constructor",
   "summary": "Create a native curved slot profile.",
-  "description": "Three fixed local points define the centreline arc, including valid major and clockwise arcs. Width may be symbolic.",
+  "description": "Three fixed local points define the centreline arc, including valid major and clockwise arcs. Width may be symbolic.\n\nEquivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.",
   "parameters": [
     {
       "name": "start",

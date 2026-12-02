@@ -689,7 +689,10 @@ def test_layer_dependencies() -> None:
             "typing",
             "forge.ir.shape",
         },
+        "ir/operations/__init__.py": set(),
+        "ir/operations/origin.py": {"__future__", "abc", "typing", "forge.ir.shape"},
         "ir/shape.py": {
+            "forge.ir.operations.origin",
             "enum",
             "forge.ir.scalar",
             "forge.ir.dimensions",

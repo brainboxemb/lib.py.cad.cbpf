@@ -13,6 +13,7 @@ from forge.ir.dimensions import (
     positive_scalar_dimension,
 )
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
@@ -222,27 +223,8 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return add(geometry.origin_position(), self.position)
-        if isinstance(geometry, BooleanIR):
-            return _sum_coordinates(geometry.left.origin_coordinates(), self.position)
-        if isinstance(
-            geometry,
-            (
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyRotateIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                HoleIR,
-            ),
-        ):
-            return _sum_coordinates(geometry.source.origin_coordinates(), self.position)
-        if isinstance(geometry, BodyMirrorIR):
+        if isinstance(geometry, AuthoredOriginIR):
             return _sum_coordinates(geometry.origin_coordinates(), self.position)
-        if isinstance(geometry, BodyMoveIR):
-            return _sum_coordinates(
-                _sum_coordinates(geometry.source.origin_coordinates(), geometry.offset),
-                self.position,
-            )
         return self.position
 
     def center_position(self) -> tuple[float, float, float]:
@@ -346,7 +328,7 @@ class ShapeIR:
 
 
 @dataclass(frozen=True)
-class BooleanIR:
+class BooleanIR(AuthoredOriginIR):
     """Composite geometry with an ordered target and tool Shape."""
 
     left: ShapeIR
@@ -384,6 +366,10 @@ class BooleanIR:
                 "model_definition",
             )
 
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Keep the authored origin of the Boolean's left operand."""
+        return self.left.origin_coordinates()
+
     def to_dict(self) -> dict[str, object]:
         """Preserve the authored dependency tree."""
         return {
@@ -395,7 +381,7 @@ class BooleanIR:
 
 
 @dataclass(frozen=True)
-class BodyMoveIR:
+class BodyMoveIR(SourceOperationIR):
     """An ordered relative translation of a previously constructed body."""
 
     source: ShapeIR
@@ -436,6 +422,10 @@ class BodyMoveIR:
             )
         object.__setattr__(self, "offset", offset)
 
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Translate the authored source datum without evaluating expressions."""
+        return _sum_coordinates(self.source.origin_coordinates(), self.offset)
+
     def to_dict(self) -> dict[str, object]:
         """Retain the source history and relative displacement."""
         return {
@@ -446,7 +436,7 @@ class BodyMoveIR:
 
 
 @dataclass(frozen=True)
-class BodyMirrorIR:
+class BodyMirrorIR(SourceOperationIR):
     """An ordered reflection of one previously constructed body."""
 
     source: ShapeIR
@@ -485,7 +475,7 @@ class BodyMirrorIR:
 
 
 @dataclass(frozen=True)
-class BodyCopyIR:
+class BodyCopyIR(SourceOperationIR):
     """An independent native copy of an authored source body."""
 
     source: ShapeIR
@@ -503,7 +493,7 @@ class BodyCopyIR:
 
 
 @dataclass(frozen=True)
-class BodyRenameIR:
+class BodyRenameIR(SourceOperationIR):
     """A native body rename retaining its source geometry."""
 
     source: ShapeIR
@@ -527,7 +517,7 @@ class BodyRenameIR:
 
 
 @dataclass(frozen=True)
-class BodyRotateIR:
+class BodyRotateIR(SourceOperationIR):
     """Ordered rigid body rotation about the source's authored origin."""
 
     source: ShapeIR
@@ -561,7 +551,7 @@ class BodyRotateIR:
 
 
 @dataclass(frozen=True)
-class BodyPatternIR:
+class BodyPatternIR(SourceOperationIR):
     """Repeat one body or one explicitly named operation in its history."""
 
     source: ShapeIR
@@ -986,7 +976,7 @@ class AlignmentIR:
 
 
 @dataclass(frozen=True)
-class EdgeModifierIR:
+class EdgeModifierIR(SourceOperationIR):
     """One native edge modification and its authored selection."""
 
     source: ShapeIR
@@ -1159,7 +1149,7 @@ class HoleThreadIR:
 
 
 @dataclass(frozen=True)
-class HoleIR:
+class HoleIR(SourceOperationIR):
     """Ordered drilling operation on exactly one source body."""
 
     source: ShapeIR
