@@ -1,5 +1,8 @@
 # Change 0057 — S34 explicit extrusion profile selection
 
+> Public pattern signatures are superseded by approved [change 0059](0059-pattern-api.md).
+> Earlier native evidence remains valid; the internal IR and lowering are unchanged.
+
 Status: implementation direction approved in S33–S37 roadmap on 2026-12-01.
 Detailed contract below is the implementation proposal; qualify before merge.
 S33 accepted on dev at 9dfb710c. Native feasibility run 46743892053
