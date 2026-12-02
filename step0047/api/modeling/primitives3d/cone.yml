@@ -1,0 +1,69 @@
+{
+  "id": "primitives3d.cone",
+  "name": "Cone",
+  "form": "constructor",
+  "summary": "Create a native cone with a selectable origin.",
+  "description": "A native cone or frustum. Equal base and top diameters are allowed; either may be wider. The anchor selects the oriented Cartesian bounds, not the axial midpoint. The base diameter and height must be positive. Parameter edits that change an apex into a planar face are not yet qualified. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive.",
+  "usage": [
+    {
+      "description": "Create a cone.",
+      "code": "from forge import Cone\n\nmodel = Cone(d=40, h=30, top_d=20)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "d",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Positive base diameter.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "h",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Positive axial height.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "top_d",
+      "type": "Scalar",
+      "unit": "mm",
+      "default": 0,
+      "description": "Nonnegative top diameter; zero is an apex.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "axis",
+      "type": "Axis | Vector | str",
+      "default": "Axis.Z",
+      "default_kind": "symbol",
+      "description": "Direction from base to top.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "anchor",
+      "type": "Anchor | str",
+      "default": "Anchor.CENTER",
+      "default_kind": "symbol",
+      "description": "Bounds datum.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "name",
+      "type": "str | None",
+      "default": null,
+      "description": "Optional authored body name.",
+      "kind": "keyword-only"
+    }
+  ],
+  "returns": "Shape",
+  "return_description": "A new solid shape without backend execution.",
+  "examples": [
+    {
+      "name": "Cone",
+      "file": "examples/cone/model.py",
+      "expected_file": "examples/cone/expected-ir.yml"
+    }
+  ]
+}

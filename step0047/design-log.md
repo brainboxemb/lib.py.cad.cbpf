@@ -1,0 +1,3 @@
+# S47 — Dimensioned constants
+
+Maintainer approved 2026-12-02. Preserve module-level literal suffixes through neutral IR and native expressions, no new public API or user parameter. Only direct numeric module assignments with recognized length/angle suffixes are wrapped; ordinary unitless uppercase constants and local/class assignment behavior remain unchanged. Global constants work in function and class model roots. Native count and pattern spacing tested after reopen. Pattern-count=1 geometry behavior is a distinct pattern limitation if native rejects it; do not hide failure in the rail. Candidate is stacked on S46 and must be reconciled before acceptance.
