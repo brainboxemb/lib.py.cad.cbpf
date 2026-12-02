@@ -30,7 +30,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 
 ### Consumer-driven modeling and embedded Forge (#103, #174–177)
 
-Replanning proposal, 2026-12-02, consolidating the maintainer's approved
+Maintainer-approved replanning, 2026-12-02, consolidating the maintainer's approved
 edge selection, pattern naming, dimensioned constants, native slot family,
 flat mounting rail and embedded-Forge requirements. Basic modeling remains
 consumer-driven. Preserve each accepted historical snapshot, keep native
@@ -38,16 +38,14 @@ topology resolution inside the backend, and qualify each new step before
 merging to dev. Step numbers after S37 below are proposed reservations, not
 approval of unreviewed public contracts.
 
-S35 is accepted on dev (#168, head 127b39fc; final qualification
-46836743544 and subsequent run 46837182640 succeeded). It provides native
-body patterns and a bounded named linear cut pattern. Broader feature
-groups, instance suppression and open-path grammar are not yet qualified.
+S35 and S36 are accepted on dev. Broader feature groups, instance
+suppression and open-path grammar remain unqualified; see log.md for
+completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S36 | Solid fillet and shared basic edge selectors | #172: ALL, VERTICAL, HORIZONTAL, parallel(Axis/Vector), all twelve cardinal pairs, face boundaries, explicit picks; actual native identities, owner-frame and editable-radius/size tests |
-| S37 | Solid chamfer | Same selector contract; equal distance, then two-distance and flip using native evidence. No implicit tangent-chain change |
-| S38 | Memory-based model compiler | #174 A: source bytes and logical filename; same IR as file loader, injectable diagnostics, no required filesystem |
+| S37 | Solid chamfer | #182 candidate on accepted S36; same selectors, equal/two-distance chamfer; #184 native flip orientation blocker |
+| S38 | Memory-based model compiler | #185 candidate, [change 0062](changes/0062-memory-based-model-compiler.md); #174 A: source bytes, logical diagnostics, file/memory IR parity, no required filesystem |
 | S39 | Embedded backend transport | #174 B: injected native command session, observed identities and errors; standalone JSON-RPC adapter retained; real WIT host evidence in plugin repo |
 | S40 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
 | S41 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
@@ -66,26 +64,28 @@ groups, instance suppression and open-path grammar are not yet qualified.
 S38/S39 deliberately retain #174's explicitly approved immediate priority
 after S36/S37. This removes the need to keep patching Forge inside the
 SolidCraft plugin. Document storage/save/load, UI and RustPython interpreter
-patches belong to the plugin, not Forge. Rebase the isolated candidate
-2224be8 onto the accepted predecessor; reconcile its draft change number
-with edge design #170 rather than blindly cherry-picking. No changes to
+patches belong to the plugin, not Forge. S38 #185 ports the earlier isolated candidate 2224be8 after confirming
+its four source-file bases were unchanged. Reconcile with accepted S37
+before final qualification. Change 0062 supersedes the older draft 0061
+memory change number. No changes to
 production Forge or the catalog are part of these steps.
 
 ### Edge modifiers: current qualification and remaining work
 
 [Change 0060](changes/0060-basic-solid-modeling-priority.md) establishes
-basic modeling priority. Expanded change proposal #170 (draft, run
-46842485945 passed) specifies semantic selection and backend-only topology
-resolution. Raw native feasibility #169 at e08f2f9b passed 163 backend tests,
+basic modeling priority. [Change 0061](changes/0061-edge-modifiers.md) (#170, merged main)
+specifies semantic selection and backend-only topology resolution. Raw native feasibility #169 at e08f2f9b passed 163 backend tests,
 including twelve cardinal pairs, rotated box groups and horizontal cylinder
-and drilled-plate edges. The newest #169 head includes an experimental rail
-test and is red; do not confuse that with the successful earlier proof.
+and drilled-plate edges. Rail probe is isolated in #179. Newest #169 is red on native flip
+orientation, not baseline edge selection.
 
-S36 #172 current head 47889390, run 46844738649: 450 unit and 169 native
-backend tests passed, but static/integration gates failed. Resolve lint/type
-diagnostics, public export binding, Stepdown ordering of EdgeModifierIR,
-and stale S35 package assertion in the independent-install test. Re-run
-all required gates and docs at the exact final head; no merge while red.
+S36 #172 merged to dev a7fc5eae after current-head runs 46856580450
+and 46857735311 passed. S37 candidate #182 now uses the accepted S36
+predecessor. Native two-distance geometry and parameter edit/reopen work;
+#184 tracks flip: direct native tests on identical saved source have not
+shown the required orientation exchange with index picks. Do not mark
+flip qualified from volume or a stored flag alone. No workaround or
+public compatibility change without review.
 
 S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
@@ -116,10 +116,10 @@ are fixed on count changes, not dynamic suppression.
 center and default forward Axis.X, and maps legacy backend vocabulary
 only at translation. No compatibility alias is required for DEV.
 #176 requires uppercase unit-bearing constants such as PITCH_MM to keep
-units without becoming editable parameters. First probe SolidCraft directly
-with floor(length_mm / (100 mm)) and native length edits; the observed
-initial failure is in Forge's unit resolver before transport, not evidence
-of a SolidCraft limitation. Preserve unsuffixed numeric constant semantics;
+units without becoming editable parameters. Direct SolidCraft probe #169 succeeded in runs 46856866588 and
+46857946005: floor(length_mm / (100 mm)) stays unitless and recomputes
+on native length edits without a pitch parameter. Remaining implementation
+is Forge-side typed constant handling. Preserve unsuffixed numeric constant semantics;
 review typed constant representation before implementation.
 
 ### Slots and M8 mounting rail
@@ -250,4 +250,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S35 are accepted on dev. Follow the proposed S36–S52 order above; first repair and qualify S36, then S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S36 are accepted on dev. Follow S37–S52 above; qualify S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
