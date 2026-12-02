@@ -3,7 +3,8 @@
 > Public pattern signatures are superseded by approved [change 0059](0059-pattern-api.md).
 > Earlier native evidence remains valid; the internal IR and lowering are unchanged.
 
-Status: roadmap approved 2026-12-01; native feasibility passed; detailed implementation pending.
+Status: roadmap approved 2026-12-01; named feature reference API approved
+2026-12-02; native feasibility passed; implementation pending.
 Depends on accepted S33/S34. Do not silently extend single-body downstream
 contracts to multi-body results.
 
@@ -32,7 +33,7 @@ feature ID through timeline.inspect; native history stores source feature ID.
 No predicted names. All four probes save/reopen and edit. Native suppression
 remains unqualified; no direct instance suppression schema.
 
-## Candidate authoring forms
+## Approved body and feature authoring forms
 
 Retain production Forge's explicit feature-source idea (pinned revision
 538faa7e999b5b40c111d1a7c105bbceb15c7ce5), but distinguish a pattern of
@@ -55,18 +56,31 @@ rather than assume a body or flatten a native copy to a rebuild.
 
 ```python
 plate = Box(200, 80, 10)
-# Preserve an authored reference to the actual cut already applied to plate.
-cut = plate - Cylinder(d=8, h=20)
-model = cut.linear_pattern(feature=cut, count=4, spacing=30,
-                           direction=Axis.X)
+cutter = Cylinder(d=8, h=20).move(x=-45)
+
+with feature("hole") as hole:
+    plate = plate - cutter
+
+model = plate.linear_pattern(
+    feature=hole,
+    count=4,
+    spacing=30,
+    direction=Axis.X,
+)
 ```
 
-This feature spelling is a candidate, not an accepted API. Need a stable
-semantic way to refer to one operation in the root history, not every
-feature that happened to create its geometry. Backend must bind actual
-observed feature identity/name after creating it. Do not predict native
-Extrude1 names or copy the final body when the user requested repeated cut.
-Same distinction applies circular/path patterns. Components remain a
+The maintainer explicitly approved this distinction on 2026-12-02.
+A Shape is the body result; the feature context yields a semantic reference
+to exactly one authored history operation. The context does not create
+another body. Author helper/cutter/sketch geometry outside the scope.
+Bind a reference only to its owning history; reject empty or ambiguous
+scopes, duplicate names in the same owner, foreign/unused references and
+operations without a qualified native single-feature lowering. Resolve
+the actual native feature ID/name after execution, not a predicted label.
+Without feature=, a pattern copies bodies. With feature=, it repeats the
+specified existing history operation. The initial contract is one named
+feature; future multi-feature selection and suppressed=True/configuration
+behavior require separate qualification. Same distinction applies circular/path patterns. Components remain a
 separate occurrence contract (S32), not implicit body patterns.
 
 Path source requires ordered native curve references to a real sketch;
@@ -91,6 +105,6 @@ if needed. Do not lower a path to manually sampled transforms.
   naming; original-inclusive counts; compare old Forge syntax and limitations.
   Native per-instance suppression remains feasibility item.
 
-REQ-002/008/012/013/014/016/021/024/027. Exact parameter spellings, feature
-reference contract and path authoring boundary to be refined after native
-proof. No source implementation until the concrete contract is documented.
+REQ-002/008/012/013/014/016/021/024/027. Named feature references and core pattern signatures are approved; path
+authoring and other remaining scope boundaries require concrete review.
+No speculative configuration or general history framework.
