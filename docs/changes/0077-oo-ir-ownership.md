@@ -17,3 +17,7 @@ Further IR slices (before generic backend extraction): split shape operations (B
 ## Acceptance
 
 Full static imports and stepdown tests, no native dependencies in IR. Test primitive polymorphism, analytical symbolic bounds and orientation; preserve original anchor, transformation, serialization and native geometry tests unchanged, including exact consumer Plate after S52 is accepted. No frozen snapshot modification. Full active-step gate before dev merge. No claim that this refactor alone qualifies new geometry or resolves all composition gaps.
+
+## Frontend ownership alignment (maintainer clarification)
+
+S52 moves the complete Hole family to frontend/primitives3d/hole.py. S53 is an OO frontend and IR review: align source ownership with the public API domain structure, beginning with primitives, components and named features. Keep the public forge imports and Shape methods unchanged; do not mirror every documentation page into a module or introduce mixins/forwarding classes solely for navigation. Review Shape and Sketch's mixed responsibilities and separate real collaborators where justified. Align dependency and documentation tests with actual package ownership. Defer shared backend extraction until these boundaries are coherent. No broad refactor is claimed by this document.
