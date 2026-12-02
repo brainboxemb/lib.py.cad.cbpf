@@ -822,6 +822,7 @@ class SolidCraftBackend(Backend):
         verify_curves = False
         patterns: list[tuple[str, ...]] = []
         construction: set[str] = set()
+        constrained_curves: set[str] = set()
         for command in commands[1:-1]:
             if isinstance(command, SketchPatternCommand):
                 pattern_curves = self._execute_sketch_pattern(
@@ -898,17 +899,18 @@ class SolidCraftBackend(Backend):
                 constraints = command.finishing_constraints(result)
             except ValueError as error:
                 raise self._invalid(str(error)) from error
-            for constraint in constraints:
-                self._last_commands += (constraint,)
+            for finishing in constraints:
+                self._last_commands += (finishing,)
                 constrained = self._payload(
-                    session.call("execute", constraint.to_dict())
+                    session.call("execute", finishing.to_dict())
                 )
                 if constrained.get("sketch", {}).get("solved") is not True:
                     raise self._invalid(
                         "Native profile dimension constraint did not solve."
                     )
-            if constraints and constrained["sketch"].get("dof") != 0:
-                raise self._invalid("Native rounded rectangle is not fully constrained.")
+            if constraints:
+                constrained_curves.update(ids)
+                verify_curves = True
             boundary = boundaries[-1]
             if command.insert_before is not None:
                 verify_curves = True
@@ -949,6 +951,15 @@ class SolidCraftBackend(Backend):
                 )
             )
             if verify_curves:
+                fully_constrained = {
+                    curve["id"]
+                    for curve in inspected["curves"]
+                    if curve.get("fully_constrained", False)
+                }
+                if not constrained_curves <= fully_constrained:
+                    raise self._invalid(
+                        "Native rounded rectangle is not fully constrained."
+                    )
                 observed = {
                     curve["id"]
                     for curve in inspected["curves"]
