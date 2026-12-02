@@ -245,9 +245,7 @@ def test_native_primitive_copy_and_component(kind):
         left, right = sorted(forge.measure(), key=lambda item: item.minimum)
         assert left.closed and right.closed
         volume = (
-            _frustum_volume(40, 20, 30)
-            if kind == "cone"
-            else 2 * math.pi**2 * 30 * 25
+            _frustum_volume(40, 20, 30) if kind == "cone" else 2 * math.pi**2 * 30 * 25
         )
         assert left.volume_mm3 == pytest.approx(volume)
         assert right.volume_mm3 == pytest.approx(volume)
