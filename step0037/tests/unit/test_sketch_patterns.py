@@ -1,0 +1,172 @@
+"""Pattern source ownership, typed scalar roles and lowering."""
+
+import pytest
+
+from forge import Axis, Circle2D, ForgeError, Parameter, Sketch, Vector, cadmath
+from forge.backend.solidcraft.translators.sketch import SketchTranslator
+from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
+from forge.ir.model import ModelIR
+
+
+def test_typed_grid_and_derived_count():
+    width = Parameter("width_cm", 70)
+    margin = Parameter("margin_mm", 40)
+    pitch = Parameter("pitch_mm", 76)
+    count = Parameter("count_count", cadmath.floor((width - 2 * margin) / pitch) + 1)
+    with Sketch() as sketch:
+        seed = Circle2D(d=20)
+        sketch.rectangular_pattern(seed, count=(count, 7), spacing=pitch)
+    model = ModelIR((sketch.to_ir(),))
+    assert {p.name: (p.unit, p.evaluate()) for p in model.parameters} == {
+        "width_cm": ("cm", 700),
+        "margin_mm": ("mm", 40),
+        "pitch_mm": ("mm", 76),
+        "count_count": ("", 9),
+    }
+    ir = sketch.to_ir()
+    assert len(ir.entities) == 1
+    assert len(ir.patterns) == 1
+    command = translate_pattern(ir.patterns[0]).bind_source([["seed"]], [])
+    assert command.copies == 62
+    assert command.to_dict()["params"]["entities"] == ["seed"]
+    assert command.to_dict()["params"]["count"] == "count_count"
+    assert command.to_dict()["params"]["spacing"] == "pitch_mm"
+    assert len(SketchTranslator().translate(ir)) == 4
+
+
+def test_circular_and_mirror_chain_retains_source():
+    angle = Parameter("angle_deg", 180)
+    with Sketch() as sketch:
+        seed = Circle2D(d=8).move(x=30)
+        row = sketch.circular_pattern(seed, count=3, angle=angle)
+        sketch.mirror(row, Axis.X)
+    ir = sketch.to_ir()
+    assert ir.patterns[1].source.pattern
+    assert ir.patterns[1].source.index == 0
+    assert ModelIR((ir,)).parameters[0].unit == "deg"
+    mirror = translate_pattern(ir.patterns[1]).bind_source([["a"]], [("a", "b", "c")])
+    assert mirror.to_dict()["params"]["entities"] == ["a", "b", "c"]
+
+
+@pytest.mark.parametrize("count", [0, -1, 2.5, True, 501])
+def test_invalid_count(count):
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            seed = Circle2D(d=8)
+            sketch.linear_pattern(seed, count=count, spacing=20)
+
+
+def test_wrong_owner_and_closed_scope():
+    with Sketch() as other:
+        seed = Circle2D(d=8)
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            sketch.linear_pattern(seed, count=3, spacing=20)
+    with pytest.raises(ForgeError):
+        other.circular_pattern(seed, count=3)
+
+
+def test_dimension_mismatch_rejected():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.linear_pattern(seed, count=Parameter("length_mm", 3), spacing=20)
+    with pytest.raises(ForgeError, match="requires"):
+        ModelIR((sketch.to_ir(),))
+
+
+def test_incompatible_ratio_rejected():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.linear_pattern(
+            seed,
+            count=Parameter("length_mm", 60) / Parameter("angle_deg", 20),
+            spacing=20,
+        )
+    with pytest.raises(ForgeError):
+        ModelIR((sketch.to_ir(),))
+
+
+def test_grid_binding_uses_observed_positions_not_return_order():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.rectangular_pattern(
+            seed,
+            count=(3, 3),
+            spacing=20,
+            alignment="center",
+            suppress=[(0, 0), (2, 2)],
+        )
+    pattern = sketch.to_ir().patterns[0]
+    command = translate_pattern(pattern)
+    records = [
+        {"id": f"c{i}{j}", "type": "circle", "center_at": [i * 20, j * 20]}
+        for i in (0, 1, -1)
+        for j in (0, 1, -1)
+    ]
+    assert command.grid is not None
+    ids = tuple(record["id"] for record in reversed(records))
+    mapping = command.grid.resolve("c00", ids, {"curves": records})
+    assert mapping[0, 0] == "c-1-1"
+    assert mapping[2, 2] == "c11"
+    assert mapping[1, 1] == "c00"
+
+
+@pytest.mark.parametrize("indices", [[(1, 1)], [(0, 0), (0, 0)], [(3, 0)], [(-1, 0)]])
+def test_invalid_suppression(indices):
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            seed = Circle2D(d=8)
+            sketch.rectangular_pattern(
+                seed,
+                count=(3, 3),
+                spacing=20,
+                alignment="center",
+                suppress=indices,
+            )
+
+
+def test_rectangular_pairs_and_shared_spacing():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.rectangular_pattern(
+            seed,
+            count=(5, 3),
+            spacing=(40, 30),
+            alignment=("center", "right"),
+            reversed=(False, True),
+        )
+    operation = sketch.to_ir().patterns[0]
+    command = translate_pattern(operation).bind_source([["seed"]], [])
+    assert command.copies == 14
+    params = command.to_dict()["params"]
+    assert params["spacing"] == 40
+    assert params["spacing2"] == 30
+    assert params["alignment"] == "center"
+    assert params["alignment2"] == "right"
+    assert params["reversed2"] is True
+
+
+def test_linear_vector_and_local_direction():
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.linear_pattern(seed, count=5, spacing=40, direction=Vector(1, 1, 0))
+    command = translate_pattern(sketch.to_ir().patterns[0]).bind_source([["seed"]], [])
+    assert command.copies == 4
+    params = command.to_dict()["params"]
+    assert params["dir"] == pytest.approx([2**-0.5, 2**-0.5])
+    assert params["count2"] == 1
+
+
+@pytest.mark.parametrize("direction", [Axis.Z, Vector(1, 0, 1), Vector(0, 0, 0)])
+def test_invalid_linear_direction(direction):
+    with pytest.raises(ForgeError):
+        with Sketch() as sketch:
+            seed = Circle2D(d=8)
+            sketch.linear_pattern(seed, count=5, spacing=40, direction=direction)
+
+
+def test_rectangular_requires_two_counts():
+    with pytest.raises(ForgeError, match="count"):
+        with Sketch() as sketch:
+            seed = Circle2D(d=8)
+            sketch.rectangular_pattern(seed, count=5, spacing=40)
