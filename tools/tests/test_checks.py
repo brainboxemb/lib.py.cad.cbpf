@@ -22,6 +22,7 @@ def test_check_failure_strategy(tmp_path: Path, strategy: str) -> None:
     runner = CheckRunner(strategy, tmp_path, dict(os.environ))
     result = runner.run(checks)
     assert result["bad"].status == "failed"
+    assert result["bad"].duration_seconds > 0
     assert (tmp_path / "bad.log").exists()
     if strategy == "fail-fast":
         assert result["dependent"].status == "not_run"

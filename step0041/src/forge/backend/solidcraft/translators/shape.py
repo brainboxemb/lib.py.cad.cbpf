@@ -595,9 +595,7 @@ def _named_origin(
             assert isinstance(x, (int, float))
             assert isinstance(y, (int, float))
             assert isinstance(z, (int, float))
-            transforms.append(
-                ((1, 0, 0, x), (0, 1, 0, y), (0, 0, 1, z), (0, 0, 0, 1))
-            )
+            transforms.append(((1, 0, 0, x), (0, 1, 0, y), (0, 0, 1, z), (0, 0, 0, 1)))
         elif isinstance(command, RotateCommand):
             if command.matrix is None:
                 raise _named_history_error("Symbolic body rotations are not qualified.")

@@ -26,3 +26,9 @@ usage:
       from forge import Edges, Polygon2D
       body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
       model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))
+  - description: Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
+    code: |
+      from forge import Cylinder, Edges, Polygon2D
+      body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+      body = body - Cylinder(d=8, h=30).move(30, 20, 7.5)
+      model = body.fillet(2, edges=Edges.from_vertices("b"))

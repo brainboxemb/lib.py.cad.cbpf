@@ -193,9 +193,7 @@ def test_removed_vertex_fails_closed():
     forge.configure_backend(backend)
     with forge, pytest.raises(ForgeError, match="surviving exact edge"):
         forge.execute(ModelIR((model.to_ir(),)))
-    modifiers = [
-        c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
-    ]
+    modifiers = [c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)]
     assert len(modifiers) == 1
 
 
@@ -218,7 +216,7 @@ def _wall_hook_derived_edge_history(mode):
         ("back_upper_inner", (6, 57)),
         ("back_upper_outer", (0, 57)),
     )
-    with Sketch(plane=Plane.XZ) as outline:
+    with Sketch("Wall hook outline", plane=Plane.XZ) as outline:
         Polygon2D([(name, (x, -z)) for name, (x, z) in world])
     body = outline.extrude(15, dir=Direction.BOTH)
     selection = (
@@ -229,7 +227,7 @@ def _wall_hook_derived_edge_history(mode):
     body = body.fillet(2, edges=selection)
     diagonal = 6 * math.sqrt(2)
     window = ((6, diagonal), (26 - (diagonal - 6), 26), (6, 26))
-    with Sketch(plane=Plane.XZ) as sketch:
+    with Sketch("Wall hook window", plane=Plane.XZ) as sketch:
         Polygon2D([(x, -z) for x, z in window])
     body = body - sketch.extrude(15, dir=Direction.BOTH)
     body = body.fillet(2, edges=[(x, 0, z) for x, z in window])
