@@ -21,8 +21,8 @@ from forge.frontend.components.parameters import (
     take_root_binding,
 )
 from forge.frontend.primitives3d.shape import Shape
-from forge.frontend.transformations.rotation import rotation_arguments
 from forge.frontend.sketch import active_sketch
+from forge.frontend.transformations.rotation import rotation_arguments
 from forge.ir.component import (
     ComponentIR,
     OccurrenceIR,
