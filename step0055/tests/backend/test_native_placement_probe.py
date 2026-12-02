@@ -115,7 +115,9 @@ def _verify(forge, height, child_height, offset, depth=8):
     assert target.maximum == pytest.approx((20, 15, height))
     assert target.volume_mm3 == pytest.approx(1200 * height)
     assert child.minimum == pytest.approx((offset - 4, -depth / 2, height))
-    assert child.maximum == pytest.approx((offset + 4, depth / 2, height + child_height))
+    assert child.maximum == pytest.approx(
+        (offset + 4, depth / 2, height + child_height)
+    )
     assert child.volume_mm3 == pytest.approx(8 * depth * child_height)
 
 
