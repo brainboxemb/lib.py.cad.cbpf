@@ -29,5 +29,6 @@ def test_native_notifications_preserve_reply_and_body_identity():
         entry["notification"] for entry in backend.trace if "notification" in entry
     ]
     assert any(
-        note["method"] == "notifications/resources/list_changed" for note in notifications
+        note["method"] == "notifications/resources/list_changed"
+        for note in notifications
     )
