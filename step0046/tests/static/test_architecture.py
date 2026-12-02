@@ -650,6 +650,8 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
         },
         "ir/shape.py": {
+            "forge.ir.cone",
+            "forge.ir.torus",
             "enum",
             "forge.ir.scalar",
             "forge.ir.dimensions",
