@@ -54,6 +54,10 @@ class SketchEntityCommand(Command):
         """Native response fields identifying auxiliary construction curves."""
         return ()
 
+    def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
+        """Return extra native constraints needed to preserve authored intent."""
+        return ()
+
     def fixed_points(self, curves: list[str]) -> tuple[str, ...]:
         """Return observed point references that must retain their coordinates."""
         return ()
@@ -108,6 +112,33 @@ class SketchRoundedRectangleCommand(SketchEntityCommand):
     def construction_keys(self) -> tuple[str, ...]:
         """Identify the native construction diagonal."""
         return ("diagonal",)
+
+    def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
+        """Constrain the four freedoms left by literal native corner coordinates."""
+        if not all(isinstance(value, (int, float)) for value in self.p0 + self.p1):
+            return ()
+        centre = result.get("centre")
+        sides = result.get("sides")
+        if (
+            not isinstance(centre, str)
+            or not isinstance(sides, dict)
+            or not all(isinstance(sides.get(key), str) for key in ("bottom", "right"))
+        ):
+            raise ValueError("Missing native rounded rectangle constraint references.")
+        x0, y0 = (float(value) for value in self.p0)
+        x1, y1 = (float(value) for value in self.p1)
+        length, width = x1 - x0, y1 - y0
+        if isinstance(self.radius, str):
+            horizontal: float | str = f"({length} mm - 2 * ({self.radius}))"
+            vertical: float | str = f"({width} mm - 2 * ({self.radius}))"
+        else:
+            horizontal = length - 2 * self.radius
+            vertical = width - 2 * self.radius
+        return (
+            SketchFixPointsCommand((centre,)),
+            SketchLengthCommand(sides["bottom"], horizontal),
+            SketchLengthCommand(sides["right"], vertical),
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Return native rounded rectangle geometry."""
@@ -301,6 +332,26 @@ class SketchFixPointsCommand(Command):
         return {
             "command": "sketch.constraint.fix",
             "params": {"entities": list(self.points), "fixed": True},
+        }
+
+
+@dataclass(frozen=True)
+class SketchLengthCommand(Command):
+    """Dimension a native straight segment without rescaling its sketch."""
+
+    curve: str
+    length: float | str
+
+    def to_dict(self) -> dict[str, object]:
+        """Return one driving length constraint."""
+        return {
+            "command": "sketch.dimension",
+            "params": {
+                "entities": [self.curve],
+                "type": "length",
+                "value": self.length,
+                "scale_sketch": False,
+            },
         }
 
 

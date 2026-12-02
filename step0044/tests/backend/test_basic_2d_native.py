@@ -117,9 +117,9 @@ def test_direct_native_basic_profile_contract(kind):
             "parameters.add",
             {"name": "size_mm", "expression": 10, "unit": "mm"},
         )
-        sketch = _query(
-            backend, "sketch.create", {"name": "Probe", "plane": "XY"}
-        )["sketch"]
+        sketch = _query(backend, "sketch.create", {"name": "Probe", "plane": "XY"})[
+            "sketch"
+        ]
         if kind == "polygon":
             result = _query(
                 backend,
@@ -142,7 +142,27 @@ def test_direct_native_basic_profile_contract(kind):
                 {**corners, "radius": "size_mm"},
             )
             expected_area = 2400 - (4 - math.pi) * 100
+        if kind == "rounded":
+            assert result["sketch"]["dof"] == 4
+            _query(
+                backend,
+                "sketch.constraint.fix",
+                {"entities": [result["centre"]], "fixed": True},
+            )
+            for side, value in (("bottom", "60 mm"), ("right", "40 mm")):
+                _query(
+                    backend,
+                    "sketch.dimension",
+                    {
+                        "entities": [result["sides"][side]],
+                        "type": "length",
+                        "value": f"({value} - 2 * size_mm)",
+                        "scale_sketch": False,
+                    },
+                )
         before = _query(backend, "sketch.inspect", {"sketch": sketch})
+        if kind != "polygon":
+            assert before["dof"] == 0
         _query(backend, "sketch.finish", {})
         _query(backend, "solid.extrude", {"sketch": sketch, "distance": 10})
         assert forge.measure()[0].volume_mm3 == pytest.approx(expected_area * 10)
@@ -155,12 +175,8 @@ def test_direct_native_basic_profile_contract(kind):
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
         assert changed["errors"] == [], json.dumps(report)
         if kind == "polygon":
-            material = {
-                c["id"] for c in before["curves"] if not c.get("construction")
-            }
-            construction = {
-                c["id"] for c in before["curves"] if c.get("construction")
-            }
+            material = {c["id"] for c in before["curves"] if not c.get("construction")}
+            construction = {c["id"] for c in before["curves"] if c.get("construction")}
             assert material == set(result["curves"]), json.dumps(report)
             assert construction == set(result["created"]["curves"]) - material, (
                 json.dumps(report)
