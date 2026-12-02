@@ -172,4 +172,6 @@ def test_model_collections_are_focused_only(tmp_path):
     focused = select(tmp_path, "issue/201", True)
     assert focused.model_collections == ("core", "edges")
     assert focused.risk_reason == "Local edge modifier work"
-    assert select(tmp_path, "issue/201", False, active_step=True).model_collections == ()
+    assert (
+        select(tmp_path, "issue/201", False, active_step=True).model_collections == ()
+    )
