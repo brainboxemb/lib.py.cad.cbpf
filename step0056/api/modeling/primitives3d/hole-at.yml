@@ -4,11 +4,11 @@
   "form": "method",
   "receiver": "hole",
   "summary": "Place a hole at an absolute surface entry.",
-  "description": "Return a placed hole operation at the XYZ point in receiver-owner coordinates. An explicit inward direction is required. Native through-all depth starts at this entry.",
+  "description": "Return a placed hole operation at the XYZ point in receiver-owner coordinates. The point must lie on the actual receiving surface. When direction is omitted, the CAD backend resolves the inward surface normal. Native through-all depth starts at this entry.",
   "usage": [
     {
       "description": "Drill a centered plate.",
-      "code": "from forge import Box, Hole, Vector\n\nmodel = Box(60, 40, 10) + Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 5)\n"
+      "code": "from forge import Box, Hole\n\nmodel = Box(60, 40, 10) + Hole(d=6, through_all=True).at(0, 0, 5)\n"
     }
   ],
   "parameters": [

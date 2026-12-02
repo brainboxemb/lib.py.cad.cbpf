@@ -720,7 +720,6 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "ir/primitives2d/contour.py": {
-            "forge.shared.diagnostics",
             "dataclasses",
             "forge.ir.dimensions",
             "forge.ir.primitives2d.profile",

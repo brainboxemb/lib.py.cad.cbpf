@@ -3,7 +3,7 @@
   "name": "CountersinkHole",
   "form": "constructor",
   "summary": "Create a conical head recess above the drill.",
-  "description": "Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair.",
+  "description": "Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.",
   "usage": [
     {
       "description": "Drill the named plate.",
@@ -48,17 +48,23 @@
     },
     {
       "name": "depth",
-      "type": "Scalar | Depth",
+      "type": "Scalar | None",
       "kind": "keyword-only",
-      "description": "Positive drill depth or through-all.",
-      "default": "Depth.THROUGH_ALL",
-      "default_kind": "symbol"
+      "description": "Positive blind drill depth in mm.",
+      "default": null
+    },
+    {
+      "name": "through_all",
+      "type": "bool | None",
+      "kind": "keyword-only",
+      "description": "True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.",
+      "default": null
     },
     {
       "name": "direction",
       "type": "Axis | Vector | None",
       "kind": "keyword-only",
-      "description": "Inward direction for absolute entry placement.",
+      "description": "Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.",
       "default": null
     }
   ],

@@ -99,7 +99,14 @@ def plan_named_edges(
         first, second = names
         if not isinstance(first, str) or not isinstance(second, str):
             raise _unsupported()
-        vertex = contour.vertices[contour.shared_vertex_index(first, second)]
+        index = contour.shared_vertex_index(first, second)
+        if index is None:
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected two distinct segments sharing one authored vertex.",
+                "backend_translation",
+            )
+        vertex = contour.vertices[index]
         names = (vertex.name,)
     for name in names:
         if not isinstance(name, str):

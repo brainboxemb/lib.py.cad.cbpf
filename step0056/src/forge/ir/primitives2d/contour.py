@@ -11,7 +11,6 @@ from forge.ir.primitives2d.profile import (
     validate_position,
 )
 from forge.ir.scalar import ScalarIR
-from forge.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
@@ -144,20 +143,14 @@ class ContourIR(ProfileIR):
             raise invalid_contour("Generated fillet name collides with a segment.")
         validate_position(self.position)
 
-    def shared_vertex_index(self, first: str, second: str) -> int:
+    def shared_vertex_index(self, first: str, second: str) -> int | None:
         """Resolve authored connectivity, never coordinate coincidence or BRep."""
         matches = [
             i
             for i, segment in enumerate(self.segments)
             if {self.segments[i - 1].name, segment.name} == {first, second}
         ]
-        if first == second or len(matches) != 1:
-            raise ForgeError(
-                "INVALID_EDGE_SELECTION",
-                "Expected two distinct segments sharing one authored vertex.",
-                "backend_translation",
-            )
-        return matches[0]
+        return matches[0] if first != second and len(matches) == 1 else None
 
     def segment_names(self) -> tuple[str, ...]:
         """Return boundary names including intended fillet arcs."""
