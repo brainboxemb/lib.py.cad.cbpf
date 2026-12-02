@@ -44,9 +44,8 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S37 | Solid chamfer | #182 bounded candidate: equal/two-distance chamfer; flip=True fails closed on 0.50.0, #184 re-probe on 0.53 |
-| S38 | Source-first model loading | #185 candidate; [change 0062](changes/0062-memory-based-model-compiler.md); load_model(source), load_file_model(path), source/file IR parity; prior head 758 tests passed |
-| S39 | Embedded Connector Support | #189 implementation candidate, [change 0063](changes/0063-embedded-connector-support.md); direct WIT-compatible runner with shared backend, real host candidate plugin #6 |
+| S38 | Source-first model loading | #185; prior qualified 759 tests; rebased on accepted S37, final run 46867087283 |
+| S39 | Embedded Connector Support | #189 candidate 766 tests green; plugin #6 real Linux host 33/33 passed at a4b567d8; final accepted predecessor and pin pending |
 | S40 | SolidCraft 0.53 runtime upgrade | #187, [change 0064](changes/0064-solidcraft-053-runtime.md): after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
 | S41 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
 | S42 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
@@ -63,8 +62,11 @@ completed qualification history.
 | S53 | Component parameters | Previously S39; publication and scoped child-local naming; review |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
-Maintainer reports the new Docker images are built and undergoing
-production Forge regression tests; exact pins/results still need verification. CI requires numeric step names, so reserve step0040 and shift later
+Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
+Forge #1038: 334/335 verification stages passed, including 203 geometry
+comparisons; native saved Slot Family volume differs by 0.106677 mm³
+against 0.02 mm³ tolerance. Accepted by maintainer for runtime publication
+only; no tolerance relaxation or claim of DEV qualification. CI requires numeric step names, so reserve step0040 and shift later
 unaccepted reservations by one. Keep historical runtime pins unchanged.
 
 S38/S39 deliberately retain #174's explicitly approved immediate priority
@@ -86,8 +88,8 @@ and drilled-plate edges. Rail probe is isolated in #179. Newest #169 is red on n
 orientation, not baseline edge selection.
 
 S36 #172 merged to dev a7fc5eae after current-head runs 46856580450
-and 46857735311 passed. S37 candidate #182 now uses the accepted S36
-predecessor. Native two-distance geometry and parameter edit/reopen work;
+and 46857735311 passed. S37 #182 accepted on dev 945b8dc2 after two exact-head successful
+runs 46865697803 and 46866365520 (734 tests). Native two-distance geometry and parameter edit/reopen work;
 #184 tracks flip: direct native tests on identical saved source have not
 shown the required orientation exchange with index picks. Do not mark
 flip qualified from volume or a stored flag alone. The 0.50.0 candidate
@@ -257,4 +259,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S36 are accepted on dev. Follow S37–S53 above; qualify S37, then embedded Forge (#174). Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S37 are accepted on dev. Follow S38–S53 above; qualify and merge S38/S39 in order, finish embedded Forge (#174), then S40. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
