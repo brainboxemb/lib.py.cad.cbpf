@@ -484,3 +484,14 @@ line differ from CPython. This is not a geometry or transport failure;
 do not claim a green plugin baseline. User authorized the DEV runtime
 upgrade; plugin diagnostic follow-up and its own 0.53 qualification
 remain separate. No plugin source edits in S40 baseline.
+
+Baseline run 46874027313: 177 native tests failed with unexpected
+tools/call response and one passed; frontend gates unaffected. Upstream
+0.53 source crates/mcp/src/server.rs emits resources/list_changed on
+design changes and flushes queued server notifications after tool replies.
+S39 assumed one incoming line per request. S40 handles valid notification
+envelopes separately, retains wire trace, rejects malformed messages and
+mismatched response IDs, and bounds notifications per request. Add
+scripted and real native tests; no changes to geometry expectations,
+embedded connector, model compiler or frontend. The exact native
+notification/reply sequence still needs qualification.
