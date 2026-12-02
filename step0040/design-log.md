@@ -495,3 +495,15 @@ mismatched response IDs, and bounds notifications per request. Add
 scripted and real native tests; no changes to geometry expectations,
 embedded connector, model compiler or frontend. The exact native
 notification/reply sequence still needs qualification.
+
+Focused native probe 46874865346 on 0.53.0 with corrected session:
+179 existing/new native tests passed; both direct flip tests failed
+on bevel orientation (index and point picks). Unequal distances,
+native parameter edits and save/reopen worked. Keep #184 fail-closed;
+no geometry substitute, no changed expectations. Add migration test
+with actual published S39 0.50.0 saved parameter box (Git blob
+9321633857e86c7a473c9cce8b5a85cd996b2816) and verify native edit/save/reopen.
+Official 0.53 release specifies design format 76; retain original old
+files because newly saved 0.53 designs require 0.53 or newer.
+Observed image digest in baseline run:
+sha256:4176c24f7ee45c0074bad51574efe0a7beced4bf5eb18963414f9c303e1a2550.

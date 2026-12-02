@@ -63,7 +63,7 @@ def test_notification_flood_is_bounded():
     exchanges[-1]["notifications"] = [NOTE] * 1025
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(exchanges)))
-    with forge, pytest.raises(ForgeError, match="Too many notifications"):
+    with pytest.raises(ForgeError, match="Too many notifications"), forge:
         forge.execute(ModelIR((Box(60, 40, 10).to_ir(),)))
 
 
