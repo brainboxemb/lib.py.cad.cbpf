@@ -44,7 +44,7 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S40 | SolidCraft 0.53 runtime upgrade | #187, [change 0064](changes/0064-solidcraft-053-runtime.md): after actual in-memory plugin qualification, upgrade Forge DEV and plugin together; pin published runtime and requalify native and embedded behavior |
+| S40 | SolidCraft 0.53 runtime upgrade | #193, [change 0064](changes/0064-solidcraft-053-runtime.md): runtime v0.3.10, standalone MCP notification handling, 179 native tests passed; final migration qualification pending; plugin project separately requalifies its host |
 | S41 | Named profile and vertex edge selection | from_profile(..., sides="both"), from_vertices(...), wildcards; Wall Hook and Corner Bracket derived cases, upstream edit and save/reopen |
 | S42 | Pattern alignment and qualification | #173: start/center/end, start default; directions and reversal, even/odd, actual hole locations; fix multi-pattern construction identity handling before rail |
 | S43 | Dimensioned constants | #176: native literal feasibility first; PITCH_MM remains non-editable, suffix units and cancellation retained, no extra native user parameter |
@@ -100,7 +100,7 @@ runs 46865697803 and 46866365520 (734 tests). Native two-distance geometry and p
 shown the required orientation exchange with index picks. Do not mark
 flip qualified from volume or a stored flag alone. The 0.50.0 candidate
 explicitly rejects flip=True at native translation while preserving the IR
-and public parameter. Re-test on 0.53; no synthetic geometry workaround.
+and public parameter. Retested on 0.53 in #194: same result for index and point picks. Upstream kernel explicitly chooses the face leaning most up (down with flip); equal lean uses the same topological first face for both values. Vertical tie behavior is intentional, not evidence of a kernel defect. Preserve Forge fail-closed restriction until the public contract and distinct-face native proof are reconciled. No synthetic geometry workaround.
 
 S36/S37 use one backend-neutral edge selection contract. Native lookup,
 adjacency, tolerances, curve classification and identity binding stay
@@ -265,4 +265,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S39 are accepted on dev. The integration handoff is the immutable commit 307fe5af2e1a120f699746ac1f3609514015e233, step0039. The plugin project owns final accepted-pin testing on 0.50.0; do not begin S40 until that handoff is verified. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S39 are accepted on dev. Maintainer explicitly authorized S40 after the plugin project pinned accepted S39 (2026-12-02). S40 final qualification pending. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
