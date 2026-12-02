@@ -363,3 +363,7 @@ or paired alignment/reversal replaces second-axis keywords. Both use the
 existing RectangularPatternIR and native operation. Prior qualified Git
 commits and production Forge remain unchanged. Examples, public metadata,
 unit and native tests migrated. Requalification of both snapshots required.
+
+Combined run 46830503979: all functional gates passed (48 static/tool, 429 unit, 51 integration, 135 native, 1 docs; 664 total).
+Only two Ruff formatting lines in sketch.py failed; applied exact formatter
+output without semantic changes. Final requalification required.
