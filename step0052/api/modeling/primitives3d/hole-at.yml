@@ -1,5 +1,5 @@
 {
-  "id": "features.hole-at",
+  "id": "primitives3d.hole-at",
   "name": "at",
   "form": "method",
   "receiver": "hole",
@@ -8,7 +8,7 @@
   "usage": [
     {
       "description": "Drill a centered plate.",
-      "code": "from forge import Box, Hole, Vector\n\nmodel = Box(60, 40, 10) - Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 5)\n"
+      "code": "from forge import Box, Hole, Vector\n\nmodel = Box(60, 40, 10) + Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 5)\n"
     }
   ],
   "parameters": [
@@ -32,7 +32,7 @@
     }
   ],
   "returns": "PlacedHole",
-  "return_description": "Placed operation; subtract it from a Shape.",
+  "return_description": "Placed operation; apply it using + to a Shape.",
   "examples": [
     {
       "name": "Absolute entry",
