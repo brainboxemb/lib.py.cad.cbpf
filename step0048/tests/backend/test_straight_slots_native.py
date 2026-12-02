@@ -69,9 +69,13 @@ def test_symbolic_slot_dimensions_after_reopen(kind, constructor, vertical):
     length = Parameter("end_mm", 30)
     transverse = Parameter("offset_mm", 12)
     width = Parameter("width_mm", 8)
-    start, end = ((transverse, 10), (transverse, length)) if vertical else (
-        (10, transverse),
-        (length, transverse),
+    start, end = (
+        ((transverse, 10), (transverse, length))
+        if vertical
+        else (
+            (10, transverse),
+            (length, transverse),
+        )
     )
     profile = constructor(start, end, width)
     forge = Forge()
@@ -130,9 +134,7 @@ def test_direct_native_slot_dimensioned_probe(kind):
         sketch = _query(backend, "sketch.create", {"name": "Probe", "plane": "XY"})[
             "sketch"
         ]
-        first, second = (
-            ("center", "end") if kind == "center_point" else ("p0", "p1")
-        )
+        first, second = ("center", "end") if kind == "center_point" else ("p0", "p1")
         length = 40 if kind == "center_point" else 20
         drawn = _query(
             backend,

@@ -9,7 +9,9 @@ from forge import (
     SlotCenterToCenter2D,
     SlotOverall2D,
 )
-from forge.backend.solidcraft.translators.primitives2d.slot import StraightSlotTranslator
+from forge.backend.solidcraft.translators.primitives2d.slot import (
+    StraightSlotTranslator,
+)
 from forge.ir.model import ModelIR
 
 
