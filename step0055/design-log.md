@@ -1,0 +1,3 @@
+# Step0055 design log
+
+Technical investigation under change 0078. Production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Preserve the accepted S54 public API and runtime. Exercise native SolidCraft 0.53.0 named face frames and symbolic move on an aligned child; query actual identities, verify bounds, volume and history before and after independent saved-design edits. This is a feasibility probe, not proof of generalized attach/on/align, not an accepted step, and not approval for a public semantics change. Full reference/placement design in docs/design/associative-placement-s55.md. No production modification.
