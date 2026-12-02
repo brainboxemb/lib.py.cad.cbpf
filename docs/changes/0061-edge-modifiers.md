@@ -1,9 +1,8 @@
 # Change 0061 — S36/S37 shared edge selection and solid modifiers
 
-Status: maintainer requested implementation progress after accepting the
-roadmap and reviewing example signatures on 2026-12-02. Concrete scope
-below is the bounded candidate for those examples; do not extend to
-unqualified selector families or advanced modifier modes.
+Status: maintainer approved the consumer-driven extension on 2026-12-02.
+The original minimal contract below is the first qualification slice, not
+the target API. Implement in bounded slices; no unqualified support claims.
 
 ## Minimal public contract
 
@@ -76,3 +75,70 @@ chamfer prematurely; S37 adds one modifier over the shared contract.
 
 Production reference: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 REQ-002/005/008/012/013/014/021/024/027. S38/S39 remain postponed.
+
+## Consumer-driven selector extension (approved 2026-12-02)
+
+The public contract is authored from model use cases; the IR remains the
+single backend-independent intent. Native topology inspection, name parsing,
+edge identity binding, tolerances and geometric filtering are entirely
+internal to each backend. Never write observed native IDs back into IR.
+No general Forge kernel or separate resolver layer.
+
+| Selector | Intent |
+| --- | --- |
+| `Edges.VERTICAL` | All straight non-seam edges parallel to owner Z, including edges adjacent to curved faces where valid |
+| `Edges.HORIZONTAL` | All non-seam edges contained in an owner-XY-parallel plane, including circular rims and planar arcs |
+| `Edges.ALL` | All genuine non-seam edges of the body; kernel decides modifier feasibility |
+| `Edges.parallel(Axis.X/Y/Z)` or `Edges.parallel(Vector(...))` | All straight non-seam edges parallel to the specified nonzero direction (either sign) |
+| `FRONT + LEFT` and other orthogonal cardinal pairs | Shared boundary of the two indicated actual faces, distinct from union of boundaries via from_faces |
+| `Edges.from_profile(*segment_names, sides="both")` | Boundaries of an extrusion originating from the named sketch segments, including established wildcard use |
+| `Edges.from_vertices(*vertex_names)` | Extrusion-direction edges originating from named sketch vertices |
+| `Edges.from_faces(*faces)` | Union of the boundaries of selected faces, including inner rims |
+| XYZ picks | Explicit native fallback, not a substitute for parameter-stable semantic selection |
+
+Use the existing Anchor composition vocabulary rather than a second
+cardinal selector type; expose the six cardinal constants for the model
+syntax. Reject opposite/same-axis pairs and three-axis vertex selectors
+as edge requests. All twelve orthogonal pairs must be qualified. Owner
+coordinates, not original primitive axes; qualify rotated bodies and
+transformed sketches. Multiple matching cardinal faces or ambiguous
+history require explicit diagnostic until disambiguation is designed.
+
+Horizontal is not merely X/Y-parallel. Endpoints of a curved edge alone
+cannot prove planarity. Establish exact native evidence (e.g. planar face
+adjacency, native curve type/plane); investigate other planar curves
+before generalizing. Do not silently drop unsupported curve classes or
+invent a geometric approximation. Native seam identification must be
+qualified; the initial two-planar-faces vertical filter is not a general
+contract. Native topology names are observed, never predicted.
+
+### Consumer qualification matrix
+
+Production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 and catalog
+brainboxemb/2026-011-02.cad.solidcraft are references, not implementation
+dependencies. Existing consumers: basic/plate, basic/sample_plate,
+components/simple_mft, basic/plastic_enclosure_pi (vertical);
+basic/wall_hook (vertices and FRONT/BACK boundaries);
+components/corner_bracket (named vertex then wildcard named segments);
+subassemblies/benchdog_clamp (named vertices);
+production asymmetric-chamfer (named profile and distance2/flip).
+
+Qualification order:
+1. S36 baseline and shared selector evidence: all cardinal pairs, vertical,
+   horizontal, parallel, all, holes, seams, moved/rotated body. Test actual
+   selected edge identities/geometry as well as result volume. Fail closed
+   on ambiguity or insufficient native information.
+2. S37 chamfer using exactly the same selector intent and backend resolver.
+   Include equal distance, then production two-distance and flip proof.
+3. Named profile/vertex provenance slice with direct and sketch extrudes,
+   wildcard selection, sequential fillet/chamfer, upstream dimensions,
+   save/reopen and native parameter edits. Use native curve/feature
+   identities if supported; otherwise bounded backend point binding with
+   explicit limitations. Do not claim general persistent topology naming.
+4. Permanent consumer-derived models, particularly Wall Hook and Corner
+   Bracket. Preserve the accepted step snapshots. Pattern alignment
+   correction tracked independently in #173.
+
+Exact constant fillet and no implicit tangent chain remain the initial
+qualification boundary. Review tangent chaining using real consumers
+before changing defaults. No premature Shell/Sweep extensions.
