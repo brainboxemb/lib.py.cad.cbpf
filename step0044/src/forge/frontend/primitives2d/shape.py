@@ -13,11 +13,9 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import (
     Boolean2DIR,
-    Circle2DIR,
-    ContourIR,
     ProfileIR,
     ProfileMoveIR,
-    Rectangle2DIR,
+    SketchEntityIR,
 )
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
@@ -36,7 +34,7 @@ class Shape2D:
         self._index: int | None = None
         self._entity = entity
         if self._owner is not None:
-            if not isinstance(entity, (Rectangle2DIR, Circle2DIR, ContourIR)):
+            if not isinstance(entity, SketchEntityIR):
                 raise _scope_error("Use planar Boolean expressions outside Sketch.")
             self._index = self._owner._append(entity)
         else:

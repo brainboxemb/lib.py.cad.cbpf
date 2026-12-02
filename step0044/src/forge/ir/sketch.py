@@ -81,6 +81,104 @@ class Circle2DIR(ProfileIR):
 
 
 @dataclass(frozen=True)
+class RoundedRectangle2DIR(ProfileIR):
+    """Centered rectangle with four equal exact corner radii."""
+
+    length: float | ScalarIR
+    width: float | ScalarIR
+    radius: float | ScalarIR
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate positive dimensions and a nondegenerate corner radius."""
+        for name in ("length", "width", "radius"):
+            object.__setattr__(
+                self, name, positive_scalar_dimension(getattr(self, name), name)
+            )
+        if 2 * scalar_value(self.radius) >= min(
+            scalar_value(self.length), scalar_value(self.width)
+        ):
+            raise _invalid_contour("Radius must be less than half the shorter side.")
+        _validate_position(self.position)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the native rounded-rectangle design intent."""
+        return {
+            "type": "rounded_rectangle2d",
+            "length": dimension_dict(self.length),
+            "width": dimension_dict(self.width),
+            "radius": dimension_dict(self.radius),
+            "position": [dimension_dict(value) for value in self.position],
+        }
+
+
+@dataclass(frozen=True)
+class Ellipse2DIR(ProfileIR):
+    """Centered exact ellipse with independent local X/Y diameters."""
+
+    length: float | ScalarIR
+    width: float | ScalarIR
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate a noncircular ellipse and its local position."""
+        for name in ("length", "width"):
+            object.__setattr__(
+                self, name, positive_scalar_dimension(getattr(self, name), name)
+            )
+        if scalar_value(self.length) == scalar_value(self.width):
+            raise _invalid_contour("Use Circle2D for equal ellipse dimensions.")
+        _validate_position(self.position)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain authored X and Y dimensions, independent of major axis."""
+        return {
+            "type": "ellipse2d",
+            "length": dimension_dict(self.length),
+            "width": dimension_dict(self.width),
+            "position": [dimension_dict(value) for value in self.position],
+        }
+
+
+@dataclass(frozen=True)
+class RegularPolygon2DIR(ProfileIR):
+    """Regular polygon with an unambiguous opposite-side or corner dimension."""
+
+    sides: int
+    across_flats: float | ScalarIR | None
+    across_corners: float | ScalarIR | None
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Require one positive size and a fixed even side count."""
+        if type(self.sides) is not int or not 4 <= self.sides <= 200 or self.sides % 2:
+            raise _invalid_contour("Expected an even side count from 4 to 200.")
+        if (self.across_flats is None) == (self.across_corners is None):
+            raise _invalid_contour("Specify exactly one polygon size.")
+        for name in ("across_flats", "across_corners"):
+            value = getattr(self, name)
+            if value is not None:
+                object.__setattr__(self, name, positive_scalar_dimension(value, name))
+        _validate_position(self.position)
+
+    def to_dict(self) -> dict[str, object]:
+        """Keep the original chosen dimensional convention."""
+        return {
+            "type": "regular_polygon2d",
+            "sides": self.sides,
+            "across_flats": (
+                None if self.across_flats is None else dimension_dict(self.across_flats)
+            ),
+            "across_corners": (
+                None
+                if self.across_corners is None
+                else dimension_dict(self.across_corners)
+            ),
+            "position": [dimension_dict(value) for value in self.position],
+        }
+
+
+@dataclass(frozen=True)
 class ContourVertexIR:
     """One theoretical vertex of an authored contour."""
 
@@ -276,6 +374,16 @@ class ProfileMoveIR(ProfileIR):
         }
 
 
+SketchEntityIR = (
+    Rectangle2DIR
+    | Circle2DIR
+    | ContourIR
+    | RoundedRectangle2DIR
+    | Ellipse2DIR
+    | RegularPolygon2DIR
+)
+
+
 @dataclass(frozen=True)
 class SketchIR:
     """One named sketch containing ordered authored entities.
@@ -285,7 +393,7 @@ class SketchIR:
 
     name: str
     plane: Plane | Reference | Face
-    entities: tuple[Rectangle2DIR | Circle2DIR | ContourIR, ...]
+    entities: tuple[SketchEntityIR, ...]
     patterns: tuple[SketchOperationIR, ...] = ()
 
     def __post_init__(self) -> None:
@@ -303,7 +411,7 @@ class SketchIR:
                 "model_definition",
             )
         if not isinstance(self.entities, tuple) or not all(
-            isinstance(entity, (Rectangle2DIR, Circle2DIR, ContourIR))
+            isinstance(entity, SketchEntityIR)
             for entity in self.entities
         ):
             raise ForgeError(
