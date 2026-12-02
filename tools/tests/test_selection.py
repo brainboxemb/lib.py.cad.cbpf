@@ -153,3 +153,23 @@ def test_active_steps_qualify_all_corrected_snapshots(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="Choose active_step or active_steps"):
         select(tmp_path, "dev", False, active_step=True)
+
+
+def test_model_collections_are_focused_only(tmp_path):
+    owner = tmp_path / "step0001"
+    owner.mkdir()
+    (owner / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text("schema: 1\nsteps: {step0001: [backend]}\n")
+    override = tmp_path / "build.yml"
+    body = (
+        "schema: 1\nbranch: issue/201\nsteps: [step0001]\nlayers: [backend]\n"
+        "model_collections: [core, edges]\n"
+    )
+    override.write_text(body)
+    with pytest.raises(ValueError, match="risk reason"):
+        select(tmp_path, "issue/201", True)
+    override.write_text(body + "risk_reason: Local edge modifier work\n")
+    focused = select(tmp_path, "issue/201", True)
+    assert focused.model_collections == ("core", "edges")
+    assert focused.risk_reason == "Local edge modifier work"
+    assert select(tmp_path, "issue/201", False, active_step=True).model_collections == ()

@@ -1,6 +1,7 @@
 """Execute ordered checks with explicit prerequisite and failure semantics."""
 
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -21,6 +22,7 @@ class CheckResult:
 
     status: str
     reason: str = ""
+    duration_seconds: float = 0.0
 
 
 class CheckRunner:
@@ -52,6 +54,7 @@ class CheckRunner:
         return results
 
     def _execute(self, check: Check) -> CheckResult:
+        started = time.monotonic()
         print(f"Running {check.name}", flush=True)
         log = self._logs / f"{check.name}.log"
         with log.open("w", encoding="utf-8") as stream:
@@ -67,9 +70,11 @@ class CheckRunner:
                 )
             except OSError as error:
                 stream.write(str(error) + "\n")
-                return CheckResult("failed", str(error))
+                return CheckResult("failed", str(error), time.monotonic() - started)
         output = log.read_text(encoding="utf-8", errors="replace")
         print(output, flush=True)
         if completed.returncode:
-            return CheckResult("failed", f"Exit status {completed.returncode}")
-        return CheckResult("passed")
+            return CheckResult(
+                "failed", f"Exit status {completed.returncode}", time.monotonic() - started
+            )
+        return CheckResult("passed", duration_seconds=time.monotonic() - started)
