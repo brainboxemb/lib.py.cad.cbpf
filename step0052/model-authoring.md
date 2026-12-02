@@ -85,3 +85,7 @@ A slot is a closed planar profile, not an automatic subtractive feature. To make
 ## Parametric mounting rail (S51)
 
 The mounting rail uses a fixed start anchor, a single length_mm input and three native sketch patterns. Count expressions derive from the last complete opening, not from the number of complete repeat units. See the mounting_rail_m8 example. No Python loop creates hole copies.
+
+## Native Hole primitives (S52)
+
+Apply a placed Hole using +, not -. For example `body = body + Hole(r=4).on(body.top)`. The Hole family is target-dependent, not a standalone solid. Use d or r, not both; recesses also accept diameter or radius. A named feature context can capture the applied hole for native patterns. Cardinal face intent is resolved on the actual receiver by the backend; ambiguous or unsupported local frames fail explicitly. Use solid subtraction for cutting with a Cylinder or extruded tool.
