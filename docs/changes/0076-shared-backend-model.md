@@ -1,6 +1,6 @@
-# Change 0076 — S53 shared backend runtime model and first adapter boundary
+# Change 0076 — S54 shared backend runtime model and first adapter boundary
 
-Status: maintainer approved architecture direction and continuation 2026-12-02; bounded implementation of the existing contract. Depends on accepted S52; no public modeling API, connector protocol, or ExecutionResult changes. #210 and audit #230. See [design](../design/shared-backend-adapters-connectors.md).
+Status: maintainer approved architecture direction and continuation 2026-12-02; bounded implementation of the existing contract. Depends on accepted S53 (OO ownership change 0077); no public modeling API, connector protocol, or ExecutionResult changes. #210 and audit #230. See [design](../design/shared-backend-adapters-connectors.md).
 
 ## Evidence and scope
 
