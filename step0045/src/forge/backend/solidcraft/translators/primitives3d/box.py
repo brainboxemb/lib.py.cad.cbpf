@@ -7,7 +7,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.ir.box import BoxIR
 from forge.ir.scalar import ScalarIR
-from forge.shared.geometry.frame import XYZ
+from forge.ir.shape import ScalarXYZ
 
 
 class BoxTranslator(PrimitiveTranslator[BoxIR]):
@@ -17,12 +17,12 @@ class BoxTranslator(PrimitiveTranslator[BoxIR]):
     name = "Box"
 
     def translate(
-        self, geometry: BoxIR, position: XYZ, operation: str, name: str | None
+        self, geometry: BoxIR, position: ScalarXYZ, operation: str, name: str | None
     ) -> BoxCommand:
         """Convert the placed primitive to its native command."""
         if any(
             isinstance(value, ScalarIR)
-            for value in (geometry.length, geometry.width, geometry.height)
+            for value in (*position, geometry.length, geometry.width, geometry.height)
         ):
             return BoxCommand(
                 native_scalar(geometry.length),
@@ -31,9 +31,16 @@ class BoxTranslator(PrimitiveTranslator[BoxIR]):
                 None,
                 name,
                 operation,
-                center=position,
+                center=(
+                    native_scalar(position[0]),
+                    native_scalar(position[1]),
+                    native_scalar(position[2]),
+                ),
             )
         x, y, z = position
+        assert isinstance(x, (int, float))
+        assert isinstance(y, (int, float))
+        assert isinstance(z, (int, float))
         assert isinstance(geometry.length, (int, float))
         assert isinstance(geometry.width, (int, float))
         assert isinstance(geometry.height, (int, float))

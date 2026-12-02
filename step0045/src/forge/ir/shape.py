@@ -15,7 +15,7 @@ from forge.ir.dimensions import (
     positive_scalar_dimension,
 )
 from forge.ir.extrude import ExtrudeIR
-from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
+from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
@@ -294,6 +294,19 @@ class ShapeIR:
         x, y, z = self.position
         dx, dy, dz = _anchor_offset(self.geometry, _anchor(self.anchor))
         return (x - dx, y - dy, z - dz)
+
+    def primitive_center_coordinates(self) -> ScalarXYZ:
+        """Resolve primitive center coordinates while retaining symbolic dimensions."""
+        geometry = self.geometry
+        if not isinstance(geometry, (BoxIR, CylinderIR, SphereIR)):
+            return self.center_position()
+        dx, dy, dz = _primitive_anchor_offset(geometry, _anchor(self.anchor))
+        x, y, z = self.position
+        return (
+            add_scalar(x, scale_scalar(dx, -1)),
+            add_scalar(y, scale_scalar(dy, -1)),
+            add_scalar(z, scale_scalar(dz, -1)),
+        )
 
     def local_frame(self) -> Frame:
         """Return the primitive's canonical center frame in model coordinates."""
@@ -1244,29 +1257,50 @@ def _anchor(value: Anchor | str) -> Anchor:
 
 def _anchor_offset(
     geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor
-) -> tuple[float, float, float]:
+) -> XYZ:
+    """Resolve a numeric-only frame offset, not a native placement expression."""
+    x, y, z = _primitive_anchor_offset(geometry, anchor)
+    return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+
+
+def _primitive_anchor_offset(
+    geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor
+) -> ScalarXYZ:
+    """Calculate the oriented bounds offset as backend-neutral scalar values."""
+    extents: ScalarXYZ
     if isinstance(geometry, BoxIR):
         extents = (
-            literal_dimension(geometry.length) / 2,
-            literal_dimension(geometry.width) / 2,
-            literal_dimension(geometry.height) / 2,
+            scale_scalar(geometry.length, 0.5),
+            scale_scalar(geometry.width, 0.5),
+            scale_scalar(geometry.height, 0.5),
         )
     elif isinstance(geometry, SphereIR):
-        extents = (literal_dimension(geometry.radius),) * 3
+        extents = (geometry.radius,) * 3
     else:
         axis = geometry.axis
         if isinstance(axis, str):
             axis = Axis(axis)
         ux, uy, uz = axis.unit_vector()
-        radius = literal_dimension(geometry.diameter) / 2
-        half = literal_dimension(geometry.height) / 2
         extents = (
-            half * abs(ux) + radius * math.hypot(uy, uz),
-            half * abs(uy) + radius * math.hypot(ux, uz),
-            half * abs(uz) + radius * math.hypot(ux, uy),
+            add_scalar(
+                scale_scalar(geometry.height, abs(ux) / 2),
+                scale_scalar(geometry.diameter, math.hypot(uy, uz) / 2),
+            ),
+            add_scalar(
+                scale_scalar(geometry.height, abs(uy) / 2),
+                scale_scalar(geometry.diameter, math.hypot(ux, uz) / 2),
+            ),
+            add_scalar(
+                scale_scalar(geometry.height, abs(uz) / 2),
+                scale_scalar(geometry.diameter, math.hypot(ux, uy) / 2),
+            ),
         )
     sx, sy, sz = anchor.vector
-    return (sx * extents[0], sy * extents[1], sz * extents[2])
+    return (
+        scale_scalar(extents[0], sx),
+        scale_scalar(extents[1], sy),
+        scale_scalar(extents[2], sz),
+    )
 
 
 def _coordinate(value: float, name: str) -> float:

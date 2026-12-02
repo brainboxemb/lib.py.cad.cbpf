@@ -188,3 +188,16 @@ def add_scalar(a: float | ScalarIR, b: float | ScalarIR) -> float | ScalarIR:
         a if isinstance(a, ScalarIR) else LiteralIR(a),
         b if isinstance(b, ScalarIR) else LiteralIR(b),
     )
+
+
+def scale_scalar(value: float | ScalarIR, factor: float) -> float | ScalarIR:
+    """Scale a length by a literal factor without freezing its dependencies."""
+    if factor == 0:
+        return 0
+    if not isinstance(value, ScalarIR):
+        return value * factor
+    if factor == 1:
+        return value
+    if factor == -1:
+        return NegateIR(value)
+    return BinaryIR("*", value, LiteralIR(factor))

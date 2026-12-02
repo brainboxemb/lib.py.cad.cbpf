@@ -13,3 +13,5 @@ Approved 2026-12-02 (#205, #207, change 0068). Preserve the public signatures an
 ## Acceptance-first preparation
 
 YAML contract changes and exact consumer example, native three-dimension save/reopen edit, matrix and transform regressions precede implementation. Candidate based on unaccepted S44; do not merge or claim qualification until S44 accepted, rebased and all required tests pass. No production changes. Carry forward #179, #184 and other outstanding prior limitations.
+
+First isolated implementation: scalar half-extents and primitive center coordinates remain neutral until native command serialization. Preserve existing numeric frame/Boolean traversal and existing native numeric command spellings. S44 is still undergoing final qualification; no S45 merge or qualification claim. Alternate anchors, chained at, rotation and remaining diagnostics still pending.

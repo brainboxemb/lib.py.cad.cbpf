@@ -42,6 +42,7 @@ from forge.ir.shape import (
     Face,
     HoleIR,
     HoleThreadIR,
+    ScalarXYZ,
     ShapeIR,
 )
 from forge.ir.sketch import SketchIR
@@ -237,8 +238,24 @@ class ShapeTranslator:
         The parent offset is accumulated once. Composite moves are native
         operations on an already realized body, not flattened transforms.
         """
-        position = _position(shape, parent)
         geometry = shape.geometry
+        if type(geometry) in self._translators:
+            translator = self._primitive_translator(geometry)
+            name = shape.name
+            if name is None:
+                name = translator.name
+                if commands:
+                    name += str(len(commands) + 1)
+            commands.append(
+                PlannedCommand(
+                    translator.translate(
+                        geometry, _primitive_position(shape, parent), "new", name
+                    ),
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
+        position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             if parent != (0, 0, 0) or shape.position != (0, 0, 0):
                 raise _copy_error("Pattern requires an unshifted owner-local source.")
@@ -529,7 +546,6 @@ class ShapeTranslator:
 
         The returned index identifies the operation's observed result.
         """
-        position = _position(shape, parent)
         geometry = shape.geometry
         if id(shape) not in copies.dependencies and not isinstance(
             geometry,
@@ -550,7 +566,9 @@ class ShapeTranslator:
             translator = self._primitive_translator(primitive)
             commands.append(
                 PlannedCommand(
-                    translator.translate(primitive, position, operation, None),
+                    translator.translate(
+                        primitive, _primitive_position(shape, parent), operation, None
+                    ),
                     target,
                 )
             )
@@ -678,8 +696,24 @@ def _position(
             "backend_translation",
         )
     x, y, z = parent
-    px, py, pz = shape.center_position()
+    try:
+        px, py, pz = shape.center_position()
+    except ForgeError as error:
+        if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+            raise
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Native placement requires a numeric relative reference frame.",
+            "backend_translation",
+            details={"geometry": type(shape.geometry).__name__},
+        ) from error
     return (x + px, y + py, z + pz)
+
+
+def _primitive_position(shape: ShapeIR, parent: tuple[float, float, float]) -> ScalarXYZ:
+    x, y, z = parent
+    px, py, pz = shape.primitive_center_coordinates()
+    return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
 
 
 def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:

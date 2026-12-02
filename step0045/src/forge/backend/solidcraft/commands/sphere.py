@@ -10,7 +10,7 @@ class SphereCommand(BodyCommand):
     """Create or combine a native sphere using millimeter coordinates."""
 
     radius: float | str
-    center: tuple[float, float, float]
+    center: tuple[float | str, float | str, float | str]
     body_name: str | None
     operation: str = "new"
 

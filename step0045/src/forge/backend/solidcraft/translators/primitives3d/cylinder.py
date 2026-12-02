@@ -7,7 +7,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.ir.cylinder import CylinderIR
 from forge.shared.geometry import Axis
-from forge.shared.geometry.frame import XYZ
+from forge.ir.shape import ScalarXYZ
 
 
 class CylinderTranslator(PrimitiveTranslator[CylinderIR]):
@@ -17,7 +17,7 @@ class CylinderTranslator(PrimitiveTranslator[CylinderIR]):
     name = "Cylinder"
 
     def translate(
-        self, geometry: CylinderIR, position: XYZ, operation: str, name: str | None
+        self, geometry: CylinderIR, position: ScalarXYZ, operation: str, name: str | None
     ) -> CylinderCommand:
         """Convert the placed primitive to its native command."""
         x, y, z = position
