@@ -725,7 +725,9 @@ def _position(
     return (x + px, y + py, z + pz)
 
 
-def _primitive_position(shape: ShapeIR, parent: tuple[float, float, float]) -> ScalarXYZ:
+def _primitive_position(
+    shape: ShapeIR, parent: tuple[float, float, float]
+) -> ScalarXYZ:
     x, y, z = parent
     if isinstance(shape.geometry, (AttachmentIR, AlignmentIR)):
         return _position(shape, parent)

@@ -19,7 +19,9 @@ from forge.ir.scalar import scalar_value
 
 
 @pytest.mark.parametrize("anchor", list(Anchor))
-@pytest.mark.parametrize("kind", ["box", "sphere", "cylinder_z", "cylinder_x", "diagonal"])
+@pytest.mark.parametrize(
+    "kind", ["box", "sphere", "cylinder_z", "cylinder_x", "diagonal"]
+)
 def test_primitive_symbolic_anchor_matrix(kind, anchor):
     size = Parameter("size_mm", 10)
     if kind == "box":
@@ -29,9 +31,11 @@ def test_primitive_symbolic_anchor_matrix(kind, anchor):
         shape = Sphere(size, anchor=anchor)
         field = "center"
     else:
-        axis = {"cylinder_z": Axis.Z, "cylinder_x": Axis.X, "diagonal": Vector(1, 1, 1)}[
-            kind
-        ]
+        axis = {
+            "cylinder_z": Axis.Z,
+            "cylinder_x": Axis.X,
+            "diagonal": Vector(1, 1, 1),
+        }[kind]
         shape = Cylinder(d=size, h=size, axis=axis, anchor=anchor)
         field = "base"
     model = ModelIR((shape.to_ir(),))
@@ -46,8 +50,10 @@ def test_primitive_symbolic_anchor_matrix(kind, anchor):
                 assert isinstance(coordinate, str) and "size_mm" in coordinate
     else:
         assert any(isinstance(v, str) and "size_mm" in v for v in coordinates) or (
-            kind == "cylinder_z" and anchor is Anchor.BOTTOM
-            or kind == "cylinder_x" and anchor is Anchor.LEFT
+            kind == "cylinder_z"
+            and anchor is Anchor.BOTTOM
+            or kind == "cylinder_x"
+            and anchor is Anchor.LEFT
         )
 
 

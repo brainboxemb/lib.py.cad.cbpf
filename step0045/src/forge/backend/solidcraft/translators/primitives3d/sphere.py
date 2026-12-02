@@ -5,8 +5,8 @@ from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
-from forge.ir.sphere import SphereIR
 from forge.ir.shape import ScalarXYZ
+from forge.ir.sphere import SphereIR
 
 
 class SphereTranslator(PrimitiveTranslator[SphereIR]):

@@ -182,9 +182,7 @@ class ShapeIR:
                 own = _primitive_anchor_offset(
                     primitive.geometry, _anchor(primitive.anchor)
                 )
-                chosen = _primitive_anchor_offset(
-                    primitive.geometry, _anchor(selected)
-                )
+                chosen = _primitive_anchor_offset(primitive.geometry, _anchor(selected))
                 wanted = _sum_coordinates(
                     _sum_coordinates(authored, own), _negative_coordinates(chosen)
                 )
@@ -946,7 +944,9 @@ class AlignmentIR:
                 "model_definition",
             )
         if not math.isclose(
-            abs(dot(self.target.orientation_frame().z, self.child.orientation_frame().z)),
+            abs(
+                dot(self.target.orientation_frame().z, self.child.orientation_frame().z)
+            ),
             1.0,
             rel_tol=0.0,
             abs_tol=1e-12,
@@ -1280,9 +1280,7 @@ def _anchor(value: Anchor | str) -> Anchor:
         ) from error
 
 
-def _anchor_offset(
-    geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor
-) -> XYZ:
+def _anchor_offset(geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor) -> XYZ:
     """Resolve a numeric-only frame offset, not a native placement expression."""
     x, y, z = _primitive_anchor_offset(geometry, anchor)
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
