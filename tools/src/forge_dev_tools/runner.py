@@ -378,6 +378,7 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
+                        "-v",
                         "-p",
                         "forge_dev_tools.model_collections",
                         str(step / "tests/backend"),
