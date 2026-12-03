@@ -659,3 +659,5 @@ Permanent dev run 47070352376 green: 172.30s runner, 122.56s backend, 418 SolidC
 ## 2026-12-03 — S60 permanent and S61 composition acceptance
 
 S60 permanent 47077415025 green. Same-runner pair 47077804706 green (124.94s/107.33s backend), reverse order in #250 pending. S61 #243 full 47077600011 green, 1349 tests and 25 declared composition cases, 206.2s runner. Merged dev a59f99f01434ff64b75fb6df09dbab1cb492231a. Maintainer clarified #249: resolve composite top in the backend; prepare bounded successor design, no frontend topology calculations. Existing public code unchanged.
+
+S61 permanent 47079988287 green, published composition.json with 19 SolidCraft positive, six rejection and one Mitcad positive proof, 24 unverified Mitcad dispositions. Reverse-order paired benchmark 47080097842 green (S60 first 118.05s, S59 second 99.03s), so no reproducible total speedup. #252 raw native #249 investigation prepared; inherited invalid fixture collection dependency identified in focused run and tracked #201. No accepted source changed.
