@@ -882,6 +882,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "backend/references.py": {
+            "forge.ir.extrude",
+            "forge.ir.sketch",
             "math",
             "collections.abc",
             "dataclasses",

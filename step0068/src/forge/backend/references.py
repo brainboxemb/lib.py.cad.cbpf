@@ -5,6 +5,7 @@ from collections.abc import Hashable, Iterable
 from dataclasses import dataclass
 from typing import Generic, TypeVar
 
+from forge.ir.extrude import ExtrudeIR
 from forge.ir.shape import (
     BodyCopyIR,
     BodyMoveIR,
@@ -15,8 +16,9 @@ from forge.ir.shape import (
     Face,
     HoleIR,
 )
+from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces
+from forge.shared.geometry import Faces, Plane
 from forge.shared.geometry.frame import XYZ, Frame, dot
 
 FaceHandle = TypeVar("FaceHandle", bound=Hashable)
@@ -140,6 +142,16 @@ def local_owner_orientation(reference: Face) -> Frame:
             owner = geometry.left
         else:
             break
+    if (
+        isinstance(owner.geometry, ExtrudeIR)
+        and isinstance(owner.geometry.source, SketchIR)
+        and owner.geometry.source.plane is Plane.XY
+        and not owner.geometry.through_all
+        and reference.selector in (Faces.TOP, Faces.BOTTOM)
+    ):
+        # Probe only: cap orientation follows the authored sketch, not extent sign.
+        # The actual support point and outward normal remain observed native data.
+        return Frame()
     try:
         return owner.orientation_frame()
     except ForgeError as error:
