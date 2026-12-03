@@ -59,6 +59,8 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: ./.github/actions/qualify
         with:
           mode: ${{ inputs.mode || 'active-step' }}

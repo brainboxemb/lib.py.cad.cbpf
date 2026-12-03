@@ -250,10 +250,17 @@ def test_contract_scope_is_active_for_new_snapshot_and_full_for_tooling(
         {"step0080": ["static"]}, "fail-fast", "explicit", "qualification"
     )
 
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    base = "a" * 40
+
     def changed(paths):
-        monkeypatch.setattr(
-            "forge_dev_tools.runner.subprocess.check_output", lambda *a, **k: paths
-        )
+        def git(args, **kwargs):
+            if args[1] == "rev-list":
+                return f"head {base} branch"
+            assert args == ["git", "diff", "--name-only", base, "HEAD"]
+            return paths
+
+        monkeypatch.setattr("forge_dev_tools.runner.subprocess.check_output", git)
 
     changed("step0080/src/forge/example.py\nbuild.yml\nci.yml\n")
     assert _contract_scope(tmp_path, selected) == "active"
@@ -268,3 +275,28 @@ def test_contract_scope_is_active_for_new_snapshot_and_full_for_tooling(
         "all-steps",
     )
     assert _contract_scope(tmp_path, regression) == "active"
+
+
+def test_contract_scope_requires_proven_comparison_base(tmp_path, monkeypatch):
+    selected = RunSelection(
+        {"step0080": ["static"]}, "fail-fast", "explicit", "qualification"
+    )
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    assert _contract_scope(tmp_path, selected) == "all"
+    base, head = "a" * 40, "b" * 40
+    event = tmp_path / "event.json"
+    event.write_text(json.dumps({"before": base, "after": head}))
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    monkeypatch.setenv("GITHUB_REF_NAME", "dev")
+    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
+
+    def git(args, **kwargs):
+        if args[1] == "rev-parse":
+            return head
+        assert args == ["git", "diff", "--name-only", base, "HEAD"]
+        return "step0080/src/forge/example.py\n"
+
+    monkeypatch.setattr("forge_dev_tools.runner.subprocess.check_output", git)
+    assert _contract_scope(tmp_path, selected) == "active"
+    event.write_text(json.dumps({"before": base, "after": "wrong"}))
+    assert _contract_scope(tmp_path, selected) == "all"

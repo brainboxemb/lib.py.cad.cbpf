@@ -41,7 +41,9 @@ not necessary to ask again for routine implementation choices.
 - Run the cheapest reliable checks first (format, lint, types, unit and scripted
   integration); use focused active-step qualification during development.
   Batch native tests, retain command/identity and geometric evidence, and run
-  the required final qualification. Do not weaken assertions or bypass gates
+  the required final qualification. Keep source-only documentation assertions in
+  test_docs_contract.py, separate from actual native evidence in test_docs.py.
+  Do not weaken assertions or bypass gates
   to obtain green CI.
 - Escalate only material public API decisions, compatibility breaks, architecture
   changes, scope changes, or blockers requiring maintainer input. Do not treat

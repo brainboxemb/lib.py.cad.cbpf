@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -560,11 +561,35 @@ def _contract_scope(root: Path, selection: RunSelection) -> str:
     if selection.mode == "all-steps":
         # Each snapshot is selected once; do not validate the corpus N times.
         return "active"
+    # A local branch's last commit is not evidence of its entire change set.
+    # PR merge checkout and permanent push events supply a trusted base.
+    event = os.environ.get("GITHUB_EVENT_NAME")
     try:
+        if event == "pull_request":
+            parents = subprocess.check_output(
+                ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
+            ).split()
+            if len(parents) != 3:
+                return "all"
+            base = parents[1]
+        elif event == "push" and os.environ.get("GITHUB_REF_NAME") in {"main", "dev"}:
+            payload = json.loads(
+                Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")
+            )
+            base = payload["before"]
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            if payload["after"] != head:
+                return "all"
+        else:
+            return "all"
+        if not isinstance(base, str) or not re.fullmatch(r"[0-9a-f]{40}", base):
+            return "all"
         paths = subprocess.check_output(
-            ["git", "diff", "--name-only", "HEAD^", "HEAD"], cwd=root, text=True
+            ["git", "diff", "--name-only", base, "HEAD"], cwd=root, text=True
         ).splitlines()
-    except (OSError, subprocess.CalledProcessError):
+    except (OSError, subprocess.CalledProcessError, KeyError, TypeError, ValueError):
         return "all"
     if any(
         path.startswith(("tools/", ".github/"))

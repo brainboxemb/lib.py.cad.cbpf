@@ -68,3 +68,14 @@ passed, 319 deselected (including retired/extended inventory). Native duration
 history checks deliberately retained (85.7 s) on this CI branch. Total draft
 232.3 s; ordinary isolated feature development will not repeat the corpus.
 The final complete primary gate remains mandatory.
+
+Complete ready run 47216759765 passed all 392 native tests with three workers,
+full historical tooling regression, API examples and final evidence docs.
+Runner 200.7 s; native 137.0 s; API examples 11.8 s (prior S80 draft 25.4 s).
+Worker times 127–135 s; actual gains are modest for full native execution and
+not controlled A/B. The shared-tooling history regression is intentionally
+retained in this repair. Final review also found the permanent checkout's
+shallow history and local last-commit comparison could defeat trustworthy
+scope selection. Fetch two commits on permanent runs, use the actual PR
+merge parent or push event before/after SHA, and fail closed to historical
+checks when provenance is unavailable. Requalify the final exact head.
