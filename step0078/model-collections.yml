@@ -2,6 +2,7 @@ schema: 1
 collections:
   revolve-loft-probe:
     - test_native_revolve_loft_probe.py
+    - test_hub75_revolve_patterns_probe.py
   tube-family:
     - test_tube_family_native.py
     - test_shell_native.py
@@ -186,3 +187,4 @@ dependencies:
   src/forge/frontend/primitives3d/tube.py: [tube-family, shell, primitives]
 
   tests/backend/test_native_revolve_loft_probe.py: [revolve-loft-probe]
+  tests/backend/test_hub75_revolve_patterns_probe.py: [revolve-loft-probe]

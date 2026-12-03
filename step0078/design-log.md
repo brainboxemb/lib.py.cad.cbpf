@@ -1,3 +1,5 @@
 # S78 exploratory probe
 
 Pre-contract native evidence only; no public syntax approved by this branch. S77 candidate de3edb21. Probe explicit symbolic plane origin, shifted axis, native cut and two-section join, exact body geometry and saved edits. Failure is capability evidence, not permission to approximate or weaken assertions. Transplant only validated evidence after approved contract and accepted predecessor.
+
+Initial raw shifted revolve and two-section loft passed 47172628721 (384 primary native tests). S77 accepted unchanged on b54cb6c0, permanent Primary and Extended green. Reconcile this exploratory branch and add retained source 71/72 mounting cut and 75/76 locator join profile, normalized mid_datum and mid_row, on a synthetic support. Native rectangular feature repeat and 180-degree circular feature repeat must match independent volumes and cylinder centers through saved edits. Source blob a33efc1531e6e14116bd667f584ff9bb5659c0a7. No API implementation or claim of complete coupler parity.
