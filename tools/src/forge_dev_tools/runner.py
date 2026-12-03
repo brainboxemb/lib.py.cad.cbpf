@@ -121,6 +121,11 @@ def run_step(
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
             "FORGE_MODEL_PLAN": json.dumps(asdict(models)),
+            "FORGE_NATIVE_BATCH_MODE": (
+                os.environ.get("FORGE_NATIVE_BATCH_MODE", "batch")
+                if selection.mode == "focused"
+                else "batch"
+            ),
         }
         checks = _checks(
             root, step, output, layers, dev, clean, selection.strategy, runtime_cache
