@@ -120,7 +120,28 @@ The original is included in the counts. Use the same exact placed Hole or previo
 applied cut tool, not a newly created equal object. For a sketch cut, keep the
 extrusion in a variable, subtract it, then pass that variable to the pattern.
 Without a source argument, the pattern copies the entire body. A pattern must
-resolve to exactly one applied cut of the receiver. The native backend owns the
+resolve to exactly one applied cut of the receiver's current Hole/Boolean history.
+References across other modifiers or copied bodies and multiple source groups
+are not qualified by this step. The native backend owns the
 actual feature identity. The optional feature() context is for explicit named
 history; future suppression/configuration and component export are separate
 capabilities, not prerequisites for a pattern.
+
+
+For a vent, author one rectangle in the exact receiver's face sketch, not a
+grid of duplicate rectangles when a native history pattern is desired:
+
+```python
+from forge import Box, Faces, Rectangle2D, Sketch
+
+plate = Box(120, 80, 4)
+with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
+    Rectangle2D(6, 14).move(x=-39, y=-21)
+
+vent_cut = sketch.extrude(through_all=True)
+plate = plate - vent_cut
+plate = plate.rectangular_pattern(vent_cut, count=(6, 3), spacing=(16, 22))
+```
+
+This is one source cut followed by one native pattern. A sketch pattern is
+a separate useful operation when repeating planar geometry is actually intended.

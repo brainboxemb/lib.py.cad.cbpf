@@ -1,6 +1,7 @@
-"""Independent Vent Plate-style regression with a direct through-all source."""
+"""Catalog Vent Plate dimensions and native direct through-all feature pattern."""
 
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -10,19 +11,36 @@ from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
 _SOURCE = """
-from forge import Anchor, Box, Faces, Rectangle2D, Sketch
+from forge import Anchor, Box, Edges, Faces, Rectangle2D, Sketch, half
 
-thickness_mm = 5
-count_count = 3
-pitch_mm = 40
+length_mm = 120
+width_mm = 80
+thickness_mm = 4
+fillet_mm = 8
+vent_length_mm = 6
+vent_width_mm = 14
+offset_x_mm = 21
+offset_y_mm = 19
+columns_count = 6
+rows_count = 3
+pitch_x_mm = 16
+pitch_y_mm = 22
 
-plate = Box(180, 70, thickness_mm, anchor=Anchor.BOTTOM)
+plate = Box(length_mm, width_mm, thickness_mm, anchor=Anchor.BOTTOM + Anchor.LEFT + Anchor.FRONT)
+plate = plate.fillet(fillet_mm, edges=Edges.VERTICAL)
 with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
-    Rectangle2D(20, 5).move(x=-50, y=-20)
+    Rectangle2D(vent_length_mm, vent_width_mm).move(
+        x=offset_x_mm - half(length_mm),
+        y=offset_y_mm - half(width_mm),
+    )
 
-vent = sketch.extrude(through_all=True)
-plate = plate - vent
-plate = plate.rectangular_pattern(vent, count=(count_count, 2), spacing=(pitch_mm, 20))
+vent_cut = sketch.extrude(through_all=True)
+plate = plate - vent_cut
+plate = plate.rectangular_pattern(
+    vent_cut,
+    count=(columns_count, rows_count),
+    spacing=(pitch_x_mm, pitch_y_mm),
+)
 """
 
 
@@ -38,6 +56,9 @@ def test_direct_vent_pattern_native():
         try:
             forge.execute(model)
             commands = [c.to_dict() for c in backend.last_commands]
+            assert sum(c["command"] == "sketch.create" for c in commands) == 1
+            assert sum(c["command"] == "sketch.rectangle" for c in commands) == 1
+            assert sum(c["command"] == "solid.fillet" for c in commands) == 1
             (cut,) = [c for c in commands if c["command"] == "solid.extrude"]
             assert cut["params"]["operation"] == "cut"
             assert cut["params"]["through_all"] is True
@@ -46,7 +67,7 @@ def test_direct_vent_pattern_native():
             ]
             assert len(pattern["params"]["features"]) == 1
             assert "bodies" not in pattern["params"]
-            _verify(forge, backend, 5, 3, 40)
+            _verify(forge, backend, 4, 6, 3, 16)
             forge.save(design)
             forge.screenshot(output / "preview.png")
         finally:
@@ -57,11 +78,12 @@ def test_direct_vent_pattern_native():
     with fresh:
         try:
             _query(reopened, "doc.open", {"path": str(design.resolve())})
-            _verify(fresh, reopened, 5, 3, 40)
+            _verify(fresh, reopened, 4, 6, 3, 16)
             for name, value, expected in (
-                ("count_count", 4, (5, 4, 40)),
-                ("pitch_mm", 35, (5, 4, 35)),
-                ("thickness_mm", 8, (8, 4, 35)),
+                ("columns_count", 5, (4, 5, 3, 16)),
+                ("pitch_x_mm", 18, (4, 5, 3, 18)),
+                ("rows_count", 2, (4, 5, 2, 18)),
+                ("thickness_mm", 6, (6, 5, 2, 18)),
             ):
                 change = _query(
                     reopened, "parameters.change", {"name": name, "expression": value}
@@ -73,12 +95,13 @@ def test_direct_vent_pattern_native():
             _write(output, "reopen", reopened.trace)
 
 
-def _verify(forge, backend, height, count, pitch):
+def _verify(forge, backend, height, columns, rows, pitch):
     (body,) = forge.measure()
     assert body.closed
-    assert body.minimum == pytest.approx((-90, -35, 0))
-    assert body.maximum == pytest.approx((90, 35, height))
-    assert body.volume_mm3 == pytest.approx((180 * 70 - count * 2 * 20 * 5) * height)
+    assert body.minimum == pytest.approx((0, 0, 0))
+    assert body.maximum == pytest.approx((120, 80, height))
+    area = 120 * 80 - (4 - math.pi) * 8**2 - columns * rows * 6 * 14
+    assert body.volume_mm3 == pytest.approx(area * height, abs=1e-4)
     faces = _query(backend, "model.faces", {"body": body.name})["faces"]
     xs = []
     ys = []
@@ -87,17 +110,22 @@ def _verify(forge, backend, height, count, pitch):
         if normal is None:
             continue
         x, y, _ = face["point"]
-        if abs(normal[0]) == pytest.approx(1) and abs(x) < 89:
+        if abs(normal[0]) == pytest.approx(1) and 1 < x < 119:
             xs.append(round(x, 6))
-        if abs(normal[1]) == pytest.approx(1) and abs(y) < 34:
+        if abs(normal[1]) == pytest.approx(1) and 1 < y < 79:
             ys.append(round(y, 6))
     expected_x = {
-        -50 + index * pitch + offset
-        for index in range(count)
-        for offset in (-10, 10)
+        21 + index * pitch + offset
+        for index in range(columns)
+        for offset in (-3, 3)
     }
-    assert set(xs) == expected_x and len(xs) == count * 4
-    assert set(ys) == {-22.5, -17.5, -2.5, 2.5} and len(ys) == count * 4
+    expected_y = {
+        19 + index * 22 + offset
+        for index in range(rows)
+        for offset in (-7, 7)
+    }
+    assert set(xs) == expected_x and len(xs) == 2 * columns * rows
+    assert set(ys) == expected_y and len(ys) == 2 * columns * rows
 
 
 def _write(output: Path, label: str, trace):

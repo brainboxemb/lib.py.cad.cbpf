@@ -7,7 +7,9 @@ description: |
   flips placement and the extra side of an even centered count.
   Counts include the original. Omit the source to copy the whole body (distinct terminal bodies).
   Pass the exact previously applied Hole or cut tool as the first argument to repeat
-  that native operation. A named feature context is not required. No per-instance suppression is qualified.
+  that native operation. A named feature context is not required.
+  The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
+  or multiple-source histories and per-instance suppression are not qualified.
 usage:
   - description: Pattern a body.
     code: |
@@ -17,7 +19,7 @@ usage:
       angle_deg = 360
       
       seed = Box(10, 6, 4).move(x=30)
-      model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
+      seed = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 parameters:
   - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
   - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}

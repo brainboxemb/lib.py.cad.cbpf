@@ -7,7 +7,9 @@ description: |
   flips placement and the extra side of an even centered count.
   Counts include the original. Omit the source to copy the whole body (distinct terminal bodies).
   Pass the exact previously applied Hole or cut tool as the first argument to repeat
-  that native operation. A named feature context is not required. No per-instance suppression is qualified.
+  that native operation. A named feature context is not required.
+  The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
+  or multiple-source histories and per-instance suppression are not qualified.
 usage:
   - description: Repeat an applied native hole directly, without a feature context.
     code: |
@@ -25,7 +27,7 @@ usage:
       pitch_mm = 30
       
       seed = Box(10, 6, 4)
-      model = seed.rectangular_pattern(
+      seed = seed.rectangular_pattern(
           count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
       )
 parameters:
