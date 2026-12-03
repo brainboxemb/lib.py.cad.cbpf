@@ -1,6 +1,8 @@
 import pytest
 
 from forge import Anchor, Box, Circle2D, Direction, Faces, ForgeError, Parameter, Sketch
+from forge.backend.solidcraft.faces import NativeFace
+from forge.backend.solidcraft.translators.datum import plan_cardinal_datum
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir.shape import BooleanIR, Reference
 
@@ -93,4 +95,21 @@ def test_unqualified_moved_literal_support_is_not_frozen():
     with pytest.raises(ForgeError, match="symbolic thickness"):
         ShapeTranslator().translate_shape(
             (plate - sketch.extrude(through_all=True)).to_ir()
+        )
+
+
+def test_cardinal_datum_refuses_mismatched_native_plane_and_frame():
+    datum = plan_cardinal_datum(Box(100, 80, 18).top)
+    valid = NativeFace("Plate", 1, (10, 5, 9), (0, 0, 1), True)
+    datum.validate_support(valid)
+    for invalid in (
+        NativeFace("Plate", 1, (10, 5, 8), (0, 0, 1), True),
+        NativeFace("Plate", 1, (10, 5, 9), (0, 0, -1), True),
+        NativeFace("Plate", 1, (10, 5, 9), (0, 0, 1), False),
+    ):
+        with pytest.raises(ForgeError, match="does not certify"):
+            datum.validate_support(invalid)
+    with pytest.raises(ForgeError, match="differs from authored datum"):
+        datum.validate_frame(
+            {"origin": [1, 0, 9], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}
         )

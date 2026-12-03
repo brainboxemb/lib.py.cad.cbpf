@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass, replace
 
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
-from forge.backend.solidcraft.datum import CardinalDatumPlan, plan_cardinal_datum
+from forge.backend.solidcraft.translators.datum import CardinalDatumPlan, plan_cardinal_datum
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR

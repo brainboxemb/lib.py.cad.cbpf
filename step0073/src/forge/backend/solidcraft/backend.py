@@ -46,7 +46,6 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
     SketchPatternCommand,
 )
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
-from forge.backend.solidcraft.datum import CardinalDatumPlan
 from forge.backend.solidcraft.edges import (
     generated_faces,
     select_edges,
@@ -70,6 +69,7 @@ from forge.backend.solidcraft.presentation import (
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.text import observe_text, text_regions
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
+from forge.backend.solidcraft.translators.datum import CardinalDatumPlan
 from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
@@ -619,10 +619,10 @@ class SolidCraftBackend(Backend):
                 if datum is not None:
                     if target is None:
                         raise self._invalid("Missing observed datum support body.")
-                    support = self._resolve_face(datum.support, target)
-                    datum.validate_support(support)
+                    datum_face = self._resolve_face(datum.support, target)
+                    datum.validate_support(datum_face)
                     if datum.attach_face:
-                        face = support
+                        face = datum_face
                 sketch_id, curves, normal_sign, selected = self._create_sketch(
                     sketch,
                     face,

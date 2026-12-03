@@ -30,7 +30,9 @@ def test_box_datum_through_cut_saved_edit(side, sign, moved):
     with forge:
         result = forge.execute(model)
         (sketch_id,) = result.created_sketches
-        _verify(forge, backend, sketch_id, sign, 13 if moved else 0, 7 if moved else 0, 18)
+        _verify(
+            forge, backend, sketch_id, sign, 13 if moved else 0, 7 if moved else 0, 18
+        )
         extrude = [
             item.to_dict()["params"]
             for item in backend.last_commands
@@ -54,7 +56,9 @@ def test_box_datum_through_cut_saved_edit(side, sign, moved):
                 reopened, "parameters.change", {"name": "x_mm", "expression": 25}
             )
             assert changed["errors"] == []
-        _verify(fresh, reopened, sketch_id, sign, 25 if moved else 0, 7 if moved else 0, 24)
+        _verify(
+            fresh, reopened, sketch_id, sign, 25 if moved else 0, 7 if moved else 0, 24
+        )
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
     (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 

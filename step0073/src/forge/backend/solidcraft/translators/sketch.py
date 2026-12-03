@@ -7,8 +7,8 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
     SketchFinishCommand,
 )
-from forge.backend.solidcraft.datum import CardinalDatumPlan
 from forge.backend.solidcraft.faces import NativeFace
+from forge.backend.solidcraft.translators.datum import CardinalDatumPlan
 from forge.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
 from forge.backend.solidcraft.translators.primitives2d.contour import (
     ContourTranslator,
