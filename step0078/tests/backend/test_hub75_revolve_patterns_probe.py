@@ -184,8 +184,10 @@ def _verify(forge, backend, kind, depth, x, bore, pocket, z, pad_h, pin_r):
     expected = 80 * 80 * depth
     if kind == "mount":
         r = bore / 2
-        expected -= 2 * math.pi * (
-            (r + 0.4) ** 2 * 0.2 + r**2 * (depth - 0.2 - pocket) + 4.7**2 * pocket
+        expected -= (
+            2
+            * math.pi
+            * ((r + 0.4) ** 2 * 0.2 + r**2 * (depth - 0.2 - pocket) + 4.7**2 * pocket)
         )
         assert body.maximum == pytest.approx((40, 0, 40))
         centers = {(-x, 0), (x, 0)}
