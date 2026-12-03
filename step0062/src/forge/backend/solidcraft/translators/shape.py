@@ -254,7 +254,9 @@ class ShapeTranslator:
         assert isinstance(geometry, AttachmentIR)
         support, child = geometry.target.owner, geometry.child.owner
         child_face = Face(child, Faces.BOTTOM, local=geometry.requires_observed_support)
-        support_face = Face(support, Faces.TOP, local=geometry.requires_observed_support)
+        support_face = Face(
+            support, Faces.TOP, local=geometry.requires_observed_support
+        )
         if geometry.requires_observed_support and (
             not isinstance(child.geometry, (BoxIR, CylinderIR))
             or shape.position != (0, 0, 0)
