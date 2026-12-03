@@ -11,7 +11,7 @@
 <title>Shape – Forge DEV</title>
   <meta name="description" content="Common 3D geometry interface. Primitives and the results of solid modeling operations are shapes.
 Creating geometry See primitives for constructors.
-Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry. " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/api/shape/" itemprop="url" />
+Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. shell shape.shell(thickness, *, open=Faces.TOP) Create an inward shell with exact selected open faces. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry. " /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/api/shape/" itemprop="url" />
 
 <meta property="og:title" content="Shape">
 <meta
@@ -32,13 +32,13 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
 	<meta itemprop="name" content="Shape">
 	<meta itemprop="description" content="Common 3D geometry interface. Primitives and the results of solid modeling operations are shapes.
 Creating geometry See primitives for constructors.
-Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry.">
-	<meta itemprop="wordCount" content="331">
+Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. shell shape.shell(thickness, *, open=Faces.TOP) Create an inward shell with exact selected open faces. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry.">
+	<meta itemprop="wordCount" content="344">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Shape">
 	<meta name="twitter:description" content="Common 3D geometry interface. Primitives and the results of solid modeling operations are shapes.
 Creating geometry See primitives for constructors.
-Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry.">
+Available operations Operation Syntax Description chamfer shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None) Bevel selected edges with native equal or unequal setbacks. fillet shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None) Round selected edges with a native exact constant radius. circular_pattern shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native circular body or feature pattern. linear_pattern shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native linear body or feature pattern. path_pattern shape.path_pattern(source=None, *, path, count, spacing, feature=None) Create native copies along an authored contour sketch. rectangular_pattern shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment=&#39;start&#39;, reversed=False, feature=None) Create a native rectangular body or feature pattern. shell shape.shell(thickness, *, open=Faces.TOP) Create an inward shell with exact selected open faces. align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. rotate shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0) Rotate a body around its authored origin in degrees. copy shape.copy(*, name=None) Create an independent native copy without rebuilding the source. face shape.face(selector) Select an actual planar surface by cardinal normal. name shape.name Read the authored name without consulting a backend. rename shape.rename(name) Change the authored and native body name. segments shape.segments Read authored named segments without a backend. vertices shape.vertices Read authored named vertices without a backend. with_appearance shape.with_appearance(color) Set an independent final-body display color. with_material shape.with_material(name, *, density_g_cm3, color=None) Assign a physical material to the final body. Addition a &#43; b Join solid shapes or apply a placed Hole primitive. Cut a - b Subtract the right solid shape from the left shape. Intersect a &amp;amp; b Keep only the geometry shared by both shapes. Union a &amp;#124; b Combine shapes into a single geometry.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -1120,6 +1120,17 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">step0071</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0072</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -5613,6 +5624,70 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0071/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0072</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/model-authoring/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
@@ -17845,6 +17920,204 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0072</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/body/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Body operations</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/booleans/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Booleans</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/cadmath/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">CADMath</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/components/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/features/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Features</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/geometry/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Geometry</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/parameters/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/primitives2d/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Primitives 2D</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/primitives3d/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Primitives 3D</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/shape/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Shape</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/shape2d/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/sketch/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Sketch</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/api/transformations/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Transformations</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0072/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div></li>
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -18017,6 +18290,11 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
 					<td>Create a native rectangular body or feature pattern.</td>
 			</tr>
 			<tr>
+					<td><a href="../features/#features-shell">shell</a></td>
+					<td><code>shape.shell(thickness, *, open=Faces.TOP)</code></td>
+					<td>Create an inward shell with exact selected open faces.</td>
+			</tr>
+			<tr>
 					<td><a href="../transformations/#transformations-align">align</a></td>
 					<td><code>shape.align(target, child)</code></td>
 					<td>Make two parallel datum planes coincide.</td>
@@ -18172,7 +18450,7 @@ Available operations Operation Syntax Description chamfer shape.chamfer(distance
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.c06ab7c8a076b7e4f489be3419018b089b621b54ea9158d1b7155e7dd167da3a.js" integrity="sha256-wGq3yKB2t&#43;T0ib40GQGLCJtiG1TqkVjRtxVefdFn2jo="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.8deeb81297583e3be8a43f75a94176af8022356632bc7e8cf4d4ccd878b8cee0.js" integrity="sha256-je64EpdYPjvopD91qUF2r4AiNWYyvH6M9NTM2Hi4zuA="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
