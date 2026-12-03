@@ -58,9 +58,7 @@ def test_native_overlay_accepts_only_equivalent_integration_ir(tmp_path):
         (folder / "single_box").mkdir(parents=True)
     native = '{"type": "model", "objects": []}'
     (source / "single_box/ir.json").write_text(native)
-    (target / "single_box/ir.json").write_text(
-        '{"objects": [], "type": "model"}\n'
-    )
+    (target / "single_box/ir.json").write_text('{"objects": [], "type": "model"}\n')
     _merge_examples(source, target, native_overlay=True)
     assert (target / "single_box/ir.json").read_text() == native
 
