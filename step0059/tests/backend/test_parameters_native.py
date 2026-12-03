@@ -8,12 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.native_batch import native_command
-
 from forge import Cylinder, Parameter, Sphere
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
+from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
 

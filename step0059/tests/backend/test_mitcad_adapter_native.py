@@ -4,13 +4,12 @@ import json
 import math
 
 import pytest
-
-from forge_dev_tools.native_batch import native_command
 from test_parameters_native import _query, _runtime
 
 from forge.backend.mitcad import MitcadBackend
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
+from forge_dev_tools.native_batch import native_command
 
 _SOURCE = """
 from forge import Anchor, Box, Hole, Parameter

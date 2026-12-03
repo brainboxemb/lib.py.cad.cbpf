@@ -161,6 +161,7 @@ def run_step(
             "model_collections": asdict(models),
             "duration_seconds": time.monotonic() - started,
             "slowest_tests": _slowest_tests(output),
+            "native_batch": _native_batch_summary(output),
             "artifacts": sorted(
                 str(path.relative_to(output))
                 for path in output.rglob("*")
@@ -402,6 +403,27 @@ def _slowest_tests(output: Path) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda row: row["duration_seconds"], reverse=True)[:20]
 
 
+def _native_batch_summary(output: Path) -> dict[str, Any]:
+    """Expose measured native process/container costs without copying raw records."""
+    path = output / "runtime-batch.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        key: data[key]
+        for key in (
+            "mode",
+            "batch_container_starts",
+            "container_start_seconds",
+            "observed_cli_launches",
+            "completed_cli_launches_by_role",
+            "completed_cli_seconds",
+            "isolated_session_container_starts",
+            "duration_seconds",
+        )
+    }
+
+
 def _dependencies(output: Path) -> list[str]:
     path = output / "logs/versions.log"
     if not path.is_file():
@@ -429,6 +451,17 @@ def _job_summary(summary: dict[str, Any]) -> None:
             step["result"],
         ]
         lines.append("| " + " | ".join(values) + " |")
+    for step in summary["steps"]:
+        if batch := step.get("native_batch"):
+            lines.extend(
+                [
+                    "",
+                    f"{step['step']} native runtime mode: {batch['mode']}; "
+                    f"{batch['batch_container_starts']} batch containers, "
+                    f"{batch['observed_cli_launches']} observed CLI launches, "
+                    f"{batch['duration_seconds']:.1f}s session wall time.",
+                ]
+            )
     text = "\n".join(lines) + "\n"
     print(text)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):

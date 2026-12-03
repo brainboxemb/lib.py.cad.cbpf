@@ -134,7 +134,7 @@ def test_process_records_and_private_home(workspace):
             homes.append(completed.stdout)
             assert not Path(completed.stdout).exists()
         # The local shell exercise is not a native CLI launch.
-        for record in case.glob(".native-sessions/launch.*"):
+        for record in case.glob("native-sessions/launch.*"):
             if not record.name.endswith(".done"):
                 _, started = record.read_text().splitlines()
                 record.write_text(f"solidcraft-cli\n{started}\n")
@@ -148,10 +148,12 @@ def test_incomplete_process_evidence_fails(workspace):
     step, output, case = workspace
     with pytest.raises(RuntimeError, match="incomplete lifecycle"):
         with native_batch(step, output, mode="isolated"):
-            record = case / ".native-sessions" / "launch.incomplete"
+            record = case / "native-sessions" / "launch.incomplete"
             record.parent.mkdir()
             record.write_text("solidcraft-cli\n123\n")
-    assert json.loads((output / "runtime-batch.json").read_text())["incomplete_sessions"]
+    assert json.loads((output / "runtime-batch.json").read_text())[
+        "incomplete_sessions"
+    ]
 
 
 def test_cleanup_failure_fails_gate(workspace, monkeypatch):

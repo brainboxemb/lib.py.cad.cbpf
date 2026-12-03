@@ -20,7 +20,7 @@ import yaml
 _SESSION_SCRIPT = r"""set -eu
 workspace=$1
 shift
-records="$workspace/.native-sessions"
+records="$workspace/native-sessions"
 mkdir -p "$records"
 record=$(mktemp "$records/launch.XXXXXX")
 printf '%s\n%s\n' "$1" "$(date +%s%N)" > "$record"
@@ -95,6 +95,7 @@ class RuntimeBatch:
                 self._failures[role] = str(error)
                 raise
         runtime = self._runtimes[role]
+        prefix: tuple[str, ...]
         if self._mode == "batch":
             prefix = ("docker", "exec", "-i", self._containers[role])
         else:
@@ -130,6 +131,11 @@ class RuntimeBatch:
             "batch_container_starts": len(self._starts),
             "container_start_seconds": self._starts,
             "observed_cli_launches": len(sessions) + len(incomplete),
+            "completed_cli_launches_by_role": {
+                role: sum(row["executable"] == cli for row in sessions)
+                for role, cli in _EXECUTABLES.items()
+            },
+            "completed_cli_seconds": sum(row["duration_seconds"] for row in sessions),
             "isolated_session_container_starts": (
                 len(sessions) + len(incomplete) if self._mode == "isolated" else 0
             ),
@@ -155,7 +161,9 @@ class RuntimeBatch:
                 or runtime["cli_version"]
                 != f"solidcraft-cli {self._config['solidcraft_version']}"
             ):
-                raise RuntimeError("SolidCraft runtime evidence differs from snapshot pin")
+                raise RuntimeError(
+                    "SolidCraft runtime evidence differs from snapshot pin"
+                )
         else:
             pin = self._config["mitcad"]
             image = pin["image"]
@@ -263,15 +271,15 @@ class RuntimeBatch:
     def _sessions(self) -> tuple[list[dict[str, Any]], list[str]]:
         sessions = []
         incomplete = []
-        for record in sorted(self._output.rglob(".native-sessions/launch.*")):
+        for record in sorted(self._output.rglob("native-sessions/launch.*")):
             if record.name.endswith(".done"):
                 continue
             relative = str(record.relative_to(self._output))
             try:
                 executable, started = record.read_text().splitlines()
-                status, finished = record.with_name(
-                    record.name + ".done"
-                ).read_text().splitlines()
+                status, finished = (
+                    record.with_name(record.name + ".done").read_text().splitlines()
+                )
                 if executable not in _EXECUTABLES.values():
                     raise ValueError("Unknown executable in native process record")
                 duration = (int(finished) - int(started)) / 1e9
@@ -282,6 +290,8 @@ class RuntimeBatch:
                         "record": relative,
                         "executable": executable,
                         "exit_status": int(status),
+                        "started_ns": int(started),
+                        "finished_ns": int(finished),
                         "duration_seconds": duration,
                     }
                 )
