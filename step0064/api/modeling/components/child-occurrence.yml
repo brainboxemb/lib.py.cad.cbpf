@@ -1,0 +1,43 @@
+id: components.child-occurrence
+name: child
+form: method
+receiver: occurrence
+summary: Select one direct child occurrence by semantic name.
+description: |
+  Return a read-only child path reference. Ambiguous or absent names fail.
+  Native names and IDs are not used; no model mutation is performed.
+usage:
+  - description: Find a child in a named parent.
+    code: |
+      from forge import Box, Component, component
+      
+      
+      @component(name="Bracket")
+      class Mount:
+          def __init__(self, width=20):
+              self.width = width
+      
+          def build(self):
+              Box(self.width, 10, 6)
+      
+      
+      with Component("Frame", occurrence_name="First") as frame:
+          Box(80, 40, 4)
+          left = Mount(name="Left", width=20)
+          left.at(x=-25, z=5)
+          right = left.copy(name="Right")
+          right.at(x=25, z=5)
+      
+      frame.at(x=100).rotate(z=90)
+      second = frame.copy(name="Second")
+      second.at(x=-100, rotation=(0, 0, 0))
+      assert frame.child("Left").name == "Left"
+      assert second.child("Right").name == "Right"
+parameters:
+  - {name: name, type: str, description: Explicit occurrence label or unique unnamed definition name.}
+returns: ChildReference
+return_description: The read-only path to the selected child.
+examples:
+  - name: Nested named components
+    file: examples/nested_components/model.py
+    expected_file: examples/nested_components/expected-ir.yml
