@@ -1,0 +1,3 @@
+# Exploratory source parameter proof #180
+
+Based on S77 b54cb6c0. Source blob a33efc1531e6e14116bd667f584ff9bb5659c0a7, feature 67. Independent expected fixture evaluates the retained original squared-length parameter and point expressions in all three size/wall/guide rows; Medium matches S76 geometry within 1.9e-13 mm. Source sqrt is algebraically normalized by a positive length before using existing unitless cadmath.sqrt, then restored to a length; arc midpoint direction similarly normalized by radius. No new IR, unit system or num() freezing. Verify all 40 exact curves/four profiles, stable native curve IDs, guide join volume on synthetic support, save/reopen with actual row parameter edits. Not configuration table or full consumer parity; native result pending.

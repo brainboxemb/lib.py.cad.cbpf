@@ -1,0 +1,53 @@
+{
+  "id": "primitives3d.torus",
+  "name": "Torus",
+  "form": "constructor",
+  "summary": "Create a native torus with a selectable origin.",
+  "description": "A native ring torus around Z. Both dimensions are radii, with 0 < minor < major. Use rotate to change orientation. The anchor selects the Cartesian bounds. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive.",
+  "usage": [
+    {
+      "description": "Create a torus.",
+      "code": "from forge import Torus\n\nmodel = Torus(major=30, minor=5)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "major",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Radius from axis to tube center.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "minor",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Positive tube radius smaller than major.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "anchor",
+      "type": "Anchor | str",
+      "default": "Anchor.CENTER",
+      "default_kind": "symbol",
+      "description": "Bounds datum.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "name",
+      "type": "str | None",
+      "default": null,
+      "description": "Optional authored body name.",
+      "kind": "keyword-only"
+    }
+  ],
+  "returns": "Shape",
+  "return_description": "A new solid shape without backend execution.",
+  "examples": [
+    {
+      "name": "Torus",
+      "file": "examples/torus/model.py",
+      "expected_file": "examples/torus/expected-ir.yml"
+    }
+  ]
+}
