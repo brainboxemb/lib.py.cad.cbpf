@@ -53,7 +53,7 @@ def test_hub75_exact_seam_loft_and_saved_edits():
             height = Parameter("mid_key_h_mm", 4)
             end_r = Parameter("mid_key_end_r_mm", 1)
             width = seam - 2 * fit
-            tip_width = width - 2 * inset * cadmath.min(height, taper) / taper
+            tip_width = width - 2 * inset * (cadmath.min(height, taper) / taper)
             r0 = cadmath.min(end_r, width / 2 - 0.01)
             r1 = cadmath.min(end_r, tip_width / 2 - 0.01)
             with Sketch("Foot", plane=Plane.XZ, offset=0.05) as foot:

@@ -46,6 +46,16 @@ def test_center_coupler_matches_retained_source_and_saved_edits():
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     model = forge.load_file_model(source)
+    assert {p.name for p in model.parameters} == {
+        "size_mm",
+        "wall_mm",
+        "base_depth_mm",
+        "guide_depth_mm",
+        "fit_mm",
+        "screw_d_mm",
+        "screw_x_mm",
+        "key_height_mm",
+    }
     design = output / "model.sc"
     with forge:
         started = perf_counter()
@@ -85,10 +95,10 @@ def test_center_coupler_matches_retained_source_and_saved_edits():
         with fresh:
             _query(reopened, "doc.open", {"path": str(current.resolve())})
             changes = {
-                "mid_size_mm": size,
-                "mid_wall_mm": case["wall"],
-                "mid_base_mm": case["base"],
-                "mid_guide_mm": case["guide"],
+                "size_mm": size,
+                "wall_mm": case["wall"],
+                "base_depth_mm": case["base"],
+                "guide_depth_mm": case["guide"],
             }
             changed = _query(reopened, "parameters.change", {"changes": changes})
             assert changed["errors"] == []
