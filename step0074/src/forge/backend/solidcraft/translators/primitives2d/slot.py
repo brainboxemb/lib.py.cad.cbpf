@@ -41,21 +41,16 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
                 multiplier * math.dist(p0, p1),
             )
         if not any(isinstance(v, ScalarIR) for v in (*entity.p0, *entity.p1)):
-            dx = scalar_value(entity.p1[0]) - scalar_value(entity.p0[0])
-            dy = scalar_value(entity.p1[1]) - scalar_value(entity.p0[1])
+            x0, y0 = (scalar_value(v) for v in entity.p0)
+            x1, y1 = (scalar_value(v) for v in entity.p1)
+            dx, dy = x1 - x0, y1 - y0
             if dx != 0 and dy != 0:
                 middle = (
                     a
                     if entity.construction == "center_point"
                     else (
-                        add_scalar(
-                            (scalar_value(entity.p0[0]) + scalar_value(entity.p1[0])) / 2,
-                            x,
-                        ),
-                        add_scalar(
-                            (scalar_value(entity.p0[1]) + scalar_value(entity.p1[1])) / 2,
-                            y,
-                        ),
+                        add_scalar((x0 + x1) / 2, x),
+                        add_scalar((y0 + y1) / 2, y),
                     )
                 )
                 return SketchStraightSlotCommand(
