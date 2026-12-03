@@ -70,8 +70,8 @@ completed qualification history.
 | S75 | Exact operation/profile face provenance for Edges.between | #317; [change 0100](changes/0100-consumer-edge-provenance-and-priority.md); consumer blocker after S74; native CornerBracket without repair wedges |
 | S76 | Sketch Transformations | #303; [proposed design](design/sketch-transformations-s74.md); individual Polygon2D/Path2D copy and mirror for HUB75 #180; qualify existing native mirror and exact closed center/end arcs only if needed; review rotate/at and native semantics |
 | S77 | Tube family | #198; [change 0096](changes/0096-tube-family-parity.md); Tube, RectTube, OvalTube built on qualified Shell; production parity implementation may be prepared in parallel, accepted after S76 |
-| S78 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S79 | Loft | Native sections, exact tapered seam guide |
+| S78 | Revolve | [Technical proposal](design/revolve-loft-s78-s79.md); native profile/axis; named join/cut pattern dependency |
+| S79 | Loft | [Technical proposal](design/revolve-loft-s78-s79.md); native sections, exact tapered seam guide |
 | S80 | HUB75 Center Coupler | #180; qualify immediately after Revolve/Loft; permanent independent geometry comparison and measured simplification |
 | S81 | Sweep | Native profile/path and orientation; only after HUB75 qualification; review required open-path support |
 | S82 | Component parameters | Publication and scoped child-local naming |
