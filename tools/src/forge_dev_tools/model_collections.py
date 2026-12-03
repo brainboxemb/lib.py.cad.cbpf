@@ -6,6 +6,7 @@ import subprocess
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -41,6 +42,8 @@ def plan_models(
         return ModelPlan(requested, (), reason, "Build configuration changed")
     changed = _changed_paths(previous, step)
     required = {"core", *requested}
+    if "primary-smoke" in groups:
+        required.add("primary-smoke")
     for path in changed:
         if _shared(path) or path not in dependencies:
             return ModelPlan(requested, (), reason, f"Broad or unmapped change: {path}")
@@ -113,26 +116,61 @@ def pytest_collection_modifyitems(
     all_ids = [item.nodeid for item in items]
     selected = list(items)
     omitted: list[pytest.Item] = []
-    if plan["effective"]:
+    if plan["requested"]:
         groups, _ = load_config(step)
-        members = {file for files in groups.values() for file in files}
-        actual = {item.path.name for item in items}
-        if members != actual:
-            raise pytest.UsageError(f"Unmapped model test modules: {members ^ actual}")
-        enabled = {file for name in plan["effective"] for file in groups[name]}
-        selected = [item for item in items if item.path.name in enabled]
-        omitted = [item for item in items if item.path.name not in enabled]
-        if not selected:
-            raise pytest.UsageError("Empty model collection selection")
-        items[:] = selected
+        if plan["effective"]:
+            members = {file for files in groups.values() for file in files}
+            actual = {item.path.name for item in items}
+            if members != actual:
+                raise pytest.UsageError(
+                    f"Unmapped model test modules: {members ^ actual}"
+                )
+            enabled = {file for name in plan["effective"] for file in groups[name]}
+            selected = [item for item in items if item.path.name in enabled]
+            omitted = [item for item in items if item.path.name not in enabled]
+            if not selected:
+                raise pytest.UsageError("Empty model collection selection")
+        stages = _ordered_stages(selected, groups, plan)
+    else:
+        stages = {"full": selected}
+    selected = [item for stage in stages.values() for item in stage]
+    items[:] = selected
+    if omitted:
         config.hook.pytest_deselected(items=omitted)
     payload = {
         **plan,
         "collected": all_ids,
         "selected": [item.nodeid for item in selected],
         "omitted": [item.nodeid for item in omitted],
+        "stages": {
+            name: [item.nodeid for item in stage] for name, stage in stages.items()
+        },
     }
     report.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def _ordered_stages(
+    items: list[pytest.Item], groups: dict[str, list[str]], plan: dict[str, Any]
+) -> dict[str, list[pytest.Item]]:
+    """Prioritize affected tests, then smoke, then the required remainder.
+
+    No test runs twice. An escalated plan retains every collected test.
+    Focused fail-fast stops before later stages when an earlier test fails.
+    """
+    smoke_names = {"core", "primary-smoke"} & set(groups)
+    target_names = (set(plan["requested"]) | set(plan["effective"])) - smoke_names
+    targets = {file for name in target_names for file in groups[name]}
+    smoke = {file for name in smoke_names for file in groups[name]}
+    stages: dict[str, list[pytest.Item]] = {
+        "targeted": [],
+        "smoke": [],
+        "full": [],
+    }
+    for item in items:
+        name = item.path.name
+        stage = "targeted" if name in targets else "smoke" if name in smoke else "full"
+        stages[stage].append(item)
+    return stages
 
 
 def _isolated_pr(root: Path, step: Path) -> bool:
