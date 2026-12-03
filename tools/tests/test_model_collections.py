@@ -145,3 +145,24 @@ def test_escalated_order_and_fail_fast(tmp_path, owners, fails):
     assert len(report["stages"]["full"]) == 1
     expected = ["edge"] if fails else ["edge", "core", "smoke", "heavy"]
     assert order.read_text().splitlines() == expected
+
+
+def test_explicit_draft_feedback_retains_targeted_scope_for_broad_change(
+    tmp_path, owners, monkeypatch
+):
+    _, after = owners
+    monkeypatch.setattr(
+        "forge_dev_tools.model_collections._isolated_pr", lambda *_: False
+    )
+    (after / "src/forge/frontend/local.py").write_text("x = 2\n")
+    (after / "src/forge/ir").mkdir()
+    (after / "src/forge/ir/change.py").write_text("x = 2\n")
+    conservative = plan_models(tmp_path, after, ("heavy",), "shared")
+    assert not conservative.effective and not conservative.feedback_only
+    feedback = plan_models(tmp_path, after, ("heavy",), "shared", feedback_only=True)
+    assert feedback.effective == ("core", "edges", "heavy", "primary-smoke")
+    assert feedback.feedback_only
+    assert feedback.escalation.startswith("Full primary qualification required:")
+    limited = plan_models(tmp_path, after, ("edges",), "shared", feedback_only=True)
+    assert limited.effective == ("core", "edges", "primary-smoke")
+    assert not plan_models(tmp_path, after, (), "").effective

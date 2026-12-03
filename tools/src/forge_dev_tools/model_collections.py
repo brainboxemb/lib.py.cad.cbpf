@@ -22,41 +22,57 @@ class ModelPlan:
     effective: tuple[str, ...] = ()
     reason: str = "Complete backend qualification"
     escalation: str = ""
+    feedback_only: bool = False
 
 
 def plan_models(
-    root: Path, step: Path, requested: tuple[str, ...], reason: str
+    root: Path,
+    step: Path,
+    requested: tuple[str, ...],
+    reason: str,
+    *,
+    feedback_only: bool = False,
 ) -> ModelPlan:
-    """Escalate unless a new snapshot has a fully declared local dependency set."""
+    """Resolve conservative scope or explicit draft-only targeted feedback."""
     if not requested:
         return ModelPlan()
     groups, dependencies = load_config(step)
     if not set(requested) <= set(groups):
         raise ValueError("Unknown requested model collection")
     previous = root / f"step{int(step.name[4:]) - 1:04d}"
+    risk = ""
     if not previous.is_dir() or not _isolated_pr(root, step):
-        return ModelPlan(requested, (), reason, "Unproven isolated snapshot change")
-    if not (previous / "runtime.yml").is_file() or not (step / "runtime.yml").is_file():
-        return ModelPlan(requested, (), reason, "Runtime pin is unavailable")
-    if (previous / "runtime.yml").read_bytes() != (step / "runtime.yml").read_bytes():
-        return ModelPlan(requested, (), reason, "Runtime pin changed")
-    if not _same_build_config(previous, step):
-        return ModelPlan(requested, (), reason, "Build configuration changed")
-    changed = _changed_paths(previous, step)
+        risk = "Unproven isolated snapshot change"
+    elif not (previous / "runtime.yml").is_file() or not (
+        step / "runtime.yml"
+    ).is_file():
+        risk = "Runtime pin is unavailable"
+    elif (previous / "runtime.yml").read_bytes() != (
+        step / "runtime.yml"
+    ).read_bytes():
+        risk = "Runtime pin changed"
+    elif not _same_build_config(previous, step):
+        risk = "Build configuration changed"
+    if risk and not feedback_only:
+        return ModelPlan(requested, (), reason, risk)
     required = {"core", *requested}
     if "primary-smoke" in groups:
         required.add("primary-smoke")
-    for path in changed:
+    for path in _changed_paths(previous, step) if previous.is_dir() else ():
         if _shared(path) or path not in dependencies:
-            return ModelPlan(requested, (), reason, f"Broad or unmapped change: {path}")
-        required.update(dependencies[path])
+            risk = risk or f"Broad or unmapped change: {path}"
+            if not feedback_only:
+                return ModelPlan(requested, (), reason, risk)
+        required.update(dependencies.get(path, []))
         if path.startswith("tests/backend/"):
             required.update(
                 name for name, files in groups.items() if Path(path).name in files
             )
     if not required <= set(groups):
         raise ValueError("Missing required model collection")
-    return ModelPlan(requested, tuple(sorted(required)), reason)
+    if feedback_only and risk:
+        risk = f"Full primary qualification required: {risk}"
+    return ModelPlan(requested, tuple(sorted(required)), reason, risk, feedback_only)
 
 
 def load_config(
