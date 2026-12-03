@@ -286,6 +286,9 @@ class SketchStraightSlotCommand(SketchEntityCommand):
 
     def to_dict(self) -> dict[str, object]:
         """Use the native dimensioned creator; numeric points are solver seeds."""
+        dimensions = {"length": self.length}
+        if self.angle is not None and not isinstance(self.width, str):
+            dimensions["width"] = self.width
         first, second = (
             ("center", "end") if self.kind == "center_point" else ("p0", "p1")
         )
@@ -299,7 +302,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
                     "width": self.width,
                     "connect": False,
                 },
-                "dimensions": {"length": self.length},
+                "dimensions": dimensions,
                 "locate": self.midpoint is None,
             },
         }
