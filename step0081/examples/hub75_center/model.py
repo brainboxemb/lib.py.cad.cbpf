@@ -1,7 +1,7 @@
 """HUB75 Center Coupler, source features 65–81, in physical local coordinates.
 
 One rounded cross, one mirrored guide seed, three native feature patterns,
-two native revolutions and one two-section seam loft. Optional reference
+three native revolutions and one two-section seam loft. Optional reference
 ticks and blind tapered holes are deliberately disabled for this baseline.
 """
 
@@ -12,7 +12,6 @@ from forge import (
     Axis,
     AxisLine,
     Close,
-    Cylinder,
     Faces,
     LineTo,
     Loft,
@@ -64,9 +63,21 @@ def center_coupler():
     bushing_z = Parameter("mid_bushing_z_mm", 11)
     bushing_r = Parameter("mid_bushing_r_mm", 7)
     bushing_gap = Parameter("mid_bushing_gap_mm", 0.45)
-    clearance = Cylinder(
-        r=bushing_r + bushing_gap, h=guide_depth + 0.05, axis=Axis.Y
-    ).at(-screw_x, (guide_depth + 0.05) / 2, bushing_z)
+    # Revolving a radial rectangle makes the exact cylindrical clearance
+    # directly on the body. A symbolically moved Cylinder would require a
+    # separate tool body and Boolean combine in the current translator.
+    with Sketch("Bushing clearance half section", offset=bushing_z) as sketch:
+        Polygon2D(
+            [
+                (-screw_x, 0),
+                (-screw_x + bushing_r + bushing_gap, 0),
+                (-screw_x + bushing_r + bushing_gap, guide_depth + 0.05),
+                (-screw_x, guide_depth + 0.05),
+            ]
+        )
+    clearance = sketch.revolve(
+        axis=AxisLine(Axis.Y, origin=(-screw_x, 0, bushing_z))
+    )
     body = (body - clearance).circular_pattern(clearance, count=2, axis=Axis.Y)
 
     # Exact stepped mounting profile; one native linear feature pattern.

@@ -1,3 +1,5 @@
 # Step0081 candidate design log
 
 Consumer issue #180: exact native source 65–81 (blob a33efc1531e6e14116bd667f584ff9bb5659c0a7), normalized by (0,14.5,-160). Start with optional reference features disabled. Candidate uses public Forge API, one guide seed mirrored natively, three direct material feature patterns, one exact mount cut revolve, one exact locator join revolve and one exact two-section loft. The guide starts on the base +Y face rather than retaining the source 0.05 mm overlap; qualification must prove equivalence. Numeric test-reference fixtures for Small/Medium/Large are independently evaluated from original saved expressions, not from candidate geometry. Preserve existing comparison limits. No qualification results claimed. S79/S80 must be accepted and synchronized before S81 acceptance.
+
+Clearance implementation: use a third native revolve of an exact radial rectangle instead of a symbolically moved standalone Cylinder. This preserves the source cylindrical cut geometry and a direct applied feature for the native pattern, without an extra tool body/combine. Independent retained source still uses the original circular sketch/extrude.
