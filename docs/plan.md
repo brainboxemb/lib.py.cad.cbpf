@@ -63,8 +63,8 @@ completed qualification history.
 | S68 | Named operations and backend topology provenance | #273; [change 0091](changes/0091-named-operation-provenance.md); accepted dev d8894e2f514d1818a657456257b3c977abbef115; full 47108610126 passed 1436 tests, 341 native, 26 composition; full public CornerBracket production parity; permanent 47109618903 passed |
 | S69 | Native material and appearance | #281; [change 0092](changes/0092-material-appearance.md); restore production authoring contract; accepted dev 90d0155c54943132a8269d821fe5d01fc9566e2f; full 47120163495 and permanent 47121017947 passed 1455 tests and 26 composition cases |
 | S70 | Face-relative holes on independent signed sketch extrusions | #287; [change 0093](changes/0093-extrusion-face-relative-holes.md); approved priority after S69; native probe #290 passed 47119105527 including exact consumer and ten saved edits; accepted dev 2fe9ed89f56c48c2efeeef854a9750df6a4a4465; full 47121327093 and permanent 47122340318 passed 1467 tests and 26 composition cases |
-| S71 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; #240 passed 47054890237; #295 native 47121855951 passed editable link/font/counter rays; standalone IO makes two bodies; public design review |
-| S72 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; #240 passed 47054890237; #295 true ellipse native shell proof 47121855951; public design review |
+| S71 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; #240 passed 47054890237; #295 native 47121855951 passed editable link/font/counter rays; attached text add/cut approved 2026-12-03; standalone extrusion deferred #298; change 0094 |
+| S72 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; #240 passed 47054890237; #295 true ellipse native shell proof 47121855951; production parity approved under standing guidance 2026-12-03; change 0095 |
 | S73 | Open paths and additional arcs | #198; [proposed design](design/open-path-arcs-s73.md); open Path2D, center/end or sweep and tangent arcs; review |
 | S74 | Sketch modifiers | #198; [proposed design](design/sketch-modifiers-s74.md); native offset, fillet, chamfer; review named geometry and topology |
 | S75 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
@@ -74,6 +74,7 @@ completed qualification history.
 | S79 | Sweep | Native profile/path and orientation |
 | S80 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
 | S81 | Component parameters | Publication and scoped child-local naming |
+| Deferred (low priority) | Standalone Text2D extrusion / multi-body result | #298; separate contract review; no reserved step; does not block S71/S72 |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
