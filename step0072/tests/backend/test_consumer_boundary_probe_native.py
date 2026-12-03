@@ -57,7 +57,8 @@ def test_probe_symbolic_diagonal_slot_rigid_translation(angle):
         try:
             for name, value in (("x_mm", 100), ("y_mm", 120)):
                 _query(
-                    backend, "parameters.add",
+                    backend,
+                    "parameters.add",
                     {"name": name, "expression": value, "unit": "mm"},
                 )
             sketch = _query(
@@ -81,8 +82,12 @@ def test_probe_symbolic_diagonal_slot_rigid_translation(angle):
             middle = drawn["middle"]
             angular = _query(
                 backend, "sketch.dimension",
-                {"entities": [centre, "x"], "type": "angle", "value": angle,
-                 "scale_sketch": False},
+                {
+                    "entities": [centre, "x"],
+                    "type": "angle",
+                    "value": angle,
+                    "scale_sketch": False,
+                },
             )
             assert angular["unit"] == "deg"
             assert angular["measured"] == pytest.approx(angle)
@@ -91,14 +96,20 @@ def test_probe_symbolic_diagonal_slot_rigid_translation(angle):
                 ("vertical", "y_mm", dy / 2),
             ):
                 _query(
-                    backend, "sketch.dimension",
-                    {"entities": ["origin", middle], "type": direction,
-                     "value": f"{parameter} + {half:.15g} mm",
-                     "scale_sketch": False},
+                    backend,
+                    "sketch.dimension",
+                    {
+                        "entities": ["origin", middle],
+                        "type": direction,
+                        "value": f"{parameter} + {half:.15g} mm",
+                        "scale_sketch": False,
+                    },
                 )
             before = _query(backend, "sketch.inspect", {"sketch": sketch})
             assert before["dof"] == 0
-            assert sum(not curve.get("construction") for curve in before["curves"]) == 4
+            assert (
+                sum(not curve.get("construction") for curve in before["curves"]) == 4
+            )
             _query(backend, "sketch.finish", {})
             _query(backend, "solid.extrude", {"sketch": sketch, "distance": 5})
             forge.save(output / "model.sc")
@@ -115,7 +126,8 @@ def test_probe_symbolic_diagonal_slot_rigid_translation(angle):
             for x, y in ((100, 120), (145, 120), (145, 170)):
                 for name, value in (("x_mm", x), ("y_mm", y)):
                     changed = _query(
-                        reopened, "parameters.change",
+                        reopened,
+                        "parameters.change",
                         {"name": name, "expression": value},
                     )
                     assert changed["errors"] == []
