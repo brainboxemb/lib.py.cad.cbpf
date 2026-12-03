@@ -647,3 +647,7 @@ S57 #239 passed exact-head run 47059774930 (1313 tests, 301 native; lint, format
 ## 2026-12-03 — S59 runtime batching accepted
 
 #245 full run 47069691876 passed 1337 tests, including the same 305 native cases. Runner 206.6s vs S58 320.7s (35.6% lower across different runner instances). 422 fresh native CLI launches inside two runtime containers. Independent architecture check overlap preserved all historical checks; fail-fast serial. Squash merged dev 9d9236814fdf7fb5737f4a063252feb16512946a. No changes to S58 or S59 modeling src/API/examples. Permanent publication pending; S60 composition next. #201 retains controlled benchmark and further optimization review.
+
+## 2026-12-03 — S59 permanent evidence and S60 runtime priority
+
+Permanent dev run 47070352376 green: 172.30s runner, 122.56s backend, 418 SolidCraft and 4 Mitcad CLI launches. Maintainer requests SolidCraft 0.54.1 next (#246/change 0084), pending runtime release v0.3.11. Separate kernel effect from prior infrastructure gains. Composition deferred to S61.

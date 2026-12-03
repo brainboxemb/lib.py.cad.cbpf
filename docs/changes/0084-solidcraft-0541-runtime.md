@@ -1,0 +1,20 @@
+# Change 0084 — SolidCraft 0.54.1 runtime qualification (S60)
+
+Maintainer requested priority 2026-12-03, #246. Follow the established independent numeric runtime migration step (change 0064). S59 is accepted and permanently qualified. Docker owner issue brainboxemb/docker.cad.solidcraft#44 targets runtime v0.3.11, SolidCraft upstream v0.54.1 at c8cf30aafdb524964e11f46a48bc2ccd4009da0f. At planning the latest published Docker release is v0.3.10; do not pin the unpublished image or substitute a moving edge tag.
+
+## Qualification contract
+
+Copy accepted step0059 into step0060 after runtime release is published and smoke-tested. Rename package and integration metadata assertion; initially change only the SolidCraft pin. Retain the exact Mitcad digest, batch harness, check graph, native test selection, modeling source, API, examples and geometry assertions. Capture the observed image ID, repository digest and CLI version. Run all required gates, including the same 305 native test nodes. Repair only proven compatibility problems; report regressions separately, no tolerance relaxation. Preserve historical snapshots, runtime pins and original saved-design bytes. Exercise actual 0.53 saved design migration (including thread model if available), native edit/save/reopen, fillet followed by hole/pocket/chamfer and existing feature identity evidence. Consumer/plugin qualification remains separate.
+
+## Performance comparison
+
+S59 accepted dev 9d9236814fdf7fb5737f4a063252feb16512946a:
+- Ready full run 47069691876: 206.6s runner, 148.69s native.
+- Permanent run 47070352376: 172.30s runner, 122.56s backend, 2 batch containers, 418 SolidCraft and 4 Mitcad CLI launches, summed CLI time 86.59s.
+- S58 full run 47064511607: 320.7s runner, 207.41s native, before infrastructure optimization. Not the controlled baseline for this kernel change.
+
+Compare exact same existing native node identities, geometry results, per-test times, backend and full wall times. Prefer repeated paired runs on the same runner with identical harness and image pins except SolidCraft; retain separate evidence for additional migration tests. Compare per-role timings where available from runtime-batch.json. 0.54 improves repeated validation after blends and offset geometry; 0.54.1 also fixes old thread document opening, per upstream/runtime owner notes. No assumed speedup or hard timing threshold. Do not mix more infrastructure changes into the first comparison. S61 composition draft #243 must be rebuilt from accepted S60; Text2D S62, Shell S63.
+
+## Readiness
+
+Blocked on published immutable Docker v0.3.11 and exact release evidence. No runtime pin or implementation changed at planning.

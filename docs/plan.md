@@ -51,18 +51,19 @@ completed qualification history.
 | S56 | Consumer Bracket and Hole parity | #234/#236/#237; [change 0079](changes/0079-consumer-bracket-hole-edges.md), accepted #238 on dev a19f64cadac20eaa687d1d0094aa9c4fb2308638; full run 47053498554 passed 1301 tests (299 native); through_all, inferred native entry direction, named segment adjacency and embedded nullable diagnostics; external WIT/remote acceptance pending |
 | S57 | Bounded second CAD adapter | REQ-015; [change 0080](changes/0080-mitcad-adapter.md), accepted #239 on dev fabf3ea917c46d878b38af50aa67097599694bf9; full run 47059774930 passed 1313 tests including 301 native; same authored Box/fillet/Hole and saved edits on both kernels; broader Mitcad parity not qualified |
 | S58 | Direct applied-operation patterns and authoring clarity | #242; [change 0082](changes/0082-direct-pattern-sources.md); accepted #244 on dev bc1df500fa228d76d0a50fe6840fdbba9cfe78c8, full run 47064511607 passed 1326 tests (305 native) |
-| S59 | Native runtime batching and build optimization | #201; [change 0083](changes/0083-runtime-batch-qualification.md); accepted #245 on dev 9d9236814fdf7fb5737f4a063252feb16512946a, full run 47069691876 passed 1337 tests, 206.6s runner, 422 CLI launches in two containers; further performance tuning remains in #201 |
-| S60 | Composition qualification | [evidence design](design/composition-qualification-s57.md), [S56 verified baseline](design/composition-baseline-s56.md), [change 0081](changes/0081-composition-evidence.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
-| S61 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
-| S62 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
-| S63 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S64 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S65 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S66 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S67 | Loft | Native sections, exact tapered seam guide |
-| S68 | Sweep | Native profile/path and orientation |
-| S69 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S70 | Component parameters | Publication and scoped child-local naming |
+| S59 | Native runtime batching and build optimization | #201; [change 0083](changes/0083-runtime-batch-qualification.md); accepted #245 on dev 9d9236814fdf7fb5737f4a063252feb16512946a, full run 47069691876 passed 1337 tests, 206.6s runner, 422 CLI launches in two containers; permanent dev run 47070352376 passed (172.30s runner, 122.56s backend); further performance tuning remains in #201 |
+| S60 | SolidCraft 0.54.1 runtime qualification | #246; [change 0084](changes/0084-solidcraft-0541-runtime.md); approved priority, blocked on immutable Docker release v0.3.11 (#44 in runtime repository); compare against accepted S59 |
+| S61 | Composition qualification | [evidence design](design/composition-qualification-s57.md), [S56 verified baseline](design/composition-baseline-s56.md), [change 0081](changes/0081-composition-evidence.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
+| S62 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
+| S63 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
+| S64 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S65 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S66 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S67 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S68 | Loft | Native sections, exact tapered seam guide |
+| S69 | Sweep | Native profile/path and orientation |
+| S70 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S71 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -110,7 +111,7 @@ or new modeling API without concrete design/qualification. Production and consum
 
 ### Basic modeling priority and risk-based build scope
 
-Maintainer priority update 2026-12-03: Text2D and Shell precede open paths/additional arcs and sketch modifiers. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization precedes S60 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
+Maintainer priority update 2026-12-03: Text2D and Shell precede open paths/additional arcs and sketch modifiers. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
 
 Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
