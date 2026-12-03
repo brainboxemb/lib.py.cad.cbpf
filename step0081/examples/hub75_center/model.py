@@ -59,9 +59,7 @@ OVERLAP_MM = 0.05
 _half_mm = size_mm / 2
 _cross_x_mm = RIB_X_MM + fit_mm + wall_mm
 _cross_z_mm = RIB_Z_MM + fit_mm + wall_mm
-_outer_r_mm = cadmath.min(
-    OUTER_RADIUS_MM, cadmath.min(_cross_x_mm, _cross_z_mm) - 0.01
-)
+_outer_r_mm = cadmath.min(OUTER_RADIUS_MM, cadmath.min(_cross_x_mm, _cross_z_mm) - 0.01)
 _inner_r_mm = cadmath.min(
     INNER_RADIUS_MM,
     _half_mm - cadmath.max(_cross_x_mm, _cross_z_mm) - 0.01,
@@ -185,9 +183,7 @@ with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
 body = sketch.extrude(base_depth_mm, name="Center")
 
 with Sketch("Guide quadrants", plane=body.face(Faces.BACK)) as sketch:
-    seed = guide_profile(
-        _half_mm, _cross_x_mm, _cross_z_mm, _outer_r_mm, _inner_r_mm
-    )
+    seed = guide_profile(_half_mm, _cross_x_mm, _cross_z_mm, _outer_r_mm, _inner_r_mm)
     left = sketch.mirror(seed, Axis.Y)
     sketch.mirror(seed, Axis.X)
     sketch.mirror(left, Axis.X)
@@ -202,9 +198,7 @@ with Sketch("Bushing clearance", offset=BUSHING_Z_MM) as sketch:
     Rectangle2D(_bushing_r_mm, _clearance_h_mm).move(
         x=-screw_x_mm + _bushing_r_mm / 2, y=_clearance_h_mm / 2
     )
-clearance = sketch.revolve(
-    axis=AxisLine(Axis.Y, origin=(-screw_x_mm, 0, BUSHING_Z_MM))
-)
+clearance = sketch.revolve(axis=AxisLine(Axis.Y, origin=(-screw_x_mm, 0, BUSHING_Z_MM)))
 body = (body - clearance).circular_pattern(clearance, count=2, axis=Axis.Y)
 
 # One stepped screw seat, repeated on the other side.
@@ -238,9 +232,7 @@ with Sketch("Locator half section", offset=BUSHING_Z_MM) as sketch:
             (0, PAD_HEIGHT_MM + PIN_HEIGHT_MM),
         ]
     ).move(x=-screw_x_mm)
-locator = sketch.revolve(
-    axis=AxisLine(Axis.Y, origin=(-screw_x_mm, 0, BUSHING_Z_MM))
-)
+locator = sketch.revolve(axis=AxisLine(Axis.Y, origin=(-screw_x_mm, 0, BUSHING_Z_MM)))
 body = (body + locator).circular_pattern(locator, count=2, axis=Axis.Y)
 
 # Exact two-section rounded seam guide.
