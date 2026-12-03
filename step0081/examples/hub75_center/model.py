@@ -193,9 +193,7 @@ body = body + sketch.extrude(guide_depth_mm + OVERLAP_MM, dir=Direction.NEGATIVE
 with Sketch(
     "Bushing clearance", plane=Plane.XZ, offset=-guide_depth_mm - OVERLAP_MM
 ) as sketch:
-    Circle2D(r=BUSHING_RADIUS_MM + BUSHING_GAP_MM).move(
-        x=-screw_x_mm, y=BUSHING_Z_MM
-    )
+    Circle2D(r=BUSHING_RADIUS_MM + BUSHING_GAP_MM).move(x=-screw_x_mm, y=BUSHING_Z_MM)
 clearance = sketch.extrude(guide_depth_mm + OVERLAP_MM)
 body = (body - clearance).circular_pattern(clearance, count=2, axis=Axis.Y)
 
