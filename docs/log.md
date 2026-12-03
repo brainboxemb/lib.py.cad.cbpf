@@ -708,3 +708,7 @@ edits passed. Optional Center reference counts derived from source
 expressions: 13/21/29 active marks including cross; 8/16/24 blind holes
 for 60/80/100. Native count edits with shared straight/taper profile
 remain unqualified. See S78–S79 design. No accepted step change.
+
+## S78 reusable hole composition candidate — consumer proof (2026-12-03)
+
+Maintainer approved Change 0102 and requested consumer delivery instead of further pattern exploration. #341 implements the existing PlacedHole composition/transform contract on S77 without additional IR or backend commands. Catalog PR brainboxemb/2026-011-02.cad.solidcraft#379 run 47193070988 passed all three CornerBracket variants, 35 retained saved edits, 16 native holes per variant and independent production STEP comparison (0.010313716250066083 mm max deviation, unchanged 0.05 mm limit). The shared source has 24 fewer lines. Provisional Forge pin 3201dcd0dcdb1749a877dfbff2c847bc4f11c4f3; subsequent test-only repairs precede full qualification. S78 acceptance and permanent evidence not yet claimed. Existing dynamic pattern qualification retained; Revolve and Loft remain next proposed contracts.
