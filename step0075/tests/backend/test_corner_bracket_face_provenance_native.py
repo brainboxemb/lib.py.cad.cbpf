@@ -47,9 +47,7 @@ def test_corner_bracket_face_provenance(corner):
     body = sketch.extrude(width, dir=Direction.BOTH, name="CornerBracket")
     if corner != "sharp":
         modifier = getattr(body, corner)
-        body = modifier(
-            4, edges=Edges.at_start("inner_horizontal"), name="inner_corner"
-        )
+        body = modifier(4, edges=Edges.at_start("inner_horizontal"), name="inner_corner")
     body = body.chamfer(
         6, edges=Edges.at_start("outer_vertical"), name="outer_corner"
     )
@@ -132,9 +130,7 @@ def test_corner_bracket_face_provenance(corner):
             tips = {profiles["horizontal_tip"], profiles["vertical_tip"]}
             if corner != "sharp":
                 inner_feature = _responses(backend, "solid." + corner)[0]["feature"]
-                inside.update(
-                    n for n in current if n.startswith(f"F{inner_feature}:")
-                )
+                inside.update(n for n in current if n.startswith(f"F{inner_feature}:"))
 
             junctions = {}
             for edge in edges:

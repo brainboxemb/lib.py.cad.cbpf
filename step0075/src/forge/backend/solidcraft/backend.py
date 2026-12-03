@@ -689,7 +689,7 @@ class SolidCraftBackend(Backend):
                     strict=True,
                 ):
                     if pair is not None:
-                        observed = (
+                        profile_observations = (
                             named_observed[step.named_source]
                             if step.named_source is not None
                             else {}
@@ -697,7 +697,7 @@ class SolidCraftBackend(Backend):
                         first, second = (
                             operation_faces[operand]
                             if isinstance(operand, int)
-                            else profile_faces(operand, observed)
+                            else profile_faces(operand, profile_observations)
                             for operand in pair
                         )
                         indices = select_provenance_edges(

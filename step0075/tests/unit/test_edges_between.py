@@ -191,5 +191,7 @@ def test_between_two_named_operations_and_reject_collision():
         )
     with pytest.raises(ForgeError, match="exact profile face"):
         ShapeTranslator().translate(
-            ModelIR((first.chamfer(0.5, edges=Edges.between("first", "missing")).to_ir(),))
+            ModelIR(
+                (first.chamfer(0.5, edges=Edges.between("first", "missing")).to_ir(),)
+            )
         )
