@@ -1,0 +1,41 @@
+"""Pure authored material and appearance contracts."""
+
+import pytest
+
+from forge import Box, Cylinder, ForgeError
+from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.ir.model import ModelIR
+
+
+def test_presentation_is_immutable_and_order_independent():
+    body = Box(20, 10, 5) - Cylinder(d=4, h=10)
+    one = body.with_material(" PETG ", density_g_cm3=1.27, color="#30343b")
+    first = one.with_appearance("#b80d0a")
+    second = body.with_appearance("#B80D0A").with_material(
+        "PETG", density_g_cm3=1.27, color="#30343B"
+    )
+    assert first.to_ir() == second.to_ir()
+    assert first.to_ir().geometry is body.to_ir().geometry
+    assert "material" not in body.to_ir().to_dict()
+    assert first.to_ir().to_dict()["appearance"] == "#B80D0A"
+    plan = ShapeTranslator().translate(ModelIR((first.to_ir(),)))
+    assert plan[-1].material == one.to_ir().material
+    assert plan[-1].appearance == "#B80D0A"
+
+
+@pytest.mark.parametrize("density", [0, -1, 1001, float("nan"), True])
+def test_invalid_density(density):
+    with pytest.raises(ForgeError):
+        Box(1, 1, 1).with_material("PETG", density_g_cm3=density)
+
+
+@pytest.mark.parametrize("color", ["red", "#123", "#12345678", None])
+def test_invalid_appearance(color):
+    with pytest.raises(ForgeError):
+        Box(1, 1, 1).with_appearance(color)
+
+
+def test_presentation_before_boolean_rejected():
+    body = Box(20, 10, 5).with_appearance("#B80D0A") - Cylinder(d=4, h=10)
+    with pytest.raises(ForgeError):
+        ShapeTranslator().translate(ModelIR((body.to_ir(),)))
