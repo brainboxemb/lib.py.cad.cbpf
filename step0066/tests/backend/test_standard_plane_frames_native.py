@@ -124,7 +124,6 @@ def test_xz_arc_keeps_local_geometry():
         assert body.volume_mm3 == pytest.approx(250 * math.pi)
 
 
-
 @pytest.mark.parametrize("kind", ["linear", "mirror"])
 def test_xz_sketch_patterns_use_local_directions(kind):
     output, command = _runtime("standard_plane_xz_pattern_" + kind)
