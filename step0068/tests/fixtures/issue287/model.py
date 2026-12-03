@@ -1,8 +1,24 @@
 """Printable MFT rail corner bracket; MFT underside at Z=0."""
 
 from forge import (
-    FRONT, LEFT, Axis, Close, CountersinkHole, Down, Hole, Left, LineTo,
-    Path2D, Plane, Right, Sketch, Start, Up, Vector, component, half,
+    FRONT,
+    LEFT,
+    Axis,
+    Close,
+    CountersinkHole,
+    Down,
+    Hole,
+    Left,
+    LineTo,
+    Path2D,
+    Plane,
+    Right,
+    Sketch,
+    Start,
+    Up,
+    Vector,
+    component,
+    half,
 )
 
 # MountingRailM8 profile dimensions; keep aligned with the rail contract.
@@ -46,15 +62,17 @@ class MFTRailCornerBracket:
         # A -----------------------> B
         # (0,0)
         with Sketch("Walls", plane=Plane.XY) as sketch:
-            Path2D([
-                Start(0, 0),
-                Right(arm_length_mm),
-                Up(wall_mm),
-                Left(arm_length_mm - wall_mm),
-                Up(arm_length_mm - wall_mm),
-                Left(wall_mm),
-                Close(),
-            ])
+            Path2D(
+                [
+                    Start(0, 0),
+                    Right(arm_length_mm),
+                    Up(wall_mm),
+                    Left(arm_length_mm - wall_mm),
+                    Up(arm_length_mm - wall_mm),
+                    Left(wall_mm),
+                    Close(),
+                ]
+            )
 
         walls = sketch.extrude(-arm_height_mm)
 
@@ -64,12 +82,14 @@ class MFTRailCornerBracket:
         # | \
         # A--B
         with Sketch("Top gusset", plane=Plane.XY) as sketch:
-            Path2D([
-                Start(0, 0),
-                Right(self.top_gusset_leg_mm),
-                LineTo(0, self.top_gusset_leg_mm),
-                Close(),
-            ])
+            Path2D(
+                [
+                    Start(0, 0),
+                    Right(self.top_gusset_leg_mm),
+                    LineTo(0, self.top_gusset_leg_mm),
+                    Close(),
+                ]
+            )
 
         top_gusset = sketch.extrude(-self.top_gusset_thickness_mm)
         # Screw enters from below toward +Z.
@@ -86,12 +106,14 @@ class MFTRailCornerBracket:
 
         # Bottom triangular gusset, above the rail-bottom plane.
         with Sketch("Bottom gusset", plane=Plane.XY) as sketch:
-            Path2D([
-                Start(0, 0),
-                Right(self.bottom_gusset_leg_mm),
-                LineTo(0, self.bottom_gusset_leg_mm),
-                Close(),
-            ])
+            Path2D(
+                [
+                    Start(0, 0),
+                    Right(self.bottom_gusset_leg_mm),
+                    LineTo(0, self.bottom_gusset_leg_mm),
+                    Close(),
+                ]
+            )
 
         bottom_gusset = sketch.extrude(self.bottom_gusset_thickness_mm)
         # Driver access follows the same world XY position.
@@ -113,15 +135,17 @@ class MFTRailCornerBracket:
         # D <------------------------------ C
         # R18 at D, tangent to both outer edges.
         with Sketch("Support feet", plane=Plane.XY) as sketch:
-            Path2D([
-                Start(0, 0),
-                Right(arm_length_mm),
-                Down(RAIL_DEPTH_MM),
-                Left(arm_length_mm + RAIL_DEPTH_MM),
-                Up(arm_length_mm + RAIL_DEPTH_MM),
-                Right(RAIL_DEPTH_MM),
-                Close(),
-            ])
+            Path2D(
+                [
+                    Start(0, 0),
+                    Right(arm_length_mm),
+                    Down(RAIL_DEPTH_MM),
+                    Left(arm_length_mm + RAIL_DEPTH_MM),
+                    Up(arm_length_mm + RAIL_DEPTH_MM),
+                    Right(RAIL_DEPTH_MM),
+                    Close(),
+                ]
+            )
 
         foot = sketch.extrude(-self.foot_thickness_mm)
         foot = foot.fillet(

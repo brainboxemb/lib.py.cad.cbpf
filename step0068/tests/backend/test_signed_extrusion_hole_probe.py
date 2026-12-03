@@ -58,7 +58,9 @@ def test_signed_extrusion_local_caps_and_scoped_holes():
                 if c.to_dict()["command"] == "solid.hole"
             ]
             assert [hole["targets"] for hole in holes] == [["Upper"], ["Lower"]]
-            assert all("depth" not in hole and "direction" not in hole for hole in holes)
+            assert all(
+                "depth" not in hole and "direction" not in hole for hole in holes
+            )
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
