@@ -147,9 +147,9 @@ def pytest_collection_modifyitems(
     else:
         stages = {"full": selected}
     if inventory is not None and scope != "legacy":
-        enabled = scoped_modules(inventory, scope)
+        scope_modules = scoped_modules(inventory, scope)
         stages = {
-            name: [item for item in stage if item.path.name in enabled]
+            name: [item for item in stage if item.path.name in scope_modules]
             for name, stage in stages.items()
         }
     selected = [item for stage in stages.values() for item in stage]
