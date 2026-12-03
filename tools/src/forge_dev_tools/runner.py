@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
@@ -135,6 +135,21 @@ def run_step(
         checks = _checks(
             root, step, output, layers, dev, clean, selection.strategy, runtime_cache
         )
+        # Isolated benchmark branch only. Never publish these exploratory results.
+        if branch == "probe/201-native-parallel" and selection.mode == "focused":
+            checks = [
+                replace(
+                    check,
+                    command=(
+                        _python(dev),
+                        "-m",
+                        "forge_dev_tools.native_parallel_probe",
+                    ),
+                )
+                if check.name == "backend"
+                else check
+                for check in checks
+            ]
         results = CheckRunner(selection.strategy, output / "logs", env).run(
             checks, stopped
         )
