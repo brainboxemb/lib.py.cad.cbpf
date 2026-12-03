@@ -27,7 +27,6 @@ from forge.frontend.primitives2d.slot import (
     SlotCenterToCenter2D,
     SlotOverall2D,
 )
-
 from forge.frontend.primitives2d.text import Text2D
 
 __all__ = [
