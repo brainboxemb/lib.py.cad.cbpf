@@ -18,11 +18,39 @@ Engineering text is English; user interaction follows the user's language.
 - Work on issue branches and PRs into dev; promote dev to main after review. Canonical plan/handoff are on main; initial governance documents may be reviewed directly against main. Never invent merge automation before policy exists.
 - Reuse shared CI/template ownership; do not modify production Forge or external repositories without a separate approved change.
 
+## Production parity and execution efficiency
+
+Maintainer-approved 2026-12-03. For planned restoration of an existing
+production Forge feature with the same public contract, reuse the pinned
+production implementation, native command sequence, known limitations,
+examples and tests as the baseline. This is standing approval for routine
+parity implementation within the existing architecture; document the change
+and comparison first, but do not require a separate design-only review or
+native feasibility PR for already proven behavior. Escalate actual public
+contract changes, new architecture, new behavior, or unresolved incompatibility.
+Put optional extensions in separate roadmap items rather than blocking parity.
+
+- Prefer a single implementation PR per step. Reuse existing native evidence;
+  use isolated probes only for genuinely unknown or risky native behavior.
+- Format/lint/type-check and run targeted tests before expensive CAD runs.
+  When local execution is unavailable, use focused cheap CI layers first;
+  fix cheap-gate failures before requesting another native run. Batch new
+  native cases; retain full exact-head and permanent acceptance gates.
+- While CI runs, implement the next approved independent or dependent step;
+  prepare the subsequent steps from actual production code, not repeated
+  speculative redesigns. Avoid repeated polling without other useful work.
+- Measure progress by accepted user-facing capabilities and remaining consumer
+  blockers, not number of commits, probes, or inherited regression tests.
+- Report only verified execution and qualification. Do not promise unattended
+  work. Preserve frozen snapshots, ordered merges, branch protection and all
+  required final quality gates.
+
 ## Autonomous development workflow
 
 Maintainer-approved 2026-12-01. The change-driven model remains in force:
-approve the public contract and design impact before implementing it. That
-approval authorizes the entire implementation and qualification cycle; it is
+approve the public contract and design impact before implementing it. For
+production parity, the maintainer's 2026-12-03 standing approval below applies.
+That approval authorizes the entire implementation and qualification cycle; it is
 not necessary to ask again for routine implementation choices.
 
 - Work through an approved step end to end: implementation, tests, documentation,

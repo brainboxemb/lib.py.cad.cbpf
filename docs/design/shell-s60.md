@@ -57,3 +57,8 @@ remains unsupported unless separately demonstrated. No public source
 implementation until reviewed.
 
 Follow-up raw native probe #295 at cb84cc1158e782f7a2ca5562b4eb830601c77190 investigates true ellipse inward offset. Independent convex inner parallel area A - P*t + pi*t^2 (valid below minimum curvature radius), numerically integrated ellipse perimeter, and a 45-degree normal-offset ray distinguish true wall thickness from a scaled ellipse. Saved wall/major/height edits are included. Run 47121855951 native test passed, including analytic volume and exact normal-offset ray, both ends open, save/reopen and wall/major/height edits. The edited 64 x 40 x 36, t=3 model volume is 16860.997732566942 mm³; independent expected 16860.99524343976 mm³ (difference 0.00248912718 mm³). Normal-offset ray depth was 0.999999999999998 mm from a point 1 mm inside the expected inner wall, center axial ray missed. This proves the tested true offset ellipse; no scaled-ellipse approximation. Public Shell lowering and future OvalTube composition must still be separately qualified.
+
+
+## Production parity implementation decision 2026-12-03
+
+Under the maintainer-approved production parity guidance, restore the existing shell signature including a nonempty list or tuple of Faces. Normalize to an immutable tuple; reject duplicates and unqualified selectors. Native inward shell on exact observed unique-normal openings; positive scalar thickness. New directions, sealed voids and generalized selectors remain deferred. Proceed without another design-only round.
