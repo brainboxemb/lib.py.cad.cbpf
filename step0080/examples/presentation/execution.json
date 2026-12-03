@@ -1,0 +1,65 @@
+{
+  "execution_id": "5b58649b-e046-4e36-91ed-0a5b706d269a",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Part"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 10.0,
+        "height": 5.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -5.0,
+          -2.5
+        ],
+        "body_name": "Part"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Part"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Part"
+        ],
+        "color": "#B80D0A"
+      }
+    }
+  ]
+}
