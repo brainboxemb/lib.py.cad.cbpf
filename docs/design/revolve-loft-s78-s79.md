@@ -1,9 +1,9 @@
-# S78–S79 — native Revolve and Loft preparation
+# Native Revolve and Loft preparation — proposed S79/S80
 
 Status: technical proposal for review; roadmap priority already accepted.
 No new public signatures or implementation authorized by this document alone.
 Dependencies: accepted S76 Sketch Transformations, S77 Tube family; actual
-HUB75 Center Coupler #180 is proposed S81 after new #333 S80. Native Pipe and general open paths remain
+HUB75 Center Coupler #180 remains proposed S81; independent #333 implementation candidate #341 precedes Revolve/Loft as proposed S78. Native Pipe and general open paths remain
 deferred. No dependency on Sweep.
 
 ## Consumer and runtime evidence
@@ -49,7 +49,7 @@ Describe is capability evidence, not execution qualification.
 ## Shared prerequisite: associative plane displacement
 
 DEV S76 Sketch supports Plane | Reference | Face, but not a symbolic
-standalone plane displacement. S78 shifted axes and S79 distinct loft
+standalone plane displacement. S79 shifted axes and S80 distinct loft
 sections require this. Propose a narrowly scoped `Sketch(plane=Plane.XZ,
 offset=length)` for standard planes only. Define offset in DEV's existing
 right-handed local normal, not production's raw native XZ convention.
@@ -60,7 +60,7 @@ Face/Reference initially rather than silently ignoring it. Confirm via native
 saved edits and component placement. The existing face-support path stays
 unchanged.
 
-## S78 — bounded revolve
+## S79 — bounded revolve
 
 Proposed public syntax, pending review:
 
@@ -95,7 +95,7 @@ origin edits. Verify closed one-body geometry and named feature provenance;
 test component-local frame and unsupported axis/profile errors. Preserve
 native history/commands and preview. No full configuration work here.
 
-## S79 — bounded loft
+## S80 — bounded loft
 
 Proposed public syntax, pending review: `Loft([foot, tip])` where foot and tip
 are completed standalone sketches on distinct parallel standard planes
@@ -122,7 +122,7 @@ tolerance or approximation to claim parity.
 The existing S76 guide fixture proves exact closed arcs and native mirrors,
 not all source size/wall expressions. The actual center parameter graph is now independently exercised in #338: length ratios normalize the square roots to existing unitless cadmath.sqrt. The native three-size guide probe passed; this does not establish full coupler parity or a general squared-length unit contract. Tube remains a simple
 composition of existing Shell. Complete S76 and S77 qualification before
-merging S78. Prepare native probe on a new branch only; do not change
+merging the Revolve step. Prepare native probe on a new branch only; do not change
 historical snapshots or production/catalog source.
 
 ## Exploratory evidence branch
@@ -219,3 +219,9 @@ profile selection when curve counts change, and both straight/taper cuts
 following the same live sketch. A separate bounded test must prove those
 native semantics before claiming optional mark/hole parity. No new public
 general feature-group pattern contract is implied by #333.
+
+Maintainer clarification 2026-12-03: stop additional standalone dynamic-count
+investigations and reuse established MFT/pattern evidence. Qualify actual
+consumer geometry with the new feature APIs; only reopen a specific pattern
+limitation if the consumer demonstrates one. #333 #341 is the immediate
+implementation candidate; do not merge probe branches as production steps.
