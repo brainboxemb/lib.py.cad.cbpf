@@ -1,5 +1,8 @@
 schema: 1
 collections:
+  revolve:
+    - test_revolve_native.py
+    - test_hub75_revolve_native.py
   tube-family:
     - test_tube_family_native.py
     - test_shell_native.py
@@ -188,3 +191,9 @@ dependencies:
 
   tests/backend/test_hole_composition_native.py: [hole-composition, holes]
   src/forge/frontend/primitives3d/hole.py: [hole-composition, holes, patterns]
+  tests/backend/test_revolve_native.py: [revolve]
+  tests/backend/test_hub75_revolve_native.py: [revolve, patterns]
+  src/forge/ir/revolve.py: [revolve]
+  src/forge/frontend/axis_line.py: [revolve]
+  src/forge/backend/solidcraft/commands/revolve.py: [revolve]
+  src/forge/backend/solidcraft/translators/revolve.py: [revolve]
