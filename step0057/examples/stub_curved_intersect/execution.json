@@ -1,0 +1,158 @@
+{
+  "execution_id": "8d9ce6c3-ce98-42bb-b39e-b137c5c2f1bb",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "FixtureBody"
+  ],
+  "simulated": true,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "connector": "stub",
+  "fixture": "examples/curved_intersect/connector-fixture.json",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.cylinder",
+            "params": {
+              "diameter": 30.0,
+              "height": 10.0,
+              "base": [
+                0.0,
+                0.0,
+                -5.0
+              ],
+              "axis": "Z",
+              "operation": "new",
+              "body_name": "Cylinder"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"FixtureBody\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.sphere",
+            "params": {
+              "radius": 10.0,
+              "center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "operation": "intersect",
+              "targets": [
+                "FixtureBody"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[],\"changed_bodies\":[\"FixtureBody\"],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 30.0,
+        "height": 10.0,
+        "base": [
+          0.0,
+          0.0,
+          -5.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "radius": 10.0,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "operation": "intersect",
+        "targets": [
+          "FixtureBody"
+        ]
+      }
+    }
+  ]
+}
