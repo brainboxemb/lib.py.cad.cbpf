@@ -3,7 +3,7 @@
 Status: technical proposal for review; roadmap priority already accepted.
 No new public signatures or implementation authorized by this document alone.
 Dependencies: accepted S76 Sketch Transformations, S77 Tube family; actual
-HUB75 Center Coupler #180 is S80. Native Pipe and general open paths remain
+HUB75 Center Coupler #180 is proposed S81 after new #333 S80. Native Pipe and general open paths remain
 deferred. No dependency on Sweep.
 
 ## Consumer and runtime evidence
@@ -83,7 +83,7 @@ new/join/cut must each be one solid.revolve command; when applied to a body,
 explicit target identity is required rather than temporary tool+combine.
 Operation naming and direct feature patterns must reuse existing applied
 feature provenance, not a parallel operation history. Qualify mount cut and
-locator join pattern source on real geometry before S80. Avoid adding
+locator join pattern source on real geometry before the HUB75 consumer gate. Avoid adding
 generic feature grouping solely for revolve.
 
 Qualification order: native raw probe (0.54.1), frontend validation and IR,
@@ -122,11 +122,13 @@ tolerance or approximation to claim parity.
 The existing S76 guide fixture proves exact closed arcs and native mirrors,
 not all source size/wall expressions. The actual center parameter graph
 still needs length-squared sqrt normalization or a separate reviewed
-parameter contract. Preserve that as an S80 risk. Tube remains a simple
+parameter contract. Preserve that as a full HUB75 consumer risk. Tube remains a simple
 composition of existing Shell. Complete S76 and S77 qualification before
 merging S78. Prepare native probe on a new branch only; do not change
 historical snapshots or production/catalog source.
 
 ## Exploratory evidence branch
 
-PR #336 starts raw native probes on the S77 candidate. It is explicitly not mergeable as a step: shifted symbolic revolve cut, exact circular two-section loft join, independent analytic volume, bounds, cylindrical center and native saved edits. This does not authorize public signatures or count as the real HUB75 consumer qualification. Results pending.
+PR #336 starts raw native probes on the S77 candidate. It is explicitly not mergeable as a step: shifted symbolic revolve cut, exact circular two-section loft join, independent analytic volume, bounds, cylindrical center and native saved edits. This does not authorize public signatures or count as the real HUB75 consumer qualification. Native probe 47172628721 passed all 384 primary native cases, including both new direct native tests (shifted symbolic revolve cut and two-section loft join, saved edits). Static also passed. This is not a public API qualification.
+
+Maintainer requests #333 for the coupler; [change 0102](../changes/0102-reusable-hole-compositions.md) proposes a separate composition-first slice before full consumer qualification. Native revolve/loft are still required.
