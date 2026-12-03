@@ -1,6 +1,9 @@
 """Public API qualification of physical and visual final-body intent."""
 
+import json
 import math
+from dataclasses import asdict
+from pathlib import Path
 
 import pytest
 from test_parameters_native import _query, _runtime
@@ -26,7 +29,9 @@ def test_public_final_body_presentation(appearance_first):
     forge.configure_backend(backend)
     with forge:
         forge.execute(ModelIR((body.to_ir(), other.to_ir())))
-        response = _query(backend, "assembly.mass_properties", {"every_placement": True})
+        response = _query(
+            backend, "assembly.mass_properties", {"every_placement": True}
+        )
         bodies = {
             item["name"]: item
             for occurrence in response["occurrences"]
@@ -51,9 +56,7 @@ def test_public_copy_material_reuse_and_saved_edit():
     ).with_appearance("#B80D0A")
     copy = original.copy(name="Copy").move(x=40).with_appearance("#334455")
     other = Box(10, 10, 10, name="Other").move(x=80)
-    other = other.with_material(
-        "petg PROTOTYPE", density_g_cm3=1.27, color="#30343B"
-    )
+    other = other.with_material("petg PROTOTYPE", density_g_cm3=1.27, color="#30343B")
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -96,7 +99,85 @@ def test_public_conflicting_materials_fail_before_geometry():
     with forge:
         with pytest.raises(ForgeError, match="PETG|petg"):
             forge.execute(ModelIR((one.to_ir(), two.to_ir())))
-        assert forge.measure() == ()
+        assert backend.measure() == ()
+        assert backend.last_commands == ()
+
+
+def test_public_presentation_documented_example():
+    output, command = _runtime("presentation")
+    forge = Forge()
+    model = forge.load_file_model(
+        Path(__file__).resolve().parents[2] / "examples/presentation/model.py"
+    )
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(model)
+        _check_body(backend, "Part", 1000, "#B80D0A")
+        measured = forge.measure()
+        assert result.created_bodies == ("Part",)
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "commands": [c.to_dict() for c in backend.last_commands],
+            },
+            indent=2,
+        )
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(body) for body in measured],
+                "density_g_cm3": 1.27,
+                "appearance": "#B80D0A",
+            },
+            indent=2,
+        )
+    )
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
+
+def test_public_linked_component_presentation():
+    output, command = _runtime("public_presentation_linked")
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    source = (
+        'from forge import Box, Component\n'
+        'with Component("Plate") as plate:\n'
+        '    Box(20, 10, 5, name="Part").with_material(\n'
+        '        "PETG prototype", density_g_cm3=1.27, color="#30343B"\n'
+        '    ).with_appearance("#B80D0A")\n'
+        'second = plate.copy()\n'
+        'third = second.copy()\n'
+    )
+    model_file = output / "linked.py"
+    model_file.write_text(source)
+    model = forge.load_file_model(model_file)
+    with forge:
+        result = forge.execute(model)
+        assert len(result.created_components) == 1
+        assert len(result.created_occurrences) == 2
+        response = _query(
+            backend, "assembly.mass_properties", {"every_placement": True}
+        )
+        bodies = [
+            body
+            for occurrence in response["occurrences"]
+            for body in occurrence["bodies"]
+        ]
+        assert len(bodies) == 3
+        assert len({body["name"] for body in bodies}) == 3
+        for body in bodies:
+            _check_body(backend, body["name"], 1000, "#B80D0A")
+        forge.save(output / "model.sc")
 
 
 def _check_body(backend, name, volume, color):

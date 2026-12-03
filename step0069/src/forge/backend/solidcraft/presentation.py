@@ -129,7 +129,7 @@ def _validate_definition(definition: dict[str, Any], material: MaterialIR) -> st
             and (
                 look.get("opacity") != 1
                 or look.get("pbr") is not None
-                or look.get("name") != "Custom"
+                or look.get("name") != name
             )
         )
     ):

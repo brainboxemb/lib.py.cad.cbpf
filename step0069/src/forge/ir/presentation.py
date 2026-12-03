@@ -43,9 +43,7 @@ class MaterialIR:
 def rgb_color(color: str) -> str:
     """Validate an opaque hex RGB color and normalize to uppercase."""
     if not isinstance(color, str) or re.fullmatch(r"#[0-9A-Fa-f]{6}", color) is None:
-        raise ForgeError(
-            "INVALID_APPEARANCE", "Expected #RRGGBB.", "model_definition"
-        )
+        raise ForgeError("INVALID_APPEARANCE", "Expected #RRGGBB.", "model_definition")
     return color.upper()
 
 

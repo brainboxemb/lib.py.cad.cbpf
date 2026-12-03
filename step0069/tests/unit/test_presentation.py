@@ -46,7 +46,9 @@ def test_copy_source_is_annotated_before_copy():
     copy = source.copy(name="Copy").move(x=20).with_appearance("#112233")
     plan = ShapeTranslator().translate(ModelIR((source.to_ir(), copy.to_ir())))
     assert plan[0].material == source.to_ir().material
-    assert plan[1].command.to_dict()["command"] == "solid.move"
+    command = plan[1].bind(["Source"]).to_dict()
+    assert command["command"] == "solid.move"
+    assert command["params"]["copy"] is True
     assert plan[-1].appearance == "#112233"
 
 

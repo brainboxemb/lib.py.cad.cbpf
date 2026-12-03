@@ -203,7 +203,9 @@ class ShapeTranslator:
             if step.presentation_owner is not None
         }
         if assigned != expected:
-            raise _copy_error("Presentation must belong to an exact final body or copy source.")
+            raise _copy_error(
+                "Presentation must belong to an exact final body or copy source."
+            )
         return commands, tuple(roots)
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:

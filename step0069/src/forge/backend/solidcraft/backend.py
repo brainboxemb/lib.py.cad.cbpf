@@ -69,8 +69,8 @@ from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslat
 from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
-from forge.ir.presentation import MaterialIR
 from forge.ir.pose import Matrix4, Pose
+from forge.ir.presentation import MaterialIR
 from forge.ir.profile_selection import PatternProfileSelectionIR
 from forge.ir.shape import Face, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
@@ -444,7 +444,8 @@ class SolidCraftBackend(Backend):
             key = material.name.casefold()
             old = definitions.get(key)
             if old is not None and (
-                old.density_g_cm3 != material.density_g_cm3 or old.color != material.color
+                old.density_g_cm3 != material.density_g_cm3
+                or old.color != material.color
             ):
                 raise ForgeError(
                     "MATERIAL_CONFLICT", material.name, "backend_translation"
@@ -467,9 +468,7 @@ class SolidCraftBackend(Backend):
 
     def _presentation_call(self, command: PresentationCommand) -> dict[str, Any]:
         self._last_commands += (command,)
-        return self._payload(
-            self._require_session().call("execute", command.to_dict())
-        )
+        return self._payload(self._require_session().call("execute", command.to_dict()))
 
     def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
         """Capture a rigid pose and validate the native column-major response."""

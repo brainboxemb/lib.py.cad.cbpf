@@ -10,3 +10,5 @@ Reuse matching design materials; fail on conflicts. Independent native copies
 inherit presentation. Mitcad rejects annotated shapes. Initial bounded final-body
 contract; further preflight, exact identity and native public API tests required.
 This is not qualification or permission to change frozen snapshots.
+
+Run 47115716256: native material creation reports its default look name as the material name, not Custom. Corrected exact observed contract; keep opacity/card/PBR validation. Fixed stale package metadata assertion, explicit architecture allowlists and API bindings. Copy plan test now binds the observed source before serializing; failed engine session test uses read-only backend measurement to verify no mutation. Full qualification still required.

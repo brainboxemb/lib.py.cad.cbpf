@@ -268,6 +268,16 @@ operations:
     evidence_case: nested_components
     native: not verified
     stub: not verified
+  body.with-material:
+    symbols: [forge.frontend.primitives3d.shape.Shape.with_material]
+    evidence: forge.ir.ShapeIR
+    evidence_case: presentation
+    stub: not verified
+  body.with-appearance:
+    symbols: [forge.frontend.primitives3d.shape.Shape.with_appearance]
+    evidence: forge.ir.ShapeIR
+    evidence_case: presentation
+    stub: not verified
   body.copy:
     symbols: [forge.frontend.primitives3d.shape.Shape.copy]
     evidence: forge.ir.BodyCopyIR
