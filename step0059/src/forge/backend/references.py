@@ -1,0 +1,115 @@
+"""Shared selection policy over normalized observations of actual topology."""
+
+import math
+from collections.abc import Hashable, Iterable
+from dataclasses import dataclass
+from typing import Generic, TypeVar
+
+from forge.ir.shape import (
+    BodyCopyIR,
+    BodyMoveIR,
+    BodyPatternIR,
+    BodyRenameIR,
+    EdgeModifierIR,
+    Face,
+    HoleIR,
+)
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Faces
+from forge.shared.geometry.frame import XYZ
+
+FaceHandle = TypeVar("FaceHandle", bound=Hashable)
+_TOLERANCE = 1e-7
+
+
+@dataclass(frozen=True)
+class ObservedFace(Generic[FaceHandle]):
+    """One opaque adapter-local face identity and its observed planar normal."""
+
+    handle: FaceHandle
+    normal: XYZ | None
+
+
+def select_planar_face(
+    reference: Face,
+    body: Hashable,
+    candidates: Iterable[ObservedFace[FaceHandle]],
+) -> ObservedFace[FaceHandle]:
+    """Require one observed planar face matching the authored normal."""
+    normal: XYZ = {
+        Faces.TOP: (0, 0, 1),
+        Faces.BOTTOM: (0, 0, -1),
+        Faces.LEFT: (-1, 0, 0),
+        Faces.RIGHT: (1, 0, 0),
+        Faces.FRONT: (0, -1, 0),
+        Faces.BACK: (0, 1, 0),
+    }[reference.selector]
+    if reference.local:
+        normal = _local_normal(reference, normal)
+    matches: list[ObservedFace[FaceHandle]] = []
+    seen: set[FaceHandle] = set()
+    for candidate in candidates:
+        if candidate.handle is None or candidate.handle in seen:
+            raise _invalid("Invalid or repeated observed face identity.")
+        seen.add(candidate.handle)
+        actual = candidate.normal
+        if actual is None:
+            continue
+        if (
+            len(actual) != 3
+            or not all(math.isfinite(value) for value in actual)
+            or not math.isclose(math.hypot(*actual), 1, abs_tol=_TOLERANCE)
+        ):
+            raise _invalid("Expected a unit planar normal.")
+        if all(abs(a - b) <= _TOLERANCE for a, b in zip(actual, normal, strict=True)):
+            matches.append(candidate)
+    if len(matches) != 1:
+        raise ForgeError(
+            "FACE_NOT_FOUND" if not matches else "AMBIGUOUS_FACE",
+            f"{reference.selector.name} on {body}: {len(matches)} planar matches.",
+            "backend_execution",
+        )
+    return matches[0]
+
+
+def require_unique_entry(
+    candidates: Iterable[FaceHandle], *, boundary: bool
+) -> FaceHandle:
+    """Require one observed face interior, not an ambiguous edge or vertex."""
+    identities = set(candidates)
+    if boundary or len(identities) > 1:
+        raise ForgeError(
+            "AMBIGUOUS_HOLE_ENTRY",
+            "Hole entry lies on an ambiguous surface boundary; specify direction.",
+            "backend_execution",
+        )
+    if not identities:
+        raise ForgeError(
+            "HOLE_ENTRY_NOT_FOUND",
+            "No actual receiver face was observed at the hole entry.",
+            "backend_execution",
+        )
+    return next(iter(identities))
+
+
+def _local_normal(reference: Face, normal: XYZ) -> XYZ:
+    """Resolve the authored frame, not the geometry of the selected face."""
+    owner = reference.owner
+    while isinstance(
+        owner.geometry,
+        (BodyCopyIR, BodyMoveIR, BodyPatternIR, BodyRenameIR, EdgeModifierIR, HoleIR),
+    ):
+        owner = owner.geometry.source
+    try:
+        return owner.orientation_frame().vector(normal)
+    except ForgeError as error:
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Local face orientation is not qualified for this body history; "
+            "use an explicit component-cardinal Face.",
+            "backend_execution",
+        ) from error
+
+
+def _invalid(message: str) -> ForgeError:
+    return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")

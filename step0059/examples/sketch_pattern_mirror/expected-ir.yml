@@ -1,0 +1,119 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 100,
+            "width": 80,
+            "height": 10
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Mirrored holes",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 100,
+                    "width": 80,
+                    "height": 10
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "circle2d",
+                  "diameter": {
+                    "type": "parameter",
+                    "name": "hole_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 8
+                    }
+                  },
+                  "position": [
+                    0,
+                    {
+                      "type": "parameter",
+                      "name": "position_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 20
+                      }
+                    }
+                  ]
+                }
+              ],
+              "patterns": [
+                {
+                  "type": "sketch_mirror",
+                  "source": {
+                    "kind": "entity",
+                    "index": 0
+                  },
+                  "axis": "X"
+                }
+              ]
+            },
+            "distance": null,
+            "direction": null,
+            "through_all": true
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "hole_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "position_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20
+      }
+    }
+  ]
+}
