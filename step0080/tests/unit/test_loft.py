@@ -3,6 +3,7 @@
 import pytest
 
 from forge import Box, Circle2D, ForgeError, Loft, Parameter, Plane, Sketch
+from forge.backend.solidcraft.commands.loft import LoftCommand
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.frontend.authoring import collect_roots
 from forge.ir.loft import LoftIR
@@ -26,7 +27,8 @@ def test_loft_consumes_both_roots_and_preserves_symbolic_sections():
     plan = ShapeTranslator().translate(ir)
     assert len(plan) == 1
     assert plan[0].loft is not None
-    assert plan[0].loft.command.bind_sections((1, 2)).to_dict() == {
+    assert isinstance(plan[0].command, LoftCommand)
+    assert plan[0].command.bind_sections((1, 2)).to_dict() == {
         "command": "solid.loft",
         "params": {
             "sections": [{"sketch": 1}, {"sketch": 2}],
@@ -49,7 +51,8 @@ def test_direct_loft_binds_exact_receiver(operation):
     assert len(plan) == 2
     assert plan[1].loft is not None
     assert plan[1].target == 0
-    assert plan[1].loft.command.operation == operation
+    assert isinstance(plan[1].command, LoftCommand)
+    assert plan[1].command.operation == operation
 
 
 def test_loft_rejects_ambiguous_sections():
@@ -63,7 +66,11 @@ def test_loft_rejects_ambiguous_sections():
         Circle2D(r=4)
         Circle2D(r=4).move(x=20)
     for sections in (
-        [foot], [foot, foot], [foot, other], [foot, same], [foot, ambiguous]
+        [foot],
+        [foot, foot],
+        [foot, other],
+        [foot, same],
+        [foot, ambiguous],
     ):
         with pytest.raises(ForgeError):
             Loft(sections)
