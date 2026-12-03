@@ -1,0 +1,38 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "extrude",
+        "source": {
+          "type": "boolean2d",
+          "operation": "intersect",
+          "left": {
+            "type": "rectangle2d",
+            "length": 60,
+            "width": 40,
+            "position": [
+              0,
+              0
+            ]
+          },
+          "right": {
+            "type": "circle2d",
+            "diameter": 20,
+            "position": [
+              0,
+              0
+            ]
+          }
+        },
+        "distance": 40,
+        "direction": null
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
