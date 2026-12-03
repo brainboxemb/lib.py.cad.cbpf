@@ -1,10 +1,9 @@
 # Change 0102 — Reusable native drilling compositions (#333)
 
-Status: proposed public contract; maintainer requested this capability for the
-coupler on 2026-12-03, after the composition-first clarification in #333.
-Proposed insertion S80 (after native Revolve and Loft, before the full
-HUB75 consumer qualification, moved to S81). This is not approval of the
-precise API signature or implementation. Keep accepted S1–S77 immutable.
+Status: public composition-first proposal approved by the maintainer on
+2026-12-03. Implement the consumer-facing contract now; keep accepted
+S1–S77 immutable. S80 remains the reserved production step; an independent
+candidate on S77 can be prepared without waiting for Revolve and Loft.
 
 ## Actual consumers
 
@@ -151,9 +150,10 @@ material Shape.copy().
 
 ## Review
 
-User priority is confirmed; proposed API contract and S80 insertion are
-recorded for review. Native feasibility may be investigated without public
-implementation. S78/S79 existing proposals remain separate. 
+Maintainer approved #333 and requested immediate consumer-visible delivery.
+Implement the approved bounded contract; do not extend speculative pattern
+probes. S78/S79 proposals remain separate. Any reordered acceptance requires
+an explicit roadmap reconciliation. 
 
 ## Native feasibility results (2026-12-03)
 
