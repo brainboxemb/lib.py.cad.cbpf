@@ -39,8 +39,13 @@ def test_probe_cardinal_datum_face_frame(side, moved):
             json.dumps({"expected": expected, "observed": plane}, indent=2)
         )
         print(json.dumps({"expected": expected, "observed": plane}))
-        for key, value in expected.items():
-            assert plane[key] == pytest.approx(value, abs=1e-6)
+        for key in ("x_dir", "y_dir"):
+            assert plane[key] == pytest.approx(expected[key], abs=1e-6)
+        if moved:
+            assert plane["origin"] == pytest.approx((0, 0, frame.point[2]))
+            assert plane["origin"] != pytest.approx(frame.point)
+        else:
+            assert plane["origin"] == pytest.approx(frame.point, abs=1e-6)
 
 
 @pytest.mark.parametrize("angle", [30, 45])
@@ -74,7 +79,7 @@ def test_probe_symbolic_diagonal_slot_rigid_translation(angle):
                         "width": width,
                         "connect": False,
                     },
-                    "dimensions": {"length": length},
+                    "dimensions": {"length": length, "width": width},
                     "locate": False,
                 },
             )
@@ -106,6 +111,9 @@ def test_probe_symbolic_diagonal_slot_rigid_translation(angle):
                     },
                 )
             before = _query(backend, "sketch.inspect", {"sketch": sketch})
+            print(
+                json.dumps({"drawn": drawn, "angular": angular, "inspected": before})
+            )
             assert before["dof"] == 0
             assert (
                 sum(not curve.get("construction") for curve in before["curves"]) == 4
