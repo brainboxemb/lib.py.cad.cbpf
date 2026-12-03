@@ -63,7 +63,8 @@ def test_center_coupler_matches_retained_source_and_saved_edits():
         elapsed = perf_counter() - started
         commands = [c.to_dict() for c in backend.last_commands]
         assert result.created_bodies == ("Center",)
-        assert sum(c["command"] == "solid.revolve" for c in commands) == 3
+        assert sum(c["command"] == "solid.revolve" for c in commands) == 2
+        assert sum(c["command"] == "solid.extrude" for c in commands) == 3
         assert sum(c["command"] == "solid.loft" for c in commands) == 1
         assert sum(c["command"].startswith("solid.pattern.") for c in commands) == 3
         assert sum(c["command"] == "sketch.mirror" for c in commands) == 3

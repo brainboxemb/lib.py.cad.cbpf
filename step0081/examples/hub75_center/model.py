@@ -9,14 +9,14 @@ from forge import (
     ArcTo,
     Axis,
     AxisLine,
+    Circle2D,
     Close,
-    Faces,
+    Direction,
     LineTo,
     Loft,
     Path2D,
     Plane,
     Polygon2D,
-    Rectangle2D,
     RoundedRectangle2D,
     Sketch,
     Start,
@@ -182,23 +182,21 @@ with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
     rounded_cross(_half_mm, _cross_x_mm, _cross_z_mm, _outer_r_mm, _inner_r_mm)
 body = sketch.extrude(base_depth_mm, name="Center")
 
-with Sketch("Guide quadrants", plane=body.face(Faces.BACK)) as sketch:
+with Sketch("Guide quadrants", plane=Plane.XZ, offset=OVERLAP_MM) as sketch:
     seed = guide_profile(_half_mm, _cross_x_mm, _cross_z_mm, _outer_r_mm, _inner_r_mm)
     left = sketch.mirror(seed, Axis.Y)
     sketch.mirror(seed, Axis.X)
     sketch.mirror(left, Axis.X)
-body = body + sketch.extrude(guide_depth_mm)
+body = body + sketch.extrude(guide_depth_mm + OVERLAP_MM, dir=Direction.NEGATIVE)
 
-# Cylindrical clearance, repeated diagonally. Use one rectangular radial
-# section because direct symbolic standard-plane extrusion joins/cuts
-# are not yet qualified in this snapshot.
-_bushing_r_mm = BUSHING_RADIUS_MM + BUSHING_GAP_MM
-_clearance_h_mm = guide_depth_mm + OVERLAP_MM
-with Sketch("Bushing clearance", offset=BUSHING_Z_MM) as sketch:
-    Rectangle2D(_bushing_r_mm, _clearance_h_mm).move(
-        x=-screw_x_mm + _bushing_r_mm / 2, y=_clearance_h_mm / 2
+# Two circular bushing clearances.
+with Sketch(
+    "Bushing clearance", plane=Plane.XZ, offset=-guide_depth_mm - OVERLAP_MM
+) as sketch:
+    Circle2D(r=BUSHING_RADIUS_MM + BUSHING_GAP_MM).move(
+        x=-screw_x_mm, y=BUSHING_Z_MM
     )
-clearance = sketch.revolve(axis=AxisLine(Axis.Y, origin=(-screw_x_mm, 0, BUSHING_Z_MM)))
+clearance = sketch.extrude(guide_depth_mm + OVERLAP_MM)
 body = (body - clearance).circular_pattern(clearance, count=2, axis=Axis.Y)
 
 # One stepped screw seat, repeated on the other side.

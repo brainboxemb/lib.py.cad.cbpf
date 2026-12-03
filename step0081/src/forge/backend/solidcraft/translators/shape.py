@@ -63,7 +63,7 @@ from forge.ir.shape import (
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces
+from forge.shared.geometry import Faces, Plane
 from forge.shared.geometry.frame import Frame
 from forge.shared.geometry.rotation import Matrix4, about_point
 
@@ -815,6 +815,27 @@ class ShapeTranslator:
                     "Face extrusion requires the exact unshifted Boolean source.",
                     "backend_translation",
                 )
+            left = self._realize(geometry.left, position, commands, copies)
+            extrusion = self._extrude.translate(right_geometry)
+            command = replace(extrusion.command, operation=geometry.operation)
+            commands.append(
+                PlannedCommand(
+                    command, left, extrusion=extrusion, expected_name=shape.name
+                )
+            )
+            return len(commands) - 1
+        if (
+            isinstance(right_geometry, ExtrudeIR)
+            and isinstance(right_geometry.source, SketchIR)
+            and isinstance(right_geometry.source.plane, Plane)
+            and right_geometry.source.offset != 0
+            and not right_geometry.through_all
+            and geometry.operation in {"join", "cut"}
+            and position == (0, 0, 0)
+            and geometry.right.position == (0, 0, 0)
+            and geometry.right.name is None
+            and id(geometry.right) not in copies.dependencies
+        ):
             left = self._realize(geometry.left, position, commands, copies)
             extrusion = self._extrude.translate(right_geometry)
             command = replace(extrusion.command, operation=geometry.operation)
