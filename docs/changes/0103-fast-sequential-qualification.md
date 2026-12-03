@@ -98,3 +98,58 @@ selection source. Also enable pip download/wheel caching in the existing
 qualification composite using dependency manifests, not cached environments
 or test evidence. Measure cold/warm runs; no claimed savings until observed.
 No changes to frozen modeling snapshots, runtime identity or merge policy.
+
+## Follow-up — historical API-contract performance (#347)
+
+Accepted #346 at e7d02499abbec53a44d2cf2a137b344a59299396. Draft
+47224567174 passed in 113.6 s (85.2 s architecture, 1043 unit tests,
+no native runtime); ready 47224983621 passed in 170.0 s (117.4 s native,
+392 exact primary nodes, 109 architecture tests, 1043 unit tests).
+Cold pip cache was saved; ready run restored it. Not a controlled A/B speed
+comparison. Permanent evidence for #346 is pending at this checkpoint.
+
+First use this documentation-only branch with the inherited build.yml to
+measure ordinary automatic draft selection with active-only API contract
+scope. This is a representative CI selection probe on unchanged S80, not
+qualification of new modeling code. No explicit override or snapshot change.
+
+Then profile each historical snapshot separately, preserving all existing
+contract assertions. Measure YAML loading, Griffe parsing and bindings.
+Investigate safe LibYAML parsing and repeated category reads; require corpus
+parity on pinned dependencies, safe fallback and negative input tests before
+adoption. A local S80 Loft YAML microbenchmark on PyYAML 6.0.3 measured
+1.4055 ms SafeLoader vs 0.1367 ms CSafeLoader per parse, identical values and
+rejection of malformed/unsafe input. This is a candidate, not overall CI proof.
+Keep primary native inventory and evidence requirements unchanged. Native
+worker balancing is already close; measure contention before adding workers.
+All modeling steps remain parked until CI feedback is usable.
+
+Normal draft baseline 47225653027 (unchanged S80, docs-only branch diff):
+21.9 s runner, about 36 s job including setup and artifact/cache save;
+109 architecture tests in 4.8 s, 1043 unit tests in 3.7 s, no CAD runtime.
+Historical contract scope was active, and the pip cache was cold. This
+meets the proposed <45 s ordinary-draft goal for this representative probe.
+
+The first implementation changes only the shared modeling-contract parser
+from SafeLoader to CSafeLoader where available (safe fallback unchanged),
+not cached data or validation logic. Keep individual historical snapshot
+assertions with per-phase timings. Include a one-time corpus parity test in
+the exploratory commit, measuring every distinct operation/category/
+geometry/bindings/expected-IR YAML read across snapshots under both safe
+loaders. After that proof passes, remove the expensive migration-only test,
+retain targeted equivalence, fallback and negative tests, then measure the
+actual accelerated complete gate. No native test or frozen snapshot changes.
+
+Migration proof passed at 6cea89c6860fe5f10f6815eb7ab5c42821639044,
+run 47226087097: all 80 snapshot contracts validated, 13,294 distinct YAML
+files compared with identical parsed representations on pinned PyYAML.
+SafeLoader 31.394 s, CSafeLoader 3.702 s (8.48x parser-only speedup).
+195 architecture tests passed, including full parity, and 1043 unit tests.
+Architecture 78.3 s including the one-time parity test; draft 105.0 s.
+Retire only that duplicate migration benchmark from standard collection;
+its exact executable source remains at the proof commit and the six targeted
+parser cases remain mandatory. All 80 historical contract checks remain
+mandatory on shared tooling changes. Next measure the exact final head
+without the migration benchmark, and qualify complete native inventory.
+Permanent #346 run 47225552847 passed: 166.9 s runner, 114.7 s native,
+392 exact primary nodes, publication and independent dispatch succeeded.

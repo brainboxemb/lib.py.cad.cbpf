@@ -1,19 +1,21 @@
 import json
 import os
+import time
 from pathlib import Path
 
 import griffe
 import pytest
+import yaml
 
 from forge_dev_tools.documentation import generate
-from forge_dev_tools.modeling_api import load_contract, validate_bindings
+from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import _modeling_pages
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_real_contracts_and_bindings() -> None:
+def _contract_steps() -> list[Path]:
     scope = os.environ.get("FORGE_CONTRACT_SCOPE", "all")
     assert scope in {"all", "active"}
     if scope == "active":
@@ -22,29 +24,69 @@ def test_real_contracts_and_bindings() -> None:
         steps = [step]
     else:
         steps = sorted(ROOT.glob("step[0-9][0-9][0-9][0-9]"))
-    for step in steps:
-        if not (step / "api/modeling").is_dir():
-            continue
-        operations = load_contract(step)
-        package = griffe.load(
-            "forge",
-            search_paths=[step / "src"],
-            allow_inspection=False,
-            resolve_aliases=True,
+    return [step for step in steps if (step / "api/modeling").is_dir()]
+
+
+@pytest.mark.parametrize("step", _contract_steps(), ids=lambda step: step.name)
+def test_real_contracts_and_bindings(step: Path, capsys) -> None:
+    started = time.perf_counter()
+    operations = load_contract(step)
+    parsed = time.perf_counter()
+    package = griffe.load(
+        "forge",
+        search_paths=[step / "src"],
+        allow_inspection=False,
+        resolve_aliases=True,
+    )
+    loaded = time.perf_counter()
+    validate_bindings(step, package, operations)
+    checked = time.perf_counter()
+    if step.name <= "step0010":
+        assert operations[0]["id"] == "primitives.box"
+    elif step.name <= "step0027":
+        assert operations[0]["id"] == "primitives2d.circle"
+    else:
+        assert operations[0]["id"] == "primitives2d.arc-by"
+    if step.name <= "step0007":
+        assert operations[0]["syntax"] == "Box(length, width, height)"
+    elif step.name == "step0008":
+        assert operations[0]["syntax"] == (
+            "Box(length, width, height, *, anchor=Anchor.CENTER)"
         )
-        validate_bindings(step, package, operations)
-        if step.name <= "step0010":
-            assert operations[0]["id"] == "primitives.box"
-        elif step.name <= "step0027":
-            assert operations[0]["id"] == "primitives2d.circle"
-        else:
-            assert operations[0]["id"] == "primitives2d.arc-by"
-        if step.name <= "step0007":
-            assert operations[0]["syntax"] == "Box(length, width, height)"
-        elif step.name == "step0008":
-            assert operations[0]["syntax"] == (
-                "Box(length, width, height, *, anchor=Anchor.CENTER)"
-            )
+    with capsys.disabled():
+        print(
+            f"API contract {step.name}: YAML {parsed - started:.3f}s, "
+            f"Griffe {loaded - parsed:.3f}s, bindings {checked - loaded:.3f}s"
+        )
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "name: example\nvalues: [null, true, 1, 1.0, '1']\n",
+        "base: &base {x: 2}\ncopy: {<<: *base, y: 3}\n",
+        "text: |\n  a\n  b\n",
+    ],
+)
+def test_safe_yaml_loader_equivalence(tmp_path, source):
+    path = tmp_path / "contract.yml"
+    path.write_text(source, encoding="utf-8")
+    assert repr(_load_yaml(path)) == repr(yaml.safe_load(source))
+
+
+def test_safe_yaml_loader_fallback(tmp_path, monkeypatch):
+    path = tmp_path / "contract.yml"
+    path.write_text("value: [1, null, true]\n", encoding="utf-8")
+    monkeypatch.delattr(yaml, "CSafeLoader", raising=False)
+    assert _load_yaml(path) == {"value": [1, None, True]}
+
+
+@pytest.mark.parametrize("source", ["!!python/object:example.Example {}", "x: ["])
+def test_safe_yaml_loader_rejects_unsafe_or_malformed(tmp_path, source):
+    path = tmp_path / "contract.yml"
+    path.write_text(source, encoding="utf-8")
+    with pytest.raises(yaml.YAMLError):
+        _load_yaml(path)
 
 
 def test_s4_contract_outputs(tmp_path: Path) -> None:
