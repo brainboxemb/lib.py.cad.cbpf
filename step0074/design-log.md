@@ -1,0 +1,3 @@
+# Step0074 design log
+
+Change 0098 / #310. Production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 retains SlotCenterToCenter2D, SlotOverall2D and SlotCenterPoint2D contracts. Candidate extends associative fixed-local diagonal placement; independent symbolic diagonal endpoints remain unsupported. Existing IR stores local endpoints and translation separately. SolidCraft lowering retains them and uses a native angular constraint and driving midpoint coordinates. Native feasibility probe #312 pending. Candidate based on accepted S72 5288d998ab223f0bc59d6e50e52adbc65e6bd0f8; rebase after S73, no out-of-order merge. No historical changes.
