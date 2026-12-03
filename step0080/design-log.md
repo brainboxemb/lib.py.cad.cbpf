@@ -1,0 +1,3 @@
+# Step0079 candidate design log
+
+Bounded candidate per design PR #332 and maintainer continuation request. Reuse production axis/sweep conventions and existing Forge DEV direct-source pattern API. Preserve all accepted snapshots. Neutral RevolveIR and distinct native command/plan; component-local signed plane offsets, angle units, explicit target and observed sketch/feature identities. Existing cut indices retained; native joins appended for pattern source selection. Loft, general feature groups, transformed direct native tools and broader sketch selection remain deferred. No claimed qualification before CI.
