@@ -675,7 +675,21 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
+        "backend/solidcraft/translators/datum.py": {
+            "math",
+            "dataclasses",
+            "forge.backend.solidcraft.commands.sketch",
+            "forge.backend.solidcraft.faces",
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.primitives3d",
+            "forge.ir.scalar",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+            "forge.shared.geometry.frame",
+        },
         "backend/solidcraft/translators/extrude.py": {
+            "forge.backend.solidcraft.translators.datum",
             "forge.ir.shape",
             "forge.ir.profile_selection",
             "forge.backend.solidcraft.translators.parameters",
@@ -984,6 +998,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.translators.datum",
             "forge.backend.solidcraft.commands.shell",
             "forge.backend.solidcraft.text",
             "forge.ir.presentation",
@@ -1121,6 +1136,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "forge.backend.solidcraft.translators.datum",
             "forge.backend.solidcraft.translators.primitives2d.text",
             "forge.shared.geometry.plane",
             "forge.backend.solidcraft.translators.primitives2d.slot",

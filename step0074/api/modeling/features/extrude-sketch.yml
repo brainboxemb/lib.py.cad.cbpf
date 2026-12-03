@@ -6,7 +6,10 @@ summary: Extrude an authored planar source into a solid.
 description: |
   Create a solid Shape from the original planar intent. Explicit + or -
   selects the geometric operation. For through_all=True, subtract from the
-  exact native Face support body; no independent infinite solid.
+  exact support body; no independent infinite solid. Explicit Face support
+  remains unchanged. The bounded cardinal datum path preserves its authored
+  frame, with native face history when equivalent or an associative explicit
+  datum plane when qualified. See the Step0073 design log.
   A scalar distance follows the sketch normal (negative reverses it).
   Direction.BOTH splits total thickness equally. A tuple defines independent
   signed extent bounds spanning zero.

@@ -8,8 +8,10 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
+from forge import Axis, Box, Circle2D, Faces, Parameter, Sketch
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
+from forge.ir.model import ModelIR
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -212,3 +214,41 @@ def test_native_rectangular_unequal_pitches():
         }
         forge.save(output / "model.sc")
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
+
+def test_mirror_result_contains_only_reflected_copies():
+    """Prove four unique quadrants, not a duplicate fifth mirrored source."""
+    output, command = _runtime("mirror_of_mirror")
+    x = Parameter("x_mm", 20)
+    plate = Box(100, 100, 10)
+    with Sketch("Quadrants", plane=plate.face(Faces.TOP)) as sketch:
+        seed = Circle2D(d=8).move(x=x, y=15)
+        left = sketch.mirror(seed, Axis.Y)
+        sketch.mirror(seed, Axis.X)
+        sketch.mirror(left, Axis.X)
+    model = ModelIR(((plate - sketch.extrude(through_all=True)).to_ir(),))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(model)
+        (sketch_id,) = result.created_sketches
+        centers = _centers(backend, sketch_id, 4, 8)
+        assert set(centers.values()) == {(-20, -15), (-20, 15), (20, -15), (20, 15)}
+        (body,) = forge.measure()
+        _verify(body, 100 * 100 * 10, 4, 8, 10)
+        forge.save(output / "model.sc")
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        changed = _query(
+            reopened, "parameters.change", {"name": "x_mm", "expression": 25}
+        )
+        assert changed["errors"] == []
+        edited = _centers(reopened, sketch_id, 4, 8)
+        assert set(edited) == set(centers)
+        assert set(edited.values()) == {(-25, -15), (-25, 15), (25, -15), (25, 15)}
+        (body,) = fresh.measure()
+        _verify(body, 100 * 100 * 10, 4, 8, 10)

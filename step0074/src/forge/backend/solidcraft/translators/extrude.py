@@ -4,6 +4,10 @@ import math
 from dataclasses import dataclass, replace
 
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.translators.datum import (
+    CardinalDatumPlan,
+    plan_cardinal_datum,
+)
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
@@ -12,7 +16,7 @@ from forge.ir.profile_selection import (
     PointProfileSelectionIR,
 )
 from forge.ir.scalar import ScalarIR, add_scalar
-from forge.ir.shape import Face
+from forge.ir.shape import Face, Reference
 from forge.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
@@ -38,6 +42,7 @@ class ExtrudePlan:
     command: ExtrudeCommand
     selected: tuple[int, ...] = ()
     pattern_selection: PatternProfileSelectionIR | None = None
+    datum: CardinalDatumPlan | None = None
 
 
 class ExtrudeTranslator:
@@ -96,7 +101,12 @@ class ExtrudeTranslator:
             pattern_selection = intent.profiles
         elif sketch.patterns:
             command = replace(command, all_profiles=True)
-        return ExtrudePlan(sketch, command, selected, pattern_selection)
+        datum = (
+            plan_cardinal_datum(sketch.plane)
+            if intent.through_all and isinstance(sketch.plane, Reference)
+            else None
+        )
+        return ExtrudePlan(sketch, command, selected, pattern_selection, datum)
 
     def _material(
         self, source: ProfileIR

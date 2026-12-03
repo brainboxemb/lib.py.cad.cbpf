@@ -1,0 +1,55 @@
+{
+  "id": "primitives2d.slot-arc-center",
+  "name": "SlotArcCenter2D",
+  "form": "constructor",
+  "summary": "Create a native curved slot profile.",
+  "description": "Center and start define radius; supply exactly one of end direction or positive counter-clockwise sweep in degrees. Width is full cap diameter. Symbolic support is limited to qualified native expressions.\n\nEquivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.",
+  "parameters": [
+    {
+      "name": "center",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "Center of the arc."
+    },
+    {
+      "name": "start",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "Start point on the centerline."
+    },
+    {
+      "name": "width",
+      "type": "Scalar",
+      "description": "Full slot width.",
+      "unit": "mm"
+    },
+    {
+      "name": "end",
+      "type": "tuple[Scalar, Scalar] | None",
+      "description": "Optional end direction.",
+      "kind": "keyword-only",
+      "default": null
+    },
+    {
+      "name": "sweep",
+      "type": "Scalar | None",
+      "description": "Optional counter-clockwise angle in degrees.",
+      "kind": "keyword-only",
+      "default": null,
+      "unit": "deg"
+    }
+  ],
+  "returns": "SlotArcCenter2D",
+  "return_description": "One closed native profile.",
+  "examples": [
+    {
+      "name": "SlotArcCenter2D cut in plate",
+      "file": "examples/arc_center_slot/model.py",
+      "expected_file": "examples/arc_center_slot/expected-ir.yml"
+    }
+  ],
+  "usage": [
+    {
+      "description": "Cut a slot through a plate.",
+      "code": "from forge import Box, Faces, Sketch, SlotArcCenter2D\n\nplate = Box(80, 80, 5)\nwith Sketch(\"Slots\", plane=plate.face(Faces.TOP)) as sketch:\n    SlotArcCenter2D((0, 0), (20, 0), 6, sweep=120)\n\nmodel = plate - sketch.extrude(through_all=True)\n"
+    }
+  ]
+}

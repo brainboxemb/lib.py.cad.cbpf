@@ -8,6 +8,7 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchFinishCommand,
 )
 from forge.backend.solidcraft.faces import NativeFace
+from forge.backend.solidcraft.translators.datum import CardinalDatumPlan
 from forge.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
 from forge.backend.solidcraft.translators.primitives2d.contour import (
     ContourTranslator,
@@ -54,13 +55,17 @@ class SketchTranslator:
         self._translators = {item.geometry_type: item for item in translators}
 
     def translate(
-        self, sketch: SketchIR, face: NativeFace | None = None
+        self,
+        sketch: SketchIR,
+        face: NativeFace | None = None,
+        datum: CardinalDatumPlan | None = None,
     ) -> list[Command]:
         """Create, populate and finish a sketch without executing CAD.
 
         Args:
             sketch: The immutable sketch owner and its local entities.
             face: Observed native support for an attached face sketch.
+            datum: Qualified through-cut datum frame, when present.
 
         Returns:
             Ordered native commands, with one create and one finish.
@@ -78,7 +83,9 @@ class SketchTranslator:
                 "Text requires one entity in an attached face sketch.",
                 "backend_translation",
             )
-        if isinstance(sketch.plane, Face):
+        if datum is not None and face is None:
+            create = datum.sketch_command(sketch.name)
+        elif isinstance(sketch.plane, Face) or datum is not None:
             if face is None:
                 raise ForgeError(
                     "UNBOUND_FACE",

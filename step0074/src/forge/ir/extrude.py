@@ -45,17 +45,22 @@ class ExtrudeIR:
         if type(self.through_all) is not bool:
             raise _invalid()
         if self.through_all:
-            from forge.ir.shape import Face
+            from forge.ir.shape import Face, Reference
 
             if (
                 self.distance is not None
                 or self.direction is not None
                 or not isinstance(self.source, SketchIR)
-                or not isinstance(self.source.plane, Face)
+                or not isinstance(self.source.plane, (Face, Reference))
+                or (
+                    isinstance(self.source.plane, Reference)
+                    and self.source.plane.name in {"origin", "center"}
+                )
             ):
                 raise ForgeError(
                     "INVALID_EXTRUDE",
-                    "Through-all requires a Face sketch without distance or dir.",
+                    "Through-all requires a Face or cardinal datum sketch "
+                    "without distance or dir.",
                     "model_definition",
                 )
             return
