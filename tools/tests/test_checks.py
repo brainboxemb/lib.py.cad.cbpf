@@ -336,7 +336,8 @@ def test_static_inventory_separates_api_and_tooling_without_overlap(tmp_path, sc
         assert historical.overlap
         assert historical.layer == "static"
         assert (
-            f"{module}::test_real_contracts_and_bindings[step0079]" in historical.command
+            f"{module}::test_real_contracts_and_bindings[step0079]"
+            in historical.command
         )
         assert not any("[step0080]" in arg for arg in historical.command)
         assert "historical_api_contracts" not in by_name["runtime_health"].needs
@@ -361,4 +362,6 @@ def test_historical_api_check_retains_owners_when_active_has_no_contract(tmp_pat
     )
     by_name = {check.name: check for check in checks}
     assert "active_api_contract" not in by_name
-    assert any("[step0001]" in arg for arg in by_name["historical_api_contracts"].command)
+    assert any(
+        "[step0001]" in arg for arg in by_name["historical_api_contracts"].command
+    )
