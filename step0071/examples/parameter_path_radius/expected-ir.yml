@@ -1,0 +1,141 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "extrude",
+        "source": {
+          "type": "contour",
+          "vertices": [
+            {
+              "point": [
+                0,
+                0
+              ],
+              "name": "a"
+            },
+            {
+              "point": [
+                {
+                  "type": "parameter",
+                  "name": "width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 60
+                  }
+                },
+                0
+              ],
+              "name": "vertex2",
+              "radius": {
+                "type": "parameter",
+                "name": "radius_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 5
+                }
+              }
+            },
+            {
+              "point": [
+                {
+                  "type": "parameter",
+                  "name": "width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 60
+                  }
+                },
+                20
+              ],
+              "name": "vertex3"
+            },
+            {
+              "point": [
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 60
+                    }
+                  },
+                  "right": {
+                    "type": "negate",
+                    "operand": {
+                      "type": "parameter",
+                      "name": "width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 60
+                      }
+                    }
+                  }
+                },
+                20
+              ],
+              "name": "vertex4"
+            }
+          ],
+          "segments": [
+            {
+              "type": "line",
+              "name": "bottom"
+            },
+            {
+              "type": "line",
+              "name": "right"
+            },
+            {
+              "type": "line",
+              "name": "top"
+            },
+            {
+              "type": "line",
+              "name": "left"
+            }
+          ],
+          "position": [
+            0,
+            0
+          ]
+        },
+        "distance": 10,
+        "direction": null
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 60
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5
+      }
+    }
+  ]
+}

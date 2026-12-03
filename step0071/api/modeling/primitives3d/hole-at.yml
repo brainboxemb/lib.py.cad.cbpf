@@ -1,0 +1,43 @@
+{
+  "id": "primitives3d.hole-at",
+  "name": "at",
+  "form": "method",
+  "receiver": "hole",
+  "summary": "Place a hole at an absolute surface entry.",
+  "description": "Return a placed hole operation at the XYZ point in receiver-owner coordinates. The point must lie on the actual receiving surface. When direction is omitted, the CAD backend resolves the inward surface normal. Native through-all depth starts at this entry. Initial inferred-direction execution requires one actual planar face interior. Missing or ambiguous edge/corner entries fail explicitly. Native saved-design edits retain original coordinate expressions; Forge's initial query guard is not rerun by independent CAD edits.",
+  "usage": [
+    {
+      "description": "Drill a centered plate.",
+      "code": "from forge import Box, Hole\n\nmodel = Box(60, 40, 10) + Hole(d=6, through_all=True).at(0, 0, 5)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "x",
+      "type": "Scalar",
+      "kind": "positional or keyword",
+      "description": "Absolute entry X in mm."
+    },
+    {
+      "name": "y",
+      "type": "Scalar",
+      "kind": "positional or keyword",
+      "description": "Absolute entry Y in mm."
+    },
+    {
+      "name": "z",
+      "type": "Scalar",
+      "kind": "positional or keyword",
+      "description": "Absolute entry Z in mm."
+    }
+  ],
+  "returns": "PlacedHole",
+  "return_description": "Placed operation; apply it using + to a Shape.",
+  "examples": [
+    {
+      "name": "Absolute entry",
+      "file": "examples/hole_simple/model.py",
+      "expected_file": "examples/hole_simple/expected-ir.yml"
+    }
+  ]
+}
