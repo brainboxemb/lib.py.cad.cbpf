@@ -1,8 +1,8 @@
-# Change 0081 — S59 composition qualification gate
+# Change 0081 — S60 composition qualification gate
 
 Status: bounded implementation direction following maintainer continuation and earlier composition audit request. #210. Source evidence design/composition-baseline-s56.md. This implements the existing proposed composition manifest with exact native test IDs and no extra test runner; it does not claim exhaustive operation-pair coverage.
 
-Priority update 2026-12-03: S58 is the approved direct pattern consumer repair (#242/#244). Composition qualification moves to S59. Draft #243 must be rebuilt from accepted S58; update baseline case operations to match direct-source Plate, retain separate legacy named-feature proof.
+Priority update 2026-12-03: S58 is the approved direct pattern consumer repair (#242/#244). Composition qualification moves to S60 after the approved S59 build optimization. Draft #243 must be rebuilt from accepted S59; update baseline case operations to match direct-source Plate, retain separate legacy named-feature proof.
 
 ## Contract
 
@@ -14,4 +14,4 @@ Initial manifest carries the 20 baseline cases and the same authored two-backend
 
 ## Test criteria
 
-Test unknown operation, absent test file/function, duplicate ID, missing/failed/skipped/duplicate JUnit records, runtime mismatch, unverified status, exact source and runtime recording, and focused partial result. Qualify actual S59 full native gate after reconciling accepted S58. Generated evidence must be inspectable and must not rely on manually written status flags.
+Test unknown operation, absent test file/function, duplicate ID, missing/failed/skipped/duplicate JUnit records, runtime mismatch, unverified status, exact source and runtime recording, and focused partial result. Qualify actual S60 full native gate after reconciling accepted S59. Generated evidence must be inspectable and must not rely on manually written status flags.

@@ -639,3 +639,7 @@ No stable source promotion or historical source edits.
 ## 2026-12-03 — S57 accepted, direct pattern consumer priority
 
 S57 #239 passed exact-head run 47059774930 (1313 tests, 301 native; lint, format, typing green) and merged to dev fabf3ea917c46d878b38af50aa67097599694bf9. Same authored Box/fillet/Hole, actual identities, saved parameter edits on SolidCraft and Mitcad. Embedded no-OS imports and existing SolidCraft feature-handle contract preserved. S58 #244 restores direct pattern source identity and normal body-variable authoring, approved #242, change 0082. Previous composition draft #243 deferred to S59; Text2D S60, Shell S61 remain prioritized before open paths. S58 not qualified yet.
+
+## 2026-12-03 — S58 accepted; runtime batching priority
+
+#244 exact-head full gate 47064511607 passed 1326 tests, 305 native. Squash merged dev bc1df500fa228d76d0a50fe6840fdbba9cfe78c8. Vent direct cut pattern and independent edits passed. Runner 320.7 s, native 207.41 s. Maintainer approved S59 infrastructure optimization using production runtime-role batching before S60 composition. See #201 and change 0083.
