@@ -98,7 +98,9 @@ class SketchIR:
         offset = scalar_coordinates(self.offset, 0, 0)[0]
         if offset != 0 and not isinstance(self.plane, Plane):
             raise ForgeError(
-                "INVALID_SKETCH", "Offset requires a standard Plane.", "model_definition"
+                "INVALID_SKETCH",
+                "Offset requires a standard Plane.",
+                "model_definition",
             )
         object.__setattr__(self, "offset", offset)
         if not isinstance(self.entities, tuple) or not all(
