@@ -193,7 +193,8 @@ def test_scoped_composition_defers_only_outside_scope(fixture):
     (step / "composition.yml").write_text(json.dumps(data))
     xml = output / "tests/backend.xml"
     xml.write_text(
-        '<testsuite><testcase classname="tests.backend.test_case" name="test_case"/></testsuite>'
+        '<testsuite><testcase classname="tests.backend.test_case" '
+        'name="test_case"/></testsuite>'
     )
     report, passed = collect(
         step,

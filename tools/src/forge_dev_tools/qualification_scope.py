@@ -40,9 +40,7 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     return groups
 
 
-def scoped_modules(
-    inventory: dict[str, frozenset[str]], scope: str
-) -> frozenset[str]:
+def scoped_modules(inventory: dict[str, frozenset[str]], scope: str) -> frozenset[str]:
     """Resolve a declared scope; retired modules never qualify."""
     if scope == "all":
         return inventory["primary"] | inventory["extended"]
@@ -51,13 +49,10 @@ def scoped_modules(
     return inventory[scope]
 
 
-def proof_scope(
-    inventory: dict[str, frozenset[str]], proof: dict[str, Any]
-) -> str:
+def proof_scope(inventory: dict[str, frozenset[str]], proof: dict[str, Any]) -> str:
     """Require each composition proof to belong to one non-retired scope."""
     modules = {
-        node.split("::", 1)[0].rsplit(".", 1)[-1] + ".py"
-        for node in proof["tests"]
+        node.split("::", 1)[0].rsplit(".", 1)[-1] + ".py" for node in proof["tests"]
     }
     for name in ("primary", "extended"):
         if modules and modules <= inventory[name]:

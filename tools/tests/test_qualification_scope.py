@@ -76,13 +76,11 @@ def test_scopes_execute_exact_partition(snapshot, tmp_path, scope, expected):
 def test_inventory_rejects_missing_overlapping_and_retired_proofs(snapshot):
     step, data = snapshot
     inventory = load_scope(step)
-    assert proof_scope(inventory, {"tests": ["tests.backend.test_core::test_core"]}) == (
-        "primary"
-    )
+    assert inventory is not None
+    proof = {"tests": ["tests.backend.test_core::test_core"]}
+    assert proof_scope(inventory, proof) == "primary"
     with pytest.raises(ValueError, match="crosses scopes"):
-        proof_scope(
-            inventory, {"tests": ["tests.backend.test_mitcad::test_mitcad"]}
-        )
+        proof_scope(inventory, {"tests": ["tests.backend.test_mitcad::test_mitcad"]})
     data["extended"].append("test_core.py")
     (step / "qualification.yml").write_text(json.dumps(data))
     with pytest.raises(ValueError, match="overlapping"):

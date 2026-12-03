@@ -124,9 +124,11 @@ def pytest_collection_modifyitems(
         raise pytest.UsageError("Native scope requires qualification.yml")
     if inventory is not None and scope != "legacy":
         actual = {item.path.name for item in items}
-        declared = set().union(*inventory.values())
+        declared: set[str] = set().union(*inventory.values())
         if actual != declared:
-            raise pytest.UsageError(f"Incomplete native collection: {actual ^ declared}")
+            raise pytest.UsageError(
+                f"Incomplete native collection: {actual ^ declared}"
+            )
     if plan["requested"]:
         groups, _ = load_config(step)
         if plan["effective"]:
