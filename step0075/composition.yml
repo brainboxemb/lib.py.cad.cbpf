@@ -5,11 +5,6 @@
       "version": "solidcraft-cli 0.54.1",
       "runtime": "runtime.json",
       "digest": "ghcr.io/brainboxemb/cad-solidcraft@sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039"
-    },
-    "mitcad": {
-      "version": "mitcad-cli 0.79.0",
-      "runtime": "mitcad-runtime.json",
-      "digest": "ghcr.io/brainboxemb/cad-mitcad@sha256:c649ad2770ef25608a1bc5bf8fea2cfd29fa472ea16a34617eee4a57318c4d70"
     }
   },
   "cases": [
@@ -42,9 +37,6 @@
             "saved thickness and spacing edits",
             "direct applied Hole source"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -75,9 +67,6 @@
             "two bores",
             "length width thickness bore edits"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -106,9 +95,6 @@
             "geometry",
             "saved edits; not actual WIT host"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -132,9 +118,6 @@
             "native named frames",
             "saved parent child dimensions and offset"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -160,9 +143,6 @@
             "actual TOP coordinate",
             "exact body"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -187,9 +167,6 @@
             "actual TOP coordinate",
             "exact body"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -212,9 +189,6 @@
           "checks": [
             "FACE_NOT_FOUND"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -239,9 +213,6 @@
           "checks": [
             "AMBIGUOUS_FACE"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -268,9 +239,6 @@
             "saved height and entry edits",
             "actual bore center"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -294,9 +262,6 @@
           "checks": [
             "backend execution refusal at edge; not later native edits"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -320,9 +285,6 @@
           "checks": [
             "backend execution refusal at corner"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -347,9 +309,6 @@
             "bounds and volume",
             "saved reopen"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -373,9 +332,6 @@
           "checks": [
             "native empty intersection diagnostic"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -399,9 +355,6 @@
             "native source retained",
             "independent body"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -427,9 +380,6 @@
           "checks": [
             "exact surviving native extrusion edge"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -455,9 +405,6 @@
           "checks": [
             "removed vertex fails closed"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -483,9 +430,6 @@
             "exact native edge",
             "saved width edit"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -513,9 +457,6 @@
             "actual hole centers",
             "saved count edit"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -547,9 +488,6 @@
             "volume",
             "saved edits"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -578,14 +516,11 @@
             "attached sketch plane movement",
             "volume"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
     {
-      "id": "same-authored-two-kernel-plate",
+      "id": "solidcraft-parametric-fillet-hole-plate",
       "operations": [
         "primitives3d.box",
         "features.fillet",
@@ -601,23 +536,10 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_mitcad_adapter_native::test_same_authored_model_two_native_backends"
+            "tests.backend.test_solidcraft_plate_composition_native::test_solidcraft_parametric_fillet_hole_plate"
           ],
           "checks": [
-            "same compiled IR",
-            "native identities",
-            "bounds",
-            "volume",
-            "saved height and bore edits"
-          ]
-        },
-        "mitcad": {
-          "kind": "geometry_saved_edits",
-          "tests": [
-            "tests.backend.test_mitcad_adapter_native::test_same_authored_model_two_native_backends"
-          ],
-          "checks": [
-            "same compiled IR",
+            "public authored IR",
             "native identities",
             "bounds",
             "volume",
@@ -656,9 +578,6 @@
             "native feature source",
             "saved count pitch thickness dimensions and offsets"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -686,9 +605,6 @@
             "actual bore centers",
             "one native hole and feature pattern without body source"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -716,9 +632,6 @@
             "actual bore centers",
             "one native hole and feature pattern without body source"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -748,9 +661,6 @@
             "actual bore centers",
             "one native hole and feature pattern without body source"
           ]
-        },
-        "mitcad": {
-          "reason": "Not qualified through the public Mitcad adapter."
         }
       }
     },
@@ -784,9 +694,6 @@
             "generic stepped Box",
             "native symbolic XY offset after saved recompute"
           ]
-        },
-        "mitcad": {
-          "reason": "Composite native placement not qualified by the bounded Mitcad adapter."
         }
       }
     }
@@ -796,6 +703,6 @@
     "Downstream multi-body operations",
     "Actual WIT/remote host",
     "Full production sample-plate chain",
-    "Broader Mitcad public model parity"
+    "Mitcad is retired from active qualification; historical evidence is unchanged."
   ]
 }

@@ -75,25 +75,34 @@ class CheckRunner:
         print(f"Running {check.name}", flush=True)
         log = self._logs / f"{check.name}.log"
         with log.open("w", encoding="utf-8") as stream:
-            stream.write(repr(check.command) + "\n")
+            command = repr(check.command)
+            stream.write(command + "\n")
             stream.flush()
+            print(f"[{check.name}] {command}", flush=True)
             try:
-                completed = subprocess.run(
+                with subprocess.Popen(
                     check.command,
-                    env=self._env,
-                    stdout=stream,
+                    env={**self._env, "PYTHONUNBUFFERED": "1"},
+                    stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT,
-                    check=False,
-                )
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    bufsize=1,
+                ) as process:
+                    assert process.stdout is not None
+                    for line in process.stdout:
+                        stream.write(line)
+                        stream.flush()
+                        print(f"[{check.name}] {line}", end="", flush=True)
+                    returncode = process.wait()
             except OSError as error:
                 stream.write(str(error) + "\n")
+                print(f"[{check.name}] failed: {error}", flush=True)
                 return CheckResult("failed", str(error), time.monotonic() - started)
-        output = log.read_text(encoding="utf-8", errors="replace")
-        print(output, flush=True)
-        if completed.returncode:
-            return CheckResult(
-                "failed",
-                f"Exit status {completed.returncode}",
-                time.monotonic() - started,
-            )
-        return CheckResult("passed", duration_seconds=time.monotonic() - started)
+        elapsed = time.monotonic() - started
+        status = "failed" if returncode else "passed"
+        print(f"Finished {check.name}: {status} ({elapsed:.1f}s)", flush=True)
+        if returncode:
+            return CheckResult("failed", f"Exit status {returncode}", elapsed)
+        return CheckResult("passed", duration_seconds=elapsed)

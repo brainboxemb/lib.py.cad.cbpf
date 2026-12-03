@@ -15,6 +15,7 @@ from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
 from forge_dev_tools.model_collections import plan_models
+from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 
 
@@ -26,6 +27,7 @@ def main() -> None:
     mode.add_argument("--focus", action="store_true")
     mode.add_argument("--all-steps", action="store_true")
     mode.add_argument("--active-step", action="store_true")
+    mode.add_argument("--extended", action="store_true")
     parser.add_argument("--run-strategy", choices=STRATEGIES)
     parser.add_argument("--step", action="append", help="Select a step (repeatable)")
     parser.add_argument("--layer", action="append", choices=LAYERS)
@@ -52,6 +54,18 @@ def main() -> None:
         )
     except ValueError as error:
         parser.error(str(error))
+    if args.extended:
+        if not args.step or len(args.step) != 1 or args.layer != ["backend"]:
+            parser.error("--extended requires one --step and --layer backend")
+        if load_scope(root / args.step[0]) is None:
+            parser.error("Extended qualification requires a declared inventory")
+        selection = RunSelection(
+            selection.steps,
+            selection.strategy,
+            selection.strategy_source,
+            "extended",
+            "selected",
+        )
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if not run(root, selection, source, branch):
         raise SystemExit(1)
@@ -110,6 +124,16 @@ def run_step(
         shutil.rmtree(output)
     (output / "tests").mkdir(parents=True)
     models = plan_models(root, step, selection.model_collections, selection.risk_reason)
+    inventory = load_scope(step)
+    native_scope = (
+        "legacy"
+        if inventory is None
+        else "extended"
+        if selection.mode == "extended"
+        else "all"
+        if selection.mode == "all-steps"
+        else "primary"
+    )
     if models.effective and selection.mode != "focused":
         raise ValueError("Model collection selection is exploratory only")
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
@@ -121,6 +145,7 @@ def run_step(
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
             "FORGE_MODEL_PLAN": json.dumps(asdict(models)),
+            "FORGE_NATIVE_SCOPE": native_scope,
             "FORGE_COMPOSITION_SOURCE": source,
             "FORGE_COMPOSITION_EXPLORATORY": str(
                 int(selection.mode != "qualification")
@@ -164,6 +189,10 @@ def run_step(
             "python": sys.version.split()[0],
             "dependencies": _dependencies(output),
             "model_collections": asdict(models),
+            "native_scope": native_scope,
+            "extended_status": (
+                "pending" if native_scope == "primary" else "not_applicable"
+            ),
             "duration_seconds": time.monotonic() - started,
             "slowest_tests": _slowest_tests(output),
             "native_batch": _native_batch_summary(output),
@@ -349,6 +378,7 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
+                        "-v",
                         "-p",
                         "forge_dev_tools.model_collections",
                         str(step / "tests/backend"),

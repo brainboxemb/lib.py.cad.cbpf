@@ -11,6 +11,8 @@ from typing import Any
 import pytest
 import yaml
 
+from forge_dev_tools.qualification_scope import load_scope, scoped_modules
+
 
 @dataclass(frozen=True)
 class ModelPlan:
@@ -116,6 +118,17 @@ def pytest_collection_modifyitems(
     all_ids = [item.nodeid for item in items]
     selected = list(items)
     omitted: list[pytest.Item] = []
+    scope = os.environ.get("FORGE_NATIVE_SCOPE", "legacy")
+    inventory = load_scope(step)
+    if scope != "legacy" and inventory is None:
+        raise pytest.UsageError("Native scope requires qualification.yml")
+    if inventory is not None and scope != "legacy":
+        actual = {item.path.name for item in items}
+        declared: set[str] = set().union(*inventory.values())
+        if actual != declared:
+            raise pytest.UsageError(
+                f"Incomplete native collection: {actual ^ declared}"
+            )
     if plan["requested"]:
         groups, _ = load_config(step)
         if plan["effective"]:
@@ -133,12 +146,28 @@ def pytest_collection_modifyitems(
         stages = _ordered_stages(selected, groups, plan)
     else:
         stages = {"full": selected}
+    if inventory is not None and scope != "legacy":
+        scope_modules = scoped_modules(inventory, scope)
+        stages = {
+            name: [item for item in stage if item.path.name in scope_modules]
+            for name, stage in stages.items()
+        }
     selected = [item for stage in stages.values() for item in stage]
+    if not selected:
+        raise pytest.UsageError("Empty native qualification selection")
+    chosen = set(selected)
+    omitted = [item for item in items if item not in chosen]
     items[:] = selected
     if omitted:
         config.hook.pytest_deselected(items=omitted)
     payload = {
         **plan,
+        "native_scope": scope,
+        "retired": [
+            item.nodeid
+            for item in omitted
+            if inventory is not None and item.path.name in inventory["retired"]
+        ],
         "collected": all_ids,
         "selected": [item.nodeid for item in selected],
         "omitted": [item.nodeid for item in omitted],
