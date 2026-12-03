@@ -1,6 +1,6 @@
 # Deferred — open paths and additional exact arcs (proposal)
 
-Status: deferred, no standalone step reservation, per maintainer priority clarification 2026-12-03. Parent #198. General open chains and sweep/tangent arcs are not prerequisites for sketch transformations. Only the closed center/end arc subset may be considered in S75 if necessary for actual HUB75 geometry; public syntax/scope still requires review.
+Status: deferred, no standalone step reservation, per maintainer priority clarification 2026-12-03. Parent #198. General open chains and sweep/tangent arcs are not prerequisites for sketch transformations. Only the closed center/end arc subset may be considered in S76 if necessary for actual HUB75 geometry; public syntax/scope still requires review.
 
 ## Current and production contracts
 
@@ -56,7 +56,7 @@ not a guessed path. New public API and IR changes require approval.
 
 ## Actual HUB75 dependency
 
-Catalog `models/components/hub75_frame_coupler/scpf/center_family.py` blob 6daa068b0182cbe94a2c6b49b50fd154a3d1aff9 authors four repeated closed guides, each six center/end arcs and four lines. Production #678 explicitly requests two native mirrors from one guide. Verify whether the existing closed Path2D can express these exact symbolic arcs; if not, qualify only the needed center/end arc subset within S75, separately from any open-chain work. Proposed `ArcCenterTo(end=(x,y), center=(cx,cy), clockwise=False, name=None)` follows the existing ArcTo vocabulary and production `arc_center_to` contract. Validate equal initial endpoint radii, retain symbolic center and endpoint expressions; never approximate the arcs. Open-chain syntax proposed `Path2D([...], closed=False)`, default unchanged. Tangent/sweep spelling remains separate review if not needed for this consumer. No new public signature approved by this note.
+Catalog `models/components/hub75_frame_coupler/scpf/center_family.py` blob 6daa068b0182cbe94a2c6b49b50fd154a3d1aff9 authors four repeated closed guides, each six center/end arcs and four lines. Production #678 explicitly requests two native mirrors from one guide. Verify whether the existing closed Path2D can express these exact symbolic arcs; if not, qualify only the needed center/end arc subset within S76, separately from any open-chain work. Proposed `ArcCenterTo(end=(x,y), center=(cx,cy), clockwise=False, name=None)` follows the existing ArcTo vocabulary and production `arc_center_to` contract. Validate equal initial endpoint radii, retain symbolic center and endpoint expressions; never approximate the arcs. Open-chain syntax proposed `Path2D([...], closed=False)`, default unchanged. Tangent/sweep spelling remains separate review if not needed for this consumer. No new public signature approved by this note.
 
 
-Roadmap clarification 2026-12-03: no reserved step. S73 is #307, S74 is #310, S75 is transformations (#303). Filename retained to preserve links.
+Roadmap clarification 2026-12-03: no reserved step. S73 is #307, S74 is #310, S75 is #317, S76 is transformations (#303). Filename retained to preserve links.
