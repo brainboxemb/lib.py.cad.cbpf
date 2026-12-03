@@ -1,0 +1,81 @@
+# Change 0103 — Fast, reliable sequential qualification
+
+Maintainer approved on 2026-12-03: deliver S79 and S80 independently first;
+then repair CI before continuing with S81. One active modeling step at a time.
+Consumer catalog validation, extended models and Pages must not become
+prerequisites of the next Forge implementation.
+
+## Baseline and cause
+
+S79 full PR 47209822821: runner about 213 s, native 145.7 s (two workers).
+S79 permanent 47213496861: runner 201.19 s. S80 draft 47209944070:
+runner about 441 s, 392 native tests serial, 280.7 s native.
+S78 historical API contract test alone took 80.252 s. Every ordinary
+architecture check repeats every frozen snapshot's API contract.
+Source-only documentation errors are discovered after native tests.
+Draft collection selection escalates to complete serial regression when
+multiple snapshots are stacked or shared IR/backend code changes.
+A stale branch-local focused override can also block a complete ready PR.
+
+## Bounded changes (shared tooling, no snapshot changes)
+
+- Run source-only documentation generation first, before native preparation.
+  A docs-only focused request must be usable without CAD/runtime evidence.
+  It is exploratory, not full evidence qualification. Support a separate
+  source-only snapshot contract test for future steps. Keep final docs
+  regeneration and every existing evidence assertion in complete gates.
+- Validate the selected snapshot's API contract in ordinary single-step
+  qualification. Shared tooling changes or unknown Git provenance require
+  historical contract checks; all-step regression retains all snapshots.
+- Explicit draft targeted feedback: existing requested collections plus core,
+  primary smoke and known dependent collections, with broad/unproven risk
+  reported as requiring full primary qualification. Preserve conservative
+  manual focused behavior. Never publish or accept draft evidence.
+  Ready PR and permanent gates ignore exploratory overrides and use the exact
+  declared complete primary inventory with existing parallel workers.
+- Report actual selected scope, escalation, docs scope and measured timings.
+  Retain all native tests, geometry tolerances, complete acceptance evidence,
+  source identity and independent extended/publication checks.
+- No production/consumer changes; do not merge S81 or start S82 here.
+
+## Acceptance
+
+Test source-only failure before runtime, docs-only success without native
+evidence, final docs evidence validation, conservative versus targeted
+selection, stale draft override isolation, contract scope and complete native
+inventory. Measure source-only docs and complete S80 primary wall times.
+Performance targets are observations to verify, not gates to weaken.
+No automatic merge service or branch-protection change.
+
+## Measured tuning on accepted S80
+
+Permanent S80 run 47214830642 published 392 passing native tests, 214.11 s
+runner and 147.52 s native backend. Its old S74 weights estimated nearly equal
+workers (95.434/95.420 s), but the observed workers took 121.92/145.56 s.
+Refresh active weights from the published S80 JUnit (23c95c200cc9aa2cbc7f2e0aa8de4a7b65fe9e34),
+73 observed modules, keeping historical-only weights. Evaluate three native
+workers with the same exact inventory and combined evidence checks; retain
+the existing 1–4 worker override and do not claim a speedup until measured.
+Also run clean-install API examples in three independent subprocess workers,
+retaining separate temporary directories, exact IR comparisons and deterministic
+artifact/console order. No CAD test or example is removed. Source-only docs
+proof 47215387825: 1.3 s runner, no runtime preparation.
+
+Draft live proof 47215783323 passed all selected checks. Explicit Loft feedback
+selected core/loft/primary-smoke despite unproven isolation; 78 native tests
+passed, 319 deselected (including retired/extended inventory). Native duration
+75.0 s versus 280.7 s in the previous serial draft S80 run. Shared-tooling
+history checks deliberately retained (85.7 s) on this CI branch. Total draft
+232.3 s; ordinary isolated feature development will not repeat the corpus.
+The final complete primary gate remains mandatory.
+
+Complete ready run 47216759765 passed all 392 native tests with three workers,
+full historical tooling regression, API examples and final evidence docs.
+Runner 200.7 s; native 137.0 s; API examples 11.8 s (prior S80 draft 25.4 s).
+Worker times 127–135 s; actual gains are modest for full native execution and
+not controlled A/B. The shared-tooling history regression is intentionally
+retained in this repair. Final review also found the permanent checkout's
+shallow history and local last-commit comparison could defeat trustworthy
+scope selection. Fetch two commits on permanent runs, use the actual PR
+merge parent or push event before/after SHA, and fail closed to historical
+checks when provenance is unavailable. Requalify the final exact head.

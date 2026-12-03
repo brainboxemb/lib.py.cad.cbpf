@@ -7,7 +7,7 @@ from threading import Event, Thread
 import pytest
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.runner import _checks, run
+from forge_dev_tools.runner import _checks, _contract_scope, run
 from forge_dev_tools.selection import RunSelection
 
 
@@ -190,3 +190,113 @@ def test_check_output_is_visible_before_process_exits(tmp_path, monkeypatch):
     assert "[backend] native diagnostic\n" in messages
     assert any(line.startswith("Finished backend: failed (") for line in messages)
     assert "native diagnostic\n" in (tmp_path / "backend.log").read_text()
+
+
+def test_docs_only_is_source_only_and_never_initializes_runtime(tmp_path):
+    step = tmp_path / "step0080"
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["docs"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "fail-fast",
+        tmp_path / "runtime",
+        complete_docs=False,
+    )
+    assert [check.name for check in checks] == ["api_preflight"]
+
+
+def test_docs_preflight_blocks_native_and_preserves_full_evidence_gate(
+    tmp_path, monkeypatch
+):
+    step = tmp_path / "step0080"
+    contract = step / "tests/integration/test_docs_contract.py"
+    contract.parent.mkdir(parents=True)
+    contract.touch()
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["static", "unit", "integration", "docs", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    names = [check.name for check in checks]
+    assert names.index("api_preflight") < names.index("dev_env")
+    assert names.index("api_contract") < names.index("runtime_health")
+    assert names.index("api_generate") > names.index("backend")
+    assert names.index("api_validate") > names.index("api_generate")
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        return CheckResult("failed" if check.name == "api_preflight" else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(checks)
+    assert result["runtime_health"].status == "blocked"
+    assert result["backend"].status == "blocked"
+    assert result["api_validate"].status == "blocked"
+    assert result["unit"].status == "passed"
+
+
+def test_contract_scope_is_active_for_new_snapshot_and_full_for_tooling(
+    tmp_path, monkeypatch
+):
+    selected = RunSelection(
+        {"step0080": ["static"]}, "fail-fast", "explicit", "qualification"
+    )
+
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    base = "a" * 40
+
+    def changed(paths):
+        def git(args, **kwargs):
+            if args[1] == "rev-list":
+                return f"head {base} branch"
+            assert args == ["git", "diff", "--name-only", base, "HEAD"]
+            return paths
+
+        monkeypatch.setattr("forge_dev_tools.runner.subprocess.check_output", git)
+
+    changed("step0080/src/forge/example.py\nbuild.yml\nci.yml\n")
+    assert _contract_scope(tmp_path, selected) == "active"
+    changed("tools/src/forge_dev_tools/runner.py\n")
+    assert _contract_scope(tmp_path, selected) == "all"
+    changed("step0079/src/forge/example.py\n")
+    assert _contract_scope(tmp_path, selected) == "all"
+    regression = RunSelection(
+        {"step0079": ["static"], "step0080": ["static"]},
+        "continue-on-error",
+        "explicit",
+        "all-steps",
+    )
+    assert _contract_scope(tmp_path, regression) == "active"
+
+
+def test_contract_scope_requires_proven_comparison_base(tmp_path, monkeypatch):
+    selected = RunSelection(
+        {"step0080": ["static"]}, "fail-fast", "explicit", "qualification"
+    )
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    assert _contract_scope(tmp_path, selected) == "all"
+    base, head = "a" * 40, "b" * 40
+    event = tmp_path / "event.json"
+    event.write_text(json.dumps({"before": base, "after": head}))
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    monkeypatch.setenv("GITHUB_REF_NAME", "dev")
+    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
+
+    def git(args, **kwargs):
+        if args[1] == "rev-parse":
+            return head
+        assert args == ["git", "diff", "--name-only", base, "HEAD"]
+        return "step0080/src/forge/example.py\n"
+
+    monkeypatch.setattr("forge_dev_tools.runner.subprocess.check_output", git)
+    assert _contract_scope(tmp_path, selected) == "active"
+    event.write_text(json.dumps({"before": base, "after": "wrong"}))
+    assert _contract_scope(tmp_path, selected) == "all"

@@ -180,3 +180,41 @@ def test_model_collections_are_focused_only(tmp_path):
     assert (
         select(tmp_path, "issue/201", False, active_step=True).model_collections == ()
     )
+
+
+def test_full_qualification_ignores_stale_exploratory_override(tmp_path):
+    owner = tmp_path / "step0001"
+    owner.mkdir()
+    (owner / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text("schema: 1\nsteps: {step0001: [docs, backend]}\n")
+    (tmp_path / "build.yml").write_text(
+        "schema: 1\nbranch: stale\nsteps: [step0001]\nlayers: [docs]\n"
+        "risk_reason: stale draft override\n"
+    )
+    result = select(tmp_path, "issue/1", False, active_step=True)
+    assert result.mode == "qualification"
+    assert result.steps == {"step0001": ["docs", "backend"]}
+    assert not result.model_collections and not result.targeted_feedback
+    explicit = select(
+        tmp_path, "issue/1", True, selected_steps=["step0001"], selected_layers=["docs"]
+    )
+    assert explicit.steps == {"step0001": ["docs"]}
+    with pytest.raises(ValueError, match="branch mismatch"):
+        select(tmp_path, "issue/1", True)
+
+
+def test_targeted_feedback_only_on_exploratory_selection(tmp_path):
+    owner = tmp_path / "step0001"
+    owner.mkdir()
+    (owner / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text("schema: 1\nsteps: {step0001: [backend]}\n")
+    (tmp_path / "build.yml").write_text(
+        "schema: 1\nbranch: issue/1\nsteps: [step0001]\nlayers: [backend]\n"
+        "model_collections: [edges]\nrisk_reason: Edge feedback\n"
+    )
+    result = select(tmp_path, "issue/1", True, targeted_feedback=True)
+    assert result.mode == "focused" and result.targeted_feedback
+    assert result.model_collections == ("edges",)
+    assert not select(tmp_path, "issue/1", True).targeted_feedback
+    with pytest.raises(ValueError, match="exploratory"):
+        select(tmp_path, "issue/1", False, active_step=True, targeted_feedback=True)

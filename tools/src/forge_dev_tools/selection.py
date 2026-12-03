@@ -21,6 +21,7 @@ class RunSelection:
     scope: str = "all-steps"
     model_collections: tuple[str, ...] = ()
     risk_reason: str = ""
+    targeted_feedback: bool = False
 
 
 def select(
@@ -33,9 +34,12 @@ def select(
     strategy: str | None = None,
     selected_steps: list[str] | None = None,
     selected_layers: list[str] | None = None,
+    targeted_feedback: bool = False,
 ) -> RunSelection:
     """Resolve all selection and strategy inputs before running checks."""
     explicit = selected_steps is not None or selected_layers is not None
+    if targeted_feedback and not focus:
+        raise ValueError("Targeted feedback requires exploratory focused mode")
     if active_step and (focus or explicit or all_steps):
         raise ValueError("Active-step qualification cannot be combined with selection")
     if all_steps and (focus or explicit):
@@ -72,7 +76,7 @@ def select(
     if all_steps:
         selected_strategy = "continue-on-error"
         source = "all-steps default"
-    elif branch not in {"main", "dev"} and override.exists():
+    elif focus and not explicit and branch not in {"main", "dev"} and override.exists():
         data = yaml.safe_load(override.read_text(encoding="utf-8"))
         required = {"schema", "branch", "steps", "layers"}
         optional = {"run_strategy", "model_collections", "risk_reason"}
@@ -83,7 +87,7 @@ def select(
         _validate(data["steps"], tuple(steps))
         for step in data["steps"]:
             _validate(data["layers"], tuple(steps[step]))
-        if "run_strategy" in data and focus and not explicit:
+        if "run_strategy" in data:
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
             source = "build.yml"
@@ -105,11 +109,9 @@ def select(
                 or "backend" not in data["layers"]
             ):
                 raise ValueError("Invalid model collections or missing risk reason")
-            if focus and not explicit:
-                models = tuple(requested)
-                risk_reason = reason.strip()
-        if focus and not explicit:
-            steps = {step: data["layers"] for step in data["steps"]}
+            models = tuple(requested)
+            risk_reason = reason.strip()
+        steps = {step: data["layers"] for step in data["steps"]}
     elif focus and not explicit:
         raise ValueError(
             "Focused selection requires a branch-local build.yml or explicit selection"
@@ -148,7 +150,14 @@ def select(
         else "all-steps"
     )
     return RunSelection(
-        steps, selected_strategy, source, mode, scope, models, risk_reason
+        steps,
+        selected_strategy,
+        source,
+        mode,
+        scope,
+        models,
+        risk_reason,
+        targeted_feedback and bool(models),
     )
 
 
