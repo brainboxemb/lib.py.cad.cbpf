@@ -360,12 +360,16 @@ class ShapeTranslator:
             source = self._realize(geometry.source, parent, commands, copies)
             feature_index = None
             if geometry.source_step is not None:
-                feature_index = copies.applied_results.get(id(geometry.feature_source()))
+                feature_index = copies.applied_results.get(
+                    id(geometry.feature_source())
+                )
                 ancestor: int | None = source
                 while ancestor is not None and ancestor != feature_index:
                     ancestor = commands[ancestor].target
                 if feature_index is None or ancestor is None:
-                    raise _copy_error("Missing exact applied operation in native history.")
+                    raise _copy_error(
+                        "Missing exact applied operation in native history."
+                    )
             elif geometry.feature is not None:
                 feature_index = copies.named_features.get(geometry.feature)
                 if feature_index is None:

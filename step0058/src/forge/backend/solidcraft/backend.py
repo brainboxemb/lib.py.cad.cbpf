@@ -947,7 +947,11 @@ class SolidCraftBackend(Backend):
                 or (curves | construction).intersection(ids)
             ):
                 raise self._invalid("Invalid or reused sketch curve identities.")
-            if command.construction_keys:
+            created_entities = result.get("created")
+            if command.construction_keys or (
+                command.observes_created_curves
+                and isinstance(created_entities, dict)
+            ):
                 auxiliaries = [result.get(key) for key in command.construction_keys]
                 if (
                     not all(isinstance(item, str) and item for item in auxiliaries)
@@ -955,7 +959,6 @@ class SolidCraftBackend(Backend):
                     or (curves | construction | set(ids)).intersection(auxiliaries)
                 ):
                     raise self._invalid("Invalid auxiliary sketch curve identities.")
-                created_entities = result.get("created")
                 added_curves = (
                     created_entities.get("curves")
                     if isinstance(created_entities, dict)
@@ -969,11 +972,11 @@ class SolidCraftBackend(Backend):
                     or (curves | construction).intersection(added_curves)
                 ):
                     raise self._invalid("Invalid native sketch creation evidence.")
-                # The polygon also returns an auxiliary tangent line via
-                # created.curves. Every added ID outside its boundary must
-                # be independently confirmed as construction by inspect.
-                construction.update(set(added_curves) - set(ids))
-                verify_curves = True
+                # Native creators can add auxiliary curves. Accept only actual
+                # returned identities and independently inspect construction.
+                added_construction = set(added_curves) - set(ids)
+                construction.update(added_construction)
+                verify_curves = verify_curves or bool(added_construction)
             curves.update(ids)
             fixed = command.fixed_points(ids)
             if fixed:
@@ -1095,7 +1098,12 @@ class SolidCraftBackend(Backend):
                     or inspected["id"] != identity
                     or len(inspected["curves"]) != len(curves | construction)
                 ):
-                    raise ValueError("Native sketch frame or authored curves differ.")
+                    raise ValueError(
+                        "Native sketch frame or authored curves differ: "
+                        f"origin={origin}, x={x}, y={y}, face={face}, "
+                        f"expected_curves={sorted(curves | construction)}, "
+                        f"observed_curves={inspected['curves']}."
+                    )
             except (KeyError, TypeError, ValueError) as error:
                 raise self._invalid(str(error)) from error
         selected: tuple[tuple[str, ...], ...] = ()

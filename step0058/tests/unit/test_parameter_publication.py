@@ -50,8 +50,18 @@ def test_authoring_guide_examples_are_executable():
         {"size_mm"},
         {"width_mm", "thickness_mm"},
         {"width_mm", "thickness_mm"},
+        {
+            "length_mm",
+            "width_mm",
+            "thickness_mm",
+            "hole_diameter_mm",
+            "hole_spacing_x_mm",
+            "hole_spacing_y_mm",
+        },
+        set(),
     ]
     assert len(examples) == len(expected)
     for source, names in zip(examples, expected, strict=True):
         model = Forge().load_model(source)
         assert {p.name for p in model.parameters} == names
+        assert len(model.objects) == 1

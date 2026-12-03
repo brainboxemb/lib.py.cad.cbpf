@@ -57,7 +57,9 @@ def test_direct_vent_pattern_native():
             forge.execute(model)
             commands = [c.to_dict() for c in backend.last_commands]
             assert sum(c["command"] == "sketch.create" for c in commands) == 1
-            assert sum(c["command"] == "sketch.rectangle" for c in commands) == 1
+            assert (
+                sum(c["command"] == "sketch.rectangle.center" for c in commands) == 1
+            )
             assert sum(c["command"] == "solid.fillet" for c in commands) == 1
             (cut,) = [c for c in commands if c["command"] == "solid.extrude"]
             assert cut["params"]["operation"] == "cut"
@@ -115,14 +117,10 @@ def _verify(forge, backend, height, columns, rows, pitch):
         if abs(normal[1]) == pytest.approx(1) and 1 < y < 79:
             ys.append(round(y, 6))
     expected_x = {
-        21 + index * pitch + offset
-        for index in range(columns)
-        for offset in (-3, 3)
+        21 + index * pitch + offset for index in range(columns) for offset in (-3, 3)
     }
     expected_y = {
-        19 + index * 22 + offset
-        for index in range(rows)
-        for offset in (-7, 7)
+        19 + index * 22 + offset for index in range(rows) for offset in (-7, 7)
     }
     assert set(xs) == expected_x and len(xs) == 2 * columns * rows
     assert set(ys) == expected_y and len(ys) == 2 * columns * rows

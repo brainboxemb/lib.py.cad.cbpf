@@ -54,6 +54,11 @@ class SketchEntityCommand(Command):
         """Native response fields identifying auxiliary construction curves."""
         return ()
 
+    @property
+    def observes_created_curves(self) -> bool:
+        """Whether the native command can return additional auxiliary curves."""
+        return False
+
     def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
         """Return extra native constraints needed to preserve authored intent."""
         return ()
@@ -74,6 +79,11 @@ class SketchRectangleCommand(SketchEntityCommand):
     curve_count = 4
     center: tuple[float | str, float | str]
     corner: tuple[float | str, float | str]
+
+    @property
+    def observes_created_curves(self) -> bool:
+        """Observe any native rectangle auxiliary curves from the response."""
+        return True
 
     def to_dict(self) -> dict[str, object]:
         """Return native rectangle coordinates."""
