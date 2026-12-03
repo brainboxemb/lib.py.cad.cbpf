@@ -1,0 +1,3 @@
+# Step0075 design log
+
+Production parity pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, change 0096. Preserve three signatures and initial geometric validation, exact wall and bounds. OvalTube uses signed or symmetric extent and symbolic XY center offsets to retain authored origin, not a post-build move. Existing DEV ellipse rejects equal axes; use Tube instead until equal independent dimensions can be retained natively. Initial preparation based on S72 candidate 0feb94e5a766dfd2a39f6c216e3614bdb217f60b; no out-of-order merge. Rebase onto accepted S74 and rerun full and permanent gates. No native qualification claimed for these new factory functions yet.

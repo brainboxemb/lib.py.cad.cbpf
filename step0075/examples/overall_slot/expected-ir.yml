@@ -1,0 +1,82 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 80,
+            "width": 80,
+            "height": 5
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Slots",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 80,
+                    "width": 80,
+                    "height": 5
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "straight_slot2d",
+                  "construction": "overall",
+                  "p0": [
+                    -15,
+                    0
+                  ],
+                  "p1": [
+                    15,
+                    0
+                  ],
+                  "width": 8,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "distance": null,
+            "direction": null,
+            "through_all": true
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

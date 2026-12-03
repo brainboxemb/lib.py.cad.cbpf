@@ -1,0 +1,327 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 27,
+            "width": {
+              "type": "parameter",
+              "name": "length_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 250
+              }
+            },
+            "height": 1.25
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "anchor": "front_bottom"
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Rail openings",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 27,
+                    "width": {
+                      "type": "parameter",
+                      "name": "length_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 250
+                      }
+                    },
+                    "height": 1.25
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "anchor": "front_bottom"
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "circle2d",
+                  "diameter": 12.5,
+                  "position": [
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "type": "straight_slot2d",
+                  "construction": "overall",
+                  "p0": [
+                    0,
+                    32.5
+                  ],
+                  "p1": [
+                    0,
+                    42.5
+                  ],
+                  "width": 6.4,
+                  "position": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "type": "straight_slot2d",
+                  "construction": "overall",
+                  "p0": [
+                    -7.5,
+                    87.5
+                  ],
+                  "p1": [
+                    7.5,
+                    87.5
+                  ],
+                  "width": 8.4,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "patterns": [
+                {
+                  "type": "rectangular_pattern",
+                  "source": {
+                    "kind": "entity",
+                    "index": 0
+                  },
+                  "count": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "function",
+                      "name": "floor",
+                      "arguments": [
+                        {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "parameter",
+                              "name": "length_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 250
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 18.75
+                            }
+                          },
+                          "right": {
+                            "type": "dimensioned_literal",
+                            "value": 50,
+                            "unit": "mm"
+                          }
+                        }
+                      ]
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 1
+                    }
+                  },
+                  "spacing": {
+                    "type": "dimensioned_literal",
+                    "value": 50,
+                    "unit": "mm"
+                  },
+                  "count2": 1,
+                  "spacing2": null,
+                  "direction": [
+                    0,
+                    1
+                  ],
+                  "direction2": null,
+                  "alignment": "start",
+                  "alignment2": "start",
+                  "reversed": false,
+                  "reversed2": false
+                },
+                {
+                  "type": "rectangular_pattern",
+                  "source": {
+                    "kind": "entity",
+                    "index": 1
+                  },
+                  "count": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "function",
+                      "name": "floor",
+                      "arguments": [
+                        {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "parameter",
+                              "name": "length_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 250
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 42.5
+                            }
+                          },
+                          "right": {
+                            "type": "dimensioned_literal",
+                            "value": 100,
+                            "unit": "mm"
+                          }
+                        }
+                      ]
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 1
+                    }
+                  },
+                  "spacing": {
+                    "type": "dimensioned_literal",
+                    "value": 100,
+                    "unit": "mm"
+                  },
+                  "count2": 1,
+                  "spacing2": null,
+                  "direction": [
+                    0,
+                    1
+                  ],
+                  "direction2": null,
+                  "alignment": "start",
+                  "alignment2": "start",
+                  "reversed": false,
+                  "reversed2": false
+                },
+                {
+                  "type": "rectangular_pattern",
+                  "source": {
+                    "kind": "entity",
+                    "index": 2
+                  },
+                  "count": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "function",
+                      "name": "floor",
+                      "arguments": [
+                        {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "parameter",
+                              "name": "length_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 250
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 91.7
+                            }
+                          },
+                          "right": {
+                            "type": "dimensioned_literal",
+                            "value": 100,
+                            "unit": "mm"
+                          }
+                        }
+                      ]
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 1
+                    }
+                  },
+                  "spacing": {
+                    "type": "dimensioned_literal",
+                    "value": 100,
+                    "unit": "mm"
+                  },
+                  "count2": 1,
+                  "spacing2": null,
+                  "direction": [
+                    0,
+                    1
+                  ],
+                  "direction2": null,
+                  "alignment": "start",
+                  "alignment2": "start",
+                  "reversed": false,
+                  "reversed2": false
+                }
+              ]
+            },
+            "distance": null,
+            "direction": null,
+            "through_all": true
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 250
+      }
+    }
+  ]
+}
