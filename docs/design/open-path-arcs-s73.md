@@ -54,3 +54,7 @@ material extrusions or Booleans before mutation. Preserve named
 segments through the qualified native operations; no synthetic
 closure. Later pipe/sweep should consume ordered observed curves,
 not a guessed path. New public API and IR changes require approval.
+
+## Actual HUB75 dependency
+
+Catalog `models/components/hub75_frame_coupler/scpf/center_family.py` blob 6daa068b0182cbe94a2c6b49b50fd154a3d1aff9 authors four repeated closed guides, each six center/end arcs and four lines. Production #678 explicitly requests two native mirrors from one guide. Prioritize exact center/end arc support before the open-chain/Pipe dependency. Proposed `ArcCenterTo(end=(x,y), center=(cx,cy), clockwise=False, name=None)` follows the existing ArcTo vocabulary and production `arc_center_to` contract. Validate equal initial endpoint radii, retain symbolic center and endpoint expressions; never approximate the arcs. Open-chain syntax proposed `Path2D([...], closed=False)`, default unchanged. Tangent/sweep spelling remains separate review if not needed for this consumer. No new public signature approved by this note.
