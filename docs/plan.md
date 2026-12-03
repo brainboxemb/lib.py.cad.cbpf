@@ -58,17 +58,18 @@ completed qualification history.
 | S63 | Standard Python Enum component inputs | #257, PR #259; accepted dev cd047683336d2860706256b99c048f342fed2e74; full run 47089935119 passed 1369 tests (313 native), 26 composition cases; no native enum parameter |
 | S64 | Fillet/Chamfer architecture review and native edge resolution | #262/#253/#261; [change 0087](changes/0087-edge-parity-priority.md); approved priority and bounded adjacency correction |
 | S65 | Semantic edge-selection composition and named segment endpoints | #260/#265; change 0087 + [0088](changes/0088-segment-endpoint-edges.md); `Edges + Edges`, `at_start`/`at_end`, one native operation and deduplicated current-body resolution |
-| S66 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
-| S67 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
-| S68 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S69 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S70 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S71 | Native Pipe | Native path/profile contract and feasibility review |
-| S72 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S73 | Loft | Native sections, exact tapered seam guide |
-| S74 | Sweep | Native profile/path and orientation |
-| S75 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S76 | Component parameters | Publication and scoped child-local naming |
+| S66 | Intuitive right-handed standard sketch planes | #268; [change 0089](changes/0089-standard-sketch-plane-frames.md); approved priority and migration of XZ sources |
+| S67 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
+| S68 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
+| S69 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S70 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S71 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S72 | Native Pipe | Native path/profile contract and feasibility review |
+| S73 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S74 | Loft | Native sections, exact tapered seam guide |
+| S75 | Sweep | Native profile/path and orientation |
+| S76 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S77 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -116,7 +117,7 @@ or new modeling API without concrete design/qualification. Production and consum
 
 ### Basic modeling priority and risk-based build scope
 
-Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
+Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
 
 Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
@@ -212,7 +213,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S75 for the full
+pattern/mirror contracts are identified early; reserve S76 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
@@ -305,4 +306,4 @@ S1–S63 are accepted on dev. S62 accepted at 0b957540b305c4ccd0b278bf9af8e20b43
 
 ## Next consumer correction (approved priority)
 
-#249 requires composite cardinal datums to resolve in the backend, not frontend. Approved S62 before Text2D, 2026-12-03. [Composite reference design](changes/0085-composite-top-reference.md). Superseded ordering: S63 Enum, then S64/S65 edge corrections per change 0087, before Text2D.
+#249 requires composite cardinal datums to resolve in the backend, not frontend. Approved S62 before Text2D, 2026-12-03. [Composite reference design](changes/0085-composite-top-reference.md). Superseded ordering: S63 Enum, then S64/S65 edge corrections per change 0087, before S66 orientation correction and Text2D.
