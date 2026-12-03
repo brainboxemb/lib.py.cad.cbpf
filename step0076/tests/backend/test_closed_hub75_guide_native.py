@@ -101,6 +101,7 @@ def _verify(backend, sketch, edges, scale):
     for sx in (-1, 1):
         for sy in (-1, 1):
             for edge in edges:
+
                 def transform(p):
                     return (sx * scale * p[0], sy * scale * p[1])
 
@@ -123,9 +124,9 @@ def _verify(backend, sketch, edges, scale):
 
 def _same_endpoints(curve, a, b):
     start, end = curve["start_at"], curve["end_at"]
-    return (
-        math.dist(start, a) < 1e-5 and math.dist(end, b) < 1e-5
-    ) or (math.dist(start, b) < 1e-5 and math.dist(end, a) < 1e-5)
+    return (math.dist(start, a) < 1e-5 and math.dist(end, b) < 1e-5) or (
+        math.dist(start, b) < 1e-5 and math.dist(end, a) < 1e-5
+    )
 
 
 def _area(edges):
@@ -138,10 +139,7 @@ def _area(edges):
             total += cross / 2
             continue
         cx, cy = edge["center"]
-        angles = [
-            math.atan2(p[1] - cy, p[0] - cx)
-            for p in (a, edge["through"], b)
-        ]
+        angles = [math.atan2(p[1] - cy, p[0] - cx) for p in (a, edge["through"], b)]
         start, middle, end = angles
         sweep = (end - start) % math.tau
         if (middle - start) % math.tau > sweep:
