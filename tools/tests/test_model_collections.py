@@ -56,6 +56,7 @@ def test_plugin_records_selected_and_omitted(tmp_path, owners):
     env = {
         **os.environ,
         "FORGE_STEP": str(after),
+        "FORGE_NATIVE_SCOPE": "legacy",
         "FORGE_EVIDENCE": str(evidence),
         "FORGE_MODEL_PLAN": json.dumps(
             {
@@ -107,6 +108,7 @@ def test_escalated_order_and_fail_fast(tmp_path, owners, fails):
     env = {
         **os.environ,
         "FORGE_STEP": str(after),
+        "FORGE_NATIVE_SCOPE": "legacy",
         "FORGE_EVIDENCE": str(evidence),
         "FORGE_MODEL_PLAN": json.dumps(
             {
