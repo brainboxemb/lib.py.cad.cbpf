@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="3429">
+	<meta itemprop="wordCount" content="3477">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -5766,7 +5766,7 @@ completed qualification history.</p>
 			<tr>
 					<td>S68</td>
 					<td>Named operations and backend topology provenance</td>
-					<td>#273; <a href="changes/0091-named-operation-provenance.md">change 0091</a>; accepted dev d8894e2f514d1818a657456257b3c977abbef115; full 47108610126 passed 1436 tests, 341 native, 26 composition; full public CornerBracket production parity; permanent pending</td>
+					<td>#273; <a href="changes/0091-named-operation-provenance.md">change 0091</a>; accepted dev d8894e2f514d1818a657456257b3c977abbef115; full 47108610126 passed 1436 tests, 341 native, 26 composition; full public CornerBracket production parity; permanent 47109618903 passed</td>
 			</tr>
 			<tr>
 					<td>S69</td>
@@ -5775,56 +5775,61 @@ completed qualification history.</p>
 			</tr>
 			<tr>
 					<td>S70</td>
+					<td>Face-relative holes on independent signed sketch extrusions</td>
+					<td>#287; <a href="changes/0093-extrusion-face-relative-holes.md">change 0093</a>; approved priority after S69; existing API, native exact face/frame and inward hole proof before Text2D/Shell</td>
+			</tr>
+			<tr>
+					<td>S71</td>
 					<td>Text2D</td>
 					<td>#255/#198; <a href="design/text2d-s59.md">proposed design</a>; native text, engraving and raised labels; draft probe #240 passed 47054890237; review</td>
 			</tr>
 			<tr>
-					<td>S71</td>
+					<td>S72</td>
 					<td>Shell</td>
 					<td>#256; <a href="design/shell-s60.md">proposed design</a>; native wall thickness and open faces; draft probe #240 passed 47054890237; review</td>
 			</tr>
 			<tr>
-					<td>S72</td>
+					<td>S73</td>
 					<td>Open paths and additional arcs</td>
 					<td>#198; open Path2D, center/end or sweep and tangent arcs; review</td>
 			</tr>
 			<tr>
-					<td>S73</td>
+					<td>S74</td>
 					<td>Sketch modifiers</td>
 					<td>#198; native offset, fillet, chamfer; review named geometry and topology</td>
 			</tr>
 			<tr>
-					<td>S74</td>
+					<td>S75</td>
 					<td>Tube family</td>
 					<td>#198; Tube, RectTube, OvalTube built on qualified Shell</td>
 			</tr>
 			<tr>
-					<td>S75</td>
+					<td>S76</td>
 					<td>Native Pipe</td>
 					<td>Native path/profile contract and feasibility review</td>
 			</tr>
 			<tr>
-					<td>S76</td>
+					<td>S77</td>
 					<td>Revolve</td>
 					<td>Native profile/axis; named join/cut pattern dependency</td>
 			</tr>
 			<tr>
-					<td>S77</td>
+					<td>S78</td>
 					<td>Loft</td>
 					<td>Native sections, exact tapered seam guide</td>
 			</tr>
 			<tr>
-					<td>S78</td>
+					<td>S79</td>
 					<td>Sweep</td>
 					<td>Native profile/path and orientation</td>
 			</tr>
 			<tr>
-					<td>S79</td>
+					<td>S80</td>
 					<td>HUB75 Center Coupler</td>
 					<td>#180; permanent independent geometry comparison and measured simplification</td>
 			</tr>
 			<tr>
-					<td>S80</td>
+					<td>S81</td>
 					<td>Component parameters</td>
 					<td>Publication and scoped child-local naming</td>
 			</tr>
@@ -5868,7 +5873,7 @@ see <a href="design/shared-backend-adapters-connectors.md">design</a>. S53 first
 bounded shared-backend extraction. S55 has qualified bounded public attachment; S57–S58 remain scope reservations; S56 consumer repair approved 2026-12-02; no broad adapter rewrite
 or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.</p>
 <h3 data-hextra-search-id="basic-modeling-priority-and-risk-based-build-scope">Basic modeling priority and risk-based build scope<span class="hx:absolute hx:-mt-20" id="basic-modeling-priority-and-risk-based-build-scope"></span>
-    <a href="#basic-modeling-priority-and-risk-based-build-scope" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance and S69 material/appearance precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.</p>
+    <a href="#basic-modeling-priority-and-risk-based-build-scope" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance and S69 material/appearance and S70 face-relative holes (#287) precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.</p>
 <p>Maintainer approved the priority expansion on 2026-12-02. See <a href="changes/0065-basic-modeling-and-risk-based-ci.md">change 0065</a>. S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.</p>
 <h3 data-hextra-search-id="edge-modifiers-current-qualification-and-remaining-work">Edge modifiers: current qualification and remaining work<span class="hx:absolute hx:-mt-20" id="edge-modifiers-current-qualification-and-remaining-work"></span>
     <a href="#edge-modifiers-current-qualification-and-remaining-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><a href="changes/0060-basic-solid-modeling-priority.md">Change 0060</a> establishes
@@ -6024,7 +6029,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S68 are accepted on dev. S68 exact-head full qualification 47108610126 passed and merged; permanent dev pending. Full public six-segment CornerBracket, six edge modifiers, four wedge cuts, sixteen holes, saved edit and independent production STEP comparison passed. General vertex identity and renamed/split lineage remain deferred. S67 accepted 2b72f90c15c73f7fc8d83361a30c491daec4bde4, full 47098453898 and permanent 47099201269 passed 1425 tests, 338 native. S66 XZ positive local v = +Z and normal -Y, all 18 new native plane tests plus migrated Bracket/Wall Hook passed. S69 material/appearance #281 and native feasibility probe #283 precede Text2D and Shell. S64 independent production Wall Hook comparison passed at 0.05 mm surface and 0.05 mm³ volume thresholds; S65 grouped endpoint and mixed semantic selectors qualified one native feature and saved edits. S66 #270 intentionally changed XZ orientation; preserve historical geometry through source migration. #261 full parity inventory and #184 chamfer flip remain open. S62 accepted at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c (1358 tests, 310 native, 26 composition cases). S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S68 are accepted on dev. S68 exact-head full qualification 47108610126 passed and merged; permanent dev 47109618903 passed. Full public six-segment CornerBracket, six edge modifiers, four wedge cuts, sixteen holes, saved edit and independent production STEP comparison passed. General vertex identity and renamed/split lineage remain deferred. S67 accepted 2b72f90c15c73f7fc8d83361a30c491daec4bde4, full 47098453898 and permanent 47099201269 passed 1425 tests, 338 native. S66 XZ positive local v = +Z and normal -Y, all 18 new native plane tests plus migrated Bracket/Wall Hook passed. S69 material/appearance #281 and S70 face-relative holes #287 precede Text2D (S71) and Shell (S72). Native material feasibility #283 passed 47114338275; S69 public candidate #286 remains under qualification. S64 independent production Wall Hook comparison passed at 0.05 mm surface and 0.05 mm³ volume thresholds; S65 grouped endpoint and mixed semantic selectors qualified one native feature and saved edits. S66 #270 intentionally changed XZ orientation; preserve historical geometry through source migration. #261 full parity inventory and #184 chamfer flip remain open. S62 accepted at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c (1358 tests, 310 native, 26 composition cases). S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
 <h2 data-hextra-search-id="next-consumer-correction-approved-priority">Next consumer correction (approved priority)<span class="hx:absolute hx:-mt-20" id="next-consumer-correction-approved-priority"></span>
     <a href="#next-consumer-correction-approved-priority" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>#249 requires composite cardinal datums to resolve in the backend, not frontend. Approved S62 before Text2D, 2026-12-03. <a href="changes/0085-composite-top-reference.md">Composite reference design</a>. Superseded ordering: S63 Enum, then S64/S65 edge corrections per change 0087, before S66 orientation correction, S67/S68 CornerBracket edge follow-ups and Text2D.</p>
 
@@ -6148,7 +6153,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.75b3522dd5344d7ab675116f31ab64f35f4e5492e7386f0f7c8cec1bfd638644.js" integrity="sha256-dbNSLdU0TXq2dRFvMatk819OVJLnOG8PfIzsG/1jhkQ="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.09b978350ea508bf21a0f040f09516fab475ff4cd7792cd720d6c684ea29f920.js" integrity="sha256-Cbl4NQ6lCL8hoPBA8JUW&#43;rR1/0zXeSzXINbGhOop&#43;SA="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
