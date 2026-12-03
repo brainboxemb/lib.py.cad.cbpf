@@ -126,3 +126,7 @@ parameter contract. Preserve that as an S80 risk. Tube remains a simple
 composition of existing Shell. Complete S76 and S77 qualification before
 merging S78. Prepare native probe on a new branch only; do not change
 historical snapshots or production/catalog source.
+
+## Exploratory evidence branch
+
+PR #336 starts raw native probes on the S77 candidate. It is explicitly not mergeable as a step: shifted symbolic revolve cut, exact circular two-section loft join, independent analytic volume, bounds, cylindrical center and native saved edits. This does not authorize public signatures or count as the real HUB75 consumer qualification. Results pending.
