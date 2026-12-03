@@ -1,0 +1,147 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 60,
+            "width": 40,
+            "height": 10
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "name": "Left"
+        },
+        "right": {
+          "geometry": {
+            "type": "cylinder",
+            "diameter": 8,
+            "height": 20,
+            "axis": "Z"
+          },
+          "position": [
+            15,
+            8,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "name": "Left"
+    },
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "body_move",
+            "source": {
+              "geometry": {
+                "type": "body_rename",
+                "source": {
+                  "geometry": {
+                    "type": "body_copy",
+                    "source": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "cut",
+                        "left": {
+                          "geometry": {
+                            "type": "box",
+                            "length": 60,
+                            "width": 40,
+                            "height": 10
+                          },
+                          "position": [
+                            0,
+                            0,
+                            0
+                          ],
+                          "name": "Left"
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": 8,
+                            "height": 20,
+                            "axis": "Z"
+                          },
+                          "position": [
+                            15,
+                            8,
+                            0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "name": "Left"
+                    }
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "name": "Right"
+                },
+                "name": "RightPlate"
+              },
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "name": "RightPlate"
+            },
+            "offset": [
+              100,
+              0,
+              0
+            ]
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "name": "RightPlate"
+        },
+        "right": {
+          "geometry": {
+            "type": "cylinder",
+            "diameter": 4,
+            "height": 20,
+            "axis": "Z"
+          },
+          "position": [
+            85,
+            -8,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "name": "RightPlate"
+    }
+  ]
+}
