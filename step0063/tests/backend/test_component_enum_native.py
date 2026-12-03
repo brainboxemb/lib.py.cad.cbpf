@@ -57,9 +57,7 @@ def test_native_component_enum(variant):
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
     (output / "commands.json").write_text(json.dumps(commands, indent=2))
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    (output / "reopen-session.json").write_text(
-        json.dumps(reopened.trace, indent=2)
-    )
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 
 
 def _verify(forge, backend, variant, size):
@@ -74,9 +72,7 @@ def _verify(forge, backend, variant, size):
     }[variant]
     assert body.volume_mm3 == pytest.approx(60 * 40 * 12 - removed)
     table = _table(backend)
-    assert set(table) == (
-        set() if variant == "sharp" else {"inner_corner_size_mm"}
-    )
+    assert set(table) == (set() if variant == "sharp" else {"inner_corner_size_mm"})
     if variant != "sharp":
         assert table["inner_corner_size_mm"]["value"] == pytest.approx(size)
         assert table["inner_corner_size_mm"]["unit"] == "mm"
