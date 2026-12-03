@@ -634,3 +634,8 @@ Maintainer priority update: S59 Text2D and S60 Shell before S61 open paths
 and S62 sketch modifiers. Native Mitcad investigation #239 is exploratory;
 no public adapter qualified. S58 composition design remains required.
 No stable source promotion or historical source edits.
+
+
+## 2026-12-03 — S57 accepted, direct pattern consumer priority
+
+S57 #239 passed exact-head run 47059774930 (1313 tests, 301 native; lint, format, typing green) and merged to dev fabf3ea917c46d878b38af50aa67097599694bf9. Same authored Box/fillet/Hole, actual identities, saved parameter edits on SolidCraft and Mitcad. Embedded no-OS imports and existing SolidCraft feature-handle contract preserved. S58 #244 restores direct pattern source identity and normal body-variable authoring, approved #242, change 0082. Previous composition draft #243 deferred to S59; Text2D S60, Shell S61 remain prioritized before open paths. S58 not qualified yet.
