@@ -82,9 +82,7 @@ def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
     assert command.midpoint is not None
     assert "x_mm" in command.midpoint[0]
     assert "y_mm" in command.midpoint[1]
-    constraints = command.finishing_constraints(
-        {"centre_line": "l1", "middle": "p1"}
-    )
+    constraints = command.finishing_constraints({"centre_line": "l1", "middle": "p1"})
     angular, horizontal, vertical = [item.to_dict() for item in constraints]
     assert angular["params"]["entities"] == ["l1", "x"]
     assert angular["params"]["type"] == "angle"
