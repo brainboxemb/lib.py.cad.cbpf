@@ -35,7 +35,9 @@ class Text2DIR(ProfileIR):
             )
         height = positive_scalar_dimension(self.height, "height")
         if not 0.000001 < scalar_value(height) < 100000:
-            raise ForgeError("INVALID_TEXT", "Invalid capital height.", "model_definition")
+            raise ForgeError(
+                "INVALID_TEXT", "Invalid capital height.", "model_definition"
+            )
         object.__setattr__(self, "height", height)
         validate_position(self.position)
 

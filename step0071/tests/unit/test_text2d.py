@@ -1,0 +1,62 @@
+"""Text intent and exact native region selection."""
+
+import pytest
+
+from forge import Box, ForgeError, Parameter, Sketch, Text2D
+from forge.backend.solidcraft.commands.sketch import SketchTextCommand
+from forge.backend.solidcraft.text import observe_text, text_regions
+from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.ir.model import ModelIR
+
+
+def test_symbolic_text_intent():
+    body = Box(60, 40, 10)
+    with Sketch("Label", plane=body.top) as sketch:
+        Text2D("IO", height=Parameter("height_mm", 6)).move(x=-10, y=-3)
+    result = body + sketch.extrude(1)
+    model = ModelIR((result.to_ir(),))
+    assert model.parameters[0].name == "height_mm"
+    assert sketch.to_ir().entities[0].to_dict()["type"] == "text2d"
+    ShapeTranslator().plan_model(model)
+
+
+@pytest.mark.parametrize("text", ["", " ", "I\nO", "é"])
+def test_invalid_text(text):
+    with Sketch():
+        with pytest.raises(ForgeError):
+            Text2D(text)
+
+
+def test_standalone_text_extrusion_rejected():
+    with Sketch() as sketch:
+        Text2D("IO")
+    with pytest.raises(ForgeError):
+        ShapeTranslator().plan_model(ModelIR((sketch.extrude(1).to_ir(),)))
+
+
+def test_native_region_selection_excludes_counter():
+    command = SketchTextCommand("IO", 6, "DejaVu Sans Bold", (0, 0))
+    link, curves = observe_text(
+        {
+            "link": "j1",
+            "curves": ["i", "o", "hole"],
+            "created": {"curves": ["i", "o", "hole"]},
+        }
+    )
+    sketch = {
+        "links": [
+            {
+                "id": link,
+                "kind": "text",
+                "source": {"type": "text", "text": "IO", "font": "DejaVu Sans Bold"},
+            }
+        ],
+        "profiles": [
+            {"curves": ["i"], "holes": [], "area_mm2": 1},
+            {"curves": ["o"], "holes": [["hole"]], "area_mm2": 3},
+            {"curves": ["hole"], "holes": [], "area_mm2": 2},
+        ],
+    }
+    assert text_regions(sketch, link, command, curves) == (("i",), ("o",))
+    with pytest.raises(ForgeError):
+        text_regions(sketch, link, command, curves | {"unexpected"})

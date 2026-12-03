@@ -15,6 +15,8 @@ class TextTranslator(EntityTranslator[Text2DIR]):
         """Preserve text, font, capital height and baseline coordinates."""
         x, y = entity.position
         return SketchTextCommand(
-            entity.text, native_scalar(entity.height), entity.font,
+            entity.text,
+            native_scalar(entity.height),
+            entity.font,
             (native_scalar(x), native_scalar(y)),
         )

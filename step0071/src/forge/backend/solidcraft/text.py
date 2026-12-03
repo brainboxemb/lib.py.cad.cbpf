@@ -27,8 +27,7 @@ def text_regions(
     if not isinstance(links, list):
         raise _invalid("Missing native text links.")
     matches = [
-        item for item in links
-        if isinstance(item, dict) and item.get("id") == link
+        item for item in links if isinstance(item, dict) and item.get("id") == link
     ]
     if len(matches) != 1 or matches[0].get("kind") != "text":
         raise _invalid("Missing exact native text identity.")
@@ -53,8 +52,13 @@ def text_regions(
         key = frozenset(outer)
         area = profile.get("area_mm2")
         if (
-            key in loops or seen.intersection(outer) or not outer <= curves
-            or type(area) not in (int, float) or not math.isfinite(area) or area <= 0
+            key in loops
+            or seen.intersection(outer)
+            or not outer <= curves
+            or isinstance(area, bool)
+            or not isinstance(area, (int, float))
+            or not math.isfinite(area)
+            or area <= 0
             or not isinstance(profile.get("holes"), list)
         ):
             raise _invalid("Invalid or overlapping native text region.")

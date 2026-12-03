@@ -69,7 +69,9 @@ class SketchTranslator:
             ForgeError: An entity has no supported native translator.
         """
         if any(isinstance(entity, Text2DIR) for entity in sketch.entities) and (
-            len(sketch.entities) != 1 or sketch.patterns or not isinstance(sketch.plane, Face)
+            len(sketch.entities) != 1
+            or sketch.patterns
+            or not isinstance(sketch.plane, Face)
         ):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
