@@ -679,3 +679,23 @@ S76 #331 accepted dev 502054788631531357e030e2984013f6ca323f89 after exact-head 
 S77 #334 transplanted approved Tube factory delta from obsolete preparation #308 onto accepted S76. Focused 47171668612 passed 382 primary native (8 new) and 1031 unit, 51 integration, 94 static, 26 composition cases. Full gate pending. #335 static-only trial of parallel historical API validation 47172388219 passed 94 checks, 28.1s architecture vs prior focused 61.9s across different runners. Full trial pending. #336 direct native Revolve/Loft feasibility only, not a public API candidate or mergeable step.
 
 S77 #334 exact-head full 47173069072 passed 1559 tests, including 382 primary native, 26 composition; native 108.8s on two workers. Accepted dev b54cb6c0c267fe2c4a6695e985156bc78d1f9f34; permanent qualification pending. #336 native exploratory 47172628721 passed both shifted-axis revolve cut and circular loft join with saved edits, 384 primary native total. #335 full S76 trial 47172912865 passed, architecture 40.0s, native 96.9s; reconciled on S77, final gate pending. Maintainer requested #333 composition-first for coupler; change 0102 proposed before #180, no implementation of unapproved public contract.
+
+S77 permanent 47180671131 passed and published exact b54cb6c0 manifest
+(226.957s total, 158.4s native); exact Extended 47181520747 passed
+(58.8s native). #335 exact S77 trial 47181118024 passed the same 1559 tests,
+26 composition cases; architecture 56.9s vs permanent 98.7s, native 154.6s
+vs 158.4s, but total speedup not established across differing runners.
+Hold optimization unmerged pending controlled benchmark.
+
+#333 design proposal 0102 in #332 adds reusable ordered hole intent before
+full HUB75, no public API implementation approval. #337 raw feasibility
+47182672511 passed sixteen native holes on synthetic orthogonal L support,
+eight saved edits, exact straight/flat-tip taper reference hole and five
+saved edits. #336 47182870676 passed actual retained mounting stepped cut
+with linear pattern and locator stepped join with 180-degree circular
+pattern, analytic volumes and independent saved edits. #338 47184158921
+passed independently evaluated retained guide coordinates for all three
+size/wall/guide sets, exact native arcs/mirrors and saved edits; no numeric
+freezing or new squared-length units. Isolated draft probes are not
+mergeable implementation candidates. Full consumer and public API
+qualification remain open. No historical or production/catalog edits.

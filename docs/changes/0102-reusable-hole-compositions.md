@@ -154,3 +154,31 @@ material Shape.copy().
 User priority is confirmed; proposed API contract and S80 insertion are
 recorded for review. Native feasibility may be investigated without public
 implementation. S78/S79 existing proposals remain separate. 
+
+## Native feasibility results (2026-12-03)
+
+Exploratory #337, head b698a3463233cb5b8822b79526bb96851b45ac8b,
+run 47182672511 passed both new native probes. The seat test uses a test-only
+tuple of four local operations, expands four instances into exactly sixteen
+native solid.hole calls on an orthogonal synthetic L body, and checks
+analytic volume, cylindrical axes and eight independent saved edits. This
+proves the existing native path supports the intended ordered composition;
+it does not implement the public composition API. No new IR or native
+command is needed for this bounded proposal.
+
+PlacedHole is already public and must remain available. Retain the single
+PlacedHole constructor/behavior; compose into a private frontend value.
+Reuse the existing Shape.__add__ binding path (register(result, self)) for
+each member's ordered result, with no intermediate standalone roots.
+Unapplied holes/groups must not register as model roots. Test exact identity
+and ownership through the final result; do not introduce backend dependencies
+into the frontend. The initial fixed-angle restriction follows the existing
+numeric HoleIR.direction, not a claim that the native kernel lacks expressions.
+
+The second probe independently confirms the retained HUB75 optional reference
+hole can be modeled as straight cut and taper cut from the same sketch,
+preserving the flat 2 mm tip and saved edits. A separate bounded extrusion
+start-offset/taper and sketch-reuse review is needed for that optional
+geometry. Mounting and locator Revolve pattern proof belongs to #336 and
+the #180 consumer gate. Full actual CornerBracket remains unqualified with
+the proposed public composition API.

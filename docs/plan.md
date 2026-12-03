@@ -69,7 +69,7 @@ completed qualification history.
 | S74 | Symbolic placement of native diagonal straight slots | #310; [change 0098](changes/0098-symbolic-diagonal-slot-placement.md); accepted dev 05b5c27c3cf1b3dc96b26c261ef62a163d8a1ac8, published full qualification |
 | S75 | Exact operation/profile face provenance for Edges.between | #317; [change 0100](changes/0100-consumer-edge-provenance-and-priority.md); accepted dev c7ceb2d441d209a06920b261684da44b1fa1b10b, permanent Primary and Extended green; native CornerBracket without repair wedges |
 | S76 | Sketch Transformations | #303 / #331; accepted dev 502054788631531357e030e2984013f6ca323f89; exact-head 47170648009, permanent Primary 47171587206 and Extended 47172359365 passed. Independent contour copy/mirror and exact closed HUB75 guide qualified. General rotate/at and open paths deferred |
-| S77 | Tube family | #198; [change 0096](changes/0096-tube-family-parity.md); #334 accepted dev b54cb6c0c267fe2c4a6695e985156bc78d1f9f34, full 47173069072 passed 1559 tests; permanent pending |
+| S77 | Tube family | #198; [change 0096](changes/0096-tube-family-parity.md); #334 accepted dev b54cb6c0c267fe2c4a6695e985156bc78d1f9f34, full 47173069072 passed 1559 tests; permanent Primary 47180671131 and Extended 47181520747 passed |
 | S78 | Revolve | [Technical proposal](design/revolve-loft-s78-s79.md); native profile/axis; named join/cut pattern dependency |
 | S79 | Loft | [Technical proposal](design/revolve-loft-s78-s79.md); native sections, exact tapered seam guide |
 | S80 (proposed insertion) | Reusable native hole compositions | #333; [change 0102](changes/0102-reusable-hole-compositions.md); composition-first, fixed rotation, symbolic entries; public contract under review |
@@ -240,8 +240,7 @@ reference, inspect counts/positions and feature history, test upstream
 parameter changes and save/reopen, measure code size, command count and
 runtime. Review actual gaps (grouped feature patterns, feature mirror,
 tapered geometry, etc.) before implementation; do not assume these
-contracts already exist. Full configuration table parity remains a
-separate future requirement. Do not edit the production consumer.
+contracts already exist. Native probes #336 (47182870676) confirmed retained mounting/locator feature patterns and saved edits; #338 (47184158921) confirmed actual three-size guide expressions, and #337 (47182672511) confirmed ordered reusable seat feasibility plus exact flat-ended reference taper. These are isolated synthetic-support proofs, not full consumer qualification. Optional reference holes still require a reviewed bounded extrusion start-offset/taper and sketch-reuse contract. Full configuration table parity remains a separate future requirement. Do not edit the production consumer.
 
 ### Deferred scope
 
@@ -322,4 +321,4 @@ S1–S77 are merged on dev. S73 #315 merged at e15eb85d9d75619b30b5e2deeab78731a
 
 ### SolidCraft-focused qualification
 
-Maintainer direction 2026-12-03: [Change 0101](changes/0101-solidcraft-primary-qualification.md) supersedes the requirement for routine dual-backend and duplicated full consumer-model qualification. Primary qualification is SolidCraft library-level coverage; independent source-pinned extended qualification follows successful publication, with catalog owning complete model parity. Keep urgent S75 and subsequent feature order unchanged. Primary/Extended implementation and two native workers accepted (#330). Permanent S75 Primary 47168269962 and Extended 47168917190, S76 Primary 47171587206 and Extended 47172359365 passed. Historical API test worker experiment #335 passed full S76 trial and is being reconciled to S77; extended status publication and stable release guard remain open (#201).
+Maintainer direction 2026-12-03: [Change 0101](changes/0101-solidcraft-primary-qualification.md) supersedes the requirement for routine dual-backend and duplicated full consumer-model qualification. Primary qualification is SolidCraft library-level coverage; independent source-pinned extended qualification follows successful publication, with catalog owning complete model parity. Keep urgent S75 and subsequent feature order unchanged. Primary/Extended implementation and two native workers accepted (#330). Permanent S75 Primary 47168269962 and Extended 47168917190, S76 Primary 47171587206 and Extended 47172359365 passed. Historical API test worker experiment #335 passed full S76 and S77 trials, but end-to-end speedup is unproven; hold unmerged pending controlled benchmark; extended status publication and stable release guard remain open (#201).

@@ -120,9 +120,7 @@ tolerance or approximation to claim parity.
 ## Limits and sequencing
 
 The existing S76 guide fixture proves exact closed arcs and native mirrors,
-not all source size/wall expressions. The actual center parameter graph
-still needs length-squared sqrt normalization or a separate reviewed
-parameter contract. Preserve that as a full HUB75 consumer risk. Tube remains a simple
+not all source size/wall expressions. The actual center parameter graph is now independently exercised in #338: length ratios normalize the square roots to existing unitless cadmath.sqrt. The native three-size guide probe passed; this does not establish full coupler parity or a general squared-length unit contract. Tube remains a simple
 composition of existing Shell. Complete S76 and S77 qualification before
 merging S78. Prepare native probe on a new branch only; do not change
 historical snapshots or production/catalog source.
@@ -132,3 +130,54 @@ historical snapshots or production/catalog source.
 PR #336 starts raw native probes on the S77 candidate. It is explicitly not mergeable as a step: shifted symbolic revolve cut, exact circular two-section loft join, independent analytic volume, bounds, cylindrical center and native saved edits. This does not authorize public signatures or count as the real HUB75 consumer qualification. Native probe 47172628721 passed all 384 primary native cases, including both new direct native tests (shifted symbolic revolve cut and two-section loft join, saved edits). Static also passed. This is not a public API qualification.
 
 Maintainer requests #333 for the coupler; [change 0102](../changes/0102-reusable-hole-compositions.md) proposes a separate composition-first slice before full consumer qualification. Native revolve/loft are still required.
+
+## Follow-up native evidence and implementation boundaries (2026-12-03)
+
+- S77 is accepted and permanent Primary/Extended are green.
+- #336 run 47182870676 proves the actual retained mounting profile on
+  synthetic support, with native linear cut pattern, and actual locator
+  profile with native 180-degree circular join pattern. Saved edits and
+  analytic volumes passed. This is stronger evidence than generic cylinders,
+  but not a full consumer comparison.
+- #338 run 47184158921 proves the source guide point expressions, exact arcs,
+  native mirrored guide contours and 60/80/100 size, 2/4/6 wall, 4/6/10 guide
+  saved edits against an independently evaluated retained-source fixture.
+  Algebraic length-ratio normalization avoids adding a new unit system.
+- #337 run 47182672511 proves the source-equivalent straight and tapered
+  reference hole from one sketch: flat diameter 2 tip, diameter 3 entry,
+  distinct axial start/extent, native cut and five saved edits. This is not
+  a pointed drill. A bounded extrusion start-offset/taper contract and exact
+  sketch reuse remain separate review items before optional reference-hole
+  parity; no reason to replace the native mounting revolve with a group.
+- #337 also proves 16 native holes on orthogonal synthetic L support,
+  local rotated entries and directions, all four ordered seat operations,
+  analytic volume and eight saved edits. See change 0102 for public proposal.
+
+### Specific S77 architecture impact to review
+
+1. Preserve existing default-plane Sketch IR serialization. Add only a
+   standard-plane length offset (zero default omitted), with symbolic
+   lowering in the component frame; no changes to historic snapshots.
+   AxisLine origin is length-valued, direction fixed numeric, angle degrees.
+2. A standalone Revolve owns exactly one completed sketch. Direct
+   application of an untransformed Revolve operand via the existing shape
+   add/subtract path must lower to one native command with explicit live
+   target, not a new tool body and Boolean combine. A transformed operand
+   must not silently enter this direct path. Confirm owner and target
+   lineage, and reject unsupported cases.
+3. S77 ShapeIR.cut_history and BodyPatternIR.feature_source deliberately
+   describe applied cuts; source_step indexes this cut list. The locator
+   requires one applied native join as a pattern source. Review a narrowly
+   typed applied-join identity path without changing existing cut indices
+   or legacy serialized expectations. Do not count arbitrary Boolean joins
+   as patternable native features. Reuse existing backend applied_results
+   provenance and timeline inspection. No separate generic feature manager.
+4. S77 PlannedCommand.extrusion owns a single sketch/profile plan. Loft
+   requires an ordered pair of sketch/profile plans, exact native section
+   identities, one command and normal result validation. Keep its explicit
+   operation plan separate from extrusion, sharing qualified sketch lowering
+   and lifecycle; do not pretend two sections are one extrusion. Validate
+   completed, same-owner sketches, parallel distinct planes and one closed
+   region each. Verify no independent duplicate sketch roots are emitted.
+
+The design remains a proposal, not authorization for new public signatures.
