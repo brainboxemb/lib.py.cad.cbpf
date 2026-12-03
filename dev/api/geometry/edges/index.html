@@ -11,7 +11,7 @@
 <title>Edges – Forge DEV</title>
   <meta name="description" content="Edges Type: Value object
 Semantic edge selection in the owning component’s coordinates.
-Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/api/geometry/edges/" itemprop="url" />
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/api/geometry/edges/" itemprop="url" />
 
 <meta property="og:title" content="Edges">
 <meta
@@ -23,7 +23,7 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
 Semantic edge selection in the owning component&rsquo;s coordinates.
 
 
-Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
   
     
 
@@ -40,7 +40,7 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
 	
 			
 					kind
-					Literal[&lsquo;vertical&rsquo;, &lsquo;horizontal&rsquo;, &lsquo;all&rsquo;, &lsquo;parallel&rsquo;, &lsquo;faces&rsquo;, &lsquo;pair&rsquo;, &lsquo;points&rsquo;, &lsquo;vertices&rsquo;, &lsquo;profile&rsquo;]
+					Literal[&lsquo;vertical&rsquo;, &lsquo;horizontal&rsquo;, &lsquo;all&rsquo;, &lsquo;parallel&rsquo;, &lsquo;faces&rsquo;, &lsquo;pair&rsquo;, &lsquo;points&rsquo;, &lsquo;vertices&rsquo;, &lsquo;profile&rsquo;, &lsquo;between&rsquo;]
 			
 			
 					faces
@@ -101,13 +101,13 @@ Select all boundary edges of unique planar faces.
 	<meta itemprop="name" content="Edges">
 	<meta itemprop="description" content="Edges Type: Value object
 Semantic edge selection in the owning component’s coordinates.
-Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.">
-	<meta itemprop="wordCount" content="362">
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.">
+	<meta itemprop="wordCount" content="438">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Edges">
 	<meta name="twitter:description" content="Edges Type: Value object
 Semantic edge selection in the owning component’s coordinates.
-Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.">
+Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#39;parallel&#39;, &#39;faces&#39;, &#39;pair&#39;, &#39;points&#39;, &#39;vertices&#39;, &#39;profile&#39;, &#39;between&#39;], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal[&#39;both&#39;], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges) Field Type kind Literal[‘vertical’, ‘horizontal’, ‘all’, ‘parallel’, ‘faces’, ‘pair’, ‘points’, ‘vertices’, ‘profile’, ‘between’] faces tuple[Faces, …] points tuple[tuple[float, float, float], …] direction tuple[float, float, float] | None names tuple[str | VertexReference | SegmentReference, …] sides Literal[‘both’] VERTICAL Edges HORIZONTAL Edges ALL Edges Edges.from_faces(cls, faces: Faces) -&gt; Edges Select all boundary edges of unique planar faces.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -998,6 +998,17 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0056</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -1265,16 +1276,6 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Axis</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/api/geometry/depth/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Depth</span>
     </a>
   </div>
               
@@ -4475,6 +4476,70 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0056</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -4641,7 +4706,7 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
 <p>Semantic edge selection in the owning component&rsquo;s coordinates.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
-<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;vertical&#39;</span><span class="p">,</span> <span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;parallel&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;pair&#39;</span><span class="p">,</span> <span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;vertices&#39;</span><span class="p">,</span> <span class="s1">&#39;profile&#39;</span><span class="p">],</span> <span class="n">faces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Faces</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">VertexReference</span> <span class="o">|</span> <span class="n">SegmentReference</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">sides</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">],</span> <span class="n">VERTICAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">HORIZONTAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">ALL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;vertical&#39;</span><span class="p">,</span> <span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;parallel&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;pair&#39;</span><span class="p">,</span> <span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;vertices&#39;</span><span class="p">,</span> <span class="s1">&#39;profile&#39;</span><span class="p">,</span> <span class="s1">&#39;between&#39;</span><span class="p">],</span> <span class="n">faces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Faces</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">VertexReference</span> <span class="o">|</span> <span class="n">SegmentReference</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">sides</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">],</span> <span class="n">VERTICAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">HORIZONTAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">ALL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
   <button
     class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
     title="Copy code"
@@ -4663,7 +4728,7 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
 	<tbody>
 			<tr>
 					<td><code>kind</code></td>
-					<td>Literal[&lsquo;vertical&rsquo;, &lsquo;horizontal&rsquo;, &lsquo;all&rsquo;, &lsquo;parallel&rsquo;, &lsquo;faces&rsquo;, &lsquo;pair&rsquo;, &lsquo;points&rsquo;, &lsquo;vertices&rsquo;, &lsquo;profile&rsquo;]</td>
+					<td>Literal[&lsquo;vertical&rsquo;, &lsquo;horizontal&rsquo;, &lsquo;all&rsquo;, &lsquo;parallel&rsquo;, &lsquo;faces&rsquo;, &lsquo;pair&rsquo;, &lsquo;points&rsquo;, &lsquo;vertices&rsquo;, &lsquo;profile&rsquo;, &lsquo;between&rsquo;]</td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
@@ -4776,6 +4841,21 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
 <p>Select profile boundary edges at the extrusion&rsquo;s extent ends.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge from two exactly named adjacent segments.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
   <button
     class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
@@ -4867,6 +4947,23 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
 </span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_vertices</span><span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
   <button
     class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
     title="Copy code"
@@ -4999,7 +5096,7 @@ Edges(kind: Literal[&#39;vertical&#39;, &#39;horizontal&#39;, &#39;all&#39;, &#3
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.0f45ac081bbd6e099559953a26e51423bb743c9394da15ca7c8668f61addcc2d.js" integrity="sha256-D0WsCBu9bgmVWZU6JuUUI7t0PJOU2hXKfIZo9hrdzC0="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.16ed5578d01500cd4e06309cb360fcda7b5656f16e7db8bf643cdaff4b9ac3f9.js" integrity="sha256-Fu1VeNAVAM1OBjCcs2D82ntWVvFufbi/ZDza/0uaw/k="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

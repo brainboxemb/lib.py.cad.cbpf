@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="2395">
+	<meta itemprop="wordCount" content="2855">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -953,6 +953,17 @@ S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualificati
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0056</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -1239,16 +1250,6 @@ S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualificati
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Axis</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.forge.DEV/dev/api/geometry/depth/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Depth</span>
     </a>
   </div>
               
@@ -4436,6 +4437,70 @@ S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualificati
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0056</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0056/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -4608,6 +4673,10 @@ S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualificati
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#architecture-and-composition-repair-210-228-229">Architecture and composition repair (#210, #228, #229)
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#basic-modeling-priority-and-risk-based-build-scope">Basic modeling priority and risk-based build scope
         </a>
       </li>
@@ -4724,62 +4793,87 @@ completed qualification history.</p>
 	</thead>
 	<tbody>
 			<tr>
-					<td>S51</td>
-					<td>Flat parametric M8 mounting rail</td>
-					<td>#175; <a href="changes/0074-mounting-rail.md">change 0074</a>; exact native patterns/slots; length edits 150/250/350/1000 mm</td>
+					<td>S52</td>
+					<td>Consumer Hole and face-reference parity</td>
+					<td>#228/#229; <a href="changes/0075-hole-reference-parity.md">change 0075</a>, PR #231; exact Plate, native +, d/r, deferred resolution</td>
 			</tr>
 			<tr>
-					<td>S52</td>
+					<td>S53</td>
+					<td>Object-oriented frontend and IR ownership</td>
+					<td>#210; <a href="changes/0077-oo-ir-ownership.md">change 0077</a>; domain-aligned packages, primitive polymorphism, focused operation/profile ownership</td>
+			</tr>
+			<tr>
+					<td>S54</td>
+					<td>Common backend execution model and SolidCraft adapter boundary</td>
+					<td>#210/#44/#122; <a href="changes/0076-shared-backend-model.md">change 0076</a>; shared execution, identity/history and planar selector contracts</td>
+			</tr>
+			<tr>
+					<td>S55</td>
+					<td>Associative reference and placement resolution</td>
+					<td>#210; <a href="design/associative-placement-s55.md">technical design</a>, <a href="changes/0078-native-placement-probe.md">native probe change 0078</a>, accepted #235 on dev 8bd1691b8c994d742f0101cf21c621a14b27ef36; full exact-head run 46988807526 passed (1272 tests, 289 native); bounded same-owner Box TOP/BOTTOM attachment with symbolic offsets and edit/reopen; broader #210 remains open</td>
+			</tr>
+			<tr>
+					<td>S56</td>
+					<td>Consumer Bracket and Hole parity</td>
+					<td>#234/#236/#237; <a href="changes/0079-consumer-bracket-hole-edges.md">change 0079</a>, accepted #238 on dev a19f64cadac20eaa687d1d0094aa9c4fb2308638; full run 47053498554 passed 1301 tests (299 native); through_all, inferred native entry direction, named segment adjacency and embedded nullable diagnostics; external WIT/remote acceptance pending</td>
+			</tr>
+			<tr>
+					<td>S57</td>
+					<td>Second CAD adapter feasibility</td>
+					<td>REQ-015; <a href="design/mitcad-adapter-s56.md">technical investigation</a>, draft #239; native Mitcad 0.79.0 Box/fillet/Hole and edit/reopen probe; independent connectors; public adapter still needs review</td>
+			</tr>
+			<tr>
+					<td>S58</td>
+					<td>Composition qualification</td>
+					<td><a href="design/composition-qualification-s57.md">evidence design</a>, audit matrix, independent consumer and production regressions; risk-based mandatory gate</td>
+			</tr>
+			<tr>
+					<td>S59</td>
+					<td>Text2D</td>
+					<td>#198; <a href="design/text2d-s59.md">proposed design</a>; native text, engraving and raised labels; review</td>
+			</tr>
+			<tr>
+					<td>S60</td>
+					<td>Shell</td>
+					<td><a href="design/shell-s60.md">proposed design</a>; native wall thickness and open faces; review</td>
+			</tr>
+			<tr>
+					<td>S61</td>
 					<td>Open paths and additional arcs</td>
 					<td>#198; open Path2D, center/end or sweep and tangent arcs; review</td>
 			</tr>
 			<tr>
-					<td>S53</td>
+					<td>S62</td>
 					<td>Sketch modifiers</td>
 					<td>#198; native offset, fillet, chamfer; review named geometry and topology</td>
 			</tr>
 			<tr>
-					<td>S54</td>
-					<td>Text2D</td>
-					<td>#198; native text, engraving and raised labels; review</td>
-			</tr>
-			<tr>
-					<td>S55</td>
-					<td>Shell</td>
-					<td>Native wall thickness and open faces</td>
-			</tr>
-			<tr>
-					<td>S56</td>
+					<td>S63</td>
 					<td>Tube family</td>
 					<td>#198; Tube, RectTube, OvalTube built on qualified Shell</td>
 			</tr>
 			<tr>
-					<td>S57</td>
+					<td>S64</td>
 					<td>Revolve</td>
 					<td>Native profile/axis; named join/cut pattern dependency</td>
 			</tr>
 			<tr>
-					<td>S58</td>
+					<td>S65</td>
 					<td>Loft</td>
 					<td>Native sections, exact tapered seam guide</td>
 			</tr>
 			<tr>
-					<td>S59</td>
+					<td>S66</td>
 					<td>Sweep</td>
 					<td>Native profile/path and orientation</td>
 			</tr>
 			<tr>
-					<td>S60</td>
+					<td>S67</td>
 					<td>HUB75 Center Coupler</td>
 					<td>#180; permanent independent geometry comparison and measured simplification</td>
 			</tr>
 			<tr>
-					<td>S61</td>
-					<td>Remaining associative references</td>
-					<td>#210; relative attachment, frame and topology gaps not resolved by S45; reprioritize on consumer evidence</td>
-			</tr>
-			<tr>
-					<td>S62</td>
+					<td>S68</td>
 					<td>Component parameters</td>
 					<td>Publication and scoped child-local naming</td>
 			</tr>
@@ -4808,9 +4902,23 @@ Maintainer handoff 2026-12-02: finish the Forge-side integration now;
 perform final accepted-pin testing in the plugin project before S40.
 Permanent dev publication run 46869500248 started after merge.</p>
 <h3 data-hextra-search-id="priority-consumer-parity-correction-205">Priority consumer parity correction (#205)<span class="hx:absolute hx:-mt-20" id="priority-consumer-parity-correction-205"></span>
-    <a href="#priority-consumer-parity-correction-205" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid <code>Box(length_mm, width_mm, height_mm, anchor=BOTTOM)</code> input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See <a href="changes/0068-parametric-placement-parity.md">change 0068</a>. S41–S50 are accepted on dev. S50 #222 merged at b7524f72399ae7d02f68bcdf35bc7f2909fa038d following full qualification 46965380798 (1237 tests). S51 #225 initial 286 native tests passed, including the complete rail edit sequence; final qualification remains pending. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f (permanent dev run 46957916409 passed); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 passed). S49 supersedes automatic named-derived declarations only from S49 onward.</p>
+    <a href="#priority-consumer-parity-correction-205" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid <code>Box(length_mm, width_mm, height_mm, anchor=BOTTOM)</code> input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See <a href="changes/0068-parametric-placement-parity.md">change 0068</a>. S41–S50 are accepted on dev. S50 #222 merged at b7524f72399ae7d02f68bcdf35bc7f2909fa038d following full qualification 46965380798 (1237 tests). S51 #225 accepted on dev at 8a28a27ef66aa5eed75b965b3874bed43db71c8a after exact-head full run 46967052514 passed (1238 tests: 53 static, 847 unit, 51 integration, 286 native, 1 docs; lint/format/types passed). Permanent dev run 46975010997 pending. S52 #231 accepted on dev at 969fad0ca5f11cc829a127287d462d1941abb0d4 after full exact-head run 46978289179 (1252 tests: 53 static, 860 unit, 51 integration, 287 native, 1 docs; lint/format/types passed). Native independent Plate save/reopen and thickness/spacing edits passed. #228/#229 closed in Forge DEV; independent consumer can pin step0052 at this revision and qualify separately. S53 #232 accepted on dev at bd6e180045954b04657b0d578aedbc591035961a after exact-head full run 46981455585 passed (1261 tests: 53 static, 869 unit, 51 integration, 287 native, 1 docs; lint/format/types passed). S54 #233 accepted on dev at c68b93183c1587849f79d848193485c9bb9f4e0f after full exact-head run 46983626499 (1268 tests: 53 static, 876 unit, 51 integration, 287 native, 1 docs; lint/format/types passed). First shared execution/observed planar policy extraction; no new native placement capability. Remaining body operation/reference separation and actual associative placement are not resolved by these slices. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f (permanent dev run 46957916409 passed); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 passed). S49 supersedes automatic named-derived declarations only from S49 onward.</p>
+<h3 data-hextra-search-id="architecture-and-composition-repair-210-228-229">Architecture and composition repair (#210, #228, #229)<span class="hx:absolute hx:-mt-20" id="architecture-and-composition-repair-210-228-229"></span>
+    <a href="#architecture-and-composition-repair-210-228-229" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer requested implementation after the 2026-12-02 audit. See
+<a href="audits/composition-architecture-s51.md">audit</a> and
+<a href="audits/production-forge-parity-s51.md">production parity</a>, including production
+v0.30.1 fix #1029/#1032. Correct misallocated geometry responsibilities before
+unrelated feature expansion. S52 is the approved first slice; do not infer
+general composite placement support from Plate alone. Preserve native through-all,
+actual face resolution and symbolic references. Port production sample plate,
+Hole family and relevant independent consumer regressions as contracts become
+available. The maintainer approved the shared-backend/adapter/connector direction;
+see <a href="design/shared-backend-adapters-connectors.md">design</a>. S53 first corrects OO frontend and IR ownership at the maintainer&rsquo;s request. S54 is the first
+bounded shared-backend extraction. S55 has qualified bounded public attachment; S57–S58 remain scope reservations; S56 consumer repair approved 2026-12-02; no broad adapter rewrite
+or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.</p>
 <h3 data-hextra-search-id="basic-modeling-priority-and-risk-based-build-scope">Basic modeling priority and risk-based build scope<span class="hx:absolute hx:-mt-20" id="basic-modeling-priority-and-risk-based-build-scope"></span>
-    <a href="#basic-modeling-priority-and-risk-based-build-scope" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer approved the priority expansion on 2026-12-02. See <a href="changes/0065-basic-modeling-and-risk-based-ci.md">change 0065</a>. S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.</p>
+    <a href="#basic-modeling-priority-and-risk-based-build-scope" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Maintainer priority update 2026-12-03: Text2D and Shell precede open paths/additional arcs and sketch modifiers. Keep S57 second-adapter feasibility and S58 composition qualification ahead of new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.</p>
+<p>Maintainer approved the priority expansion on 2026-12-02. See <a href="changes/0065-basic-modeling-and-risk-based-ci.md">change 0065</a>. S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.</p>
 <h3 data-hextra-search-id="edge-modifiers-current-qualification-and-remaining-work">Edge modifiers: current qualification and remaining work<span class="hx:absolute hx:-mt-20" id="edge-modifiers-current-qualification-and-remaining-work"></span>
     <a href="#edge-modifiers-current-qualification-and-remaining-work" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><a href="changes/0060-basic-solid-modeling-priority.md">Change 0060</a> establishes
 basic modeling priority. <a href="changes/0061-edge-modifiers.md">Change 0061</a> (#170, merged main)
@@ -4891,7 +4999,7 @@ temporary Path2D probe. Keep raw experiments separate from accepted steps.</p>
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S60 for the full
+pattern/mirror contracts are identified early; reserve S67 for the full
 baseline after required modeling operations are qualified.</p>
 <p>Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
 guide), reference ticks and holes off. Reuse repeated guide regions,
@@ -4965,7 +5073,7 @@ The shared PR preview remains full-qualification-only; any extension
 to exploratory evidence requires separate review. Integration test discovery
 (#143) and normal newest-step selection have been restored on dev.</p>
 <h2 data-hextra-search-id="ordering">Ordering<span class="hx:absolute hx:-mt-20" id="ordering"></span>
-    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S50 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
+    <a href="#ordering" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S1–S56 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.</p>
 
           
         </div>
@@ -5087,7 +5195,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.0f45ac081bbd6e099559953a26e51423bb743c9394da15ca7c8668f61addcc2d.js" integrity="sha256-D0WsCBu9bgmVWZU6JuUUI7t0PJOU2hXKfIZo9hrdzC0="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.16ed5578d01500cd4e06309cb360fcda7b5656f16e7db8bf643cdaff4b9ac3f9.js" integrity="sha256-Fu1VeNAVAM1OBjCcs2D82ntWVvFufbi/ZDza/0uaw/k="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
