@@ -1,0 +1,58 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "edge_modifier",
+        "kind": "fillet",
+        "source": {
+          "geometry": {
+            "type": "box",
+            "length": 80,
+            "width": 50,
+            "height": 15
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "name": "Plate"
+        },
+        "size": {
+          "type": "parameter",
+          "name": "radius_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 2
+          }
+        },
+        "edges": {
+          "kind": "faces",
+          "faces": [
+            "top"
+          ],
+          "points": []
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "name": "Plate"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2
+      }
+    }
+  ]
+}
