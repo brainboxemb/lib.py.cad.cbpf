@@ -67,7 +67,7 @@ completed qualification history.
 | S72 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; #240 passed 47054890237; #295 true ellipse native shell proof 47121855951; production parity approved under standing guidance 2026-12-03; change 0095 |
 | S73 | Open paths and additional arcs | #198; [proposed design](design/open-path-arcs-s73.md); open Path2D, center/end or sweep and tangent arcs; review |
 | S74 | Sketch Transformations | #303; [proposed design](design/sketch-transformations-s74.md); individual Polygon2D/Path2D copy and mirror for HUB75 #180, review rotate/at and native semantics |
-| S75 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S75 | Tube family | #198; [change 0096](changes/0096-tube-family-parity.md); Tube, RectTube, OvalTube built on qualified Shell; production parity implementation may be prepared in parallel, accepted after S74 |
 | S76 | Native Pipe | Native path/profile contract and feasibility review |
 | S77 | Revolve | Native profile/axis; named join/cut pattern dependency |
 | S78 | Loft | Native sections, exact tapered seam guide |
