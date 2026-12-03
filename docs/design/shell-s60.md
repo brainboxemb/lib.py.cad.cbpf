@@ -1,6 +1,6 @@
-# S60 Shell — proposed contract and native feasibility
+# S72 Shell — proposed contract and native feasibility
 
-Status: maintainer approved earlier ordering 2026-12-03, public design for review. #198. Production Forge v0.30.1 at 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 frontend/shape.py blob 8541b1265072c9acf2ab33eeeec236bb13dad608 defines shape.shell(thickness, *, open=Faces.TOP). Modifier implementation blob 672398ce1d57f3ce4e26c0d7fdf492e86d144063 accepts one or multiple cardinal Faces. SolidCraft 0.53.0 solid.shell reference blob 4d45d91c22c64fd574521fa8bccabdd60ecd1b98 supports actual face names, thickness expression, direction inside/outside/both, tangent_chain and sealed hollow bodies.
+Status: maintainer approved earlier ordering 2026-12-03, public design for review. #198. Production Forge v0.30.1 at 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 frontend/shape.py blob 8541b1265072c9acf2ab33eeeec236bb13dad608 defines shape.shell(thickness, *, open=Faces.TOP). Modifier implementation blob 672398ce1d57f3ce4e26c0d7fdf492e86d144063 accepts one or multiple cardinal Faces. SolidCraft 0.54.1 solid.shell reference blob 4d45d91c22c64fd574521fa8bccabdd60ecd1b98 supports actual face names, thickness expression, direction inside/outside/both, tangent_chain and sealed hollow bodies.
 
 ## Proposed first public contract
 
@@ -20,3 +20,39 @@ Maintain production shape method, default TOP and inward wall. Wall is positive 
 - Reject zero/negative thickness, duplicate or unowned selection, impossible thickness, missing and ambiguous faces, native feature failures, and lost body identity. Test valid saved-design edits and invalid edit behavior separately.
 - Neutral typed ShellIR is source + thickness + selectors + approved options. Frontend owns syntax, IR stores dependencies, shared selection policy and adapter bind actual topology. Preserve backend-neutral contract; native SolidCraft/Mitcad capability documented separately. Tube family remains later frontend composition of Cylinder/Box/Ellipse extrusion and native shell, not separate kernel primitives.
 
+
+
+## S72 implementation review (after S71)
+
+Native feasibility #240 run 47054890237 passed the three valid native
+shell cases and impossible-thickness failure on the existing runtime.
+Preserve existing production method, exact cardinal Face selection,
+one inward thickness and no tangent chaining. Proposed bounded first
+slice Box/Cylinder and simple filleted body where independently qualified.
+Explicitly reject unavailable/ambiguous planar faces, missing exact names,
+empty or duplicate selectors, invalid literal/symbolic thickness and
+unqualified histories. Do not infer openings from nominal dimensions.
+Do not promote other directions, sealed shell, point-based selectors or
+arbitrary owned Face until review.
+
+Implement typed ShellIR as source history plus positive length and
+tuple of distinct selectors, using existing SourceOperationIR ownership
+where appropriate; audit every exhaustive ShapeIR geometry traversal
+(copy, transforms, parameters, origin, naming, adapter preflight and
+serialization). Use the existing exact architecture allowlist and
+public YAML bindings. A ShellCommand in the SolidCraft adapter should bind
+the observed receiver and exact face names via current model.faces,
+select each cardinal normal independently and check exact history/name
+before calling solid.shell. No native handle in IR. Reuse BodyExecution
+target-result validation; require one retained closed receiver and native
+feature identity. Do not equate shell's selector with S62 highest TOP
+datum. Native schema supports other operations but does not prove them.
+
+Retain analytic box and round-tube volume and bounds; add cavity ray
+checks, exact wall thickness and native feature count, save/reopen and
+edit. Investigate actual face ambiguity after shell and true constant
+wall on ellipse separately; Tube/RectTube/OvalTube depend on evidence,
+not a new kernel. A fillet/shell/hole combination should fail closed
+until the exact downstream selection is independently proven. Mitcad
+remains unsupported unless separately demonstrated. No public source
+implementation until reviewed.

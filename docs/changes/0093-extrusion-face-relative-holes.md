@@ -15,3 +15,15 @@ Use accepted S69 as predecessor for implementation. Existing S68 read-only inspe
 - Qualify both holes before joining gussets; verify only their receiver is cut, neighboring solids untouched, one joined body, native history and analytical volume/topology; save/reopen and edit relevant dimensions including thickness and hole position without Python rebuild.
 - Test signed extrusions, missing/ambiguous native support, explicit cardinal regression and existing primitive hole/face behavior. Retain native requests/results and independent geometric checks. Consumer qualification is separate and must use accepted S70 pin.
 - Existing runtime and shared CI unchanged. Full step qualification and permanent dev gate required before downstream integration.
+
+
+## Native feasibility evidence
+
+Probe #290 run 47117783451 passed the two new native tests and all ten
+saved edits of exact consumer source pinned ede729177868378163913a698d741df550233fa7;
+overall failed formatting only. Corrected probe head
+52f7dad844ee4c38bc96335a7593506a62e027df, run 47119105527, passed every
+layer (968 unit, 51 integration, 75 static, 343 native, 1 docs; 26 composition).
+The temporary S68 probe must not merge. S70 draft #292 repeats this evidence
+on a new independent snapshot after S69; rebase and final qualification
+required before a consumer pin.

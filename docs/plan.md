@@ -61,8 +61,8 @@ completed qualification history.
 | S66 | Intuitive right-handed standard sketch planes | #268; [change 0089](changes/0089-standard-sketch-plane-frames.md); accepted dev 04488fadffb2bac52b591dd6450ae9850ade4bb2; full 47097338525 passed 1413 tests (336 native), 26 composition; permanent dev pending |
 | S67 | Explicit native tangent-chain propagation | #272; change 0090; accepted dev 2b72f90c15c73f7fc8d83361a30c491daec4bde4; full and permanent passed |
 | S68 | Named operations and backend topology provenance | #273; [change 0091](changes/0091-named-operation-provenance.md); accepted dev d8894e2f514d1818a657456257b3c977abbef115; full 47108610126 passed 1436 tests, 341 native, 26 composition; full public CornerBracket production parity; permanent 47109618903 passed |
-| S69 | Native material and appearance | #281; [change 0092](changes/0092-material-appearance.md); restore production authoring contract, qualify native physical and visual assignments |
-| S70 | Face-relative holes on independent signed sketch extrusions | #287; [change 0093](changes/0093-extrusion-face-relative-holes.md); approved priority after S69; existing API, native exact face/frame and inward hole proof before Text2D/Shell |
+| S69 | Native material and appearance | #281; [change 0092](changes/0092-material-appearance.md); restore production authoring contract; candidate #286 focused 47118988168 passed 1455 tests and 26 composition cases; final qualification pending |
+| S70 | Face-relative holes on independent signed sketch extrusions | #287; [change 0093](changes/0093-extrusion-face-relative-holes.md); approved priority after S69; native probe #290 passed 47119105527 including exact consumer and ten saved edits; S70 candidate #292; final qualification pending |
 | S71 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
 | S72 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
 | S73 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
