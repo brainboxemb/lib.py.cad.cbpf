@@ -1,0 +1,46 @@
+id: sketch.linear-pattern
+name: linear_pattern
+form: method
+receiver: sketch
+summary: Create an associative row of sketch geometry.
+description: |
+  Alignment is start, center or end; the original stays fixed. Reversal
+  flips placement and the extra side of an even centered count.
+  Count includes the original. Count and pitch may be symbolic.
+  Direction is local to the sketch, independent of its world plane.
+  Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits
+  arbitrary nonzero in-plane directions. Alignment locates the original.
+  For a two-direction grid use rectangular_pattern instead.
+usage:
+  - description: Create one row of editable holes.
+    code: |
+      from forge import Axis, Box, Circle2D, Faces, Sketch
+      
+      count_count = 5
+      pitch_mm = 20
+      
+      plate = Box(120, 200, 10)
+      with Sketch("Linear holes", plane=plate.face(Faces.TOP)) as sketch:
+          seed = Circle2D(d=8)
+          sketch.linear_pattern(
+              seed,
+              count=count_count,
+              spacing=pitch_mm,
+              direction=Axis.Y,
+              alignment="center",
+          )
+      
+      model = plate - sketch.extrude(through_all=True)
+parameters:
+  - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
+  - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive number of instances.}
+  - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch in mm.}
+  - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Local in-plane direction.}
+  - {name: alignment, type: str, kind: keyword-only, default: start, description: Start (default), center or end position of the original.}
+  - {name: reversed, type: bool, kind: keyword-only, default: false, description: Reverse the row direction.}
+returns: SketchPattern
+return_description: Owner-local source and generated curves for later sketch operations.
+examples:
+  - name: Linear holes
+    file: examples/sketch_pattern_linear/model.py
+    expected_file: examples/sketch_pattern_linear/expected-ir.yml
