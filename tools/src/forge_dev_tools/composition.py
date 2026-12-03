@@ -11,6 +11,8 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.qualification_scope import load_scope, proof_scope
+
 _KINDS = {
     "geometry_saved_edits",
     "geometry_reopen",
@@ -33,6 +35,9 @@ def load_manifest(step: Path) -> dict[str, Any]:
     if data["schema"] != 1 or not isinstance(data["backends"], dict):
         raise ValueError("Invalid composition schema or backends.")
     backends = data["backends"]
+    inventory = load_scope(step)
+    if inventory is not None and set(backends) != {"solidcraft"}:
+        raise ValueError("Scoped qualification requires SolidCraft-only composition")
     if not backends:
         raise ValueError("Missing composition runtime pins.")
     for name, runtime in backends.items():
@@ -101,6 +106,8 @@ def load_manifest(step: Path) -> dict[str, Any]:
                 raise ValueError(f"Incorrect rejection disposition: {identifier}")
             for node in proof["tests"]:
                 _validate_test(step, node)
+            if inventory is not None:
+                proof_scope(inventory, proof)
     if not seen:
         raise ValueError("Missing composition cases.")
     return data
@@ -113,9 +120,15 @@ def collect(
     source_sha: str,
     exploratory: bool,
     require_all: bool,
+    native_scope: str = "legacy",
 ) -> tuple[dict[str, Any], bool]:
     """Bind declared proofs to unique, passing current-run tests and runtime pins."""
     data = load_manifest(step)
+    inventory = load_scope(step)
+    if native_scope not in {"legacy", "all", "primary", "extended"}:
+        raise ValueError("Unknown native composition scope")
+    if native_scope != "legacy" and inventory is None:
+        raise ValueError("Native scope requires qualification.yml")
     tests = _test_results(output / "tests/backend.xml")
     runtimes = {
         name: _runtime(output, runtime) for name, runtime in data["backends"].items()
@@ -129,6 +142,19 @@ def collect(
                 evidence[backend] = {"status": "unverified", **proof}
                 continue
             observed = {node: tests.get(node, "missing") for node in proof["tests"]}
+            if (
+                inventory is not None
+                and native_scope in {"primary", "extended"}
+                and proof_scope(inventory, proof) != native_scope
+            ):
+                if any(value != "missing" for value in observed.values()):
+                    raise ValueError("Composition proof executed outside its scope")
+                evidence[backend] = {
+                    **proof,
+                    "status": "deferred",
+                    "observed_tests": observed,
+                }
+                continue
             if all(value == "passed" for value in observed.values()):
                 if runtimes[backend]["matches"]:
                     status = (
@@ -153,6 +179,7 @@ def collect(
         "source_sha": source_sha,
         "exploratory": exploratory,
         "require_all": require_all,
+        "native_scope": native_scope,
         "result": "passed" if successful else "failed",
         "runtimes": runtimes,
         "cases": rows,
@@ -181,6 +208,7 @@ def main() -> None:
             source_sha=os.environ["FORGE_COMPOSITION_SOURCE"],
             exploratory=os.environ["FORGE_COMPOSITION_EXPLORATORY"] == "1",
             require_all=os.environ["FORGE_COMPOSITION_REQUIRE_ALL"] == "1",
+            native_scope=os.environ.get("FORGE_NATIVE_SCOPE", "legacy"),
         )
         print(
             f"Composition evidence: {report['result']} ({len(report['cases'])} cases)"

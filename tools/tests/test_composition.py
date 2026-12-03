@@ -164,3 +164,63 @@ def test_focused_partial_proof_is_not_run(fixture):
     assert not collect(
         step, output, source_sha="abc", exploratory=False, require_all=True
     )[1]
+
+
+def test_scoped_composition_defers_only_outside_scope(fixture):
+    step, output, data = fixture
+    data["backends"].pop("mitcad")
+    case = data["cases"][0]
+    case["evidence"].pop("mitcad")
+    extended = json.loads(json.dumps(case))
+    extended["id"] = "extended"
+    extended["evidence"]["solidcraft"]["tests"] = [
+        "tests.backend.test_extended::test_extended"
+    ]
+    data["cases"].append(extended)
+    (step / "tests/backend/test_extended.py").write_text(
+        "def test_extended():\n    pass\n"
+    )
+    (step / "qualification.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "primary": ["test_case.py"],
+                "extended": ["test_extended.py"],
+                "retired": [],
+            }
+        )
+    )
+    (step / "composition.yml").write_text(json.dumps(data))
+    xml = output / "tests/backend.xml"
+    xml.write_text(
+        '<testsuite><testcase classname="tests.backend.test_case" '
+        'name="test_case"/></testsuite>'
+    )
+    report, passed = collect(
+        step,
+        output,
+        source_sha="abc",
+        exploratory=False,
+        require_all=True,
+        native_scope="primary",
+    )
+    assert passed
+    assert report["cases"][1]["evidence"]["solidcraft"]["status"] == "deferred"
+    with pytest.raises(ValueError, match="outside its scope"):
+        collect(
+            step,
+            output,
+            source_sha="abc",
+            exploratory=False,
+            require_all=True,
+            native_scope="extended",
+        )
+    xml.unlink()
+    assert not collect(
+        step,
+        output,
+        source_sha="abc",
+        exploratory=False,
+        require_all=True,
+        native_scope="primary",
+    )[1]
