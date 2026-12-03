@@ -1,0 +1,99 @@
+{
+  "execution_id": "abc74382-8105-4492-9b66-2a3a0b7a55dd",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Box"
+  ],
+  "simulated": false,
+  "created_sketches": [
+    2
+  ],
+  "created_features": [
+    3
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 160.0,
+        "width": 120.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -80.0,
+          -60.0,
+          -5.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch",
+        "plane": {
+          "face": [
+            -40.0,
+            -20.0,
+            5.0
+          ],
+          "body": "Box",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -30,
+            -20
+          ],
+          [
+            30,
+            -20
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            -10,
+            0
+          ],
+          [
+            -10,
+            20
+          ],
+          [
+            -30,
+            20
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 2,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Box"
+        ]
+      }
+    }
+  ]
+}
