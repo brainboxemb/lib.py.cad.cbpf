@@ -49,18 +49,21 @@ completed qualification history.
 | S54 | Common backend execution model and SolidCraft adapter boundary | #210/#44/#122; [change 0076](changes/0076-shared-backend-model.md); shared execution, identity/history and planar selector contracts |
 | S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), accepted #235 on dev 8bd1691b8c994d742f0101cf21c621a14b27ef36; full exact-head run 46988807526 passed (1272 tests, 289 native); bounded same-owner Box TOP/BOTTOM attachment with symbolic offsets and edit/reopen; broader #210 remains open |
 | S56 | Consumer Bracket and Hole parity | #234/#236/#237; [change 0079](changes/0079-consumer-bracket-hole-edges.md), accepted #238 on dev a19f64cadac20eaa687d1d0094aa9c4fb2308638; full run 47053498554 passed 1301 tests (299 native); through_all, inferred native entry direction, named segment adjacency and embedded nullable diagnostics; external WIT/remote acceptance pending |
-| S57 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), draft #239; native Mitcad 0.79.0 Box/fillet/Hole and edit/reopen probe; independent connectors; public adapter still needs review |
-| S58 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
-| S59 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; review |
-| S60 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; review |
-| S61 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S62 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S63 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S64 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S65 | Loft | Native sections, exact tapered seam guide |
-| S66 | Sweep | Native profile/path and orientation |
-| S67 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S68 | Component parameters | Publication and scoped child-local naming |
+| S57 | Bounded second CAD adapter | REQ-015; [change 0080](changes/0080-mitcad-adapter.md), accepted #239 on dev fabf3ea917c46d878b38af50aa67097599694bf9; full run 47059774930 passed 1313 tests including 301 native; same authored Box/fillet/Hole and saved edits on both kernels; broader Mitcad parity not qualified |
+| S58 | Direct applied-operation patterns and authoring clarity | #242; [change 0082](changes/0082-direct-pattern-sources.md); accepted #244 on dev bc1df500fa228d76d0a50fe6840fdbba9cfe78c8, full run 47064511607 passed 1326 tests (305 native) |
+| S59 | Native runtime batching and build optimization | #201; [change 0083](changes/0083-runtime-batch-qualification.md); accepted #245 on dev 9d9236814fdf7fb5737f4a063252feb16512946a, full run 47069691876 passed 1337 tests, 206.6s runner, 422 CLI launches in two containers; permanent dev run 47070352376 passed (172.30s runner, 122.56s backend); further performance tuning remains in #201 |
+| S60 | SolidCraft 0.54.1 runtime qualification | #246; [change 0084](changes/0084-solidcraft-0541-runtime.md); accepted #248 on dev 26f8e3c144872c92e1144ca3ce02035609798ec3; full run 47076243089 passed 1338 tests, 306 native; permanent gate pending; measured PR runner 229.1s |
+| S61 | Composition qualification | [evidence design](design/composition-qualification-s57.md), [S56 verified baseline](design/composition-baseline-s56.md), [change 0081](changes/0081-composition-evidence.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
+| S62 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
+| S63 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
+| S64 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S65 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S66 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S67 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S68 | Loft | Native sections, exact tapered seam guide |
+| S69 | Sweep | Native profile/path and orientation |
+| S70 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S71 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -108,7 +111,7 @@ or new modeling API without concrete design/qualification. Production and consum
 
 ### Basic modeling priority and risk-based build scope
 
-Maintainer priority update 2026-12-03: Text2D and Shell precede open paths/additional arcs and sketch modifiers. Keep S57 second-adapter feasibility and S58 composition qualification ahead of new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
+Maintainer priority update 2026-12-03: Text2D and Shell precede open paths/additional arcs and sketch modifiers. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
 
 Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
@@ -293,4 +296,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S56 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S60 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.

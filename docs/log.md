@@ -634,3 +634,24 @@ Maintainer priority update: S59 Text2D and S60 Shell before S61 open paths
 and S62 sketch modifiers. Native Mitcad investigation #239 is exploratory;
 no public adapter qualified. S58 composition design remains required.
 No stable source promotion or historical source edits.
+
+
+## 2026-12-03 — S57 accepted, direct pattern consumer priority
+
+S57 #239 passed exact-head run 47059774930 (1313 tests, 301 native; lint, format, typing green) and merged to dev fabf3ea917c46d878b38af50aa67097599694bf9. Same authored Box/fillet/Hole, actual identities, saved parameter edits on SolidCraft and Mitcad. Embedded no-OS imports and existing SolidCraft feature-handle contract preserved. S58 #244 restores direct pattern source identity and normal body-variable authoring, approved #242, change 0082. Previous composition draft #243 deferred to S59; Text2D S60, Shell S61 remain prioritized before open paths. S58 not qualified yet.
+
+## 2026-12-03 — S58 accepted; runtime batching priority
+
+#244 exact-head full gate 47064511607 passed 1326 tests, 305 native. Squash merged dev bc1df500fa228d76d0a50fe6840fdbba9cfe78c8. Vent direct cut pattern and independent edits passed. Runner 320.7 s, native 207.41 s. Maintainer approved S59 infrastructure optimization using production runtime-role batching before S60 composition. See #201 and change 0083.
+
+## 2026-12-03 — S59 runtime batching accepted
+
+#245 full run 47069691876 passed 1337 tests, including the same 305 native cases. Runner 206.6s vs S58 320.7s (35.6% lower across different runner instances). 422 fresh native CLI launches inside two runtime containers. Independent architecture check overlap preserved all historical checks; fail-fast serial. Squash merged dev 9d9236814fdf7fb5737f4a063252feb16512946a. No changes to S58 or S59 modeling src/API/examples. Permanent publication pending; S60 composition next. #201 retains controlled benchmark and further optimization review.
+
+## 2026-12-03 — S59 permanent evidence and S60 runtime priority
+
+Permanent dev run 47070352376 green: 172.30s runner, 122.56s backend, 418 SolidCraft and 4 Mitcad CLI launches. Maintainer requests SolidCraft 0.54.1 next (#246/change 0084), pending runtime release v0.3.11. Separate kernel effect from prior infrastructure gains. Composition deferred to S61.
+
+## 2026-12-03 — S60 SolidCraft 0.54.1 accepted
+
+#248 full run 47076243089 green: 1338 tests, 306 native; exact released digest and 0.54.1 CLI observed. Runner 229.1s, native 163.01s; 424 native CLI launches in two batch containers. Actual S59 0.53 modeled-thread migration passed. Merged dev 26f8e3c144872c92e1144ca3ce02035609798ec3. Permanent qualification pending. No measured kernel speedup claim. S61 #243 reconciled onto accepted S60; no stable promotion.
