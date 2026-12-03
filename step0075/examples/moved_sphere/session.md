@@ -95,7 +95,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Sphere\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sphere\"\n  ],\n  \"feature\": 1,\n  \"ms\": 9.42131,\n  \"name\": \"Sphere1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Sphere\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sphere\"\n  ],\n  \"feature\": 1,\n  \"ms\": 10.695642999999999,\n  \"name\": \"Sphere1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -155,7 +155,7 @@ Complete payloads: session.json.
   "params": {
     "name": "save",
     "arguments": {
-      "path": "/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0075/examples/moved_sphere/model.sc",
+      "path": "/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0075/native-workers/worker-2/examples/moved_sphere/model.sc",
       "overwrite": true
     }
   }
@@ -171,7 +171,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bytes\": 97938,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0075/examples/moved_sphere/model.sc\"\n}",
+        "text": "{\n  \"bytes\": 97942,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0075/native-workers/worker-2/examples/moved_sphere/model.sc\"\n}",
         "type": "text"
       }
     ]
