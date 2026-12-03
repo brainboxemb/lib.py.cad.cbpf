@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -218,3 +219,68 @@ def test_targeted_feedback_only_on_exploratory_selection(tmp_path):
     assert not select(tmp_path, "issue/1", True).targeted_feedback
     with pytest.raises(ValueError, match="exploratory"):
         select(tmp_path, "issue/1", False, active_step=True, targeted_feedback=True)
+
+
+@pytest.fixture
+def draft_root(tmp_path):
+    for name in ("step0001", "step0080"):
+        owner = tmp_path / name
+        owner.mkdir()
+        (owner / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nsteps: {step0001: [unit], "
+        "step0080: [static, unit, integration, docs, backend]}\n"
+    )
+    return tmp_path
+
+
+def test_automatic_draft_without_request_is_cheap_and_exploratory(draft_root):
+    result = select(draft_root, "issue/1", False, auto_focus=True)
+    assert result.mode == "focused" and result.strategy == "fail-fast"
+    assert result.strategy_source == "automatic draft default"
+    assert result.steps == {"step0080": ["static", "unit", "docs"]}
+    final = select(draft_root, "issue/1", False, active_step=True)
+    assert final.mode == "qualification"
+    assert final.steps == {
+        "step0080": ["static", "unit", "integration", "docs", "backend"]
+    }
+
+
+def test_automatic_draft_only_ignores_verified_inherited_request(
+    draft_root, monkeypatch
+):
+    body = (
+        "schema: 1\nbranch: old-branch\n"
+        "steps: [step0001]\nlayers: [unit]\n"
+    )
+    request = draft_root / "build.yml"
+    request.write_text(body)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+
+    def git(args, **kwargs):
+        if args[1] == "rev-list":
+            return "merge base head"
+        assert args == ["git", "show", "base:build.yml"]
+        return body.encode()
+
+    monkeypatch.setattr(subprocess, "check_output", git)
+    result = select(draft_root, "issue/1", False, auto_focus=True)
+    assert result.steps == {"step0080": ["static", "unit", "docs"]}
+    with pytest.raises(ValueError, match="branch mismatch"):
+        select(draft_root, "issue/1", True)
+    request.write_text(body + "# changed\n")
+    with pytest.raises(ValueError, match="branch mismatch"):
+        select(draft_root, "issue/1", False, auto_focus=True)
+    request.write_text(body.replace("old-branch", "issue/1"))
+    explicit = select(draft_root, "issue/1", False, auto_focus=True)
+    assert explicit.steps == {"step0001": ["unit"]}
+    assert explicit.mode == "focused"
+
+
+def test_automatic_draft_does_not_ignore_unproven_request(draft_root, monkeypatch):
+    (draft_root / "build.yml").write_text(
+        "schema: 1\nbranch: wrong\nsteps: [step0080]\nlayers: [docs]\n"
+    )
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    with pytest.raises(ValueError, match="branch mismatch"):
+        select(draft_root, "issue/1", False, auto_focus=True)

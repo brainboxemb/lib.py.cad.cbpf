@@ -26,6 +26,7 @@ def main() -> None:
     parser.add_argument("--branch", help="Defaults to the current Git branch")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--focus", action="store_true")
+    mode.add_argument("--auto-focus", action="store_true")
     mode.add_argument("--all-steps", action="store_true")
     mode.add_argument("--active-step", action="store_true")
     mode.add_argument("--extended", action="store_true")
@@ -54,6 +55,7 @@ def main() -> None:
             selected_steps=args.step,
             selected_layers=args.layer,
             targeted_feedback=args.targeted_feedback,
+            auto_focus=args.auto_focus,
         )
     except ValueError as error:
         parser.error(str(error))

@@ -19,6 +19,10 @@ runs:
     - uses: actions/setup-python@v5
       with:
         python-version: "3.12"
+        cache: pip
+        cache-dependency-path: |
+          tools/pyproject.toml
+          step*/pyproject.toml
     - name: Install shared tools
       shell: bash
       run: python -m pip install ./tools
@@ -33,7 +37,7 @@ runs:
       run: |
         args=(--branch "$SOURCE_BRANCH")
         case "$RUN_MODE" in
-          auto-focus) if [[ -f build.yml ]]; then args+=(--focus --targeted-feedback); else args+=(--active-step); fi ;;
+          auto-focus) args+=(--auto-focus) ;;
           active-step) args+=(--active-step) ;;
           focused) args+=(--focus) ;;
           all-steps) args+=(--all-steps) ;;
