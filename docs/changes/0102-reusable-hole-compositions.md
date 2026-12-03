@@ -2,8 +2,10 @@
 
 Status: public composition-first proposal approved by the maintainer on
 2026-12-03. Implement the consumer-facing contract now; keep accepted
-S1–S77 immutable. S80 remains the reserved production step; an independent
-candidate on S77 can be prepared without waiting for Revolve and Loft.
+S1–S77 immutable. Candidate #341 on accepted S77 proposes earlier acceptance
+as S78, since the frontend contract is independent of Revolve and Loft and
+the maintainer requests a consumer-visible release now. Move Revolve and Loft
+to S79/S80; full HUB75 consumer gate remains S81.
 
 ## Actual consumers
 
@@ -152,8 +154,9 @@ material Shape.copy().
 
 Maintainer approved #333 and requested immediate consumer-visible delivery.
 Implement the approved bounded contract; do not extend speculative pattern
-probes. S78/S79 proposals remain separate. Any reordered acceptance requires
-an explicit roadmap reconciliation. 
+probes. Revolve and Loft proposals remain separate (S79/S80). The catalog
+candidate brainboxemb/2026-011-02.cad.solidcraft#379 uses the public API and
+all existing acceptance fixtures unchanged. No promotion until qualification. 
 
 ## Native feasibility results (2026-12-03)
 
