@@ -2,6 +2,7 @@
 
 import subprocess
 import time
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,6 +15,7 @@ class Check:
     layer: str
     command: tuple[str, ...]
     needs: tuple[str, ...] = ()
+    overlap: bool = False
 
 
 @dataclass(frozen=True)
@@ -37,21 +39,36 @@ class CheckRunner:
     def run(self, checks: list[Check], stopped: bool = False) -> dict[str, CheckResult]:
         """Run checks in dependency order, preserving every selected outcome."""
         self._logs.mkdir(parents=True, exist_ok=True)
-        results: dict[str, CheckResult] = {}
+        seen: set[str] = set()
         for check in checks:
-            if check.name in results or any(n not in results for n in check.needs):
+            if check.name in seen or any(n not in seen for n in check.needs):
                 raise ValueError(f"Invalid check graph at {check.name}")
-            unmet = [n for n in check.needs if results[n].status != "passed"]
-            if stopped:
-                result = CheckResult("not_run", "Stopped by fail-fast")
-            elif unmet:
-                result = CheckResult("blocked", "Prerequisites: " + ", ".join(unmet))
-            else:
-                result = self._execute(check)
-            results[check.name] = result
-            if result.status == "failed" and self._strategy == "fail-fast":
-                stopped = True
-        return results
+            seen.add(check.name)
+        results: dict[str, CheckResult] = {}
+        pending: dict[str, Future[CheckResult]] = {}
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            for check in checks:
+                for name in check.needs:
+                    if name in pending:
+                        results[name] = pending.pop(name).result()
+                unmet = [n for n in check.needs if results[n].status != "passed"]
+                if stopped:
+                    result = CheckResult("not_run", "Stopped by fail-fast")
+                elif unmet:
+                    result = CheckResult(
+                        "blocked", "Prerequisites: " + ", ".join(unmet)
+                    )
+                elif check.overlap and self._strategy == "continue-on-error":
+                    pending[check.name] = pool.submit(self._execute, check)
+                    continue
+                else:
+                    result = self._execute(check)
+                results[check.name] = result
+                if result.status == "failed" and self._strategy == "fail-fast":
+                    stopped = True
+            for name, future in pending.items():
+                results[name] = future.result()
+        return {check.name: results[check.name] for check in checks}
 
     def _execute(self, check: Check) -> CheckResult:
         started = time.monotonic()

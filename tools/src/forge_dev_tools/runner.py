@@ -241,6 +241,7 @@ def _checks(
                         str(root / "tools/tests"),
                         f"--junitxml={tests / 'static.xml'}",
                     ),
+                    overlap=True,
                 ),
             ]
         )
