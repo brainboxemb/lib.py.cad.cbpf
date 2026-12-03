@@ -2,7 +2,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from threading import Event
+from threading import Event, Thread
 
 import pytest
 
@@ -146,3 +146,47 @@ def test_invalid_graph_does_not_launch_background_check(tmp_path, monkeypatch):
                 Check("backend", "backend", (), ("missing",)),
             ]
         )
+
+
+def test_check_output_is_visible_before_process_exits(tmp_path, monkeypatch):
+    """Prove console and retained log are updated while the child is alive."""
+    release = tmp_path / "release"
+    ready = Event()
+    messages = []
+    results = []
+
+    def observe(*args, **kwargs):
+        message = str(args[0])
+        messages.append(message)
+        if message == "[backend] native progress\n":
+            ready.set()
+
+    monkeypatch.setattr("builtins.print", observe)
+    script = (
+        "import pathlib, sys, time\n"
+        "print('native progress')\n"
+        f"release = pathlib.Path({str(release)!r})\n"
+        "deadline = time.monotonic() + 10\n"
+        "while not release.exists() and time.monotonic() < deadline:\n"
+        "    time.sleep(0.01)\n"
+        "assert release.exists()\n"
+        "print('native diagnostic', file=sys.stderr)\n"
+        "raise SystemExit(4)\n"
+    )
+    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+    check = Check("backend", "backend", (sys.executable, "-c", script))
+    thread = Thread(target=lambda: results.append(runner.run([check])))
+    thread.start()
+    try:
+        assert ready.wait(5), "Console output was not streamed"
+        assert thread.is_alive()
+        assert "native progress\n" in (tmp_path / "backend.log").read_text()
+    finally:
+        release.touch()
+        thread.join(12)
+    assert not thread.is_alive()
+    assert results[0]["backend"].status == "failed"
+    assert results[0]["backend"].reason == "Exit status 4"
+    assert "[backend] native diagnostic\n" in messages
+    assert any(line.startswith("Finished backend: failed (") for line in messages)
+    assert "native diagnostic\n" in (tmp_path / "backend.log").read_text()
