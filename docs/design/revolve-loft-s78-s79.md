@@ -264,3 +264,28 @@ angle as degrees and offset/origin as lengths. No backend imports in frontend.
 Do not implement Loft or generic plane transforms in S79. Reuse #336's
 independent mount and locator geometric predictions, not a second speculative
 pattern investigation. Preserve S1–S78.
+
+
+## S80 dependent candidate — two-section Loft
+
+Prepare a dependent review candidate while S79 qualifies; do not merge it
+before S79 acceptance or explicit Loft public contract approval. Prefer
+`Loft([foot, tip], name=None)` as the sole initial spelling. Both arguments
+are completed standalone Sketch objects from the active owner; consume
+both roots on successful construction. Require exactly two distinct
+sketches on the same principal Plane with different initial signed normal
+offsets. Each must contain exactly one authored closed region, with no
+patterns or Text2D. Validate exactly one native profile per section.
+Sections retain their authored order; do not sort offsets or freeze lengths.
+`body + loft_tool` and `body - loft_tool` lower to one native join or cut
+with an explicit live target; standalone new body supports an optional
+name. Reuse S79's native sketch identity lifecycle; no new general feature
+manager, rails, arbitrary frames, apex sections, or feature grouping.
+
+Native seam qualification transplants the pinned independent retained-source
+fixture and the existing 0.05 mm / 0.05 mm³ limits from #336; the candidate
+must use only public Forge Sketch, RoundedRectangle2D and Loft APIs.
+A circular frustum exercises new body and independent symbolic height/radius
+edits. Keep S79 implementation and test corrections synchronized when
+rebasing the dependent snapshot. This is a review candidate, not an accepted
+S80 or a consumer release.
