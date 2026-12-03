@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Box, ForgeError, Parameter, Sketch, Text2D
+from forge import Box, Faces, ForgeError, Parameter, Sketch, Text2D
 from forge.backend.solidcraft.commands.sketch import SketchTextCommand
 from forge.backend.solidcraft.text import observe_text, text_regions
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
@@ -11,7 +11,7 @@ from forge.ir.model import ModelIR
 
 def test_symbolic_text_intent():
     body = Box(60, 40, 10)
-    with Sketch("Label", plane=body.top) as sketch:
+    with Sketch("Label", plane=body.face(Faces.TOP)) as sketch:
         Text2D("IO", height=Parameter("height_mm", 6)).move(x=-10, y=-3)
     result = body + sketch.extrude(1)
     model = ModelIR((result.to_ir(),))

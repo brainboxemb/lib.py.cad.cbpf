@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Box, Parameter, Sketch, Text2D
+from forge import Box, Faces, Parameter, Sketch, Text2D
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -15,12 +15,12 @@ from forge.ir.model import ModelIR
 
 @pytest.mark.parametrize("cut", [False, True])
 def test_native_editable_text_and_counters(cut):
-    output, command = _runtime("text2d_cut" if cut else "text2d")
+    output, command = _runtime("text2d_cut" if cut else "text2d_parameterized")
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     plate = Box(60, 40, 10, name="Plate")
-    with Sketch("Label", plane=plate.top) as sketch:
+    with Sketch("Label", plane=plate.face(Faces.TOP)) as sketch:
         Text2D("IO", height=Parameter("letter_height_mm", 6)).move(
             x=Parameter("letter_x_mm", -10), y=-3
         )
@@ -53,7 +53,7 @@ def test_native_editable_text_and_counters(cut):
 
 
 def test_documented_text_example():
-    output, command = _runtime("text2d_example")
+    output, command = _runtime("text2d")
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -61,8 +61,26 @@ def test_documented_text_example():
     model = forge.load_file_model(folder / "model.py")
     assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     with forge:
-        forge.execute(model)
+        result = forge.execute(model)
         _check(forge, backend, 6, -10, False)
+        measured = forge.measure()
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(body) for body in measured],
+            },
+            indent=2,
+        )
+    )
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
 def _check(forge, backend, height, x, cut):
@@ -80,7 +98,9 @@ def _check(forge, backend, height, x, cut):
     ]
     assert len(regions) == 2 and len(holes) == 1
     area = 30.9410358408 * (height / 6) ** 2
-    assert sum(region["area_mm2"] for region in regions) == pytest.approx(area, rel=1e-5)
+    assert sum(region["area_mm2"] for region in regions) == pytest.approx(
+        area, rel=1e-5
+    )
     assert body.volume_mm3 == pytest.approx(24000 + (-area if cut else area))
     (letter,) = [region for region in regions if not region["holes"]]
     (counter,) = [
