@@ -99,7 +99,7 @@ def select(
         data = yaml.safe_load(override.read_text(encoding="utf-8"))
         required = {"schema", "branch", "steps", "layers"}
         optional = {"run_strategy", "model_collections", "risk_reason"}
-        if not required <= set(data) <= required | optional:
+        if not isinstance(data, dict) or not required <= set(data) <= required | optional:
             raise ValueError("Unknown or missing override keys")
         if data["schema"] != 1 or data["branch"] != branch:
             raise ValueError("Override schema or branch mismatch")
@@ -187,12 +187,15 @@ def _inherited_override(root: Path, override: Path, branch: str) -> bool:
     try:
         current = override.read_bytes()
         data = yaml.safe_load(current)
-        if not isinstance(data, dict) or data.get("branch") == branch:
+        if not isinstance(data, dict):
+            return False
+        owner = data.get("branch")
+        if not isinstance(owner, str) or not owner.strip() or owner == branch:
             return False
         parents = subprocess.check_output(
             ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
         ).split()
-        if len(parents) != 3:
+        if len(parents) != 3 or not re.fullmatch(r"[0-9a-f]{40}", parents[1]):
             return False
         before = subprocess.check_output(
             ["git", "show", f"{parents[1]}:build.yml"], cwd=root

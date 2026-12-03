@@ -249,18 +249,17 @@ def test_automatic_draft_without_request_is_cheap_and_exploratory(draft_root):
 def test_automatic_draft_only_ignores_verified_inherited_request(
     draft_root, monkeypatch
 ):
-    body = (
-        "schema: 1\nbranch: old-branch\n"
-        "steps: [step0001]\nlayers: [unit]\n"
-    )
+    body = "schema: 1\nbranch: old-branch\nsteps: [step0001]\nlayers: [unit]\n"
     request = draft_root / "build.yml"
     request.write_text(body)
     monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
 
+    base = "a" * 40
+
     def git(args, **kwargs):
         if args[1] == "rev-list":
-            return "merge base head"
-        assert args == ["git", "show", "base:build.yml"]
+            return f"merge {base} head"
+        assert args == ["git", "show", f"{base}:build.yml"]
         return body.encode()
 
     monkeypatch.setattr(subprocess, "check_output", git)
@@ -283,4 +282,11 @@ def test_automatic_draft_does_not_ignore_unproven_request(draft_root, monkeypatc
     )
     monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     with pytest.raises(ValueError, match="branch mismatch"):
+        select(draft_root, "issue/1", False, auto_focus=True)
+
+
+@pytest.mark.parametrize("body", ["", "[]", "schema: 1\n"])
+def test_automatic_draft_rejects_malformed_request(draft_root, body):
+    (draft_root / "build.yml").write_text(body)
+    with pytest.raises(ValueError, match="override keys"):
         select(draft_root, "issue/1", False, auto_focus=True)
