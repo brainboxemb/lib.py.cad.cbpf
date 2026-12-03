@@ -19,14 +19,14 @@ def owners(tmp_path):
             f'[project]\nname = "{owner.name}"\nversion = "1"\n'
         )
         (owner / "src/forge/frontend/local.py").write_text("x = 1\n")
-        for name in ("core", "edge", "heavy"):
+        for name in ("core", "edge", "heavy", "smoke"):
             (owner / f"tests/backend/test_{name}.py").write_text(
                 f"def test_{name}():\n    assert True\n"
             )
     (after / "model-collections.yml").write_text(
         "schema: 1\ncollections:\n"
         "  core: [test_core.py]\n  edges: [test_edge.py]\n"
-        "  heavy: [test_heavy.py]\ndependencies:\n"
+        "  heavy: [test_heavy.py]\n  primary-smoke: [test_smoke.py]\ndependencies:\n"
         "  src/forge/frontend/local.py: [edges]\n"
     )
     return before, after
@@ -39,7 +39,7 @@ def test_local_selection_and_escalation(tmp_path, owners, monkeypatch):
     )
     (after / "src/forge/frontend/local.py").write_text("x = 2\n")
     result = plan_models(tmp_path, after, ("edges",), "local")
-    assert result.effective == ("core", "edges")
+    assert result.effective == ("core", "edges", "primary-smoke")
     assert plan_models(tmp_path, after, ("edges",), "local").effective
     (after / "src/forge/ir").mkdir()
     (after / "src/forge/ir/change.py").write_text("x = 2\n")
@@ -60,7 +60,7 @@ def test_plugin_records_selected_and_omitted(tmp_path, owners):
         "FORGE_MODEL_PLAN": json.dumps(
             {
                 "requested": ["edges"],
-                "effective": ["core", "edges"],
+                "effective": ["core", "edges", "primary-smoke"],
                 "reason": "local",
                 "escalation": "",
             }
@@ -84,7 +84,62 @@ def test_plugin_records_selected_and_omitted(tmp_path, owners):
     )
     assert result.returncode == 0, result.stdout + result.stderr
     report = json.loads((evidence / "tests/model-selection.json").read_text())
-    assert len(report["collected"]) == 3
-    assert len(report["selected"]) == 2
+    assert len(report["collected"]) == 4
+    assert len(report["selected"]) == 3
     assert len(report["omitted"]) == 1
     assert "test_heavy" in report["omitted"][0]
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_escalated_order_and_fail_fast(tmp_path, owners, fails):
+    _, after = owners
+    evidence = tmp_path / "evidence"
+    (evidence / "tests").mkdir(parents=True)
+    order = tmp_path / "order.txt"
+    for name in ("core", "edge", "heavy", "smoke"):
+        body = (
+            f"def test_{name}():\n"
+            f"    with open({str(order)!r}, 'a') as stream:\n"
+            f"        stream.write({name!r} + '\\n')\n"
+            f"    assert {not (fails and name == 'edge')}\n"
+        )
+        (after / f"tests/backend/test_{name}.py").write_text(body)
+    env = {
+        **os.environ,
+        "FORGE_STEP": str(after),
+        "FORGE_EVIDENCE": str(evidence),
+        "FORGE_MODEL_PLAN": json.dumps(
+            {
+                "requested": ["edges"],
+                "effective": [],
+                "reason": "shared change",
+                "escalation": "Broad change",
+            }
+        ),
+    }
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-p",
+            "forge_dev_tools.model_collections",
+            str(after / "tests/backend"),
+            "-q",
+            "-x",
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == int(fails), result.stdout + result.stderr
+    report = json.loads((evidence / "tests/model-selection.json").read_text())
+    assert len(report["selected"]) == len(report["collected"]) == 4
+    assert not report["omitted"]
+    assert len(report["stages"]["targeted"]) == 1
+    assert len(report["stages"]["smoke"]) == 2
+    assert len(report["stages"]["full"]) == 1
+    expected = ["edge"] if fails else ["edge", "core", "smoke", "heavy"]
+    assert order.read_text().splitlines() == expected

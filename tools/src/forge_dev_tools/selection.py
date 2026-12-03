@@ -124,6 +124,9 @@ def select(
             name: selected_layers if selected_layers is not None else steps[name]
             for name in names
         }
+    if (focus or explicit) and source == "ci.yml":
+        selected_strategy = "fail-fast"
+        source = "focused default"
     if strategy is not None:
         _validate_strategy(strategy)
         selected_strategy = strategy

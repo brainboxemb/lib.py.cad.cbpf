@@ -1,5 +1,7 @@
 schema: 1
 branch: issue/317-edge-provenance-s75
 steps: [step0075]
-layers: [static, unit, integration]
+layers: [backend]
 run_strategy: fail-fast
+model_collections: [edge-lineage, edges]
+risk_reason: Exact named profile and operation face provenance; shared backend changes require full fallback after targeted and smoke cases.
