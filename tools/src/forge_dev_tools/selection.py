@@ -83,7 +83,7 @@ def select(
         _validate(data["steps"], tuple(steps))
         for step in data["steps"]:
             _validate(data["layers"], tuple(steps[step]))
-        if "run_strategy" in data:
+        if "run_strategy" in data and focus and not explicit:
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
             source = "build.yml"

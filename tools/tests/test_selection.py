@@ -28,7 +28,8 @@ def test_selection(tmp_path: Path) -> None:
     assert focused.strategy_source == "build.yml"
     normal = select(tmp_path, "issue/3", False)
     assert normal.steps == full
-    assert normal.strategy == "fail-fast"
+    assert normal.strategy == "continue-on-error"
+    assert normal.strategy_source == "ci.yml"
     permanent = select(tmp_path, "dev", False)
     assert permanent.steps == full
     assert permanent.strategy == "continue-on-error"
