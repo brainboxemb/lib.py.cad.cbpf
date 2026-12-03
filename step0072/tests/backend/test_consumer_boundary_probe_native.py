@@ -159,3 +159,101 @@ def test_probe_symbolic_diagonal_slot_rigid_translation(angle):
             (output / "reopen-session.json").write_text(
                 json.dumps(reopened.trace, indent=2)
             )
+
+
+@pytest.mark.parametrize("side", ["top", "bottom"])
+def test_probe_symbolic_explicit_datum_through_all(side):
+    """Prove native same-owner cut with the authored associative frame."""
+    output, command = _runtime(f"probe_explicit_datum_{side}")
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    sign = 1 if side == "top" else -1
+    with forge:
+        try:
+            for name, value in (("height_mm", 18), ("x_mm", 13)):
+                _query(
+                    backend,
+                    "parameters.add",
+                    {"name": name, "expression": value, "unit": "mm"},
+                )
+            _query(
+                backend,
+                "solid.box",
+                {
+                    "length": 100,
+                    "width": 80,
+                    "height": "height_mm",
+                    "center": ["x_mm", 7, 0],
+                    "body_name": "Plate",
+                    "operation": "new",
+                },
+            )
+            sketch = _query(
+                backend,
+                "sketch.create",
+                {
+                    "name": "Datum holes",
+                    "frame": "component",
+                    "plane": {
+                        "origin": ["x_mm", 7, f"{sign} * height_mm / 2"],
+                        "x_dir": [1, 0, 0],
+                        "y_dir": [0, sign, 0],
+                    },
+                },
+            )["sketch"]
+            _query(
+                backend,
+                "sketch.circle.center",
+                {"center": [12, 9], "diameter": 8},
+            )
+            _query(backend, "sketch.finish", {})
+            _query(
+                backend,
+                "solid.extrude",
+                {
+                    "sketch": sketch,
+                    "through_all": True,
+                    "direction": "negative",
+                    "operation": "cut",
+                    "targets": ["Plate"],
+                },
+            )
+            _verify_datum_cut(forge, backend, sketch, sign, 13, 18)
+            forge.save(output / "datum.sc")
+        finally:
+            (output / "datum-session.json").write_text(
+                json.dumps(backend.trace, indent=2)
+            )
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        try:
+            _query(reopened, "doc.open", {"path": str(output / "datum.sc")})
+            for x, height in ((13, 18), (13, 24), (25, 24)):
+                for name, value in (("height_mm", height), ("x_mm", x)):
+                    changed = _query(
+                        reopened,
+                        "parameters.change",
+                        {"name": name, "expression": value},
+                    )
+                    assert changed["errors"] == []
+                _verify_datum_cut(fresh, reopened, sketch, sign, x, height)
+        finally:
+            (output / "datum-reopen-session.json").write_text(
+                json.dumps(reopened.trace, indent=2)
+            )
+
+
+def _verify_datum_cut(forge, backend, sketch, sign, x, height):
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx((100 * 80 - math.pi * 16) * height)
+    observed = _query(backend, "sketch.inspect", {"sketch": sketch})
+    plane = observed["plane"]
+    assert plane["origin"] == pytest.approx((x, 7, sign * height / 2))
+    assert plane["x_dir"] == pytest.approx((1, 0, 0))
+    assert plane["y_dir"] == pytest.approx((0, sign, 0))
+    (profile,) = observed["profiles"]
+    assert profile["centroid_sketch"] == pytest.approx((12, 9))
