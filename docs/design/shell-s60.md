@@ -27,8 +27,7 @@ Maintain production shape method, default TOP and inward wall. Wall is positive 
 Native feasibility #240 run 47054890237 passed the three valid native
 shell cases and impossible-thickness failure on the existing runtime.
 Preserve existing production method, exact cardinal Face selection,
-one inward thickness and no tangent chaining. Proposed bounded first
-slice Box/Cylinder and simple filleted body where independently qualified.
+one inward thickness and no tangent chaining. Proposed bounded first slice Box/Cylinder and independent ellipse extrusion with exact open caps; simple filleted body where independently qualified. Production ShellShape at pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 accepts a single Faces or a nonempty list/tuple. Recommend retain both list and tuple and normalize to an immutable tuple; reject duplicate Faces and non-Faces inputs rather than silently coercing strings. This is a proposed typed validation choice, not approved yet.
 Explicitly reject unavailable/ambiguous planar faces, missing exact names,
 empty or duplicate selectors, invalid literal/symbolic thickness and
 unqualified histories. Do not infer openings from nominal dimensions.
@@ -57,4 +56,4 @@ until the exact downstream selection is independently proven. Mitcad
 remains unsupported unless separately demonstrated. No public source
 implementation until reviewed.
 
-Follow-up raw native probe #295 at cb84cc1158e782f7a2ca5562b4eb830601c77190 investigates true ellipse inward offset. Independent convex inner parallel area A - P*t + pi*t^2 (valid below minimum curvature radius), numerically integrated ellipse perimeter, and a 45-degree normal-offset ray distinguish true wall thickness from a scaled ellipse. Saved wall/major/height edits are included. Results pending; do not advertise OvalTube until proven.
+Follow-up raw native probe #295 at cb84cc1158e782f7a2ca5562b4eb830601c77190 investigates true ellipse inward offset. Independent convex inner parallel area A - P*t + pi*t^2 (valid below minimum curvature radius), numerically integrated ellipse perimeter, and a 45-degree normal-offset ray distinguish true wall thickness from a scaled ellipse. Saved wall/major/height edits are included. Run 47121855951 native test passed, including analytic volume and exact normal-offset ray, both ends open, save/reopen and wall/major/height edits. The edited 64 x 40 x 36, t=3 model volume is 16860.997732566942 mm³; independent expected 16860.99524343976 mm³ (difference 0.00248912718 mm³). Normal-offset ray depth was 0.999999999999998 mm from a point 1 mm inside the expected inner wall, center axial ray missed. This proves the tested true offset ellipse; no scaled-ellipse approximation. Public Shell lowering and future OvalTube composition must still be separately qualified.

@@ -21,9 +21,7 @@ Keep production spelling and baseline semantics; decide reproducible default fon
 ## S71 implementation review (after S70)
 
 Proposed default: preserve production DejaVu Sans Bold explicitly; do not
-silently use native Liberation Sans. Runtime support for the tested font is
-proven by the IO experiment, but font identity and missing-font handling
-still need an explicit native check. First slice single nonblank line of
+silently use native Liberation Sans. Runtime support for the tested font, exact saved font identity and missing-font rejection are proven by the IO experiments #240 and #295. First slice single nonblank line of
 literal text in a single-entity attached sketch, with symbolic height and
 baseline XY. Require the exact receiver and finite join/cut. Defer standalone
 multi-body extrusion, mixed-entity sketches, text rotation, patterning,
@@ -55,4 +53,4 @@ mutation where possible. New source imports must be reflected in the
 exact architecture guard and public API YAML bindings; use executable
 documentation and native evidence. No unapproved public implementation.
 
-Follow-up raw native boundary probe #295 at cb84cc1158e782f7a2ca5562b4eb830601c77190 investigates missing-font rejection, native edit_text on the saved link, actual counter/letter ray hits and standalone text cardinality. Results pending; no public contract expansion inferred from the schema.
+Follow-up raw native boundary probe #295 at cb84cc1158e782f7a2ca5562b4eb830601c77190 investigates missing-font rejection, native edit_text on the saved link, actual counter/letter ray hits and standalone text cardinality. Native run 47121855951 passed all five new cases; overall formatting-only failure corrected at 72bb4cbd394d674cc443610b95f567869eb9020b, strengthened metadata/cardinality assertions awaiting rerun. Artifact 15730543408 inspected: native sketch.inspect.links contains {id: j1, kind: text, source: {type: text, font: DejaVu Sans Bold, text: IO, height: 6, at: [-10,-3], angle: 0}}. Direct edit_text after reopening retained j1, height 8, same font and baseline. IO creates 20 actual curves and 3 observed profiles; two material regions (areas 9.2833221701 and 21.6577136707 mm² at height 6), one counter (9.7374763857 mm²), correct raised/cut ray hits and area scaling. Unknown font explicitly rejected. Standalone IO native extrude returns two independently closed bodies, Body1 and Body2; one Shape is not a valid general result. Keep standalone sketch authoring as a possible separately reviewed scope; attached single-entity text add/cut is the proven one-body public target. Do not silently union or pick one glyph.
