@@ -1,5 +1,12 @@
 modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
 symbols:
+  forge.Text2D:
+    concept: primitives2d.text
+    group: Primitives 2D
+    example: examples/text2d/model.py
+    ir_evidence: ../examples/text2d/ir.json
+    execution_evidence: ../examples/text2d/execution.json
+    verification_evidence: ../examples/text2d/verification.json
   forge.Box:
     concept: primitives3d.box
     group: Primitives 3D
