@@ -1,0 +1,1009 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.54.1"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "width_mm",
+            "expression": 24.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 24.0,\n  \"name\": \"width_mm\",\n  \"unit\": \"mm\",\n  \"value\": 24.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Profile1",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Profile1\",\n  \"projected\": null,\n  \"sketch\": 1,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                0
+              ],
+              [
+                60,
+                12
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                12,
+                60
+              ],
+              [
+                0,
+                60
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\"\n    ],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\",\n      \"l5\",\n      \"l6\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\",\n      \"l2.end\",\n      \"l3.end\",\n      \"l4.end\",\n      \"l5.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\",\n    \"l5\",\n    \"l6\"\n  ],\n  \"sketch\": {\n    \"dof\": 10,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 1,
+            "direction": "symmetric",
+            "operation": "new",
+            "distance": "width_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 2,\n  \"ms\": 4.024047,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 1,\n      \"type\": \"coincident\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        60.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        0.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        60.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        60.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        12.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        60.0,\n        12.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l4.end\",\n      \"end_at\": [\n        12.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        12.0,\n        12.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l5.end\",\n      \"end_at\": [\n        0.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5\",\n      \"start\": \"l4.end\",\n      \"start_at\": [\n        12.0,\n        60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l1.start\",\n      \"end_at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6\",\n      \"start\": \"l5.end\",\n      \"start_at\": [\n        0.0,\n        60.0\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 10,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 1,\n  \"links\": [],\n  \"name\": \"Profile1\",\n  \"planar_dof\": 10,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        60.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        60.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        60.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        60.0,\n        12.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        12.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        12.0,\n        12.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        12.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4.end\",\n      \"link\": null,\n      \"world\": [\n        12.0,\n        60.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5.end\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        60.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 1296.0,\n      \"centroid_sketch\": [\n        19.333333333333332,\n        19.333333333333332\n      ],\n      \"curves\": [\n        \"l1\",\n        \"l2\",\n        \"l3\",\n        \"l4\",\n        \"l5\",\n        \"l6\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": false,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"edges\": [\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 0,\n      \"length\": 60.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        0.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 1,\n      \"length\": 60.0,\n      \"mid\": [\n        30.0,\n        0.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        0.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 2,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        60.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 3,\n      \"length\": 48.0,\n      \"mid\": [\n        36.0,\n        12.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        60.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 4,\n      \"length\": 48.0,\n      \"mid\": [\n        12.0,\n        36.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        12.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 5,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        12.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 6,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 7,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 8,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l5|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 9,\n      \"length\": 60.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 10,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l6\",\n      \"start\": [\n        0.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 11,\n      \"length\": 60.0,\n      \"mid\": [\n        30.0,\n        0.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        0.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 12,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 13,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 14,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 15,\n      \"length\": 48.0,\n      \"mid\": [\n        36.0,\n        12.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 16,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l3|F2:side:l4\",\n      \"start\": [\n        12.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 17,\n      \"length\": 48.0,\n      \"mid\": [\n        12.0,\n        36.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        12.0,\n        12.0,\n        -12.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 1296.0,\n      \"centroid\": [\n        19.333333333333332,\n        19.333333333333332,\n        12.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        13.746647620532608,\n        5.694047881588442,\n        12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        6.0,\n        60.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        7.416407864998738,\n        60.0,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        0.0,\n        30.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        50.31098884280702,\n        -2.3109888428070238\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.689011157192976,\n        0.0,\n        -2.3109888428070238\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        60.0,\n        6.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        60.0,\n        4.583592135001262,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1152.0,\n      \"centroid\": [\n        36.0,\n        12.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        50.83281572999748,\n        12.0,\n        -2.8328157299974763\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1152.0,\n      \"centroid\": [\n        12.0,\n        36.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        12.0,\n        21.167184270002522,\n        -2.8328157299974763\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1296.0,\n      \"centroid\": [\n        19.333333333333332,\n        19.333333333333332,\n        -12.0\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        5.694047881588442,\n        13.746647620532608,\n        -12.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"edges\": [\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 0,\n      \"length\": 60.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        0.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 1,\n      \"length\": 60.0,\n      \"mid\": [\n        30.0,\n        0.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        0.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 2,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        60.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 3,\n      \"length\": 48.0,\n      \"mid\": [\n        36.0,\n        12.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        60.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 4,\n      \"length\": 48.0,\n      \"mid\": [\n        12.0,\n        36.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        12.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 5,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        12.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 6,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 7,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 8,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l5|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 9,\n      \"length\": 60.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 10,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l6\",\n      \"start\": [\n        0.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 11,\n      \"length\": 60.0,\n      \"mid\": [\n        30.0,\n        0.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        0.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 12,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 13,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 14,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 15,\n      \"length\": 48.0,\n      \"mid\": [\n        36.0,\n        12.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 16,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l3|F2:side:l4\",\n      \"start\": [\n        12.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 17,\n      \"length\": 48.0,\n      \"mid\": [\n        12.0,\n        36.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        12.0,\n        12.0,\n        -12.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 1296.0,\n      \"centroid\": [\n        19.333333333333332,\n        19.333333333333332,\n        12.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        13.746647620532608,\n        5.694047881588442,\n        12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        6.0,\n        60.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        7.416407864998738,\n        60.0,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        0.0,\n        30.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        50.31098884280702,\n        -2.3109888428070238\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.689011157192976,\n        0.0,\n        -2.3109888428070238\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        60.0,\n        6.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        60.0,\n        4.583592135001262,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1152.0,\n      \"centroid\": [\n        36.0,\n        12.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        50.83281572999748,\n        12.0,\n        -2.8328157299974763\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1152.0,\n      \"centroid\": [\n        12.0,\n        36.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        12.0,\n        21.167184270002522,\n        -2.8328157299974763\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1296.0,\n      \"centroid\": [\n        19.333333333333332,\n        19.333333333333332,\n        -12.0\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        5.694047881588442,\n        13.746647620532608,\n        -12.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.fillet",
+          "params": {
+            "body": "Body1",
+            "edges": [
+              {
+                "body": "Body1",
+                "index": 16
+              }
+            ],
+            "tangent_chain": false,
+            "radius": 4.0,
+            "fit": "exact"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 3.144121,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"edges\": [\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 0,\n      \"length\": 60.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        0.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 1,\n      \"length\": 60.0,\n      \"mid\": [\n        30.0,\n        0.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        0.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 2,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        60.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 3,\n      \"length\": 44.0,\n      \"mid\": [\n        38.0,\n        12.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        60.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 4,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        12.000000000000002\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 5,\n      \"length\": 44.0,\n      \"mid\": [\n        12.0,\n        38.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        12.0,\n        16.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 6,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        12.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 7,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 8,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 9,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l5|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 10,\n      \"length\": 60.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 11,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l6\",\n      \"start\": [\n        0.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 12,\n      \"length\": 60.0,\n      \"mid\": [\n        30.0,\n        0.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        0.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 13,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 14,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 15,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 16,\n      \"length\": 44.0,\n      \"mid\": [\n        38.0,\n        12.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 17,\n      \"length\": 24.0,\n      \"mid\": [\n        16.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l3|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 18,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        16.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 19,\n      \"length\": 44.0,\n      \"mid\": [\n        12.0,\n        38.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 20,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        -12.000000000000002\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 1299.4336293856404,\n      \"centroid\": [\n        19.314863253937006,\n        19.314863253937006,\n        12.000000000000002\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        17.196491498017238,\n        5.732163832672414,\n        12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        6.0,\n        60.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        7.416407864998738,\n        60.0,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        0.0,\n        30.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        50.31098884280702,\n        -2.3109888428070238\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.689011157192976,\n        0.0,\n        -2.3109888428070238\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        60.0,\n        6.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        60.0,\n        4.583592135001262,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1056.0000000000002,\n      \"centroid\": [\n        38.0,\n        12.0,\n        -1.0765799026668185e-16\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        50.834449908009404,\n        12.0,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1056.0,\n      \"centroid\": [\n        12.0,\n        38.0,\n        1.0765799026668185e-16\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        0.0\n      ],\n      \"point\": [\n        12.0,\n        50.834449908009404,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1299.433629385641,\n      \"centroid\": [\n        19.314863253937002,\n        19.314863253937002,\n        -12.0\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        5.732163832672414,\n        17.196491498017238,\n        -12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 150.7964473723101,\n      \"centroid\": [\n        13.48681579438226,\n        13.486815794382258,\n        6.402365687396621e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          16.0,\n          16.0,\n          -24.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l3|F2:side:l4)\",\n      \"plane_normal\": null,\n      \"point\": [\n        13.44532301335137,\n        12.922074482075976,\n        -4.370013195940643\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.chamfer",
+          "params": {
+            "body": "Body1",
+            "edges": [
+              {
+                "body": "Body1",
+                "index": 11
+              }
+            ],
+            "tangent_chain": false,
+            "distance": 6.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 7.7884139999999995,\n  \"name\": \"Chamfer1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"edges\": [\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        12.0\n      ],\n      \"index\": 0,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        6.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l6|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        0.0,\n        6.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        12.0\n      ],\n      \"index\": 1,\n      \"length\": 54.0,\n      \"mid\": [\n        0.0,\n        33.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        0.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 2,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l5|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        -12.0\n      ],\n      \"index\": 3,\n      \"length\": 54.0,\n      \"mid\": [\n        0.0,\n        33.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        0.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        5.999999999999984,\n        -1.2434497875801753e-14,\n        -12.0\n      ],\n      \"index\": 4,\n      \"length\": 8.485281374238568,\n      \"mid\": [\n        2.9999999999999853,\n        2.9999999999999862,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        -1.3322676295501878e-14,\n        5.999999999999985,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 5,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 6,\n      \"length\": 44.0,\n      \"mid\": [\n        12.0,\n        38.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 7,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        -12.000000000000002\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 8,\n      \"length\": 44.0,\n      \"mid\": [\n        38.0,\n        12.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 9,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 10,\n      \"length\": 54.0,\n      \"mid\": [\n        33.0,\n        0.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        6.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 11,\n      \"length\": 24.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        6.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 12,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l2\",\n      \"start\": [\n        60.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 13,\n      \"length\": 54.0,\n      \"mid\": [\n        33.0,\n        0.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        6.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        -1.4210854715202004e-14,\n        5.999999999999986,\n        12.0\n      ],\n      \"index\": 14,\n      \"length\": 8.485281374238575,\n      \"mid\": [\n        2.999999999999987,\n        2.9999999999999845,\n        12.0\n      ],\n      \"name\": \"F2:top|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        5.9999999999999885,\n        -1.687538997430238e-14,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 15,\n      \"length\": 12.0,\n      \"mid\": [\n        60.0,\n        6.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        60.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 16,\n      \"length\": 44.0,\n      \"mid\": [\n        38.0,\n        12.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        60.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 17,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        12.000000000000002\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 18,\n      \"length\": 44.0,\n      \"mid\": [\n        12.0,\n        38.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        12.0,\n        16.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 19,\n      \"length\": 12.0,\n      \"mid\": [\n        6.0,\n        60.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        12.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 20,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 21,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        16.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 22,\n      \"length\": 24.0,\n      \"mid\": [\n        16.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l3|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 23,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 1296.0,\n      \"centroid\": [\n        -2.3684757858670013e-15,\n        32.99999999999999,\n        7.017706032198519e-16\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        2.631639762074444e-16,\n        -5.921189464667499e-16\n      ],\n      \"point\": [\n        0.0,\n        15.453426594611676,\n        2.5465734053883122\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1281.433629385641,\n      \"centroid\": [\n        19.55802000481941,\n        19.55802000481941,\n        -11.999999999999996\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        5.623656748785785,\n        18.006741173923896,\n        -12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1296.0000000000002,\n      \"centroid\": [\n        33.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        15.453426594611686,\n        0.0,\n        -2.5465734053883144\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1281.4336293856406,\n      \"centroid\": [\n        19.558020004819415,\n        19.558020004819426,\n        12.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        5.62365674878578,\n        18.0067411739239,\n        12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        6.0,\n        60.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        7.416407864998738,\n        60.0,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1056.0,\n      \"centroid\": [\n        12.0,\n        38.0,\n        1.0765799026668185e-16\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        0.0\n      ],\n      \"point\": [\n        12.0,\n        50.834449908009404,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 150.79644737231007,\n      \"centroid\": [\n        13.48681579438226,\n        13.486815794382258,\n        -4.505368446686512e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          16.0,\n          16.0,\n          -12.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F3:blend(F2:side:l3|F2:side:l4)\",\n      \"plane_normal\": null,\n      \"point\": [\n        13.44532301335137,\n        12.922074482075976,\n        11.629986804059353\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 1056.0000000000002,\n      \"centroid\": [\n        38.0,\n        12.0,\n        -1.0765799026668185e-16\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        50.834449908009404,\n        12.0,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 288.0,\n      \"centroid\": [\n        60.0,\n        6.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        60.0,\n        4.583592135001262,\n        -7.416407864998738\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 203.6467529817257,\n      \"centroid\": [\n        2.999999999999995,\n        2.999999999999995,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:blend(F2:side:l1|F2:side:l6)\",\n      \"plane_normal\": [\n        -0.7071067811865459,\n        -0.7071067811865492,\n        0.0\n      ],\n      \"point\": [\n        3.51471862576143,\n        2.485281374238571,\n        8.48528137423857\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.chamfer",
+          "params": {
+            "body": "Body1",
+            "edges": [
+              {
+                "body": "Body1",
+                "index": 12
+              },
+              {
+                "body": "Body1",
+                "index": 2
+              }
+            ],
+            "tangent_chain": false,
+            "distance": 3.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 10.832173000000001,\n  \"name\": \"Chamfer2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"edges\": [\n    {\n      \"end\": [\n        3.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 0,\n      \"length\": 24.0,\n      \"mid\": [\n        3.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l5|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        3.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        3.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 1,\n      \"length\": 9.0,\n      \"mid\": [\n        7.5,\n        60.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        12.0,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 2,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        3.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 3,\n      \"length\": 9.0,\n      \"mid\": [\n        7.5,\n        60.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        12.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        1.7763568394002505e-15,\n        57.0,\n        -12.0\n      ],\n      \"index\": 4,\n      \"length\": 4.242640687119284,\n      \"mid\": [\n        1.5000000000000013,\n        58.5,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        3.000000000000001,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 5,\n      \"length\": 44.0,\n      \"mid\": [\n        12.0,\n        38.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 6,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        -12.000000000000002\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 7,\n      \"length\": 44.0,\n      \"mid\": [\n        38.0,\n        12.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 8,\n      \"length\": 9.0,\n      \"mid\": [\n        60.0,\n        7.5,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        60.0,\n        3.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        3.000000000000001,\n        -12.0\n      ],\n      \"index\": 9,\n      \"length\": 4.242640687119284,\n      \"mid\": [\n        58.5,\n        1.5000000000000013,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        57.0,\n        1.7763568394002505e-15,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 10,\n      \"length\": 51.0,\n      \"mid\": [\n        31.5,\n        0.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        6.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        5.999999999999984,\n        -1.2434497875801753e-14,\n        -12.0\n      ],\n      \"index\": 11,\n      \"length\": 8.485281374238568,\n      \"mid\": [\n        2.9999999999999853,\n        2.9999999999999862,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        -1.3322676295501878e-14,\n        5.999999999999985,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        -12.0\n      ],\n      \"index\": 12,\n      \"length\": 51.0,\n      \"mid\": [\n        0.0,\n        31.5,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        0.0,\n        57.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        57.0,\n        12.0\n      ],\n      \"index\": 13,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        57.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l6|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        0.0,\n        57.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        12.0\n      ],\n      \"index\": 14,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        6.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l6|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        0.0,\n        6.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        12.0\n      ],\n      \"index\": 15,\n      \"length\": 51.0,\n      \"mid\": [\n        0.0,\n        31.5,\n        12.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        0.0,\n        57.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        3.0000000000000018,\n        60.0,\n        12.0\n      ],\n      \"index\": 16,\n      \"length\": 4.242640687119285,\n      \"mid\": [\n        1.5000000000000018,\n        58.5,\n        12.0\n      ],\n      \"name\": \"F2:top|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        1.7763568394002505e-15,\n        57.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        -1.4210854715202004e-14,\n        5.999999999999986,\n        12.0\n      ],\n      \"index\": 17,\n      \"length\": 8.485281374238575,\n      \"mid\": [\n        2.999999999999987,\n        2.9999999999999845,\n        12.0\n      ],\n      \"name\": \"F2:top|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        5.9999999999999885,\n        -1.687538997430238e-14,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 18,\n      \"length\": 51.0,\n      \"mid\": [\n        31.5,\n        0.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        6.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        1.7763568394002505e-15,\n        12.0\n      ],\n      \"index\": 19,\n      \"length\": 4.242640687119284,\n      \"mid\": [\n        58.5,\n        1.5000000000000013,\n        12.0\n      ],\n      \"name\": \"F2:top|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        60.0,\n        3.000000000000001,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 20,\n      \"length\": 9.0,\n      \"mid\": [\n        60.0,\n        7.5,\n        12.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        60.0,\n        3.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 21,\n      \"length\": 44.0,\n      \"mid\": [\n        38.0,\n        12.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        60.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 22,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        12.000000000000002\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 23,\n      \"length\": 44.0,\n      \"mid\": [\n        12.0,\n        38.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        12.0,\n        16.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 24,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        16.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 25,\n      \"length\": 24.0,\n      \"mid\": [\n        16.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l3|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 26,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F2:side:l3\",\n      \"start\": [\n        60.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        3.0,\n        12.0\n      ],\n      \"index\": 27,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        3.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        60.0,\n        3.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 28,\n      \"length\": 24.0,\n      \"mid\": [\n        57.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        57.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 29,\n      \"length\": 24.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        6.0,\n        0.0,\n        -12.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 216.0,\n      \"centroid\": [\n        7.500000000000001,\n        60.00000000000001,\n        -5.263279524148891e-16\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        8.316005617976298,\n        60.0,\n        -8.316005617976298\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1272.433629385641,\n      \"centroid\": [\n        19.484181935295453,\n        19.484181935295453,\n        -11.999999999999996\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        5.5971931609211385,\n        17.950240312612824,\n        -12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1223.9999999999998,\n      \"centroid\": [\n        -2.3684757858670013e-15,\n        31.499999999999993,\n        7.430512269386667e-16\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        15.317558657916091,\n        2.6824413420839024\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1272.4336293856404,\n      \"centroid\": [\n        19.484181935295453,\n        19.484181935295464,\n        12.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        5.597193160921133,\n        17.950240312612827,\n        12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1056.0,\n      \"centroid\": [\n        12.0,\n        38.0,\n        1.0765799026668185e-16\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        0.0\n      ],\n      \"point\": [\n        12.0,\n        50.834449908009404,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 150.79644737231007,\n      \"centroid\": [\n        13.48681579438226,\n        13.486815794382258,\n        -4.505368446686512e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          16.0,\n          16.0,\n          -12.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F3:blend(F2:side:l3|F2:side:l4)\",\n      \"plane_normal\": null,\n      \"point\": [\n        13.44532301335137,\n        12.922074482075976,\n        11.629986804059353\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 1056.0000000000002,\n      \"centroid\": [\n        38.0,\n        12.0,\n        -1.0765799026668185e-16\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        50.834449908009404,\n        12.0,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 216.0,\n      \"centroid\": [\n        60.0,\n        7.5,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        60.0,\n        6.6839943820237036,\n        -8.316005617976298\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 101.82337649086286,\n      \"centroid\": [\n        58.5,\n        1.5000000000000004,\n        -5.582550964208979e-16\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F5:blend(F2:side:l1|F2:side:l2)\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        -0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        58.631562595568475,\n        1.6315625955684754,\n        -10.064737263394298\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1224.0,\n      \"centroid\": [\n        31.5,\n        2.9605947323337506e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        3.483052626275001e-17,\n        -1.0,\n        7.401486830834377e-17\n      ],\n      \"point\": [\n        47.682441342083905,\n        0.0,\n        2.682441342083904\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 203.6467529817257,\n      \"centroid\": [\n        2.999999999999995,\n        2.999999999999995,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F4:blend(F2:side:l1|F2:side:l6)\",\n      \"plane_normal\": [\n        -0.7071067811865459,\n        -0.7071067811865492,\n        0.0\n      ],\n      \"point\": [\n        3.51471862576143,\n        2.485281374238571,\n        8.48528137423857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 101.82337649086286,\n      \"centroid\": [\n        1.5000000000000002,\n        58.49999999999999,\n        5.582550964208977e-16\n      ],\n      \"exact\": true,\n      \"index\": 11,\n      \"name\": \"F5:blend(F2:side:l5|F2:side:l6)\",\n      \"plane_normal\": [\n        -0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        1.6315625955684687,\n        58.63156259556848,\n        10.064737263394298\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.chamfer",
+          "params": {
+            "body": "Body1",
+            "edges": [
+              {
+                "body": "Body1",
+                "index": 26
+              },
+              {
+                "body": "Body1",
+                "index": 2
+              }
+            ],
+            "tangent_chain": false,
+            "distance": 0.6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 11.706842,\n  \"name\": \"Chamfer3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"edges\": [\n    {\n      \"end\": [\n        12.0,\n        59.4,\n        12.0\n      ],\n      \"index\": 0,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        59.4,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F6:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        12.0,\n        59.4,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        59.4,\n        12.0\n      ],\n      \"index\": 1,\n      \"length\": 43.4,\n      \"mid\": [\n        12.0,\n        37.7,\n        12.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        12.0,\n        16.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 2,\n      \"length\": 24.0,\n      \"mid\": [\n        12.0,\n        16.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l4|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        59.4,\n        -12.0\n      ],\n      \"index\": 3,\n      \"length\": 43.4,\n      \"mid\": [\n        12.0,\n        37.7,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        11.400000000000006,\n        60.0,\n        -12.0\n      ],\n      \"index\": 4,\n      \"length\": 0.8485281374238565,\n      \"mid\": [\n        11.700000000000005,\n        59.7,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F6:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        12.000000000000004,\n        59.4,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 5,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        -12.000000000000002\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        12.0,\n        16.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        -12.0\n      ],\n      \"index\": 6,\n      \"length\": 43.4,\n      \"mid\": [\n        37.7,\n        12.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        59.4,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        59.400000000000006,\n        12.0,\n        -12.0\n      ],\n      \"index\": 7,\n      \"length\": 0.8485281374238578,\n      \"mid\": [\n        59.7,\n        11.7,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F6:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        60.00000000000001,\n        11.4,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        11.4,\n        -12.0\n      ],\n      \"index\": 8,\n      \"length\": 8.4,\n      \"mid\": [\n        60.0,\n        7.2,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        60.0,\n        3.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        3.000000000000001,\n        -12.0\n      ],\n      \"index\": 9,\n      \"length\": 4.242640687119284,\n      \"mid\": [\n        58.5,\n        1.5000000000000013,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        57.0,\n        1.7763568394002505e-15,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        0.0,\n        -12.0\n      ],\n      \"index\": 10,\n      \"length\": 51.0,\n      \"mid\": [\n        31.5,\n        0.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        6.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        5.999999999999984,\n        -1.2434497875801753e-14,\n        -12.0\n      ],\n      \"index\": 11,\n      \"length\": 8.485281374238568,\n      \"mid\": [\n        2.9999999999999853,\n        2.9999999999999862,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        -1.3322676295501878e-14,\n        5.999999999999985,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        -12.0\n      ],\n      \"index\": 12,\n      \"length\": 51.0,\n      \"mid\": [\n        0.0,\n        31.5,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        0.0,\n        57.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        1.7763568394002505e-15,\n        57.0,\n        -12.0\n      ],\n      \"index\": 13,\n      \"length\": 4.242640687119284,\n      \"mid\": [\n        1.5000000000000013,\n        58.5,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        3.000000000000001,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        3.0,\n        60.0,\n        -12.0\n      ],\n      \"index\": 14,\n      \"length\": 8.4,\n      \"mid\": [\n        7.2,\n        60.0,\n        -12.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        11.4,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        11.4,\n        60.0,\n        12.0\n      ],\n      \"index\": 15,\n      \"length\": 24.0,\n      \"mid\": [\n        11.4,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l5|F6:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        11.4,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        3.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 16,\n      \"length\": 24.0,\n      \"mid\": [\n        3.0,\n        60.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l5|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        3.0,\n        60.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        3.0,\n        60.0,\n        12.0\n      ],\n      \"index\": 17,\n      \"length\": 8.4,\n      \"mid\": [\n        7.2,\n        60.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        11.4,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.000000000000007,\n        59.4,\n        12.0\n      ],\n      \"index\": 18,\n      \"length\": 0.848528137423859,\n      \"mid\": [\n        11.700000000000006,\n        59.7,\n        12.0\n      ],\n      \"name\": \"F2:top|F6:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        11.400000000000006,\n        60.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        3.0000000000000018,\n        60.0,\n        12.0\n      ],\n      \"index\": 19,\n      \"length\": 4.242640687119285,\n      \"mid\": [\n        1.5000000000000018,\n        58.5,\n        12.0\n      ],\n      \"name\": \"F2:top|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        1.7763568394002505e-15,\n        57.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        12.0\n      ],\n      \"index\": 20,\n      \"length\": 51.0,\n      \"mid\": [\n        0.0,\n        31.5,\n        12.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        0.0,\n        57.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        -1.4210854715202004e-14,\n        5.999999999999986,\n        12.0\n      ],\n      \"index\": 21,\n      \"length\": 8.485281374238575,\n      \"mid\": [\n        2.999999999999987,\n        2.9999999999999845,\n        12.0\n      ],\n      \"name\": \"F2:top|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        5.9999999999999885,\n        -1.687538997430238e-14,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 22,\n      \"length\": 51.0,\n      \"mid\": [\n        31.5,\n        0.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        6.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        1.7763568394002505e-15,\n        12.0\n      ],\n      \"index\": 23,\n      \"length\": 4.242640687119284,\n      \"mid\": [\n        58.5,\n        1.5000000000000013,\n        12.0\n      ],\n      \"name\": \"F2:top|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        60.0,\n        3.000000000000001,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        11.4,\n        12.0\n      ],\n      \"index\": 24,\n      \"length\": 8.4,\n      \"mid\": [\n        60.0,\n        7.2,\n        12.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        60.0,\n        3.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        11.400000000000004,\n        12.0\n      ],\n      \"index\": 25,\n      \"length\": 0.8485281374238502,\n      \"mid\": [\n        59.7,\n        11.700000000000003,\n        12.0\n      ],\n      \"name\": \"F2:top|F6:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        59.400000000000006,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 26,\n      \"length\": 43.4,\n      \"mid\": [\n        37.7,\n        12.0,\n        12.0\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        59.4,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        12.0,\n        16.0,\n        12.0\n      ],\n      \"index\": 27,\n      \"length\": 6.2426969713999165,\n      \"mid\": [\n        13.17157287525381,\n        13.17157287525381,\n        12.000000000000002\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        12.0\n      ]\n    },\n    {\n      \"end\": [\n        16.0,\n        12.0,\n        12.0\n      ],\n      \"index\": 28,\n      \"length\": 24.0,\n      \"mid\": [\n        16.0,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l3|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        16.0,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        59.4,\n        12.0,\n        12.0\n      ],\n      \"index\": 29,\n      \"length\": 24.0,\n      \"mid\": [\n        59.4,\n        12.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l3|F6:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        59.4,\n        12.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        11.4,\n        12.0\n      ],\n      \"index\": 30,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        11.4,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F6:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        60.0,\n        11.4,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        60.0,\n        3.0,\n        12.0\n      ],\n      \"index\": 31,\n      \"length\": 24.0,\n      \"mid\": [\n        60.0,\n        3.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l2|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        60.0,\n        3.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        57.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 32,\n      \"length\": 24.0,\n      \"mid\": [\n        57.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F5:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        57.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        0.0,\n        12.0\n      ],\n      \"index\": 33,\n      \"length\": 24.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        6.0,\n        0.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        6.0,\n        12.0\n      ],\n      \"index\": 34,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        6.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l6|F4:blend(F2:side:l1|F2:side:l6)\",\n      \"start\": [\n        0.0,\n        6.0,\n        -12.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        57.0,\n        12.0\n      ],\n      \"index\": 35,\n      \"length\": 24.0,\n      \"mid\": [\n        0.0,\n        57.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l6|F5:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        0.0,\n        57.0,\n        -12.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 1041.6,\n      \"centroid\": [\n        12.000000000000005,\n        37.70000000000002,\n        -2.1829269915824898e-16\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        -8.185976218434334e-17,\n        -2.960594732333751e-16\n      ],\n      \"point\": [\n        12.0,\n        50.26771369762027,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1272.0736293856407,\n      \"centroid\": [\n        19.479565686790725,\n        19.479565686790725,\n        -12.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        -0.0,\n        -0.0,\n        -1.0\n      ],\n      \"point\": [\n        17.950240312612827,\n        5.5971931609211385,\n        -12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 201.60000000000005,\n      \"centroid\": [\n        7.2,\n        60.0,\n        -5.639228061588096e-16\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        7.913772060250254,\n        60.0,\n        -8.513772060250254\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1272.0736293856412,\n      \"centroid\": [\n        19.47956568679072,\n        19.479565686790735,\n        12.000000000000002\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        5.597193160921133,\n        17.950240312612827,\n        12.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 150.79644737231007,\n      \"centroid\": [\n        13.48681579438226,\n        13.486815794382258,\n        -4.505368446686512e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          16.0,\n          16.0,\n          -12.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F3:blend(F2:side:l3|F2:side:l4)\",\n      \"plane_normal\": null,\n      \"point\": [\n        13.44532301335137,\n        12.922074482075976,\n        11.629986804059353\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 1041.6,\n      \"centroid\": [\n        37.70000000000002,\n        12.000000000000004,\n        2.1829269915824898e-16\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        50.26771369762027,\n        12.0,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 20.364675298172585,\n      \"centroid\": [\n        59.699999999999996,\n        11.700000000000001,\n        -5.9314603994720425e-15\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F6:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": [\n        0.7071067811865445,\n        0.7071067811865507,\n        0.0\n      ],\n      \"point\": [\n        59.70530164461237,\n        11.69469835538763,\n        -11.583233589001773\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 201.60000000000002,\n      \"centroid\": [\n        60.0,\n        7.2,\n        5.639228061588095e-16\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        0.0\n      ],\n      \"point\": [\n        60.0,\n        7.913772060250256,\n        8.513772060250252\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 101.82337649086286,\n      \"centroid\": [\n        58.5,\n        1.5000000000000004,\n        -5.582550964208979e-16\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F5:blend(F2:side:l1|F2:side:l2)\",\n      \"plane_normal\": [\n        0.7071067811865476,\n        -0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        58.631562595568475,\n        1.6315625955684754,\n        -10.064737263394298\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1224.0,\n      \"centroid\": [\n        31.5,\n        2.9605947323337506e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        3.483052626275001e-17,\n        -1.0,\n        7.401486830834377e-17\n      ],\n      \"point\": [\n        47.682441342083905,\n        0.0,\n        2.682441342083904\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 203.6467529817257,\n      \"centroid\": [\n        2.999999999999995,\n        2.999999999999995,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F4:blend(F2:side:l1|F2:side:l6)\",\n      \"plane_normal\": [\n        -0.7071067811865459,\n        -0.7071067811865492,\n        0.0\n      ],\n      \"point\": [\n        3.51471862576143,\n        2.485281374238571,\n        8.48528137423857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1223.9999999999998,\n      \"centroid\": [\n        -2.3684757858670013e-15,\n        31.499999999999993,\n        7.430512269386667e-16\n      ],\n      \"exact\": true,\n      \"index\": 11,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        15.317558657916091,\n        2.6824413420839024\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 101.82337649086286,\n      \"centroid\": [\n        1.5000000000000002,\n        58.49999999999999,\n        5.582550964208977e-16\n      ],\n      \"exact\": true,\n      \"index\": 12,\n      \"name\": \"F5:blend(F2:side:l5|F2:side:l6)\",\n      \"plane_normal\": [\n        -0.7071067811865476,\n        0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        1.6315625955684687,\n        58.63156259556848,\n        10.064737263394298\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 20.364675298172585,\n      \"centroid\": [\n        11.700000000000001,\n        59.7,\n        1.1862920798944033e-14\n      ],\n      \"exact\": true,\n      \"index\": 13,\n      \"name\": \"F6:blend(F2:side:l4|F2:side:l5)\",\n      \"plane_normal\": [\n        0.7071067811865486,\n        0.7071067811865466,\n        -0.0\n      ],\n      \"point\": [\n        11.705301644612376,\n        59.69469835538762,\n        11.583233589001768\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.chamfer",
+          "params": {
+            "body": "Body1",
+            "edges": [
+              {
+                "body": "Body1",
+                "index": 1
+              },
+              {
+                "body": "Body1",
+                "index": 3
+              },
+              {
+                "body": "Body1",
+                "index": 4
+              },
+              {
+                "body": "Body1",
+                "index": 5
+              },
+              {
+                "body": "Body1",
+                "index": 6
+              },
+              {
+                "body": "Body1",
+                "index": 7
+              },
+              {
+                "body": "Body1",
+                "index": 8
+              },
+              {
+                "body": "Body1",
+                "index": 9
+              },
+              {
+                "body": "Body1",
+                "index": 10
+              },
+              {
+                "body": "Body1",
+                "index": 11
+              },
+              {
+                "body": "Body1",
+                "index": 12
+              },
+              {
+                "body": "Body1",
+                "index": 13
+              },
+              {
+                "body": "Body1",
+                "index": 14
+              },
+              {
+                "body": "Body1",
+                "index": 17
+              },
+              {
+                "body": "Body1",
+                "index": 18
+              },
+              {
+                "body": "Body1",
+                "index": 19
+              },
+              {
+                "body": "Body1",
+                "index": 20
+              },
+              {
+                "body": "Body1",
+                "index": 21
+              },
+              {
+                "body": "Body1",
+                "index": 22
+              },
+              {
+                "body": "Body1",
+                "index": 23
+              },
+              {
+                "body": "Body1",
+                "index": 24
+              },
+              {
+                "body": "Body1",
+                "index": 25
+              },
+              {
+                "body": "Body1",
+                "index": 26
+              },
+              {
+                "body": "Body1",
+                "index": 27
+              }
+            ],
+            "tangent_chain": false,
+            "distance": 0.3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 187.523055,\n  \"name\": \"Chamfer4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          60.0,\n          12.000000000000007\n        ],\n        \"min\": [\n          -3.552713678800501e-15,\n          -3.83026943495679e-15,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 38,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 30509.077954139928\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 30509.077954139928\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0069/examples/corner_bracket_grouped_endpoints/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 74236,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0069/examples/corner_bracket_grouped_endpoints/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
