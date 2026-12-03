@@ -56,3 +56,5 @@ not a new kernel. A fillet/shell/hole combination should fail closed
 until the exact downstream selection is independently proven. Mitcad
 remains unsupported unless separately demonstrated. No public source
 implementation until reviewed.
+
+Follow-up raw native probe #295 at cb84cc1158e782f7a2ca5562b4eb830601c77190 investigates true ellipse inward offset. Independent convex inner parallel area A - P*t + pi*t^2 (valid below minimum curvature radius), numerically integrated ellipse perimeter, and a 45-degree normal-offset ray distinguish true wall thickness from a scaled ellipse. Saved wall/major/height edits are included. Results pending; do not advertise OvalTube until proven.

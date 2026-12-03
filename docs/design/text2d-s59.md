@@ -54,3 +54,5 @@ cap height and actual counter material. Test negative cases before native
 mutation where possible. New source imports must be reflected in the
 exact architecture guard and public API YAML bindings; use executable
 documentation and native evidence. No unapproved public implementation.
+
+Follow-up raw native boundary probe #295 at cb84cc1158e782f7a2ca5562b4eb830601c77190 investigates missing-font rejection, native edit_text on the saved link, actual counter/letter ray hits and standalone text cardinality. Results pending; no public contract expansion inferred from the schema.
