@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "simulated": false,
+  "execution_id": "e87d72a2-35d7-40e1-be36-a098340e169f",
+  "translated_commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Tube",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 10.0
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 40
+      }
+    }
+  ],
+  "command_types": [
+    "SketchCreateCommand",
+    "SketchCircleCommand",
+    "SketchCircleCommand",
+    "SketchFinishCommand",
+    "ExtrudeCommand"
+  ]
+}
