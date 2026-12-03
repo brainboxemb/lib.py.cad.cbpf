@@ -1,0 +1,141 @@
+"""Backend-independent Python CAD interface."""
+
+from forge import cadmath
+from forge.frontend import (
+    ArcBy,
+    ArcTo,
+    Box,
+    Circle2D,
+    Close,
+    Component,
+    Cone,
+    Cylinder,
+    Down,
+    Ellipse2D,
+    Left,
+    LineBy,
+    LineTo,
+    OvalTube,
+    Path2D,
+    Polygon2D,
+    Rectangle2D,
+    RectTube,
+    RegularPolygon2D,
+    Right,
+    RoundedRectangle2D,
+    Sketch,
+    SketchPattern,
+    SketchProfileSelection,
+    SlotArcCenter2D,
+    SlotArcThreePoint2D,
+    SlotCenterPoint2D,
+    SlotCenterToCenter2D,
+    SlotOverall2D,
+    Sphere,
+    Start,
+    Text2D,
+    Torus,
+    Tube,
+    Up,
+)
+from forge.frontend.components.component import ChildReference, Occurrence, component
+from forge.frontend.features.feature import Feature, feature
+from forge.frontend.parameters import Parameter, half, midpoint, num
+from forge.frontend.primitives3d import (
+    CounterboreHole,
+    CountersinkHole,
+    Hole,
+    PlacedHole,
+    ThreadedHole,
+)
+from forge.ir.shape import Face, Reference
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
+
+# Cardinal selectors share the existing Anchor composition vocabulary.
+TOP: Anchor = Anchor.TOP
+"""Alias for Anchor.TOP."""
+
+BOTTOM: Anchor = Anchor.BOTTOM
+"""Alias for Anchor.BOTTOM."""
+
+LEFT: Anchor = Anchor.LEFT
+"""Alias for Anchor.LEFT."""
+
+RIGHT: Anchor = Anchor.RIGHT
+"""Alias for Anchor.RIGHT."""
+
+FRONT: Anchor = Anchor.FRONT
+"""Alias for Anchor.FRONT."""
+
+BACK: Anchor = Anchor.BACK
+"""Alias for Anchor.BACK."""
+
+__all__ = [
+    "TOP",
+    "BOTTOM",
+    "LEFT",
+    "RIGHT",
+    "FRONT",
+    "BACK",
+    "ArcBy",
+    "ArcTo",
+    "Close",
+    "Down",
+    "Left",
+    "LineBy",
+    "LineTo",
+    "Path2D",
+    "Right",
+    "Start",
+    "Up",
+    "Anchor",
+    "Axis",
+    "Box",
+    "ChildReference",
+    "Circle2D",
+    "Component",
+    "Cone",
+    "Cylinder",
+    "Direction",
+    "Hole",
+    "PlacedHole",
+    "CounterboreHole",
+    "CountersinkHole",
+    "ThreadedHole",
+    "Face",
+    "Edges",
+    "Faces",
+    "ForgeError",
+    "Feature",
+    "Parameter",
+    "Occurrence",
+    "Plane",
+    "Polygon2D",
+    "Rectangle2D",
+    "RoundedRectangle2D",
+    "Ellipse2D",
+    "RegularPolygon2D",
+    "SlotArcCenter2D",
+    "SlotArcThreePoint2D",
+    "SlotCenterPoint2D",
+    "SlotCenterToCenter2D",
+    "SlotOverall2D",
+    "Text2D",
+    "Reference",
+    "Sketch",
+    "SketchPattern",
+    "SketchProfileSelection",
+    "Sphere",
+    "Torus",
+    "Tube",
+    "RectTube",
+    "OvalTube",
+    "Vector",
+    "cadmath",
+    "component",
+    "feature",
+    "half",
+    "midpoint",
+    "num",
+]
