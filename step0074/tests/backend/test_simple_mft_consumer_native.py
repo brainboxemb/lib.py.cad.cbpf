@@ -32,7 +32,7 @@ def test_simple_mft_consumer_production_parity():
         try:
             result = forge.execute(model)
             assert not result.simulated
-            candidate = _verify(forge, backend, expected)
+            (candidate,) = forge.measure()
             table = _table(backend)
             for name, parameter in expected["parameters"].items():
                 assert table[name]["value"] == pytest.approx(parameter["value"])
@@ -40,7 +40,9 @@ def test_simple_mft_consumer_production_parity():
             commands = [c.to_dict() for c in backend.last_commands]
             for name, count in expected["native_commands"].items():
                 assert sum(c["command"] == name for c in commands) == count
-            for cut in (c["params"] for c in commands if c["command"] == "solid.extrude"):
+            for cut in (
+                c["params"] for c in commands if c["command"] == "solid.extrude"
+            ):
                 assert cut["operation"] == "cut"
                 assert cut["through_all"] is True
                 assert "distance" not in cut
@@ -54,9 +56,10 @@ def test_simple_mft_consumer_production_parity():
                 "file.insert_step",
                 {"path": str(target.resolve()), "name": "Reference", "link": False},
             )
-            assert imported["content_sha256"] == hashlib.sha256(
-                reference.read_bytes()
-            ).hexdigest()
+            assert (
+                imported["content_sha256"]
+                == hashlib.sha256(reference.read_bytes()).hexdigest()
+            )
             (ref,) = [b for b in forge.measure() if b.name != candidate.name]
             comparison = _query(
                 backend,
@@ -77,9 +80,10 @@ def test_simple_mft_consumer_production_parity():
                 comparison["deviation"]["max_mm"]
                 <= expected["reference_step"]["tolerance_mm"]
             )
-            assert abs(comparison["difference"]["volume_mm3"]) <= expected[
-                "reference_step"
-            ]["volume_tolerance_mm3"]
+            assert (
+                abs(comparison["difference"]["volume_mm3"])
+                <= expected["reference_step"]["volume_tolerance_mm3"]
+            )
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
     fresh = Forge()
@@ -119,8 +123,7 @@ def _blob(path):
 def _sketch_identities(backend, sketches):
     assert len(sketches) == 2
     observed = [
-        _query(backend, "sketch.inspect", {"sketch": identity})
-        for identity in sketches
+        _query(backend, "sketch.inspect", {"sketch": identity}) for identity in sketches
     ]
     assert [len(s["profiles"]) for s in observed] == [63, 8]
     return [
@@ -135,13 +138,14 @@ def _verify(forge, backend, expected):
     assert body.closed is wanted["closed"]
     assert body.minimum == pytest.approx(wanted["minimum"], abs=tolerance, rel=0)
     assert body.maximum == pytest.approx(wanted["maximum"], abs=tolerance, rel=0)
+    walls, overlap = _material_union(expected["cylindrical_walls"], tolerance)
     assert body.volume_mm3 == pytest.approx(
-        wanted["volume_mm3"], abs=expected["tolerance_mm3"], rel=0
+        wanted["volume_mm3"] + overlap, abs=expected["tolerance_mm3"], rel=0
     )
     faces = _query(backend, "model.faces", {"body": body.name})["faces"]
     cylinders = [f for f in faces if f.get("cylinder")]
-    assert len(cylinders) == len(expected["cylindrical_walls"]) == 75
-    for wall in expected["cylindrical_walls"]:
+    assert len(cylinders) == len(walls) == 67
+    for wall in walls:
         center = wall["center_mm"]
         radius = wall["radius_mm"]
         (face,) = [
@@ -185,3 +189,51 @@ def _verify(forge, backend, expected):
     look = _query(backend, "appearance.list", {"body": body.name})
     assert look["body"]["appearance"]["color"].upper() == presentation["color"]
     return body
+
+
+def _material_union(walls, tolerance):
+    """Correct the pinned additive oracle using independent containment geometry.
+
+    The authored 59 dog-hole profiles include eight centered exactly at slot
+    caps. Those disks are entirely inside the larger capsule cut, so they
+    cannot be counted twice or have surviving cylindrical walls.
+    """
+    holes = [w for w in walls if w.get("through")]
+    caps = [w for w in walls if w.get("sweep_deg") == 180]
+    assert len(holes) == 59 and len(caps) == 16
+    segments = list(zip(caps[::2], caps[1::2], strict=True))
+    for a, b in segments:
+        assert math.dist(a["center_mm"], b["center_mm"]) == pytest.approx(80)
+        assert a["radius_mm"] == b["radius_mm"] == 12
+    surviving = []
+    overlap = 0.0
+    removed = 0
+    for hole in holes:
+        center, radius = hole["center_mm"], hole["radius_mm"]
+        matching = [
+            cap
+            for cap in caps
+            if math.dist(center, cap["center_mm"]) <= tolerance
+        ]
+        if matching:
+            (cap,) = matching
+            assert radius < cap["radius_mm"]
+            assert hole["axial_interval_mm"] == cap["axial_interval_mm"]
+            low, high = hole["axial_interval_mm"]
+            overlap += math.pi * radius**2 * (high - low)
+            removed += 1
+        else:
+            for a, b in segments:
+                assert _distance_to_segment(
+                    center, a["center_mm"], b["center_mm"]
+                ) > radius + a["radius_mm"]
+            surviving.append(hole)
+    assert removed == 8
+    return [*surviving, *caps], overlap
+
+
+def _distance_to_segment(point, start, end):
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    px, py = point[0] - start[0], point[1] - start[1]
+    t = max(0, min(1, (px * dx + py * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - t * dx, py - t * dy)

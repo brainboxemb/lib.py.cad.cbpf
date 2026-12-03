@@ -140,6 +140,7 @@ def test_mixed_patterns_and_double_mirror():
             ]
         )
         pair = sketch.mirror(guide, Axis.X)
+        sketch.mirror(guide, Axis.Y)
         sketch.mirror(pair, Axis.Y)
         hole = Circle2D(d=4).move(60, 60)
         sketch.circular_pattern(hole, count=2)
