@@ -3,6 +3,7 @@ collections:
   revolve-loft-probe:
     - test_native_revolve_loft_probe.py
     - test_hub75_revolve_patterns_probe.py
+    - test_hub75_seam_loft_probe.py
   tube-family:
     - test_tube_family_native.py
     - test_shell_native.py
@@ -188,3 +189,5 @@ dependencies:
 
   tests/backend/test_native_revolve_loft_probe.py: [revolve-loft-probe]
   tests/backend/test_hub75_revolve_patterns_probe.py: [revolve-loft-probe]
+  tests/backend/test_hub75_seam_loft_probe.py: [revolve-loft-probe]
+  tests/backend/fixtures/hub75_seam_sections.json: [revolve-loft-probe]
