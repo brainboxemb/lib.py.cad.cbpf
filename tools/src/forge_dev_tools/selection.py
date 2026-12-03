@@ -85,7 +85,9 @@ def select(
         not override.exists() or _inherited_override(root, override, branch)
     ):
         steps = {
-            name: [layer for layer in steps[name] if layer in {"static", "unit", "docs"}]
+            name: [
+                layer for layer in steps[name] if layer in {"static", "unit", "docs"}
+            ]
             for name in active_names
         }
         if any(not layers for layers in steps.values()):
@@ -99,7 +101,10 @@ def select(
         data = yaml.safe_load(override.read_text(encoding="utf-8"))
         required = {"schema", "branch", "steps", "layers"}
         optional = {"run_strategy", "model_collections", "risk_reason"}
-        if not isinstance(data, dict) or not required <= set(data) <= required | optional:
+        if (
+            not isinstance(data, dict)
+            or not required <= set(data) <= required | optional
+        ):
             raise ValueError("Unknown or missing override keys")
         if data["schema"] != 1 or data["branch"] != branch:
             raise ValueError("Override schema or branch mismatch")
