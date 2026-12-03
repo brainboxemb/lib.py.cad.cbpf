@@ -26,9 +26,9 @@ hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
 body = body - (hole_x + hole_y + hole_z)
 ```
 
-Only size_mm is intended to be published in S49. The radius expressions are associative, not separately named inputs.
+Only size_mm is published. The radius expressions are associative, not separately named inputs.
 
-## Parameter and Python rules (S49)
+## Parameter and Python rules
 
 | Form | Meaning |
 | --- | --- |
@@ -86,10 +86,9 @@ A slot is a closed planar profile, not an automatic subtractive feature. To make
 
 The mounting rail uses a fixed start anchor, a single length_mm input and three native sketch patterns. Count expressions derive from the last complete opening, not from the number of complete repeat units. See the mounting_rail_m8 example. No Python loop creates hole copies.
 
-## Native Hole primitives (S52)
+## Native Hole primitives
 
 Apply a placed Hole using +, not -. For example `body = body + Hole(r=4).on(body.top)`. The Hole family is target-dependent, not a standalone solid. Use d or r, not both; recesses also accept diameter or radius. Keep the placed Hole in a variable when you want to repeat it. Pass it directly to the body pattern after application; no named feature context is required. Cardinal face intent is resolved on the actual receiver by the backend; ambiguous or unsupported local frames fail explicitly. Use solid subtraction for cutting with a Cylinder or extruded tool.
-
 
 ## Repeat an applied operation, not a body
 

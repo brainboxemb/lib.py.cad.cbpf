@@ -9,6 +9,14 @@ description: |
   Pass the exact previously applied Hole or cut tool as the first argument to repeat
   that native operation. A named feature context is not required. No per-instance suppression is qualified.
 usage:
+  - description: Repeat a previously applied cutter directly.
+    code: |
+      from forge import Box, Cylinder
+
+      plate = Box(200, 80, 10)
+      cutter = Cylinder(d=8, h=20).move(x=-60)
+      plate = plate - cutter
+      plate = plate.linear_pattern(cutter, count=4, spacing=30)
   - description: Pattern a body.
     code: |
       from forge import Axis, Box
@@ -32,6 +40,6 @@ examples:
   - name: linear pattern
     file: examples/shape_pattern_linear/model.py
     expected_file: examples/shape_pattern_linear/expected-ir.yml
-  - name: Named cut pattern
+  - name: Legacy explicitly named cut pattern
     file: examples/shape_pattern_feature/model.py
     expected_file: examples/shape_pattern_feature/expected-ir.yml

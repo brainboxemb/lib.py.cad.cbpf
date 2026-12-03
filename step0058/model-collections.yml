@@ -23,6 +23,7 @@ collections:
     - test_rounded_contour_native.py
     - test_radius_constraints_probe.py
   patterns:
+    - test_direct_vent_pattern_native.py
     - test_shape_patterns_native.py
     - test_sketch_patterns_native.py
     - test_profile_selection_native.py
@@ -74,6 +75,7 @@ collections:
     - test_mitcad_feasibility_native.py
     - test_mitcad_adapter_native.py
 dependencies:
+  tests/backend/test_direct_vent_pattern_native.py: [patterns, holes]
   tests/backend/test_mitcad_adapter_native.py: [mitcad-feasibility]
   src/forge/backend/mitcad/: [mitcad-feasibility]
   tests/backend/test_mitcad_feasibility_native.py: [mitcad-feasibility]

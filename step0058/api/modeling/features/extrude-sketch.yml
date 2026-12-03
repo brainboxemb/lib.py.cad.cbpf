@@ -20,6 +20,8 @@ description: |
   Independent profiles use XY. Explicit Sketch preserves the authored plane.
   Native support is restricted to simple closed sketch regions and strictly
   nested pairs of rectangles/circles until general planar regions are proven.
+  Keep a through-all cut extrusion in a variable, subtract it from its receiver,
+  then pass that exact variable to the body pattern to repeat the native cut.
   Scalar extrusion distance may retain a parameter expression; tuple bounds
   currently remain literal.
 usage:
