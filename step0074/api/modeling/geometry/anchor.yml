@@ -1,0 +1,109 @@
+id: geometry.anchor
+symbol: forge.Anchor
+group: Geometric values
+value_type: enum
+description: |
+  Select the minimum, midpoint or maximum of the oriented bounds on each axis.
+  Primitive placement preserves this datum for literal and symbolic dimensions.
+  Associative shape-to-shape references are a separate contract.
+values:
+  - name: CENTER
+    value: "center"
+    description: "X midpoint, Y midpoint, Z midpoint."
+  - name: LEFT
+    value: "left"
+    description: "X minimum, Y midpoint, Z midpoint."
+  - name: RIGHT
+    value: "right"
+    description: "X maximum, Y midpoint, Z midpoint."
+  - name: BOTTOM
+    value: "bottom"
+    description: "X midpoint, Y midpoint, Z minimum."
+  - name: BOTTOM_LEFT
+    value: "bottom_left"
+    description: "X minimum, Y midpoint, Z minimum."
+  - name: BOTTOM_RIGHT
+    value: "bottom_right"
+    description: "X maximum, Y midpoint, Z minimum."
+  - name: TOP
+    value: "top"
+    description: "X midpoint, Y midpoint, Z maximum."
+  - name: TOP_LEFT
+    value: "top_left"
+    description: "X minimum, Y midpoint, Z maximum."
+  - name: TOP_RIGHT
+    value: "top_right"
+    description: "X maximum, Y midpoint, Z maximum."
+  - name: FRONT
+    value: "front"
+    description: "X midpoint, Y minimum, Z midpoint."
+  - name: FRONT_LEFT
+    value: "front_left"
+    description: "X minimum, Y minimum, Z midpoint."
+  - name: FRONT_RIGHT
+    value: "front_right"
+    description: "X maximum, Y minimum, Z midpoint."
+  - name: FRONT_BOTTOM
+    value: "front_bottom"
+    description: "X midpoint, Y minimum, Z minimum."
+  - name: FRONT_BOTTOM_LEFT
+    value: "front_bottom_left"
+    description: "X minimum, Y minimum, Z minimum."
+  - name: FRONT_BOTTOM_RIGHT
+    value: "front_bottom_right"
+    description: "X maximum, Y minimum, Z minimum."
+  - name: FRONT_TOP
+    value: "front_top"
+    description: "X midpoint, Y minimum, Z maximum."
+  - name: FRONT_TOP_LEFT
+    value: "front_top_left"
+    description: "X minimum, Y minimum, Z maximum."
+  - name: FRONT_TOP_RIGHT
+    value: "front_top_right"
+    description: "X maximum, Y minimum, Z maximum."
+  - name: BACK
+    value: "back"
+    description: "X midpoint, Y maximum, Z midpoint."
+  - name: BACK_LEFT
+    value: "back_left"
+    description: "X minimum, Y maximum, Z midpoint."
+  - name: BACK_RIGHT
+    value: "back_right"
+    description: "X maximum, Y maximum, Z midpoint."
+  - name: BACK_BOTTOM
+    value: "back_bottom"
+    description: "X midpoint, Y maximum, Z minimum."
+  - name: BACK_BOTTOM_LEFT
+    value: "back_bottom_left"
+    description: "X minimum, Y maximum, Z minimum."
+  - name: BACK_BOTTOM_RIGHT
+    value: "back_bottom_right"
+    description: "X maximum, Y maximum, Z minimum."
+  - name: BACK_TOP
+    value: "back_top"
+    description: "X midpoint, Y maximum, Z maximum."
+  - name: BACK_TOP_LEFT
+    value: "back_top_left"
+    description: "X minimum, Y maximum, Z maximum."
+  - name: BACK_TOP_RIGHT
+    value: "back_top_right"
+    description: "X maximum, Y maximum, Z maximum."
+  - name: UP
+    value: "top"
+    description: "X midpoint, Y midpoint, Z maximum."
+    alias_of: TOP
+  - name: DOWN
+    value: "bottom"
+    description: "X midpoint, Y midpoint, Z minimum."
+    alias_of: BOTTOM
+usage:
+  - description: Select the minimum of all three axes.
+    code: |
+      from forge import Anchor, Box
+
+      model = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)
+  - description: Cardinal constants are aliases for the corresponding Anchor values.
+    code: |
+      from forge import Box, FRONT, LEFT
+
+      model = Box(60, 40, 10).fillet(1, edges=FRONT + LEFT)

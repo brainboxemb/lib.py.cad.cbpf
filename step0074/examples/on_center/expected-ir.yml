@@ -1,0 +1,75 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "join",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 60,
+            "width": 40,
+            "height": 10
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "attachment",
+            "target": {
+              "owner": {
+                "geometry": {
+                  "type": "box",
+                  "length": 60,
+                  "width": 40,
+                  "height": 10
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "name": "top"
+            },
+            "child": {
+              "owner": {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 8,
+                  "height": 20,
+                  "axis": "Z"
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "name": "bottom"
+            },
+            "surface_offset": [
+              0,
+              0
+            ]
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

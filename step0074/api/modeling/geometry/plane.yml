@@ -1,0 +1,28 @@
+id: geometry.plane
+symbol: forge.Plane
+group: Geometric values
+value_type: enum
+description: Select a right-handed standard sketch frame. Sketch coordinates are local to the plane.
+values:
+  - name: XY
+    value: "XY"
+    description: "Local X = world +X; local Y = world +Y; normal = world +Z."
+  - name: XZ
+    value: "XZ"
+    description: "Local X = world +X; local Y = world +Z; normal = world -Y."
+  - name: YZ
+    value: "YZ"
+    description: "Local X = world +Y; local Y = world +Z; normal = world +X."
+usage:
+  - description: Use a standard right-handed sketch plane.
+    code: |
+      from forge import Plane, Sketch
+
+      with Sketch(plane=Plane.XZ) as sketch:
+          pass
+  - description: Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward world -Y; use BOTH for symmetric width.
+    code: |
+      from forge import Close, Direction, Path2D, Plane, Right, Sketch, Start, Up
+      with Sketch(plane=Plane.XZ) as sketch:
+          Path2D([Start(0, 0), Right(20), Up(10), Close()])
+      model = sketch.extrude(8, dir=Direction.BOTH)
