@@ -30,3 +30,6 @@ Remote tool PR brainboxemb/tool.cad.forge.remote#27 reported an actual embedded 
 ### Implementation evidence
 
 Initial S56 run 46986937582 qualified the Bracket and its native edits, but exposed two ambiguous absolute hole entry cases accepted by the kernel. Do not waive these checks. Run 46988338902 exposed tangent world-axis ray warnings in SolidCraft 0.53 and two typing errors. Candidate a7bd268bf2775aca6104ac07f5ecf8cfae6e59df instead aims native rays along actual observed planar normals at the entry; trimmed membership and identity must still come from exact native ray hits. Native warnings remain fail-closed. Includes #237 nullable embedded diagnostics fix and native CLI-backed callback regression; independent WIT/remote host qualification remains required. S56 reconciled with accepted S55 dev 8bd1691b8c994d742f0101cf21c621a14b27ef36. Full current-head qualification pending.
+
+
+Accepted 2026-12-03: exact current-head full qualification 47053498554 passed all gates, 1301 tests including 299 native. Squash-merged #238 to dev a19f64cadac20eaa687d1d0094aa9c4fb2308638. No tolerance or required test reduction. Native CLI-backed embedded callback is qualified; WIT/remote host remains external.

@@ -609,3 +609,28 @@ fixed Y=0, exact opening positions, radii, counts and absolute volume tolerance
 0.0001 mm³. Inherited mypy correction and rail Ruff formatting applied;
 reconciled to accepted S50 (identical snapshot tree). Final ready-review
 qualification pending. No source promotion to main or historical edits.
+
+
+## 2026-12-03 — S55/S56 accepted and next modeling priority
+
+S55 #235 qualified exact head 51859a99e213a902aabc9bee47fefd939db067d1
+in run 46988807526 (1272 tests, including 289 native) and merged to dev
+8bd1691b8c994d742f0101cf21c621a14b27ef36. Native structured named face
+frames preserve same-owner TOP/BOTTOM Box attachment and symbolic offset
+through saved edits. General attach/align and composite topology remain #210.
+
+S56 #238 qualified exact head 3a0e55c74e15e7c7f1d341fe316d98b8a3ebe25a
+in run 47053498554: 53 static, 897 unit, 51 integration, 299 native and
+one documentation test (1301 total); lint, format and typing passed.
+Merged to dev a19f64cadac20eaa687d1d0094aa9c4fb2308638. Native Bracket
+and Plate save/reopen/parameter edits, exact named segment adjacency,
+and direct callback Plate geometry passed. Ambiguous omitted-direction
+Hole entries fail at Forge execution using receiver-scoped native queries;
+independent edits inside CAD do not rerun this guard. Embedded nullable
+diagnostic correction is accepted in Forge DEV; actual WIT/remote host
+acceptance remains external. Permanent dev publication is separate.
+
+Maintainer priority update: S59 Text2D and S60 Shell before S61 open paths
+and S62 sketch modifiers. Native Mitcad investigation #239 is exploratory;
+no public adapter qualified. S58 composition design remains required.
+No stable source promotion or historical source edits.
