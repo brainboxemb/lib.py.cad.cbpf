@@ -1,7 +1,9 @@
 """Native consumer Wall Hook topology regression (catalog #349)."""
 
+import hashlib
 import json
 from pathlib import Path
+from shutil import copyfile
 
 import pytest
 from test_parameters_native import _query, _runtime
@@ -60,6 +62,7 @@ def test_wall_hook_numbered_native_adjacency():
                 else:
                     assert edited.volume_mm3 == pytest.approx(saved.volume_mm3)
             fresh.save(output / "edited.sc")
+            _compare_production_step(fresh, reopened, output, source)
         finally:
             (output / "reopen-session.json").write_text(
                 json.dumps(reopened.trace, indent=2)
@@ -96,3 +99,43 @@ def _verify_perimeter(backend, chamfer):
     actual = {ref["index"] for ref in chamfer["params"]["edges"]}
     assert expected
     assert actual == expected
+
+
+def _compare_production_step(forge, backend, output, source):
+    # The reference is the published production STEP, not regenerated DEV
+    # geometry. Import it only after saving the standalone regression model.
+    reference = source.with_name("wall_hook_reference.step")
+    data = reference.read_bytes()
+    blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+    assert blob == "21eb544aef8ff4e80de28eb5db09ba4c9ea92eed"
+    target = output / "wall_hook_reference.step"
+    copyfile(reference, target)
+    (candidate,) = forge.measure()
+    imported = _query(
+        backend,
+        "file.insert_step",
+        {"path": str(target.resolve()), "name": "Reference", "link": False},
+    )
+    assert imported["content_sha256"] == hashlib.sha256(data).hexdigest()
+    assert not imported.get("surface_bodies")
+    bodies = forge.measure()
+    assert len(bodies) == 2
+    (reference_body,) = [body for body in bodies if body.name != candidate.name]
+    assert reference_body.closed
+    comparison = _query(
+        backend,
+        "inspect.compare",
+        {
+            "a": candidate.name,
+            "b": reference_body.name,
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": False,
+        },
+    )
+    (output / "production-comparison.json").write_text(
+        json.dumps(comparison, indent=2)
+    )
+    assert comparison["identical"]
+    assert comparison["deviation"]["max_mm"] <= 0.05
+    assert abs(comparison["difference"]["volume_mm3"]) <= 0.05

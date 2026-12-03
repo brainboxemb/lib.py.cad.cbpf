@@ -39,3 +39,5 @@ mesh volume or successful native commands with exact BRep comparison.
 S65 covers grouped CornerBracket edges; #261 remains the full library audit.
 
 Focused run 47090578098 passed 933 unit, 75 architecture, 314 native (including the full Wall Hook fixture, perimeter and saved chamfer edits), 26 composition and documentation checks. Red only on format and copied package metadata assertion; both corrected. Exact independent BRep comparison remains pending.
+
+Production STEP blob 21eb544aef8ff4e80de28eb5db09ba4c9ea92eed was retrieved byte-identically (Git blob SHA verified); now retain it as an independent fixture. Compare native imported closed BRep in the saved/reopened design at 0.05 mm surface tolerance, spacing 0.25 mm, volume difference <= 0.05 mm³. These are explicit numerical comparison thresholds, not mathematical equality; region cuts are disabled to avoid expensive near-coincident Boolean instability. Save standalone model before reference import. Qualification of this new comparison is pending.
