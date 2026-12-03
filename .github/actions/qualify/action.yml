@@ -33,7 +33,7 @@ runs:
       run: |
         args=(--branch "$SOURCE_BRANCH")
         case "$RUN_MODE" in
-          auto-focus) if [[ -f build.yml ]]; then args+=(--focus); else args+=(--active-step); fi ;;
+          auto-focus) if [[ -f build.yml ]]; then args+=(--focus --targeted-feedback); else args+=(--active-step); fi ;;
           active-step) args+=(--active-step) ;;
           focused) args+=(--focus) ;;
           all-steps) args+=(--all-steps) ;;

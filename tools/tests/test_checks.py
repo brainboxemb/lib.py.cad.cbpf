@@ -7,7 +7,7 @@ from threading import Event, Thread
 import pytest
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.runner import _checks, run
+from forge_dev_tools.runner import _checks, _contract_scope, run
 from forge_dev_tools.selection import RunSelection
 
 
@@ -190,3 +190,81 @@ def test_check_output_is_visible_before_process_exits(tmp_path, monkeypatch):
     assert "[backend] native diagnostic\n" in messages
     assert any(line.startswith("Finished backend: failed (") for line in messages)
     assert "native diagnostic\n" in (tmp_path / "backend.log").read_text()
+
+
+def test_docs_only_is_source_only_and_never_initializes_runtime(tmp_path):
+    step = tmp_path / "step0080"
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["docs"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "fail-fast",
+        tmp_path / "runtime",
+        complete_docs=False,
+    )
+    assert [check.name for check in checks] == ["api_preflight"]
+
+
+def test_docs_preflight_blocks_native_and_preserves_full_evidence_gate(
+    tmp_path, monkeypatch
+):
+    step = tmp_path / "step0080"
+    contract = step / "tests/integration/test_docs_contract.py"
+    contract.parent.mkdir(parents=True)
+    contract.touch()
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["static", "unit", "integration", "docs", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    names = [check.name for check in checks]
+    assert names.index("api_preflight") < names.index("dev_env")
+    assert names.index("api_contract") < names.index("runtime_health")
+    assert names.index("api_generate") > names.index("backend")
+    assert names.index("api_validate") > names.index("api_generate")
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        return CheckResult("failed" if check.name == "api_preflight" else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(checks)
+    assert result["runtime_health"].status == "blocked"
+    assert result["backend"].status == "blocked"
+    assert result["api_validate"].status == "blocked"
+    assert result["unit"].status == "passed"
+
+
+def test_contract_scope_is_active_for_new_snapshot_and_full_for_tooling(
+    tmp_path, monkeypatch
+):
+    selected = RunSelection(
+        {"step0080": ["static"]}, "fail-fast", "explicit", "qualification"
+    )
+
+    def changed(paths):
+        monkeypatch.setattr(
+            "forge_dev_tools.runner.subprocess.check_output", lambda *a, **k: paths
+        )
+
+    changed("step0080/src/forge/example.py\nbuild.yml\nci.yml\n")
+    assert _contract_scope(tmp_path, selected) == "active"
+    changed("tools/src/forge_dev_tools/runner.py\n")
+    assert _contract_scope(tmp_path, selected) == "all"
+    changed("step0079/src/forge/example.py\n")
+    assert _contract_scope(tmp_path, selected) == "all"
+    regression = RunSelection(
+        {"step0079": ["static"], "step0080": ["static"]},
+        "continue-on-error",
+        "explicit",
+        "all-steps",
+    )
+    assert _contract_scope(tmp_path, regression) == "active"

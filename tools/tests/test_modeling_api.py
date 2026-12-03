@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import griffe
@@ -13,7 +14,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_real_contracts_and_bindings() -> None:
-    for step in sorted(ROOT.glob("step[0-9][0-9][0-9][0-9]")):
+    scope = os.environ.get("FORGE_CONTRACT_SCOPE", "all")
+    assert scope in {"all", "active"}
+    if scope == "active":
+        step = Path(os.environ["FORGE_STEP"]).resolve()
+        assert step.parent == ROOT and step.is_dir()
+        steps = [step]
+    else:
+        steps = sorted(ROOT.glob("step[0-9][0-9][0-9][0-9]"))
+    for step in steps:
         if not (step / "api/modeling").is_dir():
             continue
         operations = load_contract(step)

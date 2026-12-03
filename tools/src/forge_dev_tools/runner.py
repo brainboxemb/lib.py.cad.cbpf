@@ -28,6 +28,7 @@ def main() -> None:
     mode.add_argument("--all-steps", action="store_true")
     mode.add_argument("--active-step", action="store_true")
     mode.add_argument("--extended", action="store_true")
+    parser.add_argument("--targeted-feedback", action="store_true")
     parser.add_argument("--run-strategy", choices=STRATEGIES)
     parser.add_argument("--step", action="append", help="Select a step (repeatable)")
     parser.add_argument("--layer", action="append", choices=LAYERS)
@@ -51,6 +52,7 @@ def main() -> None:
             strategy=args.run_strategy,
             selected_steps=args.step,
             selected_layers=args.layer,
+            targeted_feedback=args.targeted_feedback,
         )
     except ValueError as error:
         parser.error(str(error))
@@ -123,7 +125,13 @@ def run_step(
     if output.exists():
         shutil.rmtree(output)
     (output / "tests").mkdir(parents=True)
-    models = plan_models(root, step, selection.model_collections, selection.risk_reason)
+    models = plan_models(
+        root,
+        step,
+        selection.model_collections,
+        selection.risk_reason,
+        feedback_only=selection.targeted_feedback,
+    )
     inventory = load_scope(step)
     native_scope = (
         "legacy"
@@ -136,6 +144,21 @@ def run_step(
     )
     if models.effective and selection.mode != "focused":
         raise ValueError("Model collection selection is exploratory only")
+    complete_docs = selection.mode in {"qualification", "all-steps"} or (
+        "integration" in layers and "backend" in layers and not models.effective
+    )
+    docs_scope = (
+        ("evidence" if complete_docs else "contract")
+        if "docs" in layers
+        else "not_applicable"
+    )
+    contract_scope = _contract_scope(root, selection)
+    print(
+        f"{name}: mode={selection.mode}; layers={layers}; "
+        f"docs={docs_scope}; historical contracts={contract_scope}; "
+        f"native_scope={native_scope}; model_plan={json.dumps(asdict(models))}",
+        flush=True,
+    )
     with tempfile.TemporaryDirectory(prefix="forge-step-") as directory:
         dev = Path(directory) / "dev"
         clean = Path(directory) / "clean"
@@ -144,6 +167,7 @@ def run_step(
             "FORGE_CLEAN_PYTHON": _python(clean),
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
+            "FORGE_CONTRACT_SCOPE": contract_scope,
             "FORGE_MODEL_PLAN": json.dumps(asdict(models)),
             "FORGE_NATIVE_SCOPE": native_scope,
             "FORGE_COMPOSITION_SOURCE": source,
@@ -159,7 +183,15 @@ def run_step(
         }
         env.pop("FORGE_NATIVE_SHARD", None)
         checks = _checks(
-            root, step, output, layers, dev, clean, selection.strategy, runtime_cache
+            root,
+            step,
+            output,
+            layers,
+            dev,
+            clean,
+            selection.strategy,
+            runtime_cache,
+            complete_docs=complete_docs,
         )
         # Full SolidCraft primary runs may use independent native workers.
         # Focused work retains sequential fail-fast and collection ordering.
@@ -216,6 +248,8 @@ def run_step(
             "python": sys.version.split()[0],
             "dependencies": _dependencies(output),
             "model_collections": asdict(models),
+            "docs_scope": docs_scope,
+            "contract_scope": contract_scope,
             "native_scope": native_scope,
             "extended_status": (
                 "pending" if native_scope == "primary" else "not_applicable"
@@ -242,6 +276,8 @@ def _checks(
     clean: Path,
     strategy: str,
     runtime_cache: Path,
+    *,
+    complete_docs: bool = True,
 ) -> list[Check]:
     host = sys.executable
     python = _python(dev)
@@ -263,6 +299,37 @@ def _checks(
                 ),
             ]
         )
+    if "docs" in layers:
+        checks.append(
+            Check(
+                "api_preflight",
+                "docs",
+                (
+                    host,
+                    "-m",
+                    "forge_dev_tools.docs_cli",
+                    str(step),
+                    str(output / "docs"),
+                ),
+            )
+        )
+        contract_test = step / "tests/integration/test_docs_contract.py"
+        if contract_test.is_file():
+            checks.append(
+                Check(
+                    "api_contract",
+                    "docs",
+                    (
+                        host,
+                        "-m",
+                        "pytest",
+                        *stop,
+                        str(contract_test),
+                        f"--junitxml={tests / 'docs-contract.xml'}",
+                    ),
+                    ("api_preflight",),
+                )
+            )
     if set(layers) & {"static", "unit", "integration", "backend"}:
         checks.extend(
             [
@@ -359,6 +426,7 @@ def _checks(
                         *stop,
                         str(step / "tests/integration"),
                         f"--ignore={step / 'tests/integration/test_docs.py'}",
+                        f"--ignore={step / 'tests/integration/test_docs_contract.py'}",
                         f"--junitxml={tests / 'integration.xml'}",
                     ),
                     ("dev_install", "clean_install"),
@@ -382,6 +450,24 @@ def _checks(
             )
         )
     if "backend" in layers:
+        # Do not initialize CAD when a required cheap source check has failed.
+        preconditions = tuple(
+            check.name
+            for check in checks
+            if check.name
+            in {
+                "lint",
+                "format",
+                "api_preflight",
+                "api_contract",
+                "types",
+                "unit",
+                "integration",
+                "api_examples",
+                "composition_contract",
+                "dev_install",
+            }
+        )
         checks.extend(
             [
                 Check(
@@ -396,6 +482,7 @@ def _checks(
                         "--cache",
                         str(runtime_cache),
                     ),
+                    preconditions,
                 ),
                 Check(
                     "backend",
@@ -431,20 +518,26 @@ def _checks(
                 ("runtime_health",),
             )
         )
-    if "docs" in layers:
-        checks.extend(
-            [
-                Check(
-                    "api_generate",
-                    "docs",
-                    (
-                        host,
-                        "-m",
-                        "forge_dev_tools.docs_cli",
-                        str(step),
-                        str(output / "docs"),
-                    ),
+    if "docs" in layers and (
+        complete_docs or "integration" in layers or "backend" in layers
+    ):
+        # Regenerate from observed artifacts, never from preflight placeholders.
+        checks.append(
+            Check(
+                "api_generate",
+                "docs",
+                (
+                    host,
+                    "-m",
+                    "forge_dev_tools.docs_cli",
+                    str(step),
+                    str(output / "docs"),
                 ),
+                ("api_preflight",),
+            )
+        )
+        if complete_docs:
+            checks.append(
                 Check(
                     "api_validate",
                     "docs",
@@ -457,10 +550,33 @@ def _checks(
                         f"--junitxml={tests / 'docs.xml'}",
                     ),
                     ("api_generate",),
-                ),
-            ]
-        )
+                )
+            )
     return checks
+
+
+def _contract_scope(root: Path, selection: RunSelection) -> str:
+    """Check history when shared tooling or historical source has changed."""
+    if selection.mode == "all-steps":
+        # Each snapshot is selected once; do not validate the corpus N times.
+        return "active"
+    try:
+        paths = subprocess.check_output(
+            ["git", "diff", "--name-only", "HEAD^", "HEAD"], cwd=root, text=True
+        ).splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        return "all"
+    if any(
+        path.startswith(("tools/", ".github/"))
+        or (
+            len(Path(path).parts) > 1
+            and Path(path).parts[0].startswith("step")
+            and Path(path).parts[0] not in selection.steps
+        )
+        for path in paths
+    ):
+        return "all"
+    return "active"
 
 
 def _status(results: list[CheckResult]) -> str:
@@ -546,6 +662,19 @@ def _job_summary(summary: dict[str, Any]) -> None:
         ]
         lines.append("| " + " | ".join(values) + " |")
     for step in summary["steps"]:
+        if "docs_scope" in step:
+            lines.extend(
+                [
+                    "",
+                    f"{step['step']} docs: {step['docs_scope']}; "
+                    f"historical contracts: {step['contract_scope']}",
+                ]
+            )
+        if plan := step.get("model_collections"):
+            lines.append(
+                f"Requested: {plan['requested']}; effective: {plan['effective']}; "
+                f"risk: {plan['escalation'] or plan['reason']}"
+            )
         if batch := step.get("native_batch"):
             lines.extend(
                 [
