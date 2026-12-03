@@ -53,7 +53,9 @@ def center_coupler():
     # The source overlaps the base by 0.05 mm. Starting on its exact +Y
     # face is geometrically equivalent and preserves one native join.
     with Sketch("Guide quadrants", plane=body.face(Faces.BACK)) as sketch:
-        seed = _guide(size, wall, fit, rib_x, rib_z, bay_r, rounding, x, z, outer, inner)
+        seed = _guide(
+            size, wall, fit, rib_x, rib_z, bay_r, rounding, x, z, outer, inner
+        )
         left = sketch.mirror(seed, Axis.Y)
         sketch.mirror(seed, Axis.X)
         sketch.mirror(left, Axis.X)
@@ -75,9 +77,7 @@ def center_coupler():
                 (-screw_x, guide_depth + 0.05),
             ]
         )
-    clearance = sketch.revolve(
-        axis=AxisLine(Axis.Y, origin=(-screw_x, 0, bushing_z))
-    )
+    clearance = sketch.revolve(axis=AxisLine(Axis.Y, origin=(-screw_x, 0, bushing_z)))
     body = (body - clearance).circular_pattern(clearance, count=2, axis=Axis.Y)
 
     # Exact stepped mounting profile; one native linear feature pattern.
@@ -161,8 +161,7 @@ def _rounded_cross(half, x, z, outer, inner):
         end = tuple(point[i] + outgoing[i] * radius for i in range(2))
         center = tuple(start[i] + outgoing[i] * radius for i in range(2))
         through = tuple(
-            center[i] + (incoming[i] - outgoing[i]) * radius / sqrt(2)
-            for i in range(2)
+            center[i] + (incoming[i] - outgoing[i]) * radius / sqrt(2) for i in range(2)
         )
         elements.append(Start(*start) if index == 0 else LineTo(*start))
         elements.append(ArcTo(through=through, end=end))
