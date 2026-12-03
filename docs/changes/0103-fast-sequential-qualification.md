@@ -46,3 +46,17 @@ selection, stale draft override isolation, contract scope and complete native
 inventory. Measure source-only docs and complete S80 primary wall times.
 Performance targets are observations to verify, not gates to weaken.
 No automatic merge service or branch-protection change.
+
+## Measured tuning on accepted S80
+
+Permanent S80 run 47214830642 published 392 passing native tests, 214.11 s
+runner and 147.52 s native backend. Its old S74 weights estimated nearly equal
+workers (95.434/95.420 s), but the observed workers took 121.92/145.56 s.
+Refresh active weights from the published S80 JUnit (23c95c200cc9aa2cbc7f2e0aa8de4a7b65fe9e34),
+73 observed modules, keeping historical-only weights. Evaluate three native
+workers with the same exact inventory and combined evidence checks; retain
+the existing 1–4 worker override and do not claim a speedup until measured.
+Also run clean-install API examples in three independent subprocess workers,
+retaining separate temporary directories, exact IR comparisons and deterministic
+artifact/console order. No CAD test or example is removed. Source-only docs
+proof 47215387825: 1.3 s runner, no runtime preparation.

@@ -87,7 +87,7 @@ def select(
         _validate(data["steps"], tuple(steps))
         for step in data["steps"]:
             _validate(data["layers"], tuple(steps[step]))
-        if "run_strategy" in data and focus and not explicit:
+        if "run_strategy" in data:
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
             source = "build.yml"
@@ -109,11 +109,9 @@ def select(
                 or "backend" not in data["layers"]
             ):
                 raise ValueError("Invalid model collections or missing risk reason")
-            if focus and not explicit:
-                models = tuple(requested)
-                risk_reason = reason.strip()
-        if focus and not explicit:
-            steps = {step: data["layers"] for step in data["steps"]}
+            models = tuple(requested)
+            risk_reason = reason.strip()
+        steps = {step: data["layers"] for step in data["steps"]}
     elif focus and not explicit:
         raise ValueError(
             "Focused selection requires a branch-local build.yml or explicit selection"

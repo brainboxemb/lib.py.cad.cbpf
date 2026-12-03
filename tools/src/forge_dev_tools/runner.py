@@ -201,7 +201,7 @@ def run_step(
             and selection.strategy == "continue-on-error"
             and "backend" in layers
         ):
-            workers = int(os.environ.get("FORGE_NATIVE_WORKERS", "2"))
+            workers = int(os.environ.get("FORGE_NATIVE_WORKERS", "3"))
             if not 1 <= workers <= 4:
                 raise ValueError("Expected one to four native workers")
             if workers > 1:
