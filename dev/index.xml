@@ -10229,31 +10229,193 @@
     </item>
     
     <item>
-      <title>Architecture</title>
-      <link>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/architecture/</link>
+      <title>Anchor</title>
+      <link>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0057/api/geometry/anchor/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/architecture/</guid>
+      <guid>https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0057/api/geometry/anchor/</guid>
       <description>
         
         
-        &lt;h1 data-hextra-search-id=&#34;architecture&#34;&gt;Architecture&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;system-context&#34;&gt;System context&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;system-context&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#system-context&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
+        &lt;h3 data-hextra-search-id=&#34;geometry-anchor&#34;&gt;Anchor&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;geometry-anchor&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#geometry-anchor&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;Type:&lt;/strong&gt; Enum&lt;/p&gt;
+&lt;p&gt;Select the minimum, midpoint or maximum of the oriented bounds on each axis. Primitive placement preserves this datum for literal and symbolic dimensions. Associative shape-to-shape references are a separate contract.&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Member&lt;/th&gt;
+					&lt;th&gt;Value&lt;/th&gt;
+					&lt;th&gt;Meaning&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.CENTER&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;center&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y midpoint, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y midpoint, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y midpoint, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BOTTOM&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;bottom&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y midpoint, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BOTTOM_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;bottom_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y midpoint, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BOTTOM_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;bottom_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y midpoint, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.TOP&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;top&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y midpoint, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.TOP_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;top_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y midpoint, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.TOP_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;top_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y midpoint, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y minimum, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y minimum, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y minimum, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_BOTTOM&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_bottom&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y minimum, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_BOTTOM_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_bottom_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y minimum, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_BOTTOM_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_bottom_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y minimum, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_TOP&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_top&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y minimum, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_TOP_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_top_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y minimum, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.FRONT_TOP_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;front_top_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y minimum, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y maximum, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y maximum, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y maximum, Z midpoint.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_BOTTOM&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_bottom&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y maximum, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_BOTTOM_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_bottom_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y maximum, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_BOTTOM_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_bottom_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y maximum, Z minimum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_TOP&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_top&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y maximum, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_TOP_LEFT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_top_left&lt;/td&gt;
+					&lt;td&gt;X minimum, Y maximum, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.BACK_TOP_RIGHT&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;back_top_right&lt;/td&gt;
+					&lt;td&gt;X maximum, Y maximum, Z maximum.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.UP&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;top&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y midpoint, Z maximum. Alias of Anchor.TOP.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;Anchor.DOWN&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;bottom&lt;/td&gt;
+					&lt;td&gt;X midpoint, Y midpoint, Z minimum. Alias of Anchor.BOTTOM.&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Field&lt;/th&gt;
+					&lt;th&gt;Type&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;vector&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;tuple[int, int, int]&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Select the minimum of all three axes.&lt;/p&gt;
+&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
 
-&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Python user / future MCP adapter
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;             |
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;             v
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Forge CAD Library
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  Public frontend --&amp;gt; backend-neutral IR
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;             |
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;             v
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Forge Engine (top-level execution subsystem)
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  Orchestrator, processing modules as needed
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;             |
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;             | request / result / query / error
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;             v
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Backend adapter &amp;lt;--&amp;gt; CAD runtime&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;forge&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Anchor&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;60&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;40&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;anchor&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;Anchor&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;FRONT_BOTTOM_LEFT&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
   &lt;button
     class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
     title=&#34;Copy code&#34;
@@ -10265,132 +10427,23 @@
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;The engine is the overall execution subsystem, not a compiler between files. An orchestrator coordinates execution only when an actual use case requires it. Additional modules have concrete responsibilities. The single forge package contains the top-level Forge object in forge/forge.py as the application entry point. In S1 it owns model loading directly; a separate orchestrator is introduced only when active execution needs coordination.&lt;/p&gt;
-&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th&gt;Owner&lt;/th&gt;
-					&lt;th&gt;Responsibility&lt;/th&gt;
-					&lt;th&gt;Must not own&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td&gt;Frontend&lt;/td&gt;
-					&lt;td&gt;User-facing CAD API and model intent construction&lt;/td&gt;
-					&lt;td&gt;Backend handles, execution or runtime startup&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;IR&lt;/td&gt;
-					&lt;td&gt;Backend-neutral structured model intent&lt;/td&gt;
-					&lt;td&gt;Backend clients, transport, runtime state&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;Engine&lt;/td&gt;
-					&lt;td&gt;Execution lifecycle, orchestration, runtime reference resolution as needed&lt;/td&gt;
-					&lt;td&gt;Frontend API syntax or backend transport implementation&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;Backend adapter&lt;/td&gt;
-					&lt;td&gt;Translate/execute supported operations, return results, errors and query answers&lt;/td&gt;
-					&lt;td&gt;Public CAD language design&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;Documentation tooling&lt;/td&gt;
-					&lt;td&gt;Extract API, join concepts/examples/evidence&lt;/td&gt;
-					&lt;td&gt;Normal modeling or execution path&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;Future MCP adapter&lt;/td&gt;
-					&lt;td&gt;Discover capabilities and expose supported Forge operations/skills&lt;/td&gt;
-					&lt;td&gt;Duplicate API or CAD implementation&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;h2 data-hextra-search-id=&#34;dependency-direction&#34;&gt;Dependency direction&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;dependency-direction&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#dependency-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Frontend may depend on IR. Engine may depend on IR and an explicit backend communication boundary. A backend implementation may use the agreed boundary and neutral operation types; it must not import frontend internals or orchestrator implementation. IR does not depend on other Forge layers. Composition/startup chooses a backend outside the frontend. Documentation and MCP consume public contracts. The S2/S3 shared Backend contract is in forge/backend/&lt;strong&gt;init&lt;/strong&gt;.py.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;runtime-interaction&#34;&gt;Runtime interaction&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;runtime-interaction&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#runtime-interaction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, Forge invokes the configured backend and consumes its result. A separate orchestrator is not needed for S2/S3. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. S2 uses synchronous library calls and a persistent native session; S3 additionally supports in-process simulated execution.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;incremental-snapshots&#34;&gt;Incremental snapshots&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;incremental-snapshots&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#incremental-snapshots&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each completed step owns its source, tests, examples and package configuration. Use isolated installs/test processes; no imports from other steps. Common development tools and CI may be shared at repository root but must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require an explicit documented change. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.&lt;/p&gt;
-&lt;p&gt;S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/&lt;!-- raw HTML omitted --&gt;/ only when implemented. Each step has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;design-review-per-step&#34;&gt;Design review per step&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;design-review-per-step&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#design-review-per-step&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;object-oriented-design&#34;&gt;Object-oriented design&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;object-oriented-design&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#object-oriented-design&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and Forge consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;generic-model-loading-and-diagnostics&#34;&gt;Generic model loading and diagnostics&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;generic-model-loading-and-diagnostics&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#generic-model-loading-and-diagnostics&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;All corrected snapshots load a Shape directly and wrap its polymorphic
-ShapeIR in ModelIR. There is no public Model wrapper or compatibility
-path. The loader does not know concrete geometry. ForgeError is a shared diagnostic
-contract with stable codes, source context and exception chaining. The CLI
-renders the same error object consumed by future MCP integrations.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s2-object-oriented-backend-translation&#34;&gt;S2 object-oriented backend translation&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s2-object-oriented-backend-translation&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s2-object-oriented-backend-translation&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Forge is an importable library. Examples and the optional CLI are clients.
-The backend adapter owns the concrete translator and command objects.
-For the first primitive, Box -&amp;gt; BoxIR -&amp;gt; BoxCommand is a typed object
-chain. SolidCraftTranslator maps model and shape IR to Command objects;
-the execution coordinator uses their shared contract, and only the
-native transport boundary needs command dictionaries. The IR must not
-import backend commands. Runtime responses remain execution data.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s2-library-lifecycle&#34;&gt;S2 library lifecycle&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s2-library-lifecycle&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s2-library-lifecycle&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Forge() starts backend-free. configure_backend(backend) selects an explicit
-backend without opening it; Forge owns the separate open/close lifecycle.
-Reconfiguration is rejected while a backend session is active. Execute returns observed created identities and does not
-implicitly measure, save, render or write evidence. The active backend
-remains available for subsequent operations. Forge exposes independent
-measurement, save and screenshot operations, with caller-configured
-output and view settings. The backend implements native mechanisms.
-Qualification is a client of this library, not a workflow inside it.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s3-backend-substitution&#34;&gt;S3 backend substitution&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s3-backend-substitution&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s3-backend-substitution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;StubBackend implements the existing Backend ABC and owns its session state
-and deterministic trace. It consumes ModelIR, without importing frontend
-or native SolidCraft code. Change 0012 removes the public Model wrapper from S1–S4; execution and
-backend contracts remain unchanged.
-Backend choice is made by the client, not the model or the IR. Execution
-returns backend-scoped identities; stub identities are simulated, not
-geometry handles. Measure, save and screenshot are explicitly unsupported
-by the stub. There is no capability registry or second engine.
-Documentation distinguishes successful simulated execution from verified
-native geometry. REQ-015 still requires a second real CAD adapter.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s4-boolean-intent&#34;&gt;S4 Boolean intent&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s4-boolean-intent&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s4-boolean-intent&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Shape defines the + and | join operators. BooleanShape owns its two
-operands and converts them polymorphically to an immutable BooleanIR.
-The ordered nested IR retains operation and operands without calculating
-geometry. The public example returns a Shape directly. S4 retains the corrected loader, lifecycle, ModelIR and concrete
-adapters unchanged. Join is unsupported on
-both backends until S5. Independent objects and assemblies are separate
-concerns and are not represented by +.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s4-relative-translation&#34;&gt;S4 relative translation&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s4-relative-translation&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s4-relative-translation&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Shape.move(x=0, y=0, z=0) constructs TranslationShape with immutable
-TranslationIR. The operand tree preserves relative placement and Boolean
-ordering without runtime work. No rotation or anchoring is introduced. S5 executes translation and Join together.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;default-primitive-origin&#34;&gt;Default primitive origin&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;default-primitive-origin&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#default-primitive-origin&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Change 0014 corrects Box in every snapshot to match production Forge:
-centered on the origin in X, Y and Z. BoxIR dimensions retain the same
-schema; the SolidCraft translator maps the centered definition to its
-corner-based command. Explicit anchor selection is deferred until a
-concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s5-shape-composition-approved-direction&#34;&gt;S5 Shape composition (approved direction)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-shape-composition-approved-direction&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;design/shape-ir-backend.md&#34;&gt;three end-to-end use cases&lt;/a&gt; and
-&lt;a href=&#34;changes/0016-shape-composition.md&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
-will use common immutable ShapeIR with geometry and position, with
-Boolean payloads retaining the operand tree. The S4 section above
-records the earlier snapshot, not the S5 architecture.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s5-connector-substitution-change-0018&#34;&gt;S5 connector substitution (change 0018)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-connector-substitution-change-0018&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s5-connector-substitution-change-0018&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The SolidCraft backend and its protocol session run unchanged in both
-native and scripted tests. Only the line-oriented Connector is injected.
-See &lt;a href=&#34;changes/0018-connector-substitution.md&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
-StubBackend is historical, not the current testing architecture.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;s6-ordered-boolean-execution&#34;&gt;S6 ordered Boolean execution&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s6-ordered-boolean-execution&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;changes/0020-ordered-booleans.md&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
-with cut/intersect, preserve the dependency tree, and bind typed native
-commands to earlier observed results. Composite tools can be realized
-before native combine; no new public geometry layer.&lt;/p&gt;
-&lt;h2 data-hextra-search-id=&#34;snapshot-design-logs&#34;&gt;Snapshot design logs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;snapshot-design-logs&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#snapshot-design-logs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each step has a &lt;code&gt;design-log.md&lt;/code&gt; recording accepted decisions, limitations,
-open questions and review triggers. Carry unresolved design items into
-subsequent snapshots by issue reference. A temporary qualification boundary
-must not silently become a permanent API or IR invariant.&lt;/p&gt;
+&lt;p&gt;Cardinal constants are aliases for the corresponding Anchor values.&lt;/p&gt;
+&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
+
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;forge&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;FRONT&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;LEFT&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Box&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;60&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;40&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;fillet&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;edges&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;FRONT&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;LEFT&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+  &lt;button
+    class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
+    title=&#34;Copy code&#34;
+    aria-label=&#34;Copy code&#34;
+    data-copied-label=&#34;Copied!&#34;
+  &gt;
+    &lt;div class=&#34;hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+&lt;div class=&#34;hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 
       </description>
     </item>
