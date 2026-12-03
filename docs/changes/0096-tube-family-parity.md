@@ -4,3 +4,5 @@ Standing parity approval 2026-12-03. Source baseline production Forge 538faa7e99
 
 
 Roadmap renumbering 2026-12-03: S77 (formerly S75, then S76); existing draft #308 is a preparation snapshot only, transplant as step0077 after S76 acceptance.
+
+Change 0100: S77 retained after S75 edge repair and S76 transformations, native Pipe deferred, Revolve/Loft next. The existing factory implementation is intentionally only composition; do not introduce new backend/IR architecture for Tube family.
