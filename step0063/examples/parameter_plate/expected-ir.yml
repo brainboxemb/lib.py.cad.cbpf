@@ -1,0 +1,128 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "extrude",
+        "source": {
+          "type": "sketch",
+          "name": "Plate",
+          "plane": "XY",
+          "entities": [
+            {
+              "type": "rectangle2d",
+              "length": {
+                "type": "parameter",
+                "name": "width_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 60
+                }
+              },
+              "width": {
+                "type": "parameter",
+                "name": "depth_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 40
+                }
+              },
+              "position": [
+                0,
+                0
+              ]
+            },
+            {
+              "type": "circle2d",
+              "diameter": {
+                "type": "parameter",
+                "name": "hole_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 8
+                }
+              },
+              "position": [
+                {
+                  "type": "parameter",
+                  "name": "offset_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": -10
+                  }
+                },
+                0
+              ]
+            }
+          ]
+        },
+        "distance": {
+          "type": "parameter",
+          "name": "height_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 10
+          }
+        },
+        "direction": null
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 60
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 40
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "offset_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": -10
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10
+      }
+    }
+  ]
+}
