@@ -225,3 +225,42 @@ investigations and reuse established MFT/pattern evidence. Qualify actual
 consumer geometry with the new feature APIs; only reopen a specific pattern
 limitation if the consumer demonstrates one. #333 #341 is the immediate
 implementation candidate; do not merge probe branches as production steps.
+
+
+## S79 implementation candidate — production-compatible bounded contract
+
+2026-12-03: S78 is accepted on dev (e402dc8c7adfc4d0448b8d6194b174804d0603b2)
+and is consumed by the permanently qualified catalog exp. The maintainer
+requested proceeding with the next step. Prepare the following bounded public
+candidate for native qualification; do not extend speculative pattern probes.
+
+- `Sketch(name="Sketch", plane=Plane.XY, *, offset=0)`: length along the
+  right-handed standard plane normal. Only standard planes accept nonzero
+  offset; retain the default serialized intent. Offset follows parameter edits.
+- `AxisLine(direction, *, origin=(0, 0, 0))`: principal Axis or fixed
+  Vector, with three symbolic owner-local length coordinates, matching the
+  production constructor convention.
+- `sketch.revolve(*, axis, angle=360, sym=False, name=None)`: one completed
+  standalone sketch, exactly one authored closed profile, no sketch patterns
+  initially. Axis is Axis or AxisLine; normal component of direction must be
+  zero, normal coordinate must equal the authored plane offset (including
+  symbolic dependency, not merely current numeric equality). Positive angle
+  up to 360; native symmetric direction if requested. Optional body name
+  follows DEV extrude naming. Axis/offset use owner-local coordinates.
+- Direct `body +/- tool` uses one native revolve join/cut for an untransformed
+  unnamed revolve tool. Reject incompatible source poses or intersection in
+  the direct route rather than silently pretending it is a native feature.
+  Normal standalone revolve body transforms remain ordered material operations.
+- Keep existing cut history indices unchanged. Extend pattern lookup narrowly
+  to include native untransformed revolve joins; the exact applied source is
+  selected through the existing `source=tool` API (or existing feature context
+  for one native revolve join). No new feature group or pattern vocabulary.
+  Retain observed feature name binding and exact target/result identity.
+
+Design impact: REQ-001/002/003/010/011/013/014/018/021/024/025/027.
+Separate neutral RevolveIR from native RevolveCommand; the SolidCraft adapter
+owns sketch creation and native execution; parameter unit traversal marks
+angle as degrees and offset/origin as lengths. No backend imports in frontend.
+Do not implement Loft or generic plane transforms in S79. Reuse #336's
+independent mount and locator geometric predictions, not a second speculative
+pattern investigation. Preserve S1–S78.
