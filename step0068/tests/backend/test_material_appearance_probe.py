@@ -148,9 +148,7 @@ def _assign(backend, name):
 
 
 def _paint(backend, name, color):
-    result = _query(
-        backend, "appearance.assign", {"bodies": [name], "color": color}
-    )
+    result = _query(backend, "appearance.assign", {"bodies": [name], "color": color})
     assert result["appearance"]["color"].upper() == color
 
 
