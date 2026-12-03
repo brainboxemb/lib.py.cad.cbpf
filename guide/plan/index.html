@@ -57,7 +57,7 @@ use focused module tests, end-to-end examples and native edit/save/reopen proof.
 	<meta itemprop="description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
 Current work Parameters before patterns (#145) Change 0052 records the maintainer’s accepted direction: simple flat scripts, then function-based root models, eventually OO models, with clear source-loading/parameter/IR/backend ownership. The initial parameter foundation is accepted on dev.
 S29–S32 are accepted on dev (not promoted to main). S31 #155 final qualification 46736969511 and permanent dev 46737484322 passed; S32 #159 final qualification 46737992077 and permanent dev qualification 46738512867 passed (637 tests), squash merged ac8a906f. Change 0053 selects explicit local function roots; 0054 uses num() without an alias. Change 0055 qualifies explicit local @component roots, ordinary constructors/inherited class fields, shared parent inputs, explicit named independent child parameters and linked occurrences. Remaining review items: automatic child publication/include= and wildcard/alias mapping, body-only class roots and automatic parameter binding for imported/implicit roots. Later step contracts need separate review. Review bound-relative selectors and sketch patterns after the scalar foundation; later review order follows concrete needs. Keep parser/preprocessor separate from scalar/IR/backend code; use focused module tests, end-to-end examples and native edit/save/reopen proof.">
-	<meta itemprop="wordCount" content="3583">
+	<meta itemprop="wordCount" content="3612">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This canonical plan on main contains only unfinished work. Completed qualification history belongs in log.md; live status belongs in GitHub.
@@ -5931,12 +5931,12 @@ completed qualification history.</p>
 			<tr>
 					<td>S71</td>
 					<td>Text2D</td>
-					<td>#255/#198; <a href="design/text2d-s59.md">proposed design</a>; native text, engraving and raised labels; #240 passed 47054890237; #295 native 47121855951 passed editable link/font/counter rays; standalone IO makes two bodies; public design review</td>
+					<td>#255/#198; <a href="design/text2d-s59.md">proposed design</a>; native text, engraving and raised labels; #240 passed 47054890237; #295 native 47121855951 passed editable link/font/counter rays; attached text add/cut approved 2026-12-03; standalone extrusion deferred #298; change 0094</td>
 			</tr>
 			<tr>
 					<td>S72</td>
 					<td>Shell</td>
-					<td>#256; <a href="design/shell-s60.md">proposed design</a>; native wall thickness and open faces; #240 passed 47054890237; #295 true ellipse native shell proof 47121855951; public design review</td>
+					<td>#256; <a href="design/shell-s60.md">proposed design</a>; native wall thickness and open faces; #240 passed 47054890237; #295 true ellipse native shell proof 47121855951; production parity approved under standing guidance 2026-12-03; change 0095</td>
 			</tr>
 			<tr>
 					<td>S73</td>
@@ -5982,6 +5982,11 @@ completed qualification history.</p>
 					<td>S81</td>
 					<td>Component parameters</td>
 					<td>Publication and scoped child-local naming</td>
+			</tr>
+			<tr>
+					<td>Deferred (low priority)</td>
+					<td>Standalone Text2D extrusion / multi-body result</td>
+					<td>#298; separate contract review; no reserved step; does not block S71/S72</td>
 			</tr>
 	</tbody>
 </table>
@@ -6303,7 +6308,7 @@ to exploratory evidence requires separate review. Integration test discovery
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.93d2e2f01c5ac5722839a6ca8d078293c9e000e34da4e13b81fdf0f60db62f04.js" integrity="sha256-k9Li8BxaxXIoOabKjQeCk8ngAONNpOE7gf3w9g22LwQ="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.ec48432aa3638fb6ef1e26387194b0c1680eb2640cee351c6f077f5e0ba0d2cc.js" integrity="sha256-7EhDKqNjj7bvHiY4cZSwwWgOsmQM7jUcbwd/Xgug0sw="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
