@@ -43,13 +43,11 @@ def plan_models(
     risk = ""
     if not previous.is_dir() or not _isolated_pr(root, step):
         risk = "Unproven isolated snapshot change"
-    elif not (previous / "runtime.yml").is_file() or not (
-        step / "runtime.yml"
-    ).is_file():
+    elif (
+        not (previous / "runtime.yml").is_file() or not (step / "runtime.yml").is_file()
+    ):
         risk = "Runtime pin is unavailable"
-    elif (previous / "runtime.yml").read_bytes() != (
-        step / "runtime.yml"
-    ).read_bytes():
+    elif (previous / "runtime.yml").read_bytes() != (step / "runtime.yml").read_bytes():
         risk = "Runtime pin changed"
     elif not _same_build_config(previous, step):
         risk = "Build configuration changed"

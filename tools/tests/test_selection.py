@@ -186,9 +186,7 @@ def test_full_qualification_ignores_stale_exploratory_override(tmp_path):
     owner = tmp_path / "step0001"
     owner.mkdir()
     (owner / "pyproject.toml").touch()
-    (tmp_path / "ci.yml").write_text(
-        "schema: 1\nsteps: {step0001: [docs, backend]}\n"
-    )
+    (tmp_path / "ci.yml").write_text("schema: 1\nsteps: {step0001: [docs, backend]}\n")
     (tmp_path / "build.yml").write_text(
         "schema: 1\nbranch: stale\nsteps: [step0001]\nlayers: [docs]\n"
         "risk_reason: stale draft override\n"
