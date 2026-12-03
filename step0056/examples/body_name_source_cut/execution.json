@@ -1,0 +1,79 @@
+{
+  "execution_id": "8509ede8-3499-4504-a99f-6cc00c724612",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Original",
+    "Uncut"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [
+    2
+  ],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 20.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -10.0,
+          -5.0
+        ],
+        "body_name": "Original"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Original"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "Uncut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.0,
+        "height": 20.0,
+        "base": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Original"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Uncut"
+        ],
+        "translate": [
+          40.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}
