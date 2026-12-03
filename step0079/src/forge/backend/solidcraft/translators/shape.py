@@ -675,9 +675,11 @@ class ShapeTranslator:
             return len(commands) - 1
         if isinstance(geometry, RevolveIR):
             revolution = translate_revolve(geometry)
-            command = replace(revolution.command, body_name=shape.name)
+            revolve_command = replace(revolution.command, body_name=shape.name)
             commands.append(
-                PlannedCommand(command, revolution=revolution, expected_name=shape.name)
+                PlannedCommand(
+                    revolve_command, revolution=revolution, expected_name=shape.name
+                )
             )
             if position != (0, 0, 0):
                 commands.append(
@@ -726,10 +728,13 @@ class ShapeTranslator:
                 )
             left = self._realize(geometry.left, position, commands, copies)
             revolution = translate_revolve(right_geometry)
-            command = replace(revolution.command, operation=geometry.operation)
+            revolve_command = replace(revolution.command, operation=geometry.operation)
             commands.append(
                 PlannedCommand(
-                    command, left, revolution=revolution, expected_name=shape.name
+                    revolve_command,
+                    left,
+                    revolution=revolution,
+                    expected_name=shape.name,
                 )
             )
             return len(commands) - 1
