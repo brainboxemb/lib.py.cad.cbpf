@@ -15,3 +15,7 @@ parameters:
   - {name: color, type: str, description: Opaque RGB hex color.}
 returns: Shape
 return_description: A new shape with unchanged geometry.
+examples:
+  - name: Material and independent appearance
+    file: examples/presentation/model.py
+    expected_file: examples/presentation/expected-ir.yml

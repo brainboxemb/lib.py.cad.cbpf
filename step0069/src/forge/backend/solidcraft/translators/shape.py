@@ -15,6 +15,7 @@ from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
 from forge.backend.solidcraft.pattern_alignment import native_alignment
+from forge.backend.solidcraft.presentation import presentation_shapes
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
@@ -90,6 +91,7 @@ class PlannedCommand:
     attachment: AttachmentPlan | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
+    presentation_owner: int | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -178,8 +180,8 @@ class ShapeTranslator:
                 if dependency is None:
                     continue
                 source = commands[dependency]
-                if (source.material is not None or source.appearance is not None) and (
-                    not isinstance(step.command, (CopyBodyCommand, RemoveCommand))
+                if source.presentation_owner is not None and not isinstance(
+                    step.command, (CopyBodyCommand, RemoveCommand)
                 ):
                     raise _copy_error(
                         "Apply material and appearance after geometry operations."
@@ -194,6 +196,14 @@ class ShapeTranslator:
                     )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
+        expected = {id(shape) for shape in presentation_shapes(model)}
+        assigned = {
+            step.presentation_owner
+            for step in commands
+            if step.presentation_owner is not None
+        }
+        if assigned != expected:
+            raise _copy_error("Presentation must belong to an exact final body or copy source.")
         return commands, tuple(roots)
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
@@ -847,7 +857,12 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
         return step
     if isinstance(step.command, PatternCommand) and step.command.feature_source is None:
         raise _copy_error("Presentation requires exactly one final body.")
-    return replace(step, material=shape.material, appearance=shape.appearance)
+    return replace(
+        step,
+        material=shape.material,
+        appearance=shape.appearance,
+        presentation_owner=id(shape),
+    )
 
 
 def _operation_source(commands: list[PlannedCommand], source: int, name: str) -> int:

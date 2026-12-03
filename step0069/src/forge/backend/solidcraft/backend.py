@@ -61,7 +61,8 @@ from forge.backend.solidcraft.named_edges import (
 from forge.backend.solidcraft.presentation import (
     PresentationCommand,
     apply_presentation,
-    has_presentation,
+    presentation_shapes,
+    validate_existing_material,
 )
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
@@ -176,8 +177,7 @@ class SolidCraftBackend(Backend):
         self._last_commands = ()
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
-            if has_presentation(model):
-                self._validate_materials(model)
+            self._validate_materials(model)
             if model.parameters:
                 self._declare_parameters(model)
             if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
@@ -433,31 +433,37 @@ class SolidCraftBackend(Backend):
 
     def _validate_materials(self, model: ModelIR) -> None:
         """Reject conflicting authored material definitions before native edits."""
+        annotated = tuple(presentation_shapes(model))
+        if not annotated:
+            return
         definitions: dict[str, MaterialIR] = {}
-
-        def visit(group: ModelIR) -> None:
-            solids = tuple(obj for obj in group.objects if isinstance(obj, ShapeIR))
-            for obj in group.objects:
-                if isinstance(obj, ComponentIR):
-                    visit(ModelIR(obj.objects))
-            if not solids:
-                return
-            for step in self._shape_translator.plan_model(ModelIR(solids))[0]:
-                material = step.material
-                if material is None:
-                    continue
-                key = material.name.casefold()
-                old = definitions.get(key)
-                if old is not None and (
-                    old.density_g_cm3 != material.density_g_cm3
-                    or old.color != material.color
-                ):
-                    raise ForgeError(
-                        "MATERIAL_CONFLICT", material.name, "backend_translation"
-                    )
-                definitions[key] = material
-
-        visit(model)
+        for shape in annotated:
+            material = shape.material
+            if material is None:
+                continue
+            key = material.name.casefold()
+            old = definitions.get(key)
+            if old is not None and (
+                old.density_g_cm3 != material.density_g_cm3 or old.color != material.color
+            ):
+                raise ForgeError(
+                    "MATERIAL_CONFLICT", material.name, "backend_translation"
+                )
+            definitions[key] = material
+        if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
+            plane = model.objects[0].plane
+            if isinstance(plane, Face):
+                self._shape_translator.plan_model(ModelIR((plane.owner,)))
+            else:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Presentation requires an exact observed body.",
+                    "backend_translation",
+                )
+        else:
+            self._validate_owner_plans(model)
+        for material in definitions.values():
+            validate_existing_material(self._presentation_call, material)
 
     def _presentation_call(self, command: PresentationCommand) -> dict[str, Any]:
         self._last_commands += (command,)
@@ -830,7 +836,10 @@ class SolidCraftBackend(Backend):
                 if len(identities) != 1:
                     raise self._invalid("Presentation requires one observed body.")
                 apply_presentation(
-                    self._presentation_call, identities[0], step.material, step.appearance
+                    self._presentation_call,
+                    identities[0],
+                    step.material,
+                    step.appearance,
                 )
             if index in required:
                 if source_sketch is None or len(identities) != 1:

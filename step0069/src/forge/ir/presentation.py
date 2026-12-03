@@ -22,8 +22,8 @@ class MaterialIR:
         value = self.density_g_cm3
         if (
             type(value) not in (int, float)
-            or not math.isfinite(value)
             or not 0 < value <= 1000
+            or not math.isfinite(value)
         ):
             raise _invalid("Density must be greater than 0 and at most 1000 g/cm³.")
         object.__setattr__(self, "name", self.name.strip())

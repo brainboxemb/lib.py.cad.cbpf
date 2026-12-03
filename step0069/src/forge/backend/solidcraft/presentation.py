@@ -1,6 +1,6 @@
 """Native physical material and visual assignments for observed final bodies."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, fields, is_dataclass
 from typing import Any
 
@@ -22,22 +22,32 @@ class PresentationCommand(Command):
         return {"command": self.operation, "params": self.params}
 
 
-def has_presentation(value: object, seen: set[int] | None = None) -> bool:
-    """Detect authored presentation without changing ordinary model planning."""
+def presentation_shapes(
+    value: object, seen: set[int] | None = None
+) -> Iterator[ShapeIR]:
+    """Find exact annotated shape identities throughout an authored model."""
     if seen is None:
         seen = set()
     if id(value) in seen:
-        return False
+        return
     seen.add(id(value))
     if isinstance(value, ShapeIR) and (
         value.material is not None or value.appearance is not None
     ):
-        return True
+        yield value
     if isinstance(value, tuple):
-        return any(has_presentation(item, seen) for item in value)
-    if is_dataclass(value) and not isinstance(value, type):
-        return any(has_presentation(getattr(value, f.name), seen) for f in fields(value))
-    return False
+        for item in value:
+            yield from presentation_shapes(item, seen)
+    elif is_dataclass(value) and not isinstance(value, type):
+        for field in fields(value):
+            yield from presentation_shapes(getattr(value, field.name), seen)
+
+
+def validate_existing_material(
+    call: Callable[[PresentationCommand], dict[str, Any]], material: MaterialIR
+) -> None:
+    """Reject conflicting document definitions without creating any material."""
+    _existing_material(call, material)
 
 
 def apply_presentation(
@@ -74,22 +84,36 @@ def apply_presentation(
 def _material_name(
     call: Callable[[PresentationCommand], dict[str, Any]], material: MaterialIR
 ) -> str:
+    existing = _existing_material(call, material)
+    if existing is not None:
+        return existing
+    definition = call(PresentationCommand("material.create", material.to_dict()))
+    return _validate_definition(definition, material)
+
+
+def _existing_material(
+    call: Callable[[PresentationCommand], dict[str, Any]], material: MaterialIR
+) -> str | None:
     items = call(PresentationCommand("material.list", {})).get("materials")
     if not isinstance(items, list):
         raise _invalid("Missing material list.")
     matching = [
-        item for item in items
+        item
+        for item in items
         if isinstance(item, dict)
         and str(item.get("name", "")).casefold() == material.name.casefold()
     ]
     if len(matching) > 1:
         raise _invalid("Ambiguous native material name.")
-    if matching:
-        definition = call(
-            PresentationCommand("material.inspect", {"material": matching[0]["name"]})
-        )
-    else:
-        definition = call(PresentationCommand("material.create", material.to_dict()))
+    if not matching:
+        return None
+    definition = call(
+        PresentationCommand("material.inspect", {"material": matching[0]["name"]})
+    )
+    return _validate_definition(definition, material)
+
+
+def _validate_definition(definition: dict[str, Any], material: MaterialIR) -> str:
     look = definition.get("appearance")
     color = str(look.get("color")).upper() if isinstance(look, dict) else None
     name = definition.get("name")
@@ -99,10 +123,17 @@ def _material_name(
         or name.casefold() != material.name.casefold()
         or definition.get("density_g_cm3") != material.density_g_cm3
         or color != material.color
-    ):
-        raise ForgeError(
-            "MATERIAL_CONFLICT", material.name, "backend_execution"
+        or definition.get("physical_card") is not None
+        or (
+            isinstance(look, dict)
+            and (
+                look.get("opacity") != 1
+                or look.get("pbr") is not None
+                or look.get("name") != "Custom"
+            )
         )
+    ):
+        raise ForgeError("MATERIAL_CONFLICT", material.name, "backend_execution")
     return name
 
 

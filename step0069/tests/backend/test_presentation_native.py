@@ -5,7 +5,7 @@ import math
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Box, Cylinder
+from forge import Box, Cylinder, ForgeError, Parameter
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -41,3 +41,74 @@ def test_public_final_body_presentation(appearance_first):
         look = _query(backend, "appearance.list", {"body": "Part"})
         assert look["body"]["appearance"]["color"].upper() == "#B80D0A"
         forge.save(output / "model.sc")
+
+
+def test_public_copy_material_reuse_and_saved_edit():
+    output, command = _runtime("public_presentation_copy")
+    original = Box(20, 10, Parameter("height_mm", 10), name="Original")
+    original = original.with_material(
+        "PETG prototype", density_g_cm3=1.27, color="#30343B"
+    ).with_appearance("#B80D0A")
+    copy = original.copy(name="Copy").move(x=40).with_appearance("#334455")
+    other = Box(10, 10, 10, name="Other").move(x=80)
+    other = other.with_material(
+        "petg PROTOTYPE", density_g_cm3=1.27, color="#30343B"
+    )
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    model = ModelIR((original.to_ir(), copy.to_ir(), other.to_ir()))
+    with forge:
+        forge.execute(model)
+        _check_body(backend, "Original", 2000, "#B80D0A")
+        _check_body(backend, "Copy", 2000, "#334455")
+        _check_body(backend, "Other", 1000, "#30343B")
+        created = [
+            c.to_dict()
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "material.create"
+        ]
+        assert len(created) == 1
+        forge.save(output / "model.sc")
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        _check_body(reopened, "Original", 2000, "#B80D0A")
+        _check_body(reopened, "Copy", 2000, "#334455")
+        change = _query(
+            reopened, "parameters.change", {"name": "height_mm", "expression": 12}
+        )
+        assert change["errors"] == []
+        _check_body(reopened, "Original", 2400, "#B80D0A")
+        _check_body(reopened, "Copy", 2400, "#334455")
+        fresh.save(output / "edited.sc")
+
+
+def test_public_conflicting_materials_fail_before_geometry():
+    output, command = _runtime("public_presentation_conflict")
+    one = Box(10, 10, 10, name="One").with_material("PETG", density_g_cm3=1.27)
+    two = Box(10, 10, 10, name="Two").with_material("petg", density_g_cm3=1.5)
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        with pytest.raises(ForgeError, match="PETG|petg"):
+            forge.execute(ModelIR((one.to_ir(), two.to_ir())))
+        assert forge.measure() == ()
+
+
+def _check_body(backend, name, volume, color):
+    response = _query(backend, "assembly.mass_properties", {"every_placement": True})
+    bodies = {
+        item["name"]: item
+        for occurrence in response["occurrences"]
+        for item in occurrence["bodies"]
+    }
+    part = bodies[name]
+    assert part["volume_mm3"] == pytest.approx(volume)
+    assert part["mass_kg"] == pytest.approx(volume * 1.27 / 1e6)
+    assert part["material"] == "PETG prototype"
+    look = _query(backend, "appearance.list", {"body": name})
+    assert look["body"]["appearance"]["color"].upper() == color

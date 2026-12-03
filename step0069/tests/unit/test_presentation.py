@@ -39,3 +39,22 @@ def test_presentation_before_boolean_rejected():
     body = Box(20, 10, 5).with_appearance("#B80D0A") - Cylinder(d=4, h=10)
     with pytest.raises(ForgeError):
         ShapeTranslator().translate(ModelIR((body.to_ir(),)))
+
+
+def test_copy_source_is_annotated_before_copy():
+    source = Box(10, 10, 10, name="Source").with_material("PETG", density_g_cm3=1.27)
+    copy = source.copy(name="Copy").move(x=20).with_appearance("#112233")
+    plan = ShapeTranslator().translate(ModelIR((source.to_ir(), copy.to_ir())))
+    assert plan[0].material == source.to_ir().material
+    assert plan[1].command.to_dict()["command"] == "solid.move"
+    assert plan[-1].appearance == "#112233"
+
+
+def test_repeated_annotation_replaces_only_its_category():
+    original = Box(1, 1, 1).with_appearance("#112233")
+    result = original.with_material("First", density_g_cm3=1).with_material(
+        "Second", density_g_cm3=2
+    )
+    assert result.to_ir().appearance == "#112233"
+    assert result.to_ir().material.name == "Second"
+    assert original.to_ir().material is None
