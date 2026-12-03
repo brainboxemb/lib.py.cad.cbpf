@@ -1,0 +1,3 @@
+# Exploratory native proof #333 / #180
+
+Based on accepted S77 b54cb6c0. Test fixture expands exact four-step seat local entries to existing individual Hole operations under fixed identity and -90-degree Y placements. This is native evidence, not implementation of copy/rotate/composition. Check 16 ordered holes, independent analytic volume, cylinder centers and eight saved edits. Second probe uses exact source reference features 153–155, normalized pair on synthetic support: one sketch, straight and negative taper cuts, distinct symbolic start offset, true flat Ø2 tip, exact analytic volume, saved changes. Retained source blob a33efc1531e6e14116bd667f584ff9bb5659c0a7. Native success pending. No claim of full CornerBracket/HUB75 consumer parity.
