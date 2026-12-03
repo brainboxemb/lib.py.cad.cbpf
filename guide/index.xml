@@ -504,13 +504,13 @@ completed qualification history.&lt;/p&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S74&lt;/td&gt;
-					&lt;td&gt;Sketch modifiers&lt;/td&gt;
-					&lt;td&gt;#198; &lt;a href=&#34;design/sketch-modifiers-s74.md&#34;&gt;proposed design&lt;/a&gt;; native offset, fillet, chamfer; review named geometry and topology&lt;/td&gt;
+					&lt;td&gt;Sketch Transformations&lt;/td&gt;
+					&lt;td&gt;#303; &lt;a href=&#34;design/sketch-transformations-s74.md&#34;&gt;proposed design&lt;/a&gt;; individual Polygon2D/Path2D copy and mirror for HUB75 #180, review rotate/at and native semantics&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S75&lt;/td&gt;
 					&lt;td&gt;Tube family&lt;/td&gt;
-					&lt;td&gt;#198; Tube, RectTube, OvalTube built on qualified Shell&lt;/td&gt;
+					&lt;td&gt;#198; &lt;a href=&#34;changes/0096-tube-family-parity.md&#34;&gt;change 0096&lt;/a&gt;; Tube, RectTube, OvalTube built on qualified Shell; production parity implementation may be prepared in parallel, accepted after S74&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S76&lt;/td&gt;
@@ -541,6 +541,11 @@ completed qualification history.&lt;/p&gt;
 					&lt;td&gt;S81&lt;/td&gt;
 					&lt;td&gt;Component parameters&lt;/td&gt;
 					&lt;td&gt;Publication and scoped child-local naming&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Deferred (low priority)&lt;/td&gt;
+					&lt;td&gt;Sketch Modifiers&lt;/td&gt;
+					&lt;td&gt;#304; &lt;a href=&#34;design/sketch-modifiers-s74.md&#34;&gt;retained proposal&lt;/a&gt;; native offset and post-construction 2D fillet/chamfer, revisit on consumer demand&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Deferred (low priority)&lt;/td&gt;
@@ -587,7 +592,7 @@ see &lt;a href=&#34;design/shared-backend-adapters-connectors.md&#34;&gt;design&
 bounded shared-backend extraction. S55 has qualified bounded public attachment; S57–S58 remain scope reservations; S56 consumer repair approved 2026-12-02; no broad adapter rewrite
 or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;basic-modeling-priority-and-risk-based-build-scope&#34;&gt;Basic modeling priority and risk-based build scope&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;basic-modeling-priority-and-risk-based-build-scope&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#basic-modeling-priority-and-risk-based-build-scope&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance and S69 material/appearance and S70 face-relative holes (#287) precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.&lt;/p&gt;
+    &lt;a href=&#34;#basic-modeling-priority-and-risk-based-build-scope&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance and S69 material/appearance and S70 face-relative holes (#287) precede Text2D and Shell, which precede open paths/additional arcs and individual sketch transformations (#303). Maintainer decision 2026-12-03: keep S75 Tube family, S76 Pipe, S77 Revolve, S78 Loft and S79 Sweep next in that order; park sketch modifiers (#304) without a reserved step. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.&lt;/p&gt;
 &lt;p&gt;Maintainer approved the priority expansion on 2026-12-02. See &lt;a href=&#34;changes/0065-basic-modeling-and-risk-based-ci.md&#34;&gt;change 0065&lt;/a&gt;. S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;edge-modifiers-current-qualification-and-remaining-work&#34;&gt;Edge modifiers: current qualification and remaining work&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;edge-modifiers-current-qualification-and-remaining-work&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#edge-modifiers-current-qualification-and-remaining-work&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;changes/0060-basic-solid-modeling-priority.md&#34;&gt;Change 0060&lt;/a&gt; establishes
@@ -669,7 +674,7 @@ temporary Path2D probe. Keep raw experiments separate from accepted steps.&lt;/p
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S79 for the full
+pattern/mirror contracts are identified early; reserve S80 for the full
 baseline after required modeling operations are qualified.&lt;/p&gt;
 &lt;p&gt;Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
 guide), reference ticks and holes off. Reuse repeated guide regions,
