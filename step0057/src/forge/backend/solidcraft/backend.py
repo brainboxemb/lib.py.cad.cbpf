@@ -253,8 +253,8 @@ class SolidCraftBackend(Backend):
         """Realize root scopes separately and bind observed native component IDs."""
         session = self._require_session()
         bodies: list[str] = []
-        sketches: list[int] = []
-        features: list[int] = []
+        sketches: list[int | str] = []
+        features: list[int | str] = []
         components: list[ComponentResult] = []
         occurrences: list[OccurrenceResult] = []
         placed: dict[int, tuple[int, int]] = {}

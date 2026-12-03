@@ -919,6 +919,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.logging",
         },
         "backend/solidcraft/connector.py": {
+            "__future__",
+            "typing",
             "pathlib",
             "forge.backend.transport",
         },

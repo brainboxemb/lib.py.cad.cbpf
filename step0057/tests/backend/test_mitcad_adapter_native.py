@@ -62,8 +62,8 @@ def test_same_authored_model_two_native_backends():
                 result = forge.execute(model)
                 assert not result.simulated
                 assert len(result.created_bodies) == 1
-                assert len(result.created_features) == 3
                 if isinstance(backend, MitcadBackend):
+                    assert len(result.created_features) == 3
                     assert all(isinstance(uid, str) for uid in result.created_features)
                     assert result.created_bodies == tuple(
                         row["uid"] for row in backend._bodies()
@@ -72,7 +72,14 @@ def test_same_authored_model_two_native_backends():
                         row["uid"] for row in backend._timeline()
                     )
                 else:
+                    # Preserve the existing SolidCraft returned-handle contract:
+                    # the primitive body is not reported as a created feature.
+                    assert len(result.created_features) == 2
                     assert all(isinstance(uid, int) for uid in result.created_features)
+                    commands = [c.to_dict()["command"] for c in backend.last_commands]
+                    assert "solid.box" in commands
+                    assert "solid.fillet" in commands
+                    assert "solid.hole" in commands
                 _verify(forge, 10, 6)
                 forge.save(path)
             assert path.is_file()
@@ -109,7 +116,8 @@ def test_same_authored_model_two_native_backends():
                         (body,) = backend._bodies()
                         faces = backend._topology("faces", body["uid"])
                         holes = [
-                            face for face in faces
+                            face
+                            for face in faces
                             if face.get("surface") == "cylinder"
                             and face.get("radius") == pytest.approx(bore / 2)
                         ]

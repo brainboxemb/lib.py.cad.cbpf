@@ -13,6 +13,7 @@ class MitcadSession(McpSession):
     """Use Mitcad's structured tool content, not SolidCraft command payloads."""
 
     def __init__(self, connector: Connector, logger: Logger | None = None) -> None:
+        """Configure native startup or negotiated protocol on shared infrastructure."""
         super().__init__(
             connector,
             logger,
@@ -37,7 +38,9 @@ class MitcadSession(McpSession):
                 except (KeyError, TypeError, ValueError):
                     continue
                 if decoded != data:
-                    raise _invalid("Mitcad textual and structured results differ.", result)
+                    raise _invalid(
+                        "Mitcad textual and structured results differ.", result
+                    )
         return data
 
 

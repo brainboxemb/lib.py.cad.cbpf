@@ -11,6 +11,7 @@ class MitcadConnector(ProcessConnector):
     def __init__(
         self, command: tuple[str, ...], workspace: Path, timeout: float = 60.0
     ) -> None:
+        """Configure native startup or negotiated protocol on shared infrastructure."""
         super().__init__(
             (*command, "mcp", "--workspace", str(workspace)),
             timeout=timeout,

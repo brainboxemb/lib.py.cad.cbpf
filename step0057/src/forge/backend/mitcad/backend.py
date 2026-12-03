@@ -30,6 +30,7 @@ class MitcadBackend(Backend):
         workspace: Path | None = None,
         connector: Connector | None = None,
     ) -> None:
+        """Configure the native executable, workspace and optional transport."""
         self._workspace = (workspace or Path.cwd()).resolve()
         self._connector = connector or MitcadConnector(command, self._workspace)
         self._logger = get_logger(__name__)
@@ -106,7 +107,7 @@ class MitcadBackend(Backend):
                 }
             )
         state: BodyExecution[str, str] = BodyExecution()
-        features = []
+        features: list[str] = []
         for index, shape in enumerate(plan.shapes):
             geometry = shape.geometry
             target = state.operand(index - 1) if index else None
@@ -161,7 +162,10 @@ class MitcadBackend(Backend):
                 raise invalid("Expected exactly one new native feature.")
             observed = timeline[-1]
             feature = _identity(observed, "uid")
-            if observed.get("type") != definition["type"] or observed.get("status") != "ok":
+            if (
+                observed.get("type") != definition["type"]
+                or observed.get("status") != "ok"
+            ):
                 raise invalid("Unexpected native feature kind or status.")
             if [row.get("uid") for row in timeline[:-1]] != features:
                 raise invalid("Native feature history changed unexpectedly.")
@@ -236,9 +240,7 @@ class MitcadBackend(Backend):
         )
 
     def _command(self, command: dict[str, Any]) -> None:
-        result = self._tool(
-            "model_command", {"command": [command], "timeline": "none"}
-        )
+        result = self._tool("model_command", {"command": [command], "timeline": "none"})
         if result.get("applied") is not True or result.get("failed_features"):
             raise ForgeError(
                 "BACKEND_COMMAND_FAILED",
