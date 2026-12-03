@@ -1,6 +1,7 @@
 """Actual HUB75 guide source parameter graph using qualified unitless cadmath."""
 
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,7 @@ from forge import (
     ArcTo,
     Axis,
     Box,
+    Circle2D,
     Close,
     Faces,
     LineTo,
@@ -18,6 +20,7 @@ from forge import (
     Path2D,
     Sketch,
     Start,
+    Vector,
     cadmath,
 )
 from forge.backend.solidcraft import SolidCraftBackend
@@ -80,6 +83,95 @@ def test_retained_guide_three_size_wall_edits():
                 )
                 assert changed["errors"] == []
                 assert _verify_case(fresh, reopened, sketch_id, case) == identities
+            fresh.save(output / "edited.sc")
+        finally:
+            _write(output, "reopen-session", reopened.trace)
+
+
+@pytest.mark.parametrize("initial_size", [60, 100])
+@pytest.mark.parametrize("mirrored", [False, True])
+def test_reference_pattern_count_round_trip(initial_size, mirrored):
+    """Probe original-inclusive count 1 and live dependent mirror membership."""
+    name = f"reference_count_{initial_size}_{mirrored}"
+    output, command = _runtime(name)
+    size = _length("reference_size_mm", initial_size)
+    margin = _length("reference_margin_mm", 4)
+    diameter = _length("reference_d_mm", 3)
+    pitch = _length("reference_pitch_mm", 10)
+    # Retained Center source: k=2 through min(4, floor(limit/pitch)).
+    count = (
+        cadmath.min(4, cadmath.floor((size / 2 - margin - diameter / 2) / pitch)) - 1
+    )
+    base = Box(120, 120, 10)
+    with Sketch("Reference rows", plane=base.face(Faces.TOP)) as sketch:
+        if mirrored:
+            seed = Circle2D(d=diameter).move(x=2 * pitch, y=8)
+            row = sketch.linear_pattern(
+                seed,
+                count=count,
+                spacing=pitch,
+                direction=Axis.X,
+                alignment="start",
+            )
+            left = sketch.mirror(row, Axis.Y)
+            sketch.mirror(row, Axis.X)
+            sketch.mirror(left, Axis.X)
+        else:
+            # Eight independent signed rows, no assumption that a native
+            # mirror dynamically adopts new members from another pattern.
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    seed = Circle2D(d=diameter).move(x=sx * 2 * pitch, y=sy * 8)
+                    sketch.linear_pattern(
+                        seed,
+                        count=count,
+                        spacing=pitch,
+                        direction=Vector(sx, 0, 0),
+                        alignment="start",
+                    )
+                    seed = Circle2D(d=diameter).move(x=sx * 8, y=sy * 2 * pitch)
+                    sketch.linear_pattern(
+                        seed,
+                        count=count,
+                        spacing=pitch,
+                        direction=Vector(0, sy, 0),
+                        alignment="start",
+                    )
+    model = ModelIR(((base - sketch.extrude(through_all=True)).to_ir(),))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        try:
+            result = forge.execute(model)
+            (sketch_id,) = result.created_sketches
+            original = _verify_reference_rows(
+                forge, backend, sketch_id, initial_size, mirrored
+            )
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
+        finally:
+            _write(output, "session", backend.trace)
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        try:
+            _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+            assert _verify_reference_rows(
+                fresh, reopened, sketch_id, initial_size, mirrored
+            ) == original
+            # Exercise both growth and shrinkage without regenerating Forge IR.
+            for target_size in (60, 80, 100, 60, initial_size):
+                changed = _query(
+                    reopened,
+                    "parameters.change",
+                    {"name": "reference_size_mm", "expression": target_size},
+                )
+                assert changed["errors"] == []
+                _verify_reference_rows(
+                    fresh, reopened, sketch_id, target_size, mirrored
+                )
             fresh.save(output / "edited.sc")
         finally:
             _write(output, "reopen-session", reopened.trace)
@@ -172,3 +264,35 @@ def _verify_case(forge, backend, sketch_id, case):
 
 def _write(output, label, value):
     (output / (label + ".json")).write_text(json.dumps(value, indent=2))
+
+
+def _verify_reference_rows(forge, backend, sketch_id, size, mirrored):
+    # Independent explicit expectations; no use of Forge count expressions.
+    counts = {60: 1, 80: 2, 100: 3}
+    positions = range(20, 20 + 10 * counts[size], 10)
+    expected = {
+        (sx * x, sy * 8)
+        for x in positions
+        for sx in (-1, 1)
+        for sy in (-1, 1)
+    }
+    if not mirrored:
+        expected |= {(y, x) for x, y in expected}
+    observed = _query(backend, "sketch.inspect", {"sketch": sketch_id})
+    circles = [curve for curve in observed["curves"] if curve["type"] == "circle"]
+    assert len(circles) == len(expected)
+    assert len(observed["profiles"]) == len(expected)
+    actual = {
+        tuple(round(value, 6) for value in curve["center_at"]): curve["id"]
+        for curve in circles
+    }
+    assert set(actual) == expected
+    assert all(curve["radius"] == pytest.approx(1.5) for curve in circles)
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx(
+        120 * 120 * 10 - len(expected) * math.pi * 1.5**2 * 10,
+        abs=1e-4,
+        rel=0,
+    )
+    return actual
