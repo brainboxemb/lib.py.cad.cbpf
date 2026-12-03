@@ -835,16 +835,19 @@ def _operation_source(commands: list[PlannedCommand], source: int, name: str) ->
         command = step.command
         if isinstance(command, EdgeModifierCommand) and command.name == name:
             matches.append(source)
-        if not isinstance(
-            command,
-            (
-                EdgeModifierCommand,
-                HoleCommand,
-                MoveCommand,
-                RotateCommand,
-                RenameBodyCommand,
-            ),
-        ) and getattr(command, "operation", None) != "cut":
+        if (
+            not isinstance(
+                command,
+                (
+                    EdgeModifierCommand,
+                    HoleCommand,
+                    MoveCommand,
+                    RotateCommand,
+                    RenameBodyCommand,
+                ),
+            )
+            and getattr(command, "operation", None) != "cut"
+        ):
             break
         if step.target is None:
             break

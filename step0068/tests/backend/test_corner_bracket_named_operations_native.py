@@ -37,9 +37,13 @@ def test_corner_bracket_named_operations_production_parity():
                 c for c in backend.last_commands if isinstance(c, EdgeModifierCommand)
             ]
             assert [len(c.references) for c in modifiers] == [1, 1, 2, 2, 14, 2]
-            assert sum(
-                c.to_dict()["command"] == "solid.hole" for c in backend.last_commands
-            ) == 16
+            assert (
+                sum(
+                    c.to_dict()["command"] == "solid.hole"
+                    for c in backend.last_commands
+                )
+                == 16
+            )
             forge.save(design)
             forge.screenshot(output / "preview.png")
             target = output / reference.name

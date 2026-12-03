@@ -640,7 +640,8 @@ class SolidCraftBackend(Backend):
             if index in operation_required:
                 before_faces = self._payload(
                     session.call(
-                        "execute", {"command": "model.faces", "params": {"body": target}}
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
                     )
                 )["faces"]
             self._last_commands += (command,)
@@ -651,7 +652,8 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Missing named native operation identity.")
                 after_faces = self._payload(
                     session.call(
-                        "execute", {"command": "model.faces", "params": {"body": target}}
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
                     )
                 )["faces"]
                 operation_faces[index] = generated_faces(

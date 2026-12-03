@@ -183,7 +183,8 @@ class ShapeIR:
                 names.append(current.operation_name)
             geometry = current.geometry
             if isinstance(
-                geometry, (EdgeModifierIR, HoleIR, BodyMoveIR, BodyRotateIR, BodyRenameIR)
+                geometry,
+                (EdgeModifierIR, HoleIR, BodyMoveIR, BodyRotateIR, BodyRenameIR),
             ):
                 current = geometry.source
             elif isinstance(geometry, BooleanIR) and geometry.operation == "cut":

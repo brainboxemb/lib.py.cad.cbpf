@@ -9,9 +9,7 @@ from forge.ir.model import ModelIR
 
 
 def test_operation_labels_and_plan_bind_exact_receiver():
-    body = Box(60, 40, 24, name="Plate").chamfer(
-        4, edges=FRONT + RIGHT, name="outer"
-    )
+    body = Box(60, 40, 24, name="Plate").chamfer(4, edges=FRONT + RIGHT, name="outer")
     selector = Edges.from_operation("outer", faces=(Faces.TOP,))
     model = body.chamfer(0.5, edges=selector + selector, name="cap")
     ir = model.to_ir()
@@ -77,9 +75,7 @@ def test_generated_operation_edges_are_current_not_cached_indices():
             current,
         )
     with pytest.raises(ForgeError):
-        select_operation_edges(
-            Edges.from_operation("outer"), generated, edges, before
-        )
+        select_operation_edges(Edges.from_operation("outer"), generated, edges, before)
 
 
 def test_operation_filter_requires_each_face_and_exact_lineage():
