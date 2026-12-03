@@ -132,16 +132,21 @@ For a vent, author one rectangle in the exact receiver's face sketch, not a
 grid of duplicate rectangles when a native history pattern is desired:
 
 ```python
-from forge import Box, Faces, Rectangle2D, Sketch
+from forge import Anchor, Box, Faces, Rectangle2D, Sketch
 
-plate = Box(120, 80, 4)
+plate = Box(120, 80, 4, anchor=Anchor.BOTTOM + Anchor.LEFT + Anchor.FRONT)
 with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
-    Rectangle2D(6, 14).move(x=-39, y=-21)
+    Rectangle2D(6, 14).move(x=21, y=19)
 
 vent_cut = sketch.extrude(through_all=True)
 plate = plate - vent_cut
 plate = plate.rectangular_pattern(vent_cut, count=(6, 3), spacing=(16, 22))
 ```
 
-This is one source cut followed by one native pattern. A sketch pattern is
-a separate useful operation when repeating planar geometry is actually intended.
+This is one source cut followed by one native pattern. The face sketch uses
+the native attachment frame, not an automatically centered face origin.
+For this corner-anchored, unrotated plate on SolidCraft, the top sketch uses
+the XY origin at the plate corner. Use positive offsets from that origin;
+do not subtract half the plate dimensions. Other face orientations and
+backend frames must be verified independently. A sketch pattern is a
+separate useful operation when repeating planar geometry is actually intended.

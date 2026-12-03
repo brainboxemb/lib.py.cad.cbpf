@@ -47,9 +47,7 @@ def test_direct_hole_pattern_native(kind):
         assert centers == expected
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "solid.hole" for c in commands) == 1
-        (pattern,) = [
-            c for c in commands if c["command"].startswith("solid.pattern.")
-        ]
+        (pattern,) = [c for c in commands if c["command"].startswith("solid.pattern.")]
         assert len(pattern["params"]["features"]) == 1
         assert "bodies" not in pattern["params"]
         forge.save(output / "model.sc")

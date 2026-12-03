@@ -949,8 +949,7 @@ class SolidCraftBackend(Backend):
                 raise self._invalid("Invalid or reused sketch curve identities.")
             created_entities = result.get("created")
             if command.construction_keys or (
-                command.observes_created_curves
-                and isinstance(created_entities, dict)
+                command.observes_created_curves and isinstance(created_entities, dict)
             ):
                 auxiliaries = [result.get(key) for key in command.construction_keys]
                 if (
