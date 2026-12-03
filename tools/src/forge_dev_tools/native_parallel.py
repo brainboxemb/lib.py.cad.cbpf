@@ -99,7 +99,9 @@ def main() -> None:
                 "worker": root.name,
                 "modules": paths,
                 "test_count": sum(len(modules[path]) for path in paths),
-                "estimated_seconds": sum(weights.get(path, len(modules[path])) for path in paths),
+                "estimated_seconds": sum(
+                    weights.get(path, len(modules[path])) for path in paths
+                ),
                 "elapsed_seconds": duration,
             }
             for root, paths, duration in zip(roots, partitions, times, strict=True)
@@ -184,7 +186,7 @@ def _plan(output: Path) -> dict[str, Any]:
 
 
 def _weights(step: Path) -> dict[str, float]:
-    path = step / "native-test-weights.json"
+    path = step.parent / "tools/native-test-weights.json"
     if not path.is_file():
         return {}
     raw = json.loads(path.read_text())

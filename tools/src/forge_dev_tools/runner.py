@@ -157,6 +157,7 @@ def run_step(
                 else "batch"
             ),
         }
+        env.pop("FORGE_NATIVE_SHARD", None)
         checks = _checks(
             root, step, output, layers, dev, clean, selection.strategy, runtime_cache
         )
