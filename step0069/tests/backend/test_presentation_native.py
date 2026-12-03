@@ -150,13 +150,13 @@ def test_public_linked_component_presentation():
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     source = (
-        'from forge import Box, Component\n'
+        "from forge import Box, Component\n"
         'with Component("Plate") as plate:\n'
         '    Box(20, 10, 5, name="Part").with_material(\n'
         '        "PETG prototype", density_g_cm3=1.27, color="#30343B"\n'
         '    ).with_appearance("#B80D0A")\n'
-        'second = plate.copy()\n'
-        'third = second.copy()\n'
+        "second = plate.copy()\n"
+        "third = second.copy()\n"
     )
     model_file = output / "linked.py"
     model_file.write_text(source)
