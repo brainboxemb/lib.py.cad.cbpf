@@ -1,0 +1,41 @@
+[
+  {
+    "code": "BACKEND_COMMAND_FAILED",
+    "message": "SolidCraft rejected execute: [{'text': 'the intersection is empty: nothing of `Box` would remain; check that the profile overlaps the body', 'type': 'text'}]",
+    "phase": "backend_execution",
+    "details": {
+      "native_response": {
+        "content": [
+          {
+            "text": "the intersection is empty: nothing of `Box` would remain; check that the profile overlaps the body",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      },
+      "backend": "solidcraft",
+      "tool": "execute",
+      "operation": "solid.box",
+      "arguments": {
+        "command": "solid.box",
+        "params": {
+          "length": 10.0,
+          "width": 10.0,
+          "height": 20.0,
+          "operation": "intersect",
+          "corner": [
+            95.0,
+            -5.0,
+            -10.0
+          ],
+          "targets": [
+            "Box"
+          ]
+        }
+      },
+      "request_id": 3,
+      "execution_id": "dfb952be-f717-4d7c-8069-bee5f845cf4b"
+    },
+    "severity": "ERROR"
+  }
+]
