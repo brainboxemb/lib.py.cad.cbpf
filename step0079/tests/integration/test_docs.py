@@ -78,6 +78,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "features.extrude-sketch",
         "features.feature",
         "features.fillet",
+        "features.revolve",
         "features.shape-circular-pattern",
         "features.shape-linear-pattern",
         "features.shape-path-pattern",
@@ -155,7 +156,7 @@ def test_public_api_and_qualified_evidence() -> None:
     assert {item["name"] for item in data["geometry_types"]} == {
         "Anchor",
         "Axis",
-        "Direction",
+        "AxisLine",
         "Faces",
         "Edges",
         "Plane",

@@ -8,7 +8,7 @@ description: |
   supplies an actual native support. Face sketch coordinates use the native
   attachment frame. No implicit modification or Boolean.
   Entities can be changed only inside their active owner; the sketch freezes on exit.
-  No solid is produced.
+  No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y).
 usage:
   - description: Author one plate sketch.
     code: |
@@ -23,6 +23,7 @@ usage:
 parameters:
   - {name: name, type: str, default: Sketch, description: User-facing name.}
   - {name: plane, type: "Plane | Reference | Face", default: Plane.XY, default_kind: symbol, description: Named plane, datum or native face reference.}
+  - {name: offset, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Signed standard-plane normal displacement.}
 returns: Sketch
 return_description: The authored object.
 examples:

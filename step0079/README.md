@@ -1,3 +1,3 @@
-# Step0078 — Reusable native Hole compositions (#333)
+# Step0079 — Native Revolve
 
-Consumer-first candidate, based on accepted S77. Approved change 0102. No new IR or backend commands. Requires full qualification, roadmap reconciliation and independent CornerBracket acceptance before release.
+Candidate on accepted S78. Production-compatible Sketch.revolve, AxisLine, associative standard-plane offset and direct native revolve joins/cuts. Exact applied feature pattern source for HUB75. Qualification and public contract review required before acceptance.
