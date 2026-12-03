@@ -68,7 +68,9 @@ def test_hub75_exact_seam_loft_and_saved_edits():
                     {"name": name, "expression": value, "unit": "mm"},
                 )
             sections = [
-                _rounded_section(backend, "Foot", -0.05, "mid_key_w_mm", "mid_key_r0_mm"),
+                _rounded_section(
+                    backend, "Foot", -0.05, "mid_key_w_mm", "mid_key_r0_mm"
+                ),
                 _rounded_section(
                     backend,
                     "Tip",
