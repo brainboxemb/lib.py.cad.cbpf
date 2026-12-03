@@ -211,9 +211,7 @@ def _material_union(walls, tolerance):
     for hole in holes:
         center, radius = hole["center_mm"], hole["radius_mm"]
         matching = [
-            cap
-            for cap in caps
-            if math.dist(center, cap["center_mm"]) <= tolerance
+            cap for cap in caps if math.dist(center, cap["center_mm"]) <= tolerance
         ]
         if matching:
             (cap,) = matching
@@ -224,9 +222,10 @@ def _material_union(walls, tolerance):
             removed += 1
         else:
             for a, b in segments:
-                assert _distance_to_segment(
-                    center, a["center_mm"], b["center_mm"]
-                ) > radius + a["radius_mm"]
+                assert (
+                    _distance_to_segment(center, a["center_mm"], b["center_mm"])
+                    > radius + a["radius_mm"]
+                )
             surviving.append(hole)
     assert removed == 8
     return [*surviving, *caps], overlap
