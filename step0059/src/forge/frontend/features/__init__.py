@@ -1,0 +1,1 @@
+"""Authored named feature ownership."""

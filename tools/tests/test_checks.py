@@ -2,10 +2,11 @@ import json
 import os
 import sys
 from pathlib import Path
+from threading import Event
 
 import pytest
 
-from forge_dev_tools.checks import Check, CheckRunner
+from forge_dev_tools.checks import Check, CheckResult, CheckRunner
 from forge_dev_tools.runner import _checks, run
 from forge_dev_tools.selection import RunSelection
 
@@ -82,3 +83,66 @@ def test_integration_discovers_modules_and_excludes_separate_docs_gate(tmp_path)
     assert f"--ignore={step / 'tests/integration/test_docs.py'}" in integration.command
     assert str(step / "tests/integration/test_docs.py") in docs.command
     assert str(step / "tests/integration/test_example.py") not in integration.command
+
+
+def test_independent_read_only_check_can_overlap(tmp_path, monkeypatch):
+    running = Event()
+    release = Event()
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        if check.name == "architecture":
+            running.set()
+            assert release.wait(5), "Foreground check never started"
+            return CheckResult("failed")
+        assert running.wait(5), "Architecture check never started"
+        release.set()
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(
+        [
+            Check("architecture", "static", (), overlap=True),
+            Check("backend", "backend", ()),
+            Check("dependent", "docs", (), ("architecture",)),
+        ]
+    )
+    assert list(result) == ["architecture", "backend", "dependent"]
+    assert result["architecture"].status == "failed"
+    assert result["backend"].status == "passed"
+    assert result["dependent"].status == "blocked"
+
+
+def test_fail_fast_never_overlaps(tmp_path, monkeypatch):
+    runner = CheckRunner("fail-fast", tmp_path, dict(os.environ))
+    calls = []
+
+    def execute(check):
+        calls.append(check.name)
+        return CheckResult("failed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(
+        [
+            Check("architecture", "static", (), overlap=True),
+            Check("backend", "backend", ()),
+        ]
+    )
+    assert calls == ["architecture"]
+    assert result["backend"].status == "not_run"
+
+
+def test_invalid_graph_does_not_launch_background_check(tmp_path, monkeypatch):
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        pytest.fail(f"Invalid graph launched {check.name}")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    with pytest.raises(ValueError, match="Invalid check graph"):
+        runner.run(
+            [
+                Check("architecture", "static", (), overlap=True),
+                Check("backend", "backend", (), ("missing",)),
+            ]
+        )
