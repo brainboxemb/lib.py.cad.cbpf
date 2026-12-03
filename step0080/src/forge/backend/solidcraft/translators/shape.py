@@ -693,9 +693,7 @@ class ShapeTranslator:
             loft = translate_loft(geometry)
             loft_command = replace(loft.command, body_name=shape.name)
             commands.append(
-                PlannedCommand(
-                    loft_command, loft=loft, expected_name=shape.name
-                )
+                PlannedCommand(loft_command, loft=loft, expected_name=shape.name)
             )
             if position != (0, 0, 0):
                 commands.append(
