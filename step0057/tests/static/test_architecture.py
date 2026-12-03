@@ -922,12 +922,13 @@ def test_layer_dependencies() -> None:
             "pathlib",
             "forge.backend.transport",
         },
-        "backend/solidcraft/stub_connector.py": {
+        "backend/solidcraft/stub_connector.py": {"forge.backend.stub_connector"},
+        "backend/stub_connector.py": {
             "json",
             "copy",
             "typing",
             "forge.shared.diagnostics",
-            "forge.backend.solidcraft.connector",
+            "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
             "forge.backend.solidcraft.commands.align",
