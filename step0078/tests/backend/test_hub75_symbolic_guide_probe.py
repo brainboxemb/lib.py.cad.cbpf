@@ -158,9 +158,12 @@ def test_reference_pattern_count_round_trip(initial_size, mirrored):
     with fresh:
         try:
             _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-            assert _verify_reference_rows(
-                fresh, reopened, sketch_id, initial_size, mirrored
-            ) == original
+            assert (
+                _verify_reference_rows(
+                    fresh, reopened, sketch_id, initial_size, mirrored
+                )
+                == original
+            )
             # Exercise both growth and shrinkage without regenerating Forge IR.
             for target_size in (60, 80, 100, 60, initial_size):
                 changed = _query(
@@ -270,12 +273,7 @@ def _verify_reference_rows(forge, backend, sketch_id, size, mirrored):
     # Independent explicit expectations; no use of Forge count expressions.
     counts = {60: 1, 80: 2, 100: 3}
     positions = range(20, 20 + 10 * counts[size], 10)
-    expected = {
-        (sx * x, sy * 8)
-        for x in positions
-        for sx in (-1, 1)
-        for sy in (-1, 1)
-    }
+    expected = {(sx * x, sy * 8) for x in positions for sx in (-1, 1) for sy in (-1, 1)}
     if not mirrored:
         expected |= {(y, x) for x, y in expected}
     observed = _query(backend, "sketch.inspect", {"sketch": sketch_id})
