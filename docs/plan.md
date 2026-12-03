@@ -50,17 +50,18 @@ completed qualification history.
 | S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), accepted #235 on dev 8bd1691b8c994d742f0101cf21c621a14b27ef36; full exact-head run 46988807526 passed (1272 tests, 289 native); bounded same-owner Box TOP/BOTTOM attachment with symbolic offsets and edit/reopen; broader #210 remains open |
 | S56 | Consumer Bracket and Hole parity | #234/#236/#237; [change 0079](changes/0079-consumer-bracket-hole-edges.md), accepted #238 on dev a19f64cadac20eaa687d1d0094aa9c4fb2308638; full run 47053498554 passed 1301 tests (299 native); through_all, inferred native entry direction, named segment adjacency and embedded nullable diagnostics; external WIT/remote acceptance pending |
 | S57 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), draft #239; raw native Box/fillet/Hole and saved edits passed 47054212409; [change 0080 proposal](changes/0080-mitcad-adapter.md); public adapter still needs review |
-| S58 | Composition qualification | [evidence design](design/composition-qualification-s57.md), [S56 verified baseline](design/composition-baseline-s56.md), [change 0081](changes/0081-composition-evidence.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
-| S59 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
-| S60 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
-| S61 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S62 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S63 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S64 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S65 | Loft | Native sections, exact tapered seam guide |
-| S66 | Sweep | Native profile/path and orientation |
-| S67 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S68 | Component parameters | Publication and scoped child-local naming |
+| S58 | Direct applied-operation patterns and authoring clarity | #242; [change 0082](changes/0082-direct-pattern-sources.md); priority consumer repair approved 2026-12-03 |
+| S59 | Composition qualification | [evidence design](design/composition-qualification-s57.md), [S56 verified baseline](design/composition-baseline-s56.md), [change 0081](changes/0081-composition-evidence.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
+| S60 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
+| S61 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
+| S62 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S63 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S64 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S65 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S66 | Loft | Native sections, exact tapered seam guide |
+| S67 | Sweep | Native profile/path and orientation |
+| S68 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S69 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
