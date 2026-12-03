@@ -303,7 +303,6 @@ class PlacedHole:
             self._identity,
         )
 
-
     def _members(self) -> tuple[PlacedHole, ...]:
         if not self._following:
             return (self,)
@@ -365,7 +364,9 @@ def _relative(point: ScalarXYZ, pivot: ScalarXYZ) -> ScalarXYZ:
 def _transform(matrix: Matrix3, vector: ScalarXYZ) -> ScalarXYZ:
     def project(row: tuple[float, ...]) -> ScalarValue:
         return add_scalar(
-            add_scalar(scale_scalar(vector[0], row[0]), scale_scalar(vector[1], row[1])),
+            add_scalar(
+                scale_scalar(vector[0], row[0]), scale_scalar(vector[1], row[1])
+            ),
             scale_scalar(vector[2], row[2]),
         )
 
