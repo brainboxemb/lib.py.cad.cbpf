@@ -655,3 +655,7 @@ Permanent dev run 47070352376 green: 172.30s runner, 122.56s backend, 418 SolidC
 ## 2026-12-03 — S60 SolidCraft 0.54.1 accepted
 
 #248 full run 47076243089 green: 1338 tests, 306 native; exact released digest and 0.54.1 CLI observed. Runner 229.1s, native 163.01s; 424 native CLI launches in two batch containers. Actual S59 0.53 modeled-thread migration passed. Merged dev 26f8e3c144872c92e1144ca3ce02035609798ec3. Permanent qualification pending. No measured kernel speedup claim. S61 #243 reconciled onto accepted S60; no stable promotion.
+
+## 2026-12-03 — S60 permanent and S61 composition acceptance
+
+S60 permanent 47077415025 green. Same-runner pair 47077804706 green (124.94s/107.33s backend), reverse order in #250 pending. S61 #243 full 47077600011 green, 1349 tests and 25 declared composition cases, 206.2s runner. Merged dev a59f99f01434ff64b75fb6df09dbab1cb492231a. Maintainer clarified #249: resolve composite top in the backend; prepare bounded successor design, no frontend topology calculations. Existing public code unchanged.

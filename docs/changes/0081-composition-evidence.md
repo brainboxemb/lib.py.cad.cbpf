@@ -15,3 +15,4 @@ Initial manifest carries the 20 baseline cases and the same authored two-backend
 ## Test criteria
 
 Test unknown operation, absent test file/function, duplicate ID, missing/failed/skipped/duplicate JUnit records, runtime mismatch, unverified status, exact source and runtime recording, and focused partial result. Qualify actual S61 full native gate after reconciling accepted S60. Generated evidence must be inspectable and must not rely on manually written status flags.
+Accepted S61 #243: exact-head full run 47077600011 passed 1349 tests (75 static/tooling, 916 unit, 51 integration, 306 native, 1 docs), all 25 composition cases. Runner 206.2s, native 146.71s. Merged dev a59f99f01434ff64b75fb6df09dbab1cb492231a. Permanent run 47079988287 pending. #249 remains an explicit composite reference gap, not covered by this acceptance.
