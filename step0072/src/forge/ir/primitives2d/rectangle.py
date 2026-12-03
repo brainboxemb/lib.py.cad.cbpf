@@ -1,0 +1,35 @@
+"""Authored rectangle profile."""
+
+from dataclasses import dataclass
+
+from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
+from forge.ir.primitives2d.profile import ProfileIR, validate_position
+from forge.ir.scalar import ScalarIR
+
+
+@dataclass(frozen=True)
+class Rectangle2DIR(ProfileIR):
+    """Centered rectangle in sketch-local coordinates."""
+
+    length: float | ScalarIR
+    width: float | ScalarIR
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate dimensions and location."""
+        object.__setattr__(
+            self, "length", positive_scalar_dimension(self.length, "length")
+        )
+        object.__setattr__(
+            self, "width", positive_scalar_dimension(self.width, "width")
+        )
+        validate_position(self.position)
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize authored geometry."""
+        return {
+            "type": "rectangle2d",
+            "length": dimension_dict(self.length),
+            "width": dimension_dict(self.width),
+            "position": [dimension_dict(value) for value in self.position],
+        }
