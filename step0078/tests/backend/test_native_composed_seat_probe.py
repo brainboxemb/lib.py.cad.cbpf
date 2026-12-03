@@ -34,9 +34,7 @@ def test_native_local_seat_expansion_on_orthogonal_arms():
     first = Parameter("first_bolt_mm", 24)
     bolt_y = Parameter("bolt_y_mm", 0)
     with Sketch("L support", plane=Plane.XZ) as sketch:
-        Polygon2D(
-            [(-wall, -70), (0, -70), (0, 0), (70, 0), (70, wall), (-wall, wall)]
-        )
+        Polygon2D([(-wall, -70), (0, -70), (0, 0), (70, 0), (70, wall), (-wall, wall)])
     body = sketch.extrude(30, dir=Direction.BOTH, name="Support")
     # This local tuple is strictly a test fixture, not a modeling API.
     # It expands the four relative entries independently of the future frontend.
