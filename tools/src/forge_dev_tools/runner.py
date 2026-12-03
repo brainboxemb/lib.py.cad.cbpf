@@ -55,17 +55,16 @@ def main() -> None:
     except ValueError as error:
         parser.error(str(error))
     if args.extended:
-        if (
-            not args.step
-            or len(args.step) != 1
-            or args.layer != ["backend"]
-        ):
+        if not args.step or len(args.step) != 1 or args.layer != ["backend"]:
             parser.error("--extended requires one --step and --layer backend")
         if load_scope(root / args.step[0]) is None:
             parser.error("Extended qualification requires a declared inventory")
         selection = RunSelection(
-            selection.steps, selection.strategy, selection.strategy_source,
-            "extended", "selected"
+            selection.steps,
+            selection.strategy,
+            selection.strategy_source,
+            "extended",
+            "selected",
         )
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if not run(root, selection, source, branch):
@@ -191,6 +190,9 @@ def run_step(
             "dependencies": _dependencies(output),
             "model_collections": asdict(models),
             "native_scope": native_scope,
+            "extended_status": (
+                "pending" if native_scope == "primary" else "not_applicable"
+            ),
             "duration_seconds": time.monotonic() - started,
             "slowest_tests": _slowest_tests(output),
             "native_batch": _native_batch_summary(output),
