@@ -47,7 +47,7 @@ def select_planar_face(
         Faces.BACK: (0, 1, 0),
     }[reference.selector]
     if reference.local:
-        normal = _local_normal(reference, normal)
+        normal = local_owner_orientation(reference).vector(normal)
     matches: list[ObservedFace[FaceHandle]] = []
     seen: set[FaceHandle] = set()
     for candidate in candidates:
@@ -111,11 +111,6 @@ def require_unique_entry(
             "backend_execution",
         )
     return next(iter(identities))
-
-
-def _local_normal(reference: Face, normal: XYZ) -> XYZ:
-    """Resolve the authored frame, not the geometry of the selected face."""
-    return local_owner_orientation(reference).vector(normal)
 
 
 def local_owner_orientation(reference: Face) -> Frame:

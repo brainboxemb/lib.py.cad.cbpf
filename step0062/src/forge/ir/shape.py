@@ -889,19 +889,26 @@ class AttachmentIR:
             x, y = self.surface_offset
             sx, sy, _ = scalar_coordinates(x, y, 0)
             object.__setattr__(self, "surface_offset", (sx, sy))
-        if not self.requires_native_support:
+        if not self.requires_observed_support:
             self.effective_geometry()
 
     @property
-    def requires_native_support(self) -> bool:
-        """Keep composite TOP placement unresolved until native execution."""
+    def requires_observed_support(self) -> bool:
+        """Keep composite TOP placement unresolved until topology is observed."""
         return (
             self.surface_offset is not None
             and self.target.name == "top"
             and isinstance(
                 self.target.owner.geometry,
-                (BooleanIR, HoleIR, BodyPatternIR, EdgeModifierIR, BodyMoveIR,
-                 BodyRenameIR, BodyCopyIR),
+                (
+                    BooleanIR,
+                    HoleIR,
+                    BodyPatternIR,
+                    EdgeModifierIR,
+                    BodyMoveIR,
+                    BodyRenameIR,
+                    BodyCopyIR,
+                ),
             )
             and isinstance(self.child.owner.geometry, (BoxIR, CylinderIR))
         )

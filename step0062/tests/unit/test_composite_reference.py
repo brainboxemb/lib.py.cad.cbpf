@@ -20,7 +20,7 @@ def test_composite_join_preserves_exact_symbolic_support():
     mounted = child.on(patterned.top, x=Parameter("offset_mm", 0))
     attachment = mounted.to_ir().geometry
     assert isinstance(attachment, AttachmentIR)
-    assert attachment.requires_native_support
+    assert attachment.requires_observed_support
     assert attachment.target.owner is patterned.to_ir()
     model = ModelIR(((patterned + mounted).to_ir(),))
     plan, roots = ShapeTranslator().plan_model(model)

@@ -223,7 +223,7 @@ class ShapeTranslator:
             return None
         support, child = geometry.target.owner, geometry.child.owner
         support_index = realized.get(id(support))
-        if geometry.requires_native_support:
+        if geometry.requires_observed_support:
             if support_index is None or id(child) in root_ids:
                 raise _copy_error("Composite attachment needs its exact live support.")
             return self._native_attachment(shape, support_index, commands, copies)
@@ -253,9 +253,9 @@ class ShapeTranslator:
         geometry = shape.geometry
         assert isinstance(geometry, AttachmentIR)
         support, child = geometry.target.owner, geometry.child.owner
-        child_face = Face(child, Faces.BOTTOM, local=geometry.requires_native_support)
-        support_face = Face(support, Faces.TOP, local=geometry.requires_native_support)
-        if geometry.requires_native_support and (
+        child_face = Face(child, Faces.BOTTOM, local=geometry.requires_observed_support)
+        support_face = Face(support, Faces.TOP, local=geometry.requires_observed_support)
+        if geometry.requires_observed_support and (
             not isinstance(child.geometry, (BoxIR, CylinderIR))
             or shape.position != (0, 0, 0)
             or shape.name != child.name
@@ -367,7 +367,7 @@ class ShapeTranslator:
         operations on an already realized body, not flattened transforms.
         """
         geometry = shape.geometry
-        if isinstance(geometry, AttachmentIR) and geometry.requires_native_support:
+        if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
         if type(geometry) in self._translators or isinstance(
             geometry, (AttachmentIR, AlignmentIR)
@@ -620,13 +620,18 @@ class ShapeTranslator:
                 "backend_translation",
             )
         right_geometry = geometry.right.geometry
-        if isinstance(right_geometry, AttachmentIR) and right_geometry.requires_native_support:
+        if (
+            isinstance(right_geometry, AttachmentIR)
+            and right_geometry.requires_observed_support
+        ):
             if (
                 right_geometry.target.owner is not geometry.left
                 or geometry.operation != "join"
                 or position != (0, 0, 0)
             ):
-                raise _copy_error("Composite attachment requires its exact join receiver.")
+                raise _copy_error(
+                    "Composite attachment requires its exact join receiver."
+                )
             left = self._realize(geometry.left, position, commands, copies)
             right = self._native_attachment(geometry.right, left, commands, copies)
             commands.append(PlannedCommand(CombineCommand("join"), left, right))
@@ -702,7 +707,7 @@ class ShapeTranslator:
         The returned index identifies the operation's observed result.
         """
         geometry = shape.geometry
-        if isinstance(geometry, AttachmentIR) and geometry.requires_native_support:
+        if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
         if id(shape) not in copies.dependencies and not isinstance(
             geometry,

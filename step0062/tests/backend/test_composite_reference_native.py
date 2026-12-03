@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime, _table
 
-from forge import Anchor, Box, ForgeError, Hole
+from forge import Anchor, Box, ForgeError, Hole, Parameter
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -111,6 +111,49 @@ def test_composite_top_equal_height_is_ambiguous():
         forge.execute(ModelIR((model.to_ir(),)))
     assert caught.value.code == "AMBIGUOUS_FACE"
     assert caught.value.phase == "backend_execution"
+
+
+def test_composite_top_symbolic_offset_after_join():
+    output, command = _runtime("composite_top_offset")
+    plate = Box(60, 40, 10, anchor=Anchor.BOTTOM)
+    stepped = plate + Box(20, 20, 8).at(z=14)
+    child = Box(8, 6, 4).on(stepped.top, x=Parameter("offset_mm", 2))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    design = output / "model.sc"
+    with forge:
+        forge.execute(ModelIR(((stepped + child).to_ir(),)))
+        _verify_offset(forge, backend, 2)
+        forge.save(design)
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        _query(reopened, "doc.open", {"path": str(design)})
+        _verify_offset(fresh, reopened, 2)
+        response = _query(
+            reopened, "parameters.change", {"name": "offset_mm", "expression": -2}
+        )
+        assert response["errors"] == []
+        _verify_offset(fresh, reopened, -2)
+
+
+def _verify_offset(forge, backend, offset):
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.maximum == pytest.approx((30, 20, 22))
+    assert body.volume_mm3 == pytest.approx(27200 + 8 * 6 * 4)
+    faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+    top = [
+        face
+        for face in faces
+        if face["plane_normal"] == pytest.approx((0, 0, 1))
+        and face["point"][2] == pytest.approx(22)
+    ]
+    assert len(top) == 1
+    assert top[0]["area"] == pytest.approx(48)
+    assert top[0]["centroid"] == pytest.approx((offset, 0, 22))
 
 
 def _verify(forge, backend, expected, parameters, contract):

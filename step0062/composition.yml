@@ -774,13 +774,15 @@
           "kind": "geometry_saved_edits",
           "tests": [
             "tests.backend.test_composite_reference_native::test_consumer_bolted_flange",
-            "tests.backend.test_composite_reference_native::test_composite_top_generic_stepped_box"
+            "tests.backend.test_composite_reference_native::test_composite_top_generic_stepped_box",
+            "tests.backend.test_composite_reference_native::test_composite_top_symbolic_offset_after_join"
           ],
           "checks": [
             "exact native support identity, align and join",
             "independent catalog volume, bounds, cylindrical walls and through rays",
             "eight saved parameter edits",
-            "generic stepped Box"
+            "generic stepped Box",
+            "native symbolic XY offset after saved recompute"
           ]
         },
         "mitcad": {

@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Version:** S58 (change 0082). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Version:** S62 (change 0085). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -150,3 +150,28 @@ the XY origin at the plate corner. Use positive offsets from that origin;
 do not subtract half the plate dimensions. Other face orientations and
 backend frames must be verified independently. A sketch pattern is a
 separate useful operation when repeating planar geometry is actually intended.
+
+
+## Composite TOP references (S62)
+
+Use the actual body after its preceding features, not a calculated stack of
+heights. For example, the catalog Bolted Flange first applies the bolt pattern,
+then attaches its hub and finally drills the central bore:
+
+```python
+flange = flange.circular_pattern(bolt_hole, count=bolt_count, axis=Axis.Z)
+flange = flange + Cylinder(d=hub_diameter_mm, h=hub_height_mm).on(flange.top)
+flange = flange + Hole(d=bore_diameter_mm, through_all=True).on(flange.top)
+```
+
+The exact authored receiver snapshot is retained in neutral IR. The backend
+selects the unique highest outward planar support along the inherited local
+TOP direction from actual topology, and uses native associative history.
+A literal height sum is not a substitute. `face(Faces.TOP)` remains the
+explicit unique-normal selector and does not choose the highest match.
+Distinct equally high faces are ambiguous. This step qualifies the bounded
+Cartesian Box/Cylinder placement and joined-body TOP hole; arbitrary rotated
+history, other composite datums and broader backend parity remain deferred.
+Native parameter edits follow the selected persistent support; automatic
+reselection when an edit reverses the order of competing surfaces is not
+qualified.

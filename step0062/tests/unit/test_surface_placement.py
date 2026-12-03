@@ -69,7 +69,7 @@ def test_invalid_placement_rejected() -> None:
         b.on(a.top, x=float("inf"))
     composite = a + b
     placed = Box(5, 5, 5).on(composite.top)
-    assert placed.to_ir().geometry.requires_native_support
+    assert placed.to_ir().geometry.requires_observed_support
     with pytest.raises(ForgeError, match="Composite references"):
         placed.bottom.frame()
     with pytest.raises(ForgeError, match="Composite references"):
