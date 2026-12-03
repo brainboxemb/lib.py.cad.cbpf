@@ -22,7 +22,7 @@ def test_mft_corner_bracket_native_holes_and_material():
     model_file.write_text(
         source.replace(
             "        return body\n",
-            '        return body.with_material(\n'
+            "        return body.with_material(\n"
             '            "PETG prototype", density_g_cm3=1.27, color="#30343B"\n'
             "        )\n",
         )
