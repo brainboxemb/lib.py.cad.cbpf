@@ -180,17 +180,17 @@ def _verify(forge, backend, expected, parameters, contract):
             face
             for face in faces
             if face.get("cylinder")
-            and face["cylinder"]["radius"] == pytest.approx(radius, abs=tolerance, rel=0)
-            and face["cylinder"]["origin"][:2] == pytest.approx(
-                center, abs=tolerance, rel=0
-            )
+            and face["cylinder"]["radius"]
+            == pytest.approx(radius, abs=tolerance, rel=0)
+            and face["cylinder"]["origin"][:2]
+            == pytest.approx(center, abs=tolerance, rel=0)
             and tuple(map(abs, face["cylinder"]["axis"])) == pytest.approx((0, 0, 1))
         ]
         area = sum(face["area"] for face in matches)
         assert area == pytest.approx(2 * math.pi * radius * (high - low), abs=0.01)
-        axial_center = sum(
-            face["area"] * face["centroid"][2] for face in matches
-        ) / area
+        axial_center = (
+            sum(face["area"] * face["centroid"][2] for face in matches) / area
+        )
         assert axial_center == pytest.approx((low + high) / 2, abs=tolerance, rel=0)
         if wall.get("through", False):
             x, y = center

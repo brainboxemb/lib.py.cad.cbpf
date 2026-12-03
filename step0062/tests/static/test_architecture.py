@@ -1028,6 +1028,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.references",
+            "forge.shared.geometry.frame",
             "forge.backend.solidcraft.commands.align",
             "forge.ir.primitives3d",
             "forge.shared.geometry",

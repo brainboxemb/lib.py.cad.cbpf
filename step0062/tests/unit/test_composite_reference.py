@@ -25,7 +25,9 @@ def test_composite_join_preserves_exact_symbolic_support():
     model = ModelIR(((patterned + mounted).to_ir(),))
     plan, roots = ShapeTranslator().plan_model(model)
     (align_index,) = [
-        index for index, step in enumerate(plan) if isinstance(step.command, AlignCommand)
+        index
+        for index, step in enumerate(plan)
+        if isinstance(step.command, AlignCommand)
     ]
     align = plan[align_index]
     assert align.attachment is not None

@@ -69,8 +69,10 @@ def select_planar_face(
         heights = []
         for candidate in matches:
             point = candidate.point
-            if point is None or len(point) != 3 or not all(
-                math.isfinite(value) for value in point
+            if (
+                point is None
+                or len(point) != 3
+                or not all(math.isfinite(value) for value in point)
             ):
                 raise ForgeError(
                     "FACE_PICK_UNAVAILABLE",
@@ -120,7 +122,14 @@ def local_owner_orientation(reference: Face) -> Frame:
         geometry = owner.geometry
         if isinstance(
             geometry,
-            (BodyCopyIR, BodyMoveIR, BodyPatternIR, BodyRenameIR, EdgeModifierIR, HoleIR),
+            (
+                BodyCopyIR,
+                BodyMoveIR,
+                BodyPatternIR,
+                BodyRenameIR,
+                EdgeModifierIR,
+                HoleIR,
+            ),
         ):
             owner = geometry.source
         elif (
