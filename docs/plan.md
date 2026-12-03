@@ -316,3 +316,7 @@ S1–S73 are merged on dev. S73 #315 merged at e15eb85d9d75619b30b5e2deeab78731a
 ## Next consumer correction (approved priority)
 
 #249 requires composite cardinal datums to resolve in the backend, not frontend. Approved S62 before Text2D, 2026-12-03. [Composite reference design](changes/0085-composite-top-reference.md). Superseded ordering: S63 Enum, then S64/S65 edge corrections per change 0087, before S66 orientation correction, S67/S68 CornerBracket edge follow-ups and Text2D.
+
+### SolidCraft-focused qualification
+
+Maintainer direction 2026-12-03: [Change 0101](changes/0101-solidcraft-primary-qualification.md) supersedes the requirement for routine dual-backend and duplicated full consumer-model qualification. Primary qualification is SolidCraft library-level coverage; independent source-pinned extended qualification follows successful publication, with catalog owning complete model parity. Keep urgent S75 and subsequent feature order unchanged. Implementation and measured primary-gate speedup pending (#201).
