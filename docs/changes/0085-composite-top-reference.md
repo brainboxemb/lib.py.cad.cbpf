@@ -1,6 +1,6 @@
 # Change 0085 — composite cardinal support resolution (#249)
 
-Status: proposed bounded successor step after accepted S61. Maintainer clarified that actual flange.top resolution is backend responsibility. Public model code unchanged; explicit approval of implementation scope and priority still needed. Requirements REQ-001/002/010/011/012/013/014/015. Production comparison: pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 frontend/placement.py and bounds.py already preserve anchor intent; original catalog SCPF Bolted Flange uses fixed .at coordinates and depth. Do not copy that workaround or conflate it with demonstrated associative attachment.
+Status: maintainer-approved S62 after accepted S61, 2026-12-03. Maintainer clarified that actual flange.top resolution is backend responsibility. Public model code unchanged; implementation scope and priority approved. Requirements REQ-001/002/010/011/012/013/014/015. Production comparison: pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 frontend/placement.py and bounds.py already preserve anchor intent; original catalog SCPF Bolted Flange uses fixed .at coordinates and depth. Do not copy that workaround or conflate it with demonstrated associative attachment.
 
 ## Ownership and scope
 
