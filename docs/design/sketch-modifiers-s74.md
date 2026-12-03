@@ -1,7 +1,7 @@
 # S74 — native sketch modifiers (proposal)
 
 Status: deferred at low priority (#304), maintainer decision 2026-12-03.
-Historical S74 proposal retained for reference; S75 is now Sketch Transformations (#303).
+Historical S74 proposal retained for reference; S76 is now Sketch Transformations (#303).
 No reserved step or new public contract approved. Revisit on concrete consumer demand.
 
 Current S70 already supports create-time contour corner radii with
