@@ -1,0 +1,1271 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev-probe",
+          "version": "1"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "resources": {},
+          "tools": {}
+        },
+        "instructions": "Documents: local headless CAD documents. document_create or document_open gives a handle; use the explicit document handle on every call. Documents last until closed or the server exits; files are confined to the configured workspace.\nComments: a design can hold comments, notes pinned to features, faces, edges and points for an agent, some with images (query comment_attachment shows one): read the open ones first with model_query {\"query\": \"comments\", \"status\": \"open\"}, and after the change each asks for, put {\"cmd\": \"address_comment\", \"id\": ..., \"resolution\": \"<what was done, briefly>\"} in the same model_command array as that change; resolving comments is left to the user.\nReference: model_reference gives commands, queries, feature types, their fields and commands' JSON Schemas (no arguments: its contents and every permitted name). How to model well here: model_reference {\"guide\": \"index\"}; unexpected results: {\"guide\": \"bug-reporting\"}.\nUnits: JSON numbers are millimeters and radians; write \"90 deg\" for degrees. They are millimeters also in a design in another length unit (the document query's units.length): convert the user's lengths, or write them as text, read in that unit (\"0.875\", \"0.875 in\").\nModeling: Place a part or a sketch on an existing face, construction plane, axis or point where there is one (a primitive's at, a sketch's plane), so that it follows the model; a fixed plane ({\"origin\", \"normal\"}) stays where it is written. Unless the user asks otherwise, make every sketch fully constrained and dimensioned: dimensions for the sizes that matter (named parameters where a value is used again) and constraints for the rest, tied to the origin or existing geometry, until the sketch query's dof is 0.\nCommands: a model_command array runs in order as one undo step and stops at the first refusal (undoing the entries before it) or failed feature; a query is one object. Each tool's description holds its own rules.",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "mitcad",
+          "version": "0.79.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "document_create",
+        "arguments": {}
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"applied\":true,\"bodies\":[],\"document\":\"D1\",\"failed_features\":[],\"path\":null,\"state\":{\"active_component\":\"C1\",\"bodies\":0,\"components\":1,\"display\":{\"isolated\":[],\"origin\":false},\"features\":0,\"marker\":0,\"modified\":false,\"occurrences\":1,\"redo\":null,\"revision\":0,\"undo\":null,\"undo_depth\":0,\"units\":{\"angle\":\"deg\",\"length\":\"mm\"},\"warnings\":[]},\"timeline\":{\"features\":[],\"marker\":0}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "applied": true,
+          "bodies": [],
+          "document": "D1",
+          "failed_features": [],
+          "path": null,
+          "state": {
+            "active_component": "C1",
+            "bodies": 0,
+            "components": 1,
+            "display": {
+              "isolated": [],
+              "origin": false
+            },
+            "features": 0,
+            "marker": 0,
+            "modified": false,
+            "occurrences": 1,
+            "redo": null,
+            "revision": 0,
+            "undo": null,
+            "undo_depth": 0,
+            "units": {
+              "angle": "deg",
+              "length": "mm"
+            },
+            "warnings": []
+          },
+          "timeline": {
+            "features": [],
+            "marker": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "model_command",
+        "arguments": {
+          "document": "D1",
+          "command": [
+            {
+              "cmd": "add_parameter",
+              "name": "height_mm",
+              "value": 10,
+              "unit": "mm"
+            }
+          ],
+          "timeline": "none"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"applied\":true,\"document\":\"D1\",\"failed_features\":[],\"hints\":[],\"ran\":1,\"result\":{\"error\":null,\"recomputed\":0},\"results\":[{\"error\":null,\"recomputed\":0}],\"state\":{\"active_component\":\"C1\",\"bodies\":0,\"components\":1,\"display\":{\"isolated\":[],\"origin\":false},\"features\":0,\"marker\":0,\"modified\":true,\"occurrences\":1,\"redo\":null,\"revision\":1,\"undo\":\"Add Parameter height_mm\",\"undo_depth\":1,\"units\":{\"angle\":\"deg\",\"length\":\"mm\"},\"warnings\":[]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "applied": true,
+          "document": "D1",
+          "failed_features": [],
+          "hints": [],
+          "ran": 1,
+          "result": {
+            "error": null,
+            "recomputed": 0
+          },
+          "results": [
+            {
+              "error": null,
+              "recomputed": 0
+            }
+          ],
+          "state": {
+            "active_component": "C1",
+            "bodies": 0,
+            "components": 1,
+            "display": {
+              "isolated": [],
+              "origin": false
+            },
+            "features": 0,
+            "marker": 0,
+            "modified": true,
+            "occurrences": 1,
+            "redo": null,
+            "revision": 1,
+            "undo": "Add Parameter height_mm",
+            "undo_depth": 1,
+            "units": {
+              "angle": "deg",
+              "length": "mm"
+            },
+            "warnings": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "model_command",
+        "arguments": {
+          "document": "D1",
+          "command": [
+            {
+              "cmd": "add_parameter",
+              "name": "bore_mm",
+              "value": 6,
+              "unit": "mm"
+            }
+          ],
+          "timeline": "none"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"applied\":true,\"document\":\"D1\",\"failed_features\":[],\"hints\":[],\"ran\":1,\"result\":{\"error\":null,\"recomputed\":0},\"results\":[{\"error\":null,\"recomputed\":0}],\"state\":{\"active_component\":\"C1\",\"bodies\":0,\"components\":1,\"display\":{\"isolated\":[],\"origin\":false},\"features\":0,\"marker\":0,\"modified\":true,\"occurrences\":1,\"redo\":null,\"revision\":2,\"undo\":\"Add Parameter bore_mm\",\"undo_depth\":2,\"units\":{\"angle\":\"deg\",\"length\":\"mm\"},\"warnings\":[]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "applied": true,
+          "document": "D1",
+          "failed_features": [],
+          "hints": [],
+          "ran": 1,
+          "result": {
+            "error": null,
+            "recomputed": 0
+          },
+          "results": [
+            {
+              "error": null,
+              "recomputed": 0
+            }
+          ],
+          "state": {
+            "active_component": "C1",
+            "bodies": 0,
+            "components": 1,
+            "display": {
+              "isolated": [],
+              "origin": false
+            },
+            "features": 0,
+            "marker": 0,
+            "modified": true,
+            "occurrences": 1,
+            "redo": null,
+            "revision": 2,
+            "undo": "Add Parameter bore_mm",
+            "undo_depth": 2,
+            "units": {
+              "angle": "deg",
+              "length": "mm"
+            },
+            "warnings": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "model_command",
+        "arguments": {
+          "document": "D1",
+          "command": [
+            {
+              "cmd": "add_feature",
+              "name": "Plate",
+              "def": {
+                "type": "box",
+                "plane": "xy",
+                "corner": [
+                  -30,
+                  -20
+                ],
+                "length": 60,
+                "width": 40,
+                "height": "height_mm",
+                "symmetric": false,
+                "operation": "new_body",
+                "participants": []
+              }
+            }
+          ],
+          "timeline": "none"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"applied\":true,\"document\":\"D1\",\"failed_features\":[],\"hints\":[],\"ran\":1,\"result\":{\"error\":null,\"name\":\"Plate\",\"parameters\":[\"d1\",\"d2\"],\"recomputed\":1,\"uid\":\"F1\"},\"results\":[{\"error\":null,\"name\":\"Plate\",\"parameters\":[\"d1\",\"d2\"],\"recomputed\":1,\"uid\":\"F1\"}],\"state\":{\"active_component\":\"C1\",\"bodies\":1,\"components\":1,\"display\":{\"isolated\":[],\"origin\":false},\"features\":1,\"marker\":1,\"modified\":true,\"occurrences\":1,\"redo\":null,\"revision\":3,\"undo\":\"Add Plate\",\"undo_depth\":3,\"units\":{\"angle\":\"deg\",\"length\":\"mm\"},\"warnings\":[]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "applied": true,
+          "document": "D1",
+          "failed_features": [],
+          "hints": [],
+          "ran": 1,
+          "result": {
+            "error": null,
+            "name": "Plate",
+            "parameters": [
+              "d1",
+              "d2"
+            ],
+            "recomputed": 1,
+            "uid": "F1"
+          },
+          "results": [
+            {
+              "error": null,
+              "name": "Plate",
+              "parameters": [
+                "d1",
+                "d2"
+              ],
+              "recomputed": 1,
+              "uid": "F1"
+            }
+          ],
+          "state": {
+            "active_component": "C1",
+            "bodies": 1,
+            "components": 1,
+            "display": {
+              "isolated": [],
+              "origin": false
+            },
+            "features": 1,
+            "marker": 1,
+            "modified": true,
+            "occurrences": 1,
+            "redo": null,
+            "revision": 3,
+            "undo": "Add Plate",
+            "undo_depth": 3,
+            "units": {
+              "angle": "deg",
+              "length": "mm"
+            },
+            "warnings": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "model_query",
+        "arguments": {
+          "document": "D1",
+          "query": {
+            "query": "bodies",
+            "properties": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"document\":\"D1\",\"result\":[{\"area\":6800.0,\"bbox\":{\"max\":[30.0,20.0,10.0],\"min\":[-30.0,-20.0,0.0]},\"center\":[-8.526512829121202e-17,9.473903143468003e-17,5.0],\"component\":\"C1\",\"edges\":12,\"faces\":6,\"kind\":\"solid\",\"name\":\"Body1\",\"uid\":\"F1.b0\",\"volume\":24000.0}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "document": "D1",
+          "result": [
+            {
+              "area": 6800.0,
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "center": [
+                -8.526512829121202e-17,
+                9.473903143468003e-17,
+                5.0
+              ],
+              "component": "C1",
+              "edges": 12,
+              "faces": 6,
+              "kind": "solid",
+              "name": "Body1",
+              "uid": "F1.b0",
+              "volume": 24000.0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "model_query",
+        "arguments": {
+          "document": "D1",
+          "query": {
+            "query": "edges",
+            "body": "F1.b0",
+            "geometry": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"document\":\"D1\",\"result\":[{\"bbox\":{\"max\":[-30.0,-20.0,10.0],\"min\":[-30.0,-20.0,0.0]},\"curve\":\"line\",\"end\":[-30.0,-20.0,10.0],\"length\":10.0,\"name\":\"E{F1:side0|F1:side3}\",\"start\":[-30.0,-20.0,0.0]},{\"bbox\":{\"max\":[-30.0,20.0,10.0],\"min\":[-30.0,-20.0,10.0]},\"curve\":\"line\",\"end\":[-30.0,20.0,10.0],\"length\":40.0,\"name\":\"E{F1:side3|F1:top}\",\"start\":[-30.0,-20.0,10.0]},{\"bbox\":{\"max\":[-30.0,20.0,10.0],\"min\":[-30.0,20.0,0.0]},\"curve\":\"line\",\"end\":[-30.0,20.0,10.0],\"length\":10.0,\"name\":\"E{F1:side2|F1:side3}\",\"start\":[-30.0,20.0,0.0]},{\"bbox\":{\"max\":[-30.0,20.0,0.0],\"min\":[-30.0,-20.0,0.0]},\"curve\":\"line\",\"end\":[-30.0,20.0,0.0],\"length\":40.0,\"name\":\"E{F1:bottom|F1:side3}\",\"start\":[-30.0,-20.0,0.0]},{\"bbox\":{\"max\":[30.0,-20.0,10.0],\"min\":[30.0,-20.0,0.0]},\"curve\":\"line\",\"end\":[30.0,-20.0,10.0],\"length\":10.0,\"name\":\"E{F1:side0|F1:side1}\",\"start\":[30.0,-20.0,0.0]},{\"bbox\":{\"max\":[30.0,20.0,10.0],\"min\":[30.0,-20.0,10.0]},\"curve\":\"line\",\"end\":[30.0,20.0,10.0],\"length\":40.0,\"name\":\"E{F1:side1|F1:top}\",\"start\":[30.0,-20.0,10.0]},{\"bbox\":{\"max\":[30.0,20.0,10.0],\"min\":[30.0,20.0,0.0]},\"curve\":\"line\",\"end\":[30.0,20.0,10.0],\"length\":10.0,\"name\":\"E{F1:side1|F1:side2}\",\"start\":[30.0,20.0,0.0]},{\"bbox\":{\"max\":[30.0,20.0,0.0],\"min\":[30.0,-20.0,0.0]},\"curve\":\"line\",\"end\":[30.0,20.0,0.0],\"length\":40.0,\"name\":\"E{F1:bottom|F1:side1}\",\"start\":[30.0,-20.0,0.0]},{\"bbox\":{\"max\":[30.0,-20.0,0.0],\"min\":[-30.0,-20.0,0.0]},\"curve\":\"line\",\"end\":[30.0,-20.0,0.0],\"length\":60.0,\"name\":\"E{F1:bottom|F1:side0}\",\"start\":[-30.0,-20.0,0.0]},{\"bbox\":{\"max\":[30.0,-20.0,10.0],\"min\":[-30.0,-20.0,10.0]},\"curve\":\"line\",\"end\":[30.0,-20.0,10.0],\"length\":60.0,\"name\":\"E{F1:side0|F1:top}\",\"start\":[-30.0,-20.0,10.0]},{\"bbox\":{\"max\":[30.0,20.0,0.0],\"min\":[-30.0,20.0,0.0]},\"curve\":\"line\",\"end\":[30.0,20.0,0.0],\"length\":60.0,\"name\":\"E{F1:bottom|F1:side2}\",\"start\":[-30.0,20.0,0.0]},{\"bbox\":{\"max\":[30.0,20.0,10.0],\"min\":[-30.0,20.0,10.0]},\"curve\":\"line\",\"end\":[30.0,20.0,10.0],\"length\":60.0,\"name\":\"E{F1:side2|F1:top}\",\"start\":[-30.0,20.0,10.0]}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "document": "D1",
+          "result": [
+            {
+              "bbox": {
+                "max": [
+                  -30.0,
+                  -20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                -30.0,
+                -20.0,
+                10.0
+              ],
+              "length": 10.0,
+              "name": "E{F1:side0|F1:side3}",
+              "start": [
+                -30.0,
+                -20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  -30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  10.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                -30.0,
+                20.0,
+                10.0
+              ],
+              "length": 40.0,
+              "name": "E{F1:side3|F1:top}",
+              "start": [
+                -30.0,
+                -20.0,
+                10.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  -30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                -30.0,
+                20.0,
+                10.0
+              ],
+              "length": 10.0,
+              "name": "E{F1:side2|F1:side3}",
+              "start": [
+                -30.0,
+                20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  -30.0,
+                  20.0,
+                  0.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                -30.0,
+                20.0,
+                0.0
+              ],
+              "length": 40.0,
+              "name": "E{F1:bottom|F1:side3}",
+              "start": [
+                -30.0,
+                -20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  -20.0,
+                  10.0
+                ],
+                "min": [
+                  30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                -20.0,
+                10.0
+              ],
+              "length": 10.0,
+              "name": "E{F1:side0|F1:side1}",
+              "start": [
+                30.0,
+                -20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  30.0,
+                  -20.0,
+                  10.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                20.0,
+                10.0
+              ],
+              "length": 40.0,
+              "name": "E{F1:side1|F1:top}",
+              "start": [
+                30.0,
+                -20.0,
+                10.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  30.0,
+                  20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                20.0,
+                10.0
+              ],
+              "length": 10.0,
+              "name": "E{F1:side1|F1:side2}",
+              "start": [
+                30.0,
+                20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  0.0
+                ],
+                "min": [
+                  30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                20.0,
+                0.0
+              ],
+              "length": 40.0,
+              "name": "E{F1:bottom|F1:side1}",
+              "start": [
+                30.0,
+                -20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  -20.0,
+                  0.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                -20.0,
+                0.0
+              ],
+              "length": 60.0,
+              "name": "E{F1:bottom|F1:side0}",
+              "start": [
+                -30.0,
+                -20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  -20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  10.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                -20.0,
+                10.0
+              ],
+              "length": 60.0,
+              "name": "E{F1:side0|F1:top}",
+              "start": [
+                -30.0,
+                -20.0,
+                10.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  0.0
+                ],
+                "min": [
+                  -30.0,
+                  20.0,
+                  0.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                20.0,
+                0.0
+              ],
+              "length": 60.0,
+              "name": "E{F1:bottom|F1:side2}",
+              "start": [
+                -30.0,
+                20.0,
+                0.0
+              ]
+            },
+            {
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  20.0,
+                  10.0
+                ]
+              },
+              "curve": "line",
+              "end": [
+                30.0,
+                20.0,
+                10.0
+              ],
+              "length": 60.0,
+              "name": "E{F1:side2|F1:top}",
+              "start": [
+                -30.0,
+                20.0,
+                10.0
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "model_command",
+        "arguments": {
+          "document": "D1",
+          "command": [
+            {
+              "cmd": "add_feature",
+              "name": "Round corners",
+              "def": {
+                "type": "fillet",
+                "body": "F1.b0",
+                "edges": [
+                  "E{F1:side0|F1:side3}",
+                  "E{F1:side2|F1:side3}",
+                  "E{F1:side0|F1:side1}",
+                  "E{F1:side1|F1:side2}"
+                ],
+                "radius": 2
+              }
+            }
+          ],
+          "timeline": "none"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"applied\":true,\"document\":\"D1\",\"failed_features\":[],\"hints\":[],\"ran\":1,\"result\":{\"error\":null,\"name\":\"Round corners\",\"parameters\":[\"d3\"],\"recomputed\":1,\"uid\":\"F2\"},\"results\":[{\"error\":null,\"name\":\"Round corners\",\"parameters\":[\"d3\"],\"recomputed\":1,\"uid\":\"F2\"}],\"state\":{\"active_component\":\"C1\",\"bodies\":1,\"components\":1,\"display\":{\"isolated\":[],\"origin\":false},\"features\":2,\"marker\":2,\"modified\":true,\"occurrences\":1,\"redo\":null,\"revision\":4,\"undo\":\"Add Round corners\",\"undo_depth\":4,\"units\":{\"angle\":\"deg\",\"length\":\"mm\"},\"warnings\":[]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "applied": true,
+          "document": "D1",
+          "failed_features": [],
+          "hints": [],
+          "ran": 1,
+          "result": {
+            "error": null,
+            "name": "Round corners",
+            "parameters": [
+              "d3"
+            ],
+            "recomputed": 1,
+            "uid": "F2"
+          },
+          "results": [
+            {
+              "error": null,
+              "name": "Round corners",
+              "parameters": [
+                "d3"
+              ],
+              "recomputed": 1,
+              "uid": "F2"
+            }
+          ],
+          "state": {
+            "active_component": "C1",
+            "bodies": 1,
+            "components": 1,
+            "display": {
+              "isolated": [],
+              "origin": false
+            },
+            "features": 2,
+            "marker": 2,
+            "modified": true,
+            "occurrences": 1,
+            "redo": null,
+            "revision": 4,
+            "undo": "Add Round corners",
+            "undo_depth": 4,
+            "units": {
+              "angle": "deg",
+              "length": "mm"
+            },
+            "warnings": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "model_query",
+        "arguments": {
+          "document": "D1",
+          "query": {
+            "query": "bodies",
+            "properties": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"document\":\"D1\",\"result\":[{\"area\":6758.79644737231,\"bbox\":{\"max\":[30.0,20.0,10.0],\"min\":[-30.0,-20.0,0.0]},\"center\":[0.0,-6.641233673385034e-17,4.999999999999999],\"component\":\"C1\",\"edges\":24,\"faces\":10,\"kind\":\"solid\",\"name\":\"Body1\",\"uid\":\"F1.b0\",\"volume\":23965.663706143598}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "document": "D1",
+          "result": [
+            {
+              "area": 6758.79644737231,
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "center": [
+                0.0,
+                -6.641233673385034e-17,
+                4.999999999999999
+              ],
+              "component": "C1",
+              "edges": 24,
+              "faces": 10,
+              "kind": "solid",
+              "name": "Body1",
+              "uid": "F1.b0",
+              "volume": 23965.663706143598
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "model_query",
+        "arguments": {
+          "document": "D1",
+          "query": {
+            "query": "faces",
+            "body": "F1.b0",
+            "surface": "plane",
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "limit": 100,
+            "geometry": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"document\":\"D1\",\"result\":{\"faces\":[{\"area\":2396.566370614359,\"bbox\":{\"max\":[30.0,20.0,10.0],\"min\":[-30.0,-20.0,10.0]},\"index\":1,\"names\":[\"F1:top\"],\"normal\":[0.0,0.0,1.0],\"origin\":[0.0,0.0,10.0],\"surface\":\"plane\"}],\"offset\":0,\"total\":1}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "document": "D1",
+          "result": {
+            "faces": [
+              {
+                "area": 2396.566370614359,
+                "bbox": {
+                  "max": [
+                    30.0,
+                    20.0,
+                    10.0
+                  ],
+                  "min": [
+                    -30.0,
+                    -20.0,
+                    10.0
+                  ]
+                },
+                "index": 1,
+                "names": [
+                  "F1:top"
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "origin": [
+                  0.0,
+                  0.0,
+                  10.0
+                ],
+                "surface": "plane"
+              }
+            ],
+            "offset": 0,
+            "total": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "model_command",
+        "arguments": {
+          "document": "D1",
+          "command": [
+            {
+              "cmd": "add_feature",
+              "name": "Mounting hole",
+              "def": {
+                "type": "hole",
+                "placement": {
+                  "type": "face",
+                  "body": "F1.b0",
+                  "face": "F1:top",
+                  "points": [
+                    [
+                      0,
+                      0,
+                      10
+                    ]
+                  ]
+                },
+                "diameter": "bore_mm",
+                "kind": {
+                  "type": "simple"
+                },
+                "extent": {
+                  "type": "through_all"
+                }
+              }
+            }
+          ],
+          "timeline": "none"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"applied\":true,\"document\":\"D1\",\"failed_features\":[],\"hints\":[],\"ran\":1,\"result\":{\"error\":null,\"name\":\"Mounting hole\",\"parameters\":[],\"recomputed\":1,\"uid\":\"F3\"},\"results\":[{\"error\":null,\"name\":\"Mounting hole\",\"parameters\":[],\"recomputed\":1,\"uid\":\"F3\"}],\"state\":{\"active_component\":\"C1\",\"bodies\":1,\"components\":1,\"display\":{\"isolated\":[],\"origin\":false},\"features\":3,\"marker\":3,\"modified\":true,\"occurrences\":1,\"redo\":null,\"revision\":5,\"undo\":\"Add Mounting hole\",\"undo_depth\":5,\"units\":{\"angle\":\"deg\",\"length\":\"mm\"},\"warnings\":[]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "applied": true,
+          "document": "D1",
+          "failed_features": [],
+          "hints": [],
+          "ran": 1,
+          "result": {
+            "error": null,
+            "name": "Mounting hole",
+            "parameters": [],
+            "recomputed": 1,
+            "uid": "F3"
+          },
+          "results": [
+            {
+              "error": null,
+              "name": "Mounting hole",
+              "parameters": [],
+              "recomputed": 1,
+              "uid": "F3"
+            }
+          ],
+          "state": {
+            "active_component": "C1",
+            "bodies": 1,
+            "components": 1,
+            "display": {
+              "isolated": [],
+              "origin": false
+            },
+            "features": 3,
+            "marker": 3,
+            "modified": true,
+            "occurrences": 1,
+            "redo": null,
+            "revision": 5,
+            "undo": "Add Mounting hole",
+            "undo_depth": 5,
+            "units": {
+              "angle": "deg",
+              "length": "mm"
+            },
+            "warnings": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "model_query",
+        "arguments": {
+          "document": "D1",
+          "query": {
+            "query": "bodies",
+            "properties": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"document\":\"D1\",\"result\":[{\"area\":6890.74333882308,\"bbox\":{\"max\":[30.0,20.0,10.0],\"min\":[-30.0,-20.0,0.0]},\"center\":[2.2501745711876846e-19,-1.2151692742603892e-15,5.0],\"component\":\"C1\",\"edges\":27,\"faces\":11,\"kind\":\"solid\",\"name\":\"Body1\",\"uid\":\"F1.b0\",\"volume\":23682.920367320512}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "document": "D1",
+          "result": [
+            {
+              "area": 6890.74333882308,
+              "bbox": {
+                "max": [
+                  30.0,
+                  20.0,
+                  10.0
+                ],
+                "min": [
+                  -30.0,
+                  -20.0,
+                  0.0
+                ]
+              },
+              "center": [
+                2.2501745711876846e-19,
+                -1.2151692742603892e-15,
+                5.0
+              ],
+              "component": "C1",
+              "edges": 27,
+              "faces": 11,
+              "kind": "solid",
+              "name": "Body1",
+              "uid": "F1.b0",
+              "volume": 23682.920367320512
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "document_save",
+        "arguments": {
+          "document": "D1",
+          "path": "plate.mitcad",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"document\":\"D1\",\"path\":\"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0073/examples/mitcad_feasibility/plate.mitcad\",\"state\":{\"active_component\":\"C1\",\"bodies\":1,\"components\":1,\"display\":{\"isolated\":[],\"origin\":false},\"features\":3,\"marker\":3,\"modified\":false,\"occurrences\":1,\"redo\":null,\"revision\":5,\"undo\":\"Add Mounting hole\",\"undo_depth\":5,\"units\":{\"angle\":\"deg\",\"length\":\"mm\"},\"warnings\":[]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "document": "D1",
+          "path": "/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0073/examples/mitcad_feasibility/plate.mitcad",
+          "state": {
+            "active_component": "C1",
+            "bodies": 1,
+            "components": 1,
+            "display": {
+              "isolated": [],
+              "origin": false
+            },
+            "features": 3,
+            "marker": 3,
+            "modified": false,
+            "occurrences": 1,
+            "redo": null,
+            "revision": 5,
+            "undo": "Add Mounting hole",
+            "undo_depth": 5,
+            "units": {
+              "angle": "deg",
+              "length": "mm"
+            },
+            "warnings": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "document_close",
+        "arguments": {
+          "document": "D1",
+          "discard": false
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"closed\":true,\"document\":\"D1\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "closed": true,
+          "document": "D1"
+        }
+      }
+    }
+  }
+]
