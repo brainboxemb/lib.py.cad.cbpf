@@ -22,7 +22,7 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
     for path in sorted(root.rglob("*.yml")):
         if path.name == "_category.yml" or path.parent == root / "geometry":
             continue
-        op = yaml.safe_load(path.read_text(encoding="utf-8"))
+        op = _load_yaml(path)
         relative = path.relative_to(root).with_suffix("")
         if op["id"] != ".".join(relative.parts):
             raise ValueError(f"Operation ID does not match path: {path}")
@@ -31,9 +31,7 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
         for parent in reversed(relative.parents):
             if parent == Path("."):
                 continue
-            category = yaml.safe_load(
-                (root / parent / "_category.yml").read_text(encoding="utf-8")
-            )
+            category = _load_yaml(root / parent / "_category.yml")
             categories.append({"id": parent.as_posix(), **category})
         if not categories:
             raise ValueError(f"Uncategorized operation: {path}")
@@ -64,9 +62,7 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
                 fixture = (step / example["expected_file"]).resolve()
                 if not fixture.is_relative_to((step / "examples").resolve()):
                     raise ValueError(f"Expected IR outside examples: {fixture}")
-                example["expected"] = yaml.safe_load(
-                    fixture.read_text(encoding="utf-8")
-                )
+                example["expected"] = _load_yaml(fixture)
             if (
                 not example["code"]
                 or not isinstance(example["expected"], dict)
@@ -94,14 +90,14 @@ def load_geometry_contract(step: Path) -> dict[str, dict[str, Any]]:
     root = step / "api/modeling/geometry"
     if not root.is_dir():
         return {}
-    category = yaml.safe_load((root / "_category.yml").read_text(encoding="utf-8"))
+    category = _load_yaml(root / "_category.yml")
     if category["title"] != "Geometry":
         raise ValueError("Invalid Geometry category")
     concepts = {}
     for path in sorted(root.glob("*.yml")):
         if path.name == "_category.yml":
             continue
-        spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+        spec = _load_yaml(path)
         symbol = spec.pop("symbol")
         identifier = spec.pop("id")
         if (
@@ -121,7 +117,7 @@ def validate_bindings(
     step: Path, package: Any, operations: list[dict[str, Any]]
 ) -> dict[str, Any]:
     """Check declared operations against actual source signatures."""
-    config = yaml.safe_load((step / "api-bindings.yml").read_text(encoding="utf-8"))
+    config = _load_yaml(step / "api-bindings.yml")
     bindings = config["operations"]
     if set(bindings) != {op["id"] for op in operations}:
         raise ValueError("Public operations and implementation bindings differ")
@@ -371,7 +367,7 @@ def generate_modeling(
             for symbol in binding["symbols"]
         ]
     data = {"schema": 1, "step": step.name, "operations": operations}
-    config = yaml.safe_load((step / "api-bindings.yml").read_text(encoding="utf-8"))
+    config = _load_yaml(step / "api-bindings.yml")
     auxiliary = set(config.get("auxiliary_types", []))
     types = [entry for entry in inventory if "value_type" in entry]
     if {entry["symbol"] for entry in types} != auxiliary:
@@ -389,6 +385,12 @@ def generate_modeling(
     )
     (output / "modeling.md").write_text(render_reference(data), encoding="utf-8")
     (output / "cheatsheet.md").write_text(render_cheatsheet(data), encoding="utf-8")
+
+
+def _load_yaml(path: Path) -> Any:
+    """Parse data with LibYAML's safe loader when available."""
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
 
 
 def _case_evidence(output: Path, case: str) -> dict[str, Any]:

@@ -123,3 +123,19 @@ rejection of malformed/unsafe input. This is a candidate, not overall CI proof.
 Keep primary native inventory and evidence requirements unchanged. Native
 worker balancing is already close; measure contention before adding workers.
 All modeling steps remain parked until CI feedback is usable.
+
+Normal draft baseline 47225653027 (unchanged S80, docs-only branch diff):
+21.9 s runner, about 36 s job including setup and artifact/cache save;
+109 architecture tests in 4.8 s, 1043 unit tests in 3.7 s, no CAD runtime.
+Historical contract scope was active, and the pip cache was cold. This
+meets the proposed <45 s ordinary-draft goal for this representative probe.
+
+The first implementation changes only the shared modeling-contract parser
+from SafeLoader to CSafeLoader where available (safe fallback unchanged),
+not cached data or validation logic. Keep individual historical snapshot
+assertions with per-phase timings. Include a one-time corpus parity test in
+the exploratory commit, measuring every distinct operation/category/
+geometry/bindings/expected-IR YAML read across snapshots under both safe
+loaders. After that proof passes, remove the expensive migration-only test,
+retain targeted equivalence, fallback and negative tests, then measure the
+actual accelerated complete gate. No native test or frozen snapshot changes.
