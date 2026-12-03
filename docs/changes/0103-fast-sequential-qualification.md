@@ -79,3 +79,22 @@ shallow history and local last-commit comparison could defeat trustworthy
 scope selection. Fetch two commits on permanent runs, use the actual PR
 merge parent or push event before/after SHA, and fail closed to historical
 checks when provenance is unavailable. Requalify the final exact head.
+
+## Follow-up — safe default draft feedback and setup overhead
+
+Accepted CI #345 at fd5f66fe99554756985fa572330557371b1807b2. Final ready run
+47217755412: 177.5 s runner, 121.0 s native, 10.5 s API examples; all 392
+native nodes passed with identical inventory. Permanent publication pending
+at this checkpoint. The next normal branch must not inherit the previous
+branch's build.yml request or accidentally qualify every native model simply
+because no new request was authored. For automatic draft PR mode only, treat
+an absent request, or a request byte-identical to the verified PR base with
+another branch owner, as no explicit request. Default to the configured active
+snapshot's static, unit and source-only docs layers, fail-fast, exploratory.
+If no such layer exists, require explicit selection. An edited malformed or
+wrong-owner request must still fail closed; manual focus remains strict.
+Ready PR and permanent qualification retain all existing gates. Log the
+selection source. Also enable pip download/wheel caching in the existing
+qualification composite using dependency manifests, not cached environments
+or test evidence. Measure cold/warm runs; no claimed savings until observed.
+No changes to frozen modeling snapshots, runtime identity or merge policy.
