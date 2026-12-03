@@ -1,13 +1,14 @@
 schema: 1
 collections:
   primary-smoke:
-    - test_consumer_wall_hook_native.py
-    - test_corner_bracket_named_operations_native.py
-    - test_simple_mft_consumer_native.py
+    - test_solidcraft_plate_composition_native.py
+    - test_corner_bracket_face_provenance_native.py
+    - test_symbolic_diagonal_slots_native.py
     - test_independent_bodies.py
     - test_shell_native.py
     - test_sketch_patterns_native.py
   core:
+    - test_solidcraft_plate_composition_native.py
     - test_solidcraft.py
     - test_independent_bodies.py
     - test_session_notifications_native.py
@@ -162,3 +163,5 @@ dependencies:
   tests/backend/test_corner_bracket_face_provenance_native.py: [edges, edge-lineage, consumer-geometry]
   src/forge/backend/solidcraft/named_edges.py: [edges, edge-lineage, consumer-geometry]
   src/forge/backend/solidcraft/edges.py: [edges, edge-lineage, consumer-geometry]
+
+  tests/backend/test_solidcraft_plate_composition_native.py: [core, edges, holes]

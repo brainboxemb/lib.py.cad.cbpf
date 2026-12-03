@@ -1,7 +1,5 @@
 schema: 1
-branch: issue/317-edge-provenance-s75
+branch: prepare/s75-solidcraft-primary
 steps: [step0075]
-layers: [backend]
+layers: [static, unit, integration, backend]
 run_strategy: fail-fast
-model_collections: [edge-lineage, edges]
-risk_reason: Exact named profile and operation face provenance; shared backend changes require full fallback after targeted and smoke cases.
