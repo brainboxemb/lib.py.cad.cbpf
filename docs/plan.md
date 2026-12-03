@@ -66,7 +66,7 @@ completed qualification history.
 | S71 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; #240 passed 47054890237; #295 native 47121855951 passed editable link/font/counter rays; attached text add/cut approved 2026-12-03; standalone extrusion deferred #298; change 0094 |
 | S72 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; #240 passed 47054890237; #295 true ellipse native shell proof 47121855951; production parity approved under standing guidance 2026-12-03; change 0095 |
 | S73 | Open paths and additional arcs | #198; [proposed design](design/open-path-arcs-s73.md); open Path2D, center/end or sweep and tangent arcs; review |
-| S74 | Sketch modifiers | #198; [proposed design](design/sketch-modifiers-s74.md); native offset, fillet, chamfer; review named geometry and topology |
+| S74 | Sketch Transformations | #303; [proposed design](design/sketch-transformations-s74.md); individual Polygon2D/Path2D copy and mirror for HUB75 #180, review rotate/at and native semantics |
 | S75 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
 | S76 | Native Pipe | Native path/profile contract and feasibility review |
 | S77 | Revolve | Native profile/axis; named join/cut pattern dependency |
@@ -74,6 +74,7 @@ completed qualification history.
 | S79 | Sweep | Native profile/path and orientation |
 | S80 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
 | S81 | Component parameters | Publication and scoped child-local naming |
+| Deferred (low priority) | Sketch Modifiers | #304; [retained proposal](design/sketch-modifiers-s74.md); native offset and post-construction 2D fillet/chamfer, revisit on consumer demand |
 | Deferred (low priority) | Standalone Text2D extrusion / multi-body result | #298; separate contract review; no reserved step; does not block S71/S72 |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
@@ -122,7 +123,7 @@ or new modeling API without concrete design/qualification. Production and consum
 
 ### Basic modeling priority and risk-based build scope
 
-Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance and S69 material/appearance and S70 face-relative holes (#287) precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
+Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance and S69 material/appearance and S70 face-relative holes (#287) precede Text2D and Shell, which precede open paths/additional arcs and individual sketch transformations (#303). Maintainer decision 2026-12-03: keep S75 Tube family, S76 Pipe, S77 Revolve, S78 Loft and S79 Sweep next in that order; park sketch modifiers (#304) without a reserved step. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
 
 Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
@@ -218,7 +219,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S79 for the full
+pattern/mirror contracts are identified early; reserve S80 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm

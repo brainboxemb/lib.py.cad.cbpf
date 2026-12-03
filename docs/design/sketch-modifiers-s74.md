@@ -1,7 +1,8 @@
 # S74 — native sketch modifiers (proposal)
 
-Status: design preparation only, parent #198; review after S73 open
-paths and exact arcs. No new public contract approved.
+Status: deferred at low priority (#304), maintainer decision 2026-12-03.
+Historical S74 proposal retained for reference; S74 is now Sketch Transformations (#303).
+No reserved step or new public contract approved. Revisit on concrete consumer demand.
 
 Current S70 already supports create-time contour corner radii with
 native sketch.fillet and semantic corner/segment names. Preserve
