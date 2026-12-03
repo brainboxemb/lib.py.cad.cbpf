@@ -511,6 +511,20 @@ operations:
     evidence: forge.ir.EdgeModifierIR
     evidence_case: chamfer_vertical
     stub: not verified
+  shape2d.copy:
+    symbols: [forge.frontend.primitives2d.contour.Contour2D.copy]
+    owner: forge.frontend.primitives2d.contour.Contour2D
+    return_type: forge.frontend.primitives2d.contour.Contour2D
+    evidence: forge.Sketch
+    evidence_case: contour_copy_mirror
+    stub: not verified
+  shape2d.mirror:
+    symbols: [forge.frontend.primitives2d.contour.Contour2D.mirror]
+    owner: forge.frontend.primitives2d.contour.Contour2D
+    return_type: forge.frontend.primitives2d.contour.Contour2D
+    evidence: forge.Sketch
+    evidence_case: contour_copy_mirror
+    stub: not verified
   shape2d.named-geometry.vertices:
     symbols: [forge.frontend.primitives2d.contour.Contour2D.vertices]
     owner: forge.frontend.primitives2d.contour.Contour2D
