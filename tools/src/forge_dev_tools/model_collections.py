@@ -122,7 +122,9 @@ def pytest_collection_modifyitems(
             members = {file for files in groups.values() for file in files}
             actual = {item.path.name for item in items}
             if members != actual:
-                raise pytest.UsageError(f"Unmapped model test modules: {members ^ actual}")
+                raise pytest.UsageError(
+                    f"Unmapped model test modules: {members ^ actual}"
+                )
             enabled = {file for name in plan["effective"] for file in groups[name]}
             selected = [item for item in items if item.path.name in enabled]
             omitted = [item for item in items if item.path.name not in enabled]
