@@ -1,0 +1,18 @@
+"""Mitcad-specific process launch over shared line transport."""
+
+from pathlib import Path
+
+from forge.backend.transport import ProcessConnector
+
+
+class MitcadConnector(ProcessConnector):
+    """Start the native MCP server in its own document workspace."""
+
+    def __init__(
+        self, command: tuple[str, ...], workspace: Path, timeout: float = 60.0
+    ) -> None:
+        super().__init__(
+            (*command, "mcp", "--workspace", str(workspace)),
+            timeout=timeout,
+            label="Mitcad",
+        )

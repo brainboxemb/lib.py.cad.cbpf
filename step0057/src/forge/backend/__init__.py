@@ -65,8 +65,8 @@ class ExecutionResult:
     backend: str  # Identifies real or simulated execution.
     created_bodies: tuple[str, ...]
     simulated: bool = False
-    created_sketches: tuple[int, ...] = ()
-    created_features: tuple[int, ...] = ()
+    created_sketches: tuple[int | str, ...] = ()
+    created_features: tuple[int | str, ...] = ()
     created_components: tuple[ComponentResult, ...] = ()
     created_occurrences: tuple[OccurrenceResult, ...] = ()
     placements: tuple[PlacementResult, ...] = ()
