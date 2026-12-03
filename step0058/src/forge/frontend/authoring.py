@@ -1,0 +1,108 @@
+"""Context-local root collection and component ownership."""
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field
+
+from forge.shared.diagnostics import ForgeError
+
+
+@dataclass
+class AuthoringScope:
+    """Roots and shared identity records for one authored owner."""
+
+    roots: dict[int, object] = field(default_factory=dict)
+    owners: dict[int, tuple[object, object]] = field(default_factory=dict)
+    component: bool = False
+
+
+_SCOPE: ContextVar[AuthoringScope | None] = ContextVar("scope", default=None)
+
+
+@contextmanager
+def collect_roots() -> Iterator[dict[int, object]]:
+    """Collect roots only for the lifetime of one model script."""
+    scope = AuthoringScope()
+    token = _SCOPE.set(scope)
+    try:
+        yield scope.roots
+    finally:
+        _SCOPE.reset(token)
+
+
+@contextmanager
+def collect_component() -> Iterator[dict[int, object]]:
+    """Collect independent local roots; restore the surrounding owner."""
+    parent = _SCOPE.get()
+    scope = AuthoringScope(owners=parent.owners if parent else {}, component=True)
+    token = _SCOPE.set(scope)
+    try:
+        yield scope.roots
+    finally:
+        _SCOPE.reset(token)
+
+
+def require_owned(*objects: object) -> None:
+    """Reject geometry authored in another owner."""
+    scope = _SCOPE.get()
+    if scope is None:
+        return
+    for obj in objects:
+        record = scope.owners.get(id(obj))
+        if (record is not None and record[1] is not scope) or (
+            record is None and scope.component
+        ):
+            raise ForgeError(
+                "CROSS_COMPONENT_REFERENCE",
+                "Geometry must be authored and used in the same component.",
+                "model_definition",
+            )
+
+
+def require_body_copy_source(source: object) -> None:
+    """Require a current authored source when copying inside an owner."""
+    require_owned(source)
+    scope = _SCOPE.get()
+    if scope is not None and scope.roots.get(id(source)) is not source:
+        raise ForgeError(
+            "INVALID_BODY_COPY",
+            "Copy requires a current body root in the active owner.",
+            "model_definition",
+        )
+
+
+def require_copy_source(source: object) -> None:
+    """Allow copies only of an earlier root in the active design scope."""
+    scope = _SCOPE.get()
+    if scope is not None and (scope.roots.get(id(source)) is not source):
+        raise ForgeError(
+            "INVALID_OCCURRENCE_SOURCE",
+            "Copy a completed component or occurrence in the active owner.",
+            "model_definition",
+        )
+
+
+def register_placement(target: object, action: object) -> None:
+    """Append an action targeting a completed root of this model."""
+    scope = _SCOPE.get()
+    if scope is None or scope.roots.get(id(target)) is not target:
+        raise ForgeError(
+            "INVALID_PLACEMENT_TARGET",
+            "Place a completed occurrence in the active owner.",
+            "model_definition",
+        )
+    register(action)
+
+
+def register(result: object, *operands: object, intent: object | None = None) -> None:
+    """Replace consumed roots by identity and retain their owner records."""
+    scope = _SCOPE.get()
+    if scope is not None:
+        require_owned(*operands)
+        for operand in operands:
+            scope.roots.pop(id(operand), None)
+        scope.roots[id(result)] = result
+        scope.owners[id(result)] = (result, scope)
+        if intent is not None:
+            scope.owners[id(intent)] = (intent, scope)
