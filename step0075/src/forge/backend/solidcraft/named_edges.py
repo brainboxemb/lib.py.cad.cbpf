@@ -235,9 +235,7 @@ def observe_named_edges(
     return result
 
 
-def profile_faces(
-    name: str, observed: dict[NamedPick, ObservedPick]
-) -> frozenset[str]:
+def profile_faces(name: str, observed: dict[NamedPick, ObservedPick]) -> frozenset[str]:
     """Recover the one original side shared by both observed cap boundaries."""
     caps = [
         item.adjacency

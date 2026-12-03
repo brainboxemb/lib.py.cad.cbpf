@@ -47,10 +47,10 @@ def test_corner_bracket_face_provenance(corner):
     body = sketch.extrude(width, dir=Direction.BOTH, name="CornerBracket")
     if corner != "sharp":
         modifier = getattr(body, corner)
-        body = modifier(4, edges=Edges.at_start("inner_horizontal"), name="inner_corner")
-    body = body.chamfer(
-        6, edges=Edges.at_start("outer_vertical"), name="outer_corner"
-    )
+        body = modifier(
+            4, edges=Edges.at_start("inner_horizontal"), name="inner_corner"
+        )
+    body = body.chamfer(6, edges=Edges.at_start("outer_vertical"), name="outer_corner")
     body = body.chamfer(
         3,
         edges=Edges.at_end("horizontal_tip") + Edges.at_start("vertical_tip"),
@@ -169,10 +169,13 @@ def test_corner_bracket_face_provenance(corner):
             assert after.minimum[1] == pytest.approx(-12)
             assert after.maximum[1] == pytest.approx(12)
             assert 0 < after.volume_mm3 < (72 * 72 - 60 * 60) * 24
-            assert sum(
-                c.to_dict()["command"] == "solid.extrude"
-                for c in backend.last_commands
-            ) == 1
+            assert (
+                sum(
+                    c.to_dict()["command"] == "solid.extrude"
+                    for c in backend.last_commands
+                )
+                == 1
+            )
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
@@ -213,8 +216,6 @@ def _same_endpoints(edge, start, end):
     a, b = edge.get("start"), edge.get("end")
     if a is None or b is None:
         return False
-    return (
-        math.dist(a, start) < 1e-6 and math.dist(b, end) < 1e-6
-    ) or (
+    return (math.dist(a, start) < 1e-6 and math.dist(b, end) < 1e-6) or (
         math.dist(b, start) < 1e-6 and math.dist(a, end) < 1e-6
     )
