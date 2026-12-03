@@ -34,8 +34,8 @@ from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.presentation import MaterialIR
-from forge.ir.revolve import RevolveIR
 from forge.ir.primitives3d import BoxIR, CylinderIR
+from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
     AlignmentIR,
