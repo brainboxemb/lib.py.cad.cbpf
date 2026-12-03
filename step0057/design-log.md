@@ -1,3 +1,5 @@
 # Step0057 design log
 
 Proposed design in docs/design/mitcad-adapter-s56.md. Production reference v0.30.1 at 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. This exploratory slice preserves the public API/IR and all SolidCraft operations unchanged, and tests actual Mitcad 0.79.0 MCP communication, geometric properties, native fillet/face/hole identity and save/reopen edits. No public adapter claim, no native parity claim before evidence, no shared production code import. A test-only protocol client is temporary and must not become a second runtime architecture. Real adapter design review follows the probe; no frozen predecessor edits.
+
+Focused run 47054212409 passed all 300 native tests, including the independent Mitcad 0.79 Box/fillet/Hole and saved height and bore edits. Lint, typing, static, unit, integration and docs passed; format failed in the temporary probe only. Formatting corrected and accepted S56 predecessor reconciled (identical snapshot). Raw native success is not public Forge Mitcad adapter qualification.

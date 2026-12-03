@@ -153,15 +153,11 @@ def _command(session, document, command):
 
 
 def _query(session, document, query):
-    return session.tool("model_query", {"document": document, "query": query})[
-        "result"
-    ]
+    return session.tool("model_query", {"document": document, "query": query})["result"]
 
 
 def _body(session, document, height, volume, uid=None):
-    (body,) = _query(
-        session, document, {"query": "bodies", "properties": True}
-    )
+    (body,) = _query(session, document, {"query": "bodies", "properties": True})
     assert body["kind"] == "solid"
     assert body["uid"] and (uid is None or body["uid"] == uid)
     assert body["bbox"]["min"] == pytest.approx([-30, -20, 0], abs=1e-6)
