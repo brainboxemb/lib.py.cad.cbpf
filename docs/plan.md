@@ -51,8 +51,8 @@ completed qualification history.
 | S56 | Consumer Bracket and Hole parity | #234/#236/#237; [change 0079](changes/0079-consumer-bracket-hole-edges.md), draft #238; through_all, inferred native entry direction, named segment adjacency, embedded nullable diagnostics, independent Bracket and Plate qualification |
 | S57 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), Mitcad 0.79.0 native evidence, independent connectors |
 | S58 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
-| S59 | Text2D | #198; native text, engraving and raised labels; review |
-| S60 | Shell | Native wall thickness and open faces; review |
+| S59 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; review |
+| S60 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; review |
 | S61 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
 | S62 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
 | S63 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
