@@ -1,0 +1,963 @@
+{
+  "schema": 1,
+  "source_sha": "2b72f90c15c73f7fc8d83361a30c491daec4bde4",
+  "exploratory": false,
+  "require_all": true,
+  "result": "passed",
+  "runtimes": {
+    "solidcraft": {
+      "expected": {
+        "version": "solidcraft-cli 0.54.1",
+        "runtime": "runtime.json",
+        "digest": "ghcr.io/brainboxemb/cad-solidcraft@sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039"
+      },
+      "observed": {
+        "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.11",
+        "image_id": "sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039",
+        "repo_digests": [
+          "ghcr.io/brainboxemb/cad-solidcraft@sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039"
+        ],
+        "cli_version": "solidcraft-cli 0.54.1"
+      },
+      "matches": true
+    },
+    "mitcad": {
+      "expected": {
+        "version": "mitcad-cli 0.79.0",
+        "runtime": "mitcad-runtime.json",
+        "digest": "ghcr.io/brainboxemb/cad-mitcad@sha256:c649ad2770ef25608a1bc5bf8fea2cfd29fa472ea16a34617eee4a57318c4d70"
+      },
+      "observed": {
+        "image": "ghcr.io/brainboxemb/cad-mitcad@sha256:c649ad2770ef25608a1bc5bf8fea2cfd29fa472ea16a34617eee4a57318c4d70",
+        "image_id": "sha256:c649ad2770ef25608a1bc5bf8fea2cfd29fa472ea16a34617eee4a57318c4d70",
+        "repo_digests": [
+          "ghcr.io/brainboxemb/cad-mitcad@sha256:c649ad2770ef25608a1bc5bf8fea2cfd29fa472ea16a34617eee4a57318c4d70"
+        ],
+        "cli_version": "mitcad-cli 0.79.0",
+        "cli_version_output": "mitcad-cli 0.79.0"
+      },
+      "matches": true
+    }
+  },
+  "cases": [
+    {
+      "id": "plate-fillet-hole-pattern",
+      "operations": [
+        "primitives3d.box",
+        "features.fillet",
+        "primitives3d.hole",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "features.shape-rectangular-pattern"
+      ],
+      "selector": "local-cardinal",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_consumer_plate_native::test_consumer_plate_native"
+          ],
+          "checks": [
+            "bounds",
+            "volume",
+            "four bore centers",
+            "feature pattern",
+            "seven parameters",
+            "saved thickness and spacing edits",
+            "direct applied Hole source"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_consumer_plate_native::test_consumer_plate_native": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "bracket-adjacent-edge-hole",
+      "operations": [
+        "sketch.sketch",
+        "primitives2d.path",
+        "features.extrude-sketch",
+        "features.fillet",
+        "primitives3d.hole",
+        "primitives3d.hole-at",
+        "booleans.add"
+      ],
+      "selector": "named-segment-adjacency-and-absolute-entry",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_consumer_bracket_native::test_consumer_bracket_native"
+          ],
+          "checks": [
+            "XZ contour",
+            "native edge provenance",
+            "two bores",
+            "length width thickness bore edits"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_consumer_bracket_native::test_consumer_bracket_native": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "embedded-plate",
+      "operations": [
+        "primitives3d.box",
+        "features.fillet",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "features.shape-rectangular-pattern"
+      ],
+      "selector": "local-cardinal",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_embedded_plate_native::test_native_plate_through_embedded_callback"
+          ],
+          "checks": [
+            "native CLI callback",
+            "nullable diagnostics",
+            "geometry",
+            "saved edits; not actual WIT host"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_embedded_plate_native::test_native_plate_through_embedded_callback": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "same-owner-box-on",
+      "operations": [
+        "primitives3d.box",
+        "transformations.on"
+      ],
+      "selector": "local-cardinal",
+      "scope": "same-owner",
+      "result": "two-solids",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_native_placement_probe::test_public_native_attachment_preserves_symbolic_dependencies"
+          ],
+          "checks": [
+            "native named frames",
+            "saved parent child dimensions and offset"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_native_placement_probe::test_public_native_attachment_preserves_symbolic_dependencies": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "actual-face-after-cut",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.cylinder",
+        "booleans.cut",
+        "body.face"
+      ],
+      "selector": "component-cardinal",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "native_reference",
+          "tests": [
+            "tests.backend.test_faces_native::test_native_faces[cut]"
+          ],
+          "checks": [
+            "actual TOP coordinate",
+            "exact body"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_faces_native::test_native_faces[cut]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "actual-face-after-rotate",
+      "operations": [
+        "primitives3d.box",
+        "transformations.rotate",
+        "body.face"
+      ],
+      "selector": "component-cardinal",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "native_reference",
+          "tests": [
+            "tests.backend.test_faces_native::test_native_faces[rotated]"
+          ],
+          "checks": [
+            "actual TOP coordinate",
+            "exact body"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_faces_native::test_native_faces[rotated]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "missing-sphere-plane",
+      "operations": [
+        "primitives3d.sphere",
+        "body.face"
+      ],
+      "selector": "component-cardinal",
+      "scope": "same-owner",
+      "result": "rejected",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "expected_rejection",
+          "tests": [
+            "tests.backend.test_faces_native::test_native_faces[sphere]"
+          ],
+          "checks": [
+            "FACE_NOT_FOUND"
+          ],
+          "status": "verified_rejection",
+          "observed_tests": {
+            "tests.backend.test_faces_native::test_native_faces[sphere]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "ambiguous-stepped-plane",
+      "operations": [
+        "primitives3d.box",
+        "transformations.move",
+        "booleans.add",
+        "body.face"
+      ],
+      "selector": "component-cardinal",
+      "scope": "same-owner",
+      "result": "rejected",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "expected_rejection",
+          "tests": [
+            "tests.backend.test_faces_native::test_native_faces[step]"
+          ],
+          "checks": [
+            "AMBIGUOUS_FACE"
+          ],
+          "status": "verified_rejection",
+          "observed_tests": {
+            "tests.backend.test_faces_native::test_native_faces[step]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "absolute-hole-symbolic",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.hole-at",
+        "booleans.add"
+      ],
+      "selector": "absolute-entry",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_hole_inferred_direction_native::test_symbolic_absolute_entry_keeps_native_expression_after_reopen"
+          ],
+          "checks": [
+            "native through-all",
+            "symbolic entry",
+            "saved height and entry edits",
+            "actual bore center"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_hole_inferred_direction_native::test_symbolic_absolute_entry_keeps_native_expression_after_reopen": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "absolute-hole-edge-reject",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.hole-at",
+        "booleans.add"
+      ],
+      "selector": "absolute-entry",
+      "scope": "same-owner",
+      "result": "rejected",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "expected_rejection",
+          "tests": [
+            "tests.backend.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]"
+          ],
+          "checks": [
+            "backend execution refusal at edge; not later native edits"
+          ],
+          "status": "verified_rejection",
+          "observed_tests": {
+            "tests.backend.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "absolute-hole-corner-reject",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.hole-at",
+        "booleans.add"
+      ],
+      "selector": "absolute-entry",
+      "scope": "same-owner",
+      "result": "rejected",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "expected_rejection",
+          "tests": [
+            "tests.backend.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]"
+          ],
+          "checks": [
+            "backend execution refusal at corner"
+          ],
+          "status": "verified_rejection",
+          "observed_tests": {
+            "tests.backend.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "split-cut",
+      "operations": [
+        "primitives3d.box",
+        "booleans.cut"
+      ],
+      "selector": "none",
+      "scope": "same-owner",
+      "result": "two-solids",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_reopen",
+          "tests": [
+            "tests.backend.test_independent_bodies::test_native_boolean_cardinality[split_cut]"
+          ],
+          "checks": [
+            "two closed solids",
+            "bounds and volume",
+            "saved reopen"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_independent_bodies::test_native_boolean_cardinality[split_cut]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "empty-intersection",
+      "operations": [
+        "primitives3d.box",
+        "transformations.move",
+        "booleans.intersect"
+      ],
+      "selector": "none",
+      "scope": "same-owner",
+      "result": "rejected",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "expected_rejection",
+          "tests": [
+            "tests.backend.test_independent_bodies::test_native_boolean_cardinality[empty_intersection]"
+          ],
+          "checks": [
+            "native empty intersection diagnostic"
+          ],
+          "status": "verified_rejection",
+          "observed_tests": {
+            "tests.backend.test_independent_bodies::test_native_boolean_cardinality[empty_intersection]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "linked-copy",
+      "operations": [
+        "primitives3d.box",
+        "body.copy"
+      ],
+      "selector": "source-identity",
+      "scope": "same-owner",
+      "result": "two-solids",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "native_geometry",
+          "tests": [
+            "tests.backend.test_body_copy_native::test_native_copy_retains_one_source_history_and_independent_geometry"
+          ],
+          "checks": [
+            "native source retained",
+            "independent body"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_body_copy_native::test_native_copy_retains_one_source_history_and_independent_geometry": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "named-edge-after-cut",
+      "operations": [
+        "sketch.sketch",
+        "primitives2d.polygon",
+        "features.extrude-sketch",
+        "booleans.cut",
+        "features.fillet"
+      ],
+      "selector": "named-vertex",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "native_geometry",
+          "tests": [
+            "tests.backend.test_named_contour_native::test_named_material_history[cut]"
+          ],
+          "checks": [
+            "exact surviving native extrusion edge"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_named_contour_native::test_named_material_history[cut]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "named-edge-removed",
+      "operations": [
+        "sketch.sketch",
+        "primitives2d.polygon",
+        "features.extrude-sketch",
+        "booleans.cut",
+        "features.fillet"
+      ],
+      "selector": "named-vertex",
+      "scope": "same-owner",
+      "result": "rejected",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "expected_rejection",
+          "tests": [
+            "tests.backend.test_named_contour_native::test_removed_vertex_fails_closed"
+          ],
+          "checks": [
+            "removed vertex fails closed"
+          ],
+          "status": "verified_rejection",
+          "observed_tests": {
+            "tests.backend.test_named_contour_native::test_removed_vertex_fails_closed": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "named-edge-edit",
+      "operations": [
+        "sketch.sketch",
+        "primitives2d.polygon",
+        "features.extrude-sketch",
+        "features.fillet"
+      ],
+      "selector": "named-vertex",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_named_contour_native::test_public_named_edge_reopens_and_follows_width"
+          ],
+          "checks": [
+            "exact native edge",
+            "saved width edit"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_named_contour_native::test_public_named_edge_reopens_and_follows_width": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "feature-pattern-edit",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "features.feature",
+        "features.shape-rectangular-pattern"
+      ],
+      "selector": "feature-identity",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_shape_patterns_native::test_shape_pattern[feature]"
+          ],
+          "checks": [
+            "native pattern count",
+            "actual hole centers",
+            "saved count edit"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_shape_patterns_native::test_shape_pattern[feature]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "rail-mixed-patterns",
+      "operations": [
+        "primitives3d.box",
+        "sketch.sketch",
+        "primitives2d.circle",
+        "primitives2d.slot-center-to-center",
+        "primitives2d.slot-center-point",
+        "sketch.rectangular-pattern",
+        "features.extrude-sketch",
+        "booleans.cut"
+      ],
+      "selector": "profile-selection",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_mounting_rail_native::test_mounting_rail_length_drives_all_openings"
+          ],
+          "checks": [
+            "length-driven opening counts",
+            "positions",
+            "volume",
+            "saved edits"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_mounting_rail_native::test_mounting_rail_length_drives_all_openings": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "attached-extrusion-upstream",
+      "operations": [
+        "sketch.sketch",
+        "primitives2d.rectangle",
+        "features.extrude-sketch",
+        "body.face",
+        "primitives2d.circle",
+        "booleans.cut"
+      ],
+      "selector": "actual-face",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_face_extrusion_native::test_native_supported_sketch[upstream_edit-23497.345175425635]"
+          ],
+          "checks": [
+            "native upstream extrusion edit",
+            "attached sketch plane movement",
+            "volume"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_face_extrusion_native::test_native_supported_sketch[upstream_edit-23497.345175425635]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "same-authored-two-kernel-plate",
+      "operations": [
+        "primitives3d.box",
+        "features.fillet",
+        "primitives3d.hole",
+        "primitives3d.hole-on",
+        "booleans.add"
+      ],
+      "selector": "local-cardinal",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_mitcad_adapter_native::test_same_authored_model_two_native_backends"
+          ],
+          "checks": [
+            "same compiled IR",
+            "native identities",
+            "bounds",
+            "volume",
+            "saved height and bore edits"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_mitcad_adapter_native::test_same_authored_model_two_native_backends": "passed"
+          }
+        },
+        "mitcad": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_mitcad_adapter_native::test_same_authored_model_two_native_backends"
+          ],
+          "checks": [
+            "same compiled IR",
+            "native identities",
+            "bounds",
+            "volume",
+            "saved height and bore edits"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_mitcad_adapter_native::test_same_authored_model_two_native_backends": "passed"
+          }
+        }
+      }
+    },
+    {
+      "id": "vent-direct-cut-pattern",
+      "operations": [
+        "primitives3d.box",
+        "features.fillet",
+        "body.face",
+        "sketch.sketch",
+        "primitives2d.rectangle",
+        "transformations.move2d",
+        "features.extrude-sketch",
+        "booleans.cut",
+        "features.shape-rectangular-pattern"
+      ],
+      "selector": "actual-face-and-direct-cut",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_direct_vent_pattern_native::test_direct_vent_pattern_native"
+          ],
+          "checks": [
+            "actual native corner frame",
+            "18 vents and exact face coordinates",
+            "bounds and volume",
+            "native feature source",
+            "saved count pitch thickness dimensions and offsets"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_direct_vent_pattern_native::test_direct_vent_pattern_native": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "direct-hole-linear",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.hole",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "features.shape-linear-pattern"
+      ],
+      "selector": "direct-applied-hole",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "native_geometry",
+          "tests": [
+            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[linear]"
+          ],
+          "checks": [
+            "closed solid and exact volume",
+            "actual bore centers",
+            "one native hole and feature pattern without body source"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[linear]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "direct-hole-circular",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.hole",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "features.shape-circular-pattern"
+      ],
+      "selector": "direct-applied-hole",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "native_geometry",
+          "tests": [
+            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[circular]"
+          ],
+          "checks": [
+            "closed solid and exact volume",
+            "actual bore centers",
+            "one native hole and feature pattern without body source"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[circular]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "direct-hole-path",
+      "operations": [
+        "primitives3d.box",
+        "primitives3d.hole",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "sketch.sketch",
+        "primitives2d.polygon",
+        "features.shape-path-pattern"
+      ],
+      "selector": "direct-applied-hole",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "literal",
+      "evidence": {
+        "solidcraft": {
+          "kind": "native_geometry",
+          "tests": [
+            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[path]"
+          ],
+          "checks": [
+            "closed solid and exact volume",
+            "actual bore centers",
+            "one native hole and feature pattern without body source"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[path]": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Not qualified through the public Mitcad adapter."
+        }
+      }
+    },
+    {
+      "id": "composite-top-associative-join",
+      "operations": [
+        "primitives3d.cylinder",
+        "primitives3d.hole",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "features.shape-circular-pattern",
+        "transformations.on",
+        "booleans.union"
+      ],
+      "selector": "actual-local-highest-top",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_composite_reference_native::test_consumer_bolted_flange",
+            "tests.backend.test_composite_reference_native::test_composite_top_generic_stepped_box",
+            "tests.backend.test_composite_reference_native::test_composite_top_symbolic_offset_after_join"
+          ],
+          "checks": [
+            "exact native support identity, align and join",
+            "independent catalog volume, bounds, cylindrical walls and through rays",
+            "eight saved parameter edits",
+            "generic stepped Box",
+            "native symbolic XY offset after saved recompute"
+          ],
+          "status": "verified",
+          "observed_tests": {
+            "tests.backend.test_composite_reference_native::test_consumer_bolted_flange": "passed",
+            "tests.backend.test_composite_reference_native::test_composite_top_generic_stepped_box": "passed",
+            "tests.backend.test_composite_reference_native::test_composite_top_symbolic_offset_after_join": "passed"
+          }
+        },
+        "mitcad": {
+          "status": "unverified",
+          "reason": "Composite native placement not qualified by the bounded Mitcad adapter."
+        }
+      }
+    }
+  ],
+  "gaps": [
+    "General composite datums and attachment beyond the qualified Cartesian TOP same-owner case",
+    "Downstream multi-body operations",
+    "Actual WIT/remote host",
+    "Full production sample-plate chain",
+    "Broader Mitcad public model parity"
+  ]
+}
