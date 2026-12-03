@@ -1,5 +1,7 @@
 schema: 1
 branch: ci/fast-sequential-qualification
 steps: [step0080]
-layers: [docs]
+layers: [static, unit, integration, docs, backend]
 run_strategy: fail-fast
+model_collections: [loft]
+risk_reason: Live draft-only feedback proof on accepted S80; complete primary qualification is still mandatory.
