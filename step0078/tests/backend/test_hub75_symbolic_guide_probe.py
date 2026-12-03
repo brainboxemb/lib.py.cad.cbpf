@@ -102,7 +102,9 @@ def _guide(size, wall):
     x = _length("mid_x_mm", rib_x + fit + wall)
     z = _length("mid_z_mm", rib_z + fit + wall)
     outer = _length("mid_outer_r_mm", cadmath.min(ro, cadmath.min(x, z) - 0.01))
-    inner = _length("mid_inner_r_mm", cadmath.min(ri, size / 2 - cadmath.max(x, z) - 0.01))
+    inner = _length(
+        "mid_inner_r_mm", cadmath.min(ri, size / 2 - cadmath.max(x, z) - 0.01)
+    )
     ix = _length("mid_ix_mm", rib_x + fit)
     iz = _length("mid_iz_mm", rib_z + fit)
     jx = _length("mid_jx_mm", rib_x + bay_r)
