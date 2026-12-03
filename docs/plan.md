@@ -70,11 +70,12 @@ completed qualification history.
 | S75 | Exact operation/profile face provenance for Edges.between | #317; [change 0100](changes/0100-consumer-edge-provenance-and-priority.md); accepted dev c7ceb2d441d209a06920b261684da44b1fa1b10b, permanent Primary and Extended green; native CornerBracket without repair wedges |
 | S76 | Sketch Transformations | #303 / #331; accepted dev 502054788631531357e030e2984013f6ca323f89; exact-head 47170648009, permanent Primary 47171587206 and Extended 47172359365 passed. Independent contour copy/mirror and exact closed HUB75 guide qualified. General rotate/at and open paths deferred |
 | S77 | Tube family | #198; [change 0096](changes/0096-tube-family-parity.md); #334 accepted dev b54cb6c0c267fe2c4a6695e985156bc78d1f9f34, full 47173069072 passed 1559 tests; permanent Primary 47180671131 and Extended 47181520747 passed |
-| S78 (delivery-first candidate) | Reusable native hole compositions | #333; [change 0102](changes/0102-reusable-hole-compositions.md), PR #341; maintainer approved public composition-first contract; actual catalog PR #379, unchanged three-variant/35-edit gate |
-| S79 | Revolve | [Technical proposal](design/revolve-loft-s78-s79.md); native profile/axis; named join/cut pattern dependency |
-| S80 | Loft | [Technical proposal](design/revolve-loft-s78-s79.md); native sections, exact tapered seam guide |
-| S81 (proposed) | HUB75 Center Coupler | #180; qualify after Revolve/Loft and #333; permanent independent geometry comparison and measured simplification |
-| S82 (proposed) | Sweep | Native profile/path and orientation; only after HUB75 qualification; review required open-path support |
+| S78 | Reusable native hole compositions | #333 closed; #341 accepted dev e402dc8c7adfc4d0448b8d6194b174804d0603b2; permanent Primary and Extended passed; independent catalog #379 accepted |
+| S79 | Revolve | #342 accepted dev 87160aa2df1303f2c8d9f19bafc922283cebb38a; full 47209822821 and permanent 47213496861 passed and published |
+| S80 | Loft | #343 accepted dev 5199ca3d4beb5eea1f1e6a829c79bd1ea6dc1d92; full 47213792126 and permanent 47214830642 passed and published |
+| CI repair (before S81) | Fast sequential qualification | #345, change 0103; independent docs preflight, real targeted feedback, active contract scope, complete native gate preserved |
+| S81 (candidate, paused) | Offset-sketch native material application | #344; library capability only; HUB75 model parity and migration owned by catalog, not Forge release prerequisite |
+| S82 (proposed) | Sweep | Native profile/path and orientation; after accepted preceding Forge step; review required open-path support |
 | S83 (proposed) | Component parameters | Publication and scoped child-local naming |
 | Deferred (no reserved step) | Native Pipe | No identified current consumer requirement; not a prerequisite for Revolve/Loft or HUB75; revisit on concrete demand |
 | Deferred (no reserved step) | General open Path2D and additional arc vocabulary | #198; [retained proposal](design/open-path-arcs-s73.md); open chains, sweep/tangent arcs only on concrete Pipe/Sweep or other consumer need; bounded closed center/end arc support may be required by S76 |
@@ -322,3 +323,5 @@ S1–S77 are merged on dev. S73 #315 merged at e15eb85d9d75619b30b5e2deeab78731a
 ### SolidCraft-focused qualification
 
 Maintainer direction 2026-12-03: [Change 0101](changes/0101-solidcraft-primary-qualification.md) supersedes the requirement for routine dual-backend and duplicated full consumer-model qualification. Primary qualification is SolidCraft library-level coverage; independent source-pinned extended qualification follows successful publication, with catalog owning complete model parity. Keep urgent S75 and subsequent feature order unchanged. Primary/Extended implementation and two native workers accepted (#330). Permanent S75 Primary 47168269962 and Extended 47168917190, S76 Primary 47171587206 and Extended 47172359365 passed. Historical API test worker experiment #335 passed full S76 and S77 trials, but end-to-end speedup is unproven; hold unmerged pending controlled benchmark; extended status publication and stable release guard remain open (#201).
+
+Maintainer clarification 2026-12-03: S79/S80 accepted and published independently. Complete CI repair #345 before resuming the single active modeling step. No stacked unaccepted implementation; catalog, extended models and Pages execute independently, not as prerequisites to the next Forge release. Center/Edge/Corner consumer models are not separate Forge milestones. Exact source-only API checks and complete native library qualification remain mandatory.
