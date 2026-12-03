@@ -1,0 +1,26 @@
+id: features.feature
+name: feature
+form: function
+summary: Explicitly name one authored cut in the body history.
+description: |
+  A Feature is an optional semantic history label, not a body or a requirement for patterns.
+  Prefer direct applied Hole/cutter references for patterns. This context retains
+  explicit naming for future configuration, suppression and component exports;
+  those capabilities are not implemented. Exactly one cut is permitted.
+usage:
+  - description: Give one applied cut a stable authored history label.
+    code: |
+      from forge import Box, Cylinder, feature
+
+      body = Box(40, 30, 10)
+      cutter = Cylinder(d=8, h=20)
+      with feature("installed"):
+          body = body - cutter
+parameters:
+  - {name: name, type: str, description: Owner-local feature label.}
+returns: Feature
+return_description: Named history context.
+examples:
+  - name: Legacy named cut pattern
+    file: examples/shape_pattern_feature/model.py
+    expected_file: examples/shape_pattern_feature/expected-ir.yml
