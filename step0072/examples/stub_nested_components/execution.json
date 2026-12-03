@@ -1,0 +1,1026 @@
+{
+  "execution_id": "9dc28324-8021-4ee0-86cf-931a617e5cfd",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "FrameBox",
+    "BracketBox"
+  ],
+  "simulated": true,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [
+    {
+      "component": 29,
+      "occurrence": 43,
+      "name": "Bracket",
+      "bodies": [
+        "BracketBox"
+      ],
+      "grounded": false,
+      "parent": 17,
+      "occurrence_name": "Left"
+    },
+    {
+      "component": 17,
+      "occurrence": 31,
+      "name": "Frame",
+      "bodies": [
+        "FrameBox"
+      ],
+      "grounded": true,
+      "parent": 0,
+      "occurrence_name": "First"
+    }
+  ],
+  "created_occurrences": [
+    {
+      "component": 29,
+      "occurrence": 57,
+      "source": 43,
+      "parent": 17,
+      "name": "Right"
+    },
+    {
+      "component": 17,
+      "occurrence": 61,
+      "source": 31,
+      "parent": 0,
+      "name": "Second"
+    }
+  ],
+  "placements": [
+    {
+      "occurrence": 43,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -25.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "occurrence": 57,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          25.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "occurrence": 31,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          100.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "occurrence": 31,
+      "transform": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          100.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "occurrence": 61,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -100.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "status": "passed",
+  "connector": "stub",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "component.create",
+            "params": {
+              "name": "Frame",
+              "parent": 0,
+              "activate": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"component\":17,\"occurrence\":31,\"parent\":0,\"name\":\"Frame\",\"grounded\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.box",
+            "params": {
+              "length": 80.0,
+              "width": 40.0,
+              "height": 4.0,
+              "operation": "new",
+              "corner": [
+                -40.0,
+                -20.0,
+                -2.0
+              ],
+              "body_name": "Box"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"FrameBox\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"FrameBox\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "component.create",
+            "params": {
+              "name": "Bracket",
+              "parent": 17,
+              "activate": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"component\":29,\"occurrence\":43,\"parent\":17,\"name\":\"Bracket\",\"grounded\":false}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.box",
+            "params": {
+              "length": 20.0,
+              "width": 10.0,
+              "height": 6.0,
+              "operation": "new",
+              "corner": [
+                -10.0,
+                -5.0,
+                -3.0
+              ],
+              "body_name": "Box"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"BracketBox\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"BracketBox\"]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "component.activate",
+            "params": {
+              "component": 17
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"active\":17}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "occurrence.move",
+            "params": {
+              "occurrence": 43,
+              "to_matrix": [
+                [
+                  1,
+                  0,
+                  0,
+                  -25.0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0.0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  5.0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "capture": true,
+              "move_grounded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"occurrence\":43,\"pending\":false,\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[-25,0,5,1]]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "occurrence.copy",
+            "params": {
+              "occurrence": 43
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"component\":29,\"occurrence\":57}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "occurrence.move",
+            "params": {
+              "occurrence": 57,
+              "to_matrix": [
+                [
+                  1,
+                  0,
+                  0,
+                  25.0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0.0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  5.0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "capture": true,
+              "move_grounded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"occurrence\":57,\"pending\":false,\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[25,0,5,1]]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "component.activate",
+            "params": {
+              "component": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"active\":0}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "occurrence.move",
+            "params": {
+              "occurrence": 31,
+              "to_matrix": [
+                [
+                  1,
+                  0,
+                  0,
+                  100.0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0.0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0.0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "capture": true,
+              "move_grounded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"occurrence\":31,\"pending\":false,\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[100,0,0,1]]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "occurrence.move",
+            "params": {
+              "occurrence": 31,
+              "to_matrix": [
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  100.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "capture": true,
+              "move_grounded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"occurrence\":31,\"pending\":false,\"transform\":[[0,1,0,0],[-1,0,0,0],[0,0,1,0],[100,0,0,1]]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "occurrence.copy",
+            "params": {
+              "occurrence": 31
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"component\":17,\"occurrence\":61}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 14,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "occurrence.move",
+            "params": {
+              "occurrence": 61,
+              "to_matrix": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  -100.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "capture": true,
+              "move_grounded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 14,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"occurrence\":61,\"pending\":false,\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[-100,0,0,1]]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Frame",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 80.0,
+        "width": 40.0,
+        "height": 4.0,
+        "operation": "new",
+        "corner": [
+          -40.0,
+          -20.0,
+          -2.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Bracket",
+        "parent": 17,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 10.0,
+        "height": 6.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -5.0,
+          -3.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 17
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 43,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            -25.0
+          ],
+          [
+            0,
+            1,
+            0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            1,
+            5.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "capture": true,
+        "move_grounded": true
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 43
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 57,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            25.0
+          ],
+          [
+            0,
+            1,
+            0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            1,
+            5.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "capture": true,
+        "move_grounded": true
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 31,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            100.0
+          ],
+          [
+            0,
+            1,
+            0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            1,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "capture": true,
+        "move_grounded": true
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 31,
+        "to_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            100.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "capture": true,
+        "move_grounded": true
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 31
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 61,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -100.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "capture": true,
+        "move_grounded": true
+      }
+    }
+  ]
+}
