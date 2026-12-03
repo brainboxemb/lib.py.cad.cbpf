@@ -68,6 +68,7 @@ def test_explicit_and_missing_focus(tmp_path: Path) -> None:
         select(tmp_path, "issue/17", True)
     full_step = select(tmp_path, "issue/17", False, selected_steps=["step0003"])
     assert full_step.mode == "focused"
+    assert full_step.strategy == "fail-fast"
     assert full_step.steps == {
         "step0003": ["static", "unit", "integration", "docs", "backend"]
     }
@@ -84,6 +85,8 @@ def test_explicit_and_missing_focus(tmp_path: Path) -> None:
     )
     assert direct.steps == {"step0003": ["unit", "integration"]}
     assert direct.mode == "focused"
+    assert direct.strategy == "fail-fast"
+    assert direct.strategy_source == "focused default"
     manual = select(
         tmp_path, "dev", False, selected_steps=["step0003"], selected_layers=["unit"]
     )
@@ -115,6 +118,7 @@ def test_active_step_is_complete_qualification(tmp_path: Path) -> None:
     active = select(tmp_path, "issue/69", False, active_step=True)
     assert active.steps == {"step0012": ["static", "unit", "docs"]}
     assert active.mode == "qualification"
+    assert active.strategy == "continue-on-error"
     assert active.scope == "active-step"
     config.write_text(content + "active_step: step0001\n", encoding="utf-8")
     assert select(tmp_path, "dev", False, active_step=True).steps == {
