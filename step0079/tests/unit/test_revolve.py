@@ -3,6 +3,7 @@
 import pytest
 
 from forge import Axis, AxisLine, Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from forge.backend.solidcraft.commands.revolve import RevolveCommand
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.frontend.authoring import collect_roots
 from forge.ir.model import ModelIR
@@ -63,5 +64,6 @@ def test_direct_revolve_pattern_plans_one_applied_feature(join):
     assert plan[1].revolution is not None
     assert plan[1].pattern_source
     assert plan[1].target == 0
-    assert plan[1].revolution.command.operation == ("join" if join else "cut")
+    assert isinstance(plan[1].command, RevolveCommand)
+    assert plan[1].command.operation == ("join" if join else "cut")
     assert plan[2].target == 1
