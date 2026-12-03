@@ -44,18 +44,23 @@ completed qualification history.
 
 | Step | Scope | Acceptance / dependency |
 | --- | --- | --- |
-| S51 | Flat parametric M8 mounting rail | #175; [change 0074](changes/0074-mounting-rail.md); exact native patterns/slots; length edits 150/250/350/1000 mm |
-| S52 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S53 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S54 | Text2D | #198; native text, engraving and raised labels; review |
-| S55 | Shell | Native wall thickness and open faces |
-| S56 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S57 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S58 | Loft | Native sections, exact tapered seam guide |
-| S59 | Sweep | Native profile/path and orientation |
-| S60 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S61 | Remaining associative references | #210; relative attachment, frame and topology gaps not resolved by S45; reprioritize on consumer evidence |
-| S62 | Component parameters | Publication and scoped child-local naming |
+| S52 | Consumer Hole and face-reference parity | #228/#229; [change 0075](changes/0075-hole-reference-parity.md), PR #231; exact Plate, native +, d/r, deferred resolution |
+| S53 | Object-oriented frontend and IR ownership | #210; [change 0077](changes/0077-oo-ir-ownership.md); domain-aligned packages, primitive polymorphism, focused operation/profile ownership |
+| S54 | Common backend execution model and SolidCraft adapter boundary | #210/#44/#122; [change 0076](changes/0076-shared-backend-model.md); shared execution, identity/history and planar selector contracts |
+| S55 | Associative reference and placement resolution | #210; [technical design](design/associative-placement-s55.md), [native probe change 0078](changes/0078-native-placement-probe.md), accepted #235 on dev 8bd1691b8c994d742f0101cf21c621a14b27ef36; full exact-head run 46988807526 passed (1272 tests, 289 native); bounded same-owner Box TOP/BOTTOM attachment with symbolic offsets and edit/reopen; broader #210 remains open |
+| S56 | Consumer Bracket and Hole parity | #234/#236/#237; [change 0079](changes/0079-consumer-bracket-hole-edges.md), accepted #238 on dev a19f64cadac20eaa687d1d0094aa9c4fb2308638; full run 47053498554 passed 1301 tests (299 native); through_all, inferred native entry direction, named segment adjacency and embedded nullable diagnostics; external WIT/remote acceptance pending |
+| S57 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), draft #239; native Mitcad 0.79.0 Box/fillet/Hole and edit/reopen probe; independent connectors; public adapter still needs review |
+| S58 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
+| S59 | Text2D | #198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; review |
+| S60 | Shell | [proposed design](design/shell-s60.md); native wall thickness and open faces; review |
+| S61 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S62 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S63 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S64 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S65 | Loft | Native sections, exact tapered seam guide |
+| S66 | Sweep | Native profile/path and orientation |
+| S67 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S68 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -84,9 +89,26 @@ Permanent dev publication run 46869500248 started after merge.
 
 ### Priority consumer parity correction (#205)
 
-Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S50 are accepted on dev. S50 #222 merged at b7524f72399ae7d02f68bcdf35bc7f2909fa038d following full qualification 46965380798 (1237 tests). S51 #225 initial 286 native tests passed, including the complete rail edit sequence; final qualification remains pending. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f (permanent dev run 46957916409 passed); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 passed). S49 supersedes automatic named-derived declarations only from S49 onward.
+Maintainer approved on 2026-12-02: finish S43/S44, then prioritize S45 before Cone/Torus. The catalog reproduces a production parity gap in valid `Box(length_mm, width_mm, height_mm, anchor=BOTTOM)` input. No public API change is required. Preserve symbolic placement through native lowering; classify backend translation failures as such. Audit numeric bounds/frame and transform helpers for similar gaps; port existing production verification expectations. See [change 0068](changes/0068-parametric-placement-parity.md). S41–S50 are accepted on dev. S50 #222 merged at b7524f72399ae7d02f68bcdf35bc7f2909fa038d following full qualification 46965380798 (1237 tests). S51 #225 accepted on dev at 8a28a27ef66aa5eed75b965b3874bed43db71c8a after exact-head full run 46967052514 passed (1238 tests: 53 static, 847 unit, 51 integration, 286 native, 1 docs; lint/format/types passed). Permanent dev run 46975010997 pending. S52 #231 accepted on dev at 969fad0ca5f11cc829a127287d462d1941abb0d4 after full exact-head run 46978289179 (1252 tests: 53 static, 860 unit, 51 integration, 287 native, 1 docs; lint/format/types passed). Native independent Plate save/reopen and thickness/spacing edits passed. #228/#229 closed in Forge DEV; independent consumer can pin step0052 at this revision and qualify separately. S53 #232 accepted on dev at bd6e180045954b04657b0d578aedbc591035961a after exact-head full run 46981455585 passed (1261 tests: 53 static, 869 unit, 51 integration, 287 native, 1 docs; lint/format/types passed). S54 #233 accepted on dev at c68b93183c1587849f79d848193485c9bb9f4e0f after full exact-head run 46983626499 (1268 tests: 53 static, 876 unit, 51 integration, 287 native, 1 docs; lint/format/types passed). First shared execution/observed planar policy extraction; no new native placement capability. Remaining body operation/reference separation and actual associative placement are not resolved by these slices. Consumer may pin step0048 at 1e304a6fca26073698487a32d53e0b0902dacf3f (permanent dev run 46957916409 passed); independently qualify the consumer. S47 at 69eaa86a1e82764871248218199dc3b6e5f72883 is permanently qualified. #210 tracks remaining reference gaps. See changes 0070–0071 and log.md. S49 #218 accepted on dev at 0fc733202d383400181aee9d96ec6c083ec29b40 (final candidate 46961323913; permanent dev run 46962282081 passed). S49 supersedes automatic named-derived declarations only from S49 onward.
+
+### Architecture and composition repair (#210, #228, #229)
+
+Maintainer requested implementation after the 2026-12-02 audit. See
+[audit](audits/composition-architecture-s51.md) and
+[production parity](audits/production-forge-parity-s51.md), including production
+v0.30.1 fix #1029/#1032. Correct misallocated geometry responsibilities before
+unrelated feature expansion. S52 is the approved first slice; do not infer
+general composite placement support from Plate alone. Preserve native through-all,
+actual face resolution and symbolic references. Port production sample plate,
+Hole family and relevant independent consumer regressions as contracts become
+available. The maintainer approved the shared-backend/adapter/connector direction;
+see [design](design/shared-backend-adapters-connectors.md). S53 first corrects OO frontend and IR ownership at the maintainer's request. S54 is the first
+bounded shared-backend extraction. S55 has qualified bounded public attachment; S57–S58 remain scope reservations; S56 consumer repair approved 2026-12-02; no broad adapter rewrite
+or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.
 
 ### Basic modeling priority and risk-based build scope
+
+Maintainer priority update 2026-12-03: Text2D and Shell precede open paths/additional arcs and sketch modifiers. Keep S57 second-adapter feasibility and S58 composition qualification ahead of new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
 
 Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
@@ -182,7 +204,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S60 for the full
+pattern/mirror contracts are identified early; reserve S67 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
@@ -271,4 +293,4 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S50 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S56 are accepted on dev. S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
