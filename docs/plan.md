@@ -51,10 +51,10 @@ completed qualification history.
 | S56 | Consumer Bracket and Hole parity | #234/#236/#237; [change 0079](changes/0079-consumer-bracket-hole-edges.md), draft #238; through_all, inferred native entry direction, named segment adjacency, embedded nullable diagnostics, independent Bracket and Plate qualification |
 | S57 | Second CAD adapter feasibility | REQ-015; [technical investigation](design/mitcad-adapter-s56.md), Mitcad 0.79.0 native evidence, independent connectors |
 | S58 | Composition qualification | [evidence design](design/composition-qualification-s57.md), audit matrix, independent consumer and production regressions; risk-based mandatory gate |
-| S59 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S60 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S61 | Text2D | #198; native text, engraving and raised labels; review |
-| S62 | Shell | Native wall thickness and open faces |
+| S59 | Text2D | #198; native text, engraving and raised labels; review |
+| S60 | Shell | Native wall thickness and open faces; review |
+| S61 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S62 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
 | S63 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
 | S64 | Revolve | Native profile/axis; named join/cut pattern dependency |
 | S65 | Loft | Native sections, exact tapered seam guide |
@@ -107,6 +107,8 @@ bounded shared-backend extraction. S55 has qualified bounded public attachment; 
 or new modeling API without concrete design/qualification. Production and consumer repositories are read-only from this task.
 
 ### Basic modeling priority and risk-based build scope
+
+Maintainer priority update 2026-12-03: Text2D and Shell precede open paths/additional arcs and sketch modifiers. Keep S57 second-adapter feasibility and S58 composition qualification ahead of new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
 
 Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
