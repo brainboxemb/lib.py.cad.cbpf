@@ -32,11 +32,12 @@ not necessary to ask again for routine implementation choices.
   was created, a PR was opened, or CI is running. Correct ordinary bugs,
   formatting, typing, tests and documentation independently. Internal refactoring
   is permitted within the approved design and scope.
-- Maintain a rolling pipeline: qualify the current step, implement the next
-  approved step where dependencies permit, and prepare designs and technical
-  investigations for the next two or three steps. Rebase dependent candidates
-  on the accepted predecessor before final qualification. Do not merge out of
-  order or modify frozen snapshots.
+- Complete one active modeling step at a time: implement, qualify, merge to dev,
+  and publish its accepted evidence before starting the next dependent step.
+  Design preparation may continue, but do not stack unaccepted implementations.
+  Consumer catalog, Extended and Pages work remain independent; do not wait
+  on their PRs or jobs before continuing Forge development. Preserve frozen
+  snapshots. Do not hold an accepted Forge step for a consumer migration.
 - Run the cheapest reliable checks first (format, lint, types, unit and scripted
   integration); use focused active-step qualification during development.
   Batch native tests, retain command/identity and geometric evidence, and run

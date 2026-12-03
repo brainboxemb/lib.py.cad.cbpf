@@ -1,0 +1,48 @@
+# Change 0103 — Fast, reliable sequential qualification
+
+Maintainer approved on 2026-12-03: deliver S79 and S80 independently first;
+then repair CI before continuing with S81. One active modeling step at a time.
+Consumer catalog validation, extended models and Pages must not become
+prerequisites of the next Forge implementation.
+
+## Baseline and cause
+
+S79 full PR 47209822821: runner about 213 s, native 145.7 s (two workers).
+S79 permanent 47213496861: runner 201.19 s. S80 draft 47209944070:
+runner about 441 s, 392 native tests serial, 280.7 s native.
+S78 historical API contract test alone took 80.252 s. Every ordinary
+architecture check repeats every frozen snapshot's API contract.
+Source-only documentation errors are discovered after native tests.
+Draft collection selection escalates to complete serial regression when
+multiple snapshots are stacked or shared IR/backend code changes.
+A stale branch-local focused override can also block a complete ready PR.
+
+## Bounded changes (shared tooling, no snapshot changes)
+
+- Run source-only documentation generation first, before native preparation.
+  A docs-only focused request must be usable without CAD/runtime evidence.
+  It is exploratory, not full evidence qualification. Support a separate
+  source-only snapshot contract test for future steps. Keep final docs
+  regeneration and every existing evidence assertion in complete gates.
+- Validate the selected snapshot's API contract in ordinary single-step
+  qualification. Shared tooling changes or unknown Git provenance require
+  historical contract checks; all-step regression retains all snapshots.
+- Explicit draft targeted feedback: existing requested collections plus core,
+  primary smoke and known dependent collections, with broad/unproven risk
+  reported as requiring full primary qualification. Preserve conservative
+  manual focused behavior. Never publish or accept draft evidence.
+  Ready PR and permanent gates ignore exploratory overrides and use the exact
+  declared complete primary inventory with existing parallel workers.
+- Report actual selected scope, escalation, docs scope and measured timings.
+  Retain all native tests, geometry tolerances, complete acceptance evidence,
+  source identity and independent extended/publication checks.
+- No production/consumer changes; do not merge S81 or start S82 here.
+
+## Acceptance
+
+Test source-only failure before runtime, docs-only success without native
+evidence, final docs evidence validation, conservative versus targeted
+selection, stale draft override isolation, contract scope and complete native
+inventory. Measure source-only docs and complete S80 primary wall times.
+Performance targets are observations to verify, not gates to weaken.
+No automatic merge service or branch-protection change.
