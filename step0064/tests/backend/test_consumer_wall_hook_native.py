@@ -133,9 +133,7 @@ def _compare_production_step(forge, backend, output, source):
             "measure_regions": False,
         },
     )
-    (output / "production-comparison.json").write_text(
-        json.dumps(comparison, indent=2)
-    )
+    (output / "production-comparison.json").write_text(json.dumps(comparison, indent=2))
     assert comparison["identical"]
     assert comparison["deviation"]["max_mm"] <= 0.05
     assert abs(comparison["difference"]["volume_mm3"]) <= 0.05
