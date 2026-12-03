@@ -153,3 +153,28 @@ mandatory on shared tooling changes. Next measure the exact final head
 without the migration benchmark, and qualify complete native inventory.
 Permanent #346 run 47225552847 passed: 166.9 s runner, 114.7 s native,
 392 exact primary nodes, publication and independent dispatch succeeded.
+
+## Follow-up — explicit CI check inventory
+
+Maintainer approved on 2026-12-03: first make the actual CI checks, their
+responsibilities and parallel lanes understandable, then optimize using
+measured dependencies. Consumer issue #349 is explicitly parked for now.
+Accepted #348 at f30542331a896148d38cfe09c1c84402ab0cae84. Final full ready
+run 47227160989: 153.1 s runner, 36.6 s architecture, 103.0 s native,
+392 exact primary nodes across three workers (101.3/100.4/94.8 s).
+Permanent qualification pending at this checkpoint.
+
+Keep one shared runner and existing selectable layers (static, unit,
+integration, docs, backend) and publication gates. Separate the overloaded
+architecture command into snapshot static/architecture tests, shared tooling
+tests, active API bindings and historical API bindings. Give each independent
+JUnit evidence and timings, retaining every previously selected test. Active
+API checks and real architecture are cheap source prerequisites; historical
+contract checks can overlap on continue-on-error, but still must pass before
+acceptance. Preserve fail-fast and all-step scope. Keep the optional snapshot
+source documentation test distinct. Explicitly record check dependencies and
+parallel eligibility in manifest/CI summary, retaining the existing layer
+status and check result fields for downstream readers. Document actual source
+locations and responsibilities. Do not change native inventory, worker count,
+modeling snapshots or consumer repos in this slice. Compare the full test
+inventory against #348 and measure before any further scheduling changes.
