@@ -60,3 +60,11 @@ Also run clean-install API examples in three independent subprocess workers,
 retaining separate temporary directories, exact IR comparisons and deterministic
 artifact/console order. No CAD test or example is removed. Source-only docs
 proof 47215387825: 1.3 s runner, no runtime preparation.
+
+Draft live proof 47215783323 passed all selected checks. Explicit Loft feedback
+selected core/loft/primary-smoke despite unproven isolation; 78 native tests
+passed, 319 deselected (including retired/extended inventory). Native duration
+75.0 s versus 280.7 s in the previous serial draft S80 run. Shared-tooling
+history checks deliberately retained (85.7 s) on this CI branch. Total draft
+232.3 s; ordinary isolated feature development will not repeat the corpus.
+The final complete primary gate remains mandatory.

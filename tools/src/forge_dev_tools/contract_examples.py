@@ -25,7 +25,9 @@ def main() -> None:
         for (operation, index, example), stdout in zip(cases, results, strict=True):
             actual = json.loads(stdout)
             if actual != example["expected"]:
-                raise ValueError(f"Example result differs: {operation} / {example['name']}")
+                raise ValueError(
+                    f"Example result differs: {operation} / {example['name']}"
+                )
             target = output / "api-examples" / operation / f"{index}.json"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(stdout, encoding="utf-8")
