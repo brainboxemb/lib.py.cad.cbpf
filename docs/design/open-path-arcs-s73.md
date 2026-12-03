@@ -1,4 +1,4 @@
-# S73 — open paths and additional exact arcs (proposal)
+# S74 — open paths and additional exact arcs (proposal)
 
 Status: design preparation only; after S71 Text2D and S72 Shell, per
 canonical plan. Parent #198. Public syntax/scope requires review.
@@ -58,3 +58,6 @@ not a guessed path. New public API and IR changes require approval.
 ## Actual HUB75 dependency
 
 Catalog `models/components/hub75_frame_coupler/scpf/center_family.py` blob 6daa068b0182cbe94a2c6b49b50fd154a3d1aff9 authors four repeated closed guides, each six center/end arcs and four lines. Production #678 explicitly requests two native mirrors from one guide. Prioritize exact center/end arc support before the open-chain/Pipe dependency. Proposed `ArcCenterTo(end=(x,y), center=(cx,cy), clockwise=False, name=None)` follows the existing ArcTo vocabulary and production `arc_center_to` contract. Validate equal initial endpoint radii, retain symbolic center and endpoint expressions; never approximate the arcs. Open-chain syntax proposed `Path2D([...], closed=False)`, default unchanged. Tangent/sweep spelling remains separate review if not needed for this consumer. No new public signature approved by this note.
+
+
+Roadmap renumbering 2026-12-03: S74 (formerly S73); filename retained to preserve links. S73 is #307.
