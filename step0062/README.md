@@ -1,3 +1,3 @@
-# Exploratory S62 native probe — not an accepted step
+# Step0062 — Composite cardinal support
 
-Do not merge. No public API implementation. Investigate #249 native align after pattern, join and highest face bore with independent saved edits.
+Change 0085 (#249). Resolve actual local TOP in the backend, preserve native attachment/union history, and qualify the unchanged catalog Bolted Flange source and independent geometry contract. Other composite references remain bounded and unsupported cases fail closed. Candidate qualification pending.

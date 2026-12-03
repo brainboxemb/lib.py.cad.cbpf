@@ -753,10 +753,44 @@
           "reason": "Not qualified through the public Mitcad adapter."
         }
       }
+    },
+    {
+      "id": "composite-top-associative-join",
+      "operations": [
+        "primitives3d.cylinder",
+        "primitives3d.hole",
+        "primitives3d.hole-on",
+        "booleans.add",
+        "features.shape-circular-pattern",
+        "transformations.on",
+        "booleans.union"
+      ],
+      "selector": "actual-local-highest-top",
+      "scope": "same-owner",
+      "result": "one-solid",
+      "dimensions": "symbolic",
+      "evidence": {
+        "solidcraft": {
+          "kind": "geometry_saved_edits",
+          "tests": [
+            "tests.backend.test_composite_reference_native::test_consumer_bolted_flange",
+            "tests.backend.test_composite_reference_native::test_composite_top_generic_stepped_box"
+          ],
+          "checks": [
+            "exact native support identity, align and join",
+            "independent catalog volume, bounds, cylindrical walls and through rays",
+            "eight saved parameter edits",
+            "generic stepped Box"
+          ]
+        },
+        "mitcad": {
+          "reason": "Composite native placement not qualified by the bounded Mitcad adapter."
+        }
+      }
     }
   ],
   "gaps": [
-    "General composite local datum and attachment",
+    "General composite datums and attachment beyond the qualified Cartesian TOP same-owner case",
     "Downstream multi-body operations",
     "Actual WIT/remote host",
     "Full production sample-plate chain",
