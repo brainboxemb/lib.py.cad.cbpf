@@ -288,7 +288,7 @@ class Shape:
         """Place the local bottom on a target datum with local XY offsets.
 
         Args:
-            target: Cardinal datum on the target primitive.
+            target: Cardinal datum on the target body.
             x: Offset along the target's local X tangent in mm.
             y: Offset along the target's local Y tangent in mm.
 

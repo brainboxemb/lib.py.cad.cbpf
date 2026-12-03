@@ -38,7 +38,14 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
             raise _invalid("Missing native face normal.")
         entries[index] = entry
         value = entry["plane_normal"]
-        observations.append(ObservedFace(index, None if value is None else _xyz(value)))
+        point = entry.get("point")
+        observations.append(
+            ObservedFace(
+                index,
+                None if value is None else _xyz(value),
+                None if point is None else _xyz(point),
+            )
+        )
     selected = select_planar_face(reference, body, observations)
     index, actual = selected.handle, selected.normal
     assert actual is not None

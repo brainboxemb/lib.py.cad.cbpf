@@ -73,7 +73,7 @@ class Hole:
         """Place one hole in an exact receiver's attached face sketch.
 
         Args:
-            target: Actual planar face or unambiguous cardinal datum.
+            target: Actual planar face or a cardinal support datum.
             x: Face-local X offset in mm.
             y: Face-local Y offset in mm.
 

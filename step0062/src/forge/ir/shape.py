@@ -889,7 +889,22 @@ class AttachmentIR:
             x, y = self.surface_offset
             sx, sy, _ = scalar_coordinates(x, y, 0)
             object.__setattr__(self, "surface_offset", (sx, sy))
-        self.effective_geometry()
+        if not self.requires_native_support:
+            self.effective_geometry()
+
+    @property
+    def requires_native_support(self) -> bool:
+        """Keep composite TOP placement unresolved until native execution."""
+        return (
+            self.surface_offset is not None
+            and self.target.name == "top"
+            and isinstance(
+                self.target.owner.geometry,
+                (BooleanIR, HoleIR, BodyPatternIR, EdgeModifierIR, BodyMoveIR,
+                 BodyRenameIR, BodyCopyIR),
+            )
+            and isinstance(self.child.owner.geometry, (BoxIR, CylinderIR))
+        )
 
     def center_frame(self) -> Frame:
         """Map the canonical child frame to the mating target frame."""
