@@ -61,17 +61,18 @@ completed qualification history.
 | S66 | Intuitive right-handed standard sketch planes | #268; [change 0089](changes/0089-standard-sketch-plane-frames.md); accepted dev 04488fadffb2bac52b591dd6450ae9850ade4bb2; full 47097338525 passed 1413 tests (336 native), 26 composition; permanent dev pending |
 | S67 | Explicit native tangent-chain propagation | #272; change 0090; accepted dev 2b72f90c15c73f7fc8d83361a30c491daec4bde4; full and permanent passed |
 | S68 | Named operations and backend topology provenance | #273; [change 0091](changes/0091-named-operation-provenance.md); generated blend edges, adjacent cardinal-face filter, full CornerBracket |
-| S69 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
-| S70 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
-| S71 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
-| S72 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
-| S73 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
-| S74 | Native Pipe | Native path/profile contract and feasibility review |
-| S75 | Revolve | Native profile/axis; named join/cut pattern dependency |
-| S76 | Loft | Native sections, exact tapered seam guide |
-| S77 | Sweep | Native profile/path and orientation |
-| S78 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
-| S79 | Component parameters | Publication and scoped child-local naming |
+| S69 | Native material and appearance | #281; [change 0092](changes/0092-material-appearance.md); restore production authoring contract, qualify native physical and visual assignments |
+| S70 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
+| S71 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
+| S72 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
+| S73 | Sketch modifiers | #198; native offset, fillet, chamfer; review named geometry and topology |
+| S74 | Tube family | #198; Tube, RectTube, OvalTube built on qualified Shell |
+| S75 | Native Pipe | Native path/profile contract and feasibility review |
+| S76 | Revolve | Native profile/axis; named join/cut pattern dependency |
+| S77 | Loft | Native sections, exact tapered seam guide |
+| S78 | Sweep | Native profile/path and orientation |
+| S79 | HUB75 Center Coupler | #180; permanent independent geometry comparison and measured simplification |
+| S80 | Component parameters | Publication and scoped child-local naming |
 
 S40 is a separate compatibility milestone, not a feature expansion. See [change 0064](changes/0064-solidcraft-053-runtime.md).
 Published image v0.3.10 is verified as SolidCraft 0.53.0. Production
@@ -119,7 +120,7 @@ or new modeling API without concrete design/qualification. Production and consum
 
 ### Basic modeling priority and risk-based build scope
 
-Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
+Maintainer priority update 2026-12-03: S63 Enum, S64 edge parity and S65 edge composition and S66 standard-plane orientation, S67 tangent chains and S68 generated-edge provenance and S69 material/appearance precede Text2D and Shell, which still precede open paths/additional arcs and sketch modifiers. Track full production parity in #261. S57 bounded second adapter accepted; S58 direct pattern consumer correction accepted; S59 build optimization accepted; S60 SolidCraft 0.54.1 runtime qualification precedes S61 composition qualification and new modeling extensions. Tube remains dependent on qualified Shell. This changes ordering, not approval of unresolved public signatures.
 
 Maintainer approved the priority expansion on 2026-12-02. See [change 0065](changes/0065-basic-modeling-and-risk-based-ci.md). S41 and S42 already have approved API direction; proceed without another approval for those contracts. New Hole and primitive signatures are proposals until reviewed; native feasibility and regression probes can proceed. Feature Mirror and multi-feature grouping are not S42 prerequisites: actual HUB75 source supports sketch mirrors, circular/linear patterns and later native revolve/loft. Keep historical steps immutable. Report selected model collections, exclusions, reasons, wall time and complete qualification separately. Full active-step gates remain the merge default; introduce explicit risk-based focused model selection first, without silently weakening the acceptance gate.
 
@@ -215,7 +216,7 @@ Permanent consumer qualification, requested 2026-12-02. Catalog
 models/components/hub75_frame_coupler, variant hub75-frame-coupler-middle
 (Hub75FrameCouplerMiddle in scpf/family.py). Use the retained native source
 as independent authority. Investigate during S42 so missing native
-pattern/mirror contracts are identified early; reserve S78 for the full
+pattern/mirror contracts are identified early; reserve S79 for the full
 baseline after required modeling operations are qualified.
 
 Start with Medium dimensions (80 mm size, 4 mm wall, 3 mm base, 6 mm
@@ -304,7 +305,7 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S67 are accepted on dev. S67 accepted 2b72f90c15c73f7fc8d83361a30c491daec4bde4, full 47098453898 and permanent 47099201269 passed 1425 tests, 338 native. S66 XZ positive local v = +Z and normal -Y, all 18 new native plane tests plus migrated Bracket/Wall Hook passed. S68 native probes #276/#278 precede Text2D and Shell. S64 independent production Wall Hook comparison passed at 0.05 mm surface and 0.05 mm³ volume thresholds; S65 grouped endpoint and mixed semantic selectors qualified one native feature and saved edits. S66 #270 intentionally changed XZ orientation; preserve historical geometry through source migration. #261 full parity inventory and #184 chamfer flip remain open. S62 accepted at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c (1358 tests, 310 native, 26 composition cases). S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S67 are accepted on dev. S67 accepted 2b72f90c15c73f7fc8d83361a30c491daec4bde4, full 47098453898 and permanent 47099201269 passed 1425 tests, 338 native. S66 XZ positive local v = +Z and normal -Y, all 18 new native plane tests plus migrated Bracket/Wall Hook passed. S68 native probes #276/#278 and S69 material/appearance #281 precede Text2D and Shell. S64 independent production Wall Hook comparison passed at 0.05 mm surface and 0.05 mm³ volume thresholds; S65 grouped endpoint and mixed semantic selectors qualified one native feature and saved edits. S66 #270 intentionally changed XZ orientation; preserve historical geometry through source migration. #261 full parity inventory and #184 chamfer flip remain open. S62 accepted at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c (1358 tests, 310 native, 26 composition cases). S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
 
 ## Next consumer correction (approved priority)
 
