@@ -89,52 +89,6 @@ def test_safe_yaml_loader_rejects_unsafe_or_malformed(tmp_path, source):
         _load_yaml(path)
 
 
-def test_real_yaml_corpus_parity(capsys):
-    """One-time migration proof; remove only after the actual corpus passes."""
-    assert yaml.__with_libyaml__, "Migration proof requires LibYAML"
-    seen: set[Path] = set()
-    reference_seconds = 0.0
-    candidate_seconds = 0.0
-
-    def compare(path):
-        nonlocal reference_seconds, candidate_seconds
-        if path in seen:
-            return None
-        seen.add(path)
-        source = path.read_text(encoding="utf-8")
-        started = time.perf_counter()
-        reference = yaml.safe_load(source)
-        reference_seconds += time.perf_counter() - started
-        started = time.perf_counter()
-        candidate = yaml.load(source, Loader=yaml.CSafeLoader)
-        candidate_seconds += time.perf_counter() - started
-        assert repr(candidate) == repr(reference), str(path)
-        return reference
-
-    steps = [
-        step
-        for step in sorted(ROOT.glob("step[0-9][0-9][0-9][0-9]"))
-        if (step / "api/modeling").is_dir()
-    ]
-    assert steps
-    for step in steps:
-        root = step / "api/modeling"
-        compare(step / "api-bindings.yml")
-        for path in sorted(root.rglob("*.yml")):
-            data = compare(path)
-            if path.name == "_category.yml" or path.parent == root / "geometry":
-                continue
-            for example in data["examples"]:
-                if "expected_file" in example:
-                    compare((step / example["expected_file"]).resolve())
-    with capsys.disabled():
-        print(
-            f"YAML corpus parity: {len(steps)} snapshots, {len(seen)} files; "
-            f"SafeLoader {reference_seconds:.3f}s, "
-            f"CSafeLoader {candidate_seconds:.3f}s"
-        )
-
-
 def test_s4_contract_outputs(tmp_path: Path) -> None:
     step = ROOT / "step0004"
     if not (step / "api/modeling").is_dir():

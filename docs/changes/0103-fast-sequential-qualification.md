@@ -139,3 +139,17 @@ geometry/bindings/expected-IR YAML read across snapshots under both safe
 loaders. After that proof passes, remove the expensive migration-only test,
 retain targeted equivalence, fallback and negative tests, then measure the
 actual accelerated complete gate. No native test or frozen snapshot changes.
+
+Migration proof passed at 6cea89c6860fe5f10f6815eb7ab5c42821639044,
+run 47226087097: all 80 snapshot contracts validated, 13,294 distinct YAML
+files compared with identical parsed representations on pinned PyYAML.
+SafeLoader 31.394 s, CSafeLoader 3.702 s (8.48x parser-only speedup).
+195 architecture tests passed, including full parity, and 1043 unit tests.
+Architecture 78.3 s including the one-time parity test; draft 105.0 s.
+Retire only that duplicate migration benchmark from standard collection;
+its exact executable source remains at the proof commit and the six targeted
+parser cases remain mandatory. All 80 historical contract checks remain
+mandatory on shared tooling changes. Next measure the exact final head
+without the migration benchmark, and qualify complete native inventory.
+Permanent #346 run 47225552847 passed: 166.9 s runner, 114.7 s native,
+392 exact primary nodes, publication and independent dispatch succeeded.
