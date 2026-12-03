@@ -55,9 +55,9 @@ completed qualification history.
 | S60 | SolidCraft 0.54.1 runtime qualification | #246; [change 0084](changes/0084-solidcraft-0541-runtime.md); accepted #248 on dev 26f8e3c144872c92e1144ca3ce02035609798ec3; full run 47076243089 passed 1338 tests, 306 native; permanent run 47077415025 passed (199.22s manifest); two order-reversed paired native benchmarks inconclusive (124.94s/107.33s and 99.03s/118.05s) |
 | S61 | Composition qualification | #210; [change 0081](changes/0081-composition-evidence.md); accepted #243 on dev a59f99f01434ff64b75fb6df09dbab1cb492231a, full run 47077600011 passed 1349 tests and 25 cases; permanent run 47079988287 passed and published |
 | S62 | Composite cardinal support and native associative placement | #249; [change 0085](changes/0085-composite-top-reference.md); accepted on dev 0b957540b305c4ccd0b278bf9af8e20b4372ca3c |
-| S63 | Standard Python Enum component inputs | #257, PR #259; create-time branching, no native enum parameter; qualification pending |
+| S63 | Standard Python Enum component inputs | #257, PR #259; accepted dev cd047683336d2860706256b99c048f342fed2e74; full run 47089935119 passed 1369 tests (313 native), 26 composition cases; no native enum parameter |
 | S64 | Fillet/Chamfer architecture review and native edge resolution | #262/#253/#261; [change 0087](changes/0087-edge-parity-priority.md); approved priority and bounded adjacency correction |
-| S65 | Semantic edge-selection composition | #260; change 0087; approved `Edges + Edges`, one native operation, deduplicated current-body resolution |
+| S65 | Semantic edge-selection composition and named segment endpoints | #260/#265; change 0087 + [0088](changes/0088-segment-endpoint-edges.md); `Edges + Edges`, `at_start`/`at_end`, one native operation and deduplicated current-body resolution |
 | S66 | Text2D | #255/#198; [proposed design](design/text2d-s59.md); native text, engraving and raised labels; draft probe #240 passed 47054890237; review |
 | S67 | Shell | #256; [proposed design](design/shell-s60.md); native wall thickness and open faces; draft probe #240 passed 47054890237; review |
 | S68 | Open paths and additional arcs | #198; open Path2D, center/end or sweep and tangent arcs; review |
@@ -301,7 +301,7 @@ to exploratory evidence requires separate review. Integration test discovery
 
 ## Ordering
 
-S1–S62 are accepted on dev. S62 accepted at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c (1358 tests, 310 native, 26 composition cases). S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
+S1–S63 are accepted on dev. S62 accepted at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c (1358 tests, 310 native, 26 composition cases). S40 #193 passed final qualification 46875530619 (777 tests) and merged at d5eec1513d35057227e54950d51bc641b64a52c4. The plugin project can pin this immutable step0040 revision and qualify its 0.53 host independently. Accepted-pin plugin run 46873204989 passed 38/39 per platform; RustPython source-location diagnostic parity remains open, not a geometry or transport failure. Keep the plugin upgrade and its host qualification separate. Keep the plan and issues reconciled after each acceptance. Qualify each boundary; promote dev to main only after explicit review. Stable source promotion remains separate.
 
 ## Next consumer correction (approved priority)
 
