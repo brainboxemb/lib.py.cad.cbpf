@@ -81,8 +81,10 @@ def main() -> None:
     if observed != set(nodes):
         raise RuntimeError("Incomplete combined native qualification")
     verify_junit(suites, set(nodes))
+    combined = work / "combined-examples"
     for root in roots:
-        _merge_examples(root / "examples", output / "examples")
+        _merge_examples(root / "examples", combined)
+    _merge_examples(combined, output / "examples", native_overlay=True)
     elapsed = time.monotonic() - started
     batch = _combined_batch(reports, elapsed)
     _write(output / "runtime-batch.json", batch)
@@ -218,19 +220,37 @@ def _verify_runtime(output: Path, worker: Path, report: dict[str, Any]) -> None:
             raise RuntimeError("Missing worker native session record")
 
 
-def _merge_examples(source: Path, target: Path) -> None:
-    """Preserve canonical Pages paths without silently overwriting evidence."""
+def _merge_examples(
+    source: Path, target: Path, *, native_overlay: bool = False
+) -> None:
+    """Merge worker evidence strictly, then reproduce serial native IR ownership."""
     for path in sorted(source.rglob("*")):
         if path.is_file():
             destination = target / path.relative_to(source)
             destination.parent.mkdir(parents=True, exist_ok=True)
             if destination.exists():
-                if destination.read_bytes() != path.read_bytes():
+                if destination.read_bytes() == path.read_bytes():
+                    path.unlink()
+                elif (
+                    native_overlay
+                    and path.name == "ir.json"
+                    and _equivalent_ir(path, destination)
+                ):
+                    # Integration CLI adds a newline; native writes the same IR
+                    # directly. Preserve the native bytes as in serial execution.
+                    shutil.move(path, destination)
+                else:
                     raise RuntimeError(f"Conflicting native evidence: {destination}")
-                path.unlink()
             else:
                 shutil.move(path, destination)
     shutil.rmtree(source)
+
+
+def _equivalent_ir(left: Path, right: Path) -> bool:
+    """Ignore JSON formatting and key order, not changes to authored intent."""
+    return json.dumps(json.loads(left.read_text()), sort_keys=True) == json.dumps(
+        json.loads(right.read_text()), sort_keys=True
+    )
 
 
 def _combined_batch(reports: list[dict[str, Any]], elapsed: float) -> dict[str, Any]:

@@ -50,3 +50,39 @@ def test_merge_examples_preserves_disjoint_files_and_rejects_conflict(tmp_path):
     with pytest.raises(RuntimeError, match="Conflicting"):
         _merge_examples(a, target)
     assert (target / "example/a.json").read_text() == "first"
+
+
+def test_native_overlay_accepts_only_equivalent_integration_ir(tmp_path):
+    source, target = (tmp_path / name for name in ("source", "target"))
+    for folder in (source, target):
+        (folder / "single_box").mkdir(parents=True)
+    native = '{"type": "model", "objects": []}'
+    (source / "single_box/ir.json").write_text(native)
+    (target / "single_box/ir.json").write_text(
+        '{"objects": [], "type": "model"}\n'
+    )
+    _merge_examples(source, target, native_overlay=True)
+    assert (target / "single_box/ir.json").read_text() == native
+
+
+@pytest.mark.parametrize(
+    ("name", "native", "integration", "overlay"),
+    [
+        ("ir.json", '{"x": 1}', '{"x": 1}\n', False),
+        ("ir.json", '{"x": 1}', '{"x": 2}', True),
+        ("ir.json", '{"x": 1}', '{"x": true}', True),
+        ("verification.json", '{"x": 1}', '{"x": 1}\n', True),
+    ],
+)
+def test_overlay_never_masks_worker_or_semantic_conflicts(
+    tmp_path, name, native, integration, overlay
+):
+    source, target = (tmp_path / name for name in ("source", "target"))
+    for folder in (source, target):
+        (folder / "example").mkdir(parents=True)
+    (source / "example" / name).write_text(native)
+    (target / "example" / name).write_text(integration)
+    with pytest.raises(RuntimeError, match="Conflicting"):
+        _merge_examples(source, target, native_overlay=overlay)
+    assert (target / "example" / name).read_text() == integration
+    assert (source / "example" / name).read_text() == native
