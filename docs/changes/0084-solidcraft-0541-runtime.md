@@ -18,3 +18,5 @@ Compare exact same existing native node identities, geometry results, per-test t
 ## Readiness
 
 Blocked on published immutable Docker v0.3.11 and exact release evidence. No runtime pin or implementation changed at planning.
+
+Release readiness confirmed: Docker v0.3.11 published 2026-12-03T09:22:25Z with smoke-tested images; tagged versions.env confirms SolidCraft 0.54.1. Candidate #248 at fef863f1cc6fbd214425a4c9768ac304490f054f, full qualification 47076243089. Includes actual published S59 0.53 modeled M6 thread fixture (blob fd0924dde03b3d534b2856a9823ed6823bdd75d8), separate from the 305 original native tests. Arbitrary custom thread migration not yet proven. Mitcad digest and all shared execution tooling remain unchanged.
