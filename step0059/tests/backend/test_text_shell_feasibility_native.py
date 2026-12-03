@@ -6,7 +6,7 @@ import math
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Anchor, Box, Cylinder, Parameter
+from forge import Anchor, Box, Cylinder, ForgeError, Parameter
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -94,6 +94,10 @@ def test_native_text_attached_edit(operation):
                 _query(reopened, "sketch.inspect", {"sketch": sketch})
             )
             assert sum(r["area_mm2"] for r in moved) == pytest.approx(larger)
+            before_centers = sorted(tuple(r["centroid_sketch"]) for r in updated)
+            after_centers = sorted(tuple(r["centroid_sketch"]) for r in moved)
+            for before, after in zip(before_centers, after_centers, strict=True):
+                assert after == pytest.approx((before[0] + 5, before[1]), abs=1e-6)
             _text_body(fresh, larger, operation)
             fresh.save(output / "edited.sc")
         finally:
@@ -228,3 +232,31 @@ def _edit(backend, name, value):
 
 def _write(output, label, trace):
     (output / (label + "-session.json")).write_text(json.dumps(trace, indent=2))
+
+
+def test_native_impossible_shell_rejected():
+    output, command = _runtime("native_shell_invalid_thickness")
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        try:
+            body = Box(80, 50, 30, anchor=Anchor.BOTTOM, name="Shell")
+            forge.execute(ModelIR((body.to_ir(),)))
+            top = _face(backend, "Shell", (0, 0, 1))
+            with pytest.raises(ForgeError):
+                _query(
+                    backend,
+                    "solid.shell",
+                    {
+                        "body": "Shell",
+                        "faces": [top["name"]],
+                        "thickness": 30,
+                        "direction": "inside",
+                        "tangent_chain": False,
+                    },
+                )
+            (actual,) = forge.measure()
+            assert actual.closed and actual.volume_mm3 == pytest.approx(120000)
+        finally:
+            _write(output, "invalid", backend.trace)
