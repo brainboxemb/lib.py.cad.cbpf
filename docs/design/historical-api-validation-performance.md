@@ -1,0 +1,3 @@
+# Historical API validation experiment (#201)
+
+S76 focused 47169419951 spent approximately 59 seconds on the historical contract/binding test; full 47170648009 architecture took 70.1s, native 98.4s. Try exactly two isolated Python processes (spawn) for independent Griffe snapshot graphs. Keep every snapshot and assertion, deterministic ordered map, failure propagation, no persistent cache or exemption. No snapshot or public API changes. Compare focused architecture duration and exact-head full wall/native duration before adoption; reject if native contention erases the gain. This is a draft tooling experiment, not a change to the permanent qualification policy.
