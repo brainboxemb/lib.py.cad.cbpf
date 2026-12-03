@@ -1,3 +1,3 @@
-# Step0079 candidate design log
+# Step0080 candidate design log
 
-Bounded candidate per design PR #332 and maintainer continuation request. Reuse production axis/sweep conventions and existing Forge DEV direct-source pattern API. Preserve all accepted snapshots. Neutral RevolveIR and distinct native command/plan; component-local signed plane offsets, angle units, explicit target and observed sketch/feature identities. Existing cut indices retained; native joins appended for pattern source selection. Loft, general feature groups, transformed direct native tools and broader sketch selection remain deferred. No claimed qualification before CI.
+Design PR #332 records the two-section contract and retained seam acceptance. Loft([foot, tip], name=None) is the initial review candidate. Keep both owner-local symbolic sketch offsets and order; consume both roots. No generic feature manager, rails, arbitrary frame or approximated slices. Dependent on provisional S79; incorporate all S79 corrections before acceptance. No qualification results claimed.
