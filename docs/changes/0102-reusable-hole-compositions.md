@@ -35,7 +35,7 @@ Review Edge/Corner variants too. #180 remains the end-to-end consumer gate.
         Hole(d=head_d_mm, depth=recess_mm, direction=Vector(0, 0, -1))
         .at(0, 0, 0)
         + CountersinkHole(
-            d=through_d_mm, countersink_d=head_d_mm,
+            d=through_d_mm, countersink_d=head_d_mm, countersink_angle=90,
             depth=wall_mm - recess_mm, direction=Vector(0, 0, -1),
         ).at(0, 0, -recess_mm)
         + Hole(
