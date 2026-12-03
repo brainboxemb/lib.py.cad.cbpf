@@ -1,0 +1,3 @@
+# Step0059 design log
+
+Change 0081, #210. Rebuilt on S58 candidate rather than stale S57 predecessor. Existing S58 direct source contracts preserved. Manifest includes 25 cases: prior 21, Vent direct cut and three direct Hole pattern kinds; Plate proof now uses direct Hole. No native test repeated solely for evidence. Exact JUnit identities and observed runtime pins gate complete qualification. Partial focused proof is not qualified; full proof remains mandatory. Full production sample-plate chain, especially associative composite attachment, is still an explicit gap. S58 must be accepted and S59 reconciled before qualification.

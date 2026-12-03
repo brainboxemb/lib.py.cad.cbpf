@@ -1,0 +1,166 @@
+"""Composition proof status is derived from actual test and runtime evidence."""
+
+import json
+
+import pytest
+
+from forge_dev_tools.composition import collect, load_manifest
+
+
+@pytest.fixture
+def fixture(tmp_path):
+    step, output = tmp_path / "step0059", tmp_path / "evidence"
+    (step / "api/modeling/primitives3d").mkdir(parents=True)
+    (step / "tests/backend").mkdir(parents=True)
+    (output / "tests").mkdir(parents=True)
+    (step / "api/modeling/primitives3d/box.yml").write_text("id: primitives3d.box\n")
+    (step / "api-bindings.yml").write_text("operations: {primitives3d.box: {}}\n")
+    (step / "tests/backend/test_case.py").write_text("def test_case():\n    pass\n")
+    runtime = {
+        "version": "solidcraft-cli 0.53.0",
+        "runtime": "runtime.json",
+        "digest": "example@sha256:" + "a" * 64,
+    }
+    data = {
+        "schema": 1,
+        "backends": {
+            "solidcraft": runtime,
+            "mitcad": {**runtime, "runtime": "mitcad.json"},
+        },
+        "cases": [
+            {
+                "id": "case",
+                "operations": ["primitives3d.box"],
+                "selector": "none",
+                "scope": "same-owner",
+                "result": "one-solid",
+                "dimensions": "literal",
+                "evidence": {
+                    "solidcraft": {
+                        "kind": "native_geometry",
+                        "tests": ["tests.backend.test_case::test_case"],
+                        "checks": ["volume"],
+                    },
+                    "mitcad": {"reason": "Not qualified"},
+                },
+            }
+        ],
+        "gaps": ["Other operations"],
+    }
+    (step / "composition.yml").write_text(json.dumps(data))
+    (output / "runtime.json").write_text(
+        json.dumps(
+            {"cli_version": runtime["version"], "repo_digests": [runtime["digest"]]}
+        )
+    )
+    return step, output, data
+
+
+@pytest.mark.parametrize(
+    ("inner", "status", "passed"),
+    [
+        ("", "verified", True),
+        ("<failure/>", "incomplete_or_failed", False),
+        ("<error/>", "incomplete_or_failed", False),
+        ("<skipped/>", "incomplete_or_failed", False),
+    ],
+)
+def test_result_is_derived_from_current_junit(fixture, inner, status, passed):
+    step, output, _ = fixture
+    (output / "tests/backend.xml").write_text(
+        '<testsuite><testcase classname="tests.backend.test_case" name="test_case">'
+        + inner
+        + "</testcase></testsuite>"
+    )
+    report, actual = collect(
+        step, output, source_sha="abc", exploratory=False, require_all=True
+    )
+    assert actual is passed
+    assert report["source_sha"] == "abc"
+    evidence = report["cases"][0]["evidence"]
+    assert evidence["solidcraft"]["status"] == status
+    assert evidence["mitcad"]["status"] == "unverified"
+    assert json.loads((output / "composition.json").read_text()) == report
+
+
+def test_focused_missing_nodes_not_qualified(fixture):
+    step, output, _ = fixture
+    report, passed = collect(
+        step, output, source_sha="abc", exploratory=True, require_all=False
+    )
+    assert passed and report["exploratory"]
+    assert report["cases"][0]["evidence"]["solidcraft"]["status"] == "not_run"
+    assert not collect(
+        step, output, source_sha="abc", exploratory=False, require_all=True
+    )[1]
+
+
+def test_duplicate_and_runtime_mismatch_fail(fixture):
+    step, output, _ = fixture
+    case = '<testcase classname="tests.backend.test_case" name="test_case"/>'
+    xml = output / "tests/backend.xml"
+    xml.write_text("<testsuite>" + case * 2 + "</testsuite>")
+    assert not collect(
+        step, output, source_sha="abc", exploratory=False, require_all=True
+    )[1]
+    xml.write_text("<testsuite>" + case + "</testsuite>")
+    (output / "runtime.json").write_text("{}")
+    report, passed = collect(
+        step, output, source_sha="abc", exploratory=False, require_all=True
+    )
+    assert not passed
+    assert report["cases"][0]["evidence"]["solidcraft"]["status"] == "runtime_mismatch"
+
+
+def test_rejection_distinct_from_positive_geometry(fixture):
+    step, output, data = fixture
+    data["cases"][0]["result"] = "rejected"
+    data["cases"][0]["evidence"]["solidcraft"]["kind"] = "expected_rejection"
+    (step / "composition.yml").write_text(json.dumps(data))
+    (output / "tests/backend.xml").write_text(
+        '<testsuite><testcase classname="tests.backend.test_case" name="test_case"/></testsuite>'
+    )
+    report, passed = collect(
+        step, output, source_sha="abc", exploratory=False, require_all=True
+    )
+    assert passed
+    assert (
+        report["cases"][0]["evidence"]["solidcraft"]["status"] == "verified_rejection"
+    )
+
+
+@pytest.mark.parametrize("error", ["unknown-operation", "missing-test", "duplicate-id"])
+def test_invalid_manifest_fails(fixture, error):
+    step, _, data = fixture
+    if error == "unknown-operation":
+        data["cases"][0]["operations"] = ["unknown.operation"]
+    elif error == "missing-test":
+        data["cases"][0]["evidence"]["solidcraft"]["tests"] = [
+            "tests.backend.test_case::test_missing"
+        ]
+    else:
+        data["cases"].append(data["cases"][0])
+    (step / "composition.yml").write_text(json.dumps(data))
+    with pytest.raises(ValueError):
+        load_manifest(step)
+
+
+def test_focused_partial_proof_is_not_run(fixture):
+    step, output, data = fixture
+    proof = data["cases"][0]["evidence"]["solidcraft"]
+    proof["tests"].append("tests.backend.test_case::test_other")
+    (step / "tests/backend/test_case.py").write_text(
+        "def test_case():\n    pass\n\ndef test_other():\n    pass\n"
+    )
+    (step / "composition.yml").write_text(json.dumps(data))
+    (output / "tests/backend.xml").write_text(
+        '<testsuite><testcase classname="tests.backend.test_case" name="test_case"/></testsuite>'
+    )
+    report, passed = collect(
+        step, output, source_sha="abc", exploratory=True, require_all=False
+    )
+    assert passed
+    assert report["cases"][0]["evidence"]["solidcraft"]["status"] == "not_run"
+    assert not collect(
+        step, output, source_sha="abc", exploratory=False, require_all=True
+    )[1]
