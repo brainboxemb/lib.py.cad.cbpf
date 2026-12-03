@@ -1,0 +1,185 @@
+"""Qualify the pinned, unmodified Simple MFT consumer against production."""
+
+import hashlib
+import json
+import math
+from pathlib import Path
+from shutil import copyfile
+
+import pytest
+from test_parameters_native import _query, _runtime, _table
+
+from forge.backend.solidcraft import SolidCraftBackend
+from forge.forge import Forge
+
+
+def test_simple_mft_consumer_production_parity():
+    output, command = _runtime("simple_mft_consumer")
+    fixtures = Path(__file__).parent / "fixtures" / "simple_mft"
+    source = fixtures / "model.py.txt"
+    expected = json.loads((fixtures / "model.expected.json").read_text())
+    reference = fixtures / "production-reference.step"
+    assert _blob(source) == "da8f0de9b5413107197d27e167bf87f85b044ce9"
+    assert _blob(reference) == expected["reference_step"]["git_blob"]
+    candidate_source = output / "model.py"
+    copyfile(source, candidate_source)
+    forge = Forge()
+    model = forge.load_file_model(candidate_source)
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    design = output / "model.sc"
+    with forge:
+        try:
+            result = forge.execute(model)
+            assert not result.simulated
+            candidate = _verify(forge, backend, expected)
+            table = _table(backend)
+            for name, parameter in expected["parameters"].items():
+                assert table[name]["value"] == pytest.approx(parameter["value"])
+                assert table[name]["unit"] == parameter["unit"]
+            commands = [c.to_dict() for c in backend.last_commands]
+            for name, count in expected["native_commands"].items():
+                assert sum(c["command"] == name for c in commands) == count
+            for cut in (c["params"] for c in commands if c["command"] == "solid.extrude"):
+                assert cut["operation"] == "cut"
+                assert cut["through_all"] is True
+                assert "distance" not in cut
+            identities = _sketch_identities(backend, result.created_sketches)
+            forge.save(design)
+            forge.screenshot(output / "preview.png")
+            target = output / reference.name
+            copyfile(reference, target)
+            imported = _query(
+                backend,
+                "file.insert_step",
+                {"path": str(target.resolve()), "name": "Reference", "link": False},
+            )
+            assert imported["content_sha256"] == hashlib.sha256(
+                reference.read_bytes()
+            ).hexdigest()
+            (ref,) = [b for b in forge.measure() if b.name != candidate.name]
+            comparison = _query(
+                backend,
+                "inspect.compare",
+                {
+                    "a": candidate.name,
+                    "b": ref.name,
+                    "tolerance": expected["reference_step"]["tolerance_mm"],
+                    "spacing": expected["reference_step"]["spacing_mm"],
+                    "measure_regions": False,
+                },
+            )
+            (output / "production-comparison.json").write_text(
+                json.dumps(comparison, indent=2)
+            )
+            assert comparison["identical"]
+            assert comparison["deviation"]["max_mm"] <= expected["reference_step"]["tolerance_mm"]
+            assert abs(comparison["difference"]["volume_mm3"]) <= expected[
+                "reference_step"
+            ]["volume_tolerance_mm3"]
+        finally:
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        try:
+            _query(reopened, "doc.open", {"path": str(design.resolve())})
+            _verify(fresh, reopened, expected)
+            assert _sketch_identities(reopened, result.created_sketches) == identities
+            for edit in expected["edits"]:
+                change = _query(
+                    reopened,
+                    "parameters.change",
+                    {"name": edit["name"], "expression": edit["value"]},
+                )
+                assert change["errors"] == []
+                assert _table(reopened)[edit["name"]]["value"] == pytest.approx(
+                    edit["value"]
+                )
+                _verify(fresh, reopened, {**expected, **edit})
+                assert (
+                    _sketch_identities(reopened, result.created_sketches) == identities
+                )
+            fresh.save(output / "edited.sc")
+        finally:
+            (output / "reopen-session.json").write_text(
+                json.dumps(reopened.trace, indent=2)
+            )
+
+
+def _blob(path):
+    data = path.read_bytes()
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
+def _sketch_identities(backend, sketches):
+    assert len(sketches) == 2
+    observed = [
+        _query(backend, "sketch.inspect", {"sketch": identity})
+        for identity in sketches
+    ]
+    assert [len(s["profiles"]) for s in observed] == [63, 8]
+    return [
+        {c["id"] for c in s["curves"] if not c.get("construction")}
+        for s in observed
+    ]
+
+
+def _verify(forge, backend, expected):
+    (body,) = forge.measure()
+    (wanted,) = expected["bodies"]
+    tolerance = expected["tolerance_mm"]
+    assert body.closed is wanted["closed"]
+    assert body.minimum == pytest.approx(wanted["minimum"], abs=tolerance, rel=0)
+    assert body.maximum == pytest.approx(wanted["maximum"], abs=tolerance, rel=0)
+    assert body.volume_mm3 == pytest.approx(
+        wanted["volume_mm3"], abs=expected["tolerance_mm3"], rel=0
+    )
+    faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+    cylinders = [f for f in faces if f.get("cylinder")]
+    assert len(cylinders) == len(expected["cylindrical_walls"]) == 75
+    for wall in expected["cylindrical_walls"]:
+        center = wall["center_mm"]
+        radius = wall["radius_mm"]
+        (face,) = [
+            f
+            for f in cylinders
+            if math.dist(f["cylinder"]["origin"][:2], center) <= tolerance
+            and abs(f["cylinder"]["radius"] - radius) <= tolerance
+        ]
+        cylinders.remove(face)
+        low, high = wall["axial_interval_mm"]
+        assert wall["axis"] == "z"
+        axis = face["cylinder"]["axis"]
+        assert abs(axis[2]) == pytest.approx(1, abs=tolerance, rel=0)
+        sweep = wall.get("sweep_deg", 360)
+        area = math.radians(sweep) * radius * (high - low)
+        assert face["area"] == pytest.approx(area, abs=0.05, rel=0)
+        centroid = face["centroid"]
+        assert centroid[2] == pytest.approx(
+            (low + high) / 2, abs=wall["axial_centroid_tolerance_mm"], rel=0
+        )
+        if "radial_direction" in wall:
+            delta = [centroid[i] - center[i] for i in range(2)]
+            length = math.hypot(*delta)
+            assert length > 0
+            assert [v / length for v in delta] == pytest.approx(
+                wall["radial_direction"], abs=0.001, rel=0
+            )
+    assert not cylinders
+    response = _query(backend, "assembly.mass_properties", {"every_placement": True})
+    (part,) = [
+        b
+        for occurrence in response["occurrences"]
+        for b in occurrence["bodies"]
+        if b["name"] == body.name
+    ]
+    presentation = expected["presentation"]
+    assert part["material"] == presentation["material"]
+    assert part["mass_kg"] == pytest.approx(
+        body.volume_mm3 * presentation["density_g_cm3"] / 1e6
+    )
+    look = _query(backend, "appearance.list", {"body": body.name})
+    assert look["body"]["appearance"]["color"].upper() == presentation["color"]
+    return body
