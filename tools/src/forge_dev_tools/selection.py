@@ -1,6 +1,8 @@
 """Validate independent step selection and failure strategy."""
 
+import os
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -35,9 +37,15 @@ def select(
     selected_steps: list[str] | None = None,
     selected_layers: list[str] | None = None,
     targeted_feedback: bool = False,
+    auto_focus: bool = False,
 ) -> RunSelection:
     """Resolve all selection and strategy inputs before running checks."""
     explicit = selected_steps is not None or selected_layers is not None
+    if auto_focus and (focus or explicit or all_steps or active_step):
+        raise ValueError("Automatic draft feedback cannot be combined with selection")
+    if auto_focus:
+        focus = True
+        targeted_feedback = True
     if targeted_feedback and not focus:
         raise ValueError("Targeted feedback requires exploratory focused mode")
     if active_step and (focus or explicit or all_steps):
@@ -73,14 +81,30 @@ def select(
     models: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
-    if all_steps:
+    if auto_focus and (
+        not override.exists() or _inherited_override(root, override, branch)
+    ):
+        steps = {
+            name: [
+                layer for layer in steps[name] if layer in {"static", "unit", "docs"}
+            ]
+            for name in active_names
+        }
+        if any(not layers for layers in steps.values()):
+            raise ValueError("Draft feedback needs an explicit build request")
+        selected_strategy = "fail-fast"
+        source = "automatic draft default"
+    elif all_steps:
         selected_strategy = "continue-on-error"
         source = "all-steps default"
     elif focus and not explicit and branch not in {"main", "dev"} and override.exists():
         data = yaml.safe_load(override.read_text(encoding="utf-8"))
         required = {"schema", "branch", "steps", "layers"}
         optional = {"run_strategy", "model_collections", "risk_reason"}
-        if not required <= set(data) <= required | optional:
+        if (
+            not isinstance(data, dict)
+            or not required <= set(data) <= required | optional
+        ):
             raise ValueError("Unknown or missing override keys")
         if data["schema"] != 1 or data["branch"] != branch:
             raise ValueError("Override schema or branch mismatch")
@@ -159,6 +183,31 @@ def select(
         risk_reason,
         targeted_feedback and bool(models),
     )
+
+
+def _inherited_override(root: Path, override: Path, branch: str) -> bool:
+    """Ignore only a different owner's byte-identical verified base request."""
+    if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+        return False
+    try:
+        current = override.read_bytes()
+        data = yaml.safe_load(current)
+        if not isinstance(data, dict):
+            return False
+        owner = data.get("branch")
+        if not isinstance(owner, str) or not owner.strip() or owner == branch:
+            return False
+        parents = subprocess.check_output(
+            ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
+        ).split()
+        if len(parents) != 3 or not re.fullmatch(r"[0-9a-f]{40}", parents[1]):
+            return False
+        before = subprocess.check_output(
+            ["git", "show", f"{parents[1]}:build.yml"], cwd=root
+        )
+        return before == current
+    except (OSError, subprocess.CalledProcessError, yaml.YAMLError):
+        return False
 
 
 def _validate(values: list[str], allowed: tuple[str, ...]) -> None:
