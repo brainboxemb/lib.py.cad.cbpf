@@ -178,3 +178,35 @@ status and check result fields for downstream readers. Document actual source
 locations and responsibilities. Do not change native inventory, worker count,
 modeling snapshots or consumer repos in this slice. Compare the full test
 inventory against #348 and measure before any further scheduling changes.
+
+### CI inventory (current implementation)
+
+| Check | Source / responsibility | Gate | Prerequisites / execution |
+| --- | --- | --- | --- |
+| lint, format | Ruff on snapshot src/tests/examples and shared tools | static | foreground |
+| api_preflight | docs_cli: source docs generation | docs | foreground, no native runtime |
+| api_contract | Optional snapshot tests/integration/test_docs_contract.py | docs | api_preflight |
+| dev_env, dev_install, versions | Isolated development Python and dependency evidence | setup | sequential dependency chain |
+| types | mypy snapshot and tools | static | dev_install |
+| architecture | Snapshot tests/static (imports, dependency rules, Stepdown Rule) | static | foreground, no CAD |
+| tooling_tests | Shared tools/tests except API owner cases | static | foreground, no CAD |
+| active_api_contract | tools/tests/test_api_contracts.py, active snapshot | static | foreground, no CAD |
+| historical_api_contracts | Same test, other declared API owners in all scope | static | may overlap in continue-on-error; required final gate |
+| composition_contract | Source composition inventory | static | foreground |
+| unit | Snapshot tests/unit with coverage | unit | dev_install |
+| clean_env, clean_install | Independently installed snapshot | setup | clean_env before clean_install |
+| integration | Snapshot tests/integration excluding separately run docs checks | integration | dev_install, clean_install |
+| api_examples | Contract example execution and expected IR | integration | clean_install |
+| runtime_health | Pull pinned image and verify identity/version | setup | selected cheap source checks |
+| backend | Native primary/extended inventory as selected | backend | dev_install, runtime_health; full primary uses 3 parallel workers |
+| composition_evidence | Native composition proof | backend | runtime_health; follows backend |
+| api_generate, api_validate | Generate observed evidence docs, validate | docs | source preflight; after backend if selected |
+| publication | ci.yml: verify source SHA, complete gates, publish build branch | workflow | full permanent qualification |
+| Pages, Extended | Independent workflows | workflow | successful permanent publication |
+
+Static reports: static.xml (snapshot architecture), tooling.xml, api-active.xml,
+api-historical.xml (only when other owners are selected). The existing static
+layer remains the aggregate status of these checks; old manifests still render.
+The report records each check's declared prerequisites and overlap eligibility,
+not a claim that every eligible operation actually ran concurrently. The
+underlying scheduler is unchanged. No new GitHub runner jobs or workers yet.

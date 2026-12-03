@@ -1,6 +1,4 @@
 import json
-import os
-import time
 from pathlib import Path
 
 import griffe
@@ -13,51 +11,6 @@ from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import _modeling_pages
 
 ROOT = Path(__file__).resolve().parents[2]
-
-
-def _contract_steps() -> list[Path]:
-    scope = os.environ.get("FORGE_CONTRACT_SCOPE", "all")
-    assert scope in {"all", "active"}
-    if scope == "active":
-        step = Path(os.environ["FORGE_STEP"]).resolve()
-        assert step.parent == ROOT and step.is_dir()
-        steps = [step]
-    else:
-        steps = sorted(ROOT.glob("step[0-9][0-9][0-9][0-9]"))
-    return [step for step in steps if (step / "api/modeling").is_dir()]
-
-
-@pytest.mark.parametrize("step", _contract_steps(), ids=lambda step: step.name)
-def test_real_contracts_and_bindings(step: Path, capsys) -> None:
-    started = time.perf_counter()
-    operations = load_contract(step)
-    parsed = time.perf_counter()
-    package = griffe.load(
-        "forge",
-        search_paths=[step / "src"],
-        allow_inspection=False,
-        resolve_aliases=True,
-    )
-    loaded = time.perf_counter()
-    validate_bindings(step, package, operations)
-    checked = time.perf_counter()
-    if step.name <= "step0010":
-        assert operations[0]["id"] == "primitives.box"
-    elif step.name <= "step0027":
-        assert operations[0]["id"] == "primitives2d.circle"
-    else:
-        assert operations[0]["id"] == "primitives2d.arc-by"
-    if step.name <= "step0007":
-        assert operations[0]["syntax"] == "Box(length, width, height)"
-    elif step.name == "step0008":
-        assert operations[0]["syntax"] == (
-            "Box(length, width, height, *, anchor=Anchor.CENTER)"
-        )
-    with capsys.disabled():
-        print(
-            f"API contract {step.name}: YAML {parsed - started:.3f}s, "
-            f"Griffe {loaded - parsed:.3f}s, bindings {checked - loaded:.3f}s"
-        )
 
 
 @pytest.mark.parametrize(

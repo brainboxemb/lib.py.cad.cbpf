@@ -195,6 +195,7 @@ def run_step(
             selection.strategy,
             runtime_cache,
             complete_docs=complete_docs,
+            contract_scope=contract_scope,
         )
         # Full SolidCraft primary runs may use independent native workers.
         # Focused work retains sequential fail-fast and collection ordering.
@@ -248,6 +249,14 @@ def run_step(
             "gates": {layer: gates[layer] for layer in layers},
             "layer_status": gates,
             "checks": {key: asdict(value) for key, value in results.items()},
+            "check_plan": {
+                check.name: {
+                    "layer": check.layer,
+                    "needs": list(check.needs),
+                    "overlap": check.overlap,
+                }
+                for check in checks
+            },
             "python": sys.version.split()[0],
             "dependencies": _dependencies(output),
             "model_collections": asdict(models),
@@ -281,6 +290,7 @@ def _checks(
     runtime_cache: Path,
     *,
     complete_docs: bool = True,
+    contract_scope: str = "active",
 ) -> list[Check]:
     host = sys.executable
     python = _python(dev)
@@ -369,13 +379,25 @@ def _checks(
                         "pytest",
                         *stop,
                         str(step / "tests/static"),
-                        str(root / "tools/tests"),
                         f"--junitxml={tests / 'static.xml'}",
                     ),
-                    overlap=True,
+                ),
+                Check(
+                    "tooling_tests",
+                    "static",
+                    (
+                        host,
+                        "-m",
+                        "pytest",
+                        *stop,
+                        str(root / "tools/tests"),
+                        f"--ignore={root / 'tools/tests/test_api_contracts.py'}",
+                        f"--junitxml={tests / 'tooling.xml'}",
+                    ),
                 ),
             ]
         )
+        checks.extend(_api_checks(root, step, tests, stop, contract_scope))
     if "static" in layers and (step / "composition.yml").is_file():
         checks.append(
             Check(
@@ -463,6 +485,9 @@ def _checks(
                 "format",
                 "api_preflight",
                 "api_contract",
+                "active_api_contract",
+                "architecture",
+                "tooling_tests",
                 "types",
                 "unit",
                 "integration",
@@ -555,6 +580,56 @@ def _checks(
                     ("api_generate",),
                 )
             )
+    return checks
+
+
+def _api_checks(
+    root: Path,
+    step: Path,
+    tests: Path,
+    stop: tuple[str, ...],
+    contract_scope: str,
+) -> list[Check]:
+    """Partition API contract owners without changing selected snapshots."""
+    if contract_scope not in {"active", "all"}:
+        raise ValueError(f"Unknown contract scope: {contract_scope}")
+    module = root / "tools/tests/test_api_contracts.py"
+    command = (sys.executable, "-m", "pytest", *stop)
+    checks = []
+
+    def node(owner: Path) -> str:
+        return f"{module}::test_real_contracts_and_bindings[{owner.name}]"
+
+    if (step / "api/modeling").is_dir():
+        checks.append(
+            Check(
+                "active_api_contract",
+                "static",
+                (
+                    *command,
+                    node(step),
+                    f"--junitxml={tests / 'api-active.xml'}",
+                ),
+            )
+        )
+    historical = [
+        node(owner)
+        for owner in sorted(root.glob("step[0-9][0-9][0-9][0-9]"))
+        if owner != step and (owner / "api/modeling").is_dir()
+    ]
+    if contract_scope == "all" and historical:
+        checks.append(
+            Check(
+                "historical_api_contracts",
+                "static",
+                (
+                    *command,
+                    *historical,
+                    f"--junitxml={tests / 'api-historical.xml'}",
+                ),
+                overlap=True,
+            )
+        )
     return checks
 
 
@@ -697,6 +772,29 @@ def _job_summary(summary: dict[str, Any]) -> None:
                     f"historical contracts: {step['contract_scope']}",
                 ]
             )
+        if checks := step.get("checks"):
+            lines.extend(
+                [
+                    "",
+                    f"### {step['step']} checks",
+                    "",
+                    "| Check | Layer | Status | Seconds | Prerequisites | Execution |",
+                    "| --- | --- | --- | ---: | --- | --- |",
+                ]
+            )
+            for name, result in checks.items():
+                spec = step.get("check_plan", {}).get(name, {})
+                needs = ", ".join(spec.get("needs", [])) or "—"
+                execution = (
+                    "Overlap eligible"
+                    if spec.get("overlap")
+                    and summary["run_strategy"] == "continue-on-error"
+                    else "Foreground"
+                )
+                lines.append(
+                    f"| {name} | {spec.get('layer', '—')} | {result['status']} | "
+                    f"{result['duration_seconds']:.1f} | {needs} | {execution} |"
+                )
         if plan := step.get("model_collections"):
             lines.append(
                 f"Requested: {plan['requested']}; effective: {plan['effective']}; "
