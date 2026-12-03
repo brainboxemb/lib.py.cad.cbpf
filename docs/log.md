@@ -651,3 +651,7 @@ S57 #239 passed exact-head run 47059774930 (1313 tests, 301 native; lint, format
 ## 2026-12-03 — S59 permanent evidence and S60 runtime priority
 
 Permanent dev run 47070352376 green: 172.30s runner, 122.56s backend, 418 SolidCraft and 4 Mitcad CLI launches. Maintainer requests SolidCraft 0.54.1 next (#246/change 0084), pending runtime release v0.3.11. Separate kernel effect from prior infrastructure gains. Composition deferred to S61.
+
+## 2026-12-03 — S60 SolidCraft 0.54.1 accepted
+
+#248 full run 47076243089 green: 1338 tests, 306 native; exact released digest and 0.54.1 CLI observed. Runner 229.1s, native 163.01s; 424 native CLI launches in two batch containers. Actual S59 0.53 modeled-thread migration passed. Merged dev 26f8e3c144872c92e1144ca3ce02035609798ec3. Permanent qualification pending. No measured kernel speedup claim. S61 #243 reconciled onto accepted S60; no stable promotion.
