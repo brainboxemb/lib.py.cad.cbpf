@@ -121,60 +121,49 @@ def guide_profile(half_mm, x_mm, z_mm, outer_mm, inner_mm):
     oz_mm = z_mm - outer_mm
     gx_mm = ix_mm + g_mm
     gz_mm = iz_mm + g_mm
-    a = (outer_mm - g_mm) / outer_mm
-    b = (outer_mm - wall_mm + g_mm) / outer_mm
-    tangent_mm = outer_mm * cadmath.sqrt(a * a - b * b)
-    end_mm = edge_mm + tangent_mm
-    ratio = outer_mm / (outer_mm - g_mm)
-    tx_mm = edge_mm + tangent_mm * ratio
-    tz_mm = oz_mm + (gz_mm - oz_mm) * ratio
-    ux_mm = ox_mm + (gx_mm - ox_mm) * ratio
+    # Tangent direction of the end rounding, and its half-angle bisectors.
+    cos_ratio = (outer_mm - wall_mm + g_mm) / (outer_mm - g_mm)
+    sin_ratio = cadmath.sqrt(1 - cos_ratio * cos_ratio)
+    half_sin = cadmath.sqrt((1 - cos_ratio) / 2)
+    half_cos = cadmath.sqrt((1 + cos_ratio) / 2)
+    end_mm = edge_mm + (outer_mm - g_mm) * sin_ratio
+    tx_mm = edge_mm + outer_mm * sin_ratio
+    tz_mm = oz_mm + outer_mm * cos_ratio
+    ux_mm = ox_mm + outer_mm * cos_ratio
 
-    start = (-end_mm, -iz_mm)
-    tangent_x = (-tx_mm, -tz_mm)
-    edge_x = (-edge_mm, -z_mm)
-    inner_x = (-x_mm - inner_mm, -z_mm)
-    inner_z = (-x_mm, -z_mm - inner_mm)
-    edge_z = (-x_mm, -edge_mm)
-    tangent_z = (-ux_mm, -tx_mm)
-    end_z = (-ix_mm, -end_mm)
-    bay_z = (-ix_mm, -jz_mm)
-    bay_x = (-jx_mm, -iz_mm)
     s = 0.7071067811865476
     return Path2D(
         [
-            Start(*start),
-            _tangent_arc(start, tangent_x, (-end_mm, -gz_mm), g_mm),
-            _tangent_arc(tangent_x, edge_x, (-edge_mm, -oz_mm), outer_mm),
-            LineTo(*inner_x),
+            Start(-end_mm, -iz_mm),
+            ArcTo(
+                through=(-end_mm - g_mm * half_cos, -gz_mm + g_mm * half_sin),
+                end=(-tx_mm, -tz_mm),
+            ),
+            ArcTo(
+                through=(-edge_mm - outer_mm * half_sin, -oz_mm - outer_mm * half_cos),
+                end=(-edge_mm, -z_mm),
+            ),
+            LineTo(-x_mm - inner_mm, -z_mm),
             ArcTo(
                 through=(-x_mm - inner_mm * (1 - s), -z_mm - inner_mm * (1 - s)),
-                end=inner_z,
+                end=(-x_mm, -z_mm - inner_mm),
             ),
-            LineTo(*edge_z),
-            _tangent_arc(edge_z, tangent_z, (-ox_mm, -edge_mm), outer_mm),
-            _tangent_arc(tangent_z, end_z, (-gx_mm, -end_mm), g_mm),
-            LineTo(*bay_z),
+            LineTo(-x_mm, -edge_mm),
+            ArcTo(
+                through=(-ox_mm - outer_mm * half_cos, -edge_mm - outer_mm * half_sin),
+                end=(-ux_mm, -tx_mm),
+            ),
+            ArcTo(
+                through=(-gx_mm + g_mm * half_sin, -end_mm - g_mm * half_cos),
+                end=(-ix_mm, -end_mm),
+            ),
+            LineTo(-ix_mm, -jz_mm),
             ArcTo(
                 through=(-jx_mm + bay_mm * s, -jz_mm + bay_mm * s),
-                end=bay_x,
+                end=(-jx_mm, -iz_mm),
             ),
             Close(),
         ]
-    )
-
-
-def _tangent_arc(start, end, center, radius_mm):
-    """Exact midpoint of a non-quarter circular transition."""
-    dx = (start[0] + end[0] - 2 * center[0]) / radius_mm
-    dy = (start[1] + end[1] - 2 * center[1]) / radius_mm
-    norm = cadmath.sqrt(dx * dx + dy * dy)
-    return ArcTo(
-        through=(
-            center[0] + radius_mm * (dx / norm),
-            center[1] + radius_mm * (dy / norm),
-        ),
-        end=end,
     )
 
 
