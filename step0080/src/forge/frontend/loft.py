@@ -24,7 +24,9 @@ def Loft(sections: list[Sketch], *, name: str | None = None) -> Shape:
         or not all(isinstance(s, Sketch) for s in sections)
     ):
         raise ForgeError(
-            "INVALID_LOFT", "Expected two completed Sketch objects.", "model_definition"
+            "INVALID_LOFT",
+            "Expected two completed Sketch objects.",
+            "model_definition",
         )
     first, second = sections
     require_owned(first, second)

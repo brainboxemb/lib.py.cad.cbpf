@@ -890,7 +890,9 @@ class SolidCraftBackend(Backend):
                 and command.operation != "new"
                 and identities != (target,)
             ):
-                raise self._invalid("Applied sketch feature must preserve its source body.")
+                raise self._invalid(
+                    "Applied sketch feature must preserve its source body."
+                )
             if step.expected_name is not None and identities != (step.expected_name,):
                 raise self._invalid("Native body did not preserve requested name.")
             if isinstance(command, RemoveCommand) and (

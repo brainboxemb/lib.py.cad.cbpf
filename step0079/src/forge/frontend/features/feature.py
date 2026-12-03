@@ -40,7 +40,9 @@ class Feature:
         _ACTIVE.reset(self._token)
         self._token = None
         if exc_type is None and self._intent is None:
-            raise _invalid("Feature context must contain one cut or native revolve join.")
+            raise _invalid(
+                "Feature context must contain one cut or native revolve join."
+            )
 
     def _reference(self, source: ShapeIR) -> str:
         """Resolve this exact authored operation on the source's left history."""

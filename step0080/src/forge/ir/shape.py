@@ -22,7 +22,6 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
 from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from forge.ir.presentation import MaterialIR, rgb_color
-from forge.ir.revolve import RevolveIR
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from forge.ir.primitives3d.hole import (
     CounterboreIR,
@@ -31,6 +30,7 @@ from forge.ir.primitives3d.hole import (
     HoleIR,
     HoleThreadIR,
 )
+from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.shared.diagnostics import ForgeError

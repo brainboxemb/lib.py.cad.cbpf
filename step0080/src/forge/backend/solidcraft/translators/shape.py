@@ -36,8 +36,8 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
 from forge.ir.presentation import MaterialIR
-from forge.ir.revolve import RevolveIR
 from forge.ir.primitives3d import BoxIR, CylinderIR
+from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
     AlignmentIR,
@@ -678,9 +678,11 @@ class ShapeTranslator:
             return len(commands) - 1
         if isinstance(geometry, RevolveIR):
             revolution = translate_revolve(geometry)
-            command = replace(revolution.command, body_name=shape.name)
+            revolve_command = replace(revolution.command, body_name=shape.name)
             commands.append(
-                PlannedCommand(command, revolution=revolution, expected_name=shape.name)
+                PlannedCommand(
+                    revolve_command, revolution=revolution, expected_name=shape.name
+                )
             )
             if position != (0, 0, 0):
                 commands.append(
@@ -689,9 +691,11 @@ class ShapeTranslator:
             return len(commands) - 1
         if isinstance(geometry, LoftIR):
             loft = translate_loft(geometry)
-            command = replace(loft.command, body_name=shape.name)
+            loft_command = replace(loft.command, body_name=shape.name)
             commands.append(
-                PlannedCommand(command, loft=loft, expected_name=shape.name)
+                PlannedCommand(
+                    loft_command, loft=loft, expected_name=shape.name
+                )
             )
             if position != (0, 0, 0):
                 commands.append(
@@ -740,10 +744,13 @@ class ShapeTranslator:
                 )
             left = self._realize(geometry.left, position, commands, copies)
             revolution = translate_revolve(right_geometry)
-            command = replace(revolution.command, operation=geometry.operation)
+            revolve_command = replace(revolution.command, operation=geometry.operation)
             commands.append(
                 PlannedCommand(
-                    command, left, revolution=revolution, expected_name=shape.name
+                    revolve_command,
+                    left,
+                    revolution=revolution,
+                    expected_name=shape.name,
                 )
             )
             return len(commands) - 1
@@ -762,10 +769,13 @@ class ShapeTranslator:
                 )
             left = self._realize(geometry.left, position, commands, copies)
             loft = translate_loft(right_geometry)
-            command = replace(loft.command, operation=geometry.operation)
+            loft_command = replace(loft.command, operation=geometry.operation)
             commands.append(
                 PlannedCommand(
-                    command, left, loft=loft, expected_name=shape.name
+                    loft_command,
+                    left,
+                    loft=loft,
+                    expected_name=shape.name,
                 )
             )
             return len(commands) - 1

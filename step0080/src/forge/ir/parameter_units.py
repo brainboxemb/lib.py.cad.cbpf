@@ -141,7 +141,10 @@ def _geometry_scalars(
                         role = "deg"
                 if isinstance(value, CurvedSlot2DIR) and field.name == "sweep":
                     role = "deg"
-                if isinstance(value, (CountersinkIR, RevolveIR)) and field.name == "angle":
+                if (
+                    isinstance(value, (CountersinkIR, RevolveIR))
+                    and field.name == "angle"
+                ):
                     role = "deg"
                 if isinstance(value, BodyPatternIR):
                     if field.name == "counts":
