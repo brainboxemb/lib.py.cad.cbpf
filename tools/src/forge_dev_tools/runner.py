@@ -121,6 +121,11 @@ def run_step(
             "FORGE_EVIDENCE": str(output),
             "FORGE_STEP": str(step),
             "FORGE_MODEL_PLAN": json.dumps(asdict(models)),
+            "FORGE_COMPOSITION_SOURCE": source,
+            "FORGE_COMPOSITION_EXPLORATORY": str(
+                int(selection.mode != "qualification")
+            ),
+            "FORGE_COMPOSITION_REQUIRE_ALL": str(int(not models.effective)),
             "FORGE_NATIVE_BATCH_MODE": (
                 os.environ.get("FORGE_NATIVE_BATCH_MODE", "batch")
                 if selection.mode == "focused"
@@ -245,6 +250,21 @@ def _checks(
                 ),
             ]
         )
+    if "static" in layers and (step / "composition.yml").is_file():
+        checks.append(
+            Check(
+                "composition_contract",
+                "static",
+                (
+                    host,
+                    "-m",
+                    "forge_dev_tools.composition",
+                    "validate",
+                    str(step),
+                    str(output),
+                ),
+            )
+        )
     if "unit" in layers:
         checks.append(
             Check(
@@ -337,6 +357,22 @@ def _checks(
                     ("dev_install", "runtime_health"),
                 ),
             ]
+        )
+    if "backend" in layers and (step / "composition.yml").is_file():
+        checks.append(
+            Check(
+                "composition_evidence",
+                "backend",
+                (
+                    host,
+                    "-m",
+                    "forge_dev_tools.composition",
+                    "collect",
+                    str(step),
+                    str(output),
+                ),
+                ("runtime_health",),
+            )
         )
     if "docs" in layers:
         checks.extend(

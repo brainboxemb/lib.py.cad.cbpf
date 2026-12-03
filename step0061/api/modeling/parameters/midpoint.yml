@@ -1,0 +1,26 @@
+id: parameters.midpoint
+name: midpoint
+form: function
+summary: Return the arithmetic mean of two scalars.
+description: |
+  This helper preserves symbolic parameter relationships when the input is symbolic.
+usage:
+  - description: Return the arithmetic mean of two scalars.
+    code: |
+      from forge import midpoint, Parameter
+
+      width_mm = Parameter("width_mm", 60)
+      _value = midpoint(width_mm, 40)
+parameters:
+  - name: a
+    type: Scalar
+    description: First numeric or symbolic scalar.
+  - name: b
+    type: Scalar
+    description: Second numeric or symbolic scalar.
+returns: Scalar
+return_description: Numeric value or symbolic expression.
+examples:
+  - name: Editable centered box
+    file: examples/parameter_box/model.py
+    expected_file: examples/parameter_box/expected-ir.yml
