@@ -7,7 +7,19 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import ArcTo, Axis, Close, LineTo, Parameter, Path2D, Plane, Sketch, Start
+from forge import (
+    ArcTo,
+    Axis,
+    Box,
+    Close,
+    Faces,
+    LineTo,
+    Parameter,
+    Path2D,
+    Plane,
+    Sketch,
+    Start,
+)
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
@@ -60,6 +72,67 @@ def test_existing_closed_guide_and_mirror_of_mirror(symbolic):
             (output / "reopen-session.json").write_text(
                 json.dumps(reopened.trace, indent=2)
             )
+
+
+def test_closed_guide_native_join_and_saved_edits():
+    """Join all four curved regions to one base in one native feature."""
+    output, command = _runtime("hub75_closed_guide_join")
+    edges = json.loads(FIXTURE.read_text())["edges"]
+    scale = Parameter("scale_ratio", 1, unit="")
+    height = Parameter("guide_height_mm", 3)
+    base = Box(100, 4, 100, name="Base")
+    with Sketch("Guide quadrants", plane=base.face(Faces.FRONT)) as sketch:
+        seed = _guide(edges, scale)
+        left = sketch.mirror(seed, Axis.Y)
+        sketch.mirror(seed, Axis.X)
+        sketch.mirror(left, Axis.X)
+    model = ModelIR(((base + sketch.extrude(height)).to_ir(),))
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        try:
+            result = forge.execute(model)
+            (sketch_id,) = result.created_sketches
+            identities = _verify(backend, sketch_id, edges, 1)
+            _verify_join(forge, edges, 1, 3)
+            commands = [c.to_dict() for c in backend.last_commands]
+            (extrude,) = [c for c in commands if c["command"] == "solid.extrude"]
+            assert extrude["params"]["operation"] == "join"
+            assert len(extrude["params"]["targets"]) == 1
+            assert not any(c["command"] == "solid.combine" for c in commands)
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
+        finally:
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        try:
+            _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+            assert _verify(reopened, sketch_id, edges, 1) == identities
+            _verify_join(fresh, edges, 1, 3)
+            for name, value in (("scale_ratio", 1.1), ("guide_height_mm", 5)):
+                change = _query(
+                    reopened, "parameters.change", {"name": name, "expression": value}
+                )
+                assert change["errors"] == []
+            assert _verify(reopened, sketch_id, edges, 1.1) == identities
+            _verify_join(fresh, edges, 1.1, 5)
+            fresh.save(output / "edited.sc")
+        finally:
+            (output / "reopen-session.json").write_text(
+                json.dumps(reopened.trace, indent=2)
+            )
+
+
+def _verify_join(forge, edges, scale, height):
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx(
+        100 * 4 * 100 + 4 * _area(edges) * scale**2 * height, abs=1e-4, rel=0
+    )
 
 
 def _guide(edges, scale):
