@@ -30,7 +30,7 @@ def test_enum_selects_only_reachable_feature(call, modifier):
         assert not model.parameters
     else:
         assert isinstance(body.geometry, EdgeModifierIR)
-        assert body.geometry.operation == modifier
+        assert body.geometry.kind == modifier
         assert {p.name: p.evaluate() for p in model.parameters} == {
             "inner_corner_size_mm": 4
         }
@@ -83,7 +83,7 @@ class Parent:
     choice = Choice.FIRST
     def build(self):
         Child(self.choice)
-        Child(choice=Choice.FIRST).at(x=50)
+        Child(choice=Choice.FIRST)
 
 model = Parent(choice)
 assert Base.choice is Choice.FIRST
