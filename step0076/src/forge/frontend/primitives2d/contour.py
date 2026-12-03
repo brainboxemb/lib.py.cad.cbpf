@@ -6,7 +6,6 @@ from dataclasses import replace
 from typing import Self
 
 from forge.frontend.authoring import register, require_owned
-
 from forge.frontend.named_references import (
     NamedReferences,
     SegmentReference,

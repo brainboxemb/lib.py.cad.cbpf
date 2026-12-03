@@ -74,19 +74,27 @@ def test_existing_closed_guide_and_mirror_of_mirror(symbolic):
             )
 
 
-def test_closed_guide_native_join_and_saved_edits():
+@pytest.mark.parametrize("independent", [False, True])
+def test_closed_guide_native_join_and_saved_edits(independent):
     """Join all four curved regions to one base in one native feature."""
-    output, command = _runtime("hub75_closed_guide_join")
+    output, command = _runtime(f"hub75_closed_guide_join_{independent}")
     edges = json.loads(FIXTURE.read_text())["edges"]
     scale = Parameter("scale_ratio", 1, unit="")
     height = Parameter("guide_height_mm", 3)
     base = Box(100, 4, 100, name="Base")
     with Sketch("Guide quadrants", plane=base.face(Faces.FRONT)) as sketch:
         seed = _guide(edges, scale)
-        left = sketch.mirror(seed, Axis.Y)
-        sketch.mirror(seed, Axis.X)
-        sketch.mirror(left, Axis.X)
-    model = ModelIR(((base + sketch.extrude(height)).to_ir(),))
+        if independent:
+            left = seed.copy().mirror(Axis.Y)
+            seed.copy().mirror(Axis.X)
+            left.copy().mirror(Axis.X)
+        else:
+            left = sketch.mirror(seed, Axis.Y)
+            sketch.mirror(seed, Axis.X)
+            sketch.mirror(left, Axis.X)
+    picks = [(sx * 25, sy * 12) for sx in (-1, 1) for sy in (-1, 1)]
+    extrusion = sketch.extrude(height, profiles=picks if independent else None)
+    model = ModelIR(((base + extrusion).to_ir(),))
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -101,6 +109,9 @@ def test_closed_guide_native_join_and_saved_edits():
             assert extrude["params"]["operation"] == "join"
             assert len(extrude["params"]["targets"]) == 1
             assert not any(c["command"] == "solid.combine" for c in commands)
+            if independent:
+                assert not sketch.to_ir().patterns
+                assert len(sketch.to_ir().entities) == 4
             forge.save(output / "model.sc")
             forge.screenshot(output / "preview.png")
         finally:

@@ -2,7 +2,17 @@
 
 import pytest
 
-from forge import ArcTo, Axis, Close, ForgeError, Parameter, Path2D, Polygon2D, Sketch, Start
+from forge import (
+    ArcTo,
+    Axis,
+    Close,
+    ForgeError,
+    Parameter,
+    Path2D,
+    Polygon2D,
+    Sketch,
+    Start,
+)
 from forge.ir.scalar import scalar_value
 from forge.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR
 

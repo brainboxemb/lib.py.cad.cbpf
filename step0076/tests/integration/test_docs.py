@@ -30,6 +30,8 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives2d.start",
         "primitives2d.text",
         "primitives2d.up",
+        "shape2d.copy",
+        "shape2d.mirror",
         "shape2d.named-geometry.segments",
         "shape2d.named-geometry.vertices",
         "primitives3d.box",

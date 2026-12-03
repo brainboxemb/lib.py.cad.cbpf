@@ -152,6 +152,23 @@ def pytest_collection_modifyitems(
             name: [item for item in stage if item.path.name in scope_modules]
             for name, stage in stages.items()
         }
+    if raw_shard := os.environ.get("FORGE_NATIVE_SHARD"):
+        modules = json.loads(raw_shard)
+        available = {item.path.name for stage in stages.values() for item in stage}
+        if (
+            scope != "primary"
+            or plan["requested"]
+            or not isinstance(modules, list)
+            or not modules
+            or any(not isinstance(name, str) for name in modules)
+            or len(modules) != len(set(modules))
+            or not set(modules) <= available
+        ):
+            raise pytest.UsageError("Invalid native qualification shard")
+        stages = {
+            name: [item for item in stage if item.path.name in modules]
+            for name, stage in stages.items()
+        }
     selected = [item for stage in stages.values() for item in stage]
     if not selected:
         raise pytest.UsageError("Empty native qualification selection")

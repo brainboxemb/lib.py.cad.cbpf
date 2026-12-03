@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
@@ -157,9 +157,36 @@ def run_step(
                 else "batch"
             ),
         }
+        env.pop("FORGE_NATIVE_SHARD", None)
         checks = _checks(
             root, step, output, layers, dev, clean, selection.strategy, runtime_cache
         )
+        # Full SolidCraft primary runs may use independent native workers.
+        # Focused work retains sequential fail-fast and collection ordering.
+        if (
+            native_scope == "primary"
+            and selection.mode == "qualification"
+            and selection.strategy == "continue-on-error"
+            and "backend" in layers
+        ):
+            workers = int(os.environ.get("FORGE_NATIVE_WORKERS", "2"))
+            if not 1 <= workers <= 4:
+                raise ValueError("Expected one to four native workers")
+            if workers > 1:
+                checks = [
+                    replace(
+                        check,
+                        command=(
+                            _python(dev),
+                            "-m",
+                            "forge_dev_tools.native_parallel",
+                            str(workers),
+                        ),
+                    )
+                    if check.name == "backend"
+                    else check
+                    for check in checks
+                ]
         results = CheckRunner(selection.strategy, output / "logs", env).run(
             checks, stopped
         )

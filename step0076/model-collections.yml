@@ -2,6 +2,7 @@ schema: 1
 collections:
   sketch-transformations:
     - test_closed_hub75_guide_native.py
+    - test_contour_transformations_native.py
   primary-smoke:
     - test_solidcraft_plate_composition_native.py
     - test_corner_bracket_face_provenance_native.py
@@ -23,6 +24,7 @@ collections:
     - test_independent_bodies.py
   sketch:
     - test_closed_hub75_guide_native.py
+    - test_contour_transformations_native.py
     - test_sketch_native.py
     - test_contour_native.py
     - test_extrude_native.py
@@ -171,3 +173,5 @@ dependencies:
 
   tests/backend/test_closed_hub75_guide_native.py: [sketch-transformations, sketch, patterns]
   tests/backend/fixtures/hub75_closed_guide.json: [sketch-transformations, sketch, patterns]
+
+  tests/backend/test_contour_transformations_native.py: [sketch-transformations, sketch]
