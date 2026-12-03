@@ -181,3 +181,41 @@ Maintainer requests #333 for the coupler; [change 0102](../changes/0102-reusable
    region each. Verify no independent duplicate sketch roots are emitted.
 
 The design remains a proposal, not authorization for new public signatures.
+
+### Retained seam evidence and optional reference patterns
+
+#336 exact head d583ef44a334ce6d60cc8c64da524a0c6ad84d7e, focused
+47184304720: 80 native selected tests, 312 deselected; all 80 passed,
+94 static/tool checks and 26 composition cases green. The rounded
+79/80 seam sections match the independently generated retained-source
+STEP comparison at existing 0.05 mm / 0.05 mm³ limits and pass saved size,
+fit and height edits. This qualifies the isolated native loft feasibility,
+not the full Forge public API or actual Center body.
+
+The retained Center optional reference sketches (145 and 153, same pinned
+source blob) have fixed expanded slots, with inactive slots displaced
+by 2*mid_size off the body. Prefer a native associative count rather than
+replicating this off-body workaround in Forge. Independently derived counts
+for the supported size rows (pitch 10, margin 4, mark width 0.8, hole d 3):
+
+| Size | Mark inset k | Active marks incl. center cross | Active holes |
+|---:|---:|---:|---:|
+| 60 | 5 | 13 | 8 |
+| 80 | 7 | 21 | 16 |
+| 100 | 9 | 29 | 24 |
+
+Marks: on four half-axes, half-pitch indices k=3 through
+floor((size/2-margin-mark_width/2)/(pitch/2)), bounded by retained max 10.
+Separate even/odd indices for major/minor length, preserve center cross.
+Holes: eight symmetric lanes with pitch indices k=2 through
+floor((size/2-margin-d/2)/pitch), bounded by retained max 4. Each lane
+begins at 20 mm. Orthogonal lane coordinates are source-derived
+round(mid_z/2/2.5)*2.5 and round(mid_x/2/2.5)*2.5 respectively.
+These are expected geometric counts from the pinned expressions, not yet
+a native pattern qualification. DEV S77 sketch patterns already accept
+dimensionless Scalar counts and original-inclusive count 1 in rectangular
+IR. Test native 1→2→3→1 count changes, repeated mirror/row identity, exact
+profile selection when curve counts change, and both straight/taper cuts
+following the same live sketch. A separate bounded test must prove those
+native semantics before claiming optional mark/hole parity. No new public
+general feature-group pattern contract is implied by #333.

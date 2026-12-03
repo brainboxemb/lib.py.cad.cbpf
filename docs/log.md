@@ -699,3 +699,12 @@ size/wall/guide sets, exact native arcs/mirrors and saved edits; no numeric
 freezing or new squared-length units. Isolated draft probes are not
 mergeable implementation candidates. Full consumer and public API
 qualification remain open. No historical or production/catalog edits.
+
+#336 exact seam follow-up d583ef44, focused 47184304720 green (80 native
+selected, 312 deselected, 94 static/tool checks, 26 composition cases).
+Retained rounded foot/tip sections independently compared with native
+STEP using existing 0.05 mm / 0.05 mm³ thresholds; saved size/fit/height
+edits passed. Optional Center reference counts derived from source
+expressions: 13/21/29 active marks including cross; 8/16/24 blind holes
+for 60/80/100. Native count edits with shared straight/taper profile
+remain unqualified. See S78–S79 design. No accepted step change.

@@ -240,7 +240,7 @@ reference, inspect counts/positions and feature history, test upstream
 parameter changes and save/reopen, measure code size, command count and
 runtime. Review actual gaps (grouped feature patterns, feature mirror,
 tapered geometry, etc.) before implementation; do not assume these
-contracts already exist. Native probes #336 (47182870676) confirmed retained mounting/locator feature patterns and saved edits; #338 (47184158921) confirmed actual three-size guide expressions, and #337 (47182672511) confirmed ordered reusable seat feasibility plus exact flat-ended reference taper. These are isolated synthetic-support proofs, not full consumer qualification. Optional reference holes still require a reviewed bounded extrusion start-offset/taper and sketch-reuse contract. Full configuration table parity remains a separate future requirement. Do not edit the production consumer.
+contracts already exist. Native probes #336 (47182870676) confirmed retained mounting/locator feature patterns and saved edits, and 47184304720 confirmed the retained seam loft with STEP comparison and saved edits; #338 (47184158921) confirmed actual three-size guide expressions, and #337 (47182672511) confirmed ordered reusable seat feasibility plus exact flat-ended reference taper. These are isolated synthetic-support proofs, not full consumer qualification. Optional reference holes still require a reviewed bounded extrusion start-offset/taper and sketch-reuse contract. Full configuration table parity remains a separate future requirement. Do not edit the production consumer.
 
 ### Deferred scope
 
