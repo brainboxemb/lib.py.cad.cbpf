@@ -31,7 +31,7 @@ def test_native_hole_plan(depth):
         "diameter": 6,
         "targets": ["Plate"],
     }
-    if depth != None:
+    if depth is not None:
         params["depth"] = 4
     assert plan[1].bind(["Plate"]).to_dict() == {
         "command": "solid.hole",

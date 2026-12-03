@@ -46,7 +46,8 @@ def test_native_plate_through_embedded_callback():
     reopened.open()
     try:
         reopened.call(
-            "execute", {"command": "doc.open", "params": {"path": str(design.resolve())}}
+            "execute",
+            {"command": "doc.open", "params": {"path": str(design.resolve())}},
         )
         fresh, backend = _guest(reopened)
         with fresh:
