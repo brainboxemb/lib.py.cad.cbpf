@@ -1,6 +1,6 @@
 """Public owner-local axis value for exact native revolutions."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.ir.coordinates import scalar_coordinates
@@ -13,6 +13,8 @@ from forge.shared.geometry import Axis, Vector
 class AxisLine:
     """A fixed direction through a possibly parametric owner-local point."""
 
+    direction: Axis | Vector = field(compare=False)
+    origin: tuple[Scalar, Scalar, Scalar] = field(compare=False)
     _intent: AxisLineIR
 
     def __init__(
@@ -37,6 +39,8 @@ class AxisLine:
                 "Expected a direction and XYZ origin.",
                 "model_definition",
             )
+        object.__setattr__(self, "direction", direction)
+        object.__setattr__(self, "origin", origin)
         x, y, z = (dimension_value(value) for value in origin)
         object.__setattr__(
             self,
