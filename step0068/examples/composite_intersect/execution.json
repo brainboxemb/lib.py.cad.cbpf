@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "ir_object_index": 0,
+  "execution_id": "11f2efee-204f-48a3-a501-1ccee01c1faa",
+  "simulated": false,
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -30.0,
+          -20.0,
+          -5.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 20.0,
+        "height": 20.0,
+        "operation": "new",
+        "corner": [
+          -15.0,
+          -10.0,
+          -10.0
+        ],
+        "body_name": "Box2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 20.0,
+        "height": 20.0,
+        "operation": "join",
+        "corner": [
+          -5.0,
+          -10.0,
+          -10.0
+        ],
+        "targets": [
+          "Box2"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "intersect",
+        "target": "Box",
+        "tools": [
+          "Box2"
+        ],
+        "keep_tools": false
+      }
+    }
+  ],
+  "command_types": [
+    "BoxCommand",
+    "BoxCommand",
+    "BoxCommand",
+    "CombineCommand"
+  ],
+  "session_evidence": "session.json"
+}
