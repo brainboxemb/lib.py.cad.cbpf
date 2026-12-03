@@ -227,6 +227,7 @@ def test_layer_dependencies() -> None:
         },
         "model_preprocessor.py": {"ast", "forge.model_parser"},
         "frontend/parameters.py": {
+            "enum",
             "__future__",
             "collections.abc",
             "contextlib",
@@ -363,6 +364,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/components/parameters.py": {
+            "enum",
             "inspect",
             "collections.abc",
             "contextlib",
