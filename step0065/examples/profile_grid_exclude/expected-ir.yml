@@ -1,0 +1,253 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": {
+              "type": "parameter",
+              "name": "width_cm",
+              "unit": "cm",
+              "expression": {
+                "type": "literal",
+                "value": 70
+              }
+            },
+            "width": 540,
+            "height": 15
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Hole grid",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": {
+                      "type": "parameter",
+                      "name": "width_cm",
+                      "unit": "cm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 70
+                      }
+                    },
+                    "width": 540,
+                    "height": 15
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "circle2d",
+                  "diameter": {
+                    "type": "parameter",
+                    "name": "hole_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 20
+                    }
+                  },
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "patterns": [
+                {
+                  "type": "rectangular_pattern",
+                  "source": {
+                    "kind": "entity",
+                    "index": 0
+                  },
+                  "count": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "function",
+                      "name": "floor",
+                      "arguments": [
+                        {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "parameter",
+                              "name": "width_cm",
+                              "unit": "cm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 70
+                              }
+                            },
+                            "right": {
+                              "type": "binary",
+                              "operator": "*",
+                              "left": {
+                                "type": "literal",
+                                "value": 2
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "margin_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 40
+                                }
+                              }
+                            }
+                          },
+                          "right": {
+                            "type": "parameter",
+                            "name": "pitch_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 76
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 1
+                    }
+                  },
+                  "spacing": {
+                    "type": "parameter",
+                    "name": "pitch_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 76
+                    }
+                  },
+                  "count2": {
+                    "type": "parameter",
+                    "name": "ny_count",
+                    "unit": "",
+                    "expression": {
+                      "type": "literal",
+                      "value": 7
+                    }
+                  },
+                  "spacing2": null,
+                  "direction": [
+                    1,
+                    0
+                  ],
+                  "direction2": null,
+                  "alignment": "center",
+                  "alignment2": "center",
+                  "reversed": false,
+                  "reversed2": false
+                }
+              ]
+            },
+            "distance": null,
+            "direction": null,
+            "through_all": true,
+            "profiles": {
+              "type": "pattern",
+              "pattern": 0,
+              "indices": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  6
+                ]
+              ],
+              "exclude": true
+            }
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_cm",
+      "unit": "cm",
+      "expression": {
+        "type": "literal",
+        "value": 70
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "margin_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 40
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "pitch_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 76
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "ny_count",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 7
+      }
+    }
+  ]
+}

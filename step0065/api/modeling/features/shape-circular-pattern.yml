@@ -1,0 +1,36 @@
+id: features.shape-circular-pattern
+name: circular_pattern
+form: method
+summary: Create a native circular body or feature pattern.
+description: |
+  Alignment is start, center or end; the original stays fixed. Reversal
+  flips placement and the extra side of an even centered count.
+  Counts include the original. Omit the source to copy the whole body (distinct terminal bodies).
+  Pass the exact previously applied Hole or cut tool as the first argument to repeat
+  that native operation. A named feature context is not required.
+  The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
+  or multiple-source histories and per-instance suppression are not qualified.
+usage:
+  - description: Pattern a body.
+    code: |
+      from forge import Axis, Box
+      
+      count_count = 4
+      angle_deg = 360
+      
+      seed = Box(10, 6, 4).move(x=30)
+      seed = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
+parameters:
+  - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
+  - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
+  - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Angular extent in degrees.}
+  - {name: axis, type: "Axis | Vector", kind: keyword-only, default: Axis.Z, default_kind: symbol, description: Axis through owner origin.}
+  - {name: alignment, type: "str", kind: keyword-only, default: start, description: Start (default), center or end position of the original.}
+  - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+returns: Shape
+return_description: Pattern result.
+examples:
+  - name: circular pattern
+    file: examples/shape_pattern_circular/model.py
+    expected_file: examples/shape_pattern_circular/expected-ir.yml

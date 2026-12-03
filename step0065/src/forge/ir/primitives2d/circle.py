@@ -1,0 +1,30 @@
+"""Authored circle profile."""
+
+from dataclasses import dataclass
+
+from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
+from forge.ir.primitives2d.profile import ProfileIR, validate_position
+from forge.ir.scalar import ScalarIR
+
+
+@dataclass(frozen=True)
+class Circle2DIR(ProfileIR):
+    """Circle in sketch-local coordinates."""
+
+    diameter: float | ScalarIR
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate dimensions and location."""
+        object.__setattr__(
+            self, "diameter", positive_scalar_dimension(self.diameter, "diameter")
+        )
+        validate_position(self.position)
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize authored geometry."""
+        return {
+            "type": "circle2d",
+            "diameter": dimension_dict(self.diameter),
+            "position": [dimension_dict(value) for value in self.position],
+        }
