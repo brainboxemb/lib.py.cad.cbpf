@@ -430,3 +430,23 @@ direct Shell true offset/open ends and saved edits stay primary. No composition
 proof nodes reference the Tube matrix. Full original coverage stays executable;
 record exact old/new node mapping, run primary and independently prove
 extended. Remaining old tests stay explicitly pending; no invented review.
+
+## S81 ownership and scope acceptance evidence
+
+Exact source 7f77a5ba passed ready run 47306400530 (153.7 s runner,
+106.2 s primary native, 393 exact primary cases on three workers, 1046
+unit, 52 source integration, 154 tooling, docs/composition green). Compare
+160.7/112.8 s for the no-reduction S81 checkpoint; these are observed times,
+not a controlled A/B speed guarantee. Independent extended run 47306400663
+passed all six selected cases in 54.0 s native / 75.3 s runner, including
+the three existing consumer regressions and full X/Y/oval Tube saved edits.
+Retired two Mitcad nodes were collected but not executed. Artifact 15827240224
+contains the exact extended evidence. Remove the temporary read-only proof
+workflow before merge; the standard independent extended lane remains.
+The S80 and S81 src/api/examples/runtime tree/blob IDs are identical.
+S81 has 75 primary, four extended and two retired modules. 67 primary
+modules remain transitional, explicitly pending review; the inventory has
+40 documented and 562 pending test functions. This is actual adoption,
+not a claim that the full old suite has been reviewed. Next native review
+priority: orthogonal reusable-seat edit matrix and exact signed-extrusion
+consumer case. No new modeling or consumer repository changes in this step.
