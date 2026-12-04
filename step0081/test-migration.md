@@ -154,3 +154,20 @@ migration preserves these primary cases and the existing extended scope.
 The three existing extended consumer cases retain the exact independently
 pinned reference bytes, parameter/edit assertions and native tolerances.
 The remaining legacy tests are explicitly pending, not silently reviewed.
+
+## Public Tube saved-edit scope
+
+| Original Tube case | Primary proof | Full saved-edit proof |
+| --- | --- | --- |
+| round X | x-initial | Extended X |
+| round Y | y-initial | Extended Y |
+| round Z | z-saved-edits | Primary Z |
+| rectangular anchor | rect-saved-edits | Primary rectangle |
+| oval anchor | oval-initial | Extended oval |
+
+The original three public documentation examples and all direct adapter Shell
+geometry, true ellipse offset/opening, wall/height edits and persistence remain
+primary. No composition proof refers to the relocated Tube edit matrix.
+Both scopes use the same independent wall-volume formula. Complete saved-edit
+matrices execute in Extended, not retired. The primary tests still observe all
+initial anchor geometries and two full representative saved edit sequences.

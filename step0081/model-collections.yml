@@ -7,6 +7,7 @@ collections:
     - test_revolve_native.py
     - test_hub75_revolve_native.py
   tube-family:
+    - test_tube_saved_edits.py
     - test_public_tube.py
     - test_adapter_shell.py
     - test_public_shell.py
@@ -195,6 +196,7 @@ dependencies:
   tests/native_legacy/test_contour_transformations_native.py: [sketch-transformations, sketch]
 
   tests/integration/forge/test_public_tube.py: [tube-family, shell, primitives]
+  tests/integration/extended/test_tube_saved_edits.py: [tube-family, shell, primitives]
   src/forge/frontend/primitives3d/tube.py: [tube-family, shell, primitives]
 
   tests/native_legacy/test_hole_composition_native.py: [hole-composition, holes]
