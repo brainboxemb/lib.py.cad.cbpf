@@ -769,9 +769,7 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
     specs = data["specifications"]
     root = folder / "specifications"
     operations = {op["id"]: op for op in data["operations"]}
-    geometry = {
-        entry["concept"]: entry for entry in data.get("geometry_types", [])
-    }
+    geometry = {entry["concept"]: entry for entry in data.get("geometry_types", [])}
     family_links: dict[str, list[tuple[str, str]]] = {}
     category_titles = {
         category["id"]: category["title"]
@@ -796,7 +794,9 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         unknown = set(family["api"]) - operations.keys() - geometry.keys()
         if unknown:
             raise ValueError(f"Unknown normalized API IDs: {sorted(unknown)}")
-        selected = [operations[api_id] for api_id in family["api"] if api_id in operations]
+        selected = [
+            operations[api_id] for api_id in family["api"] if api_id in operations
+        ]
         selected_geometry = [
             geometry[api_id] for api_id in family["api"] if api_id in geometry
         ]
@@ -908,7 +908,9 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         if not key:
             lines.extend(["", "[Verification matrix](verification-matrix/)"])
         _page(root / key / "_index.md", title, "\n".join(lines))
-    _verification_matrix(root, specs["verifications"], data.get("verification"), family_links)
+    _verification_matrix(
+        root, specs["verifications"], data.get("verification"), family_links
+    )
 
 
 def _verification_matrix(
@@ -961,7 +963,9 @@ def _verification_matrix(
             f"{len(linked) if linked else 'Unmapped'} | "
             f"{_cell(status_text) if status_text else '—'} |"
         )
-    _page(root / "verification-matrix/index.md", "Verification matrix", "\n".join(lines))
+    _page(
+        root / "verification-matrix/index.md", "Verification matrix", "\n".join(lines)
+    )
 
 
 def _verification_cases(identifier: str, observed: dict[str, Any] | None) -> list[str]:
