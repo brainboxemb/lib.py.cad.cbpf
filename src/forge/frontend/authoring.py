@@ -66,6 +66,19 @@ def require_owned(*objects: object) -> None:
             )
 
 
+def require_copy_source(source: object) -> None:
+    """Allow copies only of an earlier root in the active design scope."""
+    scope = _SCOPE.get()
+    if scope is not None and (
+        scope.component or scope.roots.get(id(source)) is not source
+    ):
+        raise ForgeError(
+            "INVALID_OCCURRENCE_SOURCE",
+            "Copy a completed component or occurrence in the design root.",
+            "model_definition",
+        )
+
+
 def register(result: object, *operands: object, intent: object | None = None) -> None:
     """Replace consumed roots by identity and retain their owner records."""
     scope = _SCOPE.get()

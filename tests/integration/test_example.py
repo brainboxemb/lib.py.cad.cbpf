@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0016'); "
+        "assert not requires('forge-dev-step0017'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -535,3 +535,125 @@ def test_independent_roots_connector() -> None:
         json.dumps({**asdict(result), "status": "passed"}, indent=2)
     )
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+
+
+@pytest.mark.parametrize("case", ["component_context", "component_decorator"])
+def test_component_example(case):
+    folder = STEP / "examples" / case
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    fixture = json.loads(
+        (STEP / "examples/component_context/connector-fixture.json").read_text()
+    )
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ir)
+    (part,) = result.created_components
+    assert (part.component, part.occurrence) == (17, 31)
+    assert part.bodies == ("LocalBox", "LocalCylinder")
+    assert result.created_bodies == ("LocalBox", "LocalCylinder", "RootBox")
+    assert result.simulated
+    assert [item["request"] for item in backend.trace if "request" in item] == [
+        item["request"] for item in fixture
+    ]
+    evidence = Path(os.environ["FORGE_EVIDENCE"]) / "examples"
+    output = evidence / case
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    stub = evidence / ("stub_" + case)
+    stub.mkdir(parents=True, exist_ok=True)
+    (stub / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [
+                    command.to_dict() for command in backend.last_commands
+                ],
+            },
+            indent=2,
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("component", None), ("occurrence", True), ("parent", 2), ("grounded", "yes")],
+)
+def test_invalid_component_identity(field, value):
+    folder = STEP / "examples/component_context"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    fixture = json.loads((folder / "connector-fixture.json").read_text())[:3]
+    payload = fixture[2]["response"]["result"]["content"][0]
+    observed = json.loads(payload["text"])
+    observed[field] = value
+    payload["text"] = json.dumps(observed)
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    with forge:
+        with pytest.raises(ForgeError) as error:
+            forge.execute(ir)
+    assert error.value.code == "BACKEND_INVALID_RESPONSE"
+
+
+def test_linked_copy():
+    folder = STEP / "examples/linked_copy"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ir)
+    (part,) = result.created_components
+    first, second = result.created_occurrences
+    assert (part.component, part.occurrence) == (17, 31)
+    assert (first.component, first.occurrence, first.source) == (17, 42, 31)
+    assert (second.component, second.occurrence, second.source) == (17, 58, 42)
+    assert result.created_bodies == ("LocalBox",)
+    assert [item["request"] for item in backend.trace if "request" in item] == [
+        item["request"] for item in fixture
+    ]
+    evidence = Path(os.environ["FORGE_EVIDENCE"]) / "examples"
+    output = evidence / "linked_copy"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    simulated = evidence / "stub_linked_copy"
+    simulated.mkdir(parents=True, exist_ok=True)
+    (simulated / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [
+                    command.to_dict() for command in backend.last_commands
+                ],
+            },
+            indent=2,
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [{"component": 18, "occurrence": 42}, {"component": 17, "occurrence": 31}],
+)
+def test_bad_copy_identity(payload):
+    folder = STEP / "examples/linked_copy"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    fixture = json.loads((folder / "connector-fixture.json").read_text())[:6]
+    fixture[-1]["response"]["result"]["content"][0]["text"] = json.dumps(payload)
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
+    with forge:
+        with pytest.raises(ForgeError) as error:
+            forge.execute(ir)
+    assert error.value.code == "BACKEND_INVALID_RESPONSE"

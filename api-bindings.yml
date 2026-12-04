@@ -1,6 +1,7 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
-method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch]
+method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence]
+result_types: [forge.Occurrence]
 decorators: [forge.component]
 constructors:
   - forge.Component
@@ -117,3 +118,15 @@ operations:
     return_type: forge.Component
     evidence: forge.component
     evidence_case: component_decorator
+  components.copy:
+    symbols: [forge.Component.copy]
+    owner: forge.Component
+    return_type: forge.Occurrence
+    evidence: forge.Occurrence
+    evidence_case: linked_copy
+  components.copy-occurrence:
+    symbols: [forge.Occurrence.copy]
+    owner: forge.Occurrence
+    return_type: forge.Occurrence
+    evidence: forge.Occurrence
+    evidence_case: linked_copy

@@ -8,10 +8,17 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from forge.backend import Backend, BodyMeasurement, ComponentResult, ExecutionResult
+from forge.backend import (
+    Backend,
+    BodyMeasurement,
+    ComponentResult,
+    ExecutionResult,
+    OccurrenceResult,
+)
 from forge.backend.solidcraft.commands import Command, MoveCommand
 from forge.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
+    CopyOccurrenceCommand,
     CreateComponentCommand,
 )
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
@@ -19,7 +26,7 @@ from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
-from forge.ir.component import ComponentIR
+from forge.ir.component import ComponentIR, OccurrenceIR
 from forge.ir.model import ModelIR
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
@@ -114,7 +121,9 @@ class SolidCraftBackend(Backend):
                     "Extrude an independent planar profile or use a named Sketch.",
                     "backend_translation",
                 )
-            if any(isinstance(obj, ComponentIR) for obj in model.objects):
+            if any(
+                isinstance(obj, (ComponentIR, OccurrenceIR)) for obj in model.objects
+            ):
                 return self._execute_components(model, execution_id)
             bodies, sketches, features = self._execute_solids(model)
             return ExecutionResult(
@@ -185,22 +194,51 @@ class SolidCraftBackend(Backend):
         sketches: list[int] = []
         features: list[int] = []
         components: list[ComponentResult] = []
+        occurrences: list[OccurrenceResult] = []
+        placed: dict[int, tuple[int, int]] = {}
         # Validate all solid plans before making any native edit.
-        groups: list[tuple[ComponentIR | None, ModelIR]] = []
+        groups: list[tuple[ComponentIR | OccurrenceIR | None, ModelIR | None]] = []
         root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
         for obj in model.objects:
-            if isinstance(obj, ComponentIR):
+            if isinstance(obj, (ComponentIR, OccurrenceIR)):
                 if root_objects:
                     groups.append((None, ModelIR(tuple(root_objects))))
                     root_objects = []
-                groups.append((obj, ModelIR(obj.objects)))
+                groups.append(
+                    (
+                        obj,
+                        ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None,
+                    )
+                )
             else:
                 root_objects.append(obj)
         if root_objects:
             groups.append((None, ModelIR(tuple(root_objects))))
         for _, group in groups:
-            self._shape_translator.plan_model(group)
+            if group is not None:
+                self._shape_translator.plan_model(group)
         for component, group in groups:
+            if isinstance(component, OccurrenceIR):
+                source_component, source_occurrence = placed[id(component.source)]
+                copy = CopyOccurrenceCommand(source_occurrence)
+                self._last_commands += (copy,)
+                observed = self._payload(session.call("execute", copy.to_dict()))
+                new_id = observed.get("occurrence")
+                if (
+                    type(observed.get("component")) is not int
+                    or observed["component"] != source_component
+                    or type(new_id) is not int
+                    or new_id <= 0
+                    or any(new_id == item[1] for item in placed.values())
+                ):
+                    raise self._invalid("Invalid linked occurrence identity.")
+                assert isinstance(new_id, int)
+                placed[id(component)] = (source_component, new_id)
+                occurrences.append(
+                    OccurrenceResult(source_component, new_id, source_occurrence)
+                )
+                continue
+            assert group is not None
             if component is not None:
                 create = CreateComponentCommand(component.name)
                 self._last_commands += (create,)
@@ -219,9 +257,8 @@ class SolidCraftBackend(Backend):
                     or not name
                     or type(grounded) is not bool
                     or any(
-                        item.component == component_id
-                        or item.occurrence == occurrence_id
-                        for item in components
+                        item[0] == component_id or item[1] == occurrence_id
+                        for item in placed.values()
                     )
                 ):
                     raise self._invalid(
@@ -239,6 +276,7 @@ class SolidCraftBackend(Backend):
                 components.append(
                     ComponentResult(component_id, occurrence_id, name, local, grounded)
                 )
+                placed[id(component)] = (component_id, occurrence_id)
                 activate = ActivateComponentCommand(0)
                 self._last_commands += (activate,)
                 active = self._payload(session.call("execute", activate.to_dict()))
@@ -252,6 +290,7 @@ class SolidCraftBackend(Backend):
             tuple(sketches),
             tuple(features),
             tuple(components),
+            tuple(occurrences),
         )
 
     def _execute_solids(
