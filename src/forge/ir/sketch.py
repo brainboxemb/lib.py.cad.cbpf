@@ -128,7 +128,9 @@ class SketchIR:
                 )
             x, y, z = self.rotation
             object.__setattr__(
-                self, "rotation", (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z"))
+                self,
+                "rotation",
+                (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
             )
         if not isinstance(self.entities, tuple) or not all(
             isinstance(entity, SketchEntityIR) for entity in self.entities
