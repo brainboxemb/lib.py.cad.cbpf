@@ -15,6 +15,7 @@ from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
 from forge.backend.solidcraft.pattern_alignment import native_alignment
+from forge.backend.solidcraft.presentation import presentation_shapes
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
@@ -30,6 +31,7 @@ from forge.backend.solidcraft.translators.primitives3d.torus import TorusTransla
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
+from forge.ir.presentation import MaterialIR
 from forge.ir.primitives3d import BoxIR, CylinderIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
@@ -87,6 +89,9 @@ class PlannedCommand:
     named_transforms: tuple[Matrix4, ...] = ()
     hole_face: Face | None = None
     attachment: AttachmentPlan | None = None
+    material: MaterialIR | None = None
+    appearance: str | None = None
+    presentation_owner: int | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -163,6 +168,8 @@ class ShapeTranslator:
                 if attached is None
                 else attached
             )
+            if attached is not None:
+                commands[index] = _presentation(commands[index], obj)
             roots.append(index)
             realized[id(obj)] = index
         for index in dict.fromkeys(copies.results.values()):
@@ -172,7 +179,14 @@ class ShapeTranslator:
             for dependency in (step.target, step.tool):
                 if dependency is None:
                     continue
-                command = commands[dependency].command
+                source = commands[dependency]
+                if source.presentation_owner is not None and not isinstance(
+                    step.command, (CopyBodyCommand, RemoveCommand)
+                ):
+                    raise _copy_error(
+                        "Apply material and appearance after geometry operations."
+                    )
+                command = source.command
                 if (
                     isinstance(command, PatternCommand)
                     and command.feature_source is None
@@ -182,6 +196,16 @@ class ShapeTranslator:
                     )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
+        expected = {id(shape) for shape in presentation_shapes(model)}
+        assigned = {
+            step.presentation_owner
+            for step in commands
+            if step.presentation_owner is not None
+        }
+        if assigned != expected:
+            raise _copy_error(
+                "Presentation must belong to an exact final body or copy source."
+            )
         return commands, tuple(roots)
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
@@ -328,6 +352,7 @@ class ShapeTranslator:
                     "operation": type(shape.geometry).__name__,
                 },
             ) from error
+        commands[index] = _presentation(commands[index], shape)
         if shape.feature_name is not None:
             if shape.feature_name in copies.named_features:
                 raise _copy_error("Duplicate named feature in owner.")
@@ -353,7 +378,9 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Move a copied body using an explicit move operation."
                 )
-            commands.append(PlannedCommand(CopyBodyCommand(copy.name), index))
+            commands.append(
+                _presentation(PlannedCommand(CopyBodyCommand(copy.name), index), copy)
+            )
             result = len(commands) - 1
             copies.results[id(copy)] = result
             self._emit_copies(copy, result, commands, copies)
@@ -825,6 +852,19 @@ class _CopyPlan:
                 self.names.add(candidate)
                 return candidate
             index += 1
+
+
+def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
+    if shape.material is None and shape.appearance is None:
+        return step
+    if isinstance(step.command, PatternCommand) and step.command.feature_source is None:
+        raise _copy_error("Presentation requires exactly one final body.")
+    return replace(
+        step,
+        material=shape.material,
+        appearance=shape.appearance,
+        presentation_owner=id(shape),
+    )
 
 
 def _operation_source(commands: list[PlannedCommand], source: int, name: str) -> int:

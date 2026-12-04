@@ -85,6 +85,8 @@ def test_public_api_and_qualified_evidence() -> None:
         "body.rename",
         "body.segments",
         "body.vertices",
+        "body.with-appearance",
+        "body.with-material",
         "booleans.add",
         "booleans.cut",
         "booleans.cut2d",
@@ -157,6 +159,8 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "shape.face(selector)" in reference
     assert "shape.copy(*, name=None)" in reference
     assert "shape.rename(name)" in reference
+    assert "shape.with_material(name, *, density_g_cm3, color=None)" in reference
+    assert "shape.with_appearance(color)" in reference
     assert "shape.name" in reference
     assert "shape.name()" not in reference
     assert "Parameter(name, value, *, unit=None)" in reference

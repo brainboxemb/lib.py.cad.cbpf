@@ -592,6 +592,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.ir.presentation",
             "forge.frontend.primitives3d.hole",
             "forge.frontend.named_references",
             "forge.frontend.provenance",
@@ -858,7 +859,18 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.frame",
             "forge.ir.shape",
         },
+        "ir/presentation.py": {"math", "re", "dataclasses", "forge.shared.diagnostics"},
+        "backend/solidcraft/presentation.py": {
+            "collections.abc",
+            "dataclasses",
+            "typing",
+            "forge.backend.solidcraft.commands.command",
+            "forge.ir.presentation",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+        },
         "ir/shape.py": {
+            "forge.ir.presentation",
             "forge.ir.coordinates",
             "forge.ir.primitives3d.hole",
             "forge.ir.operations.origin",
@@ -935,6 +947,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.ir.presentation",
+            "forge.backend.solidcraft.presentation",
             "forge.backend.solidcraft.commands.align",
             "forge.backend.execution",
             "collections.abc",
@@ -1030,6 +1044,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.ir.presentation",
+            "forge.backend.solidcraft.presentation",
             "forge.backend.references",
             "forge.shared.geometry.frame",
             "forge.backend.solidcraft.commands.align",

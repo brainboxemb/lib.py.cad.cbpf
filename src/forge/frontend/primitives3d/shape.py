@@ -19,6 +19,7 @@ from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.hole import Hole, PlacedHole
 from forge.frontend.provenance import contours
 from forge.frontend.transformations.rotation import rotation_arguments
+from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -212,6 +213,40 @@ class Shape:
                 "INVALID_BODY_NAME", "Expected a body name.", "model_definition"
             )
         result = Shape(ShapeIR(BodyRenameIR(self._intent, label), name=label))
+        register(result, self)
+        return result
+
+    def with_material(
+        self, name: str, *, density_g_cm3: float, color: str | None = None
+    ) -> Shape:
+        """Assign physical material intent to the final body.
+
+        Args:
+            name: Design-owned material name.
+            density_g_cm3: Positive density in grams per cubic centimeter.
+            color: Optional opaque RGB hex default material look.
+
+        Returns:
+            A new shape with unchanged geometry.
+        """
+        require_owned(self)
+        result = Shape(
+            replace(self._intent, material=MaterialIR(name, density_g_cm3, color))
+        )
+        register(result, self)
+        return result
+
+    def with_appearance(self, color: str) -> Shape:
+        """Override the final body's display color independently of material.
+
+        Args:
+            color: Opaque RGB hex color.
+
+        Returns:
+            A new shape with unchanged geometry and density.
+        """
+        require_owned(self)
+        result = Shape(replace(self._intent, appearance=rgb_color(color)))
         register(result, self)
         return result
 

@@ -75,6 +75,8 @@ class Plan:
         ):
             native_scalar(dimension)
         shapes.append(shape)
+        if any(s.material is not None or s.appearance is not None for s in shapes):
+            raise unsupported("Material and appearance are not qualified on Mitcad.")
         return cls(tuple(reversed(shapes)), model.parameters)
 
 

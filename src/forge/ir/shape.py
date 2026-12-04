@@ -20,6 +20,7 @@ from forge.ir.dimensions import (
 )
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
+from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from forge.ir.primitives3d.hole import (
     CounterboreIR,
@@ -86,6 +87,8 @@ class ShapeIR:
     name: str | None = None
     feature_name: str | None = None
     operation_name: str | None = None
+    material: MaterialIR | None = None
+    appearance: str | None = None
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
@@ -111,6 +114,12 @@ class ShapeIR:
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
         object.__setattr__(self, "name", body_label(self.name))
+        if self.material is not None and not isinstance(self.material, MaterialIR):
+            raise ForgeError(
+                "INVALID_MATERIAL", "Expected typed material.", "model_definition"
+            )
+        if self.appearance is not None:
+            object.__setattr__(self, "appearance", rgb_color(self.appearance))
         if self.feature_name is not None:
             if not isinstance(self.geometry, HoleIR) and (
                 not isinstance(self.geometry, BooleanIR)
@@ -415,6 +424,10 @@ class ShapeIR:
             result["feature"] = self.feature_name
         if self.operation_name is not None:
             result["operation_name"] = self.operation_name
+        if self.material is not None:
+            result["material"] = self.material.to_dict()
+        if self.appearance is not None:
+            result["appearance"] = self.appearance
         return result
 
 

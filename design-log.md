@@ -1,7 +1,14 @@
-# Step0068 design log
+# Step0069 design log
 
-Approved change 0091 (#273), accepted S67 predecessor 2b72f90c15c73f7fc8d83361a30c491daec4bde4. Production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Production CornerBracket command sequence uses 11 profile vertices, fixed XYZ seeds and native implicit tangent chain; no public generated operation selector. S68 extends the public vocabulary rather than transplanting the old implementation. Existing Feature cut-pattern and exact-selection defaults unchanged.
+Change 0092 / #281, accepted S68 d8894e2f514d1818a657456257b3c977abbef115.
+Design PR #285 and native probe #283: run 47109787184 passed all 345 native tests
+and 26 composition cases; overall format gate failed, corrected separately.
 
-Neutral ShapeIR operation_name and ordered receiver history are separate from feature_name. Plan binds each operation selector to an exact ancestor command index; the backend captures observed native face history only for required operations and binds current edge indices. Scope exact surviving generated face boundaries; no claims about renamed/split faces, persistent vertices, copy/join, arbitrary cut-generated topology or Mitcad. Fail closed, even on partial loss of generated face names. Native probe #276 run 47098626506 passed, #278 run 47098919561 passed all native cases including full six-segment CornerBracket with production STEP comparison; formatting only failed. Public contract and full authoring qualification pending.
+Candidate: immutable ShapeIR material and appearance values, no new geometry
+operation. Native assignment after the observed result, explicit color last.
+Reuse matching design materials; fail on conflicts. Independent native copies
+inherit presentation. Mitcad rejects annotated shapes. Initial bounded final-body
+contract; further preflight, exact identity and native public API tests required.
+This is not qualification or permission to change frozen snapshots.
 
-Focused 47103482343: 968 unit, 51 integration, 75 architecture, 341 native, 1 docs, 26 composition cases all passed. Full public six-segment CornerBracket including native operations, wedge cuts, 16 holes, pinned production STEP comparison and saved edit passed. Only five Ruff formatting diffs failed; applied exact corrections. Final exact-head qualification pending.
+Run 47115716256: native material creation reports its default look name as the material name, not Custom. Corrected exact observed contract; keep opacity/card/PBR validation. Fixed stale package metadata assertion, explicit architecture allowlists and API bindings. Copy plan test now binds the observed source before serializing; failed engine session test uses read-only backend measurement to verify no mutation. Full qualification still required.

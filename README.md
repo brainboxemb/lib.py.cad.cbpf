@@ -1,3 +1,5 @@
-# Step0068 — Named operations and backend topology provenance
+# Step0069 — Native material and appearance
 
-Change 0091, #273. Candidate pending qualification. Named fillet/chamfer operation identity is separate from Feature cut patterns. Native generated-face evidence resolves current edges.
+Change 0092, #281. Candidate under development. Final-body physical material and
+independent explicit RGB appearance are neutral metadata, lowered only to
+observed native body identities. The production library and S68 are unchanged.
