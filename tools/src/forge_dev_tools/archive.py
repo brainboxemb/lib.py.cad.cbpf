@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 ARCHIVE = "refs/heads/archive/steps"
+TAG_PREFIX = "refs/tags/snapshot/"
 INDEX = "docs/history/snapshots.json"
 STEP = re.compile(r"step[0-9]{4}")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -94,7 +95,7 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
     for step, row in sorted(legacy.items()):
         _add_tag(pushes, refs, step, row["commit"])
     tree = _git(repo, "rev-parse", f"{source}^{{tree}}")
-    tag = refs.get(f"refs/tags/{name}")
+    tag = refs.get(f"{TAG_PREFIX}{name}")
     if tag:
         if _git(repo, "rev-parse", f"{tag}^{{tree}}") != tree:
             raise ValueError("An archived milestone cannot be changed")
@@ -136,8 +137,8 @@ def maintenance_entries(
     tip = refs[ARCHIVE]
     _git(repo, "merge-base", "--is-ancestor", legacy[max(legacy)]["commit"], tip)
     for ref, commit in refs.items():
-        name = ref.removeprefix("refs/tags/")
-        if not ref.startswith("refs/tags/") or not STEP.fullmatch(name):
+        name = ref.removeprefix(TAG_PREFIX)
+        if not ref.startswith(TAG_PREFIX) or not STEP.fullmatch(name):
             continue
         if name in legacy:
             if commit != legacy[name]["commit"]:
@@ -189,7 +190,7 @@ def _remote_refs(repo: Path) -> dict[str, str]:
 
 
 def _add_tag(pushes: list[str], refs: dict[str, str], step: str, commit: str) -> None:
-    ref = f"refs/tags/{step}"
+    ref = f"{TAG_PREFIX}{step}"
     if ref in refs and refs[ref] != commit:
         raise ValueError(f"Immutable tag differs: {step}")
     if ref not in refs:

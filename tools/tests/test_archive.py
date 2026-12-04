@@ -93,6 +93,12 @@ def test_archive_exact_source_and_evidence(tmp_path: Path) -> None:
     assert git("rev-parse", f"{commit}^1") == parent
     assert git("rev-parse", f"{commit}^2") == source
     assert archive_accepted(repo, source, evidence) == commit
+    tags = git("ls-remote", "--tags", "origin").splitlines()
+    assert {line.split()[1] for line in tags} == {
+        "refs/tags/snapshot/step0000",
+        "refs/tags/snapshot/step0001",
+        "refs/tags/snapshot/step0002",
+    }
     assert [row["step"] for row in maintenance_entries(repo, "all")] == [
         "step0000",
         "step0001",

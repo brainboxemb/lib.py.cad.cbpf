@@ -13,7 +13,7 @@ Permanent dev publication succeeded in run 47321038582.
   For migration, each archived root tree equals the original step subtree byte
   for byte, and the original full-layout commit remains an ancestor. Record
   the exact archive commit, tree and legacy source/layout in a versioned index.
-  Use step tags as immutable aliases, never move an existing tag. A missing tag
+  Use `snapshot/stepXXXX` tags as immutable aliases, never move an existing tag. A missing tag
   is not permission to substitute a different snapshot.
 - Keep original accepted evidence/manifests on build branches and preserve their
   source/tree provenance. Do not invent historical acceptance or recompute
@@ -39,6 +39,13 @@ Permanent dev publication succeeded in run 47321038582.
 | D | Historical source resolution and Pages | existing main/dev/history links and evidence compatibility |
 | E | Archive and explicit maintenance workflow | immutable tags/index; reproducible selection; no automatic historical rebuild |
 | F | Review governance, consumer paths and qualify | source equivalence, all required S83 gates, publication and reviewed merge |
+
+## Tag namespace
+
+Maintainer correction 2026-12-04: reserve `snapshot/stepXXXX` for historical
+snapshots, distinct from release tags and the `archive/steps` branch. The
+initial unprefixed step tags are replaced once with identical commit targets.
+Thereafter do not delete, move or reuse accepted snapshot tags.
 
 ## Migration checkpoint
 

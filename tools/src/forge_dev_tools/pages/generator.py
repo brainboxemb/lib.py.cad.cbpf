@@ -624,7 +624,7 @@ class SiteGenerator:
             if revision and self._source.root_tree(revision) == row["tree"]:
                 return revision
             return None
-        revision = self._source.revision(f"refs/tags/{step}")
+        revision = self._source.revision(f"refs/tags/snapshot/{step}")
         if (
             revision
             and "step.txt" in self._source.files(revision)
