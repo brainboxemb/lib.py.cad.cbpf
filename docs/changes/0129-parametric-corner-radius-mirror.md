@@ -34,3 +34,13 @@ if needed to verify the eventual solution. Keep existing named contour,
 edge provenance and sketch fillet contracts intact.
 
 No production Forge or external CAD edits. No new public contract.
+
+## Additional control: directly authored whole cross
+
+Maintainer request 2026-12-04: compare the full twelve-corner cross drawn
+as one Path2D with twelve native fillets and zero mirrors against the
+quadrant-based paths. No internal seam lines or origin corner. Identical
+analytic full volume, bounds, radii, saved rows and tolerances. This is a
+diagnostic, not a change to the public API or the CAD consumer.
+The first native run 47371574449 reproduced the identical k10/k11/k15/k16
+flip on a single quadrant; mirror is not necessary to trigger it.

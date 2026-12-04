@@ -52,6 +52,27 @@ def _quadrant(h, a, b, ro, ri, explicit):
     )
 
 
+def _full_cross(h, a, b, ro, ri):
+    """Author all twelve corners of the final cross, without quadrant seams."""
+    return Path2D(
+        [
+            Start(-a, h, radius=ro),
+            LineTo(a, h),
+            LineTo(a, b, radius=ro),
+            LineTo(h, b, radius=ri),
+            LineTo(h, -b, radius=ro),
+            LineTo(a, -b, radius=ro),
+            LineTo(a, -h, radius=ri),
+            LineTo(-a, -h, radius=ro),
+            LineTo(-a, -b, radius=ro),
+            LineTo(-h, -b, radius=ri),
+            LineTo(-h, b, radius=ro),
+            LineTo(-a, b, radius=ro),
+            Close(radius=ri),
+        ]
+    )
+
+
 def _expected(row, count):
     size, wall, depth = row
     h = size / 2
@@ -87,31 +108,44 @@ def _verify(backend, query, sketch_id, output, label, row, count):
 
 
 @pytest.mark.parametrize(
-    ("count", "explicit"), [(1, False), (2, False), (4, False), (4, True)]
+    ("count", "explicit", "direct"),
+    [
+        (1, False, False),
+        (2, False, False),
+        (4, False, False),
+        (4, True, False),
+        (4, False, True),
+    ],
 )
 def test_rounded_cross_saved_edits(
-    count, explicit, native_case, forge_session, native_session, native_query
+    count, explicit, direct, native_case, forge_session, native_session, native_query
 ):
     """Given: The retained exact cross dimensions and native sketch mirrors.
     When: Save/reopen and atomically edit size, wall and extrusion depth.
     Then: Every row is closed and matches independent analytic cross geometry.
     """
     case = f"rounded_cross_{count}_{'arcs' if explicit else 'radii'}"
+    if direct:
+        case += "_direct"
     output, command = native_case(case)
-    model = _model(count, explicit)
+    model = _model(count, explicit, direct=direct)
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(model)
         (sketch_id,) = result.created_sketches
         commands = [c.to_dict() for c in backend.last_commands]
         (output / "commands.json").write_text(json.dumps(commands, indent=2))
-        assert sum(c["command"] == "sketch.mirror" for c in commands) == count - 1
+        mirrors = 0 if direct else count - 1
+        assert sum(c["command"] == "sketch.mirror" for c in commands) == mirrors
+        if direct:
+            assert sum(c["command"] == "sketch.line" for c in commands) == 1
+            assert sum(c["command"] == "sketch.fillet" for c in commands) == 12
         _verify(backend, native_query, sketch_id, output, "initial", _ROWS[0], count)
         forge.save(output / "model.sc")
     with native_session(output, command, "reopen-session.json") as backend:
         _edit_saved(backend, native_query, sketch_id, output, count)
 
 
-def _model(count, explicit):
+def _model(count, explicit, *, direct=False):
     size = Parameter("size_mm", 80)
     wall = Parameter("wall_mm", 4)
     depth = Parameter("base_depth_mm", 3)
@@ -122,12 +156,15 @@ def _model(count, explicit):
     ro = cadmath.min(6, cadmath.min(a, b) - 0.01)
     ri = cadmath.min(10, h - cadmath.max(a, b) - 0.01)
     with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
-        seed = _quadrant(h, a, b, ro, ri, explicit)
-        if count >= 2:
-            left = sketch.mirror(seed, Axis.Y)
-            if count == 4:
-                sketch.mirror(seed, Axis.X)
-                sketch.mirror(left, Axis.X)
+        if direct:
+            _full_cross(h, a, b, ro, ri)
+        else:
+            seed = _quadrant(h, a, b, ro, ri, explicit)
+            if count >= 2:
+                left = sketch.mirror(seed, Axis.Y)
+                if count == 4:
+                    sketch.mirror(seed, Axis.X)
+                    sketch.mirror(left, Axis.X)
     return ModelIR((sketch.extrude(depth, name="Center").to_ir(),))
 
 
@@ -135,9 +172,7 @@ def _edit_saved(backend, query, sketch_id, output, count):
     query(backend, "doc.open", {"path": str(output / "model.sc")})
     _verify(backend, query, sketch_id, output, "reopen", _ROWS[0], count)
     for index, row in enumerate(_ROWS[1:], 1):
-        changes = dict(
-            zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True)
-        )
+        changes = dict(zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True))
         response = query(backend, "parameters.change", {"changes": changes})
         (output / f"edit-{index}.json").write_text(json.dumps(response, indent=2))
         if response["errors"]:
