@@ -24,3 +24,14 @@ frontend or calls to Forge. Native lifecycle fixtures contain only setup,
 transport and evidence writing. Assertions are visible in the test functions;
 the ellipse observation helper performs explicit queries and returns raw
 results, and mathematical helpers compute independent expected values.
+
+## Source unit migration
+
+Separate public shell and tube construction from direct backend translation,
+command serialization, shell binding and scripted notification handling.
+The old combined Shell intent+translation test becomes two owner tests.
+Engine lifecycle uses only a mock of the abstract Backend interface, including
+primary-error preservation when cleanup also fails. All cases document their
+Given/When/Then in code. The source unit and source integration runs must not
+create any native runtime batch. The remaining mixed test_backend.py cases
+are not yet migrated; no claim of full unit suite migration.

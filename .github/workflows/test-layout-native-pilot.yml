@@ -38,6 +38,8 @@ jobs:
           mkdir -p "$FORGE_EVIDENCE/tests"
           python -m forge_dev_tools.test_layout "$owner" "$FORGE_EVIDENCE/tests/review-inventory.json"
           cd "$owner"
+          python -m pytest tests/unit --junitxml="$FORGE_EVIDENCE/tests/unit.xml" -q
+          test ! -f "$FORGE_EVIDENCE/runtime-batch.json"
           python -m pytest tests/integration --ignore=tests/integration/backend --ignore=tests/integration/forge --ignore=tests/integration/extended --ignore=tests/integration/retired -q
           test ! -f "$FORGE_EVIDENCE/runtime-batch.json"
           python -m forge_dev_tools.runtime "$owner" "$FORGE_EVIDENCE"
