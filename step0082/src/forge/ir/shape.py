@@ -1466,8 +1466,7 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
         extent = upper if projection > 0 else lower
         point = _sum_coordinates(origin, _scale_vector(extent, axis))
     elif projection == 0 and (
-        abs(dot(normal, sketch_frame.x)) == 1
-        or abs(dot(normal, sketch_frame.y)) == 1
+        abs(dot(normal, sketch_frame.x)) == 1 or abs(dot(normal, sketch_frame.y)) == 1
     ):
         extent = _profile_side_extent(geometry, sketch_frame, normal)
         point = _sum_coordinates(origin, _scale_vector(extent, normal))
@@ -1538,9 +1537,7 @@ def _scale_vector(value: ScalarValue, vector: XYZ) -> ScalarXYZ:
     return scale_scalar(value, x), scale_scalar(value, y), scale_scalar(value, z)
 
 
-def _project_coordinates(
-    point: ScalarXYZ, direction: tuple[float, ...]
-) -> ScalarValue:
+def _project_coordinates(point: ScalarXYZ, direction: tuple[float, ...]) -> ScalarValue:
     """Project scalar coordinates without evaluating their dependencies."""
     a, b, c = (
         scale_scalar(value, factor)

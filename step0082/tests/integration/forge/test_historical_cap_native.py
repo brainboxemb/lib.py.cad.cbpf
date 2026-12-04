@@ -11,7 +11,9 @@ from forge.ir import ModelIR
 
 
 @pytest.mark.parametrize("patterned", [False, True])
-def test_historical_xz_caps_join_cut_and_saved_edit(native_case, native_query, patterned):
+def test_historical_xz_caps_join_cut_and_saved_edit(
+    native_case, native_query, patterned
+):
     """Keep the original base front even when a later feature protrudes.
 
     Given: A 60 x 40 XZ base, named depth 10, and historical cap references.
@@ -252,7 +254,9 @@ def _verify_rotated(forge, backend, query, sketches, width, depth):
         assert plane["y_dir"] == pytest.approx(y_dir)
 
 
-def test_current_union_datum_switches_support_after_saved_edit(native_case, native_query):
+def test_current_union_datum_switches_support_after_saved_edit(
+    native_case, native_query
+):
     """Distinguish a current union support from either historical operand.
 
     Given: Two partly overlapping XY extrusions with independently editable
@@ -300,7 +304,9 @@ def test_current_union_datum_switches_support_after_saved_edit(native_case, nati
                     reopened, "parameters.change", {"name": name, "expression": value}
                 )
                 assert changed["errors"] == []
-            _verify_union(fresh, reopened, native_query, result.created_sketches[2:], a, b)
+            _verify_union(
+                fresh, reopened, native_query, result.created_sketches[2:], a, b
+            )
 
 
 def _verify_union(forge, backend, query, sketches, a, b):
