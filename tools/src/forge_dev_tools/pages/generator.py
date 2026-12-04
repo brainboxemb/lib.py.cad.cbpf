@@ -876,7 +876,7 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
             family_links.setdefault(item["id"], []).append((key, family["title"]))
             lines.extend(
                 [
-                    f"### {_cell(item['id'])}",
+                    f"### {_cell(item['id'])} {{#{item['id'].lower()}}}",
                     "",
                     "Verifies: " + _cell(", ".join(item["verifies"])),
                     "",
@@ -934,15 +934,15 @@ def _verification_matrix(
         lines.extend(["**Diagnostic evidence only** (focused or dirty source).", ""])
     lines.extend(
         [
-            "| Verification | Family | Logical tests | Observed cases |",
-            "| --- | --- | --- | --- |",
+            "| Verification | Verifies | Family | Logical tests | Observed cases |",
+            "| --- | --- | --- | --- | --- |",
         ]
     )
     tests = (observed or {}).get("tests", [])
     for verification in verifications:
         identifier = verification["id"]
         links = [
-            f"[{_cell(title)}](../{key}/)"
+            f"[{_cell(title)}](../{key}/#{identifier.lower()})"
             for key, title in family_links.get(identifier, [])
         ]
         linked = [test for test in tests if identifier in test["verifies"]]
@@ -958,9 +958,12 @@ def _verification_matrix(
         status_text = ", ".join(
             f"{status}: {count}" for status, count in sorted(counts.items())
         )
+        logical = str(len(linked)) if linked else "Unmapped"
+        if observed is None:
+            logical = "Unavailable"
         lines.append(
-            f"| {_cell(identifier)} | {', '.join(links) or '—'} | "
-            f"{len(linked) if linked else 'Unmapped'} | "
+            f"| {_cell(identifier)} | {_cell(', '.join(verification['verifies']))} | "
+            f"{', '.join(links) or '—'} | {logical} | "
             f"{_cell(status_text) if status_text else '—'} |"
         )
     _page(
@@ -970,9 +973,11 @@ def _verification_matrix(
 
 def _verification_cases(identifier: str, observed: dict[str, Any] | None) -> list[str]:
     """Describe only declared test links and the outcomes actually observed."""
+    if observed is None:
+        return ["Evidence: **Mapping unavailable**.", ""]
     tests = [
         test
-        for test in (observed or {}).get("tests", [])
+        for test in observed.get("tests", [])
         if identifier in test["verifies"]
     ]
     if not tests:
