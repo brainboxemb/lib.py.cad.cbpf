@@ -11,6 +11,10 @@ from forge_dev_tools.native_parallel import verify_junit
 
 _GATES = {"static", "unit", "integration", "docs", "backend"}
 _SELECTION = ("collected", "selected", "omitted", "retired")
+_REQUIRED_REPORTS = {
+    "api-active.xml", "backend.xml", "docs.xml", "integration.xml",
+    "static.xml", "tooling.xml", "unit.xml",
+}
 
 
 def audit_migration(
@@ -54,13 +58,14 @@ def audit_migration(
         (candidate, new_selection["selected"]),
     ):
         verify_junit(ET.parse(root / "tests/backend.xml").getroot(), selected)
-    old_composition = _composition(baseline, moves)
-    new_composition = _composition(candidate, {})
+    old_composition = _composition(baseline, baseline_sha, moves)
+    new_composition = _composition(candidate, candidate_sha, {})
     old_cases, new_cases = old_composition["cases"], new_composition["cases"]
     composition = {
         **_set_delta(set(old_cases), set(new_cases)),
         "changed": sorted(
-            key for key in old_cases.keys() & new_cases.keys()
+            key
+            for key in old_cases.keys() & new_cases.keys()
             if old_cases[key] != new_cases[key]
         ),
         "gaps_equal": old_composition["gaps"] == new_composition["gaps"],
@@ -113,14 +118,17 @@ def main() -> None:
     pairs = [value.split("=", 1) for value in args.move]
     if any(len(pair) != 2 for pair in pairs):
         parser.error("--move requires OLD=NEW")
-    moves = dict(pairs)
+    moves = {pair[0]: pair[1] for pair in pairs}
     if len(moves) != len(pairs):
         parser.error("Duplicate source path")
     print(
         json.dumps(
             audit_migration(
-                args.baseline, args.candidate, args.baseline_sha,
-                args.candidate_sha, moves,
+                args.baseline,
+                args.candidate,
+                args.baseline_sha,
+                args.candidate_sha,
+                moves,
             ),
             indent=2,
         )
@@ -133,11 +141,13 @@ def _manifest(root: Path, sha: str) -> dict[str, Any]:
     gates = manifest.get("gates", {})
     if (
         not re.fullmatch(r"[a-f0-9]{40}", sha)
+        or not re.fullmatch(r"step[0-9]{4}", str(manifest.get("step")))
         or manifest.get("source_sha") != sha
         or report.get("source_sha") != sha
         or report.get("step") != manifest.get("step")
         or report.get("schema") != 1
         or report.get("source_clean") is not True
+        or report.get("runtime") != _read(root / "runtime.json")
         or manifest.get("exploratory") is not False
         or report.get("exploratory") is not False
         or manifest.get("native_scope") != "primary"
@@ -211,7 +221,7 @@ def _junit_name(name: str, moves: dict[str, str]) -> str:
         old_module = old.removesuffix(".py").replace("/", ".")
         new_module = new.removesuffix(".py").replace("/", ".")
         if owner == old_module or owner.startswith(old_module + "."):
-            owner = new_module + owner[len(old_module):]
+            owner = new_module + owner[len(old_module) :]
             break
     return owner + sep + member
 
@@ -237,13 +247,24 @@ def _suites(root: Path, moves: dict[str, str]) -> dict[str, dict[str, str]]:
                 "passed",
             )
         result[report.name] = cases
-    if "backend.xml" not in result:
-        raise ValueError("Missing native JUnit report")
+    if not _REQUIRED_REPORTS <= result.keys():
+        raise ValueError("Missing required full-primary JUnit report")
     return result
 
 
-def _composition(root: Path, moves: dict[str, str]) -> dict[str, Any]:
+def _composition(
+    root: Path, sha: str, moves: dict[str, str]
+) -> dict[str, Any]:
     data = _read(root / "composition.json")
+    if (
+        data.get("schema") != 1
+        or data.get("source_sha") != sha
+        or data.get("exploratory") is not False
+        or data.get("native_scope") != "primary"
+        or data.get("require_all") is not True
+        or data.get("result") != "passed"
+    ):
+        raise ValueError("Expected exact complete composition evidence")
     cases = {}
     for case in data["cases"]:
         key = case["id"]
