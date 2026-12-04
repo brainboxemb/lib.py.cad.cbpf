@@ -218,15 +218,20 @@ class SolidCraftBackend(Backend):
                 for obj in model.objects
             ):
                 result = self._execute_components(
-                    model, execution_id, configuration_names=names
+                    model,
+                    execution_id,
+                    configuration_names=names if model.configuration is not None else None,
                 )
                 if model.configuration is not None:
                     apply_configuration(
-                        model.configuration, model.parameters, names, self._configuration_call
+                        model.configuration,
+                        model.parameters,
+                        names,
+                        self._configuration_call,
                     )
                 return result
             bodies, sketches, features = self._execute_solids(
-                model, configuration_names=names
+                model, configuration_names=names if model.configuration is not None else None
             )
             if model.configuration is not None:
                 apply_configuration(
@@ -402,7 +407,11 @@ class SolidCraftBackend(Backend):
                 assert isinstance(component_id, int)
                 child_bodies: list[str] = []
                 nested = self._execute_components(
-                    group, execution_id, component_id, child_bodies, configuration_names
+                    group,
+                    execution_id,
+                    component_id,
+                    child_bodies,
+                    configuration_names,
                 )
                 local = nested.created_bodies
                 owned = tuple(child_bodies)
