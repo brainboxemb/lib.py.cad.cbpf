@@ -308,3 +308,29 @@ all native prerequisites and publication gates. Only select clean preparation
 when integration is selected. Report eligibility, dependency edges and elapsed
 wall time; host variability precludes asserting a controlled overall gain.
 No native worker count change or snapshot/test scope change in this slice.
+
+## Follow-up — publish evidence without materializing historical worktrees
+
+#353 accepted at 3b555a24, full ready run 47293094692 passed (159.8 s,
+113.7 s backend, 392 exact nodes). The logs prove clean_env overlapped
+with dev_install and clean_install with types; no concurrent pip writes
+against the same source. Permanent run pending at this checkpoint.
+
+The #352 permanent publication logs show about 9 s fetching evidence,
+12 s materializing a complete historical worktree, and about 9 s for
+replacement/commit/push. Avoid the checkout entirely. Fetch only the
+current target commit (depth one), read its tree into a temporary index,
+and stage only the selected evidence directories directly from build/.
+Write a tree and create a commit whose parent is the exact observed
+build-branch tip (or no parent at bootstrap). Preserve every other tree
+entry and the full remote commit history. Never modify the source index,
+source branch or historical evidence. Validate exact qualification scope,
+source revision and successful gates before publishing. Check source and
+target freshness again immediately before push; use an exact target lease
+so a concurrent update cannot be overwritten. The lease is only a compare-
+and-swap guard: the constructed commit always extends the observed tip.
+Keep immutable evidence SHA output and independent workflow dispatches.
+Exercise bootstrap, updates, deleted artifacts, unchanged publication,
+stale source/target, validation failures and a shallow source checkout
+against a local bare remote before accepting. A live timing is required
+before claiming publication speedup. No native test or snapshot changes.
