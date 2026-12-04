@@ -73,6 +73,28 @@ class SketchEntityCommand(Command):
 
 
 @dataclass(frozen=True)
+class SketchTextCommand(SketchEntityCommand):
+    """Create editable lettering with dynamically observed native curves."""
+
+    text: str
+    height: float | str
+    font: str
+    at: tuple[float | str, float | str]
+
+    def to_dict(self) -> dict[str, object]:
+        """Emit native text intent, not approximated glyph geometry."""
+        return {
+            "command": "sketch.text",
+            "params": {
+                "text": self.text,
+                "height": self.height,
+                "font": self.font,
+                "at": list(self.at),
+            },
+        }
+
+
+@dataclass(frozen=True)
 class SketchRectangleCommand(SketchEntityCommand):
     """Draw a centered rectangle in the active sketch."""
 

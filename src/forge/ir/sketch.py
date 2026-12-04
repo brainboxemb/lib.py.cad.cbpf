@@ -19,6 +19,7 @@ from forge.ir.primitives2d.rectangle import Rectangle2DIR
 from forge.ir.primitives2d.regular_polygon import RegularPolygon2DIR
 from forge.ir.primitives2d.rounded_rectangle import RoundedRectangle2DIR
 from forge.ir.primitives2d.slot import CurvedSlot2DIR, StraightSlot2DIR
+from forge.ir.primitives2d.text import Text2DIR
 from forge.ir.sketch_pattern import (
     CircularPatternIR,
     RectangularPatternIR,
@@ -48,6 +49,7 @@ __all__ = [
     "SketchEntityIR",
     "SketchIR",
     "StraightSlot2DIR",
+    "Text2DIR",
 ]
 
 
@@ -60,6 +62,7 @@ SketchEntityIR = (
     | RegularPolygon2DIR
     | StraightSlot2DIR
     | CurvedSlot2DIR
+    | Text2DIR
 )
 
 

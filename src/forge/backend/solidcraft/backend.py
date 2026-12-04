@@ -38,6 +38,7 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchEntityCommand,
     SketchFinishCommand,
     SketchFixPointsCommand,
+    SketchTextCommand,
 )
 from forge.backend.solidcraft.commands.sketch_pattern import (
     SketchConstructionCommand,
@@ -65,6 +66,7 @@ from forge.backend.solidcraft.presentation import (
     validate_existing_material,
 )
 from forge.backend.solidcraft.session import SolidCraftSession
+from forge.backend.solidcraft.text import observe_text, text_regions
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
@@ -1018,6 +1020,8 @@ class SolidCraftBackend(Backend):
         patterns: list[tuple[str, ...]] = []
         construction: set[str] = set()
         constrained_curves: set[str] = set()
+        text_link: str | None = None
+        text_command: SketchTextCommand | None = None
         for command in commands[1:-1]:
             if isinstance(command, SketchPatternCommand):
                 pattern_curves = self._execute_sketch_pattern(
@@ -1042,6 +1046,12 @@ class SolidCraftBackend(Backend):
             self._last_commands += (command,)
             result = self._payload(session.call("execute", command.to_dict()))
             ids = result.get("curves")
+            if isinstance(command, SketchTextCommand):
+                text_link, observed = observe_text(result)
+                text_command = command
+                curves.update(observed)
+                verify_curves = True
+                continue
             expected = command.curve_count
             if (
                 not isinstance(ids, list)
@@ -1210,6 +1220,9 @@ class SolidCraftBackend(Backend):
             except (KeyError, TypeError, ValueError) as error:
                 raise self._invalid(str(error)) from error
         selected: tuple[tuple[str, ...], ...] = ()
+        if text_command is not None:
+            assert text_link is not None
+            selected = text_regions(inspected, text_link, text_command, curves)
         if selection is not None:
             pattern_commands = [
                 command

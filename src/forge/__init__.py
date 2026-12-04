@@ -31,6 +31,7 @@ from forge.frontend import (
     SlotOverall2D,
     Sphere,
     Start,
+    Text2D,
     Torus,
     Up,
 )
@@ -117,6 +118,7 @@ __all__ = [
     "SlotCenterPoint2D",
     "SlotCenterToCenter2D",
     "SlotOverall2D",
+    "Text2D",
     "Reference",
     "Sketch",
     "SketchPattern",

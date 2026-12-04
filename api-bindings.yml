@@ -6,6 +6,7 @@ decorators: [forge.component]
 function_modules: [forge.cadmath]
 functions: [forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
+  - forge.Text2D
   - forge.SlotArcCenter2D
   - forge.SlotArcThreePoint2D
   - forge.SlotCenterToCenter2D
@@ -571,6 +572,13 @@ operations:
     return_type: forge.RoundedRectangle2D
     evidence: forge.RoundedRectangle2D
     evidence_case: rounded_rectangle2d
+
+  primitives2d.text:
+    symbols: [forge.Text2D.__init__]
+    return_type: forge.Text2D
+    evidence: forge.Text2D
+    evidence_case: text2d
+    stub: not verified
 
   primitives2d.ellipse:
     symbols: [forge.Ellipse2D.__init__]

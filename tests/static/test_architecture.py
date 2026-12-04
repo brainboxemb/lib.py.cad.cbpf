@@ -469,6 +469,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "frontend/primitives2d/__init__.py": {
+            "forge.frontend.primitives2d.text",
             "forge.frontend.primitives2d.slot",
             "forge.frontend.primitives2d.rounded_rectangle",
             "forge.frontend.primitives2d.ellipse",
@@ -670,6 +671,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translators/extrude.py": {
+            "forge.ir.shape",
             "forge.ir.profile_selection",
             "forge.backend.solidcraft.translators.parameters",
             "forge.ir.dimensions",
@@ -787,6 +789,32 @@ def test_layer_dependencies() -> None:
             "forge.ir.primitives2d.profile",
             "forge.ir.scalar",
         },
+        "ir/primitives2d/text.py": {
+            "dataclasses",
+            "forge.ir.dimensions",
+            "forge.ir.primitives2d.profile",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
+        },
+        "frontend/primitives2d/text.py": {
+            "forge.frontend.parameters",
+            "forge.frontend.primitives2d.shape",
+            "forge.frontend.sketch",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+        },
+        "backend/solidcraft/translators/primitives2d/text.py": {
+            "forge.backend.solidcraft.commands.sketch",
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.backend.solidcraft.translators.primitives2d.primitive",
+            "forge.ir.sketch",
+        },
+        "backend/solidcraft/text.py": {
+            "math",
+            "typing",
+            "forge.backend.solidcraft.commands.sketch",
+            "forge.shared.diagnostics",
+        },
         "ir/primitives2d/ellipse.py": {
             "dataclasses",
             "forge.ir.dimensions",
@@ -821,6 +849,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/sketch.py": {
+            "forge.ir.primitives2d.text",
             "__future__",
             "dataclasses",
             "typing",
@@ -950,6 +979,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.text",
             "forge.ir.presentation",
             "forge.backend.solidcraft.presentation",
             "forge.backend.solidcraft.commands.align",
@@ -1084,6 +1114,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "forge.backend.solidcraft.translators.primitives2d.text",
             "forge.shared.geometry.plane",
             "forge.backend.solidcraft.translators.primitives2d.slot",
             "forge.backend.solidcraft.translators.primitives2d.rounded_rectangle",

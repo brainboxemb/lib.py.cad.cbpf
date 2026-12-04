@@ -28,6 +28,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives2d.slot-center-to-center",
         "primitives2d.slot-overall",
         "primitives2d.start",
+        "primitives2d.text",
         "primitives2d.up",
         "shape2d.named-geometry.segments",
         "shape2d.named-geometry.vertices",

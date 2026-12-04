@@ -27,9 +27,10 @@ from forge.backend.solidcraft.translators.primitives2d.slot import (
     CurvedSlotTranslator,
     StraightSlotTranslator,
 )
+from forge.backend.solidcraft.translators.primitives2d.text import TextTranslator
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from forge.ir.shape import Face, Reference
-from forge.ir.sketch import SketchIR
+from forge.ir.sketch import SketchIR, Text2DIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.plane import Plane, standard_frame
 
@@ -48,6 +49,7 @@ class SketchTranslator:
             RegularPolygonTranslator(),
             StraightSlotTranslator(),
             CurvedSlotTranslator(),
+            TextTranslator(),
         ]
         self._translators = {item.geometry_type: item for item in translators}
 
@@ -66,6 +68,16 @@ class SketchTranslator:
         Raises:
             ForgeError: An entity has no supported native translator.
         """
+        if any(isinstance(entity, Text2DIR) for entity in sketch.entities) and (
+            len(sketch.entities) != 1
+            or sketch.patterns
+            or not isinstance(sketch.plane, Face)
+        ):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Text requires one entity in an attached face sketch.",
+                "backend_translation",
+            )
         if isinstance(sketch.plane, Face):
             if face is None:
                 raise ForgeError(

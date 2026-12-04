@@ -1,7 +1,3 @@
-# Step0070 — Face-relative holes on independent signed XY extrusions
+# Step0071 — editable Text2D
 
-Change 0093, #287. Adds native local TOP/BOTTOM support for an independent
-sketch extrusion without modifying the public Hole API or neutral IR.
-Actual native cap and attached sketch determine the entry and inward direction.
-See the design log and tests for scope and proof. Candidate pending S69
-acceptance, rebase and full qualification; not a consumer pin.
+Approved change 0094 / #255. Restore attached text engraving and raised lettering on exact faces. Standalone multi-body text deferred #298. Independent successor to qualified S70.

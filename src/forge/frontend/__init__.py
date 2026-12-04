@@ -23,6 +23,7 @@ from forge.frontend.primitives2d import (
     SlotCenterToCenter2D,
     SlotOverall2D,
     Start,
+    Text2D,
     Up,
 )
 from forge.frontend.primitives3d import (
@@ -69,6 +70,7 @@ __all__ = [
     "SlotCenterPoint2D",
     "SlotCenterToCenter2D",
     "SlotOverall2D",
+    "Text2D",
     "Sketch",
     "SketchPattern",
     "SketchProfileSelection",

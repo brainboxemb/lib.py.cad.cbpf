@@ -27,6 +27,7 @@ from forge.frontend.primitives2d.slot import (
     SlotCenterToCenter2D,
     SlotOverall2D,
 )
+from forge.frontend.primitives2d.text import Text2D
 
 __all__ = [
     "ArcBy",
@@ -52,4 +53,5 @@ __all__ = [
     "SlotCenterPoint2D",
     "SlotCenterToCenter2D",
     "SlotOverall2D",
+    "Text2D",
 ]
