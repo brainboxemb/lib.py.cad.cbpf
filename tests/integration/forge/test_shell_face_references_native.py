@@ -45,6 +45,7 @@ _INITIAL = (95, 66, 24, 2, 5)
 _EDITED = (100, 70, 28, 3, 6)
 
 
+@pytest.mark.verifies("VER-SHELL-NATIVE-RIM", id="TEST-SHELL-NATIVE-RIM")
 def test_shell_outer_rim_edge(native_case, native_session, native_query):
     """Given: The rounded shell's exterior and interior rear rim edges.
     When: Select the exact outer rear edge and apply native R1 fillet.
@@ -88,6 +89,11 @@ def test_shell_outer_rim_edge(native_case, native_session, native_query):
 
 
 @pytest.mark.parametrize("rim", [False, True])
+@pytest.mark.verifies(
+    "VER-SHELL-NATIVE-FACE-SELECT",
+    "VER-SHELL-NATIVE-ATTACHED-CUTS",
+    id="TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+)
 def test_shell_exact_face_attachment(rim, native_case, native_session, native_query):
     """Given: A rounded native shell with editable dimensions.
     When: Attach exact exterior port, inner engraving and exterior floor vent.

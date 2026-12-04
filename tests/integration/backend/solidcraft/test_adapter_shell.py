@@ -16,6 +16,10 @@ from forge.shared.geometry import Faces
 
 
 @pytest.mark.parametrize("kind", ["rect", "round"])
+@pytest.mark.verifies(
+    "VER-SC-SHELL-NATIVE-WALL-EDIT",
+    id="TEST-SC-SHELL-NATIVE-WALL-EDIT",
+)
 def test_adapter_shell_saved_edits(kind, native_case, native_session, native_query):
     """Verify rectangular and round shell geometry across saved edits.
 
@@ -57,6 +61,7 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
         backend.save(output / "edited.sc")
 
 
+@pytest.mark.verifies("VER-SC-SHELL-IMPOSSIBLE", id="TEST-SC-SHELL-IMPOSSIBLE")
 def test_adapter_shell_impossible_thickness(native_case, native_session):
     """Reject an impossible wall at the adapter boundary.
 

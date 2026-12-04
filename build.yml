@@ -1,7 +1,7 @@
 schema: 1
-branch: step/0089-parametric-corner-radius-mirror
-steps: [step0089]
+branch: step/0090-native-configurations
+steps: [step0090]
 layers: [static, unit, integration, docs, backend]
-run_strategy: continue-on-error
-model_collections: [mirrored-corner-radius]
-risk_reason: "Qualify valid native radius edits and explicit rejection of invalid tangent order; no production change."
+run_strategy: fail-fast
+model_collections: [configurations]
+risk_reason: "Prove native combined table, independent drive and suppression before adapting Forge IR."

@@ -9,6 +9,7 @@ from forge.ir.component import (
     owner_dict,
     validate_owner,
 )
+from forge.ir.configuration import ConfigurationIR
 from forge.ir.parameter import ParameterIR
 from forge.ir.parameter_units import resolve_parameters
 from forge.ir.shape import ShapeIR
@@ -23,12 +24,18 @@ class ModelIR:
         ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR, ...
     ]
 
+    configuration: ConfigurationIR | None = None
+
     parameters: tuple[ParameterIR, ...] = field(init=False, default=())
 
     def __post_init__(self) -> None:
         """Validate local identities recursively before execution."""
         validate_owner(self.objects)
-        object.__setattr__(self, "parameters", resolve_parameters(self.objects))
+        sources: dict[str, ParameterIR] = {}
+        parameters = resolve_parameters(self.objects, sources=sources)
+        object.__setattr__(self, "parameters", parameters)
+        if self.configuration is not None:
+            self.configuration.validate(self.objects, sources)
 
     def to_dict(self) -> dict[str, object]:
         """Return inspection data with owner-local references."""
@@ -40,4 +47,6 @@ class ModelIR:
             result["parameters"] = [
                 parameter.to_dict() for parameter in self.parameters
             ]
+        if self.configuration is not None:
+            result["configuration"] = self.configuration.to_dict(self.objects)
         return result

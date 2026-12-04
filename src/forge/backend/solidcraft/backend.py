@@ -49,6 +49,10 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
     SketchConstructionCommand,
     SketchPatternCommand,
 )
+from forge.backend.solidcraft.configuration import (
+    ConfigurationCommand,
+    apply_configuration,
+)
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import (
     generated_faces,
@@ -208,12 +212,37 @@ class SolidCraftBackend(Backend):
                     "Extrude an independent planar profile or use a named Sketch.",
                     "backend_translation",
                 )
+            names: dict[int, tuple[int, str]] = {}
             if any(
                 isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
                 for obj in model.objects
             ):
-                return self._execute_components(model, execution_id)
-            bodies, sketches, features = self._execute_solids(model)
+                result = self._execute_components(
+                    model,
+                    execution_id,
+                    configuration_names=names
+                    if model.configuration is not None
+                    else None,
+                )
+                if model.configuration is not None:
+                    apply_configuration(
+                        model.configuration,
+                        model.parameters,
+                        names,
+                        self._configuration_call,
+                    )
+                return result
+            bodies, sketches, features = self._execute_solids(
+                model,
+                configuration_names=names if model.configuration is not None else None,
+            )
+            if model.configuration is not None:
+                apply_configuration(
+                    model.configuration,
+                    model.parameters,
+                    names,
+                    self._configuration_call,
+                )
             return ExecutionResult(
                 execution_id,
                 "solidcraft",
@@ -281,6 +310,7 @@ class SolidCraftBackend(Backend):
         execution_id: str,
         parent: int = 0,
         direct_bodies: list[str] | None = None,
+        configuration_names: dict[int, tuple[int, str]] | None = None,
     ) -> ExecutionResult:
         """Realize root scopes separately and bind observed native component IDs."""
         session = self._require_session()
@@ -380,7 +410,11 @@ class SolidCraftBackend(Backend):
                 assert isinstance(component_id, int)
                 child_bodies: list[str] = []
                 nested = self._execute_components(
-                    group, execution_id, component_id, child_bodies
+                    group,
+                    execution_id,
+                    component_id,
+                    child_bodies,
+                    configuration_names,
                 )
                 local = nested.created_bodies
                 owned = tuple(child_bodies)
@@ -390,7 +424,9 @@ class SolidCraftBackend(Backend):
                 occurrences.extend(nested.created_occurrences)
                 placements.extend(nested.placements)
             else:
-                local, local_sketches, local_features = self._execute_solids(group)
+                local, local_sketches, local_features = self._execute_solids(
+                    group, configuration_names=configuration_names
+                )
                 owned = local
                 if direct_bodies is not None:
                     direct_bodies.extend(local)
@@ -562,8 +598,15 @@ class SolidCraftBackend(Backend):
             ):
                 raise self._invalid("Native parameter differs from authored intent.")
 
+    def _configuration_call(self, command: ConfigurationCommand) -> dict[str, Any]:
+        self._last_commands += (command,)
+        return self._payload(self._require_session().call("execute", command.to_dict()))
+
     def _execute_solids(
-        self, model: ModelIR
+        self,
+        model: ModelIR,
+        *,
+        configuration_names: dict[int, tuple[int, str]] | None = None,
     ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
@@ -572,6 +615,7 @@ class SolidCraftBackend(Backend):
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         features: list[int] = []
+        suppressed_features: list[int] = []
         required: dict[int, tuple[NamedPick, ...]] = {}
         named_observed: dict[int, dict[NamedPick, ObservedPick]] = {}
         operation_required = {
@@ -858,6 +902,13 @@ class SolidCraftBackend(Backend):
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
                 execution.record_feature(index, name)
+                if step.feature_suppressed:
+                    suppressed_features.append(identity)
+                if configuration_names is not None and step.feature_target is not None:
+                    key = id(step.feature_target)
+                    if key in configuration_names:
+                        raise self._invalid("Repeated authored feature realization.")
+                    configuration_names[key] = (identity, name)
                 if (
                     step.extrusion is None
                     and step.revolution is None
@@ -1010,7 +1061,25 @@ class SolidCraftBackend(Backend):
                     edge_data["edges"],
                     face_data["faces"],
                 )
-        return execution.final(tuple(roots)), tuple(sketches), tuple(features)
+        bodies = execution.final(tuple(roots))
+        for identity in suppressed_features:
+            suppressed = self._configuration_call(
+                ConfigurationCommand(
+                    "timeline.suppress", {"feature": identity, "suppressed": True}
+                )
+            )
+            if (
+                suppressed.get("feature") != identity
+                or suppressed.get("suppressed") is not True
+                or suppressed.get("failing")
+            ):
+                raise ForgeError(
+                    "BACKEND_CONFIGURATION_FAILED",
+                    "Initial feature suppression failed or broke a dependency.",
+                    "backend_execution",
+                    details={"response": suppressed},
+                )
+        return bodies, tuple(sketches), tuple(features)
 
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
         bodies: tuple[str, ...] = ()
