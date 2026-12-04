@@ -1,7 +1,7 @@
 schema: 1
-branch: step/0087-shell-face-references
+branch: issue/374-staged-test-infrastructure-s87
 steps: [step0087]
-layers: [static, unit, integration, docs, backend]
-run_strategy: continue-on-error
-model_collections: [shell]
-risk_reason: Exact native shell topology and associative face attachment proof for issue 327
+layers: [static, integration, backend]
+run_strategy: fail-fast
+model_collections: [basic-2d, datum-through-all]
+risk_reason: Requalify staged collection and shared fixture changes on S87
