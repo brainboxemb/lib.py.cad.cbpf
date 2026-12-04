@@ -1,14 +1,28 @@
-# Step0069 design log
+# Step0070 design log
 
-Change 0092 / #281, accepted S68 d8894e2f514d1818a657456257b3c977abbef115.
-Design PR #285 and native probe #283: run 47109787184 passed all 345 native tests
-and 26 composition cases; overall format gate failed, corrected separately.
+Change 0093 / #287, approved priority after S69 and before Text2D/Shell.
+Accepted S69 predecessor 90d0155c54943132a8269d821fe5d01fc9566e2f; exact-head full run 47120163495 passed 1455 tests and 26 composition cases. S70 snapshot transplanted only after acceptance; predecessor tree identical. Historical snapshots remain unchanged.
 
-Candidate: immutable ShapeIR material and appearance values, no new geometry
-operation. Native assignment after the observed result, explicit color last.
-Reuse matching design materials; fail on conflicts. Independent native copies
-inherit presentation. Mitcad rejects annotated shapes. Initial bounded final-body
-contract; further preflight, exact identity and native public API tests required.
-This is not qualification or permission to change frozen snapshots.
+## Decision and scope
 
-Run 47115716256: native material creation reports its default look name as the material name, not Custom. Corrected exact observed contract; keep opacity/card/PBR validation. Fixed stale package metadata assertion, explicit architecture allowlists and API bindings. Copy plan test now binds the observed source before serializing; failed engine session test uses read-only backend measurement to verify no mutation. Full qualification still required.
+Preserve the production authoring contract (pin
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5): Hole/CountersinkHole.on(),
+receiver-local x/y offsets and inward default. Extension: independent
+Plane.XY sketch extrusions, signed positive or negative, local TOP/BOTTOM.
+Backend reference policy inherits the standard sketch frame without
+evaluating extent or guessing the cap height. Live native normal and exact
+attached sketch select the actual support, with existing failure semantics.
+No change to frontend, IR, runtime, native hole command or explicit cardinal
+selector. Non-XY local caps, arbitrary rotations and general composite
+references beyond existing supported behavior remain deferred. Mitcad
+continues to reject extrusion geometry rather than emulate it.
+
+## Evidence
+
+Probe #290, run 47117783451: 343 native tests passed including independent
+asymmetric signed extrusions, scoped through-all, exact countersink and
+access cylinder, unchanged neighbor, plus complete consumer PR #357
+source and all ten saved native edits. Overall failure was formatting only.
+Final snapshot repeats tests, adds cheap missing/ambiguous and explicit
+selector regressions; final exact-head and permanent dev gates remain required.
+Consumer pin and consumer qualification are separate.
