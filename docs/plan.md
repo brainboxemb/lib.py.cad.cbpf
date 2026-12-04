@@ -26,6 +26,10 @@ and work through independent packages during CI. Consumer #380 merged on exp wit
 qualified the S83 root layout (47327918934). #349 remains open for generic
 datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
 
+## Parallel test infrastructure (independent of modeling step order)
+
+Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/374) tracks T01–T10 in a separate continuing chat. See [the program](design/test-infrastructure-program.md) for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.
+
 ## Backlog and open requirements
 
 Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
@@ -45,7 +49,7 @@ is covered in Forge. Specific new public contracts remain subject to design appr
 | Edge / feature parity and generated topology | #261, #184, #294, #327, #326, #372, #371 |
 | Sketch transformations and profile selection | #369, #103, #303, #304, #297, #291 |
 | Parameter and component dependencies | #176, #145, #122, #288, #314 |
-| Runtime and test architecture | #201, #347, #246 |
+| Runtime and test architecture | #374, #201, #347, #246 |
 | Forge-owned knowledge / authoring | #339 |
 | Licensing | #359 |
 
