@@ -5,8 +5,11 @@ receiver: sketch
 summary: Mirror sketch curves with native symmetry constraints.
 description: |
   Creates constrained copies across local Axis.X or Axis.Y. Source geometry
-  and generated curves remain distinct. Mirroring a previous pattern binds
-  its initial native source curves.
+  and generated curves remain distinct. The returned handle refers only to the
+  reflected copies; a linear, rectangular or circular pattern handle includes
+  its original source. Mirroring an earlier mirror therefore does not mirror
+  the earlier original again. Native chained operations bind initial observed
+  curve identities; newly added instances after count edits are not implied.
 usage:
   - description: Mirror sketch curves with native symmetry constraints.
     code: |
@@ -25,7 +28,7 @@ parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
   - {name: axis, type: Axis, description: Local X or Y axis.}
 returns: SketchPattern
-return_description: Owner-local source and generated curves for later sketch operations.
+return_description: Owner-local reflected copies for later sketch operations.
 examples:
   - name: Mirror sketch curves with native symmetry constraints.
     file: examples/sketch_pattern_mirror/model.py

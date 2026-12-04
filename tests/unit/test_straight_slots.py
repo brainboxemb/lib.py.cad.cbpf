@@ -1,10 +1,13 @@
 """Neutral slot intent and native measurement conventions."""
 
+import math
+
 import pytest
 
 from forge import (
     ForgeError,
     Parameter,
+    Sketch,
     SlotCenterPoint2D,
     SlotCenterToCenter2D,
     SlotOverall2D,
@@ -60,3 +63,29 @@ def test_symbolic_diagonal_slot_fails_as_backend_limit():
 def test_degenerate_slots(constructor, p0, p1, width):
     with pytest.raises(ForgeError):
         constructor(p0, p1, width)
+
+
+@pytest.mark.parametrize("angle", [30, 45, 135])
+def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
+    x = Parameter("x_mm", 100)
+    y = Parameter("y_mm", 120)
+    end = (80 * math.cos(math.radians(angle)), 80 * math.sin(math.radians(angle)))
+    with Sketch() as sketch:
+        SlotCenterToCenter2D((0, 0), end, 24).move(x=x, y=y)
+    intent = sketch.to_ir().entities[0]
+    assert intent.p0 == (0, 0)
+    assert intent.p1 == end
+    command = StraightSlotTranslator().translate(intent)
+    assert command.length == pytest.approx(80)
+    assert command.angle == pytest.approx(angle)
+    assert command.to_dict()["params"]["dimensions"]["width"] == 24
+    assert command.midpoint is not None
+    assert "x_mm" in command.midpoint[0]
+    assert "y_mm" in command.midpoint[1]
+    constraints = command.finishing_constraints({"centre_line": "l1", "middle": "p1"})
+    angular, horizontal, vertical = [item.to_dict() for item in constraints]
+    assert angular["params"]["entities"] == ["l1", "x"]
+    assert angular["params"]["type"] == "angle"
+    assert angular["params"]["value"] == pytest.approx(angle)
+    assert horizontal["params"]["type"] == "horizontal"
+    assert vertical["params"]["type"] == "vertical"

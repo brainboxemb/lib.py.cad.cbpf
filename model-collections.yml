@@ -66,6 +66,7 @@ collections:
     - test_dimensioned_constants_native.py
   straight-slots:
     - test_straight_slots_native.py
+    - test_symbolic_diagonal_slots_native.py
   parameter-publication:
     - test_parameter_publication_native.py
   curved-slots:
@@ -83,6 +84,7 @@ collections:
   consumer-geometry:
     - test_consumer_wall_hook_native.py
     - test_corner_bracket_named_operations_native.py
+    - test_simple_mft_consumer_native.py
   edge-lineage:
     - test_edge_composition_native.py
     - test_named_operations_native.py
@@ -145,3 +147,6 @@ dependencies:
   tests/backend/test_standard_plane_frames_native.py: [signed-extrusion]
   tests/backend/test_text2d_native.py: [text]
   tests/backend/test_cardinal_datum_through_all_native.py: [datum-through-all]
+
+  tests/backend/test_symbolic_diagonal_slots_native.py: [straight-slots, patterns]
+  tests/backend/test_simple_mft_consumer_native.py: [consumer-geometry, straight-slots, patterns]

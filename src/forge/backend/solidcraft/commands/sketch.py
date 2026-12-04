@@ -244,6 +244,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
     length: float | str
     midpoint: tuple[float | str, float | str] | None = None
     axis: str | None = None
+    angle: float | None = None
 
     @property
     def construction_keys(self) -> tuple[str, ...]:
@@ -258,11 +259,13 @@ class SketchStraightSlotCommand(SketchEntityCommand):
         middle = result.get("middle")
         if not isinstance(centre_line, str) or not isinstance(middle, str):
             raise ValueError("Missing native slot centerline or midpoint.")
-        if self.axis not in ("horizontal", "vertical"):
+        commands: list[Command]
+        if self.angle is not None and self.axis is None:
+            commands = [SketchSlotAngleCommand(centre_line, self.angle)]
+        elif self.axis in ("horizontal", "vertical") and self.angle is None:
+            commands = [SketchSlotAlignmentCommand(self.axis, line=centre_line)]
+        else:
             raise ValueError("Expected a qualified slot orientation.")
-        commands: list[Command] = [
-            SketchSlotAlignmentCommand(self.axis, line=centre_line)
-        ]
         x, y = self.midpoint
         for direction, coordinate, align in (
             ("horizontal", x, "vertical"),
@@ -283,6 +286,9 @@ class SketchStraightSlotCommand(SketchEntityCommand):
 
     def to_dict(self) -> dict[str, object]:
         """Use the native dimensioned creator; numeric points are solver seeds."""
+        dimensions = {"length": self.length}
+        if self.midpoint is not None and not isinstance(self.width, str):
+            dimensions["width"] = self.width
         first, second = (
             ("center", "end") if self.kind == "center_point" else ("p0", "p1")
         )
@@ -296,7 +302,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
                     "width": self.width,
                     "connect": False,
                 },
-                "dimensions": {"length": self.length},
+                "dimensions": dimensions,
                 "locate": self.midpoint is None,
             },
         }
@@ -352,6 +358,26 @@ class SketchSlotAlignmentCommand(Command):
         else:
             raise ValueError("Expected a line or two point identities.")
         return {"command": "sketch.constraint.horizontal_vertical", "params": params}
+
+
+@dataclass(frozen=True)
+class SketchSlotAngleCommand(Command):
+    """Constrain the native slot centerline relative to sketch X."""
+
+    line: str
+    angle: float
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the driving angular dimension in degrees."""
+        return {
+            "command": "sketch.dimension",
+            "params": {
+                "entities": [self.line, "x"],
+                "type": "angle",
+                "value": self.angle,
+                "scale_sketch": False,
+            },
+        }
 
 
 @dataclass(frozen=True)

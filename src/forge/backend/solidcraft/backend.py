@@ -39,6 +39,7 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchEntityCommand,
     SketchFinishCommand,
     SketchFixPointsCommand,
+    SketchSlotAngleCommand,
     SketchTextCommand,
 )
 from forge.backend.solidcraft.commands.sketch_pattern import (
@@ -1143,6 +1144,38 @@ class SolidCraftBackend(Backend):
                     raise self._invalid(
                         "Native profile dimension constraint did not solve."
                     )
+                if isinstance(finishing, SketchSlotAngleCommand):
+                    # An angular dimension against the sketch X axis creates
+                    # native construction geometry. Observe its identity now,
+                    # before patterns consume the authored boundary.
+                    inspected = self._payload(
+                        session.call(
+                            "execute",
+                            {
+                                "command": "sketch.inspect",
+                                "params": {"sketch": identity},
+                            },
+                        )
+                    )
+                    observed_normal = {
+                        curve["id"]
+                        for curve in inspected["curves"]
+                        if not curve.get("construction", False)
+                    }
+                    observed_auxiliary = {
+                        curve["id"]
+                        for curve in inspected["curves"]
+                        if curve.get("construction", False)
+                    }
+                    if (
+                        observed_normal != curves - construction
+                        or not construction <= observed_auxiliary
+                        or len(observed_auxiliary - construction) != 1
+                    ):
+                        raise self._invalid(
+                            "Unexpected angular dimension construction geometry."
+                        )
+                    construction.update(observed_auxiliary)
             if constraints:
                 constrained_curves.update(ids)
                 verify_curves = True
@@ -1345,7 +1378,10 @@ class SolidCraftBackend(Backend):
             self._last_commands += (toggle,)
             self._payload(self._require_session().call("execute", toggle.to_dict()))
             construction.update(selected)
-        return instances
+        # A mirror result contains only its reflected copies; a repeating
+        # pattern result contains the original and the generated copies.
+        # This distinction permits mirror-of-mirror without duplicating seeds.
+        return tuple(ids) if bound.kind == "sketch.mirror" else instances
 
     @staticmethod
     def _result_bodies(

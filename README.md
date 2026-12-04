@@ -1,3 +1,3 @@
-# Step0073 — cardinal datum through-all cuts
+# Step0074 — symbolic native diagonal slot placement
 
-Change 0097 / #307. Bounded same-owner Box top/bottom datum cut candidate. Qualification pending.
+Change 0098 / #310. Dependent implementation candidate based on S72; transplant onto accepted S73 before final qualification. Native evidence pending.

@@ -267,7 +267,7 @@ class Sketch:
         return self._add_pattern(operation)
 
     def mirror(self, source: Shape2D | SketchPattern, axis: Axis) -> SketchPattern:
-        """Create native symmetric copies across a sketch-local X or Y axis."""
+        """Return only native reflected copies across a local X or Y axis."""
         if not isinstance(axis, Axis):
             raise _scope_error("Sketch mirror requires Axis.X or Axis.Y.")
         return self._add_pattern(
@@ -321,7 +321,7 @@ class Sketch:
 
 @dataclass(frozen=True, eq=False)
 class SketchPattern:
-    """Handle for a source and its generated sketch curves."""
+    """Handle for repeated source-inclusive or mirror-copy sketch curves."""
 
     _owner: Sketch
     _index: int
