@@ -178,7 +178,7 @@ def test_archive_exact_source_and_evidence(
             with pytest.raises(ValueError, match="Invalid archived milestone"):
                 maintenance_entries(repo, "all")
     assert maintenance_entries(repo, step_name) == [
-        {"step": "step0002", "archive": commit, "source": source}
+        {"step": step_name, "archive": commit, "source": source}
     ]
     assert maintenance_entries(repo, "step0001") == [
         {"step": "step0001", "archive": rows["step0001"]["commit"], "source": baseline}
