@@ -57,18 +57,18 @@ class BooleanIR:
 
     left: ShapeIR
     right: ShapeIR
-    operation: Literal["join"] = "join"
+    operation: Literal["join", "cut", "intersect"] = "join"
 
     def __post_init__(self) -> None:
         """Reject invalid direct IR input."""
         if (
             not isinstance(self.left, ShapeIR)
             or not isinstance(self.right, ShapeIR)
-            or self.operation != "join"
+            or self.operation not in {"join", "cut", "intersect"}
         ):
             raise ForgeError(
                 "INVALID_BOOLEAN",
-                "Step0005 requires two ShapeIR operands and the join operation.",
+                "Expected two ShapeIR operands and join, cut or intersect.",
                 "model_definition",
             )
 

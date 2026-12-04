@@ -45,7 +45,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Box; "
-        "assert not requires('forge-dev-step0005'); "
+        "assert not requires('forge-dev-step0006'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1"
@@ -114,6 +114,13 @@ def test_scripted_connector_evidence() -> None:
         "overlapping_join",
         "triple_join",
         "moved_join",
+        "cut",
+        "intersect",
+        "moved_cut",
+        "nested_cut",
+        "composite_intersect",
+        "unchanged_cut",
+        "containing_intersect",
     ):
         folder = STEP / "examples"
         if case != "single_box":

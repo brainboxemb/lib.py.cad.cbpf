@@ -34,7 +34,7 @@ def test_invalid_join_result() -> None:
     model = Box(10, 10, 5) + Box(20, 20, 8).move(z=6.5)
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(exchanges)))
-    with forge, pytest.raises(ForgeError, match="Join did not report"):
+    with forge, pytest.raises(ForgeError, match="Missing body identity lists"):
         forge.execute(ModelIR((model.to_ir(),)))
 
 
@@ -132,3 +132,37 @@ def _fixture(case: str) -> list:
     if case != "single_box":
         folder /= case
     return json.loads((folder / "connector-fixture.json").read_text(encoding="utf-8"))
+
+
+def test_reject_unexpected_boolean_body_changes() -> None:
+    exchanges = _fixture("cut")
+    exchanges[-1]["response"]["result"]["content"][0]["text"] = json.dumps(
+        {
+            "created_bodies": ["Split"],
+            "changed_bodies": ["FixtureBody"],
+            "removed_bodies": [],
+            "bodies": ["FixtureBody", "Split"],
+        }
+    )
+    forge = Forge()
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(exchanges)))
+    model = Box(60, 40, 10) - Box(20, 10, 20)
+    with forge, pytest.raises(ForgeError, match="Boolean did not preserve"):
+        forge.execute(ModelIR((model.to_ir(),)))
+
+
+def test_composite_tool_consumes_only_observed_tool() -> None:
+    exchanges = _fixture("composite_intersect")
+    exchanges[-1]["response"]["result"]["content"][0]["text"] = json.dumps(
+        {
+            "created_bodies": [],
+            "changed_bodies": ["FixtureBody"],
+            "removed_bodies": [],
+            "bodies": ["FixtureBody", "FixtureTool"],
+        }
+    )
+    forge = Forge()
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(exchanges)))
+    ir = forge.load_model(STEP / "examples/composite_intersect/model.py")
+    with forge, pytest.raises(ForgeError, match="consume only its tool"):
+        forge.execute(ir)

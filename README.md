@@ -1,17 +1,12 @@
-# Step0005 — Common Shape and composite execution
+# Step0006 — Ordered Boolean operations
 
-Implements the approved three-use-case design (change 0016). Public
-Box, move and union syntax is unchanged. The frontend holds one immutable
-ShapeIR with primitive or Boolean geometry and a common position.
-The SolidCraft adapter lowers connected primitive unions to one native
-body, binding each additive operation to the observed result identity.
-The same SolidCraftBackend runs with a real or scripted connector.
-Scripted execution is simulated, never native geometry. S1–S4 are retained unchanged.
+Adds cut (-) and intersection (&) to the immutable ShapeIR geometry
+tree. Direct native box operations cover primitive tools; independently
+realized composite tools are combined using observed identities.
+Engine, session and selectable connector are unchanged. The proof
+covers one surviving solid, not arbitrary multi-body CSG.
 
-Configure a scripted connector through the library or with
-`--backend solidcraft --connector-fixture examples/connector-fixture.json`.
-The fixture contains independently specified protocol exchanges.
+See [change 0020](../docs/changes/0020-ordered-booleans.md).
+Earlier snapshots remain standalone.
 
-Read [architecture](../docs/design/shape-ir-backend.md) and
-[change 0016](../docs/changes/0016-shape-composition.md). Native evidence
-is produced by qualification, not asserted by this README.
+See the [design log](design-log.md) for temporary limitations and open decisions.

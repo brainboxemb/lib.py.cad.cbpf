@@ -40,7 +40,7 @@ class BoxCommand(Command):
         }
         if self.operation == "new":
             params["body_name"] = self.body_name
-        elif self.operation == "join":
+        elif self.operation in {"join", "cut", "intersect"}:
             params["targets"] = [self.body_name]
         else:
             raise ValueError(f"Unsupported box operation: {self.operation}")

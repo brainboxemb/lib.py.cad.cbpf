@@ -24,6 +24,18 @@ class Shape:
         """Alias for Boolean union (+)."""
         return self + other
 
+    def __sub__(self, other: Shape) -> Shape:
+        """Subtract the right shape from the left shape."""
+        if not isinstance(other, Shape):
+            return NotImplemented
+        return Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut")))
+
+    def __and__(self, other: Shape) -> Shape:
+        """Keep the geometry shared by both shapes."""
+        if not isinstance(other, Shape):
+            return NotImplemented
+        return Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect")))
+
     def move(self, x: float = 0, y: float = 0, z: float = 0) -> Shape:
         """Return a new Shape at a relative XYZ displacement in mm.
 

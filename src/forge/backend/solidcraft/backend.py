@@ -3,7 +3,6 @@
 import base64
 import json
 import math
-from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -76,19 +75,27 @@ class SolidCraftBackend(Backend):
         self._last_commands = ()
         try:
             plan = self._translator.translate(model)
-            target: str | None = None
-            for command in plan:
-                if command.operation == "join":
-                    if target is None:
-                        raise self._invalid("Join requires an observed target.")
-                    command = replace(command, body_name=target)
+            results: list[str] = []
+            live: set[str] = set()
+            for step in plan:
+                command = step.bind(results)
+                target = results[step.target] if step.target is not None else None
+                tool = results[step.tool] if step.tool is not None else None
                 self._last_commands += (command,)
                 response = self._payload(session.call("execute", command.to_dict()))
-                target = self._result_body(response, target)
-            if target is None:
-                raise self._invalid("No model result.")
+                identity = self._result_body(response, target, tool)
+                if target is None and identity in live:
+                    raise self._invalid("New body reused a live identity.")
+                if tool is not None:
+                    live.remove(tool)
+                live.add(identity)
+                if not live.issubset(response["bodies"]):
+                    raise self._invalid("A live result body disappeared.")
+                results.append(identity)
+            if not results or live != {results[-1]}:
+                raise self._invalid("Expected exactly one surviving model result.")
             return ExecutionResult(
-                execution_id, "solidcraft", (target,), self._connector.simulated
+                execution_id, "solidcraft", (results[-1],), self._connector.simulated
             )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
@@ -143,28 +150,38 @@ class SolidCraftBackend(Backend):
         return png
 
     @staticmethod
-    def _result_body(response: dict[str, Any], target: str | None) -> str:
+    def _result_body(
+        response: dict[str, Any], target: str | None, tool: str | None
+    ) -> str:
         created = response.get("created_bodies")
-        if not isinstance(created, list) or not all(
-            isinstance(name, str) and name for name in created
-        ):
-            raise SolidCraftBackend._invalid("Missing created body identities.")
-        if target is None:
-            if len(created) != 1:
-                raise SolidCraftBackend._invalid("Expected exactly one new body.")
-            return created[0]
         changed = response.get("changed_bodies")
         removed = response.get("removed_bodies")
         bodies = response.get("bodies")
         if (
-            created
-            or changed != [target]
-            or removed != []
+            not isinstance(created, list)
+            or not isinstance(changed, list)
+            or not isinstance(removed, list)
             or not isinstance(bodies, list)
+            or not all(
+                isinstance(name, str) and name
+                for names in (created, changed, removed, bodies)
+                for name in names
+            )
+        ):
+            raise SolidCraftBackend._invalid("Missing body identity lists.")
+        if target is None:
+            if len(created) != 1 or changed or removed or created[0] not in bodies:
+                raise SolidCraftBackend._invalid("Expected exactly one new body.")
+            return created[0]
+        if (
+            created
+            or changed not in ([], [target])
+            or removed != ([tool] if tool is not None else [])
             or target not in bodies
+            or (tool is not None and tool in bodies)
         ):
             raise SolidCraftBackend._invalid(
-                "Join did not report the same modified target without new bodies."
+                "Boolean did not preserve the target and consume only its tool."
             )
         return target
 
