@@ -71,6 +71,10 @@ features, formed/flat state and manufacturing evidence must be explicitly
 qualified. The S98–S101 split is a planning proposal, not approval of new public
 syntax; adjust the decomposition after reviewing the pinned production API.
 
+## External CAD architecture research (non-blocking)
+
+Maintainer request 2026-12-04: [#418](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/418) tracks the [PythonSCAD/build123d architecture review and improvement proposal](design/external-cad-architecture-review.md). Retain the current modeling sequence; revisit IR/backend boundaries, topology/provenance, dependency analysis, safe operation planning, modularity and measured reuse/caching at relevant milestones or concrete consumer/performance triggers. This research is not an approved implementation step or a delivery gate. Coordinate any independent geometry verification with #374 and obtain approval for separately scoped architectural changes.
+
 ## Parallel test infrastructure (independent of modeling step order)
 
 Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/374) tracks T01–T10 in a separate continuing chat. See [the program](design/test-infrastructure-program.md) for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.
