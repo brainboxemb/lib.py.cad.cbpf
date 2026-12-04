@@ -13,7 +13,11 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open |
 | S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified |
 | S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 |
-| Later | Remaining modeling and consumer requirements | Reconcile with actual open issues, not old step reservations |
+| S85 | Imported Python model libraries and fixed dimensional constants (#176) | Maintainer prioritized; public contract under review, Change 0108 |
+| S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Next; review native capability and public composition |
+| S87 | Shell inner/outer face references (#327) | Planned |
+| S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Planned after S87; use production parity |
+| Later | Corner radius + sketch mirror saved edits (#369), remaining requirements | Bounded feature; lower priority |
 
 CI Change 0103 continues with shared support dependency selection (#360,
 accepted d5736c18). Ordinary Markdown-only edits do not need software
@@ -26,23 +30,19 @@ datum coverage, not the Center Coupler blocker. #344 is superseded, not a future
 
 Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
 S84 addresses the bounded documentation/readability and test-ownership review.
-After S84, review modeling priorities with the maintainer; the remaining
-backlog items are not allocated step numbers.
+The maintainer prioritized S85–S88 on 2026-12-04. Qualification and concrete consumer regressions belong to each step, not a separate maintenance milestone.
 
 Current consumer reconciliation (2026-12-04): CAD #385 also merged after
 full catalog regression 47331711559. Exact-arc control remains editable;
 new native radius/mirror gap #369 and imported fixed-dimension constants
-#176 are distinct from the accepted Center Coupler baseline. Proposed next
-review: #369 exact native replay and #176 explicit fixed scalar; then #327
-Shell inner/outer face provenance and dependent #326 native Boss for Pi
-Enclosure. Wall Hook #253 requires a current-revision actual consumer rerun
+#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. Address #176 first, then #372, #327 and the complete production plastic geometry family #326. #369 is deferred. Wall Hook #253 requires a current-revision actual consumer rerun
 before a new implementation, since the original numbered-edge parser case
-is covered in Forge. No new modeling scope or step number is approved here.
+is covered in Forge. Specific new public contracts remain subject to design approval.
 
 | Area | Open tracking |
 | --- | --- |
 | CAD consumer parity and associative placement | #349, #210, #249, #302; #180 consumer baseline accepted |
-| Edge / feature parity and generated topology | #261, #184, #294, #327, #326 |
+| Edge / feature parity and generated topology | #261, #184, #294, #327, #326, #372, #371 |
 | Sketch transformations and profile selection | #369, #103, #303, #304, #297, #291 |
 | Parameter and component dependencies | #176, #145, #122, #288, #314 |
 | Runtime and test architecture | #201, #347, #246 |
