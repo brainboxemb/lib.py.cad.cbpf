@@ -31,7 +31,43 @@ def test_shell_binds_symbolic_thickness():
 
     assert isinstance(command, ShellCommand)
     bound = command.bind("Tray", None).bind_faces(("top", "bottom"))
-    assert bound.to_dict()["params"]["thickness"] == "wall_mm"
+    assert bound.to_dict() == {
+        "command": "solid.shell",
+        "params": {
+            "body": "Tray",
+            "faces": ["top", "bottom"],
+            "thickness": "wall_mm",
+            "direction": "inside",
+            "tangent_chain": False,
+        },
+    }
+
+
+@pytest.mark.parametrize("names", [(), ("top",), ("top", "top")])
+def test_shell_rejects_missing_or_duplicate_bound_faces(names):
+    """Given: A shell intent with two distinct openings.
+    When: Bind missing, incomplete or duplicate native face names.
+    Then: Reject the invalid binding before native command serialization.
+    """
+    source = ShapeIR(BoxIR(80, 50, 30))
+    command = ShellCommand(2, (Face(source, Faces.TOP), Face(source, Faces.BOTTOM)))
+    with pytest.raises(ValueError, match="distinct exact shell faces"):
+        command.bind("Tray", None).bind_faces(names)
+
+
+def test_shell_requires_target_and_exact_face_bindings():
+    """Given: A shell command with one neutral opening.
+    When: Serialize without target or without exact face name.
+    Then: Reject incomplete native binding.
+    """
+    source = ShapeIR(BoxIR(80, 50, 30))
+    command = ShellCommand(2, (Face(source, Faces.TOP),))
+    with pytest.raises(ValueError, match="Expected one shell target"):
+        command.bind(None, None)
+    with pytest.raises(ValueError, match="Missing shell body or face bindings"):
+        command.bind("Tray", None).to_dict()
+    with pytest.raises(ValueError, match="Missing shell body or face bindings"):
+        command.bind_faces(("top",)).to_dict()
 
 
 def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
