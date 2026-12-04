@@ -113,3 +113,38 @@ def test_group_selection_with_curved_adjacency():
     assert select_edges(
         Edges.from_anchor(Anchor.RIGHT + Anchor.BACK), edges, faces
     ) == (5,)
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"distance2": 0},
+        {"distance2": -1},
+        {"flip": True},
+        {"flip": 1, "distance2": 2},
+    ],
+)
+def test_invalid_chamfer_options(options):
+    with pytest.raises(ForgeError):
+        Box(80, 50, 15).chamfer(1, **options)
+
+
+def test_asymmetric_chamfer_intent():
+    body = Box(80, 50, 15)
+    result = body.chamfer(2, distance2=4, flip=True, edges=FRONT + LEFT)
+    geometry = result.to_ir().to_dict()["geometry"]
+    assert geometry["kind"] == "chamfer"
+    assert geometry["size"] == 2
+    assert geometry["distance2"] == 4
+    assert geometry["flip"] is True
+    assert geometry["edges"]["kind"] == "pair"
+
+
+def test_unqualified_native_flip_is_rejected_before_geometry_plan():
+    from forge.backend.solidcraft.translators import ShapeTranslator
+    from forge.ir.model import ModelIR
+
+    model = Box(80, 50, 15).chamfer(2, distance2=4, flip=True, edges=FRONT + LEFT)
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"

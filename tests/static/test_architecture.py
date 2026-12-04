@@ -24,6 +24,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "backend/solidcraft/commands/edge_modifier.py": {
+            "typing",
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
             "forge.shared.geometry",

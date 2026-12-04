@@ -47,6 +47,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "components.move-occurrence",
         "components.rotate-component",
         "components.rotate-occurrence",
+        "features.chamfer",
         "features.extrude",
         "features.extrude-sketch",
         "features.feature",

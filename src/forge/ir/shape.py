@@ -933,31 +933,54 @@ class AlignmentIR:
 
 @dataclass(frozen=True)
 class EdgeModifierIR:
-    """One native exact edge-rounding operation and its authored selection."""
+    """One native edge modification and its authored selection."""
 
     source: ShapeIR
     size: ScalarValue
     edges: Edges
+    kind: Literal["fillet", "chamfer"] = "fillet"
+    distance2: ScalarValue | None = None
+    flip: bool = False
 
     def __post_init__(self) -> None:
-        """Validate the source, positive radius and selection."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(self.edges, Edges):
+        """Validate the source, dimensions and asymmetric chamfer intent."""
+        if (
+            not isinstance(self.source, ShapeIR)
+            or not isinstance(self.edges, Edges)
+            or self.kind not in ("fillet", "chamfer")
+            or type(self.flip) is not bool
+            or (self.kind == "fillet" and self.distance2 is not None)
+            or (self.flip and self.distance2 is None)
+        ):
             raise ForgeError(
                 "INVALID_EDGE_MODIFIER",
-                "Expected a shape and edge selector.",
+                "Expected a shape, selector and valid modifier options.",
                 "model_definition",
             )
-        object.__setattr__(self, "size", positive_scalar_dimension(self.size, "radius"))
+        dimension = "radius" if self.kind == "fillet" else "distance"
+        object.__setattr__(
+            self, "size", positive_scalar_dimension(self.size, dimension)
+        )
+        if self.distance2 is not None:
+            object.__setattr__(
+                self,
+                "distance2",
+                positive_scalar_dimension(self.distance2, "distance2"),
+            )
 
     def to_dict(self) -> dict[str, object]:
-        """Retain selection intent rather than transient native edge indices."""
-        return {
+        """Retain modifier intent rather than transient native edge indices."""
+        result: dict[str, object] = {
             "type": "edge_modifier",
-            "kind": "fillet",
+            "kind": self.kind,
             "source": self.source.to_dict(),
             "size": dimension_dict(self.size),
             "edges": self.edges.to_dict(),
         }
+        if self.distance2 is not None:
+            result["distance2"] = dimension_dict(self.distance2)
+            result["flip"] = self.flip
+        return result
 
 
 def body_label(name: str | None) -> str | None:

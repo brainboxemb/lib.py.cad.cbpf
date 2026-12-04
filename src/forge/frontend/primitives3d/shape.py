@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, overload
+from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.frontend.feature import Feature, capture_feature
@@ -485,6 +485,36 @@ class Shape:
         Native tangent chaining is disabled. A list of XYZ points selects
         fixed locations in the owning component's coordinates.
         """
+        return self._edge_modifier("fillet", radius, edges)
+
+    def chamfer(
+        self,
+        distance: Scalar,
+        *,
+        distance2: Scalar | None = None,
+        flip: bool = False,
+        edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
+    ) -> Shape:
+        """Bevel selected edges with equal or two independent setbacks in mm.
+
+        With distance2, flip requests reversed native adjacent-face order.
+        SolidCraft 0.50.0 rejects flip=True until orientation is qualified.
+        The same owner-local selection vocabulary as fillet is used.
+        """
+        return self._edge_modifier("chamfer", distance, edges, distance2, flip)
+
+    def to_ir(self) -> ShapeIR:
+        """Return the immutable intent; no second tree is built."""
+        return self._intent
+
+    def _edge_modifier(
+        self,
+        kind: Literal["fillet", "chamfer"],
+        size: Scalar,
+        edges: Edges | Anchor | list[tuple[float, float, float]],
+        distance2: Scalar | None = None,
+        flip: bool = False,
+    ) -> Shape:
         require_owned(self)
         if isinstance(edges, list):
             selection = Edges("points", points=tuple(edges))
@@ -494,16 +524,19 @@ class Shape:
             selection = edges
         result = Shape(
             ShapeIR(
-                EdgeModifierIR(self._intent, dimension_value(radius), selection),
+                EdgeModifierIR(
+                    self._intent,
+                    dimension_value(size),
+                    selection,
+                    kind=kind,
+                    distance2=None if distance2 is None else dimension_value(distance2),
+                    flip=flip,
+                ),
                 name=self.name,
             )
         )
         register(result, self)
         return result
-
-    def to_ir(self) -> ShapeIR:
-        """Return the immutable intent; no second tree is built."""
-        return self._intent
 
     def _pattern(self, intent: BodyPatternIR) -> Shape:
         require_owned(self)

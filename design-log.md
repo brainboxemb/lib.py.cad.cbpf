@@ -395,3 +395,40 @@ No open-path authoring change. Proof and review #171; not accepted yet.
 Second S35 run 46835699675 passed static/types and all functional tests;
 API generation failed missing concept mappings for forge.feature and
 BodyPatternIR. Corrected actual export inventory and path fixture names.
+
+## S37 — shared native chamfer (candidate)
+
+Approved change 0061 and replanning #178. Compare production Forge
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5: preserve chamfer(distance,
+distance2=..., flip=..., edges=...) and equal-distance transport when
+asymmetric arguments are absent. One neutral EdgeModifierIR and one
+native EdgeModifierCommand reuse S36 selection and identity binding.
+Native two-distance/flip feasibility #169 pending at this observation.
+No implicit tangent chain; named profile and vertex selections belong
+to S40. Candidate derived from unaccepted S36; rebase on final accepted
+S36, requalify current head, never merge out of order.
+
+Initial direct feasibility 46856866588: two-distance chamfer and both
+parameter edits produced the expected volumes and bevel angle magnitudes,
+but flip did not demonstrably exchange the bevel orientation when compared
+across independently constructed boxes with index picks. 164 other
+backend tests passed, including the native dimensional literal test
+without a pitch parameter (#176). Follow-up #169 compares point and index
+picks on an identical saved source and inspects the native definition.
+Do not declare flip qualified merely from an unchanged volume.
+
+S37 initial registered qualification 46858443310 passed 455 unit,
+51 integration, 178 native and one docs test; lint/format and static
+dependency registration failed. Correct exact formatter output and
+register the typed command's typing import. Native flip orientation
+remains separately blocked by #184 despite the successful volume tests.
+
+S37 current-head qualification 46859223690 passed 48 static, 455 unit,
+51 integration, 178 native and one docs test. The native flip assertion
+in independent #169 remains red. To keep the approved plugin/0.53
+sequence independent of this unqualified option, bound S37's native
+contract to equal and asymmetric distances without flip. Preserve the
+public parameter and neutral IR intent, explicitly reject flip=True at
+SolidCraft 0.50.0 translation; do not silently produce the wrong bevel
+or substitute geometry. Requalify the bounded candidate. #184 remains
+open for direct orientation proof on 0.53; revisit the gate then.

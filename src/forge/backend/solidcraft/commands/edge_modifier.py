@@ -1,6 +1,7 @@
-"""Native fillet command with late binding of observed edge identities."""
+"""Native edge modifier command with late binding of observed edge identities."""
 
 from dataclasses import dataclass, replace
+from typing import Literal
 
 from forge.backend.solidcraft.commands.command import Command
 from forge.shared.geometry import Edges
@@ -14,6 +15,9 @@ class EdgeModifierCommand(Command):
     selection: Edges
     body: str | None = None
     references: tuple[int, ...] = ()
+    kind: Literal["fillet", "chamfer"] = "fillet"
+    distance2: float | str | None = None
+    flip: bool = False
 
     def bind(self, target: str | None, tool: str | None) -> "EdgeModifierCommand":
         """Bind exactly one live body."""
@@ -38,13 +42,17 @@ class EdgeModifierCommand(Command):
             if not self.references:
                 raise ValueError("Missing native edge references.")
             picks = [{"body": self.body, "index": i} for i in self.references]
-        return {
-            "command": "solid.fillet",
-            "params": {
-                "body": self.body,
-                "edges": picks,
-                "radius": self.size,
-                "fit": "exact",
-                "tangent_chain": False,
-            },
+        params: dict[str, object] = {
+            "body": self.body,
+            "edges": picks,
+            "tangent_chain": False,
         }
+        if self.kind == "fillet":
+            params.update(radius=self.size, fit="exact")
+        else:
+            params["distance"] = self.size
+            if self.distance2 is not None:
+                params["distance2"] = self.distance2
+            if self.flip:
+                params["flip"] = True
+        return {"command": f"solid.{self.kind}", "params": params}
