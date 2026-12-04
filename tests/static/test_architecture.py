@@ -470,7 +470,18 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry.frame",
         },
+        "backend/solidcraft/shell_faces.py": {
+            "math",
+            "typing",
+            "forge.backend.solidcraft.faces",
+            "forge.ir.scalar",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.faces",
+            "forge.shared.geometry.frame",
+        },
         "backend/solidcraft/faces.py": {
+            "forge.shared.geometry.faces",
             "forge.backend.references",
             "math",
             "dataclasses",
@@ -1005,6 +1016,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/shape.py": {
+            "forge.shared.geometry.faces",
             "forge.shared.geometry.rotation",
             "forge.shared.geometry.direction",
             "forge.shared.geometry.plane",
@@ -1034,6 +1046,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "backend/references.py": {
+            "forge.shared.geometry.faces",
             "forge.ir.extrude",
             "forge.ir.sketch",
             "forge.shared.geometry.plane",
@@ -1090,6 +1103,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.shared.geometry.faces",
+            "forge.backend.solidcraft.shell_faces",
             "forge.backend.solidcraft.commands.loft",
             "forge.backend.solidcraft.commands.revolve",
             "forge.backend.solidcraft.translators.datum",
