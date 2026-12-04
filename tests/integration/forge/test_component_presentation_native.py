@@ -72,7 +72,10 @@ def test_component_presentation(
 
 
 def test_component_material_conflict_before_native_edits(native_case, forge_session):
-    """Conflicting material definitions must not create geometry or materials."""
+    """Given: Two components with conflicting case-insensitive material names.
+    When: Execute the model through the public Forge engine.
+    Then: Reject before creating any native material or geometry.
+    """
     output, command = native_case("component_material_conflict")
     source = """
 from forge import Box, Component, Material
