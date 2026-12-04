@@ -10,7 +10,7 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.anchor import Anchor
 from forge.shared.geometry.axis import Axis
 from forge.shared.geometry.contour_reference import SegmentReference, VertexReference
-from forge.shared.geometry.faces import Faces
+from forge.shared.geometry.faces import CARDINAL_FACES, Faces
 from forge.shared.geometry.vector import Vector
 
 
@@ -51,7 +51,7 @@ class Edges:
         face_values = (
             isinstance(self.faces, tuple)
             and bool(self.faces)
-            and all(isinstance(face, Faces) for face in self.faces)
+            and all(face in CARDINAL_FACES for face in self.faces)
             and len(set(self.faces)) == len(self.faces)
         )
         valid = (
@@ -209,7 +209,7 @@ class Edges:
             )
         faces = tuple(
             face
-            for face in Faces
+            for face in CARDINAL_FACES
             if sum(a * b for a, b in zip(Anchor(face.value).vector, anchor.vector)) == 1
         )
         return cls("pair", faces=faces)

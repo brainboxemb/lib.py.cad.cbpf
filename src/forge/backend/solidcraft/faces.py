@@ -7,6 +7,7 @@ from typing import Any
 from forge.backend.references import ObservedFace, select_planar_face
 from forge.ir.shape import Face
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.faces import Faces, shell_selector
 from forge.shared.geometry.frame import XYZ
 
 
@@ -22,7 +23,13 @@ class NativeFace:
     name: str | None = None
 
 
-def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeFace:
+def select_face(
+    reference: Face,
+    body: str,
+    response: dict[str, Any],
+    *,
+    exact_name: str | None = None,
+) -> NativeFace:
     """Require one native planar match; use its pick point, not its centroid."""
     if response.get("body") != body or not isinstance(response.get("faces"), list):
         raise _invalid("Face query did not identify the requested body.")
@@ -46,6 +53,31 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
                 None if point is None else _xyz(point),
             )
         )
+    relative = shell_selector(reference.selector)
+    if relative is not None:
+        if exact_name is None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Shell-relative faces require observed native shell lineage.",
+                "backend_execution",
+            )
+        role, cardinal = relative
+        if role == "inner":
+            cardinal = {
+                Faces.TOP: Faces.BOTTOM,
+                Faces.BOTTOM: Faces.TOP,
+                Faces.FRONT: Faces.BACK,
+                Faces.BACK: Faces.FRONT,
+                Faces.LEFT: Faces.RIGHT,
+                Faces.RIGHT: Faces.LEFT,
+            }[cardinal]
+        reference = Face(reference.owner, cardinal)
+        observations = [
+            item
+            for item in observations
+            if entries[item.handle].get("name") == exact_name
+            and entries[item.handle].get("exact") is True
+        ]
     selected = select_planar_face(reference, body, observations)
     index, actual = selected.handle, selected.normal
     assert actual is not None

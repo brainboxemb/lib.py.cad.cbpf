@@ -1,7 +1,7 @@
 id: body.face
 name: face
 form: method
-summary: Select an actual planar surface by cardinal normal.
+summary: Select an actual planar cardinal or shell-relative surface.
 description: |
   Return a neutral reference to the exact Shape snapshot, not a native
   face index or a bounds datum. Resolution requires one planar match
@@ -9,8 +9,12 @@ description: |
   a local TOP datum (body.top), this selector does not choose the highest
   of multiple parallel faces.
   Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment.
+  After an inward shell, INNER_* identifies the offset of the original
+  source face, OUTER_* its surviving exterior, and RIM_* the opening rim.
+  These require observed exact native lineage; missing or changed lineage
+  fails rather than falling back to an arbitrary parallel face.
 parameters:
-  - {name: selector, type: Faces, description: Cardinal outward normal.}
+  - {name: selector, type: Faces, description: Cardinal outward normal or explicit shell-relative lineage.}
 returns: Face
 return_description: An unresolved native topology reference.
 usage:

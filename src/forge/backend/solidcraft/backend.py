@@ -72,6 +72,11 @@ from forge.backend.solidcraft.presentation import (
     validate_existing_material,
 )
 from forge.backend.solidcraft.session import SolidCraftSession
+from forge.backend.solidcraft.shell_faces import (
+    ShellFaceNames,
+    observe_shell_faces,
+    shell_face_name,
+)
 from forge.backend.solidcraft.text import observe_text, text_regions
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from forge.backend.solidcraft.translators.datum import (
@@ -87,6 +92,7 @@ from forge.ir.profile_selection import PatternProfileSelectionIR
 from forge.ir.shape import Face, Reference, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.faces import CARDINAL_FACES
 from forge.shared.geometry.frame import cross, dot, sub
 from forge.shared.logging import Logger, get_logger
 
@@ -119,6 +125,7 @@ class SolidCraftBackend(Backend):
         self._logger = get_logger(__name__)
         self._execution_sequence = 0
         self._last_commands: tuple[Command, ...] = ()
+        self._shell_faces: dict[int, ShellFaceNames] = {}
 
     @property
     def trace(self) -> tuple[dict[str, Any], ...]:
@@ -560,6 +567,7 @@ class SolidCraftBackend(Backend):
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
         plan, roots = self._shape_translator.plan_model(model)
+        self._shell_faces.clear()
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         features: list[int] = []
@@ -750,6 +758,7 @@ class SolidCraftBackend(Backend):
                         indices = select_edges(member, edges["edges"], faces["faces"])
                     selected_edges.extend(indices)
                 command = command.bind_edges(tuple(dict.fromkeys(selected_edges)))
+            shell_before = None
             if isinstance(command, ShellCommand):
                 if target is None:
                     raise self._invalid("Missing shell target.")
@@ -769,6 +778,7 @@ class SolidCraftBackend(Backend):
                         raise self._invalid("Shell requires exact native face names.")
                     names.append(opening.name)
                 command = command.bind_faces(tuple(names))
+                shell_before = response
             before_faces = None
             if index in operation_required:
                 before_faces = self._payload(
@@ -779,6 +789,19 @@ class SolidCraftBackend(Backend):
                 )["faces"]
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
+            if step.shell is not None and shell_before is not None:
+                identity = response.get("feature")
+                if type(identity) is not int or identity < 0 or target is None:
+                    raise self._invalid("Missing native shell feature identity.")
+                shell_after = self._payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
+                    )
+                )
+                self._shell_faces[id(step.shell)] = observe_shell_faces(
+                    step.shell, target, shell_before, shell_after, identity
+                )
             if before_faces is not None:
                 identity = response.get("feature")
                 if type(identity) is not int or identity < 0:
@@ -992,7 +1015,12 @@ class SolidCraftBackend(Backend):
                 "execute", {"command": "model.faces", "params": {"body": body}}
             )
         )
-        return select_face(reference, body, response)
+        name = (
+            None
+            if reference.selector in CARDINAL_FACES
+            else shell_face_name(reference, self._shell_faces)
+        )
+        return select_face(reference, body, response, exact_name=name)
 
     def _validate_hole_entry(self, body: str, hole: HoleCommand) -> None:
         """Observe actual entry membership without freezing native expressions."""
