@@ -14,7 +14,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified |
 | S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 |
 | S85 | Imported Python model libraries and fixed dimensional constants (#176) | Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified |
-| S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Next; review native capability and public composition |
+| S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Candidate #383; native direct and public saved-edit proof passed; full four-grid qualification pending; incorporates Change 0109 (#379) |
 | S87 | Shell inner/outer face references (#327) | Planned |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Planned after S87; use production parity |
 | Later | Corner radius + sketch mirror saved edits (#369), remaining requirements | Bounded feature; lower priority |

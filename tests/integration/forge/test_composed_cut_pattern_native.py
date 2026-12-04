@@ -1,4 +1,4 @@
-"""Public Forge integration: one composed blind cutter and one native pattern."""
+"""Public Forge integration: one composed blind cutter and four native patterns."""
 
 import json
 import math
@@ -9,30 +9,46 @@ from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
 _SOURCE = """
-from forge import Anchor, Axis, Box, Cone, Cylinder, Plane
+from forge import Anchor, Axis, Box, Cone, Cylinder, Plane, cadmath
 
-base_depth_mm = 5
-straight_mm = 1.5
-columns_count = 3
-pitch_mm = 20
+size_mm = 80
+base_depth_mm = 3
+pitch_mm = 10
+lane_mm = 7.5
+cut_depth_mm = cadmath.min(2, base_depth_mm - 0.7)
+straight_depth_mm = cut_depth_mm - 0.5
+station_count = cadmath.floor((size_mm / 2 - 5.5) / pitch_mm) - 1
 
-body = Box(100, 2 * base_depth_mm, 40, name="Plate")
+body = Box(size_mm, base_depth_mm, size_mm, anchor=Anchor.BACK, name="Plate")
 hole = Cylinder(
-    d=3, h=straight_mm, axis=Axis.Y, anchor=Anchor.FRONT
+    d=3, h=straight_depth_mm, axis=Axis.Y, anchor=Anchor.FRONT
 ) + Cone(
     d=3, top_d=2, h=0.5, axis=Axis.Y, anchor=Anchor.FRONT
-).move(y=straight_mm)
-bore = hole.move(x=-30, y=-base_depth_mm, z=-10)
-body = body - bore
-body = body.rectangular_pattern(
-    bore, count=(columns_count, 2), spacing=(pitch_mm, 20), plane=Plane.XZ
-)
+).move(y=straight_depth_mm)
+for sign in (-1, 1):
+    for axis in (Axis.X, Axis.Z):
+        if axis is Axis.X:
+            x, z = sign * 2 * pitch_mm, -lane_mm
+            count = (station_count, 2)
+            spacing = (pitch_mm, 2 * lane_mm)
+            reversed_axes = (sign < 0, False)
+        else:
+            x, z = -lane_mm, sign * 2 * pitch_mm
+            count = (2, station_count)
+            spacing = (2 * lane_mm, pitch_mm)
+            reversed_axes = (False, sign < 0)
+        bore = hole.move(x=x, y=-base_depth_mm, z=z)
+        body = body - bore
+        body = body.rectangular_pattern(
+            bore, count=count, spacing=spacing, plane=Plane.XZ,
+            reversed=reversed_axes,
+        )
 """
 
 
 def test_composed_cut_pattern_saved_edits(native_case, native_session, native_query):
-    """Given: A reusable cylinder plus truncated cone, moved into a plate.
-    When: Apply and pattern the exact cutter; reopen and edit dimensions.
+    """Given: The consumer's reusable cylinder/frustum cutter and four grids.
+    When: Apply and pattern it; reopen and edit 80/60/100/80 dimensions.
     Then: One closed plate has the exact repeated cylindrical and flat-floor
           tapered bores, with no tool bodies or Python-expanded patterns.
     """
@@ -47,69 +63,77 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
             result = forge.execute(model)
             assert result.created_bodies == ("Plate",)
             commands = [item.to_dict() for item in backend.last_commands]
-            cuts = [
+            geometry = [
                 item
                 for item in commands
-                if item["command"] in ("solid.cylinder", "solid.cone")
+                if item["command"].startswith("solid.")
             ]
-            assert [item["command"] for item in cuts] == [
+            assert [item["command"] for item in geometry] == ["solid.box"] + [
                 "solid.cylinder",
                 "solid.cone",
-            ]
-            assert all(
-                item["params"]["operation"] == "cut"
-                and item["params"]["targets"] == ["Plate"]
-                for item in cuts
-            )
-            assert not any(
-                item["command"] in ("solid.combine", "solid.move") for item in commands
-            )
-            (pattern,) = [
-                item
-                for item in commands
-                if item["command"] == "solid.pattern.rectangular"
-            ]
-            names = pattern["params"]["features"]
-            assert len(names) == len(set(names)) == 2
-            assert "bodies" not in pattern["params"]
-            assert pattern["params"]["count1"] == "columns_count"
-            assert pattern["params"]["spacing1"] == "pitch_mm"
-            _verify(backend, query, 3, 20, 1.5, 5)
+                "solid.pattern.rectangular",
+            ] * 4
+            names = []
+            for index in range(4):
+                cylinder, cone, pattern = geometry[1 + 3 * index : 4 + 3 * index]
+                for cut in (cylinder, cone):
+                    assert cut["params"]["operation"] == "cut"
+                    assert cut["params"]["targets"] == ["Plate"]
+                params = pattern["params"]
+                assert len(params["features"]) == 2
+                names.extend(params["features"])
+                assert "bodies" not in params
+                assert (params["reversed"], params["reversed2"]) == (
+                    (True, False),
+                    (False, True),
+                    (False, False),
+                    (False, False),
+                )[index]
+                count_key = "count1" if index % 2 == 0 else "count2"
+                pitch_key = "spacing1" if index % 2 == 0 else "spacing2"
+                assert "size_mm" in params[count_key]
+                assert "pitch_mm" in params[count_key]
+                assert params[pitch_key] == "pitch_mm"
+            assert len(names) == len(set(names)) == 8
+            _verify(backend, query, 80, 3, 10, 7.5)
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
     with native_session(output, command, "reopen-session.json") as backend:
         query(backend, "doc.open", {"path": str(output / "model.sc")})
-        _verify(backend, query, 3, 20, 1.5, 5)
-        for count, pitch, straight, depth in (
-            (2, 18, 1, 6),
-            (4, 17, 2, 4),
-            (3, 20, 1.5, 5),
+        _verify(backend, query, 80, 3, 10, 7.5)
+        for size, depth, pitch, lane in (
+            (60, 2.4, 10, 7.5),
+            (100, 3.2, 11, 8),
+            (80, 3, 10, 7.5),
         ):
             for name, value in (
-                ("columns_count", count),
-                ("pitch_mm", pitch),
-                ("straight_mm", straight),
+                ("size_mm", size),
                 ("base_depth_mm", depth),
+                ("pitch_mm", pitch),
+                ("lane_mm", lane),
             ):
                 change = query(
                     backend, "parameters.change", {"name": name, "expression": value}
                 )
                 assert change["errors"] == [], (name, change)
-            _verify(backend, query, count, pitch, straight, depth)
+            _verify(backend, query, size, depth, pitch, lane)
         backend.save(output / "edited.sc")
 
 
-def _verify(backend, query, count, pitch, straight, depth):
+def _verify(backend, query, size, depth, pitch, lane):
     (body,) = backend.measure()
     assert body.closed and body.name == "Plate"
-    assert body.minimum == pytest.approx((-50, -depth, -20))
-    assert body.maximum == pytest.approx((50, depth, 20))
+    assert body.minimum == pytest.approx((-size / 2, -depth, -size / 2))
+    assert body.maximum == pytest.approx((size / 2, 0, size / 2))
+    count = math.floor((size / 2 - 5.5) / pitch) - 1
+    cut_depth = min(2, depth - 0.7)
+    straight = cut_depth - 0.5
     cylinder = math.pi * 1.5**2 * straight
     frustum = math.pi * 0.5 * (1.5**2 + 1.5 + 1) / 3
     assert body.volume_mm3 == pytest.approx(
-        8000 * depth - count * 2 * (cylinder + frustum), abs=1e-4, rel=0
+        size**2 * depth - 8 * count * (cylinder + frustum), abs=1e-4, rel=0
     )
     faces = query(backend, "model.faces", {"body": body.name})["faces"]
     cylinders = [face["cylinder"] for face in faces if face.get("cylinder")]
@@ -118,12 +142,15 @@ def _verify(backend, query, count, pitch, straight, depth):
         for cyl in cylinders
         if cyl["radius"] == pytest.approx(1.5)
     }
-    expected = {
-        (-30 + col * pitch, -10 + row * 20) for col in range(count) for row in range(2)
-    }
-    assert len(cylinders) == 2 * count and centers == expected
+    expected = set()
+    for sign in (-1, 1):
+        for station in range(count):
+            for side in (-lane, lane):
+                distance = sign * (2 + station) * pitch
+                expected.update(((distance, side), (side, distance)))
+    assert len(cylinders) == 8 * count and centers == expected
     cones = [face["cone"] for face in faces if face.get("cone")]
-    assert len(cones) == 2 * count
+    assert len(cones) == 8 * count
     assert all(
         abs(cone["axis"][1]) == pytest.approx(1)
         and cone["half_angle_deg"] == pytest.approx(45)
@@ -139,7 +166,5 @@ def _verify(backend, query, count, pitch, straight, depth):
         and abs(face["plane_normal"][1]) == pytest.approx(1)
         and face["area"] == pytest.approx(math.pi)
     ]
-    assert len(floors) == 2 * count
-    assert all(
-        face["point"][1] == pytest.approx(-depth + straight + 0.5) for face in floors
-    )
+    assert len(floors) == 8 * count
+    assert all(face["point"][1] == pytest.approx(-depth + cut_depth) for face in floors)

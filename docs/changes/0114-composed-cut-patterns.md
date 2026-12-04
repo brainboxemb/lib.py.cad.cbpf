@@ -52,3 +52,14 @@ after implementation, rather than count it as a second permanent native model.
 Earlier focused runs 47345723500 and 47345878376 failed respectively at
 formatting and inherited collection inventory (S85 imported constants case
 missing from model-collections.yml). Corrected both without disabling guards.
+
+## Public implementation checkpoint
+
+Focused run [47347485069](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47347485069)
+passed public composed cutter placement, saved symbolic count/pitch/depth,
+exact cylinder/cone/floor geometry and observed feature group identity.
+All 76 selected native cases, 1087 unit, 57 source integration passed.
+Extend the same retained native case to the consumer's four sequential grids,
+80/60/100/80 size-derived counts, signed directions and independent floor
+measurements before final acceptance. The simplified plate isolates the public
+contract; it is not the actual Center Coupler STEP comparison.

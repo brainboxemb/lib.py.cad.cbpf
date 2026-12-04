@@ -23,6 +23,19 @@ usage:
       hole = Hole(d=8, through_all=True).on(plate.top, x=-35, y=-15)
       plate = plate + hole
       plate = plate.rectangular_pattern(hole, count=(2, 2), spacing=(70, 30))
+  - description: Repeat a reusable composed tapered blind cutter.
+    code: |
+      from forge import Anchor, Axis, Box, Cone, Cylinder, Plane
+
+      plate = Box(100, 10, 40)
+      hole = Cylinder(d=3, h=1.5, axis=Axis.Y, anchor=Anchor.FRONT) + Cone(
+          d=3, top_d=2, h=0.5, axis=Axis.Y, anchor=Anchor.FRONT
+      ).move(y=1.5)
+      bore = hole.move(x=-30, y=-5, z=-10)
+      plate = plate - bore
+      plate = plate.rectangular_pattern(
+          bore, count=(3, 2), spacing=20, plane=Plane.XZ
+      )
   - description: Pattern a body.
     code: |
       from forge import Box, Plane
