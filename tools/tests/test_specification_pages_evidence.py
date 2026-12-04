@@ -1,6 +1,7 @@
 """Trusted renderer consumes data only, independent of the active CAD package."""
 
 import json
+import subprocess
 from pathlib import Path
 
 from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
@@ -38,6 +39,8 @@ def test_exact_candidate_evidence_renders_combined_page_and_matrix(
     matrix = (tmp_path / "specifications/verification-matrix/index.md").read_text(
         encoding="utf-8"
     )
+    assert f"Qualified source: `{SOURCE}`" in matrix
+    assert "Candidate — passed; not an accepted release" in matrix
     assert "#ver-shell" in matrix
     assert "| 1 | passed: 1 |" in matrix
     assert "| Unmapped | — |" in matrix
@@ -67,6 +70,9 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     assert "Stale or incompatible test evidence" in page
     assert "Evidence: **Mapping unavailable**." in page
     assert "TEST-SHELL" not in page
+    matrix = (tmp_path / "specifications/verification-matrix/index.md").read_text()
+    assert "Stale or incompatible test evidence" in matrix
+    assert "passed: 1" not in matrix
     del artifacts[f"{STEP}/docs/specifications.json"]
     data = generator._modeling_data(
         BUILD, STEP, set(artifacts), head=None, candidate=True
@@ -77,6 +83,62 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     _modeling_pages(old, data)
     assert (old / "api/_index.md").is_file()
     assert not (old / "specifications").exists()
+
+
+def test_matrix_identifies_retained_stale_source(tmp_path: Path, monkeypatch) -> None:
+    artifacts = _artifacts()
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    generator = SiteGenerator(reader, "owner/repo")
+    monkeypatch.setattr(generator, "_matches_step", lambda *args: False)
+    data = generator._modeling_data(BUILD, STEP, set(artifacts), head="d" * 40)
+    assert data is not None
+    _modeling_pages(tmp_path, data)
+    matrix = (tmp_path / "specifications/verification-matrix/index.md").read_text()
+    assert f"Qualified source: `{SOURCE}`" in matrix
+    assert "Qualification: **passed (stale)**" in matrix
+    assert "| 1 | passed: 1 |" in matrix
+
+
+def test_specification_input_changes_mark_evidence_stale(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-b", "main", str(tmp_path)], check=True)
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "config", "user.name", "Test"], check=True
+    )
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "config", "user.email", "test@example.invalid"],
+        check=True,
+    )
+    reader = GitSource(tmp_path)
+    generator = SiteGenerator(reader, "owner/repo")
+
+    def commit(message: str) -> str:
+        subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+        subprocess.run(["git", "commit", "-m", message], cwd=tmp_path, check=True)
+        revision = reader.revision("HEAD")
+        assert revision is not None
+        return revision
+
+    (tmp_path / "step.txt").write_text(STEP + "\n", encoding="utf-8")
+    inputs = [
+        tmp_path / "docs/specifications/family.yml",
+        tmp_path / "docs/verification/family.yml",
+    ]
+    for path in inputs:
+        path.parent.mkdir(parents=True)
+        path.write_text("initial: true\n", encoding="utf-8")
+    qualified = commit("qualified")
+    (tmp_path / "plan.md").write_text("ordinary planning notes", encoding="utf-8")
+    planning = commit("planning")
+    assert generator._matches_step(STEP, qualified, planning, False)
+    for path in inputs:
+        path.write_text("initial: false\n", encoding="utf-8")
+        changed = commit("changed contract")
+        assert not generator._matches_step(STEP, qualified, changed, False)
+        path.write_text("initial: true\n", encoding="utf-8")
+        restored = commit("restored contract")
+        assert generator._matches_step(STEP, qualified, restored, False)
 
 
 def _artifacts() -> dict[str, str]:
