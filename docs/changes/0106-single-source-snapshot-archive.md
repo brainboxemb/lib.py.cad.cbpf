@@ -68,5 +68,14 @@ next dependency update separately. New historical requalification is stored
 as a separate Actions artifact, not a replacement of original evidence.
 Maintenance publish requests Pages from existing evidence; no CAD rebuild.
 
-Do not merge until A–F are complete. Do not rewrite history. Record unresolved
-S82 limitations (#349 and performance holds) separately from this migration.
+## Accepted S83
+
+PR #365 merged as 18dd59b2926ea4f991f5db3cc06c491788217101.
+Permanent qualification 47326767922 and extended 47327109825 passed.
+Automatic archive commit 4b3082df61044fca78b0135e86066cfeaff8fa42 and
+tag snapshot/step0083 have the exact accepted tree. Evidence commit:
+2bffd08372e0199e5863f1a5c3fbdd35bf489c2a. All 84 snapshots are retained.
+Pages publication 47327349792 succeeded but its legacy main renderer
+mislabels historical evidence as stale; fix in Change 0107 / S84.
+Default-branch maintenance registration and live smoke proof also move
+to S84. No change to historical source or accepted evidence.

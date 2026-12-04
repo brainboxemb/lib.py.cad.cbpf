@@ -92,6 +92,8 @@ class GitSource:
                 "qualification.yml",
                 "runtime.yml",
                 "pyproject.toml",
+                "ci.yml",
+                ".github/actions/qualify",
                 "tools",
             ],
             cwd=self._root,

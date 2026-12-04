@@ -55,3 +55,12 @@ byte-for-byte to the root. The distribution name becomes the stable
 metadata lookup. Legacy source pins remain valid at original commit SHAs.
 Archive snapshots use exact Git tree identities. Explicit historical maintenance
 never replaces original accepted evidence with new or failed runs.
+
+## Step0084 — maintenance and ownership
+
+Change 0107 / #366. Production comparison remains pinned at
+brainboxemb/lib.py.solidcraft.forge@538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+No new modeling behavior, API changes or compatibility extensions; retain
+all S82/S83 supported behavior, limitations and native performance holds.
+Review the maintenance workflow and historical evidence resolution, then
+reconcile actual consumer results and migrate bounded source-test ownership.

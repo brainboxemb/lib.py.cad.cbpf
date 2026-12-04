@@ -25,7 +25,11 @@ jobs:
         run: |
           set -euo pipefail
           case "$REQUEST" in
-            '/build dev all-steps') ref=dev ;;
+            '/build dev all-steps')
+              gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
+                -f operation=qualify -f step=all
+              exit 0
+              ;;
             '/build main all-steps') ref=main ;;
             *)
               echo "::error::Unsupported build request. Use /build dev all-steps or /build main all-steps."

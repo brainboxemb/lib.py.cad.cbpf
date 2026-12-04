@@ -109,10 +109,18 @@ def test_archive_exact_source_and_evidence(tmp_path: Path) -> None:
         "step0002",
     ]
     assert maintenance_entries(repo, "step0002") == [
-        {"step": "step0002", "archive": commit, "source": commit}
+        {"step": "step0002", "archive": commit, "source": source}
     ]
     assert maintenance_entries(repo, "step0001") == [
         {"step": "step0001", "archive": rows["step0001"]["commit"], "source": baseline}
     ]
     with pytest.raises(ValueError, match="not executable"):
         maintenance_entries(repo, "step0000", qualify=True)
+
+    git("push", "origin", ":refs/tags/snapshot/step0001")
+    with pytest.raises(ValueError, match="Missing or different immutable tag"):
+        maintenance_entries(repo, "all")
+    git("push", "origin", f"{rows['step0001']['commit']}:refs/tags/snapshot/step0001")
+    git("push", "origin", ":refs/tags/snapshot/step0002")
+    with pytest.raises(ValueError, match="Archive tip differs"):
+        maintenance_entries(repo, "all")
