@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -82,18 +83,33 @@ class SolidCraftBackend(Backend):
             if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",
-                    "Independent planar material realization is deferred to S12.",
+                    "Extrude an independent planar profile or use a named Sketch.",
                     "backend_translation",
                 )
             plan = self._shape_translator.translate(model)
             results: list[str] = []
             live: set[str] = set()
+            sketches: list[int] = []
+            features: list[int] = []
             for step in plan:
                 command = step.bind(results)
                 target = results[step.target] if step.target is not None else None
                 tool = results[step.tool] if step.tool is not None else None
+                if step.extrusion is not None:
+                    if not isinstance(command, ExtrudeCommand):
+                        raise self._invalid("Expected an extrusion command.")
+                    sketch_id, curves = self._create_sketch(step.extrusion.sketch)
+                    sketches.append(sketch_id)
+                    command = command.bind_sketch(
+                        sketch_id, tuple(curves[i] for i in step.extrusion.selected)
+                    )
                 self._last_commands += (command,)
                 response = self._payload(session.call("execute", command.to_dict()))
+                if step.extrusion is not None:
+                    feature = response.get("feature")
+                    if type(feature) is not int or feature < 0:
+                        raise self._invalid("Invalid extrusion feature identity.")
+                    features.append(feature)
                 identity = self._result_body(response, target, tool)
                 if target is None and identity in live:
                     raise self._invalid("New body reused a live identity.")
@@ -106,7 +122,12 @@ class SolidCraftBackend(Backend):
             if not results or live != {results[-1]}:
                 raise self._invalid("Expected exactly one surviving model result.")
             return ExecutionResult(
-                execution_id, "solidcraft", (results[-1],), self._connector.simulated
+                execution_id,
+                "solidcraft",
+                (results[-1],),
+                self._connector.simulated,
+                tuple(sketches),
+                tuple(features),
             )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
@@ -161,6 +182,14 @@ class SolidCraftBackend(Backend):
         return png
 
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
+        identity, _ = self._create_sketch(sketch)
+        return ExecutionResult(
+            execution_id, "solidcraft", (), self._connector.simulated, (identity,)
+        )
+
+    def _create_sketch(
+        self, sketch: SketchIR
+    ) -> tuple[int, tuple[tuple[str, ...], ...]]:
         session = self._require_session()
         commands = self._sketch_translator.translate(sketch)
         create, finish = commands[0], commands[-1]
@@ -174,6 +203,7 @@ class SolidCraftBackend(Backend):
         ):
             raise self._invalid("Invalid sketch identity or name.")
         curves: set[str] = set()
+        boundaries: list[tuple[str, ...]] = []
         for command in commands[1:-1]:
             if not isinstance(command, SketchEntityCommand):
                 raise self._invalid("Expected a sketch entity command.")
@@ -190,6 +220,7 @@ class SolidCraftBackend(Backend):
             ):
                 raise self._invalid("Invalid or reused sketch curve identities.")
             curves.update(ids)
+            boundaries.append(tuple(ids))
         self._last_commands += (finish,)
         finished = self._payload(session.call("execute", finish.to_dict()))
         profiles = finished.get("profiles")
@@ -199,9 +230,7 @@ class SolidCraftBackend(Backend):
             or profiles < 0
         ):
             raise self._invalid("Invalid finished sketch identity or profiles.")
-        return ExecutionResult(
-            execution_id, "solidcraft", (), self._connector.simulated, (identity,)
-        )
+        return identity, tuple(boundaries)
 
     @staticmethod
     def _result_body(

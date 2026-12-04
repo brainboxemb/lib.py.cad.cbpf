@@ -1,46 +1,18 @@
-# Step0011 design log — Sketch
+# Step0012 design log — Extrude
 
-Status: candidate. Change 0030, #64, approved 2026-11-30.
-Base S10 dev 03dae5f5; permanent run 46505816904 passed.
+Status: implementation candidate; change 0031, #67.
+Base: S11 dev 41687293, full qualification 46519650317 passed.
 
 ## Decisions
 
-- A standalone sketch is a valid model result independently of a solid.
-- Sketch is a scoped authoring context; 2D entity handles modify only
-  their active owner; frozen SketchIR holds immutable ordered entities.
-- Plane XY/XZ/YZ matches the SolidCraft named right-handed frames.
-- Native rectangle/circle commands are separate from sketch creation and
-  finish. Execution retains the observed sketch identity; curve
-  identities are checked without predicting them.
-- API metadata uses peer categories Primitives 2D, Primitives 3D,
-  Sketch, Geometry, Transformations and Booleans. Historic snapshots
-  remain unchanged. Shared validator recognizes separate method owners
-  and checks declared return types.
-- Native verification uses read-only sketch inspection, document history
-  and a fresh session reopen. No body-volume proxy for sketch geometry.
-  Native qualification pending.
-
-## Translator refinement
-
-ShapeTranslator owns Boolean traversal and body result dependencies;
-SketchTranslator owns ordered create/entity/finish commands. Each
-primitive has one typed specialized translator selected by an explicit
-instance-local map. Command.bind owns native body binding, sketch entity
-commands own expected curve counts. The backend chooses the execution
-path without a pass-through root translator. No global registry,
-frontend/backend dependency or public API change.
-
-## Independent planar values
-
-Outside an explicit sketch, 2D primitives are independent values; move
-returns a new value. The active sketch continues to collect mutable
-entity handles and freezes the successful result. Boolean operators
-preserve planar material intent in Boolean2DIR, not a contour list.
-Mixed-dimensional operands are invalid. Boolean expressions are
-authored outside an active Sketch; native material realization and
-extrude are S12. A planar expression is loadable for IR inspection;
-attempting native execution reports an explicit unsupported operation.
-No coordinate-based public selection is added.
+- Extrusion is a solid Shape geometry node with the original planar source.
+- Signed scalar, explicit symmetric direction and independent bounds are
+  distinct authoring intent. No public point-pick selector.
+- First native slice targets standalone extrusion, explicit Sketch and
+  strictly contained planar difference. Further planar material selection
+  and ordered solid composition require separate native proof in this step.
+- Direction enum is documented and validated like other geometry types.
+- No changes to historical steps or production Forge.
 
 ## Carried limitations
 
@@ -57,7 +29,7 @@ No coordinate-based public selection is added.
 | S10-L01 | On and align use cardinal construction datums | Actual topology queries |
 | S10-L02 | Align requires parallel normals; no axis mask | Alignment use case |
 | S11-L01 | Standalone named planes; no attached sketch | Attached sketch proof |
-| S11-L02 | Rectangle/circle only, no region selector or extrusion | S12 review |
+| S11-L02 | Rectangle/circle only; general overlapping planar material regions deferred | S12 review |
 | S11-L03 | No user constraints, profile chains or associative patterns | Dedicated proof |
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 

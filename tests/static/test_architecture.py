@@ -38,6 +38,10 @@ def test_layer_dependencies() -> None:
         "diagnostics.py": {"pathlib"},
         "frontend/__init__.py": {"forge.frontend.shapes", "forge.frontend.sketch"},
         "frontend/sketch.py": {
+            "forge.frontend.shapes.shape",
+            "forge.geometry.direction",
+            "forge.ir.extrude",
+            "forge.ir.shape",
             "copy",
             "__future__",
             "contextvars",
@@ -76,6 +80,7 @@ def test_layer_dependencies() -> None:
             "forge.geometry",
         },
         "geometry/__init__.py": {
+            "forge.geometry.direction",
             "forge.geometry.anchor",
             "forge.geometry.axis",
             "forge.geometry.plane",
@@ -83,10 +88,33 @@ def test_layer_dependencies() -> None:
         },
         "geometry/anchor.py": {"__future__", "enum", "forge.diagnostics"},
         "geometry/axis.py": {"enum"},
+        "geometry/direction.py": {"enum"},
+        "ir/extrude.py": {
+            "math",
+            "dataclasses",
+            "forge.diagnostics",
+            "forge.geometry.direction",
+            "forge.ir.sketch",
+        },
+        "backend/solidcraft/commands/extrude.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/translators/extrude.py": {
+            "math",
+            "dataclasses",
+            "forge.backend.solidcraft.commands.extrude",
+            "forge.diagnostics",
+            "forge.geometry.direction",
+            "forge.geometry.plane",
+            "forge.ir.extrude",
+            "forge.ir.sketch",
+        },
         "geometry/plane.py": {"enum"},
         "geometry/frame.py": {"__future__", "math", "dataclasses"},
         "geometry/vector.py": {"math", "dataclasses", "forge.diagnostics"},
         "ir/__init__.py": {
+            "forge.ir.extrude",
             "forge.ir.box",
             "forge.ir.model",
             "forge.ir.sketch",
@@ -113,6 +141,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.dimensions",
         },
         "ir/shape.py": {
+            "forge.ir.extrude",
             "forge.geometry",
             "forge.geometry.frame",
             "__future__",
@@ -154,6 +183,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.extrude",
             "base64",
             "dataclasses",
             "json",
@@ -210,6 +240,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.translators.extrude",
+            "forge.ir.extrude",
             "dataclasses",
             "typing",
             "forge.backend.solidcraft.commands",

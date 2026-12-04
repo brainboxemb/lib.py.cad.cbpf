@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
     CylinderTranslator,
@@ -13,6 +14,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.diagnostics import ForgeError
+from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
 
@@ -24,6 +26,7 @@ class PlannedCommand:
     command: Command
     target: int | None = None
     tool: int | None = None
+    extrusion: ExtrudePlan | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -49,6 +52,7 @@ class ShapeTranslator:
             CylinderTranslator(),
             SphereTranslator(),
         ]
+        self._extrude = ExtrudeTranslator()
         self._translators = {item.geometry_type: item for item in translators}
 
     def translate(self, model: ModelIR) -> list[PlannedCommand]:
@@ -56,7 +60,7 @@ class ShapeTranslator:
         if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0011 supports exactly one geometry root.",
+                "Step0012 supports exactly one geometry root.",
                 "backend_translation",
             )
         return self.translate_shape(model.objects[0])
@@ -84,6 +88,14 @@ class ShapeTranslator:
             source = self._realize(geometry.source, position, commands)
             commands.append(PlannedCommand(MoveCommand(geometry.offset, None), source))
             return len(commands) - 1
+        if isinstance(geometry, ExtrudeIR):
+            extrusion = self._extrude.translate(geometry, f"Profile{len(commands) + 1}")
+            commands.append(PlannedCommand(extrusion.command, extrusion=extrusion))
+            if position != (0, 0, 0):
+                commands.append(
+                    PlannedCommand(MoveCommand(position, None), len(commands) - 1)
+                )
+            return len(commands) - 1
         if not isinstance(geometry, BooleanIR):
             geometry = shape.primitive_geometry()
             translator = self._primitive_translator(geometry)
@@ -98,7 +110,9 @@ class ShapeTranslator:
         # This preserves the authored grouping without a temporary primitive body.
         if (
             geometry.operation == "join"
-            and not isinstance(geometry.left.geometry, (BooleanIR, BodyMoveIR))
+            and not isinstance(
+                geometry.left.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)
+            )
             and isinstance(geometry.right.geometry, BooleanIR)
         ):
             right = self._realize(geometry.right, position, commands)
@@ -120,7 +134,7 @@ class ShapeTranslator:
         """
         position = _position(shape, parent)
         geometry = shape.geometry
-        if not isinstance(geometry, (BooleanIR, BodyMoveIR)):
+        if not isinstance(geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             commands.append(
