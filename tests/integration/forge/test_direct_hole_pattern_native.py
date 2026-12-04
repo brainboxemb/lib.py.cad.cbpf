@@ -3,17 +3,18 @@
 import math
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from forge import Box, Hole, Polygon2D, Sketch
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("kind", ["linear", "circular", "path"])
-def test_direct_hole_pattern_native(kind):
-    output, command = _runtime("direct_hole_" + kind)
+def test_direct_hole_pattern_native(kind, native_case, native_query, forge_session):
+    """Given: A plate with one explicitly applied single Hole.
+    When: Apply the linear, circular or path feature pattern.
+    Then: The closed body has exact hole centers, volume and one native seed.
+    """
+    output, command = native_case("direct_hole_" + kind)
     plate = Box(200, 160, 10)
     hole = Hole(d=6).on(plate.top, x=30 if kind == "circular" else 0)
     plate = plate + hole
@@ -28,17 +29,14 @@ def test_direct_hole_pattern_native(kind):
             Polygon2D([(0, 0), (100, 0), (100, 60), (0, 60)])
         plate = plate.path_pattern(hole, path=path, count=3, spacing=20)
         expected = {(0, 0), (20, 0), (40, 0)}
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         forge.execute(ModelIR((plate.to_ir(),)))
         (body,) = forge.measure()
         assert body.closed
         assert body.volume_mm3 == pytest.approx(
             (200 * 160 - len(expected) * math.pi * 9) * 10
         )
-        faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+        faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
         centers = {
             tuple(round(value, 6) for value in face["cylinder"]["origin"][:2])
             for face in faces
