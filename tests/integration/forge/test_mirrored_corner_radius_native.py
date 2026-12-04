@@ -188,7 +188,14 @@ def _run_cross(
             assert sum(c["command"] == "sketch.line" for c in commands) == 1
             assert sum(c["command"] == "sketch.fillet" for c in commands) == 12
         _verify(
-            backend, native_query, sketch_id, output, "initial", _ROWS[0], count, regular
+            backend,
+            native_query,
+            sketch_id,
+            output,
+            "initial",
+            _ROWS[0],
+            count,
+            regular,
         )
         forge.save(output / "model.sc")
     with native_session(output, command, "reopen-session.json") as backend:
