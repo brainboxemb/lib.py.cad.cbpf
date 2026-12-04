@@ -23,6 +23,7 @@ from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-SC-HOLE-NATIVE-SEATS", id="TEST-SC-HOLE-NATIVE-SEATS")
 def test_native_composed_seat_on_orthogonal_arms():
     """Use one authored seat on perpendicular arms, with eight saved edits."""
     output, command = _runtime("hole_composition_seats")
@@ -105,6 +106,7 @@ def test_native_composed_seat_on_orthogonal_arms():
             _write(output, "reopen-session", reopened.trace)
 
 
+@pytest.mark.verifies("VER-SC-HOLE-PUBLIC-EXAMPLE", id="TEST-SC-HOLE-PUBLIC-EXAMPLE")
 def test_native_hole_composition_documented_example():
     output, command = _runtime("hole_composition")
     folder = Path(__file__).resolve().parents[2] / "examples" / "hole_composition"
