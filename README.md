@@ -1,3 +1,3 @@
-# Step0060 — SolidCraft 0.54.1 runtime qualification
+# Step0061 — executable composition evidence gate
 
-Change 0084, #246. Upgrade the accepted S59 snapshot to released runtime v0.3.11. Keep modeling source, public API, examples, Mitcad pin and shared batching unchanged. Preserve all 305 existing native cases and add an actual 0.53 modeled-thread saved-design migration case. No performance claim until measured.
+Change 0081, #210. Derive supported and rejected composition proofs from exact current native test identities and runtime pins. No new modeling API; no duplicate native execution. Focused results are exploratory; full qualification is mandatory.
