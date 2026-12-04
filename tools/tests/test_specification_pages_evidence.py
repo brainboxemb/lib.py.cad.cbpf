@@ -18,7 +18,9 @@ def test_exact_candidate_evidence_renders_combined_page_and_matrix(
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(BUILD, STEP, set(artifacts), head=None, candidate=True)
+    data = generator._modeling_data(
+        BUILD, STEP, set(artifacts), head=None, candidate=True
+    )
     assert data is not None
     _modeling_pages(tmp_path, data)
     page = (tmp_path / "specifications/features/shell/index.md").read_text(
@@ -55,7 +57,9 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     report = json.loads(artifacts[report_path])
     report["source_sha"] = "c" * 40
     artifacts[report_path] = json.dumps(report)
-    data = generator._modeling_data(BUILD, STEP, set(artifacts), head=None, candidate=True)
+    data = generator._modeling_data(
+        BUILD, STEP, set(artifacts), head=None, candidate=True
+    )
     assert data is not None
     assert "verification" not in data
     _modeling_pages(tmp_path, data)
@@ -64,7 +68,9 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     assert "Evidence: **Mapping unavailable**." in page
     assert "TEST-SHELL" not in page
     del artifacts[f"{STEP}/docs/specifications.json"]
-    data = generator._modeling_data(BUILD, STEP, set(artifacts), head=None, candidate=True)
+    data = generator._modeling_data(
+        BUILD, STEP, set(artifacts), head=None, candidate=True
+    )
     assert data is not None
     assert "specifications" not in data
     old = tmp_path / "old"
