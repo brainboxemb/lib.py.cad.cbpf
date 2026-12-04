@@ -36,14 +36,14 @@ from forge.frontend import (
 )
 from forge.frontend.component import ChildReference, Occurrence, component
 from forge.frontend.feature import Feature, feature
-from forge.frontend.hole import (
+from forge.frontend.parameters import Parameter, half, midpoint, num
+from forge.frontend.primitives3d import (
     CounterboreHole,
     CountersinkHole,
     Hole,
     PlacedHole,
     ThreadedHole,
 )
-from forge.frontend.parameters import Parameter, half, midpoint, num
 from forge.ir.shape import Depth, Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector

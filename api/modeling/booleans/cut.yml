@@ -2,7 +2,7 @@ id: booleans.cut
 name: Cut
 form: binary
 operators: ["-"]
-summary: Subtract the right shape or a placed hole from the left shape.
+summary: Subtract the right solid shape from the left shape.
 description: |
   Subtract the right shape from the left shape.
   The operands remain unchanged; the result is a composite Shape.
@@ -30,7 +30,7 @@ usage:
       model = (a + b) - c
 parameters:
   - {name: a, type: Shape, description: Left geometry operand.}
-  - {name: b, type: 'Shape | Hole | PlacedHole', description: Right shape or placed hole operation.}
+  - {name: b, type: Shape, description: Right solid shape.}
 returns: Shape
 return_description: A new composite shape preserving operand order and nesting.
 examples:

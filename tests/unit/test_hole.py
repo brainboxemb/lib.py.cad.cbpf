@@ -7,6 +7,7 @@ from forge import (
     CounterboreHole,
     CountersinkHole,
     Depth,
+    Edges,
     ForgeError,
     Hole,
     Parameter,
@@ -16,12 +17,13 @@ from forge import (
 )
 from forge.backend.solidcraft.translators import ShapeTranslator
 from forge.ir.model import ModelIR
+from forge.ir.scalar import scalar_value
 
 
 @pytest.mark.parametrize("depth", [Depth.THROUGH_ALL, 4])
 def test_native_hole_plan(depth):
     body = Box(60, 40, 10, name="Plate")
-    drilled = body - Hole(d=6, depth=depth, direction=Vector(0, 0, -2)).at(0, 0, 5)
+    drilled = body + Hole(d=6, depth=depth, direction=Vector(0, 0, -2)).at(0, 0, 5)
     plan = ShapeTranslator().translate(ModelIR((drilled.to_ir(),)))
     assert len(plan) == 2
     params = {
@@ -43,7 +45,7 @@ def test_native_hole_plan(depth):
 def test_parameter_and_named_hole():
     body = Box(60, 40, 10)
     with feature("mount") as mount:
-        drilled = body - Hole(d=Parameter("bore_mm", 6), direction=Vector(0, 0, -1)).at(
+        drilled = body + Hole(d=Parameter("bore_mm", 6), direction=Vector(0, 0, -1)).at(
             0, 0, 5
         )
     patterned = drilled.linear_pattern(feature=mount, count=3, spacing=15)
@@ -62,7 +64,7 @@ def test_invalid_hole_diameter(d):
 
 def test_hole_requires_placement_and_direction():
     with pytest.raises(ForgeError):
-        Box(60, 40, 10) - Hole(d=6)
+        Box(60, 40, 10) + Hole(d=6)
     with pytest.raises(ForgeError):
         Hole(d=6).at(0, 0, 5)
 
@@ -87,7 +89,7 @@ def test_hole_requires_placement_and_direction():
     ],
 )
 def test_native_hole_options(hole, expected):
-    model = Box(60, 40, 10) - hole.at(0, 0, 5)
+    model = Box(60, 40, 10) + hole.at(0, 0, 5)
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     params = plan[1].bind(["Plate"]).to_dict()["params"]
     assert all(params[key] == value for key, value in expected.items())
@@ -98,8 +100,73 @@ def test_native_hole_options(hole, expected):
 def test_face_hole_receiver_identity():
     plate = Box(60, 40, 10)
     hole = Hole(d=6).on(plate.top, x=10, y=5)
-    plan = ShapeTranslator().translate(ModelIR(((plate - hole).to_ir(),)))
+    plan = ShapeTranslator().translate(ModelIR(((plate + hole).to_ir(),)))
     assert plan[1].hole_face is not None
     assert plan[1].hole_face.owner is plate.to_ir()
     with pytest.raises(ForgeError):
-        Box(60, 40, 10) - hole
+        Box(60, 40, 10) + hole
+
+
+def test_radius_alternatives_and_symbolic_identity():
+    assert Hole(r=3) == Hole(d=6)
+    assert CounterboreHole(
+        r=3, counterbore_r=6, counterbore_depth=3
+    ) == CounterboreHole(d=6, counterbore_d=12, counterbore_depth=3)
+    assert CountersinkHole(r=3, countersink_r=6) == CountersinkHole(
+        d=6, countersink_d=12
+    )
+    assert ThreadedHole(thread="M6", r=2.5) == ThreadedHole(thread="M6", d=5)
+    assert ThreadedHole(thread="M6").diameter is None
+    plate = Box(60, 40, 10)
+    drilled = plate + Hole(r=Parameter("bore_r_mm", 3)).on(plate.top)
+    model = ModelIR((drilled.to_ir(),))
+    assert [parameter.name for parameter in model.parameters] == ["bore_r_mm"]
+    assert scalar_value(drilled.to_ir().geometry.diameter) == 6
+
+
+@pytest.mark.parametrize(
+    ("constructor", "kwargs"),
+    [
+        (Hole, {}),
+        (Hole, {"d": 6, "r": 3}),
+        (Hole, {"r": True}),
+        (CounterboreHole, {"d": 6, "counterbore_depth": 3}),
+        (
+            CounterboreHole,
+            {
+                "d": 6,
+                "counterbore_d": 12,
+                "counterbore_r": 6,
+                "counterbore_depth": 3,
+            },
+        ),
+        (CountersinkHole, {"d": 6, "countersink_d": 12, "countersink_r": 6}),
+        (ThreadedHole, {"thread": "M6", "d": 5, "r": 2.5}),
+    ],
+)
+def test_invalid_radius_alternatives(constructor, kwargs):
+    with pytest.raises(ForgeError):
+        constructor(**kwargs)
+
+
+def test_hole_application_after_fillet_preserves_exact_receiver():
+    plate = Box(60, 40, 10).fillet(2, edges=Edges.VERTICAL)
+    placed = Hole(r=3).on(plate.top)
+    drilled = plate + placed
+    intent = drilled.to_ir().geometry
+    assert intent.source is plate.to_ir()
+    assert intent.face.owner is plate.to_ir()
+    assert intent.face.local
+    assert intent.to_dict()["face_frame"] == "local"
+    with pytest.raises(ForgeError, match="using"):
+        plate - placed
+    with pytest.raises(TypeError):
+        plate | placed
+
+
+def test_hole_family_is_owned_by_primitives3d():
+    from forge.frontend import primitives3d
+
+    for constructor in (Hole, CounterboreHole, CountersinkHole, ThreadedHole):
+        assert constructor is getattr(primitives3d, constructor.__name__)
+        assert constructor.__module__ == "forge.frontend.primitives3d.hole"

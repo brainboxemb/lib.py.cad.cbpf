@@ -18,7 +18,7 @@ from forge.ir.model import ModelIR
 def test_native_hole(depth):
     output, command = _runtime("native_hole_" + str(depth))
     body = Box(60, 40, 8, name="Plate") + Box(30, 30, 14).move(z=11)
-    drilled = body - Hole(
+    drilled = body + Hole(
         d=Parameter("hole_d_mm", 6), depth=depth, direction=Vector(0, 0, -1)
     ).at(0, 0, 18)
     forge = Forge()
@@ -95,7 +95,7 @@ def test_native_hole_variants(kind):
 def test_face_hole_follows_upstream_height():
     output, command = _runtime("hole_face_parameter")
     plate = Box(60, 40, Parameter("height_mm", 10), name="Plate")
-    model = plate - Hole(d=6, depth=4).on(plate.top)
+    model = plate + Hole(d=6, depth=4).on(plate.top)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -121,7 +121,7 @@ def test_named_hole_pattern(placement):
         else Hole(d=6).on(plate.top, x=-20)
     )
     with feature("mounting_hole") as mounting_hole:
-        drilled = plate - operation
+        drilled = plate + operation
     model = drilled.linear_pattern(feature=mounting_hole, count=3, spacing=20)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
@@ -146,7 +146,7 @@ def test_rotated_face_hole_and_independent_target():
     output, command = _runtime("native_hole_rotated")
     plate = Box(60, 40, 10, name="Plate").rotate(y=90)
     neighbor = Box(10, 40, 60, name="Neighbor").move(x=20)
-    model = plate - Hole(d=6).on(plate.face(Faces.RIGHT))
+    model = plate + Hole(d=6).on(plate.face(Faces.RIGHT))
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

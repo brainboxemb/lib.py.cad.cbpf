@@ -605,6 +605,8 @@ class SketchIR:
                 "owner": self.plane.owner.to_dict(),
                 "selector": self.plane.selector.value,
             }
+            if self.plane.local:
+                plane["frame"] = "local"
         else:
             plane = {"type": "datum", **self.plane.to_dict()}
         result: dict[str, object] = {

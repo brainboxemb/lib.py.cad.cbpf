@@ -144,7 +144,7 @@ def _verify(body, low, high, volume):
 def test_face_hole_on_parametric_bottom_anchored_box():
     output, command = _runtime("anchor_edit_hole")
     plate = Box(40, 30, Parameter("height_mm", 10), anchor=Anchor.BOTTOM)
-    drilled = plate - Hole(d=6).on(plate.top)
+    drilled = plate + Hole(d=6).on(plate.top)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

@@ -1,3 +1,3 @@
-# Step0051 — Flat parametric M8 mounting rail
+# Step0052 — Native Hole and deferred face-reference parity
 
-Approved consumer #175. Real strip with three native sketch patterns and one editable length. No folded sheet-metal geometry in this step. Full qualification pending.
+Approved consumer repair #228/#229; qualification pending. See change 0075 and the S51 audits.

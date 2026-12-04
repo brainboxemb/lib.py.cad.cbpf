@@ -13,7 +13,7 @@ from forge.ir.model import ModelIR
 def test_modeled_thread_removes_additional_material():
     output, command = _runtime("hole_modeled_thread")
     plate = Box(20, 20, 10, name="Plate")
-    model = plate - ThreadedHole(
+    model = plate + ThreadedHole(
         thread="M6",
         depth=6,
         thread_depth=4,

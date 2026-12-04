@@ -1,6 +1,6 @@
 import pytest
 
-from forge import Anchor, Box, Face, Faces, ForgeError
+from forge import Anchor, Axis, Box, Cylinder, Edges, Face, Faces, ForgeError, Hole
 from forge.backend.solidcraft.faces import select_face
 from forge.frontend.authoring import collect_roots
 
@@ -77,3 +77,55 @@ def test_native_body_identity_required():
             "Expected",
             {"body": "Wrong", "faces": []},
         )
+
+
+def test_local_hole_selection_uses_actual_modified_receiver():
+    plate = Box(60, 40, 10).fillet(2, edges=Edges.VERTICAL)
+    reference = Hole(d=6).on(plate.top).face
+    assert reference.owner is plate.to_ir()
+    bound = select_face(
+        reference,
+        "Observed",
+        {
+            "body": "Observed",
+            "faces": [
+                {
+                    "index": 4,
+                    "plane_normal": [0, 0, 1],
+                    "point": [10, 5, 5],
+                    "exact": True,
+                }
+            ],
+        },
+    )
+    assert bound.index == 4
+
+
+def test_local_cylinder_axis_is_not_component_top():
+    body = Cylinder(d=10, h=20, axis=Axis.X)
+    reference = Hole(d=4).on(body.top).face
+    bound = select_face(
+        reference,
+        "Observed",
+        {
+            "body": "Observed",
+            "faces": [
+                {
+                    "index": 2,
+                    "plane_normal": [1, 0, 0],
+                    "point": [10, 0, 0],
+                    "exact": True,
+                }
+            ],
+        },
+    )
+    assert bound.index == 2
+
+
+def test_unqualified_composite_reference_is_backend_failure():
+    body = Box(60, 40, 10) + Box(20, 20, 5).move(z=7.5)
+    reference = Hole(d=4).on(body.top).face
+    with pytest.raises(ForgeError) as caught:
+        select_face(reference, "Observed", {"body": "Observed", "faces": []})
+    assert caught.value.phase == "backend_execution"
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"

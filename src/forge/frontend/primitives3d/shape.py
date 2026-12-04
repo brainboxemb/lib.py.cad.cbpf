@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.frontend.feature import Feature, capture_feature
-from forge.frontend.hole import Hole, PlacedHole
 from forge.frontend.named_references import (
     NamedReferences,
     SegmentReference,
@@ -17,6 +16,7 @@ from forge.frontend.named_references import (
     vertices,
 )
 from forge.frontend.parameters import Scalar, dimension_value
+from forge.frontend.primitives3d.hole import Hole, PlacedHole
 from forge.frontend.provenance import contours
 from forge.frontend.rotation import rotation_arguments
 from forge.ir.shape import (
@@ -61,21 +61,8 @@ class Shape:
         """Return authored extrusion segments, not current native topology."""
         return segments(contours(self._intent))
 
-    def __add__(self, other: Shape) -> Shape:
-        """Create a composite Shape by Boolean union."""
-        if not isinstance(other, Shape):
-            return NotImplemented
-        require_owned(self, other)
-        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir()), name=self.name))
-        register(result, self, other)
-        return result
-
-    def __or__(self, other: Shape) -> Shape:
-        """Alias for Boolean union (+)."""
-        return self + other
-
-    def __sub__(self, other: Shape | Hole | PlacedHole) -> Shape:
-        """Subtract a shape or apply a placed native hole."""
+    def __add__(self, other: Shape | Hole | PlacedHole) -> Shape:
+        """Join a shape or apply a placed native hole."""
         if isinstance(other, Hole):
             raise ForgeError(
                 "INVALID_HOLE", "Place the hole first.", "model_definition"
@@ -85,6 +72,25 @@ class Shape:
             result = Shape(ShapeIR(other.to_ir(self.to_ir()), name=self.name))
             register(result, self)
             return result
+        if not isinstance(other, Shape):
+            return NotImplemented
+        require_owned(self, other)
+        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir()), name=self.name))
+        register(result, self, other)
+        return result
+
+    def __or__(self, other: Shape) -> Shape:
+        """Form a Boolean union of two shapes."""
+        if not isinstance(other, Shape):
+            return NotImplemented
+        return self + other
+
+    def __sub__(self, other: Shape) -> Shape:
+        """Subtract a solid shape; apply native holes using + instead."""
+        if isinstance(other, (Hole, PlacedHole)):
+            raise ForgeError(
+                "INVALID_HOLE", "Apply placed holes using +, not -.", "model_definition"
+            )
         if not isinstance(other, Shape):
             return NotImplemented
         require_owned(self, other)

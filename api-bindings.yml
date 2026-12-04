@@ -91,8 +91,11 @@ operations:
     symbols: [forge.frontend.primitives3d.shape.Shape.move]
     evidence: forge.ir.BodyMoveIR
     evidence_case: moved_join
+  booleans.add:
+    symbols: [forge.frontend.primitives3d.shape.Shape.__add__]
+    evidence: forge.frontend.primitives3d.shape.Shape
   booleans.union:
-    symbols: [forge.frontend.primitives3d.shape.Shape.__add__, forge.frontend.primitives3d.shape.Shape.__or__]
+    symbols: [forge.frontend.primitives3d.shape.Shape.__or__]
     evidence: forge.frontend.primitives3d.shape.Shape
   booleans.cut:
     symbols: [forge.frontend.primitives3d.shape.Shape.__sub__]
@@ -520,33 +523,33 @@ operations:
     native: not verified
     stub: not verified
 
-  features.hole:
+  primitives3d.hole:
     symbols: [forge.Hole.__init__]
     return_type: forge.Hole
     evidence: forge.Hole
     evidence_case: hole_simple
-  features.counterbore-hole:
+  primitives3d.counterbore-hole:
     symbols: [forge.CounterboreHole.__init__]
     return_type: forge.Hole
     evidence: forge.CounterboreHole
     evidence_case: hole_counterbore
-  features.countersink-hole:
+  primitives3d.countersink-hole:
     symbols: [forge.CountersinkHole.__init__]
     return_type: forge.Hole
     evidence: forge.CountersinkHole
     evidence_case: hole_countersink
-  features.threaded-hole:
+  primitives3d.threaded-hole:
     symbols: [forge.ThreadedHole.__init__]
     return_type: forge.Hole
     evidence: forge.ThreadedHole
     evidence_case: hole_threaded
-  features.hole-at:
+  primitives3d.hole-at:
     symbols: [forge.Hole.at]
     owner: forge.Hole
     return_type: forge.PlacedHole
     evidence: forge.Hole
     evidence_case: hole_simple
-  features.hole-on:
+  primitives3d.hole-on:
     symbols: [forge.Hole.on]
     owner: forge.Hole
     return_type: forge.PlacedHole

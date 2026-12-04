@@ -1,13 +1,13 @@
 {
-  "id": "features.threaded-hole",
+  "id": "primitives3d.threaded-hole",
   "name": "ThreadedHole",
   "form": "constructor",
   "summary": "Create a native tapped hole; cosmetic unless modeled.",
-  "description": "Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and subtract from the receiving body. Absolute entry must lie on its actual surface.",
+  "description": "Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill.",
   "usage": [
     {
       "description": "Drill the named plate.",
-      "code": "from forge import Box, ThreadedHole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") - ThreadedHole(\n    thread=\"M6\", direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
+      "code": "from forge import Box, ThreadedHole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + ThreadedHole(\n    thread=\"M6\", direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
     }
   ],
   "parameters": [
@@ -21,7 +21,14 @@
       "name": "d",
       "type": "Scalar | None",
       "kind": "keyword-only",
-      "description": "Optional override of standard drill diameter.",
+      "description": "Drill diameter in mm; alternative to r.",
+      "default": null
+    },
+    {
+      "name": "r",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Drill radius in mm; alternative to d.",
       "default": null
     },
     {

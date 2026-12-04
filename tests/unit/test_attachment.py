@@ -98,8 +98,10 @@ def test_reference_ownership_and_explicit_scope() -> None:
         a.move(x=1).attach(b.top, a.bottom)
     with pytest.raises(ForgeError, match="itself"):
         a.attach(a.top, a.bottom)
+    composite = a + b
+    assert composite.top.owner is composite.to_ir()
     with pytest.raises(ForgeError, match="Composite references"):
-        _ = (a + b).top
+        composite.top.frame()
     mounted = a.attach(b.top, a.bottom)
     with pytest.raises(ForgeError, match="Reattachment"):
         mounted.attach(b.right, mounted.bottom)

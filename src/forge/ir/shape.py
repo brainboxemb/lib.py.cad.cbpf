@@ -696,10 +696,15 @@ class Face:
 
     owner: ShapeIR
     selector: Faces
+    local: bool = False
 
     def __post_init__(self) -> None:
         """Reject invalid face intent without consulting a kernel."""
-        if not isinstance(self.owner, ShapeIR) or not isinstance(self.selector, Faces):
+        if (
+            not isinstance(self.owner, ShapeIR)
+            or not isinstance(self.selector, Faces)
+            or type(self.local) is not bool
+        ):
             raise ForgeError(
                 "INVALID_FACE_REFERENCE",
                 "Expected a Shape and a cardinal Faces value.",
@@ -715,7 +720,7 @@ class Reference:
     name: Literal["origin", "center", "top", "bottom", "left", "right", "front", "back"]
 
     def __post_init__(self) -> None:
-        """Validate a supported primitive owner and reference name."""
+        """Validate owner and authored reference name without resolving geometry."""
         if not isinstance(self.owner, ShapeIR) or self.name not in {
             "origin",
             "center",
@@ -731,7 +736,6 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
-        self.owner.orientation_frame()
 
     def orientation_frame(self) -> Frame:
         """Resolve only the orientation of a named datum."""
@@ -1260,6 +1264,8 @@ class HoleIR:
         }
         if self.face is not None:
             result["face"] = self.face.selector.value
+            if self.face.local:
+                result["face_frame"] = "local"
         return result
 
 

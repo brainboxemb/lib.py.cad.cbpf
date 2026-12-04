@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-from forge.frontend.parameters import Scalar, dimension_value
+from forge.frontend.parameters import Scalar, dimension_value, round_dimension
 from forge.ir.dimensions import positive_scalar_dimension
 from forge.ir.shape import (
     CounterboreIR,
@@ -36,18 +36,20 @@ class Hole:
     def __init__(
         self,
         *,
-        d: Scalar,
+        d: Scalar | None = None,
+        r: Scalar | None = None,
         depth: Scalar | Depth = Depth.THROUGH_ALL,
         direction: Axis | Vector | None = None,
     ) -> None:
         """Create a through-all or blind hole.
 
         Args:
-            d: Positive diameter in mm.
+            d: Positive diameter in mm; alternative to r.
+            r: Positive radius in mm; alternative to d.
             depth: Positive drill depth in mm, or Depth.THROUGH_ALL.
             direction: Inward direction, required for absolute entry placement.
         """
-        _initialize(self, d, depth, direction, None)
+        _initialize(self, round_dimension(r, d), depth, direction, None)
 
     def at(self, x: Scalar, y: Scalar, z: Scalar) -> PlacedHole:
         """Set the actual entry point in owner coordinates.
@@ -58,7 +60,7 @@ class Hole:
             z: Entry Z in mm.
 
         Returns:
-            A placed operation that can be subtracted from a receiver.
+            A placed operation that can be applied to a receiver using +.
         """
         if self.direction is None:
             raise ForgeError(
@@ -94,32 +96,7 @@ class Hole:
                     "Expected a cardinal face datum.",
                     "model_definition",
                 ) from error
-            normal = target.owner.orientation_frame().vector(
-                {
-                    Faces.TOP: (0, 0, 1),
-                    Faces.BOTTOM: (0, 0, -1),
-                    Faces.LEFT: (-1, 0, 0),
-                    Faces.RIGHT: (1, 0, 0),
-                    Faces.FRONT: (0, -1, 0),
-                    Faces.BACK: (0, 1, 0),
-                }[selector]
-            )
-            directions: dict[tuple[float, ...], Faces] = {
-                (0, 0, 1): Faces.TOP,
-                (0, 0, -1): Faces.BOTTOM,
-                (-1, 0, 0): Faces.LEFT,
-                (1, 0, 0): Faces.RIGHT,
-                (0, -1, 0): Faces.FRONT,
-                (0, 1, 0): Faces.BACK,
-            }
-            cardinal = tuple(round(v, 9) for v in normal)
-            if cardinal not in directions:
-                raise ForgeError(
-                    "INVALID_HOLE",
-                    "Expected a cardinal face normal.",
-                    "model_definition",
-                )
-            target = Face(target.owner, directions[cardinal])
+            target = Face(target.owner, selector, local=True)
         if not isinstance(target, Face):
             raise ForgeError(
                 "INVALID_HOLE", "Expected a planar face.", "model_definition"
@@ -139,8 +116,10 @@ class CounterboreHole(Hole):
     def __init__(
         self,
         *,
-        d: Scalar,
-        counterbore_d: Scalar,
+        d: Scalar | None = None,
+        r: Scalar | None = None,
+        counterbore_d: Scalar | None = None,
+        counterbore_r: Scalar | None = None,
         counterbore_depth: Scalar,
         depth: Scalar | Depth = Depth.THROUGH_ALL,
         direction: Axis | Vector | None = None,
@@ -148,11 +127,12 @@ class CounterboreHole(Hole):
         """Create a counterbored hole with independent drill and recess depths."""
         _initialize(
             self,
-            d,
+            round_dimension(r, d),
             depth,
             direction,
             CounterboreIR(
-                dimension_value(counterbore_d), dimension_value(counterbore_depth)
+                round_dimension(counterbore_r, counterbore_d),
+                dimension_value(counterbore_depth),
             ),
         )
 
@@ -164,8 +144,10 @@ class CountersinkHole(Hole):
     def __init__(
         self,
         *,
-        d: Scalar,
-        countersink_d: Scalar,
+        d: Scalar | None = None,
+        r: Scalar | None = None,
+        countersink_d: Scalar | None = None,
+        countersink_r: Scalar | None = None,
         countersink_angle: Scalar = 90,
         depth: Scalar | Depth = Depth.THROUGH_ALL,
         direction: Axis | Vector | None = None,
@@ -173,11 +155,12 @@ class CountersinkHole(Hole):
         """Create a countersunk hole; the angle is included degrees."""
         _initialize(
             self,
-            d,
+            round_dimension(r, d),
             depth,
             direction,
             CountersinkIR(
-                dimension_value(countersink_d), dimension_value(countersink_angle)
+                round_dimension(countersink_r, countersink_d),
+                dimension_value(countersink_angle),
             ),
         )
 
@@ -191,6 +174,7 @@ class ThreadedHole(Hole):
         *,
         thread: str,
         d: Scalar | None = None,
+        r: Scalar | None = None,
         depth: Scalar | Depth = Depth.THROUGH_ALL,
         direction: Axis | Vector | None = None,
         hand: Literal["right", "left"] = "right",
@@ -198,10 +182,10 @@ class ThreadedHole(Hole):
         modeled: bool = False,
         ease_out: Scalar | Literal["standard", "short"] | None = None,
     ) -> None:
-        """Use the standard drill diameter unless an explicit d is supplied."""
+        """Use the standard drill diameter unless an explicit d or r is supplied."""
         _initialize(
             self,
-            d,
+            None if d is None and r is None else round_dimension(r, d),
             depth,
             direction,
             HoleThreadIR(
@@ -218,7 +202,7 @@ class ThreadedHole(Hole):
 
 @dataclass(frozen=True)
 class PlacedHole:
-    """A hole entry, still independent of any receiver until subtraction."""
+    """A hole entry, still independent of any receiver until application."""
 
     hole: Hole
     entry: ScalarXYZ
@@ -240,7 +224,7 @@ class PlacedHole:
 
 def _initialize(
     hole: Hole,
-    d: Scalar | None,
+    d: ScalarValue | None,
     depth: Scalar | Depth,
     direction: Axis | Vector | None,
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None,
@@ -252,7 +236,7 @@ def _initialize(
     object.__setattr__(
         hole,
         "diameter",
-        None if d is None else positive_scalar_dimension(dimension_value(d), "d"),
+        None if d is None else positive_scalar_dimension(d, "d"),
     )
     object.__setattr__(
         hole,

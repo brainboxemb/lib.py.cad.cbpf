@@ -1,4 +1,4 @@
-id: features.hole-on
+id: primitives3d.hole-on
 name: 'on'
 form: method
 receiver: hole
@@ -14,13 +14,13 @@ usage:
     code: |
       from forge import Box, Hole
       plate = Box(60, 40, 10)
-      model = plate - Hole(d=6).on(plate.top, x=10, y=5)
+      model = plate + Hole(d=6).on(plate.top, x=10, y=5)
 parameters:
   - {name: target, type: "Face | Reference", description: Exact receiver face or cardinal datum.}
   - {name: x, type: Scalar, kind: keyword-only, default: 0, description: Face-local X offset in mm.}
   - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Face-local Y offset in mm.}
 returns: PlacedHole
-return_description: Placed operation; subtract it from the exact receiver.
+return_description: Placed operation; apply it using + to the exact receiver.
 examples:
   - name: Face hole
     file: examples/hole_face/model.py

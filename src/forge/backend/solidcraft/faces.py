@@ -4,7 +4,15 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
-from forge.ir.shape import Face
+from forge.ir.shape import (
+    BodyCopyIR,
+    BodyMoveIR,
+    BodyPatternIR,
+    BodyRenameIR,
+    EdgeModifierIR,
+    Face,
+    HoleIR,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 from forge.shared.geometry.frame import XYZ
@@ -25,7 +33,7 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
     """Require one native planar match; use its pick point, not its centroid."""
     if response.get("body") != body or not isinstance(response.get("faces"), list):
         raise _invalid("Face query did not identify the requested body.")
-    normal = {
+    normal: XYZ = {
         Faces.TOP: (0, 0, 1),
         Faces.BOTTOM: (0, 0, -1),
         Faces.LEFT: (-1, 0, 0),
@@ -33,6 +41,8 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
         Faces.FRONT: (0, -1, 0),
         Faces.BACK: (0, 1, 0),
     }[reference.selector]
+    if reference.local:
+        normal = _local_normal(reference, normal)
     matches: list[tuple[int, XYZ, dict[str, Any]]] = []
     indices: set[int] = set()
     for entry in response["faces"]:
@@ -68,6 +78,25 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
     if type(exact) is not bool:
         raise _invalid("Missing native face history indicator.")
     return NativeFace(body, index, _xyz(entry["point"]), actual, exact)
+
+
+def _local_normal(reference: Face, normal: XYZ) -> XYZ:
+    """Resolve the authored frame, not the geometry of the selected face."""
+    owner = reference.owner
+    while isinstance(
+        owner.geometry,
+        (BodyCopyIR, BodyMoveIR, BodyPatternIR, BodyRenameIR, EdgeModifierIR, HoleIR),
+    ):
+        owner = owner.geometry.source
+    try:
+        return owner.orientation_frame().vector(normal)
+    except ForgeError as error:
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Local face orientation is not qualified for this body history; "
+            "use an explicit component-cardinal Face.",
+            "backend_execution",
+        ) from error
 
 
 def _xyz(value: object) -> XYZ:

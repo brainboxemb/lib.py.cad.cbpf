@@ -25,7 +25,17 @@ from forge.frontend.primitives2d import (
     Start,
     Up,
 )
-from forge.frontend.primitives3d import Box, Cone, Cylinder, Sphere, Torus
+from forge.frontend.primitives3d import (
+    Box,
+    Cone,
+    CounterboreHole,
+    CountersinkHole,
+    Cylinder,
+    Hole,
+    Sphere,
+    ThreadedHole,
+    Torus,
+)
 from forge.frontend.sketch import Sketch, SketchPattern, SketchProfileSelection
 
 __all__ = [
@@ -45,6 +55,10 @@ __all__ = [
     "Component",
     "Cone",
     "Cylinder",
+    "Hole",
+    "CounterboreHole",
+    "CountersinkHole",
+    "ThreadedHole",
     "Polygon2D",
     "Rectangle2D",
     "RoundedRectangle2D",
