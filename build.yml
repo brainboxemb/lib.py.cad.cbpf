@@ -2,6 +2,6 @@ schema: 1
 branch: step/0089-parametric-corner-radius-mirror
 steps: [step0089]
 layers: [static, unit, integration, docs, backend]
-run_strategy: fail-fast
+run_strategy: continue-on-error
 model_collections: [mirrored-corner-radius]
 risk_reason: "Isolate actual saved-edit corner radius regression before changing production lowering."

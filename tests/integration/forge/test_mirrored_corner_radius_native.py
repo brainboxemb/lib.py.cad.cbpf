@@ -98,6 +98,20 @@ def test_rounded_cross_saved_edits(
     """
     case = f"rounded_cross_{count}_{'arcs' if explicit else 'radii'}"
     output, command = native_case(case)
+    model = _model(count, explicit)
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(model)
+        (sketch_id,) = result.created_sketches
+        commands = [c.to_dict() for c in backend.last_commands]
+        (output / "commands.json").write_text(json.dumps(commands, indent=2))
+        assert sum(c["command"] == "sketch.mirror" for c in commands) == count - 1
+        _verify(backend, native_query, sketch_id, output, "initial", _ROWS[0], count)
+        forge.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        _edit_saved(backend, native_query, sketch_id, output, count)
+
+
+def _model(count, explicit):
     size = Parameter("size_mm", 80)
     wall = Parameter("wall_mm", 4)
     depth = Parameter("base_depth_mm", 3)
@@ -114,24 +128,67 @@ def test_rounded_cross_saved_edits(
             if count == 4:
                 sketch.mirror(seed, Axis.X)
                 sketch.mirror(left, Axis.X)
-    model = ModelIR((sketch.extrude(depth, name="Center").to_ir(),))
-    with forge_session(output, command) as (forge, backend):
-        result = forge.execute(model)
-        (sketch_id,) = result.created_sketches
-        commands = [c.to_dict() for c in backend.last_commands]
-        (output / "commands.json").write_text(json.dumps(commands, indent=2))
-        assert sum(c["command"] == "sketch.mirror" for c in commands) == count - 1
-        _verify(backend, native_query, sketch_id, output, "initial", _ROWS[0], count)
-        forge.save(output / "model.sc")
-    with native_session(output, command, "reopen-session.json") as backend:
-        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
-        _verify(backend, native_query, sketch_id, output, "reopen", _ROWS[0], count)
-        for index, row in enumerate(_ROWS[1:], 1):
-            changes = dict(
-                zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True)
+    return ModelIR((sketch.extrude(depth, name="Center").to_ir(),))
+
+
+def _edit_saved(backend, query, sketch_id, output, count):
+    query(backend, "doc.open", {"path": str(output / "model.sc")})
+    _verify(backend, query, sketch_id, output, "reopen", _ROWS[0], count)
+    for index, row in enumerate(_ROWS[1:], 1):
+        changes = dict(
+            zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True)
+        )
+        response = query(backend, "parameters.change", {"changes": changes})
+        (output / f"edit-{index}.json").write_text(json.dumps(response, indent=2))
+        if response["errors"]:
+            before = json.loads((output / "sketch-reopen.json").read_text())
+            print("Saved constraints:", json.dumps(before.get("constraints")))
+            print("Native commands:", (output / "commands.json").read_text())
+            after = query(backend, "sketch.inspect", {"sketch": sketch_id})
+            (output / f"failed-sketch-{index}.json").write_text(
+                json.dumps(after, indent=2)
             )
-            response = native_query(backend, "parameters.change", {"changes": changes})
-            (output / f"edit-{index}.json").write_text(json.dumps(response, indent=2))
-            assert response["errors"] == [], response
-            _verify(backend, native_query, sketch_id, output, str(index), row, count)
-        backend.save(output / "restored.sc")
+        assert response["errors"] == [], response
+        _verify(backend, query, sketch_id, output, str(index), row, count)
+    backend.save(output / "restored.sc")
+
+
+def test_direct_native_corner_replay(
+    native_case, forge_session, native_session, native_query
+):
+    """Given: The exact one-quadrant command stream from the public regression.
+    When: Replay it in a fresh native session without the Forge engine.
+    Then: The same analytic geometry must survive the same saved edits.
+    """
+    source, command = native_case("rounded_cross_replay_source")
+    with forge_session(source, command) as (forge, backend):
+        forge.execute(_model(1, False))
+        commands = [c.to_dict() for c in backend.last_commands]
+    output, command = native_case("rounded_cross_native_replay")
+    (output / "commands.json").write_text(json.dumps(commands, indent=2))
+    with native_session(output, command) as backend:
+        sketch_id = None
+        for index, item in enumerate(commands):
+            name, params = item["command"], item["params"]
+            result = native_query(backend, name, params)
+            if name == "sketch.create":
+                sketch_id = result["sketch"]
+            if name in (
+                "sketch.line",
+                "sketch.constraint.fix",
+                "sketch.fillet",
+                "sketch.mirror",
+            ):
+                inspected = native_query(
+                    backend, "sketch.inspect", {"sketch": sketch_id}
+                )
+                (output / f"stage-{index}.json").write_text(
+                    json.dumps({"result": result, "inspect": inspected}, indent=2)
+                )
+                print(name, json.dumps(result))
+                print("Stage constraints:", json.dumps(inspected.get("constraints")))
+        assert sketch_id is not None
+        _verify(backend, native_query, sketch_id, output, "initial", _ROWS[0], 1)
+        backend.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        _edit_saved(backend, native_query, sketch_id, output, 1)
