@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0021'); "
+        "assert not requires('forge-dev-step0022'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -193,6 +193,7 @@ def test_scripted_connector_evidence() -> None:
         "moved_sphere",
         "round_through_hole",
         "mirror_shape",
+        "rotate_shape",
         "round_boss",
         "curved_intersect",
         "anchor_corner",
@@ -234,6 +235,7 @@ def test_scripted_connector_evidence() -> None:
             "moved_sphere",
             "round_through_hole",
             "mirror_shape",
+            "rotate_shape",
             "round_boss",
             "curved_intersect",
             "anchor_corner",
@@ -257,6 +259,8 @@ def test_scripted_connector_evidence() -> None:
         assert result.created_bodies == (expected_body,)
         if case == "mirror_shape":
             assert result.created_features == (41, 42)
+        if case == "rotate_shape":
+            assert result.created_features == (41,)
         expected = [item["request"] for item in fixture]
         sent = [item["request"] for item in backend.trace if "request" in item]
         assert sent == expected

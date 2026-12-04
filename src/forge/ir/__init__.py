@@ -12,6 +12,7 @@ from forge.ir.shape import (
     BodyMirrorIR,
     BodyMoveIR,
     BodyRenameIR,
+    BodyRotateIR,
     BooleanIR,
     ShapeIR,
 )
@@ -25,6 +26,7 @@ __all__ = [
     "BodyMirrorIR",
     "BodyMoveIR",
     "BodyRenameIR",
+    "BodyRotateIR",
     "BooleanIR",
     "BoxIR",
     "Circle2DIR",

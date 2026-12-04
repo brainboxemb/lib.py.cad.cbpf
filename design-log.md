@@ -1,24 +1,24 @@
-# Step0021 — Independent body copy and naming
+# Step0022 — Native Shape rotation
 
-Approved public direction in change 0045 (#114). Based on accepted S20, dev 2c347a7e, permanent qualification run
-46663310194.
-Keep authored labels separate from native observed body identities.
-A copy is a distinct body, not a component occurrence or a synthetic rebuild.
-The initial frontend retains the exact source IR object as a dependency.
-Native command schema confirms solid.move(copy=true, body_name=...)
-and body.rename(body=..., name=...). Rename returns body/name rather
-than the normal feature result lists; handle separately. SolidCraft
-requires the new name to be unused by any other body, so do not assume
-owner-local uniqueness is sufficient. Native collision policy and
-copy-before-consumption scheduling still need qualification.
+Approved change 0046 (#120), 2026-12-01. Based on S21 dev 3886798a,
+candidate full qualification 46676096356 passed. Rotation about the
+authored origin uses ordered owner-axis X/Y/Z degrees. Retain the source
+IR and lower to a single native solid.move rigid matrix, with observed
+body identity and feature ID. Shared numerical rotation math is reused
+by occurrence Pose without sharing their different placement semantics.
 
-Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 is the
-comparison baseline. Production frontend Shape and primitive implementations
-lack the independent body copy/rename/name contract introduced here. S21
-extends the new DEV API without changing existing unnamed calls or linked
-occurrence behavior. Existing production-only operations and compatibility
-work remain deferred; no production API is changed. This branch is
-not an accepted snapshot. No production Forge modifications.
+Production comparison at pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+old Shape.transform(axis=..., angle=..., origin=..., translate=...)
+creates native history, default pivot (0,0,0). New rotate is an extension
+with a different pivot/default and XYZ convenience API, not a compatible
+replacement. Explicit pivot, axis-angle and combined transform feature
+remain deferred. No prior DEV API or production code changed.
+
+S22-L01: general topology/cardinal reference and attach on a rotated
+body are deferred; do not flatten rotated history into a new primitive.
+The authored origin remains available in IR for at/move/rotate.
+S21-L01 (#122): copy across execution groups or nonzero inherited parent
+offsets remains explicitly unsupported. No synthetic source rebuild.
 
 ## Carried limitations
 
@@ -40,26 +40,15 @@ not an accepted snapshot. No production Forge modifications.
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
 
-Native copy plan schedules copies once at the exact source identity before
-later consuming operations. No structural-equality caching. Selected copy
-without retained source uses native removal. Nonzero inherited parent
-translation on tracked copy sources is rejected until separately proven.
-Native identity and command-count tests are part of the acceptance gate.
 
-Candidate run 46663924860 passed 253 unit, 43 integration, 66 native and
-documentation tests; static failed only formatting and tuple type inference.
-Run 46672602375 passed all five layers after correction. Native edge-case
-coverage extended for unnamed copy, named extrude, mirror, same-name rename,
-nested union and later source mutation. New qualification required.
+Native copy + rotation, nested owner rotation and save/reopen tests are
+included. Each new public method is bound to the documentation contract,
+independently authored IR/command fixtures, and observed native evidence.
+The earlier S21 permanent qualification 46677411978 passed.
 
-Run 46673575110 exposed a native naming constraint: a removed source
-body's old name remains reserved by its Remove feature. Named reflection
-now renames the source before mirroring and requests the authored name
-on the native result. Unnamed mirror commands remain unchanged. The
-new native mirror test must pass before acceptance.
-
-S21-L01 (#122): copy dependencies spanning separate solid groups around
-component/placement actions are rejected in preflight, rather than silently
-rebuilding a source. Ordinary copies in one component's contiguous solid
-group are supported. Resolve ordered owner execution before expanding this
-boundary; do not reorder native history as a shortcut.
+Maintainer approved equivalent principal Axis/angle and keyword-only XYZ
+call forms. Both normalize in the frontend to the same neutral IR and
+native matrix plan. Documentation validates both typed overloads and the
+actual implementation signature; executable examples cover both. Prior
+candidate run 46678186175 passed geometric rotation and matrix checks;
+nested save/reopen comparison had inconsistent sorting, now corrected.

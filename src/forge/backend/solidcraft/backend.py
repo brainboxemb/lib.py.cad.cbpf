@@ -26,6 +26,7 @@ from forge.backend.solidcraft.commands.component import (
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -449,7 +450,11 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Native copy did not preserve requested name.")
             else:
                 identities = self._result_bodies(
-                    response, target, tool, live, isinstance(command, MoveCommand)
+                    response,
+                    target,
+                    tool,
+                    live,
+                    isinstance(command, (MoveCommand, RotateCommand)),
                 )
             if step.expected_name is not None and identities != (step.expected_name,):
                 raise self._invalid("Native body did not preserve requested name.")
@@ -457,7 +462,9 @@ class SolidCraftBackend(Backend):
                 identities or response["removed_bodies"] != [target]
             ):
                 raise self._invalid("Remove must consume exactly the mirrored source.")
-            if isinstance(command, (MirrorCommand, RemoveCommand, CopyBodyCommand)):
+            if isinstance(
+                command, (MirrorCommand, RemoveCommand, CopyBodyCommand, RotateCommand)
+            ):
                 feature = response.get("feature")
                 if type(feature) is not int or feature < 0:
                     raise self._invalid("Invalid native history feature identity.")

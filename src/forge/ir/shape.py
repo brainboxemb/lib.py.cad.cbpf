@@ -29,6 +29,7 @@ class ShapeIR:
         | BodyMirrorIR
         | BodyCopyIR
         | BodyRenameIR
+        | BodyRotateIR
         | AttachmentIR
         | AlignmentIR
     )
@@ -50,6 +51,7 @@ class ShapeIR:
                 BodyMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
+                BodyRotateIR,
                 AttachmentIR,
                 AlignmentIR,
             ),
@@ -68,6 +70,7 @@ class ShapeIR:
                     BodyMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
+                    BodyRotateIR,
                     AttachmentIR,
                     AlignmentIR,
                     ExtrudeIR,
@@ -95,7 +98,15 @@ class ShapeIR:
         offset = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
         if isinstance(
             self.geometry,
-            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+            (
+                BooleanIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                ExtrudeIR,
+            ),
         ):
             if offset == (0, 0, 0):
                 return self
@@ -110,6 +121,13 @@ class ShapeIR:
             ),
         )
 
+    def rotated(self, x: float, y: float, z: float) -> ShapeIR:
+        """Rotate about the authored origin, preserving an ordered native feature."""
+        angles = _rotation_angles(x, y, z)
+        if angles == (0, 0, 0):
+            return self
+        return ShapeIR(BodyRotateIR(self, angles), name=self.name)
+
     def positioned(
         self, x: float, y: float, z: float, anchor: Anchor | str | None = None
     ) -> ShapeIR:
@@ -117,7 +135,15 @@ class ShapeIR:
         point = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
         if isinstance(
             self.geometry,
-            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+            (
+                BooleanIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                ExtrudeIR,
+            ),
         ):
             if anchor is not None:
                 raise ForgeError(
@@ -158,7 +184,7 @@ class ShapeIR:
         if isinstance(geometry, BooleanIR):
             ox, oy, oz = geometry.left.origin_position()
             return (x + ox, y + oy, z + oz)
-        if isinstance(geometry, (BodyCopyIR, BodyRenameIR)):
+        if isinstance(geometry, (BodyCopyIR, BodyRenameIR, BodyRotateIR)):
             return add(geometry.source.origin_position(), self.position)
         if isinstance(geometry, BodyMirrorIR):
             return add(geometry.origin_position(), self.position)
@@ -181,6 +207,7 @@ class ShapeIR:
                     BodyMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
+                    BodyRotateIR,
                     ExtrudeIR,
                 ),
             )
@@ -198,7 +225,15 @@ class ShapeIR:
             return geometry.center_frame().translated(self.position)
         if isinstance(
             geometry,
-            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+            (
+                BooleanIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                ExtrudeIR,
+            ),
         ):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
@@ -278,7 +313,15 @@ class BodyMoveIR:
         """Validate one composite source and nonzero finite displacement."""
         if not isinstance(self.source, ShapeIR) or not isinstance(
             self.source.geometry,
-            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+            (
+                BooleanIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                ExtrudeIR,
+            ),
         ):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
@@ -377,6 +420,40 @@ class BodyRenameIR:
             "type": "body_rename",
             "source": self.source.to_dict(),
             "name": self.name,
+        }
+
+
+@dataclass(frozen=True)
+class BodyRotateIR:
+    """Ordered rigid body rotation about the source's authored origin."""
+
+    source: ShapeIR
+    angles: XYZ
+
+    def __post_init__(self) -> None:
+        """Validate a typed source and finite nonzero XYZ degrees."""
+        if not isinstance(self.source, ShapeIR) or (
+            not isinstance(self.angles, tuple) or len(self.angles) != 3
+        ):
+            raise ForgeError(
+                "INVALID_ROTATION",
+                "Expected a shape and XYZ degrees.",
+                "model_definition",
+            )
+        x, y, z = self.angles
+        angles = _rotation_angles(x, y, z)
+        if angles == (0, 0, 0):
+            raise ForgeError(
+                "INVALID_ROTATION", "Expected nonzero rotation.", "model_definition"
+            )
+        object.__setattr__(self, "angles", angles)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the source and degrees, not native identities."""
+        return {
+            "type": "body_rotate",
+            "source": self.source.to_dict(),
+            "angles": list(self.angles),
         }
 
 
@@ -683,3 +760,14 @@ def _coordinate(value: float, name: str) -> float:
             details={"coordinate": name},
         )
     return offset
+
+
+def _rotation_angles(x: float, y: float, z: float) -> XYZ:
+    try:
+        return (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+    except ForgeError as error:
+        raise ForgeError(
+            "INVALID_ROTATION",
+            "Rotation angles must be finite numeric degrees (not bool).",
+            "model_definition",
+        ) from error

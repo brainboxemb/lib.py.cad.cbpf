@@ -586,6 +586,91 @@ def test_native_mirror_components():
     )
 
 
+def test_native_rotate_components():
+    evidence = Path(os.environ["FORGE_EVIDENCE"])
+    runtime = json.loads((evidence / "runtime.json").read_text())
+    output = evidence / "examples/rotate_components"
+    output.mkdir(parents=True, exist_ok=True)
+    command = (
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
+    )
+    forge = Forge()
+    forge.configure_logging(output / "logs")
+    ir = forge.load_model(STEP / "examples/rotate_components/model.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    with forge:
+        result = forge.execute(ir)
+        tree = _tree(backend)
+        bodies = sorted(forge.measure(), key=lambda body: body.minimum[1])
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    definitions = {part.name: part for part in result.created_components}
+    left, right = definitions["Left"], definitions["Right"]
+    assert left.parent == right.parent == definitions["Frame"].component
+    assert len(left.bodies) == len(right.bodies) == 1
+    assert len(bodies) == 2
+    assert all(body.closed for body in bodies)
+    assert [body.volume_mm3 for body in bodies] == pytest.approx([6000, 6000])
+    assert bodies[0].minimum == pytest.approx((107, 8, 5))
+    assert bodies[0].maximum == pytest.approx((117, 28, 35))
+    assert bodies[1].minimum == pytest.approx((102, 63, 5))
+    assert bodies[1].maximum == pytest.approx((122, 73, 35))
+    rotations = [
+        cmd.to_dict()
+        for cmd in backend.last_commands
+        if type(cmd).__name__ == "RotateCommand"
+    ]
+    assert len(rotations) == 1
+    assert rotations[0]["params"]["matrix"] == [
+        [0, -1, 0, 30],
+        [1, 0, 0, 6],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+    ]
+    assert len(result.created_features) == 1
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        reopened._require_session().call(
+            "execute",
+            {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
+        )
+        assert sorted(fresh.measure(), key=lambda body: body.minimum[1]) == bodies
+        after = _tree(reopened)
+    assert after["components"][1:] == tree["components"][1:]
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+            },
+            indent=2,
+        )
+    )
+
+
 def _tree(backend):
     return backend._payload(
         backend._require_session().call(

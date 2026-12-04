@@ -6,6 +6,7 @@ from typing import Any
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
@@ -22,10 +23,12 @@ from forge.ir.shape import (
     BodyMirrorIR,
     BodyMoveIR,
     BodyRenameIR,
+    BodyRotateIR,
     BooleanIR,
     ShapeIR,
 )
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.rotation import about_point
 
 
 @dataclass(frozen=True)
@@ -195,6 +198,15 @@ class ShapeTranslator:
         """
         position = _position(shape, parent)
         geometry = shape.geometry
+        if isinstance(geometry, BodyRotateIR):
+            source = self._realize(geometry.source, (0, 0, 0), commands, copies)
+            matrix = about_point(geometry.angles, geometry.source.origin_position())
+            commands.append(PlannedCommand(RotateCommand(matrix), source))
+            result = len(commands) - 1
+            if position != (0, 0, 0):
+                commands.append(PlannedCommand(MoveCommand(position, None), result))
+                result = len(commands) - 1
+            return result
         if isinstance(geometry, BodyRenameIR):
             source = self._realize(geometry.source, position, commands, copies)
             if geometry.source.name == geometry.name:
@@ -267,6 +279,7 @@ class ShapeTranslator:
                     BodyMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
+                    BodyRotateIR,
                     ExtrudeIR,
                 ),
             )
@@ -296,7 +309,15 @@ class ShapeTranslator:
         geometry = shape.geometry
         if id(shape) not in copies.dependencies and not isinstance(
             geometry,
-            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+            (
+                BooleanIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                ExtrudeIR,
+            ),
         ):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
@@ -341,7 +362,9 @@ class _CopyPlan:
         geometry = shape.geometry
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
-        if isinstance(geometry, (BodyCopyIR, BodyRenameIR, BodyMoveIR, BodyMirrorIR)):
+        if isinstance(
+            geometry, (BodyCopyIR, BodyRenameIR, BodyMoveIR, BodyMirrorIR, BodyRotateIR)
+        ):
             self.collect(geometry.source)
         elif isinstance(geometry, BooleanIR):
             self.collect(geometry.left)

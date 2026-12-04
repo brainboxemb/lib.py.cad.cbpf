@@ -83,7 +83,17 @@ def test_layer_dependencies() -> None:
             "forge.ir.component",
             "forge.shared.diagnostics",
         },
-        "ir/pose.py": {"math", "dataclasses", "forge.ir.component"},
+        "ir/pose.py": {
+            "dataclasses",
+            "forge.ir.component",
+            "forge.shared.geometry.rotation",
+        },
+        "shared/geometry/rotation.py": {"math"},
+        "backend/solidcraft/commands/rotate.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+            "forge.shared.geometry.rotation",
+        },
         "ir/component.py": {
             "forge.ir.sketch",
             "forge.shared.geometry.vector",
@@ -158,6 +168,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "typing",
             "forge.frontend.authoring",
             "__future__",
             "forge.ir.shape",
@@ -299,6 +310,7 @@ def test_layer_dependencies() -> None:
         "backend/solidcraft/backend.py": {
             "forge.backend.solidcraft.commands.mirror",
             "forge.backend.solidcraft.commands.naming",
+            "forge.backend.solidcraft.commands.rotate",
             "forge.ir.pose",
             "forge.ir.component",
             "forge.ir.shape",
@@ -361,8 +373,10 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.shared.geometry.rotation",
             "forge.backend.solidcraft.commands.mirror",
             "forge.backend.solidcraft.commands.naming",
+            "forge.backend.solidcraft.commands.rotate",
             "forge.backend.solidcraft.translators.extrude",
             "forge.ir.extrude",
             "dataclasses",

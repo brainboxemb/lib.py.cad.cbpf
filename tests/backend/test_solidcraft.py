@@ -17,6 +17,46 @@ STEP = Path(__file__).resolve().parents[2]
     [
         ("single_box", "model.py", 24000, (-30, -20, -5), (30, 20, 5), 1),
         (
+            "rotate_shape",
+            "rotate_shape/model.py",
+            24000 - 160 * math.pi,
+            (-20, -30, -5),
+            (20, 30, 5),
+            3,
+        ),
+        (
+            "rotate_hole_probe",
+            "rotate_hole_probe/model.py",
+            24000 - 160 * math.pi,
+            (-20, -30, -5),
+            (20, 30, 5),
+            4,
+        ),
+        (
+            "rotate_anchor",
+            "rotate_anchor/model.py",
+            6000,
+            (100, -10, -10),
+            (130, 10, 0),
+            2,
+        ),
+        (
+            "rotate_45",
+            "rotate_45/model.py",
+            6000,
+            (-15 / math.sqrt(2), -15 / math.sqrt(2), -15),
+            (15 / math.sqrt(2), 15 / math.sqrt(2), 15),
+            2,
+        ),
+        (
+            "rotate_chain",
+            "rotate_chain/model.py",
+            6000,
+            (35, -5, -10),
+            (65, 5, 10),
+            4,
+        ),
+        (
             "mirror_xy",
             "mirror_xy/model.py",
             6000,
@@ -452,6 +492,16 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         "sphere": ["SphereCommand"],
         "moved_sphere": ["SphereCommand"],
         "round_through_hole": ["BoxCommand", "CylinderCommand"],
+        "rotate_shape": ["BoxCommand", "CylinderCommand", "RotateCommand"],
+        "rotate_hole_probe": [
+            "BoxCommand",
+            "CylinderCommand",
+            "RotateCommand",
+            "CylinderCommand",
+        ],
+        "rotate_anchor": ["BoxCommand", "RotateCommand"],
+        "rotate_45": ["BoxCommand", "RotateCommand"],
+        "rotate_chain": ["BoxCommand", "RotateCommand", "RotateCommand", "MoveCommand"],
         "mirror_xy": ["BoxCommand", "MirrorCommand", "RemoveCommand"],
         "mirror_xz": ["BoxCommand", "MirrorCommand", "RemoveCommand"],
         "mirror_move": ["BoxCommand", "MirrorCommand", "RemoveCommand", "MoveCommand"],
@@ -500,6 +550,8 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
             "CombineCommand",
         ],
     }.get(case, ["BoxCommand"] * count)
+    if case.startswith("rotate_"):
+        assert len(result.created_features) == (2 if case == "rotate_chain" else 1)
     if case.startswith("mirror_"):
         assert len(result.created_features) == 2
     if case == "composite_intersect":

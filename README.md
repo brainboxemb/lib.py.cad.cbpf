@@ -1,4 +1,4 @@
-# Step0021 — Independent body copy and naming
+# Step0022 — Native Shape rotation
 
-Change 0045 (#114). Authored names, immutable rename and native independent
-copy intent and lowering. Qualification pending.
+Approved change 0046 (#120). XYZ degree rotation about the authored origin,
+retaining native body identity, naming and history. Qualification pending.
