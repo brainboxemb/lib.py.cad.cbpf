@@ -580,7 +580,9 @@ class SiteGenerator:
                     or observed.get("step") != step
                     or observed.get("source_sha") != revision
                 ):
-                    data["verification_warning"] = "Stale or incompatible test evidence."
+                    data["verification_warning"] = (
+                        "Stale or incompatible test evidence."
+                    )
                 else:
                     for test in observed["tests"]:
                         if revision:
@@ -855,7 +857,9 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
             lines.extend([_cell(data["verification_warning"]), ""])
         if observed is not None:
             if observed["exploratory"] or not observed["source_clean"]:
-                lines.extend(["**Diagnostic evidence only** (focused or dirty source).", ""])
+                lines.extend(
+                    ["**Diagnostic evidence only** (focused or dirty source).", ""]
+                )
             if runtime := observed.get("runtime"):
                 lines.extend([f"Native runtime: {_cell(runtime['cli_version'])}.", ""])
         for item in verifications:
@@ -893,9 +897,7 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         _page(root / key / "_index.md", title, "\n".join(lines))
 
 
-def _verification_cases(
-    identifier: str, observed: dict[str, Any] | None
-) -> list[str]:
+def _verification_cases(identifier: str, observed: dict[str, Any] | None) -> list[str]:
     """Describe only declared test links and the outcomes actually observed."""
     tests = [
         test
