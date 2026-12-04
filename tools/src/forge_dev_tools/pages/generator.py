@@ -172,7 +172,12 @@ class SiteGenerator:
                         if has_guide
                         else ""
                     )
-                    + "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
+                    + "[API Reference](api/) · [Cheatsheet](cheatsheet/)"
+                    + (
+                        " · [Specifications](specifications/)"
+                        if data.get("specifications")
+                        else ""
+                    ),
                     "",
                 ]
         for step in steps:
@@ -294,6 +299,11 @@ class SiteGenerator:
                 ):
                     lines.append("- [Model Authoring Guide](model-authoring/)")
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
+                lines.append(
+                    "- [Specifications](specifications/)"
+                    if data.get("specifications")
+                    else "- Specification not yet available for this revision."
+                )
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
                 if path in evidence:
@@ -556,6 +566,35 @@ class SiteGenerator:
         ):
             result = f"{result} (stale)"
         data["qualification"] = result
+        spec_path = f"{step}/docs/specifications.json"
+        if spec_path in evidence:
+            specs = json.loads(self._source.read(build, spec_path))
+            if specs.get("schema") != 1 or specs.get("step") != step:
+                raise ValueError("Invalid specification evidence metadata")
+            data["specifications"] = specs
+            verification_path = f"{step}/tests/verification.json"
+            if verification_path in evidence:
+                observed = json.loads(self._source.read(build, verification_path))
+                if (
+                    observed.get("schema") != 1
+                    or observed.get("step") != step
+                    or observed.get("source_sha") != revision
+                ):
+                    data["verification_warning"] = (
+                        "Stale or incompatible test evidence."
+                    )
+                else:
+                    for test in observed["tests"]:
+                        if revision:
+                            test["source_link"] = (
+                                self._link(revision, test["source"])
+                                + f"#L{int(test['line'])}"
+                            )
+                        for case in test["cases"]:
+                            report = f"{step}/{case.get('report', '')}"
+                            if report in evidence:
+                                case["report_link"] = self._link(build, report)
+                    data["verification"] = observed
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
@@ -645,6 +684,8 @@ def _source_prefix(step: str, files: set[str]) -> str:
 
 def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     data = _modeling_presentation(data)
+    if data.get("specifications"):
+        _specification_pages(folder, data)
     categories: dict[str, list[dict[str, Any]]] = {}
     titles = {}
     for op in data["operations"]:
@@ -721,6 +762,241 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
         "Cheatsheet",
         render_cheatsheet(data, "../api/"),
     )
+
+
+def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
+    """Present specifications and current API together, without claiming proof."""
+    specs = data["specifications"]
+    root = folder / "specifications"
+    operations = {op["id"]: op for op in data["operations"]}
+    geometry = {entry["concept"]: entry for entry in data.get("geometry_types", [])}
+    family_links: dict[str, list[tuple[str, str]]] = {}
+    category_titles = {
+        category["id"]: category["title"]
+        for op in operations.values()
+        for category in op["categories"]
+    }
+    navigation: dict[str, dict[str, str]] = {"": {}}
+    for family in specs["families"]:
+        key = family["key"]
+        if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", key):
+            raise ValueError(f"Invalid specification family: {key}")
+        parts = key.split("/")
+        for depth, part in enumerate(parts):
+            parent = "/".join(parts[:depth])
+            child = "/".join(parts[: depth + 1])
+            title = (
+                family["title"]
+                if depth == len(parts) - 1
+                else category_titles.get(child, part.replace("-", " ").title())
+            )
+            navigation.setdefault(parent, {})[part] = title
+        unknown = set(family["api"]) - operations.keys() - geometry.keys()
+        if unknown:
+            raise ValueError(f"Unknown normalized API IDs: {sorted(unknown)}")
+        selected = [
+            operations[api_id] for api_id in family["api"] if api_id in operations
+        ]
+        selected_geometry = [
+            geometry[api_id] for api_id in family["api"] if api_id in geometry
+        ]
+        api_path = "../" * (len(parts) + 1) + "api/"
+        clauses = family["specifications"]
+        spec_ids = {clause["id"] for clause in clauses}
+        backends = [
+            item
+            for item in specs["backends"]
+            if spec_ids.intersection(item["realizes"])
+        ]
+        targets = spec_ids | set(family["api"]) | {item["id"] for item in backends}
+        verifications = [
+            item
+            for item in specs["verifications"]
+            if targets.intersection(item["verifies"])
+        ]
+        lines = [
+            f"# {_cell(family['title'])}",
+            "",
+            "## Functional specification",
+            "",
+            "| ID | Behavior |",
+            "| --- | --- |",
+        ]
+        for clause in clauses:
+            lines.append(f"| {_cell(clause['id'])} | {_cell(clause['statement'])} |")
+        lines.append("")
+        if selected or selected_geometry:
+            lines.extend(
+                [
+                    f"[Standalone API Reference]({api_path})",
+                    "",
+                    render_reference(
+                        {**data, "operations": selected},
+                        geometry_path=api_path + "geometry/",
+                        section_heading="API definition",
+                        selected_geometry=selected_geometry,
+                    ),
+                ]
+            )
+        lines.extend(["", "## Backend specification", ""])
+        for backend in sorted({item["backend"] for item in backends}):
+            lines.extend([f"### {_cell(backend)}", ""])
+            for item in backends:
+                if item["backend"] == backend:
+                    lines.extend(
+                        [
+                            f"**{_cell(item['id'])}** — {_cell(item['statement'])}",
+                            "",
+                            "Realizes: " + _cell(", ".join(item["realizes"])),
+                            "",
+                        ]
+                    )
+        if not backends:
+            lines.extend(["No backend specification available.", ""])
+        lines.extend(
+            [
+                "## Verification specification",
+                "",
+                "Test markers declare intent; observed outcomes do not by themselves "
+                "prove assertion adequacy. API example evidence is separate.",
+                "",
+            ]
+        )
+        observed = data.get("verification")
+        if data.get("verification_warning"):
+            lines.extend([_cell(data["verification_warning"]), ""])
+        if observed is not None:
+            if observed["exploratory"] or not observed["source_clean"]:
+                lines.extend(
+                    ["**Diagnostic evidence only** (focused or dirty source).", ""]
+                )
+            if runtime := observed.get("runtime"):
+                lines.extend([f"Native runtime: {_cell(runtime['cli_version'])}.", ""])
+        for item in verifications:
+            family_links.setdefault(item["id"], []).append((key, family["title"]))
+            lines.extend(
+                [
+                    f"### {_cell(item['id'])} {{#{item['id'].lower()}}}",
+                    "",
+                    "Verifies: " + _cell(", ".join(item["verifies"])),
+                    "",
+                    f"Owner: {_cell(item['owner'])}",
+                    "",
+                    _cell(item["method"]),
+                    "",
+                    "**Acceptance criteria**",
+                    "",
+                    *[f"- {_cell(criterion)}" for criterion in item["criteria"]],
+                    "",
+                ]
+            )
+            lines.extend(_verification_cases(item["id"], observed))
+        if not verifications:
+            lines.append("No verification specification available.")
+        _page(root / key / "index.md", family["title"], "\n".join(lines))
+    for key, children in navigation.items():
+        title = (
+            category_titles.get(key, key.rsplit("/", 1)[-1].title())
+            if key
+            else "Specifications"
+        )
+        lines = [
+            "Functional, API and backend specifications with verification criteria.",
+            "",
+            *[f"- [{_cell(name)}]({slug}/)" for slug, name in children.items()],
+        ]
+        if not key:
+            lines.extend(["", "[Verification matrix](verification-matrix/)"])
+        _page(root / key / "_index.md", title, "\n".join(lines))
+    _verification_matrix(
+        root, specs["verifications"], data.get("verification"), family_links
+    )
+
+
+def _verification_matrix(
+    root: Path,
+    verifications: list[dict[str, Any]],
+    observed: dict[str, Any] | None,
+    family_links: dict[str, list[tuple[str, str]]],
+) -> None:
+    """Summarize declared links and actual outcomes without claiming coverage."""
+    lines = [
+        "# Verification matrix",
+        "",
+        "A declaration is not proof of completeness or assertion adequacy.",
+        "Counts are concrete pytest cases, not unique logical tests or requirements.",
+        "Cases linked to multiple verification IDs appear in multiple rows.",
+        "",
+    ]
+    if observed is None:
+        lines.extend(["No revision-bound test evidence available.", ""])
+    elif observed["exploratory"] or not observed["source_clean"]:
+        lines.extend(["**Diagnostic evidence only** (focused or dirty source).", ""])
+    lines.extend(
+        [
+            "| Verification | Verifies | Family | Logical tests | Observed cases |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+    )
+    tests = (observed or {}).get("tests", [])
+    for verification in verifications:
+        identifier = verification["id"]
+        links = [
+            f"[{_cell(title)}](../{key}/#{identifier.lower()})"
+            for key, title in family_links.get(identifier, [])
+        ]
+        linked = [test for test in tests if identifier in test["verifies"]]
+        counts: dict[str, int] = {}
+        for test in linked:
+            if not test["cases"]:
+                counts["not collected (logical test)"] = (
+                    counts.get("not collected (logical test)", 0) + 1
+                )
+            for case in test["cases"]:
+                status = case["status"]
+                counts[status] = counts.get(status, 0) + 1
+        status_text = ", ".join(
+            f"{status}: {count}" for status, count in sorted(counts.items())
+        )
+        logical = str(len(linked)) if linked else "Unmapped"
+        if observed is None:
+            logical = "Unavailable"
+        lines.append(
+            f"| {_cell(identifier)} | {_cell(', '.join(verification['verifies']))} | "
+            f"{', '.join(links) or '—'} | {logical} | "
+            f"{_cell(status_text) if status_text else '—'} |"
+        )
+    _page(
+        root / "verification-matrix/index.md", "Verification matrix", "\n".join(lines)
+    )
+
+
+def _verification_cases(identifier: str, observed: dict[str, Any] | None) -> list[str]:
+    """Describe only declared test links and the outcomes actually observed."""
+    if observed is None:
+        return ["Evidence: **Mapping unavailable**.", ""]
+    tests = [
+        test for test in observed.get("tests", []) if identifier in test["verifies"]
+    ]
+    if not tests:
+        return ["Evidence: **Unmapped**.", ""]
+    lines = []
+    for test in tests:
+        name = _cell(test["id"])
+        if test.get("source_link"):
+            name = f"[{name}]({test['source_link']})"
+        lines.extend([f"Test: **{name}**", ""])
+        if not test["cases"]:
+            lines.extend(["Declared; no collected cases in this run.", ""])
+            continue
+        lines.extend(["| Exact pytest case | Outcome |", "| --- | --- |"])
+        for case in test["cases"]:
+            status = _cell(case["status"])
+            if case.get("report_link"):
+                status = f"[{status}]({case['report_link']})"
+            lines.append(f"| {_cell(case['nodeid'])} | {status} |")
+        lines.append("")
+    return lines
 
 
 def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
