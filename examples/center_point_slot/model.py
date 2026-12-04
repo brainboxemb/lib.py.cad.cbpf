@@ -1,3 +1,7 @@
-from forge import SlotCenterPoint2D
+from forge import Box, Faces, Sketch, SlotCenterPoint2D
 
-SlotCenterPoint2D((0, 0), (10, 0), 8).extrude(5)
+plate = Box(80, 80, 5)
+with Sketch("Slots", plane=plate.face(Faces.TOP)) as sketch:
+    SlotCenterPoint2D((0, 0), (10, 0), 8)
+
+model = plate - sketch.extrude(through_all=True)

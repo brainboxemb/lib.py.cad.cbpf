@@ -271,6 +271,38 @@ class SketchStraightSlotCommand(SketchEntityCommand):
 
 
 @dataclass(frozen=True)
+class SketchCurvedSlotCommand(SketchEntityCommand):
+    """Draw and dimension one native curved slot."""
+
+    curve_count = 4
+    kind: str
+    points: dict[str, list[float]]
+    width: float | str
+    dimensions: dict[str, float | str]
+    sweep: float | None = None
+
+    @property
+    def construction_keys(self) -> tuple[str, ...]:
+        """Identify the native centre arc separately from the boundary."""
+        return ("centre_arc",)
+
+    def to_dict(self) -> dict[str, object]:
+        """Use numeric solver seeds and explicit driving dimensions."""
+        params: dict[str, object] = {**self.points, "width": self.width}
+        if self.sweep is not None:
+            params["sweep"] = self.sweep
+        return {
+            "command": "sketch.draw.dimensioned",
+            "params": {
+                "command": f"sketch.slot.{self.kind}",
+                "params": params,
+                "dimensions": self.dimensions,
+                "locate": True,
+            },
+        }
+
+
+@dataclass(frozen=True)
 class SketchSlotAlignmentCommand(Command):
     """Constrain a slot line or the origin-to-midpoint direction."""
 

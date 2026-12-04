@@ -88,6 +88,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "ir/parameter_units.py": {
+            "forge.ir.sketch",
             "forge.ir.sketch_pattern",
             "forge.ir.shape",
             "collections.abc",

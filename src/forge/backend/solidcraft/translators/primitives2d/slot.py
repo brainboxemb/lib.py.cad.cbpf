@@ -2,7 +2,10 @@
 
 import math
 
-from forge.backend.solidcraft.commands.sketch import SketchStraightSlotCommand
+from forge.backend.solidcraft.commands.sketch import (
+    SketchCurvedSlotCommand,
+    SketchStraightSlotCommand,
+)
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from forge.ir.scalar import (
@@ -12,7 +15,7 @@ from forge.ir.scalar import (
     scalar_value,
     scale_scalar,
 )
-from forge.ir.sketch import StraightSlot2DIR
+from forge.ir.sketch import CurvedSlot2DIR, StraightSlot2DIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -69,3 +72,81 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
             (native_scalar(middle[0]), native_scalar(middle[1])),
             axis,
         )
+
+
+class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
+    """Lower fixed centreline points or an associative axial radius and sweep."""
+
+    geometry_type = CurvedSlot2DIR
+
+    def translate(self, entity: CurvedSlot2DIR) -> SketchCurvedSlotCommand:
+        """Never silently freeze unsupported coordinate dependencies."""
+        if any(isinstance(v, ScalarIR) for v in entity.position):
+            raise _unsupported_curved_slot()
+        radius, sweep = entity.arc_geometry()
+        points: dict[str, list[float]] = {}
+        for name, point in (
+            ("start", entity.start),
+            ("center", entity.center),
+            ("through", entity.through),
+            ("end", entity.end),
+        ):
+            if point is None:
+                continue
+            if any(isinstance(v, ScalarIR) for v in point) and name != "start":
+                raise _unsupported_curved_slot()
+            points[name] = [
+                scalar_value(v) + scalar_value(offset)
+                for v, offset in zip(point, entity.position, strict=True)
+            ]
+        radius_expr: float | ScalarIR = radius
+        if any(isinstance(v, ScalarIR) for v in entity.start):
+            center = entity.center
+            if (
+                entity.construction != "arc_center"
+                or center is None
+                or entity.end is not None
+                or entity.start[1] != center[1]
+                or scalar_value(entity.start[0]) <= scalar_value(center[0])
+            ):
+                raise _unsupported_curved_slot()
+            radius_expr = add_scalar(entity.start[0], scale_scalar(center[0], -1))
+        kind = entity.construction
+        if kind == "arc_three_point":
+            a, b, d = (points[key] for key in ("start", "through", "end"))
+            bx, by = b[0] - a[0], b[1] - a[1]
+            dx, dy = d[0] - a[0], d[1] - a[1]
+            cross = bx * dy - by * dx
+            u, v = bx * bx + by * by, dx * dx + dy * dy
+            numeric_center = [
+                a[0] + (dy * u - by * v) / (2 * cross),
+                a[1] + (bx * v - dx * u) / (2 * cross),
+            ]
+            # Native center arcs run CCW; reverse clockwise authored endpoints.
+            points = {"center": numeric_center, "start": a if cross > 0 else d}
+            kind = "arc_center"
+        dimensions: dict[str, float | str] = {}
+        seed_sweep = None
+        if kind == "arc_center":
+            dimensions["radius"] = native_scalar(radius_expr)
+            dimensions["sweep"] = native_scalar(
+                entity.sweep if entity.sweep is not None else sweep, "deg"
+            )
+            if entity.sweep is not None or entity.construction == "arc_three_point":
+                seed_sweep = sweep
+        return SketchCurvedSlotCommand(
+            kind,
+            points,
+            native_scalar(entity.width),
+            dimensions,
+            seed_sweep,
+        )
+
+
+def _unsupported_curved_slot() -> ForgeError:
+    return ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Curved slot symbolic points require a fixed center and positive X radius "
+        "with sweep; other point or placement expressions are not qualified.",
+        "backend_translation",
+    )

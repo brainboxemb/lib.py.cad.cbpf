@@ -1,3 +1,3 @@
-# Step0049 — Input parameters and derived expressions
+# Step0050 — Curved slot family
 
-Approved change 0072 (#216). Preserve symbolic arithmetic without publishing derived names. See [model authoring](model-authoring.md) before the API reference. Candidate pending qualification.
+Approved change 0073. Both production signatures; native geometry and expanded symbolic feasibility pending qualification. Slot examples demonstrate material removal. See [model authoring](model-authoring.md).

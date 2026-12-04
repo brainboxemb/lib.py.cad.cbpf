@@ -24,6 +24,7 @@ from forge.backend.solidcraft.translators.primitives2d.rounded_rectangle import 
     RoundedRectangleTranslator,
 )
 from forge.backend.solidcraft.translators.primitives2d.slot import (
+    CurvedSlotTranslator,
     StraightSlotTranslator,
 )
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
@@ -45,6 +46,7 @@ class SketchTranslator:
             EllipseTranslator(),
             RegularPolygonTranslator(),
             StraightSlotTranslator(),
+            CurvedSlotTranslator(),
         ]
         self._translators = {item.geometry_type: item for item in translators}
 

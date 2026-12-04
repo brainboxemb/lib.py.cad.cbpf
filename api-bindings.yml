@@ -6,6 +6,8 @@ decorators: [forge.component]
 function_modules: [forge.cadmath]
 functions: [forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
+  - forge.SlotArcCenter2D
+  - forge.SlotArcThreePoint2D
   - forge.SlotCenterToCenter2D
   - forge.SlotOverall2D
   - forge.SlotCenterPoint2D
@@ -109,6 +111,16 @@ operations:
     symbols: [forge.SlotOverall2D.__init__]
     return_type: forge.SlotOverall2D
     evidence: forge.SlotOverall2D
+    stub: not verified
+  primitives2d.slot-arc-center:
+    symbols: [forge.SlotArcCenter2D.__init__]
+    return_type: forge.SlotArcCenter2D
+    evidence: forge.SlotArcCenter2D
+    stub: not verified
+  primitives2d.slot-arc-three-point:
+    symbols: [forge.SlotArcThreePoint2D.__init__]
+    return_type: forge.SlotArcThreePoint2D
+    evidence: forge.SlotArcThreePoint2D
     stub: not verified
   primitives2d.slot-center-point:
     symbols: [forge.SlotCenterPoint2D.__init__]

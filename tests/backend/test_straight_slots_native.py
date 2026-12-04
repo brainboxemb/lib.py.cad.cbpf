@@ -30,7 +30,9 @@ def test_straight_slot_examples(case, center_distance):
         result = forge.execute(model)
         (body,) = forge.measure()
         assert body.closed
-        assert body.volume_mm3 == pytest.approx(_area(center_distance, 8) * 5)
+        assert body.volume_mm3 == pytest.approx(
+            80 * 80 * 5 - _area(center_distance, 8) * 5
+        )
         inspected = _query(
             backend, "sketch.inspect", {"sketch": result.created_sketches[0]}
         )

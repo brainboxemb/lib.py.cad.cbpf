@@ -3,26 +3,74 @@
   "objects": [
     {
       "geometry": {
-        "type": "extrude",
-        "source": {
-          "type": "straight_slot2d",
-          "construction": "center_point",
-          "p0": [
-            0,
-            0
-          ],
-          "p1": [
-            10,
-            0
-          ],
-          "width": 8,
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 80,
+            "width": 80,
+            "height": 5
+          },
           "position": [
+            0,
             0,
             0
           ]
         },
-        "distance": 5,
-        "direction": null
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Slots",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 80,
+                    "width": 80,
+                    "height": 5
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "straight_slot2d",
+                  "construction": "center_point",
+                  "p0": [
+                    0,
+                    0
+                  ],
+                  "p1": [
+                    10,
+                    0
+                  ],
+                  "width": 8,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "distance": null,
+            "direction": null,
+            "through_all": true
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
       },
       "position": [
         0,
