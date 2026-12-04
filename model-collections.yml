@@ -142,6 +142,7 @@ collections:
     - test_adapter_shell.py
     - test_public_shell.py
   signed-extrusion:
+    - test_construction_plane_native.py
     - test_signed_extrusion_hole_native.py
     - test_standard_plane_frames_native.py
   text:
@@ -150,6 +151,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/backend/solidcraft/test_construction_plane_native.py: [signed-extrusion]
   tests/integration/forge/test_configuration_native.py: [configurations, parameters]
   tests/integration/backend/solidcraft/test_native_configuration.py: [configurations, parameters]
   tests/integration/forge/test_mirrored_corner_radius_native.py: [mirrored-corner-radius, sketch, patterns]
