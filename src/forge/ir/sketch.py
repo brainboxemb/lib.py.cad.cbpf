@@ -70,6 +70,78 @@ class Circle2DIR(ProfileIR):
 
 
 @dataclass(frozen=True)
+class ContourVertexIR:
+    """One theoretical vertex of an authored contour."""
+
+    point: tuple[float, float]
+    name: str
+
+    def __post_init__(self) -> None:
+        """Validate local coordinates and semantic identity."""
+        _validate_position(self.point)
+        _validate_label(self.name)
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the authored vertex."""
+        return {"point": list(self.point), "name": self.name}
+
+
+@dataclass(frozen=True)
+class LineSegmentIR:
+    """One straight segment from its vertex to the next vertex."""
+
+    name: str
+
+    def __post_init__(self) -> None:
+        """Validate the semantic segment name."""
+        _validate_label(self.name)
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the authored segment."""
+        return {"type": "line", "name": self.name}
+
+
+@dataclass(frozen=True)
+class ContourIR(ProfileIR):
+    """One closed ordered contour, with names local to this owner."""
+
+    vertices: tuple[ContourVertexIR, ...]
+    segments: tuple[LineSegmentIR, ...]
+    position: tuple[float, float] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate structure without implementing a planar kernel."""
+        if (
+            len(self.vertices) < 3
+            or len(self.vertices) != len(self.segments)
+            or not all(isinstance(v, ContourVertexIR) for v in self.vertices)
+            or not all(isinstance(s, LineSegmentIR) for s in self.segments)
+        ):
+            raise _invalid_contour("Expected at least three ordered vertices.")
+        for names in (
+            tuple(v.name for v in self.vertices),
+            tuple(s.name for s in self.segments),
+        ):
+            if len(set(names)) != len(names):
+                raise _invalid_contour("Duplicate contour name.")
+        if any(
+            vertex.point == self.vertices[(i + 1) % len(self.vertices)].point
+            for i, vertex in enumerate(self.vertices)
+        ):
+            raise _invalid_contour("Zero-length contour edge.")
+        _validate_position(self.position)
+
+    def to_dict(self) -> dict[str, object]:
+        """Preserve authored topology, names and local placement."""
+        return {
+            "type": "contour",
+            "vertices": [v.to_dict() for v in self.vertices],
+            "segments": [s.to_dict() for s in self.segments],
+            "position": list(self.position),
+        }
+
+
+@dataclass(frozen=True)
 class Boolean2DIR(ProfileIR):
     """Planar set operation, distinct from a collection of sketch contours."""
 
@@ -125,7 +197,7 @@ class SketchIR:
 
     name: str
     plane: Plane | Reference | Face
-    entities: tuple[Rectangle2DIR | Circle2DIR, ...]
+    entities: tuple[Rectangle2DIR | Circle2DIR | ContourIR, ...]
 
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
@@ -142,7 +214,8 @@ class SketchIR:
                 "model_definition",
             )
         if not isinstance(self.entities, tuple) or not all(
-            isinstance(entity, (Rectangle2DIR, Circle2DIR)) for entity in self.entities
+            isinstance(entity, (Rectangle2DIR, Circle2DIR, ContourIR))
+            for entity in self.entities
         ):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
@@ -185,3 +258,12 @@ def _validate_position(position: tuple[float, float]) -> None:
         raise ForgeError(
             "INVALID_TRANSLATION", "Expected finite XY position.", "model_definition"
         )
+
+
+def _validate_label(name: str) -> None:
+    if not isinstance(name, str) or not name.strip():
+        raise _invalid_contour("Expected a nonempty contour name.")
+
+
+def _invalid_contour(message: str) -> ForgeError:
+    return ForgeError("INVALID_CONTOUR", message, "model_definition")

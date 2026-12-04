@@ -1,6 +1,3 @@
-# Step0025 — Sketch support and explicit extrusion Boolean
+# Step0026 — Polygon2D and semantic contour names
 
-Approved change 0049 (#121). Named planes, authored datums and native
-Face support have distinct semantics. Finite extrusions preserve the
-existing extent API. Through-all is explicit subtraction of a deferred
-extrusion tool from its exact native support; no Depth enum or implicit cut.
+Approved change 0050. One native closed polyline, shared neutral contour IR, and backend-independent segment/vertex names.

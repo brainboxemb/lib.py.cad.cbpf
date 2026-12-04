@@ -1,23 +1,25 @@
-# Step0025 — Sketch support and explicit extrusion Boolean
+# Step0026 — Polygon2D and shared contour naming
 
-Approved change 0049 (#121), based on S24 dev 69cfbee7. Existing
-child-first attach/on/align and Shape Boolean operators remain unchanged.
-Sketch accepts Plane, Reference or Face. Datum frames are authored
-construction references; native face support is bound from actual
-model.faces evidence and must report exact_face. Native sketch axes
-are verified against observed face plane, not guessed pick position.
-For same-source join/cut, one native extrusion with explicit target
-replaces an unnecessary cutter body. Through-all uses a deferred
-ExtrudeIR with no finite distance; only subtraction from its exact
-source is valid. Native direction into material is derived from the
-actual sketch normal and outward face normal. No height(), Depth,
-cut() or automatic modification.
+Approved changes 0050/0051, #136 and #138, 2026-12-01.
+Closed contours have ordered theoretical vertices and segments, immutable
+local semantic names and local placement. Polygon2D is normalized to this
+shared IR; independent and sketch-owned moves preserve name metadata.
+One native sketch.line closed=true draws all segments; observed ordered
+curve IDs are retained and logged against local names, not guessed IDs.
+No general planar kernel; native profile validation owns topology.
 
 Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
-old Sketch(on=shape,parent=Anchor.TOP) and Depth.THROUGH_ALL imply
-a cut on the attached shape. DEV uses explicit - and through_all=True
-with an actual Face or independent datum. This is a deliberate new
-public contract, not production signature compatibility.
+production Polygon2D already batches sketch.line and accepts named points
+and ids=. DEV preserves named tuples and efficient drawing, uses inline names only and sketch-owned plane instead of plane/world, and adds automatic ordinal
+names plus segment_names()/vertex_names(). No claim of old signature
+compatibility or downstream named-edge selectors.
+
+S26-L01: general polygon material Booleans are not yet lowered; explicit
+sketch collections and extrusion are supported, existing rectangle/circle
+containment unaffected. Native self-intersections are not precomputed.
+S27 corner fillets and S28 mixed Path2D are separate approved proofs.
+Constraints, parameters, open paths, edge/vertex selectors and MitCAD
+qualification remain deferred.
 
 S25-L01: Native face finite extrusion is currently qualified only
 as a same-source join/cut; independent new body from a native support,
@@ -55,3 +57,12 @@ identities, native geometry, exact support, save/reopen and upstream edit.
 
 
 
+
+## Explicit inline-naming correction (2026-12-01)
+
+Maintainer explicitly authorized correcting S26–S28 in place before
+S28 acceptance. Polygon2D has one point-list argument. Named tuples and
+unnamed rows can mix; no parallel names= or ids= input. Names label
+the theoretical vertex and outgoing segment, independently allocated
+in the existing namespaces. Native geometry and Path2D are unchanged.
+The original Git history is retained; requalification is required.

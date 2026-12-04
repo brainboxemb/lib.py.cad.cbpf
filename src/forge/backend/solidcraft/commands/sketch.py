@@ -1,7 +1,6 @@
 """Native commands for authoring one sketch."""
 
 from dataclasses import dataclass
-from typing import ClassVar
 
 from forge.backend.solidcraft.commands.command import Command
 
@@ -28,7 +27,10 @@ class SketchCreateCommand(Command):
 class SketchEntityCommand(Command):
     """Command that creates a known number of native sketch curves."""
 
-    curve_count: ClassVar[int]
+    @property
+    def curve_count(self) -> int:
+        """Return the number of expected native curves."""
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,26 @@ class SketchCircleCommand(SketchEntityCommand):
         return {
             "command": "sketch.circle.center",
             "params": {"center": list(self.center), "diameter": self.diameter},
+        }
+
+
+@dataclass(frozen=True)
+class SketchPolylineCommand(SketchEntityCommand):
+    """Draw one entire closed contour with ordered semantic names."""
+
+    points: tuple[tuple[float, float], ...]
+    names: tuple[str, ...]
+
+    @property
+    def curve_count(self) -> int:
+        """Return the number of expected native boundary curves."""
+        return len(self.points)
+
+    def to_dict(self) -> dict[str, object]:
+        """Return a single native polyline request."""
+        return {
+            "command": "sketch.line",
+            "params": {"points": [list(p) for p in self.points], "closed": True},
         }
 
 

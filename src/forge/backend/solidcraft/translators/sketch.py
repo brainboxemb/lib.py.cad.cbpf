@@ -9,6 +9,9 @@ from forge.backend.solidcraft.commands.sketch import (
 )
 from forge.backend.solidcraft.faces import NativeFace
 from forge.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
+from forge.backend.solidcraft.translators.primitives2d.contour import (
+    ContourTranslator,
+)
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from forge.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
@@ -26,6 +29,7 @@ class SketchTranslator:
         translators: list[EntityTranslator[Any]] = [
             RectangleTranslator(),
             CircleTranslator(),
+            ContourTranslator(),
         ]
         self._translators = {item.geometry_type: item for item in translators}
 

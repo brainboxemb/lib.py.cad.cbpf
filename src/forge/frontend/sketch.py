@@ -10,7 +10,7 @@ from forge.frontend.authoring import register, require_owned
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.shape import Face, Reference, ShapeIR
-from forge.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
+from forge.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.plane import Plane
@@ -35,7 +35,7 @@ class Sketch:
             require_owned(plane.owner)
         self._name = name
         self._plane = plane
-        self._entities: list[Rectangle2DIR | Circle2DIR] = []
+        self._entities: list[Rectangle2DIR | Circle2DIR | ContourIR] = []
         self._intent: SketchIR | None = None
         self._token: Token[Sketch | None] | None = None
         self._used = False
@@ -108,7 +108,7 @@ class Sketch:
         register(result, self)
         return result
 
-    def _append(self, entity: Rectangle2DIR | Circle2DIR) -> int:
+    def _append(self, entity: Rectangle2DIR | Circle2DIR | ContourIR) -> int:
         self._entities.append(entity)
         return len(self._entities) - 1
 

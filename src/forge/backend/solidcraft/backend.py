@@ -28,7 +28,10 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
-from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
+from forge.backend.solidcraft.commands.sketch import (
+    SketchEntityCommand,
+    SketchPolylineCommand,
+)
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -566,6 +569,13 @@ class SolidCraftBackend(Backend):
                 raise self._invalid("Invalid or reused sketch curve identities.")
             curves.update(ids)
             boundaries.append(tuple(ids))
+            if isinstance(command, SketchPolylineCommand):
+                self._logger.info(
+                    "Sketch %s contour %s bindings: %s",
+                    identity,
+                    len(boundaries) - 1,
+                    dict(zip(command.names, ids, strict=True)),
+                )
         self._last_commands += (finish,)
         finished = self._payload(session.call("execute", finish.to_dict()))
         profiles = finished.get("profiles")

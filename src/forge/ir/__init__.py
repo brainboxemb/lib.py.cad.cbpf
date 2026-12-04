@@ -16,7 +16,14 @@ from forge.ir.shape import (
     BooleanIR,
     ShapeIR,
 )
-from forge.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
+from forge.ir.sketch import (
+    Circle2DIR,
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+    Rectangle2DIR,
+    SketchIR,
+)
 from forge.ir.sphere import SphereIR
 
 __all__ = [
@@ -31,8 +38,11 @@ __all__ = [
     "BoxIR",
     "Circle2DIR",
     "ComponentIR",
+    "ContourIR",
+    "ContourVertexIR",
     "CylinderIR",
     "ExtrudeIR",
+    "LineSegmentIR",
     "ModelIR",
     "OccurrenceIR",
     "PlacementIR",

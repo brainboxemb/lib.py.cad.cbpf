@@ -148,6 +148,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives2d/__init__.py": {
             "forge.frontend.primitives2d.circle",
+            "forge.frontend.primitives2d.polygon",
             "forge.frontend.primitives2d.rectangle",
             "forge.frontend.primitives2d.shape",
         },
@@ -163,6 +164,16 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.shared.diagnostics",
             "forge.shared.geometry.direction",
+        },
+        "frontend/primitives2d/contour.py": {
+            "forge.frontend.primitives2d.shape",
+            "forge.ir.sketch",
+        },
+        "frontend/primitives2d/polygon.py": {
+            "collections.abc",
+            "forge.frontend.primitives2d.contour",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
         },
         "frontend/primitives2d/rectangle.py": {
             "forge.frontend.primitives2d.shape",
@@ -420,6 +431,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands",
             "forge.backend.solidcraft.commands.sketch",
             "forge.backend.solidcraft.translators.primitives2d.circle",
+            "forge.backend.solidcraft.translators.primitives2d.contour",
             "forge.backend.solidcraft.translators.primitives2d.primitive",
             "forge.backend.solidcraft.translators.primitives2d.rectangle",
             "forge.shared.diagnostics",
@@ -429,6 +441,12 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/translators/primitives3d/__init__.py": set(),
         "backend/solidcraft/translators/primitives2d/__init__.py": set(),
+        "backend/solidcraft/translators/primitives2d/contour.py": {
+            "forge.backend.solidcraft.commands.sketch",
+            "forge.backend.solidcraft.translators.primitives2d.primitive",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+        },
         "backend/solidcraft/translators/primitives3d/primitive.py": {
             "abc",
             "typing",
