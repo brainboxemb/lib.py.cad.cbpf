@@ -880,8 +880,7 @@ class SolidCraftBackend(Backend):
                 features.append(identity)
             if isinstance(command, PatternCommand):
                 if (
-                    len(identities)
-                    != (1 if command.feature_sources else command.count)
+                    len(identities) != (1 if command.feature_sources else command.count)
                     or target not in identities
                 ):
                     raise self._invalid(

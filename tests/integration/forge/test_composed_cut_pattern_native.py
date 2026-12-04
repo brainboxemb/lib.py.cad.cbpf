@@ -62,8 +62,7 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
                 for item in cuts
             )
             assert not any(
-                item["command"] in ("solid.combine", "solid.move")
-                for item in commands
+                item["command"] in ("solid.combine", "solid.move") for item in commands
             )
             (pattern,) = [
                 item
@@ -120,9 +119,7 @@ def _verify(backend, query, count, pitch, straight, depth):
         if cyl["radius"] == pytest.approx(1.5)
     }
     expected = {
-        (-30 + col * pitch, -10 + row * 20)
-        for col in range(count)
-        for row in range(2)
+        (-30 + col * pitch, -10 + row * 20) for col in range(count) for row in range(2)
     }
     assert len(cylinders) == 2 * count and centers == expected
     cones = [face["cone"] for face in faces if face.get("cone")]

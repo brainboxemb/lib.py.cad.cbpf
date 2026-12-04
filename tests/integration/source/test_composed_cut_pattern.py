@@ -65,8 +65,7 @@ body = body.rectangular_pattern(bore, count=(3, 2), spacing=20, plane=Plane.XZ)
     plan = ShapeTranslator().translate(model)
     assert len(plan) == 4
     cylinder, cone = [
-        step.command.bind("Plate", None).to_dict()["params"]
-        for step in plan[1:3]
+        step.command.bind("Plate", None).to_dict()["params"] for step in plan[1:3]
     ]
     assert "depth_mm" in cylinder["base"][1]
     assert "depth_mm" in cone["base"][1]
@@ -88,9 +87,7 @@ def test_composed_cut_scope_does_not_change_other_booleans():
     command = plan[-1].command.bind("Plate", "Tool").to_dict()
     assert command["command"] == "solid.combine"
     with pytest.raises(ForgeError, match="require a rectangular pattern"):
-        ShapeTranslator().translate_shape(
-            cut.circular_pattern(group, count=3).to_ir()
-        )
+        ShapeTranslator().translate_shape(cut.circular_pattern(group, count=3).to_ir())
     mixed = cylinder - cone
     with pytest.raises(ForgeError, match="unnamed union"):
         ShapeTranslator().translate_shape(

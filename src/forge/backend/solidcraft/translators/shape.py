@@ -197,10 +197,7 @@ class ShapeTranslator:
                         "Apply material and appearance after geometry operations."
                     )
                 command = source.command
-                if (
-                    isinstance(command, PatternCommand)
-                    and not command.feature_sources
-                ):
+                if isinstance(command, PatternCommand) and not command.feature_sources:
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
