@@ -220,3 +220,8 @@ S90 focused 47385445041 green at b311b7d7 (1108 unit, 68 integration,
 82 native, 184 tooling). Both direct and public binary clamp ring and
 linked-occurrence proof passed. Combine fixed test-track #400 with only
 qualification ownership reconciliation; full acceptance pending.
+
+Full combined 47386966832 passed. Final evidence-link refinement binds
+public configure and component feature reference examples to actual observed
+native execution and geometry, rather than leaving their support status
+unverified. Requalify exact head before merging.

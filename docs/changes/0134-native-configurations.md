@@ -160,3 +160,10 @@ full test-track bundle #400 at 986cedb9 is incorporated without build.yml;
 qualification.yml retains S90 additions and removes only legacy ownership
 of the two migrated Fillet/Chamfer files. Full combined acceptance required.
 Maintainer approved S91–S98 execution order on 2026-12-04; see plan.
+
+Combined ready full run 47386966832 on dfe972e8 passed 1112 unit,
+68 integration, 418 primary native and 207 tooling; native wall 92.2 s.
+Complete native API evidence links before acceptance: use exact configured
+body and component examples, persist matching execution/geometry evidence,
+and observe the actual shared definition/occurrence tree across row changes.
+This adds a size-only example regression, not another public API.

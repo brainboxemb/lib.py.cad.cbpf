@@ -1,6 +1,8 @@
 """Public configuration collaboration with native saved history."""
 
+import json
 import math
+from dataclasses import asdict
 
 import pytest
 
@@ -255,18 +257,25 @@ def test_linked_occurrence_configuration_uses_shared_definition(
     When: Switch the saved table through the linked feature reference.
     Then: The shared definition has one cut and both occurrences share its state.
     """
-    output, command = native_case("linked_configuration")
+    output, command = native_case("configured_component")
     with forge_session(output, command) as (forge, backend):
         model = forge.load_file_model(
             snapshot_examples / "configured_component/model.py"
         )
-        result = forge.execute(model)
-        parts = {part.occurrence_name: part for part in result.created_components}
+        execution = forge.execute(model)
+        parts = {part.occurrence_name: part for part in execution.created_components}
         child = parts["Left"]
-        (copy,) = result.created_occurrences
+        (copy,) = execution.created_occurrences
         assert copy.component == child.component
         assert copy.source == child.occurrence
-        (identity,) = result.created_features
+        (identity,) = execution.created_features
+        tree = native_query(backend, "component.list", {})
+        definition = next(
+            node for node in tree["components"] if node["id"] == child.component
+        )
+        assert definition["bodies"] == list(child.bodies)
+        expected_ids = {child.occurrence, copy.occurrence}
+        assert {item["id"] for item in definition["occurrences"]} == expected_ids
         forge.save(output / "model.sc")
     with native_session(output, command, "reopen-session.json") as backend:
         query = native_query
@@ -282,6 +291,12 @@ def test_linked_occurrence_configuration_uses_shared_definition(
                 query(backend, "timeline.inspect", {"feature": identity})["suppressed"]
                 is suppressed
             )
+            current = query(backend, "component.list", {})
+            same = next(
+                node for node in current["components"] if node["id"] == child.component
+            )
+            assert same["bodies"] == definition["bodies"]
+            assert same["occurrences"] == definition["occurrences"]
             bodies = backend.measure()
             assert len(bodies) in (1, 2)
             volume = (size * 20 - (0 if suppressed else math.pi * 2.5**2)) * 4
@@ -290,3 +305,58 @@ def test_linked_occurrence_configuration_uses_shared_definition(
                 [volume] * len(bodies)
             )
         backend.save(output / "restored.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(execution), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": execution.execution_id,
+                "observed": [asdict(body) for body in bodies],
+                "definition_body_count": len(definition["bodies"]),
+                "occurrence_count": len(expected_ids),
+                "measured_body_count": len(bodies),
+            },
+            indent=2,
+        )
+    )
+
+
+def test_public_configured_body_example(
+    native_case,
+    forge_session,
+    native_session,
+    native_query,
+    snapshot_examples,
+    write_model_evidence,
+):
+    """Given: The public size-table example.
+    When: Activate both saved rows and restore Medium.
+    Then: Record matching native execution and independent geometry evidence.
+    """
+    output, command = native_case("configured_body")
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(snapshot_examples / "configured_body/model.py")
+        execution = forge.execute(model)
+        _verify_size_table(backend, 80)
+        forge.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        query = native_query
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        for row, size in (("Small", 60), ("Medium", 80)):
+            result = query(backend, "config.activate", {"row": row})
+            assert result["errors"] == [] and result["matches"]
+            _verify_size_table(backend, size)
+        (body,) = backend.measure()
+        backend.save(output / "restored.sc")
+        write_model_evidence(output, model, execution, body, backend)
+
+
+def _verify_size_table(backend, size):
+    (body,) = backend.measure()
+    assert body.closed
+    assert body.minimum == pytest.approx((-size / 2, -10, -2))
+    assert body.maximum == pytest.approx((size / 2, 10, 2))
+    assert body.volume_mm3 == pytest.approx(size * 80)
