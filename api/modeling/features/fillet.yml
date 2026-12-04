@@ -20,6 +20,7 @@ parameters:
   - {name: radius, type: Scalar, description: Positive radius in mm.}
   - {name: edges, type: "Edges | Anchor | list[tuple[float, float, float]]", kind: keyword-only, default: Edges.VERTICAL, default_kind: symbol, description: Semantic edge selection or fixed XYZ picks.}
   - {name: tangent_chain, type: bool, kind: keyword-only, default: false, description: Include native tangent continuations of selected edges.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional operation name for generated edge selection.}
 returns: Shape
 return_description: One rounded body.
 examples:

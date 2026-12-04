@@ -98,6 +98,73 @@ def select_edges(
     return tuple(result)
 
 
+def generated_faces(
+    before: list[dict[str, Any]], after: list[dict[str, Any]], feature: int
+) -> frozenset[str]:
+    """Capture exact new face identities attributed to the observed operation."""
+    original = _face_records(before)
+    current = _face_records(after)
+    generated = frozenset(
+        name
+        for name, face in current.items()
+        if name not in original
+        and face.get("exact") is True
+        and name.startswith(f"F{feature}:")
+    )
+    if not generated:
+        raise _invalid("No exact generated faces for the named operation.")
+    return generated
+
+
+def select_operation_edges(
+    selection: Edges,
+    generated: frozenset[str],
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+) -> tuple[int, ...]:
+    """Resolve current edges of surviving generated faces, with optional caps."""
+    if selection.kind != "operation":
+        raise _invalid("Expected a named operation selector.")
+    records = _face_records(faces)
+    if not generated or not generated.issubset(records):
+        raise _invalid("Generated operation topology is missing or changed.")
+    if any(records[name].get("exact") is not True for name in generated):
+        raise _invalid("Generated operation topology is not exact.")
+    chosen: set[str] = set()
+    for cardinal in selection.faces:
+        matches = [
+            name
+            for name, face in records.items()
+            if _matches_normal(face.get("plane_normal"), _NORMALS[cardinal])
+        ]
+        if len(matches) != 1 or records[matches[0]].get("exact") is not True:
+            raise _invalid(f"Expected one exact {cardinal.value} face.")
+        chosen.add(matches[0])
+    result: list[int] = []
+    observed: set[int] = set()
+    contributed: set[str] = set()
+    for edge in edges:
+        index, name = edge.get("index"), edge.get("name")
+        if type(index) is not int or index < 0 or index in observed:
+            raise _invalid("Invalid native edge index.")
+        observed.add(index)
+        pair = adjacent_faces(name, set(records)) if isinstance(name, str) else None
+        if pair is None:
+            raise _invalid("Unresolved native edge adjacency.")
+        if len(pair) != 2 or not (pair & generated):
+            continue
+        opposite = pair - generated
+        if chosen and not (opposite & chosen):
+            continue
+        if any(records[item].get("exact") is not True for item in pair):
+            raise _invalid("Expected exact adjacent operation faces.")
+        contributed.update(opposite & chosen)
+        result.append(index)
+    if not result or contributed != chosen:
+        raise _invalid("No matching edges for every requested operation boundary.")
+    return tuple(result)
+
+
 def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
     """Resolve native adjacency against complete observed face names.
 
@@ -124,6 +191,18 @@ def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
     if len(matches) != 1:
         return None
     return next(iter(matches))
+
+
+def _face_records(faces: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    records: dict[str, dict[str, Any]] = {}
+    for face in faces:
+        name = face.get("name")
+        if not isinstance(name, str) or not name or name in records:
+            raise _invalid("Missing or repeated native face names.")
+        records[name] = face
+    if not records:
+        raise _invalid("Missing native faces.")
+    return records
 
 
 def _matches_normal(normal: object, expected: tuple[int, int, int]) -> bool:

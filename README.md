@@ -1,3 +1,3 @@
-# Step0067 — Explicit native tangent-chain propagation
+# Step0068 — Named operations and backend topology provenance
 
-Change 0090, #272. Candidate pending qualification. Exact selection remains the default; native propagation is explicit.
+Change 0091, #273. Candidate pending qualification. Named fillet/chamfer operation identity is separate from Feature cut patterns. Native generated-face evidence resolves current edges.

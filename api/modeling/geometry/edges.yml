@@ -42,3 +42,8 @@ usage:
       from forge import Edges, Polygon2D
       body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
       model = body.fillet(2, edges=Edges.at_start("a") + Edges.at_end("b"))
+  - description: Select generated cap boundaries of a named modifier operation. The body name stays unchanged.
+    code: |
+      from forge import Box, Edges, Faces, FRONT, RIGHT
+      body = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name="outer_corner")
+      model = body.chamfer(0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,)))

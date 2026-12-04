@@ -32,6 +32,7 @@ class Edges:
         "at_start",
         "at_end",
         "union",
+        "operation",
     ]
     faces: tuple[Faces, ...] = ()
     points: tuple[tuple[float, float, float], ...] = ()
@@ -135,6 +136,18 @@ class Edges:
                 and bool(self.names[0].strip())
                 and self.sides == "both"
             )
+        elif self.kind == "operation":
+            valid = (
+                not self.points
+                and self.direction is None
+                and (self.faces == () or face_values)
+                and isinstance(self.names, tuple)
+                and len(self.names) == 1
+                and isinstance(self.names[0], str)
+                and 1 <= len(self.names[0]) <= 128
+                and self.names[0] == self.names[0].strip()
+                and self.sides == "both"
+            )
         elif self.kind == "union":
             valid = (
                 not self.faces
@@ -229,6 +242,11 @@ class Edges:
     def at_end(cls, segment: str) -> Edges:
         """Select the extrusion edge at the authored segment end vertex."""
         return cls("at_end", names=(segment,))
+
+    @classmethod
+    def from_operation(cls, name: str, *, faces: tuple[Faces, ...] = ()) -> Edges:
+        """Select current generated-face boundaries of a named operation."""
+        return cls("operation", names=(name,), faces=faces)
 
     def __add__(self, other: Edges) -> Edges:
         """Combine selectors without changing either operand."""

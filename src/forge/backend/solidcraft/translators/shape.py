@@ -78,6 +78,7 @@ class PlannedCommand:
     extrusion: ExtrudePlan | None = None
     expected_name: str | None = None
     named_feature: str | None = None
+    operation_sources: tuple[int | None, ...] = ()
     pattern_source: bool = False
     pattern_path: SketchIR | None = None
     named_picks: tuple[NamedPick, ...] = ()
@@ -592,11 +593,18 @@ class ShapeTranslator:
                         ),
                         flip=geometry.flip,
                         tangent_chain=geometry.tangent_chain,
+                        name=shape.operation_name,
                     ),
                     source,
                     expected_name=shape.name,
                     named_picks=picks,
                     named_groups=groups,
+                    operation_sources=tuple(
+                        _operation_source(commands, source, str(member.names[0]))
+                        if member.kind == "operation"
+                        else None
+                        for member in members
+                    ),
                     named_source=provenance,
                     named_transforms=transforms,
                 )
@@ -817,6 +825,36 @@ class _CopyPlan:
                 self.names.add(candidate)
                 return candidate
             index += 1
+
+
+def _operation_source(commands: list[PlannedCommand], source: int, name: str) -> int:
+    """Bind the exact earlier operation on this receiver's command history."""
+    matches: list[int] = []
+    while True:
+        step = commands[source]
+        command = step.command
+        if isinstance(command, EdgeModifierCommand) and command.name == name:
+            matches.append(source)
+        if (
+            not isinstance(
+                command,
+                (
+                    EdgeModifierCommand,
+                    HoleCommand,
+                    MoveCommand,
+                    RotateCommand,
+                    RenameBodyCommand,
+                ),
+            )
+            and getattr(command, "operation", None) != "cut"
+        ):
+            break
+        if step.target is None:
+            break
+        source = step.target
+    if len(matches) != 1:
+        raise _named_history_error("Expected one exact named operation on receiver.")
+    return matches[0]
 
 
 def _named_origin(

@@ -53,6 +53,7 @@ class Plan:
             if (
                 modifier.kind != "fillet"
                 or modifier.tangent_chain
+                or shape.operation_name is not None
                 or modifier.edges.kind != "vertical"
                 or shape.position != (0, 0, 0)
                 or shape.name != modifier.source.name

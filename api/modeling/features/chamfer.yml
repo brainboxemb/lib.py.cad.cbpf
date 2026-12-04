@@ -22,6 +22,7 @@ parameters:
   - {name: flip, type: bool, kind: keyword-only, default: false, description: Request reversed setback order; not yet qualified on SolidCraft 0.50.0.}
   - {name: edges, type: "Edges | Anchor | list[tuple[float, float, float]]", kind: keyword-only, default: Edges.VERTICAL, default_kind: symbol, description: Semantic selection or fixed XYZ picks.}
   - {name: tangent_chain, type: bool, kind: keyword-only, default: false, description: Include native tangent continuations of selected edges.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional operation name for generated edge selection.}
 returns: Shape
 return_description: One beveled body.
 examples:

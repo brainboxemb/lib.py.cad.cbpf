@@ -530,15 +530,19 @@ class Shape:
         *,
         edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
         tangent_chain: bool = False,
+        name: str | None = None,
     ) -> Shape:
         """Round selected edges with one exact radius in mm.
 
         Combine named or semantic selections with +. Set tangent_chain=True
         for native tangent propagation; the default selects exact edges only.
+        The optional name labels this operation, not the result body.
         A list of XYZ points selects
         fixed locations in the owning component's coordinates.
         """
-        return self._edge_modifier("fillet", radius, edges, tangent_chain=tangent_chain)
+        return self._edge_modifier(
+            "fillet", radius, edges, tangent_chain=tangent_chain, name=name
+        )
 
     def chamfer(
         self,
@@ -548,6 +552,7 @@ class Shape:
         flip: bool = False,
         edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
         tangent_chain: bool = False,
+        name: str | None = None,
     ) -> Shape:
         """Bevel selected edges with equal or two independent setbacks in mm.
 
@@ -555,9 +560,10 @@ class Shape:
         SolidCraft 0.50.0 rejects flip=True until orientation is qualified.
         The same owner-local selection vocabulary as fillet is used.
         Set tangent_chain=True to include native tangent continuations.
+        The optional name labels this operation, not the result body.
         """
         return self._edge_modifier(
-            "chamfer", distance, edges, distance2, flip, tangent_chain
+            "chamfer", distance, edges, distance2, flip, tangent_chain, name
         )
 
     def to_ir(self) -> ShapeIR:
@@ -572,6 +578,7 @@ class Shape:
         distance2: Scalar | None = None,
         flip: bool = False,
         tangent_chain: bool = False,
+        name: str | None = None,
     ) -> Shape:
         require_owned(self)
         if isinstance(edges, list):
@@ -594,6 +601,7 @@ class Shape:
                     tangent_chain=tangent_chain,
                 ),
                 name=self.name,
+                operation_name=name,
             )
         )
         register(result, self)

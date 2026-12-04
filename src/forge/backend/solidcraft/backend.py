@@ -44,7 +44,11 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
     SketchPatternCommand,
 )
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
-from forge.backend.solidcraft.edges import select_edges
+from forge.backend.solidcraft.edges import (
+    generated_faces,
+    select_edges,
+    select_operation_edges,
+)
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.hole_entry import entry_rays, validate_entry
@@ -496,6 +500,13 @@ class SolidCraftBackend(Backend):
         features: list[int] = []
         required: dict[int, tuple[NamedPick, ...]] = {}
         named_observed: dict[int, dict[NamedPick, ObservedPick]] = {}
+        operation_required = {
+            source
+            for step in plan
+            for source in step.operation_sources
+            if source is not None
+        }
+        operation_faces: dict[int, frozenset[str]] = {}
         for step in plan:
             if step.named_source is not None:
                 current = required.get(step.named_source, ())
@@ -599,10 +610,20 @@ class SolidCraftBackend(Backend):
                     )
                 )
                 selected_edges: list[int] = []
-                for member, picks in zip(
-                    command.selection.constituents(), step.named_groups, strict=True
+                for member, picks, operation in zip(
+                    command.selection.constituents(),
+                    step.named_groups,
+                    step.operation_sources,
+                    strict=True,
                 ):
-                    if picks:
+                    if operation is not None:
+                        indices = select_operation_edges(
+                            member,
+                            operation_faces[operation],
+                            edges["edges"],
+                            faces["faces"],
+                        )
+                    elif picks:
                         assert step.named_source is not None
                         indices = bind_named_edges(
                             picks,
@@ -615,8 +636,29 @@ class SolidCraftBackend(Backend):
                         indices = select_edges(member, edges["edges"], faces["faces"])
                     selected_edges.extend(indices)
                 command = command.bind_edges(tuple(dict.fromkeys(selected_edges)))
+            before_faces = None
+            if index in operation_required:
+                before_faces = self._payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
+                    )
+                )["faces"]
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
+            if before_faces is not None:
+                identity = response.get("feature")
+                if type(identity) is not int or identity < 0:
+                    raise self._invalid("Missing named native operation identity.")
+                after_faces = self._payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
+                    )
+                )["faces"]
+                operation_faces[index] = generated_faces(
+                    before_faces, after_faces, identity
+                )
             if step.named_feature is not None or step.pattern_source:
                 identity = response.get("feature")
                 if type(identity) is not int:

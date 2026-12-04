@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Version:** S67 (change 0090). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Version:** S68 (change 0091). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -262,3 +262,7 @@ Migration from S65 or earlier: for a geometry-preserving XZ conversion, negate l
 ## Native tangent propagation (S67)
 
 By default fillet and chamfer modify exactly the selected edges. Add `tangent_chain=True` to request native propagation along smooth continuations, e.g. around a pre-existing inside-corner fillet. This is separate from composing explicit selections with +. Sharp joins stop the tangent chain. Native feasibility depends on geometry; Mitcad does not yet support the opt-in. Production Forge relied on the native default true, so opt in when migrating that behavior.
+
+## Named operations (S68)
+
+Fillet and chamfer accept an optional `name=` for the operation, not the body. `Edges.from_operation("outer_corner", faces=(Faces.FRONT, Faces.BACK))` selects current boundaries of exact generated faces adjoining either specified cardinal face. Omit faces to select all generated-face boundaries. Compose with +. Labels are exact and unique in the receiver history; no new meaning for Feature or feature patterns. The SolidCraft adapter captures exact generated face names only when referenced, and resolves current edge indices on demand. Missing/renamed/split lineage is rejected conservatively. General vertex identity, cut-generated topology, copy/join and Mitcad named operations are not qualified.

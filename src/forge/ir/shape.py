@@ -85,6 +85,7 @@ class ShapeIR:
     anchor: Anchor | str = Anchor.CENTER
     name: str | None = None
     feature_name: str | None = None
+    operation_name: str | None = None
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
@@ -119,6 +120,24 @@ class ShapeIR:
                     "INVALID_FEATURE", "Expected one cut.", "model_definition"
                 )
             body_label(self.feature_name)
+        if self.operation_name is not None:
+            if (
+                not isinstance(self.geometry, EdgeModifierIR)
+                or not isinstance(self.operation_name, str)
+                or not 1 <= len(self.operation_name) <= 128
+                or self.operation_name != self.operation_name.strip()
+            ):
+                raise ForgeError(
+                    "INVALID_OPERATION_NAME",
+                    "Expected an exact nonempty modifier operation name.",
+                    "model_definition",
+                )
+            if self.operation_name in self.geometry.source.operation_names():
+                raise ForgeError(
+                    "INVALID_OPERATION_NAME",
+                    "Duplicate operation name in receiver history.",
+                    "model_definition",
+                )
         anchor = _anchor(self.anchor)
         if (
             isinstance(
@@ -154,6 +173,24 @@ class ShapeIR:
             "position",
             (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
+
+    def operation_names(self) -> tuple[str, ...]:
+        """Return names on the supported ordered material history."""
+        names: list[str] = []
+        current = self
+        while True:
+            if current.operation_name is not None:
+                names.append(current.operation_name)
+            geometry = current.geometry
+            if isinstance(
+                geometry,
+                (EdgeModifierIR, HoleIR, BodyMoveIR, BodyRotateIR, BodyRenameIR),
+            ):
+                current = geometry.source
+            elif isinstance(geometry, BooleanIR) and geometry.operation == "cut":
+                current = geometry.left
+            else:
+                return tuple(names)
 
     def cut_history(self) -> tuple[ShapeIR, ...]:
         """Return exact applied cut snapshots, newest first, on the receiver."""
@@ -376,6 +413,8 @@ class ShapeIR:
             result["name"] = self.name
         if self.feature_name is not None:
             result["feature"] = self.feature_name
+        if self.operation_name is not None:
+            result["operation_name"] = self.operation_name
         return result
 
 
@@ -1082,6 +1121,15 @@ class EdgeModifierIR(SourceOperationIR):
                 "Expected a shape, selector and valid modifier options.",
                 "model_definition",
             )
+        for selection in self.edges.constituents():
+            if selection.kind == "operation" and (
+                self.source.operation_names().count(str(selection.names[0])) != 1
+            ):
+                raise ForgeError(
+                    "INVALID_OPERATION_REFERENCE",
+                    "Expected one named operation in receiver history.",
+                    "model_definition",
+                )
         dimension = "radius" if self.kind == "fillet" else "distance"
         object.__setattr__(
             self, "size", positive_scalar_dimension(self.size, dimension)
