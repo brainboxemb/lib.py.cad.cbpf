@@ -719,3 +719,35 @@ operations:
     evidence: forge.PlasticFeature
     native: not verified
     stub: not verified
+
+  components.configure:
+    symbols: [forge.Component.configure]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.Component
+    native: not verified
+    stub: not verified
+
+  components.feature-component:
+    symbols: [forge.Component.feature]
+    owner: forge.Component
+    return_type: forge.Feature
+    evidence: forge.Component
+    native: not verified
+    stub: not verified
+
+  components.feature-occurrence:
+    symbols: [forge.Occurrence.feature]
+    owner: forge.Occurrence
+    return_type: forge.Feature
+    evidence: forge.Occurrence
+    native: not verified
+    stub: not verified
+
+  components.feature-reference:
+    symbols: [forge.ChildReference.feature]
+    owner: forge.ChildReference
+    return_type: forge.Feature
+    evidence: forge.ChildReference
+    native: not verified
+    stub: not verified

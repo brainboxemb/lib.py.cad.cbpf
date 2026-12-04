@@ -99,3 +99,61 @@ with feature("panel_pin", suppressed=True):
             assert not response.get("failing")
             _measure(backend, 80, 0, suppressed)
         backend.save(output / "restored.sc")
+
+
+def test_component_configuration_targets_independent_child_definition(
+    native_case, forge_session, native_session, native_query
+):
+    """Given: Two independent child definitions with the same authored cut name.
+    When: Configure one child's cut through the completed parent.
+    Then: Only that child's history changes, including after save/reopen.
+    """
+    output, command = native_case("component_configuration")
+    source = """
+from forge import BOTTOM, Box, Component, Cylinder, Parameter, feature
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Left") as left:
+        body = Box(size_mm, 20, 4, anchor=BOTTOM, name="LeftPlate")
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin", suppressed=True):
+            body = body - cutter
+    left.at(x=-100)
+    with Component("Right") as right:
+        body = Box(size_mm, 20, 4, anchor=BOTTOM, name="RightPlate")
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin", suppressed=True):
+            body = body - cutter
+    right.at(x=100)
+model.configure(active="Medium", columns=(size_mm, model.child("Right").feature("panel_pin")),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)})
+"""
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="component_configuration.py")
+        forge.execute(model)
+        _measure_children(backend, 80, True)
+        forge.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        query = native_query
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        for row, size, suppressed in (
+            ("Small", 60, True),
+            ("Large", 100, False),
+            ("Medium", 80, True),
+        ):
+            result = query(backend, "config.activate", {"row": row})
+            assert result["errors"] == [] and result["matches"]
+            _measure_children(backend, size, suppressed)
+        backend.save(output / "restored.sc")
+
+
+def _measure_children(backend, size, suppressed):
+    bodies = {body.name: body for body in backend.measure()}
+    assert set(bodies) == {"LeftPlate", "RightPlate"}
+    for name, x in (("LeftPlate", -100), ("RightPlate", 100)):
+        body = bodies[name]
+        assert body.closed
+        assert body.minimum == pytest.approx((x - size / 2, -10, 0))
+        assert body.maximum == pytest.approx((x + size / 2, 10, 4))
+        cut_area = math.pi * 2.5**2 if name == "RightPlate" and not suppressed else 0
+        assert body.volume_mm3 == pytest.approx((size * 20 - cut_area) * 4)

@@ -244,6 +244,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.rotation",
         },
         "frontend/features/feature.py": {
+            "forge.ir.configuration",
             "__future__",
             "contextvars",
             "dataclasses",
@@ -477,6 +478,10 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "forge.frontend.configuration",
+            "forge.frontend.features.feature",
+            "forge.frontend.parameters",
+            "forge.ir.configuration",
             "forge.frontend.components.parameters",
             "forge.frontend.transformations.rotation",
             "forge.shared.geometry",
@@ -913,6 +918,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.primitives3d.primitive",
         },
         "ir/configuration.py": {
+            "forge.ir.component",
             "math",
             "dataclasses",
             "forge.ir.parameter",

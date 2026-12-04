@@ -124,3 +124,13 @@ apply timeline.suppress at the end of its owner history and reject failing
 dependencies. Native revolve joins remain nameable but suppression is not
 claimed in this slice. Native face-relative Hole regression restores and
 re-suppresses the saved feature without rerunning Python.
+
+Public final-body rows/drives/cut columns passed 47382020552 (1107 unit,
+65 source integration, 77 selected native). Extend the existing final-model
+contract to Component.configure and exact Component/Occurrence/ChildReference
+feature(name) lookup. Neutral column identity is the actual definition's
+ShapeIR, serialized with owner-local structural indices; linked occurrences
+resolve the same definition and duplicate columns are rejected. Adapter binds
+exact authored target to observed feature ID/name, verifies name lookup returns
+that ID, and configures after returning to root. Separate independent child
+definitions can use the same semantic feature name. Native proof pending.

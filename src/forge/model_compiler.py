@@ -44,16 +44,16 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     configured = [
         obj
         for obj in roots.values()
-        if isinstance(obj, Shape) and obj._configuration is not None
+        if isinstance(obj, (Shape, Component)) and obj._configuration is not None
     ]
     if configured and (
         len(configured) != 1
-        or len(roots) != 1
+        or sum(not isinstance(obj, PlacementIR) for obj in roots.values()) != 1
         or ("model" in namespace and namespace["model"] is not configured[0])
     ):
         raise ForgeError(
             "INVALID_CONFIGURATION",
-            "Select one configured final body.",
+            "Select one configured final design.",
             "model_definition",
         )
     configuration = configured[0]._configuration if configured else None

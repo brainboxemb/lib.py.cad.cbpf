@@ -25,7 +25,7 @@ class ConfigurationCommand(Command):
 def apply_configuration(
     config: ConfigurationIR,
     parameters: tuple[ParameterIR, ...],
-    names: dict[str, str],
+    names: dict[int, tuple[int, str]],
     send: Callable[[ConfigurationCommand], dict[str, Any]],
 ) -> None:
     """Create one table, apply rules and activate the requested native row."""
@@ -38,9 +38,15 @@ def apply_configuration(
             params.append(column.name)
             keys.append(f"param:{column.name}")
         else:
-            name = names.get(column.feature_name or "")
-            if name is None or name in features:
-                raise _invalid("Missing or repeated native feature binding.")
+            binding = names.get(id(column))
+            if binding is None:
+                raise _invalid("Missing native feature binding.")
+            identity, name = binding
+            if name in features or sum(item[1] == name for item in names.values()) != 1:
+                raise _invalid("Repeated native feature name.")
+            observed = send(ConfigurationCommand("timeline.inspect", {"feature": name}))
+            if observed.get("id") != identity:
+                raise _invalid("Native feature name did not resolve to the authored identity.")
             features.append(name)
             keys.append(f"suppress:{name}")
     options: dict[str, object] = {}

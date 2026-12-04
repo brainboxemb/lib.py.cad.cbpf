@@ -90,6 +90,7 @@ class PlannedCommand:
     expected_name: str | None = None
     named_feature: str | None = None
     feature_suppressed: bool = False
+    feature_target: ShapeIR | None = None
     operation_sources: tuple[int | None, ...] = ()
     face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
     pattern_source: bool = False
@@ -374,6 +375,7 @@ class ShapeTranslator:
                 commands[index],
                 named_feature=shape.feature_name,
                 feature_suppressed=shape.feature_suppressed,
+                feature_target=shape,
             )
         if key in copies.pattern_sources:
             indices = copies.applied_results.setdefault(key, (index,))

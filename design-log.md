@@ -203,3 +203,9 @@ slice preserves exact Parameter and completed Feature identities on a final
 Shape. Production expression strings are retained for native validation;
 finite numeric cells use declared parameter units. Component references and
 standalone suppression follow independently; no new naming scheme.
+
+First public configured-body proof 47382020552 green. Component extension
+keeps the existing semantic child path and native definition identity;
+independent authored definitions may share semantic names without collision,
+linked occurrences cannot be independently suppressed. No copied public
+feature-name registry or global backend names in IR.

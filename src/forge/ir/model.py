@@ -48,5 +48,5 @@ class ModelIR:
                 parameter.to_dict() for parameter in self.parameters
             ]
         if self.configuration is not None:
-            result["configuration"] = self.configuration.to_dict()
+            result["configuration"] = self.configuration.to_dict(self.objects)
         return result

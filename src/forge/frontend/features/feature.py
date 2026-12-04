@@ -6,6 +6,7 @@ from contextvars import ContextVar, Token
 from dataclasses import replace
 from types import TracebackType
 
+from forge.ir.configuration import local_features
 from forge.ir.shape import BooleanIR, HoleIR, ShapeIR, body_label
 from forge.shared.diagnostics import ForgeError
 
@@ -80,6 +81,17 @@ def feature(name: str, *, suppressed: bool = False) -> Feature:
         suppressed: Initial native suppression state (for cuts).
     """
     return Feature(name, suppressed=suppressed)
+
+
+def feature_reference(objects: tuple[object, ...], name: str) -> Feature:
+    """Resolve exactly one local authored feature in a completed definition."""
+    matches = [shape for shape in local_features(objects) if shape.feature_name == name]
+    if len(matches) != 1:
+        raise _invalid(f"Expected one feature named {name!r}; found {len(matches)}.")
+    target = matches[0]
+    result = Feature(name, suppressed=target.feature_suppressed)
+    result._intent = target
+    return result
 
 
 def capture_feature(intent: ShapeIR) -> ShapeIR:

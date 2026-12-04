@@ -15,11 +15,15 @@ from forge.frontend.authoring import (
     register,
     register_placement,
     require_copy_source,
+    require_final_configuration,
 )
 from forge.frontend.components.parameters import (
     instantiate_component,
     take_root_binding,
 )
+from forge.frontend.configuration import configuration
+from forge.frontend.features.feature import Feature, feature_reference
+from forge.frontend.parameters import Parameter
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
 from forge.frontend.transformations.rotation import rotation_arguments
@@ -31,6 +35,7 @@ from forge.ir.component import (
     label_of,
     occurrence_label,
 )
+from forge.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Axis
 from forge.shared.geometry.vector import Vector
@@ -57,6 +62,7 @@ class Component:
         self._scope: AbstractContextManager[dict[int, object]] | None = None
         self._roots: dict[int, object] = {}
         self._intent: ComponentIR | None = None
+        self._configuration: ConfigurationIR | None = None
         self._used = False
 
     def __enter__(self) -> Component:
@@ -107,6 +113,36 @@ class Component:
             self._scope = None
         if exc_type is None:
             register(self)
+
+    def configure(
+        self,
+        *,
+        active: str,
+        columns: tuple[Parameter | Feature, ...],
+        rows: dict[str, tuple[Cell, ...]],
+        drives: dict[str, tuple[Parameter, Cell]] | None = None,
+    ) -> Component:
+        """Attach one configuration to this completed final component.
+
+        Args:
+            active: Default named row.
+            columns: Editable parameters or exact named features.
+            rows: Ordered row values; True means a suppressed feature.
+            drives: Independent checkbox overrides.
+
+        Returns:
+            The same final component.
+        """
+        self.to_ir()
+        require_final_configuration(self)
+        if self._configuration is not None:
+            raise invalid_configuration("Final model already has a configuration.")
+        self._configuration = configuration(active, columns, rows, drives)
+        return self
+
+    def feature(self, name: str) -> Feature:
+        """Resolve one exact local named cut in this component definition."""
+        return feature_reference(self.to_ir().objects, name)
 
     def copy(self, *, name: str | None = None) -> Occurrence:
         """Create a linked occurrence with an optional new semantic name."""
@@ -191,6 +227,10 @@ class Occurrence:
         """Create a linked occurrence with an optional new semantic name."""
         return _copy_occurrence(self, self._intent, name)
 
+    def feature(self, name: str) -> Feature:
+        """Resolve a named cut in the shared component definition."""
+        return feature_reference(definition_of(self._intent).objects, name)
+
     def child(self, name: str) -> ChildReference:
         """Find a named direct child in this occurrence path."""
         return ChildReference((self._intent,)).child(name)
@@ -261,6 +301,10 @@ class ChildReference:
     def name(self) -> str:
         """Return the explicit label or the definition name."""
         return label_of(self.path[-1]) or definition_of(self.path[-1]).name
+
+    def feature(self, name: str) -> Feature:
+        """Resolve one named cut in this child's shared definition."""
+        return feature_reference(definition_of(self.path[-1]).objects, name)
 
     def child(self, name: str) -> ChildReference:
         """Select exactly one direct child by semantic name."""

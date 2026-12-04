@@ -56,3 +56,37 @@ def test_configuration_rejects_invalid_intent(old, new):
     with pytest.raises(ForgeError) as caught:
         compile_model_source(_SOURCE.replace(old, new), "invalid.py")
     assert caught.value.code == "INVALID_CONFIGURATION"
+
+
+def test_component_configuration_references_definition_not_occurrence():
+    """Given: A child definition and a linked occurrence of that definition.
+    When: Configure the child feature through its semantic occurrence path.
+    Then: Serialize its exact definition path, not a native ID or name guess.
+    """
+    source = """
+from forge import Box, Cylinder, Component, feature, Parameter
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+model.configure(active="Medium", columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)})
+"""
+    model = compile_model_source(source, "component.py")
+    assert model.configuration is not None
+    assert model.to_dict()["configuration"]["columns"] == [
+        "parameter:size_mm", "feature:0/0:panel_pin"
+    ]
+    duplicate = source.replace(
+        "columns=(size_mm, pin)",
+        'columns=(size_mm, pin, left.feature("panel_pin"))',
+    )
+    with pytest.raises(ForgeError) as caught:
+        compile_model_source(duplicate, "duplicate.py")
+    assert caught.value.code == "INVALID_CONFIGURATION"
