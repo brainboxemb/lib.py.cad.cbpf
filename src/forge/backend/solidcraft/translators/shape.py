@@ -28,6 +28,8 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
     BodyMoveIR,
@@ -42,6 +44,7 @@ from forge.ir.shape import (
     Face,
     HoleIR,
     HoleThreadIR,
+    ScalarXYZ,
     ShapeIR,
 )
 from forge.ir.sketch import SketchIR
@@ -197,7 +200,20 @@ class ShapeTranslator:
         if isinstance(shape.geometry, BodyCopyIR):
             self._realize(shape.geometry.source, (0, 0, 0), commands, copies)
             return copies.results[key]
-        index = self._realize_geometry(shape, parent, commands, copies)
+        try:
+            index = self._realize_geometry(shape, parent, commands, copies)
+        except ForgeError as error:
+            if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+                raise
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"Numeric-only native lowering for {type(shape.geometry).__name__}.",
+                "backend_translation",
+                details={
+                    "cause": error.code,
+                    "operation": type(shape.geometry).__name__,
+                },
+            ) from error
         if shape.feature_name is not None:
             if shape.feature_name in copies.named_features:
                 raise _copy_error("Duplicate named feature in owner.")
@@ -237,8 +253,27 @@ class ShapeTranslator:
         The parent offset is accumulated once. Composite moves are native
         operations on an already realized body, not flattened transforms.
         """
-        position = _position(shape, parent)
         geometry = shape.geometry
+        if type(geometry) in self._translators or isinstance(
+            geometry, (AttachmentIR, AlignmentIR)
+        ):
+            primitive = shape.primitive_geometry()
+            translator = self._primitive_translator(primitive)
+            name = shape.name
+            if name is None:
+                name = translator.name
+                if commands:
+                    name += str(len(commands) + 1)
+            commands.append(
+                PlannedCommand(
+                    translator.translate(
+                        primitive, _primitive_position(shape, parent), "new", name
+                    ),
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
+        position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             if parent != (0, 0, 0) or shape.position != (0, 0, 0):
                 raise _copy_error("Pattern requires an unshifted owner-local source.")
@@ -293,8 +328,13 @@ class ShapeTranslator:
             return len(commands) - 1
         if isinstance(geometry, BodyRotateIR):
             source = self._realize(geometry.source, (0, 0, 0), commands, copies)
-            pivot = geometry.source.origin_position()
-            if any(isinstance(angle, ScalarIR) for angle in geometry.angles):
+            pivot = geometry.source.origin_coordinates()
+            if any(isinstance(value, ScalarIR) for value in (*geometry.angles, *pivot)):
+                native_pivot = (
+                    native_scalar(pivot[0]),
+                    native_scalar(pivot[1]),
+                    native_scalar(pivot[2]),
+                )
                 result = source
                 axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
                 for axis, angle in zip(axes, geometry.angles, strict=True):
@@ -303,7 +343,7 @@ class ShapeTranslator:
                             None,
                             axis=axis,
                             angle=native_scalar(angle, "deg"),
-                            origin=pivot,
+                            origin=native_pivot,
                         )
                         commands.append(PlannedCommand(rotation, result))
                         result = len(commands) - 1
@@ -311,7 +351,11 @@ class ShapeTranslator:
                 x, y, z = geometry.angles
                 matrix = about_point(
                     (literal_dimension(x), literal_dimension(y), literal_dimension(z)),
-                    pivot,
+                    (
+                        literal_dimension(pivot[0]),
+                        literal_dimension(pivot[1]),
+                        literal_dimension(pivot[2]),
+                    ),
                 )
                 commands.append(PlannedCommand(RotateCommand(matrix), source))
                 result = len(commands) - 1
@@ -444,20 +488,11 @@ class ShapeTranslator:
                 )
             return len(commands) - 1
         if not isinstance(geometry, BooleanIR):
-            geometry = shape.primitive_geometry()
-            translator = self._primitive_translator(geometry)
-            name = translator.name
-            if shape.name is not None:
-                name = shape.name
-            elif commands:
-                name += str(len(commands) + 1)
-            commands.append(
-                PlannedCommand(
-                    translator.translate(geometry, position, "new", name),
-                    expected_name=shape.name,
-                )
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No solid translator for {type(geometry).__name__}.",
+                "backend_translation",
             )
-            return len(commands) - 1
         right_geometry = geometry.right.geometry
         if (
             isinstance(right_geometry, ExtrudeIR)
@@ -529,7 +564,6 @@ class ShapeTranslator:
 
         The returned index identifies the operation's observed result.
         """
-        position = _position(shape, parent)
         geometry = shape.geometry
         if id(shape) not in copies.dependencies and not isinstance(
             geometry,
@@ -550,7 +584,9 @@ class ShapeTranslator:
             translator = self._primitive_translator(primitive)
             commands.append(
                 PlannedCommand(
-                    translator.translate(primitive, position, operation, None),
+                    translator.translate(
+                        primitive, _primitive_position(shape, parent), operation, None
+                    ),
                     target,
                 )
             )
@@ -678,8 +714,28 @@ def _position(
             "backend_translation",
         )
     x, y, z = parent
-    px, py, pz = shape.center_position()
+    try:
+        px, py, pz = shape.center_position()
+    except ForgeError as error:
+        if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
+            raise
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Native placement requires a numeric relative reference frame.",
+            "backend_translation",
+            details={"geometry": type(shape.geometry).__name__},
+        ) from error
     return (x + px, y + py, z + pz)
+
+
+def _primitive_position(
+    shape: ShapeIR, parent: tuple[float, float, float]
+) -> ScalarXYZ:
+    x, y, z = parent
+    if isinstance(shape.geometry, (AttachmentIR, AlignmentIR)):
+        return _position(shape, parent)
+    px, py, pz = shape.primitive_center_coordinates()
+    return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
 
 
 def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:

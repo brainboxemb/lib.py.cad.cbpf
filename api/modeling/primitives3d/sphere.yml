@@ -6,9 +6,9 @@ description: |
   Create a sphere centered on the local XYZ origin with a finite positive
   radius in millimeters. Anchor selects a bounds datum, which may be outside
   the curved surface. The sphere has no orientation axis.
-  In S29, dimensions may be literal or symbolic. Symbolic dimensions are
-  supported with the default center anchor; symbolic bounds-based placement
-  is deferred.
+  Dimensions may be literal or symbolic with any constructor anchor.
+  The selected bounds datum remains invariant when editable dimensions
+  change; native coordinates preserve the dimension dependencies.
 usage:
   - description: Create a sphere with radius 10 mm.
     code: |

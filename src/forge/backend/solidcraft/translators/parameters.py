@@ -3,7 +3,15 @@
 from forge.backend.solidcraft.commands.parameters import AddParameterCommand
 from forge.ir.parameter import ParameterIR, unit_role
 from forge.ir.parameter_units import function_units, operand_units
-from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
+from forge.ir.scalar import (
+    BinaryIR,
+    FunctionIR,
+    LiteralIR,
+    NegateIR,
+    ScalarIR,
+    add_scalar,
+    scale_scalar,
+)
 from forge.shared.diagnostics import ForgeError
 
 
@@ -54,9 +62,11 @@ def half_offset(position: float | ScalarIR, size: float | ScalarIR) -> float | s
 
 
 def cylinder_base(
-    position: float, height: float | ScalarIR, direction: float
+    position: float | ScalarIR, height: float | ScalarIR, direction: float
 ) -> float | str:
     """Keep the centered cylinder's base associative with its height."""
+    if isinstance(position, ScalarIR):
+        return native_scalar(add_scalar(position, scale_scalar(height, -direction / 2)))
     if isinstance(height, ScalarIR):
         if direction == 0:
             return position

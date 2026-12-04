@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from forge.backend.solidcraft.commands.command import BodyCommand
-from forge.shared.geometry.frame import XYZ
+from forge.ir.shape import ScalarXYZ
 
 T = TypeVar("T")
 
@@ -17,7 +17,7 @@ class PrimitiveTranslator(Generic[T], ABC):
 
     @abstractmethod
     def translate(
-        self, geometry: T, position: XYZ, operation: str, name: str | None
+        self, geometry: T, position: ScalarXYZ, operation: str, name: str | None
     ) -> BodyCommand:
         """Convert centered world placement to the native command convention.
 

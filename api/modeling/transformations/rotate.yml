@@ -15,7 +15,9 @@ description: |
   not occurrence placement. Explicit pivot and rotated face references
   are deferred. Production Forge uses a different transform API.
   Symbolic coordinates or angles retain native parameter dependencies.
-  Absolute placement and rotation currently require a literal source origin.
+  Primitive absolute placement (including an explicit alternate anchor) and
+  ordered moves/rotations preserve the authored origin and its dependencies.
+  Numeric-only relative reference frames remain a separate limitation.
 usage:
   - description: Rotate a moved body without orbiting the component origin.
     code: |

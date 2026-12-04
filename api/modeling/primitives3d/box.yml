@@ -8,9 +8,9 @@ description: |
 
   The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must
   be finite and strictly positive.
-  In S29, dimensions may be literal or symbolic. Symbolic dimensions are
-  supported with the default center anchor; symbolic bounds-based placement
-  is deferred.
+  Dimensions may be literal or symbolic with any constructor anchor.
+  The selected bounds datum remains invariant when editable dimensions
+  change; native coordinates preserve the dimension dependencies.
 usage:
   - description: Create a 60 by 40 mm plate, 10 mm thick.
     code: |
@@ -53,3 +53,6 @@ examples:
   - name: Box with corner origin
     file: examples/anchor_corner/model.py
     expected_file: examples/anchor_corner/expected-ir.yml
+  - name: Parametric bottom anchor (consumer regression)
+    file: examples/parametric_bottom_box/model.py
+    expected_file: examples/parametric_bottom_box/expected-ir.yml

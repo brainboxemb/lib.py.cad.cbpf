@@ -15,7 +15,7 @@ from forge.ir.dimensions import (
     positive_scalar_dimension,
 )
 from forge.ir.extrude import ExtrudeIR
-from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
+from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
@@ -172,78 +172,65 @@ class ShapeIR:
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
         authored = _scalar_coordinates(x, y, z)
-        if any(isinstance(value, ScalarIR) for value in authored):
-            if anchor is not None:
-                raise ForgeError(
-                    "SYMBOLIC_GEOMETRY_UNSUPPORTED",
-                    "Symbolic absolute placement with an explicit anchor is deferred.",
-                    "model_definition",
+        primitive = self
+        while isinstance(primitive.geometry, BodyMoveIR):
+            primitive = primitive.geometry.source
+        if isinstance(primitive.geometry, (BoxIR, CylinderIR, SphereIR)):
+            selected = primitive.anchor if anchor is None else _anchor(anchor)
+            wanted = authored
+            if selected is not primitive.anchor:
+                own = _primitive_anchor_offset(
+                    primitive.geometry, _anchor(primitive.anchor)
                 )
-            ox, oy, oz = self.origin_position()
+                chosen = _primitive_anchor_offset(primitive.geometry, _anchor(selected))
+                wanted = _sum_coordinates(
+                    _sum_coordinates(authored, own), _negative_coordinates(chosen)
+                )
+            if primitive is self and not any(
+                isinstance(value, ScalarIR) for value in wanted
+            ):
+                return replace(
+                    self,
+                    position=(
+                        literal_dimension(wanted[0]),
+                        literal_dimension(wanted[1]),
+                        literal_dimension(wanted[2]),
+                    ),
+                )
             return self.translated(
-                add_scalar(authored[0], -ox),
-                add_scalar(authored[1], -oy),
-                add_scalar(authored[2], -oz),
+                *_sum_coordinates(
+                    wanted, _negative_coordinates(self.origin_coordinates())
+                )
             )
-        point = (
-            literal_dimension(authored[0]),
-            literal_dimension(authored[1]),
-            literal_dimension(authored[2]),
-        )
-        if isinstance(
-            self.geometry,
-            (
-                BooleanIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                HoleIR,
-                BodyRotateIR,
-                ExtrudeIR,
-            ),
-        ):
-            if anchor is not None:
+        if anchor is not None:
+            if not isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
                 raise ForgeError(
                     "UNSUPPORTED_PLACEMENT",
                     "Explicit composite anchors are deferred.",
                     "model_definition",
                 )
-            ox, oy, oz = self.origin_position()
-            return self.translated(point[0] - ox, point[1] - oy, point[2] - oz)
-        if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
-            datum = self.origin_position()
-            if anchor is not None:
-                datum = add(
-                    self.center_position(),
-                    _anchor_offset(self.primitive_geometry(), _anchor(anchor)),
-                )
-            return self.translated(*sub(point, datum))
-        selected = self.anchor if anchor is None else _anchor(anchor)
-        if selected is self.anchor:
-            return replace(self, position=point)
-        own = _anchor_offset(self.geometry, _anchor(self.anchor))
-        chosen = _anchor_offset(self.geometry, _anchor(selected))
-        return replace(
-            self,
-            position=(
-                point[0] + own[0] - chosen[0],
-                point[1] + own[1] - chosen[1],
-                point[2] + own[2] - chosen[2],
-            ),
+            datum: ScalarXYZ = add(
+                self.center_position(),
+                _anchor_offset(self.primitive_geometry(), _anchor(anchor)),
+            )
+        else:
+            datum = self.origin_coordinates()
+        return self.translated(
+            *_sum_coordinates(authored, _negative_coordinates(datum))
         )
 
-    def origin_position(self) -> tuple[float, float, float]:
-        """Resolve the authored local origin, independent of native identity."""
-        x, y, z = self.position
+    def origin_position(self) -> XYZ:
+        """Resolve a numeric authored origin for operations requiring a rigid frame."""
+        x, y, z = self.origin_coordinates()
+        return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Preserve the authored origin through ordered symbolic body moves."""
         geometry = self.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return add(geometry.origin_position(), self.position)
         if isinstance(geometry, BooleanIR):
-            ox, oy, oz = geometry.left.origin_position()
-            return (x + ox, y + oy, z + oz)
+            return _sum_coordinates(geometry.left.origin_coordinates(), self.position)
         if isinstance(
             geometry,
             (
@@ -255,16 +242,13 @@ class ShapeIR:
                 HoleIR,
             ),
         ):
-            return add(geometry.source.origin_position(), self.position)
+            return _sum_coordinates(geometry.source.origin_coordinates(), self.position)
         if isinstance(geometry, BodyMirrorIR):
-            return add(geometry.origin_position(), self.position)
+            return _sum_coordinates(geometry.origin_coordinates(), self.position)
         if isinstance(geometry, BodyMoveIR):
-            ox, oy, oz = geometry.source.origin_position()
-            dx, dy, dz = geometry.offset
-            return (
-                x + ox + literal_dimension(dx),
-                y + oy + literal_dimension(dy),
-                z + oz + literal_dimension(dz),
+            return _sum_coordinates(
+                _sum_coordinates(geometry.source.origin_coordinates(), geometry.offset),
+                self.position,
             )
         return self.position
 
@@ -295,11 +279,31 @@ class ShapeIR:
         dx, dy, dz = _anchor_offset(self.geometry, _anchor(self.anchor))
         return (x - dx, y - dy, z - dz)
 
+    def primitive_center_coordinates(self) -> ScalarXYZ:
+        """Resolve primitive center coordinates while retaining symbolic dimensions."""
+        geometry = self.geometry
+        if not isinstance(geometry, (BoxIR, CylinderIR, SphereIR)):
+            return self.center_position()
+        dx, dy, dz = _primitive_anchor_offset(geometry, _anchor(self.anchor))
+        x, y, z = self.position
+        return (
+            add_scalar(x, scale_scalar(dx, -1)),
+            add_scalar(y, scale_scalar(dy, -1)),
+            add_scalar(z, scale_scalar(dz, -1)),
+        )
+
     def local_frame(self) -> Frame:
-        """Return the primitive's canonical center frame in model coordinates."""
+        """Return the primitive's numeric canonical center frame."""
         geometry = self.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.center_frame().translated(self.position)
+        return self.orientation_frame().translated(self.center_position())
+
+    def orientation_frame(self) -> Frame:
+        """Resolve orientation without evaluating symbolic lengths or position."""
+        geometry = self.geometry
+        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+            return geometry.orientation_frame()
         if isinstance(
             geometry,
             (
@@ -324,8 +328,8 @@ class ShapeIR:
             axis = geometry.axis
             if isinstance(axis, str):
                 axis = Axis(axis)
-            return Frame.from_axis(self.center_position(), axis.unit_vector())
-        return Frame(self.center_position())
+            return Frame.from_axis((0, 0, 0), axis.unit_vector())
+        return Frame()
 
     def primitive_geometry(self) -> BoxIR | CylinderIR | SphereIR:
         """Resolve the primitive dimensions and orientation for lowering."""
@@ -470,13 +474,18 @@ class BodyMirrorIR:
             )
 
     def origin_position(self) -> XYZ:
-        """Reflect the authored datum without evaluating geometry."""
-        x, y, z = self.source.origin_position()
+        """Read a numeric reflected datum for numeric inspection."""
+        x, y, z = self.origin_coordinates()
+        return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Reflect the authored datum without evaluating symbolic coordinates."""
+        x, y, z = self.source.origin_coordinates()
         if self.plane is Plane.XY:
-            return (x, y, -z)
+            return (x, y, scale_scalar(z, -1))
         if self.plane is Plane.XZ:
-            return (x, -y, z)
-        return (-x, y, z)
+            return (x, scale_scalar(y, -1), z)
+        return (scale_scalar(x, -1), y, z)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the native reflection dependency."""
@@ -723,7 +732,24 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
-        self.owner.local_frame()
+        self.owner.orientation_frame()
+
+    def orientation_frame(self) -> Frame:
+        """Resolve only the orientation of a named datum."""
+        center = self.owner.orientation_frame()
+        if self.name in {"origin", "center"}:
+            return center
+        normal = {
+            "top": (0, 0, 1),
+            "bottom": (0, 0, -1),
+            "left": (-1, 0, 0),
+            "right": (1, 0, 0),
+            "front": (0, -1, 0),
+            "back": (0, 1, 0),
+        }[self.name]
+        tangent = center.y if normal[0] else center.x
+        z = center.vector(normal)
+        return Frame((0, 0, 0), tangent, cross(z, tangent), z)
 
     def frame(self) -> Frame:
         """Resolve the point and outward-facing frame from the owner."""
@@ -841,10 +867,16 @@ class AttachmentIR:
         origin = Frame(self.child.owner.origin_position())
         return origin.mapped(self.child.frame(), self._target_frame()).point
 
+    def orientation_frame(self) -> Frame:
+        """Resolve attachment orientation independently of reference coordinates."""
+        return self.child.owner.orientation_frame().mapped(
+            self.child.orientation_frame(), self.target.orientation_frame().mated()
+        )
+
     def effective_geometry(self) -> BoxIR | CylinderIR | SphereIR:
         """Return the transformed primitive supported by the current proof."""
         geometry = self.child.owner.primitive_geometry()
-        frame = self.center_frame()
+        frame = self.orientation_frame()
         if isinstance(geometry, CylinderIR):
             return CylinderIR(geometry.diameter, geometry.height, Vector(*frame.z))
         if isinstance(geometry, SphereIR):
@@ -912,7 +944,9 @@ class AlignmentIR:
                 "model_definition",
             )
         if not math.isclose(
-            abs(dot(self.target.frame().z, self.child.frame().z)),
+            abs(
+                dot(self.target.orientation_frame().z, self.child.orientation_frame().z)
+            ),
             1.0,
             rel_tol=0.0,
             abs_tol=1e-12,
@@ -934,6 +968,10 @@ class AlignmentIR:
     def effective_geometry(self) -> BoxIR | CylinderIR | SphereIR:
         """Retain the original primitive geometry and orientation."""
         return self.child.owner.primitive_geometry()
+
+    def orientation_frame(self) -> Frame:
+        """Retain the child's orientation without resolving its translation."""
+        return self.child.owner.orientation_frame()
 
     def displacement(self) -> XYZ:
         """Project the reference-point difference onto the target normal."""
@@ -1242,31 +1280,66 @@ def _anchor(value: Anchor | str) -> Anchor:
         ) from error
 
 
-def _anchor_offset(
+def _anchor_offset(geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor) -> XYZ:
+    """Resolve a numeric-only frame offset, not a native placement expression."""
+    x, y, z = _primitive_anchor_offset(geometry, anchor)
+    return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+
+
+def _primitive_anchor_offset(
     geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor
-) -> tuple[float, float, float]:
+) -> ScalarXYZ:
+    """Calculate the oriented bounds offset as backend-neutral scalar values."""
+    extents: ScalarXYZ
     if isinstance(geometry, BoxIR):
         extents = (
-            literal_dimension(geometry.length) / 2,
-            literal_dimension(geometry.width) / 2,
-            literal_dimension(geometry.height) / 2,
+            scale_scalar(geometry.length, 0.5),
+            scale_scalar(geometry.width, 0.5),
+            scale_scalar(geometry.height, 0.5),
         )
     elif isinstance(geometry, SphereIR):
-        extents = (literal_dimension(geometry.radius),) * 3
+        extents = (geometry.radius,) * 3
     else:
         axis = geometry.axis
         if isinstance(axis, str):
             axis = Axis(axis)
         ux, uy, uz = axis.unit_vector()
-        radius = literal_dimension(geometry.diameter) / 2
-        half = literal_dimension(geometry.height) / 2
         extents = (
-            half * abs(ux) + radius * math.hypot(uy, uz),
-            half * abs(uy) + radius * math.hypot(ux, uz),
-            half * abs(uz) + radius * math.hypot(ux, uy),
+            add_scalar(
+                scale_scalar(geometry.height, abs(ux) / 2),
+                scale_scalar(geometry.diameter, math.hypot(uy, uz) / 2),
+            ),
+            add_scalar(
+                scale_scalar(geometry.height, abs(uy) / 2),
+                scale_scalar(geometry.diameter, math.hypot(ux, uz) / 2),
+            ),
+            add_scalar(
+                scale_scalar(geometry.height, abs(uz) / 2),
+                scale_scalar(geometry.diameter, math.hypot(ux, uy) / 2),
+            ),
         )
     sx, sy, sz = anchor.vector
-    return (sx * extents[0], sy * extents[1], sz * extents[2])
+    return (
+        scale_scalar(extents[0], sx),
+        scale_scalar(extents[1], sy),
+        scale_scalar(extents[2], sz),
+    )
+
+
+def _sum_coordinates(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
+    return (
+        add_scalar(a[0], b[0]),
+        add_scalar(a[1], b[1]),
+        add_scalar(a[2], b[2]),
+    )
+
+
+def _negative_coordinates(a: ScalarXYZ) -> ScalarXYZ:
+    return (
+        scale_scalar(a[0], -1),
+        scale_scalar(a[1], -1),
+        scale_scalar(a[2], -1),
+    )
 
 
 def _coordinate(value: float, name: str) -> float:

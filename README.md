@@ -1,3 +1,3 @@
-# Step0044 — Basic planar shapes
+# Step0045 — Primitive parametric placement parity
 
-Native RoundedRectangle2D, Ellipse2D and RegularPolygon2D; Shape 2D / Named Geometry documentation and removal of duplicate public contour name methods. See change 0067 and #198. Exact line/arc geometry, native construction identities and parameter-edit tests are part of the acceptance gate. The candidate is based on accepted S43.
+Consumer regression #205, change 0068. Restore the existing API's symbolic anchor and placement behavior without a new public feature. Exact consumer source, native save/reopen dimension edits, oriented bounds, alternate anchors, ordered transforms and backend diagnostics are covered by qualification. Relative symbolic reference placement and topology selection remain separately tracked limitations.

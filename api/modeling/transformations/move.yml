@@ -11,7 +11,9 @@ description: |
   feature after the source operations. Repeated body moves remain separate.
   A zero move is a no-op. No earlier geometry is rewritten.
   Symbolic coordinates or angles retain native parameter dependencies.
-  Absolute placement and rotation currently require a literal source origin.
+  Primitive absolute placement (including an explicit alternate anchor) and
+  ordered moves/rotations preserve the authored origin and its dependencies.
+  Numeric-only relative reference frames remain a separate limitation.
 usage:
   - description: Move a box 6.5 mm upwards along Z.
     code: |

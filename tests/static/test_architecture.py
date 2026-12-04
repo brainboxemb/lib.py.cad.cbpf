@@ -821,6 +821,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "backend/solidcraft/translators/primitives3d/primitive.py": {
+            "forge.ir.shape",
             "abc",
             "typing",
             "forge.backend.solidcraft.commands.command",
@@ -834,6 +835,7 @@ def test_layer_dependencies() -> None:
         **{
             f"backend/solidcraft/translators/primitives3d/{name}.py": {
                 f"forge.backend.solidcraft.commands.{name}",
+                "forge.ir.shape",
                 "forge.backend.solidcraft.translators.primitives3d.primitive",
                 "forge.backend.solidcraft.translators.parameters",
                 "forge.ir.scalar",

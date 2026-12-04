@@ -23,10 +23,10 @@ class BoxCommand(BodyCommand):
     length: float | str
     width: float | str
     height: float | str
-    corner: tuple[float, float, float] | None
+    corner: tuple[float | str, float | str, float | str] | None
     body_name: str | None
     operation: str = "new"
-    center: tuple[float, float, float] | None = None
+    center: tuple[float | str, float | str, float | str] | None = None
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the observed target while preserving this command's fields."""

@@ -4,6 +4,8 @@ form: method
 summary: Make two parallel datum planes coincide.
 description: |
   Translate only along the target normal. Retain the child's orientation and tangential coordinates. Parallel and antiparallel normals are supported; nonparallel normals and noncardinal references are rejected. The target need not be realized as a body.
+  Symbolic relative reference coordinates are not yet qualified; the backend
+  reports a placement limitation rather than invalid dimensions.
 usage:
   - description: Make two parallel datum planes coincide.
     code: |

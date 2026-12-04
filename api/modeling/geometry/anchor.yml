@@ -2,7 +2,10 @@ id: geometry.anchor
 symbol: forge.Anchor
 group: Geometric values
 value_type: enum
-description: Select the minimum, midpoint or maximum of the oriented bounds on each axis.
+description: |
+  Select the minimum, midpoint or maximum of the oriented bounds on each axis.
+  Primitive placement preserves this datum for literal and symbolic dimensions.
+  Associative shape-to-shape references are a separate contract.
 values:
   - name: CENTER
     value: "center"
