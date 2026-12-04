@@ -6,13 +6,19 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools import archive
 from forge_dev_tools.archive import archive_accepted, maintenance_entries, verify_legacy
 
 
 @pytest.mark.parametrize("targeted_checkout", [False, True])
+@pytest.mark.parametrize("parked", [False, True])
 def test_archive_exact_source_and_evidence(
-    tmp_path: Path, targeted_checkout: bool
+    tmp_path: Path,
+    targeted_checkout: bool,
+    parked: bool,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    step_name = "step0003" if parked else "step0002"
     repo = tmp_path / "source"
     remote = tmp_path / "remote.git"
     repo.mkdir()
@@ -45,7 +51,7 @@ def test_archive_exact_source_and_evidence(
         }
     git("branch", "archive/steps", parent)
     git("rm", "-r", "step0000", "step0001")
-    (repo / "step.txt").write_text("step0002\n")
+    (repo / "step.txt").write_text(f"{step_name}\n")
     index = repo / "docs/history/snapshots.json"
     index.parent.mkdir(parents=True)
     index.write_text(
@@ -62,14 +68,14 @@ def test_archive_exact_source_and_evidence(
     git("commit", "-m", "active source")
     source = git("rev-parse", "HEAD")
     git("switch", "--orphan", "build/dev")
-    (repo / "step0002").mkdir()
-    manifest = repo / "step0002/manifest.json"
+    (repo / step_name).mkdir()
+    manifest = repo / step_name / "manifest.json"
     manifest.write_text(
         json.dumps(
             {
                 "source_sha": source,
                 "branch": "dev",
-                "step": "step0002",
+                "step": step_name,
                 "exploratory": False,
                 "result": "passed",
                 "native_scope": "primary",
@@ -137,6 +143,18 @@ def test_archive_exact_source_and_evidence(
     assert verify_legacy(repo) == rows
     with pytest.raises(ValueError, match="checkout differs"):
         archive_accepted(repo, baseline, evidence)
+    with monkeypatch.context() as patch:
+        patch.setattr(archive, "PARKED_STEPS", frozenset({step_name}))
+        with pytest.raises(ValueError, match="Cannot archive parked milestone"):
+            archive_accepted(repo, source, evidence)
+    if parked:
+        with pytest.raises(ValueError, match="accepted step order"):
+            archive_accepted(repo, source, evidence)
+        monkeypatch.setattr(archive, "PARKED_STEPS", frozenset({"step0002"}))
+        git("push", "origin", f"{parent}:refs/tags/snapshot/step0002")
+        with pytest.raises(ValueError, match="must not have snapshot tags"):
+            archive_accepted(repo, source, evidence)
+        git("push", "origin", ":refs/tags/snapshot/step0002")
     commit = archive_accepted(repo, source, evidence)
     assert git("rev-parse", f"{commit}^{{tree}}") == git(
         "rev-parse", f"{source}^{{tree}}"
@@ -148,19 +166,26 @@ def test_archive_exact_source_and_evidence(
     assert {line.split()[1] for line in tags} == {
         "refs/tags/snapshot/step0000",
         "refs/tags/snapshot/step0001",
-        "refs/tags/snapshot/step0002",
+        f"refs/tags/snapshot/{step_name}",
     }
     assert [row["step"] for row in maintenance_entries(repo, "all")] == [
         "step0000",
         "step0001",
-        "step0002",
+        step_name,
     ]
     assert [row["step"] for row in maintenance_entries(repo, "all", qualify=True)] == [
         "step0001",
-        "step0002",
+        step_name,
     ]
-    assert maintenance_entries(repo, "step0002") == [
-        {"step": "step0002", "archive": commit, "source": source}
+    if parked:
+        with pytest.raises(ValueError, match="Unknown archived step"):
+            maintenance_entries(repo, "step0002")
+        with monkeypatch.context() as patch:
+            patch.setattr(archive, "PARKED_STEPS", frozenset())
+            with pytest.raises(ValueError, match="Invalid archived milestone"):
+                maintenance_entries(repo, "all")
+    assert maintenance_entries(repo, step_name) == [
+        {"step": step_name, "archive": commit, "source": source}
     ]
     assert maintenance_entries(repo, "step0001") == [
         {"step": "step0001", "archive": rows["step0001"]["commit"], "source": baseline}
@@ -172,6 +197,6 @@ def test_archive_exact_source_and_evidence(
     with pytest.raises(ValueError, match="Missing or different immutable tag"):
         maintenance_entries(repo, "all")
     git("push", "origin", f"{rows['step0001']['commit']}:refs/tags/snapshot/step0001")
-    git("push", "origin", ":refs/tags/snapshot/step0002")
+    git("push", "origin", f":refs/tags/snapshot/{step_name}")
     with pytest.raises(ValueError, match="Archive tip differs"):
         maintenance_entries(repo, "all")
