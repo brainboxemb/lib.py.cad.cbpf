@@ -77,9 +77,11 @@ collections:
   mitcad-feasibility:
     - test_mitcad_feasibility_native.py
     - test_mitcad_adapter_native.py
+  composite-reference:
+    - test_composite_reference_native.py
 dependencies:
+  tests/backend/test_composite_reference_native.py: [composite-reference]
   tests/backend/test_modeled_thread_migration_native.py: [runtime, threads-heavy]
-  tests/fixtures/modeled_thread_053.sc: [runtime, threads-heavy]
   tests/backend/test_direct_hole_pattern_native.py: [patterns, holes]
   tests/backend/test_direct_vent_pattern_native.py: [patterns, holes]
   tests/backend/test_mitcad_adapter_native.py: [mitcad-feasibility]

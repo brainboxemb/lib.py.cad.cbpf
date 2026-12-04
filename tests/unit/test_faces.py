@@ -124,7 +124,7 @@ def test_local_cylinder_axis_is_not_component_top():
 
 def test_unqualified_composite_reference_is_backend_failure():
     body = Box(60, 40, 10) + Box(20, 20, 5).move(z=7.5)
-    reference = Hole(d=4).on(body.top).face
+    reference = Hole(d=4).on(body.right).face
     with pytest.raises(ForgeError) as caught:
         select_face(reference, "Observed", {"body": "Observed", "faces": []})
     assert caught.value.phase == "backend_execution"

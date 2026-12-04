@@ -8,7 +8,11 @@ description: |
   Offsets x and y are local to the attached native face sketch. By default
   drill into the face; an explicit direction is passed to the native single
   hole. The sketch point follows upstream face and parameter changes.
-  Ambiguous or missing faces and different receiver snapshots are rejected.
+  A local TOP datum on a composed receiver selects the unique highest
+  outward planar support in its authored local direction, as observed by
+  the backend. Explicit Face selection still requires a unique normal
+  match. Equal-height highest faces, missing support and different
+  receiver snapshots are rejected.
   Keep the placed Hole in a variable to use it directly as a pattern source.
 usage:
   - description: Drill a plate using a face-relative entry.

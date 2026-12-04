@@ -10,13 +10,14 @@ from forge.ir.shape import (
     BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
+    BooleanIR,
     EdgeModifierIR,
     Face,
     HoleIR,
 )
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
-from forge.shared.geometry.frame import XYZ
+from forge.shared.geometry.frame import XYZ, Frame, dot
 
 FaceHandle = TypeVar("FaceHandle", bound=Hashable)
 _TOLERANCE = 1e-7
@@ -28,6 +29,7 @@ class ObservedFace(Generic[FaceHandle]):
 
     handle: FaceHandle
     normal: XYZ | None
+    point: XYZ | None = None
 
 
 def select_planar_face(
@@ -35,7 +37,7 @@ def select_planar_face(
     body: Hashable,
     candidates: Iterable[ObservedFace[FaceHandle]],
 ) -> ObservedFace[FaceHandle]:
-    """Require one observed planar face matching the authored normal."""
+    """Resolve a cardinal TOP datum or an explicit unique-normal face."""
     normal: XYZ = {
         Faces.TOP: (0, 0, 1),
         Faces.BOTTOM: (0, 0, -1),
@@ -45,7 +47,7 @@ def select_planar_face(
         Faces.BACK: (0, 1, 0),
     }[reference.selector]
     if reference.local:
-        normal = _local_normal(reference, normal)
+        normal = local_owner_orientation(reference).vector(normal)
     matches: list[ObservedFace[FaceHandle]] = []
     seen: set[FaceHandle] = set()
     for candidate in candidates:
@@ -63,6 +65,27 @@ def select_planar_face(
             raise _invalid("Expected a unit planar normal.")
         if all(abs(a - b) <= _TOLERANCE for a, b in zip(actual, normal, strict=True)):
             matches.append(candidate)
+    if reference.local and reference.selector is Faces.TOP and len(matches) > 1:
+        heights = []
+        for candidate in matches:
+            point = candidate.point
+            if (
+                point is None
+                or len(point) != 3
+                or not all(math.isfinite(value) for value in point)
+            ):
+                raise ForgeError(
+                    "FACE_PICK_UNAVAILABLE",
+                    f"Missing planar support point on {body}.",
+                    "backend_execution",
+                )
+            heights.append(dot(point, normal))
+        highest = max(heights)
+        matches = [
+            candidate
+            for candidate, height in zip(matches, heights, strict=True)
+            if math.isclose(height, highest, rel_tol=0, abs_tol=_TOLERANCE)
+        ]
     if len(matches) != 1:
         raise ForgeError(
             "FACE_NOT_FOUND" if not matches else "AMBIGUOUS_FACE",
@@ -92,16 +115,33 @@ def require_unique_entry(
     return next(iter(identities))
 
 
-def _local_normal(reference: Face, normal: XYZ) -> XYZ:
-    """Resolve the authored frame, not the geometry of the selected face."""
+def local_owner_orientation(reference: Face) -> Frame:
+    """Follow preserved authored orientation, never evaluate support height."""
     owner = reference.owner
-    while isinstance(
-        owner.geometry,
-        (BodyCopyIR, BodyMoveIR, BodyPatternIR, BodyRenameIR, EdgeModifierIR, HoleIR),
-    ):
-        owner = owner.geometry.source
+    while True:
+        geometry = owner.geometry
+        if isinstance(
+            geometry,
+            (
+                BodyCopyIR,
+                BodyMoveIR,
+                BodyPatternIR,
+                BodyRenameIR,
+                EdgeModifierIR,
+                HoleIR,
+            ),
+        ):
+            owner = geometry.source
+        elif (
+            isinstance(geometry, BooleanIR)
+            and geometry.operation == "join"
+            and reference.selector is Faces.TOP
+        ):
+            owner = geometry.left
+        else:
+            break
     try:
-        return owner.orientation_frame().vector(normal)
+        return owner.orientation_frame()
     except ForgeError as error:
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION",

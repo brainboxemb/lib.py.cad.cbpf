@@ -3,8 +3,8 @@ name: "on"
 form: method
 summary: Place the local bottom on a target datum.
 description: |
-  Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets and composite references are unsupported.
-  Symbolic dimensions and offsets are supported in the bounded native Box TOP/BOTTOM case when the exact target is an earlier separate root in the same owner. Other relative placement paths remain numeric-only and report backend capability limits.
+  Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets are unsupported. For a composite TOP datum, actual support resolution is deferred to the backend. The bounded native case supports a Cartesian Box or Cylinder on an exact live same-owner receiver, including a join. Other composite references remain unsupported.
+  Symbolic dimensions and offsets are supported in the bounded native Box TOP/BOTTOM case when the exact target is an earlier separate root in the same owner. The native composite TOP path also preserves symbolic dimensions and offsets. Other relative placement paths remain numeric-only and report backend capability limits.
 usage:
   - description: Place the local bottom on a target datum.
     code: |
@@ -14,7 +14,7 @@ usage:
       pin = Cylinder(d=8, h=20)
       model = plate + pin.on(plate.top, x=10, y=5)
 parameters:
-  - {name: target, type: Reference, description: Cardinal reference on the target primitive.}
+  - {name: target, type: Reference, description: Cardinal reference on the target body.}
   - {name: x, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local X offset.}
   - {name: y, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local Y offset.}
 returns: Shape

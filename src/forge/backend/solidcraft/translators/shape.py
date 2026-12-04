@@ -4,6 +4,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+from forge.backend.references import local_owner_orientation
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
@@ -29,7 +30,7 @@ from forge.backend.solidcraft.translators.primitives3d.torus import TorusTransla
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
-from forge.ir.primitives3d import BoxIR
+from forge.ir.primitives3d import BoxIR, CylinderIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
     AlignmentIR,
@@ -54,6 +55,7 @@ from forge.ir.shape import (
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
+from forge.shared.geometry.frame import Frame
 from forge.shared.geometry.rotation import Matrix4, about_point
 
 
@@ -221,6 +223,10 @@ class ShapeTranslator:
             return None
         support, child = geometry.target.owner, geometry.child.owner
         support_index = realized.get(id(support))
+        if geometry.requires_observed_support:
+            if support_index is None or id(child) in root_ids:
+                raise _copy_error("Composite attachment needs its exact live support.")
+            return self._native_attachment(shape, support_index, commands, copies)
         if (
             support_index is None
             or not isinstance(support.geometry, BoxIR)
@@ -234,14 +240,43 @@ class ShapeTranslator:
             or id(shape) in copies.dependencies
         ):
             return None
+        return self._native_attachment(shape, support_index, commands, copies)
+
+    def _native_attachment(
+        self,
+        shape: ShapeIR,
+        support_index: int,
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Schedule one child against the already realized support identity."""
+        geometry = shape.geometry
+        assert isinstance(geometry, AttachmentIR)
+        support, child = geometry.target.owner, geometry.child.owner
+        child_face = Face(child, Faces.BOTTOM, local=geometry.requires_observed_support)
+        support_face = Face(
+            support, Faces.TOP, local=geometry.requires_observed_support
+        )
+        if geometry.requires_observed_support and (
+            not isinstance(child.geometry, (BoxIR, CylinderIR))
+            or shape.position != (0, 0, 0)
+            or shape.name != child.name
+            or id(child) in copies.dependencies
+            or id(shape) in copies.dependencies
+            or not _available(support_index, commands)
+            or local_owner_orientation(support_face) != Frame()
+            or child.orientation_frame() != Frame()
+        ):
+            raise _copy_error(
+                "Composite TOP placement requires an unshifted Cartesian "
+                "Box or Cylinder child and exact live support."
+            )
         source = self._realize(child, (0, 0, 0), commands, copies)
         commands.append(
             PlannedCommand(
                 AlignCommand(),
                 source,
-                attachment=AttachmentPlan(
-                    support_index, Face(child, Faces.BOTTOM), Face(support, Faces.TOP)
-                ),
+                attachment=AttachmentPlan(support_index, child_face, support_face),
             )
         )
         offset = geometry.surface_offset
@@ -334,6 +369,8 @@ class ShapeTranslator:
         operations on an already realized body, not flattened transforms.
         """
         geometry = shape.geometry
+        if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
+            raise _copy_error("Composite attachment needs its exact live support.")
         if type(geometry) in self._translators or isinstance(
             geometry, (AttachmentIR, AlignmentIR)
         ):
@@ -586,6 +623,22 @@ class ShapeTranslator:
             )
         right_geometry = geometry.right.geometry
         if (
+            isinstance(right_geometry, AttachmentIR)
+            and right_geometry.requires_observed_support
+        ):
+            if (
+                right_geometry.target.owner is not geometry.left
+                or geometry.operation != "join"
+                or position != (0, 0, 0)
+            ):
+                raise _copy_error(
+                    "Composite attachment requires its exact join receiver."
+                )
+            left = self._realize(geometry.left, position, commands, copies)
+            right = self._native_attachment(geometry.right, left, commands, copies)
+            commands.append(PlannedCommand(CombineCommand("join"), left, right))
+            return len(commands) - 1
+        if (
             isinstance(right_geometry, ExtrudeIR)
             and isinstance(right_geometry.source, SketchIR)
             and isinstance(right_geometry.source.plane, Face)
@@ -656,6 +709,8 @@ class ShapeTranslator:
         The returned index identifies the operation's observed result.
         """
         geometry = shape.geometry
+        if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
+            raise _copy_error("Composite attachment needs its exact live support.")
         if id(shape) not in copies.dependencies and not isinstance(
             geometry,
             (

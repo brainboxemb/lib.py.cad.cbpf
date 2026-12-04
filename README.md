@@ -1,3 +1,3 @@
-# Step0061 — executable composition evidence gate
+# Step0062 — Composite cardinal support
 
-Change 0081, #210. Derive supported and rejected composition proofs from exact current native test identities and runtime pins. No new modeling API; no duplicate native execution. Focused results are exploratory; full qualification is mandatory.
+Change 0085 (#249). Resolve actual local TOP in the backend, preserve native attachment/union history, and qualify the unchanged catalog Bolted Flange source and independent geometry contract. Other composite references remain bounded and unsupported cases fail closed. Candidate qualification pending.

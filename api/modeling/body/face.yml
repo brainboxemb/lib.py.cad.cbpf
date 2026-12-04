@@ -5,7 +5,9 @@ summary: Select an actual planar surface by cardinal normal.
 description: |
   Return a neutral reference to the exact Shape snapshot, not a native
   face index or a bounds datum. Resolution requires one planar match
-  in the owning component frame. Ambiguous and missing matches fail.
+  in the owning component frame. Ambiguous and missing matches fail. Unlike
+  a local TOP datum (body.top), this selector does not choose the highest
+  of multiple parallel faces.
   Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment.
 parameters:
   - {name: selector, type: Faces, description: Cardinal outward normal.}

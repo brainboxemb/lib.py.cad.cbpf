@@ -59,6 +59,16 @@ def test_authoring_guide_examples_are_executable():
             "hole_spacing_y_mm",
         },
         set(),
+        {
+            "flange_diameter_mm",
+            "flange_thickness_mm",
+            "hub_diameter_mm",
+            "hub_height_mm",
+            "bore_diameter_mm",
+            "bolt_diameter_mm",
+            "bolt_circle_mm",
+            "bolt_count",
+        },
     ]
     assert len(examples) == len(expected)
     for source, names in zip(examples, expected, strict=True):
