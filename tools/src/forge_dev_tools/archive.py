@@ -64,7 +64,8 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
         or manifest["exploratory"]
         or manifest["result"] != "passed"
         or manifest["native_scope"] != "primary"
-        or set(manifest["gates"]) != {
+        or set(manifest["gates"])
+        != {
             "static",
             "unit",
             "integration",
