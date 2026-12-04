@@ -92,7 +92,6 @@ with Component("B", material=Material("petg", density_g_cm3=2)):
         assert backend.last_commands == ()
 
 
-
 def test_component_copy_default_override(native_case, forge_session, native_query):
     """Given: A body with explicit material/color and its independent copy.
     When: Apply component defaults and a different physical material to the copy.
