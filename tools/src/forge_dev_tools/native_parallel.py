@@ -189,7 +189,8 @@ def _plan(output: Path) -> dict[str, Any]:
 
 
 def _weights(step: Path) -> dict[str, float]:
-    path = step.parent / "tools/native-test-weights.json"
+    root = step if (step / "step.txt").is_file() else step.parent
+    path = root / "tools/native-test-weights.json"
     if not path.is_file():
         return {}
     raw = json.loads(path.read_text())

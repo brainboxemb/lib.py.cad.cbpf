@@ -8,6 +8,8 @@ from pathlib import Path
 
 import yaml
 
+from forge_dev_tools.layout import discover_steps
+
 STRATEGIES = ("fail-fast", "continue-on-error")
 LAYERS = ("static", "unit", "integration", "docs", "backend")
 
@@ -58,12 +60,7 @@ def select(
     steps = config["steps"]
     if not isinstance(steps, dict) or not steps:
         raise ValueError("No configured steps")
-    discovered = {
-        path.name
-        for path in root.iterdir()
-        if re.fullmatch(r"step[0-9]{4}", path.name)
-        and (path / "pyproject.toml").is_file()
-    }
+    discovered = set(discover_steps(root))
     if set(steps) != discovered:
         raise ValueError(f"Step owner mismatch: {set(steps) ^ discovered}")
     for layers in steps.values():

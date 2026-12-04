@@ -290,3 +290,24 @@ def test_automatic_draft_rejects_malformed_request(draft_root, body):
     (draft_root / "build.yml").write_text(body)
     with pytest.raises(ValueError, match="override keys"):
         select(draft_root, "issue/1", False, auto_focus=True)
+
+
+def test_single_active_source_selection(tmp_path: Path) -> None:
+    from forge_dev_tools.layout import step_name, step_path
+
+    (tmp_path / "step.txt").write_text("step0083\n")
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0083\nsteps: {step0083: [static, unit]}\n"
+    )
+    result = select(tmp_path, "dev", False, active_step=True)
+    assert result.steps == {"step0083": ["static", "unit"]}
+    assert step_name(tmp_path) == "step0083"
+    assert step_path(tmp_path, "step0083") == tmp_path
+    with pytest.raises(ValueError):
+        step_path(tmp_path, "step0082")
+    old = tmp_path / "step0082"
+    old.mkdir()
+    (old / "pyproject.toml").touch()
+    with pytest.raises(ValueError, match="Mixed"):
+        select(tmp_path, "dev", False, active_step=True)

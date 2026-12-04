@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 import yaml
 
+from forge_dev_tools.layout import step_name
 from forge_dev_tools.qualification_scope import load_scope, scoped_modules
 from forge_dev_tools.test_layout import layered, native_modules, native_roots
 
@@ -40,7 +41,7 @@ def plan_models(
     groups, dependencies = load_config(step)
     if not set(requested) <= set(groups):
         raise ValueError("Unknown requested model collection")
-    previous = root / f"step{int(step.name[4:]) - 1:04d}"
+    previous = root / f"step{int(step_name(step)[4:]) - 1:04d}"
     risk = ""
     if not previous.is_dir() or not _isolated_pr(root, step):
         risk = "Unproven isolated snapshot change"
