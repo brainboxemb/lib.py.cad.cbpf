@@ -13,7 +13,9 @@ from forge_dev_tools.layout import step_name
 from forge_dev_tools.native_parallel import junit_identity
 
 
-def marker_links(args: tuple[Any, ...], kwargs: dict[str, Any]) -> tuple[str, list[str]]:
+def marker_links(
+    args: tuple[Any, ...], kwargs: dict[str, Any]
+) -> tuple[str, list[str]]:
     """Validate the one explicit logical identity and its verification targets."""
     identifier = kwargs.get("id")
     if (
@@ -22,8 +24,7 @@ def marker_links(args: tuple[Any, ...], kwargs: dict[str, Any]) -> tuple[str, li
         or not re.fullmatch(r"TEST-[A-Z0-9]+(?:-[A-Z0-9]+)*", identifier)
         or not args
         or not all(
-            isinstance(ref, str)
-            and re.fullmatch(r"VER-[A-Z0-9]+(?:-[A-Z0-9]+)*", ref)
+            isinstance(ref, str) and re.fullmatch(r"VER-[A-Z0-9]+(?:-[A-Z0-9]+)*", ref)
             for ref in args
         )
         or len(set(args)) != len(args)
@@ -53,7 +54,8 @@ def declarations(step: Path, verification_ids: set[str]) -> list[dict[str, Any]]
                 for decorator in node.decorator_list
                 if ast.unparse(
                     decorator.func if isinstance(decorator, ast.Call) else decorator
-                ) == "pytest.mark.verifies"
+                )
+                == "pytest.mark.verifies"
             ]
             if not marks:
                 continue
@@ -115,7 +117,9 @@ def collect_results(
     scope = step_name(step)
     sidecars = sorted((output / "tests").glob("*.verification-collection.json"))
     workers = sorted(
-        (output / "native-workers").glob("worker-*/tests/*.verification-collection.json")
+        (output / "native-workers").glob(
+            "worker-*/tests/*.verification-collection.json"
+        )
     )
     if workers and any(path.name.startswith("backend.") for path in sidecars):
         raise ValueError("Duplicate serial and parallel verification evidence")
