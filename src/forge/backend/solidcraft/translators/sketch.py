@@ -9,6 +9,7 @@ from forge.backend.solidcraft.commands.sketch import (
 )
 from forge.backend.solidcraft.faces import NativeFace
 from forge.backend.solidcraft.translators.datum import CardinalDatumPlan
+from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
 from forge.backend.solidcraft.translators.primitives2d.contour import (
     ContourTranslator,
@@ -30,6 +31,7 @@ from forge.backend.solidcraft.translators.primitives2d.slot import (
 )
 from forge.backend.solidcraft.translators.primitives2d.text import TextTranslator
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
+from forge.ir.scalar import scale_scalar
 from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR, Text2DIR
 from forge.shared.diagnostics import ForgeError
@@ -108,13 +110,18 @@ class SketchTranslator:
                 },
                 frame="component",
             )
-        elif sketch.plane is Plane.XZ:
+        elif sketch.plane is Plane.XZ or (
+            isinstance(sketch.plane, Plane) and sketch.offset != 0
+        ):
             # Native XZ has the opposite vertical axis; use the neutral frame.
             frame = standard_frame(sketch.plane)
             create = SketchCreateCommand(
                 sketch.name,
                 {
-                    "origin": list(frame.point),
+                    "origin": [
+                        native_scalar(scale_scalar(sketch.offset, value))
+                        for value in frame.z
+                    ],
                     "x_dir": list(frame.x),
                     "y_dir": list(frame.y),
                 },

@@ -8,6 +8,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING
 
 from forge.frontend.authoring import register, require_owned
+from forge.frontend.axis_line import AxisLine
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
@@ -16,6 +17,7 @@ from forge.ir.profile_selection import (
     PointProfileSelectionIR,
     ProfileSelectionIR,
 )
+from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
 from forge.ir.sketch import SketchEntityIR, SketchIR
@@ -43,15 +45,21 @@ class Sketch:
     """Collect ordered 2D entities in a single authoring context."""
 
     def __init__(
-        self, name: str = "Sketch", plane: Plane | Reference | Face = Plane.XY
+        self,
+        name: str = "Sketch",
+        plane: Plane | Reference | Face = Plane.XY,
+        *,
+        offset: Scalar = 0,
     ) -> None:
         """Create a named sketch on a plane, object datum or native face.
 
         Args:
             name: User-facing sketch name.
             plane: Local coordinate plane.
+            offset: Signed length along a standard plane normal.
         """
-        SketchIR(name, plane, ())
+        self._offset = dimension_value(offset)
+        SketchIR(name, plane, (), offset=self._offset)
         if isinstance(plane, (Reference, Face)):
             require_owned(plane.owner)
         self._name = name
@@ -87,6 +95,7 @@ class Sketch:
                     self._plane,
                     tuple(self._entities),
                     tuple(self._patterns),
+                    self._offset,
                 )
                 register(self)
         finally:
@@ -151,6 +160,40 @@ class Sketch:
         result = Shape(
             ShapeIR(
                 ExtrudeIR(self.to_ir(), extent, dir, through_all, selection), name=name
+            )
+        )
+        register(result, self)
+        return result
+
+    def revolve(
+        self,
+        *,
+        axis: Axis | AxisLine,
+        angle: Scalar = 360,
+        sym: bool = False,
+        name: str | None = None,
+    ) -> Shape:
+        """Create an exact native revolve from a completed closed profile.
+
+        Args:
+            axis: Coplanar principal axis or explicit owner-local AxisLine.
+            angle: Positive sweep in degrees, at most 360; may be symbolic.
+            sym: Split the total sweep equally either side of the sketch.
+            name: Optional name of a new standalone body.
+
+        Returns:
+            A Shape, usable directly in an explicit join or cut.
+        """
+        require_owned(self)
+        line = AxisLine(axis) if isinstance(axis, Axis) else axis
+        if not isinstance(line, AxisLine):
+            raise ForgeError(
+                "INVALID_REVOLVE", "Expected Axis or AxisLine.", "model_definition"
+            )
+        result = Shape(
+            ShapeIR(
+                RevolveIR(self.to_ir(), line._intent, dimension_value(angle), sym),
+                name=name,
             )
         )
         register(result, self)

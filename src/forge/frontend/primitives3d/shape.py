@@ -738,7 +738,7 @@ class Shape:
         if isinstance(source, Shape):
             require_owned(self, source)
         matches = []
-        for index, cut in enumerate(self._intent.cut_history()):
+        for index, cut in enumerate(self._intent.pattern_history()):
             geometry = cut.geometry
             if isinstance(source, PlacedHole):
                 matched = (
@@ -755,7 +755,7 @@ class Shape:
         if len(matches) != 1:
             raise ForgeError(
                 "INVALID_FEATURE",
-                "Pattern source must identify exactly one applied cut of this body.",
+                "Pattern source must identify exactly one applied cut or native revolve join.",
                 "model_definition",
             )
         return matches[0]

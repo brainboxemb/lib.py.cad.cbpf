@@ -32,6 +32,7 @@ from forge.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.commands.revolve import RevolveCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
@@ -649,6 +650,14 @@ class SolidCraftBackend(Backend):
                     sketch_id,
                     selected or tuple(curves[i] for i in step.extrusion.selected),
                 )
+            if step.revolution is not None:
+                if not isinstance(command, RevolveCommand):
+                    raise self._invalid("Expected a revolve command.")
+                sketch_id, _, _, _ = self._create_sketch(
+                    step.revolution.sketch, require_single_profile=True
+                )
+                sketches.append(sketch_id)
+                command = command.bind_sketch(sketch_id)
             if (
                 isinstance(command, PatternCommand)
                 and command.feature_source is not None
@@ -782,12 +791,12 @@ class SolidCraftBackend(Backend):
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
                 execution.record_feature(index, name)
-                if step.extrusion is None:
+                if step.extrusion is None and step.revolution is None:
                     features.append(identity)
-            if step.extrusion is not None:
+            if step.extrusion is not None or step.revolution is not None:
                 feature = response.get("feature")
                 if type(feature) is not int or feature < 0:
-                    raise self._invalid("Invalid extrusion feature identity.")
+                    raise self._invalid("Invalid sketch-based feature identity.")
                 features.append(feature)
             identities: tuple[str, ...]
             if isinstance(command, RenameBodyCommand):
@@ -857,11 +866,13 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Missing native pattern feature identity.")
                 features.append(identity)
             if (
-                isinstance(command, ExtrudeCommand)
+                isinstance(command, (ExtrudeCommand, RevolveCommand))
                 and command.operation != "new"
                 and identities != (target,)
             ):
-                raise self._invalid("Attached extrusion must preserve its source body.")
+                raise self._invalid(
+                    "Applied sketch feature must preserve its source body."
+                )
             if step.expected_name is not None and identities != (step.expected_name,):
                 raise self._invalid("Native body did not preserve requested name.")
             if isinstance(command, RemoveCommand) and (
@@ -1053,6 +1064,7 @@ class SolidCraftBackend(Backend):
         named_bindings: dict[str, str] | None = None,
         *,
         datum: CardinalDatumPlan | None = None,
+        require_single_profile: bool = False,
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         session = self._require_session()
         commands = self._sketch_translator.translate(sketch, face, datum)
@@ -1236,6 +1248,8 @@ class SolidCraftBackend(Backend):
             or profiles < 0
         ):
             raise self._invalid("Invalid finished sketch identity or profiles.")
+        if require_single_profile and profiles != 1:
+            raise self._invalid("Expected exactly one native closed profile.")
         normal_sign = 1.0
         if face is not None or datum is not None or verify_curves:
             inspected = self._payload(

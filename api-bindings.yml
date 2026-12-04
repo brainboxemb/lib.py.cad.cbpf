@@ -41,7 +41,7 @@ constructors:
   - forge.Box
   - forge.Cylinder
   - forge.Sphere
-auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction, forge.Faces, forge.Edges]
+auxiliary_types: [forge.Anchor, forge.Axis, forge.AxisLine, forge.Vector, forge.Reference, forge.Plane, forge.Direction, forge.Faces, forge.Edges]
 value_aliases:
   forge.TOP: forge.Anchor.TOP
   forge.BOTTOM: forge.Anchor.BOTTOM
@@ -199,6 +199,11 @@ operations:
     owner: forge.frontend.primitives2d.shape.Shape2D
     evidence: forge.Sketch
     evidence_case: extrude_positive
+  features.revolve:
+    symbols: [forge.Sketch.revolve]
+    owner: forge.Sketch
+    evidence: forge.Sketch
+    evidence_case: revolve_cylinder
   features.extrude-sketch:
     symbols: [forge.Sketch.extrude]
     owner: forge.Sketch

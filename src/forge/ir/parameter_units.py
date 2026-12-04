@@ -6,6 +6,7 @@ from dataclasses import fields, is_dataclass
 from forge.ir.parameter import DimensionedLiteralIR, ParameterIR, unit_role
 from forge.ir.primitives2d.slot import CurvedSlot2DIR
 from forge.ir.primitives3d.hole import CountersinkIR
+from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
 from forge.ir.shape import BodyPatternIR, BodyRotateIR
 from forge.ir.sketch_pattern import CircularPatternIR, RectangularPatternIR
@@ -140,7 +141,10 @@ def _geometry_scalars(
                         role = "deg"
                 if isinstance(value, CurvedSlot2DIR) and field.name == "sweep":
                     role = "deg"
-                if isinstance(value, CountersinkIR) and field.name == "angle":
+                if (
+                    isinstance(value, (CountersinkIR, RevolveIR))
+                    and field.name == "angle"
+                ):
                     role = "deg"
                 if isinstance(value, BodyPatternIR):
                     if field.name == "counts":

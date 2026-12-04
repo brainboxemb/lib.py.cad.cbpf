@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from forge.ir.coordinates import ScalarValue, scalar_coordinates
+from forge.ir.dimensions import dimension_dict
 from forge.ir.operations.profile import Boolean2DIR, ProfileMoveIR
 from forge.ir.primitives2d.circle import Circle2DIR
 from forge.ir.primitives2d.contour import (
@@ -77,6 +79,7 @@ class SketchIR:
     plane: Plane | Reference | Face
     entities: tuple[SketchEntityIR, ...]
     patterns: tuple[SketchOperationIR, ...] = ()
+    offset: ScalarValue = 0
 
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
@@ -92,6 +95,14 @@ class SketchIR:
                 "Expected a Plane, object datum or Face.",
                 "model_definition",
             )
+        offset = scalar_coordinates(self.offset, 0, 0)[0]
+        if offset != 0 and not isinstance(self.plane, Plane):
+            raise ForgeError(
+                "INVALID_SKETCH",
+                "Offset requires a standard Plane.",
+                "model_definition",
+            )
+        object.__setattr__(self, "offset", offset)
         if not isinstance(self.entities, tuple) or not all(
             isinstance(entity, SketchEntityIR) for entity in self.entities
         ):
@@ -162,6 +173,8 @@ class SketchIR:
             "plane": plane,
             "entities": [entity.to_dict() for entity in self.entities],
         }
+        if self.offset != 0:
+            result["offset"] = dimension_dict(self.offset)
         if self.patterns:
             result["patterns"] = [pattern.to_dict() for pattern in self.patterns]
         return result

@@ -29,11 +29,13 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
+from forge.backend.solidcraft.translators.revolve import RevolvePlan, translate_revolve
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.presentation import MaterialIR
 from forge.ir.primitives3d import BoxIR, CylinderIR
+from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
     AlignmentIR,
@@ -96,6 +98,7 @@ class PlannedCommand:
     material: MaterialIR | None = None
     appearance: str | None = None
     presentation_owner: int | None = None
+    revolution: RevolvePlan | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -670,6 +673,19 @@ class ShapeTranslator:
             )
             commands.append(PlannedCommand(move, source))
             return len(commands) - 1
+        if isinstance(geometry, RevolveIR):
+            revolution = translate_revolve(geometry)
+            revolve_command = replace(revolution.command, body_name=shape.name)
+            commands.append(
+                PlannedCommand(
+                    revolve_command, revolution=revolution, expected_name=shape.name
+                )
+            )
+            if position != (0, 0, 0):
+                commands.append(
+                    PlannedCommand(MoveCommand(position, None), len(commands) - 1)
+                )
+            return len(commands) - 1
         if isinstance(geometry, ExtrudeIR):
             if geometry.through_all or (
                 isinstance(geometry.source, SketchIR)
@@ -697,6 +713,31 @@ class ShapeTranslator:
                 "backend_translation",
             )
         right_geometry = geometry.right.geometry
+        if isinstance(right_geometry, RevolveIR):
+            if (
+                geometry.operation not in {"join", "cut"}
+                or position != (0, 0, 0)
+                or geometry.right.position != (0, 0, 0)
+                or geometry.right.name is not None
+                or id(geometry.right) in copies.dependencies
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Direct revolve requires an unshifted unnamed join or cut tool.",
+                    "backend_translation",
+                )
+            left = self._realize(geometry.left, position, commands, copies)
+            revolution = translate_revolve(right_geometry)
+            revolve_command = replace(revolution.command, operation=geometry.operation)
+            commands.append(
+                PlannedCommand(
+                    revolve_command,
+                    left,
+                    revolution=revolution,
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
         if (
             isinstance(right_geometry, AttachmentIR)
             and right_geometry.requires_observed_support
@@ -764,6 +805,7 @@ class ShapeTranslator:
                     HoleIR,
                     BodyRotateIR,
                     ExtrudeIR,
+                    RevolveIR,
                 ),
             )
             and isinstance(geometry.right.geometry, BooleanIR)
@@ -805,6 +847,7 @@ class ShapeTranslator:
                 HoleIR,
                 BodyRotateIR,
                 ExtrudeIR,
+                RevolveIR,
             ),
         ):
             primitive = shape.primitive_geometry()

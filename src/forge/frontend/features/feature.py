@@ -40,7 +40,9 @@ class Feature:
         _ACTIVE.reset(self._token)
         self._token = None
         if exc_type is None and self._intent is None:
-            raise _invalid("Feature context must contain one cut.")
+            raise _invalid(
+                "Feature context must contain one cut or native revolve join."
+            )
 
     def _reference(self, source: ShapeIR) -> str:
         """Resolve this exact authored operation on the source's left history."""
@@ -75,11 +77,14 @@ def capture_feature(intent: ShapeIR) -> ShapeIR:
         not isinstance(intent.geometry, HoleIR)
         and (
             not isinstance(intent.geometry, BooleanIR)
-            or intent.geometry.operation != "cut"
+            or (
+                intent.geometry.operation != "cut"
+                and not intent.geometry.is_native_revolve_join()
+            )
         )
     ):
         raise _invalid(
-            "Feature context must contain exactly one cut; author helpers outside."
+            "Feature context requires one cut or native revolve join; author helpers outside."
         )
     result = replace(intent, feature_name=scope._name)
     scope._intent = result

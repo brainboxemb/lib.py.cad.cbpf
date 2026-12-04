@@ -38,6 +38,7 @@ from forge.frontend import (
     Tube,
     Up,
 )
+from forge.frontend.axis_line import AxisLine
 from forge.frontend.components.component import ChildReference, Occurrence, component
 from forge.frontend.features.feature import Feature, feature
 from forge.frontend.parameters import Parameter, half, midpoint, num
@@ -91,6 +92,7 @@ __all__ = [
     "Up",
     "Anchor",
     "Axis",
+    "AxisLine",
     "Box",
     "ChildReference",
     "Circle2D",

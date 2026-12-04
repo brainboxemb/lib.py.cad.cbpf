@@ -29,6 +29,7 @@ from forge.ir.primitives3d.hole import (
     HoleIR,
     HoleThreadIR,
 )
+from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -71,6 +72,7 @@ class ShapeIR:
     geometry: (
         PrimitiveIR
         | ExtrudeIR
+        | RevolveIR
         | BooleanIR
         | BodyMoveIR
         | BodyMirrorIR
@@ -99,6 +101,7 @@ class ShapeIR:
             (
                 PrimitiveIR,
                 ExtrudeIR,
+                RevolveIR,
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
@@ -126,10 +129,15 @@ class ShapeIR:
         if self.feature_name is not None:
             if not isinstance(self.geometry, HoleIR) and (
                 not isinstance(self.geometry, BooleanIR)
-                or self.geometry.operation != "cut"
+                or (
+                    self.geometry.operation != "cut"
+                    and not self.geometry.is_native_revolve_join()
+                )
             ):
                 raise ForgeError(
-                    "INVALID_FEATURE", "Expected one cut.", "model_definition"
+                    "INVALID_FEATURE",
+                    "Expected one cut or native revolve join.",
+                    "model_definition",
                 )
             body_label(self.feature_name)
         if self.operation_name is not None:
@@ -168,6 +176,7 @@ class ShapeIR:
                     AttachmentIR,
                     AlignmentIR,
                     ExtrudeIR,
+                    RevolveIR,
                 ),
             )
             and anchor is not Anchor.CENTER
@@ -228,6 +237,21 @@ class ShapeIR:
             else:
                 return tuple(cuts)
 
+    def pattern_history(self) -> tuple[ShapeIR, ...]:
+        """Retain existing cut indices; append direct native revolve joins."""
+        cuts = self.cut_history()
+        joins: list[ShapeIR] = []
+        current = self
+        while isinstance(current.geometry, (BooleanIR, HoleIR)):
+            geometry = current.geometry
+            if isinstance(geometry, BooleanIR):
+                if geometry.is_native_revolve_join():
+                    joins.append(current)
+                current = geometry.left
+            else:
+                current = geometry.source
+        return (*cuts, *joins)
+
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
         offset = scalar_coordinates(x, y, z)
@@ -247,6 +271,7 @@ class ShapeIR:
                 HoleIR,
                 BodyRotateIR,
                 ExtrudeIR,
+                RevolveIR,
             ),
         ):
             if offset == (0, 0, 0):
@@ -356,6 +381,7 @@ class ShapeIR:
                     HoleIR,
                     BodyRotateIR,
                     ExtrudeIR,
+                    RevolveIR,
                 ),
             )
             or self.anchor is Anchor.CENTER
@@ -404,6 +430,7 @@ class ShapeIR:
                 HoleIR,
                 BodyRotateIR,
                 ExtrudeIR,
+                RevolveIR,
             ),
         ):
             raise ForgeError(
@@ -484,6 +511,15 @@ class BooleanIR(AuthoredOriginIR):
                 "model_definition",
             )
 
+    def is_native_revolve_join(self) -> bool:
+        """Identify only the qualified direct native join form."""
+        return (
+            self.operation == "join"
+            and isinstance(self.right.geometry, RevolveIR)
+            and self.right.position == (0, 0, 0)
+            and self.right.name is None
+        )
+
     def origin_coordinates(self) -> ScalarXYZ:
         """Keep the authored origin of the Boolean's left operand."""
         return self.left.origin_coordinates()
@@ -527,6 +563,7 @@ class BodyMoveIR(SourceOperationIR):
                     HoleIR,
                     BodyRotateIR,
                     ExtrudeIR,
+                    RevolveIR,
                 ),
             )
         ):
@@ -750,7 +787,7 @@ class BodyPatternIR(SourceOperationIR):
 
     def feature_source(self) -> ShapeIR:
         """Resolve the exact cut using a neutral history index or legacy label."""
-        cuts = self.source.cut_history()
+        cuts = self.source.pattern_history()
         if self.source_step is not None:
             if (
                 self.feature is None
@@ -764,7 +801,7 @@ class BodyPatternIR(SourceOperationIR):
                 return matches[0]
         raise ForgeError(
             "INVALID_FEATURE",
-            "Expected one applied cut in the source history.",
+            "Expected one applied cut or native revolve join.",
             "model_definition",
         )
 

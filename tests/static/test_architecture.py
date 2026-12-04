@@ -6,6 +6,36 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/axis_line.py": {
+            "dataclasses",
+            "forge.frontend.parameters",
+            "forge.ir.coordinates",
+            "forge.ir.revolve",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+        },
+        "ir/revolve.py": {
+            "dataclasses",
+            "forge.ir.coordinates",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.frame",
+            "forge.shared.geometry.plane",
+            "forge.shared.geometry.vector",
+        },
+        "backend/solidcraft/commands/revolve.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/translators/revolve.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.revolve",
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.revolve",
+            "forge.ir.sketch",
+        },
         "backend/transport.py": {
             "__future__",
             "abc",
@@ -163,6 +193,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "ir/parameter_units.py": {
+            "forge.ir.revolve",
             "forge.ir.primitives2d.slot",
             "forge.ir.primitives3d.hole",
             "forge.ir.sketch",
@@ -290,6 +321,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
+            "forge.frontend.axis_line",
             "forge.frontend.primitives3d",
             "forge.frontend.features.feature",
             "forge",
@@ -450,6 +482,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "forge.frontend.axis_line",
+            "forge.ir.revolve",
             "forge.shared.geometry.vector",
             "forge.ir.profile_selection",
             "typing",
@@ -735,6 +769,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/__init__.py": {
+            "forge.ir.revolve",
             "forge.ir.component",
             "forge.ir.extrude",
             "forge.ir.model",
@@ -891,6 +926,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/sketch.py": {
+            "forge.ir.coordinates",
+            "forge.ir.dimensions",
             "forge.ir.primitives2d.text",
             "__future__",
             "dataclasses",
@@ -941,6 +978,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/shape.py": {
+            "forge.ir.revolve",
             "forge.ir.presentation",
             "forge.ir.coordinates",
             "forge.ir.primitives3d.hole",
@@ -1021,6 +1059,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.revolve",
             "forge.backend.solidcraft.translators.datum",
             "forge.backend.solidcraft.commands.shell",
             "forge.backend.solidcraft.text",
@@ -1121,6 +1160,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.translators.revolve",
+            "forge.ir.revolve",
             "forge.backend.solidcraft.commands.shell",
             "forge.ir.presentation",
             "forge.backend.solidcraft.presentation",
@@ -1159,6 +1200,8 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.scalar",
             "forge.backend.solidcraft.translators.datum",
             "forge.backend.solidcraft.translators.primitives2d.text",
             "forge.shared.geometry.plane",

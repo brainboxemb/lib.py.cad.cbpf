@@ -4,6 +4,7 @@ from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
+from forge.ir.revolve import AxisLineIR, RevolveIR
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -31,6 +32,7 @@ from forge.ir.sketch import (
 
 __all__ = [
     "AlignmentIR",
+    "AxisLineIR",
     "ArcThroughSegmentIR",
     "AttachmentIR",
     "BodyCopyIR",
@@ -55,6 +57,7 @@ __all__ = [
     "OccurrenceIR",
     "PlacementIR",
     "Rectangle2DIR",
+    "RevolveIR",
     "ShapeIR",
     "ShellIR",
     "SketchIR",
