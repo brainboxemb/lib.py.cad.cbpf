@@ -95,7 +95,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Sphere\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sphere\"\n  ],\n  \"feature\": 1,\n  \"ms\": 16.631126,\n  \"name\": \"Sphere1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Sphere\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sphere\"\n  ],\n  \"feature\": 1,\n  \"ms\": 20.554425000000002,\n  \"name\": \"Sphere1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -171,7 +171,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bytes\": 97966,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0080/native-workers/worker-3/examples/absolute_sphere/model.sc\"\n}",
+        "text": "{\n  \"bytes\": 97970,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0080/native-workers/worker-3/examples/absolute_sphere/model.sc\"\n}",
         "type": "text"
       }
     ]
