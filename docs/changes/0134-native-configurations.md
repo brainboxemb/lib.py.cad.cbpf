@@ -36,9 +36,9 @@ Proposed parity example (document-level final root):
 ~~~python
 size_mm = Parameter("size_mm", 80)
 installed = Parameter("installed", 0, unit="")
-body = Box(size_mm, 40, 4)
+body = Box(size_mm, 40, 4 + installed * 2)
 with feature("panel_pin") as pin:
-    body = body - Hole(d=5).on(body.top)
+    body = body + Hole(d=5).on(body.top)
 body.configure(
     active="Medium",
     columns=(size_mm, installed, pin),
@@ -109,3 +109,11 @@ Reuse known production behavior rather than redesigning. Document any
 unresolved API deviations before implementing them. No production Forge
 or catalog edits. Parallel #374 track remains independent; Change 0134
 reserved after staged Change 0133.
+
+Native combined probe 47380002845 passed (76 selected native, 1105 unit,
+59 integration). Reuse its native table and rule sequence. First implementation
+slice: one final Shape, exact existing Feature handles and editable parameters,
+row numbers in declared display units or nonempty expression text (production
+parity, native validation). Correct the draft Hole example: DEV applies native
+Hole with +, not -. Component configuration and standalone suppression remain
+next work packages; do not claim those from this slice.

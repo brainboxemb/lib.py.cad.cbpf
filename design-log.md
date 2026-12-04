@@ -197,3 +197,9 @@ implicit feature suppression of multiple commands. Other backend parity,
 raw expression string unit normalization and independent linked-instance
 suppression need explicit evidence; see change plan. No production code
 changed in design preparation.
+
+Native combined table/drive/suppression probe 47380002845 passed. First public
+slice preserves exact Parameter and completed Feature identities on a final
+Shape. Production expression strings are retained for native validation;
+finite numeric cells use declared parameter units. Component references and
+standalone suppression follow independently; no new naming scheme.

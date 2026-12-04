@@ -714,6 +714,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.configuration",
+            "forge.ir.configuration",
             "forge.frontend.primitives3d.plastic",
             "forge.ir.presentation",
             "forge.frontend.primitives3d.hole",
@@ -910,7 +912,21 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
             "forge.ir.primitives3d.primitive",
         },
+        "ir/configuration.py": {
+            "math", "dataclasses", "forge.ir.parameter", "forge.ir.scalar",
+            "forge.ir.shape", "forge.shared.diagnostics",
+        },
+        "frontend/configuration.py": {
+            "forge.frontend.features.feature", "forge.frontend.parameters",
+            "forge.ir.configuration", "forge.ir.parameter",
+        },
+        "backend/solidcraft/configuration.py": {
+            "collections.abc", "dataclasses", "typing",
+            "forge.backend.solidcraft.commands.command", "forge.ir.configuration",
+            "forge.ir.parameter", "forge.shared.diagnostics",
+        },
         "ir/model.py": {
+            "forge.ir.configuration",
             "forge.ir.parameter_units",
             "dataclasses",
             "forge.ir.parameter",
@@ -1144,6 +1160,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.configuration",
             "forge.backend.solidcraft.commands.plastic",
             "forge.shared.geometry.faces",
             "forge.backend.solidcraft.shell_faces",

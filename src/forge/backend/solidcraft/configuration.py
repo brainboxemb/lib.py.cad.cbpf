@@ -1,0 +1,112 @@
+"""Apply a final configuration using observed native history bindings."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from forge.backend.solidcraft.commands.command import Command
+from forge.ir.configuration import Cell, ConfigurationIR
+from forge.ir.parameter import ParameterIR
+from forge.shared.diagnostics import ForgeError
+
+
+@dataclass(frozen=True)
+class ConfigurationCommand(Command):
+    """One native configuration request, retained in execution evidence."""
+
+    name: str
+    params: dict[str, object]
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the native request."""
+        return {"command": self.name, "params": self.params}
+
+
+def apply_configuration(
+    config: ConfigurationIR,
+    parameters: tuple[ParameterIR, ...],
+    names: dict[str, str],
+    send: Callable[[ConfigurationCommand], dict[str, Any]],
+) -> None:
+    """Create one table, apply rules and activate the requested native row."""
+    units = {parameter.name: parameter.unit or "" for parameter in parameters}
+    params = []
+    features = []
+    keys = []
+    for column in config.columns:
+        if isinstance(column, ParameterIR):
+            params.append(column.name)
+            keys.append(f"param:{column.name}")
+        else:
+            name = names.get(column.feature_name or "")
+            if name is None or name in features:
+                raise _invalid("Missing or repeated native feature binding.")
+            features.append(name)
+            keys.append(f"suppress:{name}")
+    options: dict[str, object] = {}
+    if params:
+        options["params"] = params
+    if features:
+        options["features"] = features
+    send(ConfigurationCommand("config.configure", options))
+    table = send(ConfigurationCommand("config.table", {}))
+    if set(table.get("columns", [])) != set(keys):
+        raise _invalid("Native table columns differ from the authored configuration.")
+    first = config.rows[0][0]
+    if first != "Default":
+        send(ConfigurationCommand("config.row", {"name": "Default", "rename": first}))
+    for row, cells in config.rows:
+        values = {
+            key: _expression(cell, units[column.name])
+            if isinstance(column, ParameterIR)
+            else ("true" if cell else "false")
+            for column, key, cell in zip(config.columns, keys, cells, strict=True)
+        }
+        send(ConfigurationCommand("config.row", {"name": row, "values": values}))
+    for index, drive in enumerate(config.drives):
+        send(
+            ConfigurationCommand(
+                "config.rule",
+                {
+                    "rule": {
+                        "id": f"drive_{index}",
+                        "name": drive.name,
+                        "enabled": False,
+                        "condition": {"type": "always"},
+                        "effect": {
+                            "type": "drive_parameter",
+                            "parameter": drive.parameter.name,
+                            "expression": _expression(drive.value, units[drive.parameter.name]),
+                        },
+                    }
+                },
+            )
+        )
+    active = send(ConfigurationCommand("config.activate", {"row": config.active}))
+    if (
+        active.get("errors") != []
+        or active.get("active") != config.active
+        or active.get("matches") is not True
+    ):
+        raise _invalid(f"Configuration activation failed: {active.get('errors')}.")
+    table = send(ConfigurationCommand("config.table", {}))
+    if (
+        table.get("active") != config.active
+        or table.get("matches") is not True
+        or [row["name"] for row in table.get("rows", [])] != [row for row, _ in config.rows]
+        or [rule["name"] for rule in table.get("rules", [])] != [
+            drive.name for drive in config.drives
+        ]
+        or any(rule["enabled"] for rule in table.get("rules", []))
+    ):
+        raise _invalid("Native configuration state differs from authored intent.")
+
+
+def _expression(value: Cell, unit: str) -> str:
+    if isinstance(value, str):
+        return value
+    return f"{value} {unit}".rstrip()
+
+
+def _invalid(message: str) -> ForgeError:
+    return ForgeError("BACKEND_CONFIGURATION_FAILED", message, "backend_execution")

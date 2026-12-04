@@ -99,6 +99,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "transformations.move2d",
         "transformations.on",
         "transformations.rotate",
+        "body.configure",
         "body.copy",
         "body.face",
         "body.name",

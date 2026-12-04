@@ -6,7 +6,13 @@ from dataclasses import replace
 from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING, Literal, overload
 
-from forge.frontend.authoring import register, require_body_copy_source, require_owned
+from forge.frontend.authoring import (
+    register,
+    require_body_copy_source,
+    require_final_configuration,
+    require_owned,
+)
+from forge.frontend.configuration import configuration
 from forge.frontend.features.feature import Feature, capture_feature
 from forge.frontend.named_references import (
     NamedReferences,
@@ -15,11 +21,12 @@ from forge.frontend.named_references import (
     segments,
     vertices,
 )
-from forge.frontend.parameters import Scalar, dimension_value
+from forge.frontend.parameters import Parameter, Scalar, dimension_value
 from forge.frontend.primitives3d.hole import Hole, PlacedHole
 from forge.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
 from forge.frontend.provenance import contours
 from forge.frontend.transformations.rotation import rotation_arguments
+from forge.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.shape import (
     AlignmentIR,
@@ -52,8 +59,34 @@ class Shape:
 
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
+        self._configuration: ConfigurationIR | None = None
         self._intent = capture_feature(intent)
         register(self, intent=self._intent)
+
+    def configure(
+        self,
+        *,
+        active: str,
+        columns: tuple[Parameter | Feature, ...],
+        rows: dict[str, tuple[Cell, ...]],
+        drives: dict[str, tuple[Parameter, Cell]] | None = None,
+    ) -> Shape:
+        """Attach one native-editable configuration to the final body.
+
+        Args:
+            active: Default named row.
+            columns: Editable parameters or completed named history features.
+            rows: Ordered row values; True means a suppressed feature.
+            drives: Independent checkbox overrides of configured parameters.
+
+        Returns:
+            The same final shape, with document configuration metadata.
+        """
+        require_final_configuration(self)
+        if self._configuration is not None:
+            raise invalid_configuration("Final model already has a configuration.")
+        self._configuration = configuration(active, columns, rows, drives)
+        return self
 
     @property
     def vertices(self) -> NamedReferences[VertexReference]:

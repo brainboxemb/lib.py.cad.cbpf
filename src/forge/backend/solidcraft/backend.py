@@ -49,6 +49,7 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
     SketchConstructionCommand,
     SketchPatternCommand,
 )
+from forge.backend.solidcraft.configuration import ConfigurationCommand, apply_configuration
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import (
     generated_faces,
@@ -213,7 +214,12 @@ class SolidCraftBackend(Backend):
                 for obj in model.objects
             ):
                 return self._execute_components(model, execution_id)
-            bodies, sketches, features = self._execute_solids(model)
+            names: dict[str, str] = {}
+            bodies, sketches, features = self._execute_solids(model, configuration_names=names)
+            if model.configuration is not None:
+                apply_configuration(
+                    model.configuration, model.parameters, names, self._configuration_call
+                )
             return ExecutionResult(
                 execution_id,
                 "solidcraft",
@@ -562,8 +568,12 @@ class SolidCraftBackend(Backend):
             ):
                 raise self._invalid("Native parameter differs from authored intent.")
 
+    def _configuration_call(self, command: ConfigurationCommand) -> dict[str, Any]:
+        self._last_commands += (command,)
+        return self._payload(self._require_session().call("execute", command.to_dict()))
+
     def _execute_solids(
-        self, model: ModelIR
+        self, model: ModelIR, *, configuration_names: dict[str, str] | None = None
     ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
@@ -858,6 +868,8 @@ class SolidCraftBackend(Backend):
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
                 execution.record_feature(index, name)
+                if configuration_names is not None and step.named_feature is not None:
+                    configuration_names[step.named_feature] = name
                 if (
                     step.extrusion is None
                     and step.revolution is None

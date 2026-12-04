@@ -13,7 +13,9 @@ from forge.ir.sketch_pattern import CircularPatternIR, RectangularPatternIR
 from forge.shared.diagnostics import ForgeError
 
 
-def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
+def resolve_parameters(
+    objects: object, *, sources: dict[str, ParameterIR] | None = None
+) -> tuple[ParameterIR, ...]:
     """Return geometry-reachable declarations, dependencies before consumers.
 
     Primitive, planar dimension and extrusion extent fields are lengths.
@@ -67,6 +69,8 @@ def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
 
     for scalar, unit in _geometry_scalars(objects, set()):
         visit(scalar, unit)
+    if sources is not None:
+        sources.update(definitions)
     return tuple(resolved.values())
 
 
