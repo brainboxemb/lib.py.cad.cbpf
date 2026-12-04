@@ -572,6 +572,27 @@ class SiteGenerator:
             if specs.get("schema") != 1 or specs.get("step") != step:
                 raise ValueError("Invalid specification evidence metadata")
             data["specifications"] = specs
+            verification_path = f"{step}/tests/verification.json"
+            if verification_path in evidence:
+                observed = json.loads(self._source.read(build, verification_path))
+                if (
+                    observed.get("schema") != 1
+                    or observed.get("step") != step
+                    or observed.get("source_sha") != revision
+                ):
+                    data["verification_warning"] = "Stale or incompatible test evidence."
+                else:
+                    for test in observed["tests"]:
+                        if revision:
+                            test["source_link"] = (
+                                self._link(revision, test["source"])
+                                + f"#L{int(test['line'])}"
+                            )
+                        for case in test["cases"]:
+                            report = f"{step}/{case.get('report', '')}"
+                            if report in evidence:
+                                case["report_link"] = self._link(build, report)
+                    data["verification"] = observed
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
@@ -824,11 +845,19 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
             [
                 "## Verification specification",
                 "",
-                "Semantic test and result links are not yet mapped in this pilot. "
-                "API example evidence above is separate from semantic verification.",
+                "Test markers declare intent; observed outcomes do not by themselves "
+                "prove assertion adequacy. API example evidence is separate.",
                 "",
             ]
         )
+        observed = data.get("verification")
+        if data.get("verification_warning"):
+            lines.extend([_cell(data["verification_warning"]), ""])
+        if observed is not None:
+            if observed["exploratory"] or not observed["source_clean"]:
+                lines.extend(["**Diagnostic evidence only** (focused or dirty source).", ""])
+            if runtime := observed.get("runtime"):
+                lines.extend([f"Native runtime: {_cell(runtime['cli_version'])}.", ""])
         for item in verifications:
             lines.extend(
                 [
@@ -844,10 +873,9 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
                     "",
                     *[f"- {_cell(criterion)}" for criterion in item["criteria"]],
                     "",
-                    "Evidence: **Unmapped**.",
-                    "",
                 ]
             )
+            lines.extend(_verification_cases(item["id"], observed))
         if not verifications:
             lines.append("No verification specification available.")
         _page(root / key / "index.md", family["title"], "\n".join(lines))
@@ -863,6 +891,36 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
             *[f"- [{_cell(name)}]({slug}/)" for slug, name in children.items()],
         ]
         _page(root / key / "_index.md", title, "\n".join(lines))
+
+
+def _verification_cases(
+    identifier: str, observed: dict[str, Any] | None
+) -> list[str]:
+    """Describe only declared test links and the outcomes actually observed."""
+    tests = [
+        test
+        for test in (observed or {}).get("tests", [])
+        if identifier in test["verifies"]
+    ]
+    if not tests:
+        return ["Evidence: **Unmapped**.", ""]
+    lines = []
+    for test in tests:
+        name = _cell(test["id"])
+        if test.get("source_link"):
+            name = f"[{name}]({test['source_link']})"
+        lines.extend([f"Test: **{name}**", ""])
+        if not test["cases"]:
+            lines.extend(["Declared; no collected cases in this run.", ""])
+            continue
+        lines.extend(["| Exact pytest case | Outcome |", "| --- | --- |"])
+        for case in test["cases"]:
+            status = _cell(case["status"])
+            if case.get("report_link"):
+                status = f"[{status}]({case['report_link']})"
+            lines.append(f"| {_cell(case['nodeid'])} | {status} |")
+        lines.append("")
+    return lines
 
 
 def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
