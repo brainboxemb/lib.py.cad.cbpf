@@ -1,5 +1,7 @@
 schema: 1
 collections:
+  composed-cut-pattern:
+    - test_composed_cut_pattern_probe.py
   loft:
     - test_loft_native.py
     - test_hub75_seam_loft_native.py
@@ -135,6 +137,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/backend/solidcraft/test_composed_cut_pattern_probe.py: [composed-cut-pattern]
   tests/integration/forge/test_historical_cap_native.py: [datum-through-all, sketch]
   tests/integration/retired/test_ellipse_shell_performance_hold.py: [shell, tube-family]
   tests/native_legacy/test_component_enum_native.py: [parameters, edges]
