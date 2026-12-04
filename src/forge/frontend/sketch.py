@@ -11,7 +11,6 @@ from forge.frontend.authoring import register, require_owned
 from forge.frontend.axis_line import AxisLine
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
-from forge.ir.coordinates import ScalarXYZ
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.profile_selection import (
     PatternProfileSelectionIR,
@@ -32,7 +31,6 @@ from forge.ir.sketch_pattern import (
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.axis import Axis
 from forge.shared.geometry.direction import Direction
-from forge.shared.geometry.frame import XYZ
 from forge.shared.geometry.plane import Plane
 from forge.shared.geometry.vector import Vector
 
@@ -65,7 +63,9 @@ class Sketch:
             rotation: Fixed owner-axis XYZ rotation in degrees, applied X, Y, Z.
         """
         self._offset = dimension_value(offset)
-        self._origin: ScalarXYZ | None = None
+        self._origin: (
+            tuple[float | ScalarIR, float | ScalarIR, float | ScalarIR] | None
+        ) = None
         if origin is not None:
             if not isinstance(origin, tuple) or len(origin) != 3:
                 raise ForgeError(
@@ -73,7 +73,7 @@ class Sketch:
                 )
             x, y, z = origin
             self._origin = (dimension_value(x), dimension_value(y), dimension_value(z))
-        self._rotation: XYZ | None = rotation
+        self._rotation = rotation
         SketchIR(
             name, plane, (), offset=self._offset, origin=self._origin, rotation=rotation
         )
