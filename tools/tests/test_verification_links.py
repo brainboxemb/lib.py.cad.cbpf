@@ -182,7 +182,9 @@ def test_collected_without_junit_is_not_a_pass(tmp_path: Path) -> None:
     output = tmp_path / "out"
     assert _report(tmp_path, output, tests)["tests"][0]["cases"] == []
     _sidecar(output, "unit", SHA, tests[0])
-    assert _report(tmp_path, output, tests)["tests"][0]["cases"][0]["status"] == "not_run"
+    assert (
+        _report(tmp_path, output, tests)["tests"][0]["cases"][0]["status"] == "not_run"
+    )
 
 
 def _source(root: Path, code: str) -> Path:
