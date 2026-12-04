@@ -33,7 +33,7 @@ jobs:
           FORGE_CONTRACT_SCOPE: all
         run: |
           git rev-parse HEAD
-          python -m pytest tools/tests/test_api_contracts.py --junitxml=historical-api.xml
+          python -m pytest tools/tests/test_api_contracts.py tools/tests/test_modeling_api.py --junitxml=historical-api.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -25,6 +25,11 @@ jobs:
           REQUEST: ${{ github.event.comment.body }}
         run: |
           set -euo pipefail
+          if [[ "$REQUEST" == "/maintenance contracts all" ]]; then
+            gh workflow run historical-api-maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main
+            echo "Explicit legacy API corpus validation requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [[ "$REQUEST" =~ ^/maintenance\ (verify|qualify|publish)\ (all|step[0-9]{4})$ ]]; then
             gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
               -f operation="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
@@ -39,7 +44,7 @@ jobs:
               ;;
             '/build main all-steps') ref=main ;;
             *)
-              echo "::error::Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX."
+              echo "::error::Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX or /maintenance contracts all."
               exit 2
               ;;
           esac
