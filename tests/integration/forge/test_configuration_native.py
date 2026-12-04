@@ -7,6 +7,10 @@ from dataclasses import asdict
 import pytest
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-PUBLIC-ROWS-DRIVE",
+    id="TEST-CONFIG-PUBLIC-ROWS-DRIVE",
+)
 def test_public_configuration_saved_rows_and_drive(
     native_case, forge_session, native_session, native_query
 ):
@@ -66,6 +70,10 @@ def _measure(backend, size, installed, suppressed):
     assert body.volume_mm3 == pytest.approx(area * height, abs=1e-5, rel=0)
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-PUBLIC-INITIAL-SUPPRESSION",
+    id="TEST-CONFIG-PUBLIC-INITIAL-SUPPRESSION",
+)
 def test_public_initial_suppression_of_native_hole(
     native_case, forge_session, native_session, native_query
 ):
@@ -103,6 +111,10 @@ with feature("panel_pin", suppressed=True):
         backend.save(output / "restored.sc")
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-PUBLIC-INDEPENDENT-CHILD",
+    id="TEST-CONFIG-PUBLIC-INDEPENDENT-CHILD",
+)
 def test_component_configuration_targets_independent_child_definition(
     native_case, forge_session, native_session, native_query
 ):
@@ -161,6 +173,10 @@ def _measure_children(backend, size, suppressed):
         assert body.volume_mm3 == pytest.approx((size * 20 - cut_area) * 4)
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-PUBLIC-BINARY-CLAMP",
+    id="TEST-CONFIG-PUBLIC-BINARY-CLAMP",
+)
 def test_public_free_installed_clamp_ring(
     native_case, forge_session, native_session, native_query
 ):
@@ -250,6 +266,10 @@ def _verify_ring(backend, query, sketch, installed):
     assert sorted(arcs) == pytest.approx([1, 1, inner, outer], abs=1e-5)
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-PUBLIC-LINKED-DEFINITION",
+    id="TEST-CONFIG-PUBLIC-LINKED-DEFINITION",
+)
 def test_linked_occurrence_configuration_uses_shared_definition(
     native_case, forge_session, native_session, native_query, snapshot_examples
 ):
@@ -324,6 +344,10 @@ def test_linked_occurrence_configuration_uses_shared_definition(
     )
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-PUBLIC-SIZE-EXAMPLE",
+    id="TEST-CONFIG-PUBLIC-SIZE-EXAMPLE",
+)
 def test_public_configured_body_example(
     native_case,
     forge_session,
