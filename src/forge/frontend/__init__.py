@@ -18,7 +18,7 @@ from forge.frontend.primitives2d import (
     Up,
 )
 from forge.frontend.primitives3d import Box, Cylinder, Sphere
-from forge.frontend.sketch import Sketch
+from forge.frontend.sketch import Sketch, SketchPattern
 
 __all__ = [
     "ArcBy",
@@ -39,5 +39,6 @@ __all__ = [
     "Polygon2D",
     "Rectangle2D",
     "Sketch",
+    "SketchPattern",
     "Sphere",
 ]

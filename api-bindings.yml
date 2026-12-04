@@ -1,7 +1,7 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
-method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face]
-result_types: [forge.Occurrence, forge.ChildReference, forge.Face]
+method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern]
+result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern]
 decorators: [forge.component]
 function_modules: [forge.cadmath]
 functions: [forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
@@ -363,3 +363,35 @@ operations:
     value_return: Scalar
     evidence: forge.cadmath.atan
     evidence_case: parameter_math
+
+  sketch.rectangular-pattern:
+    symbols: [forge.Sketch.rectangular_pattern]
+    owner: forge.Sketch
+    return_type: forge.SketchPattern
+    evidence: forge.Sketch
+    evidence_case: sketch_pattern_rectangular
+    stub: not verified
+
+  sketch.circular-pattern:
+    symbols: [forge.Sketch.circular_pattern]
+    owner: forge.Sketch
+    return_type: forge.SketchPattern
+    evidence: forge.Sketch
+    evidence_case: sketch_pattern_circular
+    stub: not verified
+
+  sketch.mirror:
+    symbols: [forge.Sketch.mirror]
+    owner: forge.Sketch
+    return_type: forge.SketchPattern
+    evidence: forge.Sketch
+    evidence_case: sketch_pattern_mirror
+    stub: not verified
+
+  sketch.linear-pattern:
+    symbols: [forge.Sketch.linear_pattern]
+    owner: forge.Sketch
+    return_type: forge.SketchPattern
+    evidence: forge.Sketch
+    evidence_case: sketch_pattern_linear
+    stub: not verified

@@ -32,6 +32,10 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchEntityCommand,
     SketchFixPointsCommand,
 )
+from forge.backend.solidcraft.commands.sketch_pattern import (
+    SketchConstructionCommand,
+    SketchPatternCommand,
+)
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -589,7 +593,16 @@ class SolidCraftBackend(Backend):
         boundaries: list[list[str]] = []
         bindings: dict[str, str] = {}
         verify_curves = False
+        patterns: list[tuple[str, ...]] = []
+        construction: set[str] = set()
         for command in commands[1:-1]:
+            if isinstance(command, SketchPatternCommand):
+                pattern_curves = self._execute_sketch_pattern(
+                    command, boundaries, patterns, curves, construction, identity
+                )
+                patterns.append(pattern_curves)
+                verify_curves = True
+                continue
             if not isinstance(command, SketchEntityCommand):
                 raise self._invalid("Expected a sketch entity command.")
             if not command.continues_boundary:
@@ -668,10 +681,20 @@ class SolidCraftBackend(Backend):
                     for curve in inspected["curves"]
                     if not curve.get("construction", False)
                 }
-                if observed != curves or not profiles:
+                if observed != curves - construction or not profiles:
                     raise self._invalid(
-                        "Connected contour did not preserve native curve identities."
+                        "Sketch did not preserve observed normal curve identities."
                     )
+                if sketch.patterns:
+                    actual_construction = {
+                        curve["id"]
+                        for curve in inspected["curves"]
+                        if curve.get("construction", False)
+                    }
+                    if actual_construction != construction:
+                        raise self._invalid(
+                            "Sketch pattern construction identities differ from intent."
+                        )
         if face is not None:
             try:
                 plane = inspected["plane"]
@@ -694,12 +717,76 @@ class SolidCraftBackend(Backend):
                     or not math.isclose(math.hypot(*y), 1, abs_tol=1e-7)
                     or abs(dot(sub((ox, oy, oz), face.point), face.normal)) > 1e-6
                     or inspected["id"] != identity
-                    or len(inspected["curves"]) != len(curves)
+                    or len(inspected["curves"]) != len(curves | construction)
                 ):
                     raise ValueError("Native sketch frame or authored curves differ.")
             except (KeyError, TypeError, ValueError) as error:
                 raise self._invalid(str(error)) from error
         return identity, tuple(tuple(boundary) for boundary in boundaries), normal_sign
+
+    def _execute_sketch_pattern(
+        self,
+        command: SketchPatternCommand,
+        boundaries: list[list[str]],
+        patterns: list[tuple[str, ...]],
+        curves: set[str],
+        construction: set[str],
+        sketch_id: int,
+    ) -> tuple[str, ...]:
+        """Bind actual sources and validate native copy identities."""
+        try:
+            bound = command.bind_source(boundaries, patterns)
+        except (IndexError, ValueError) as error:
+            raise self._invalid("Missing observed sketch pattern source.") from error
+        self._last_commands += (bound,)
+        result = self._payload(self._require_session().call("execute", bound.to_dict()))
+        ids = result.get("curves")
+        expected = len(bound.entities) * bound.copies
+        if (
+            not isinstance(ids, list)
+            or len(ids) != expected
+            or not all(isinstance(item, str) and item for item in ids)
+            or len(set(ids)) != expected
+            or curves.intersection(ids)
+            or result.get("sketch", {}).get("solved") is not True
+        ):
+            raise self._invalid("Invalid native sketch pattern copies or solve.")
+        created = result.get("created")
+        if isinstance(created, dict):
+            created_ids = created.get("curves")
+            if (
+                not isinstance(created_ids, list)
+                or not all(isinstance(item, str) and item for item in created_ids)
+                or len(set(created_ids)) != len(created_ids)
+                or not set(ids).issubset(created_ids)
+                or (curves | construction).intersection(created_ids)
+            ):
+                raise self._invalid("Invalid native pattern creation evidence.")
+            construction.update(set(created_ids) - set(ids))
+        curves.update(ids)
+        instances = (*bound.entities, *ids)
+        if bound.grid is not None and bound.grid.suppress:
+            if len(bound.entities) != 1:
+                raise self._invalid("Suppression requires one circle seed.")
+            inspected = self._payload(
+                self._require_session().call(
+                    "execute",
+                    {"command": "sketch.inspect", "params": {"sketch": sketch_id}},
+                )
+            )
+            indexed = bound.grid.resolve(bound.entities[0], instances, inspected)
+            selected = tuple(indexed[index] for index in bound.grid.suppress)
+            if bound.entities[0] in selected:
+                raise ForgeError(
+                    "PATTERN_SEED_SUPPRESSION_UNSUPPORTED",
+                    "Suppressing the original seed affects newly created instances.",
+                    "backend_execution",
+                )
+            toggle = SketchConstructionCommand(selected)
+            self._last_commands += (toggle,)
+            self._payload(self._require_session().call("execute", toggle.to_dict()))
+            construction.update(selected)
+        return instances
 
     @staticmethod
     def _single_result(

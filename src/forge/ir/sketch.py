@@ -8,6 +8,12 @@ from typing import TYPE_CHECKING
 
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
 from forge.ir.scalar import ScalarIR, scalar_value
+from forge.ir.sketch_pattern import (
+    CircularPatternIR,
+    RectangularPatternIR,
+    SketchMirrorIR,
+    SketchOperationIR,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.plane import Plane
 
@@ -280,6 +286,7 @@ class SketchIR:
     name: str
     plane: Plane | Reference | Face
     entities: tuple[Rectangle2DIR | Circle2DIR | ContourIR, ...]
+    patterns: tuple[SketchOperationIR, ...] = ()
 
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
@@ -303,6 +310,46 @@ class SketchIR:
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
             )
 
+        if not isinstance(self.patterns, tuple):
+            raise ForgeError(
+                "INVALID_SKETCH_PATTERN",
+                "Expected immutable operations.",
+                "model_definition",
+            )
+        for index, pattern in enumerate(self.patterns):
+            if not isinstance(
+                pattern, (RectangularPatternIR, CircularPatternIR, SketchMirrorIR)
+            ):
+                raise ForgeError(
+                    "INVALID_SKETCH_PATTERN",
+                    "Expected typed pattern.",
+                    "model_definition",
+                )
+            limit = index if pattern.source.pattern else len(self.entities)
+            if pattern.source.index >= limit:
+                raise ForgeError(
+                    "INVALID_SKETCH_PATTERN",
+                    "Pattern source must precede operation.",
+                    "model_definition",
+                )
+            if isinstance(pattern, RectangularPatternIR) and pattern.suppress:
+                if pattern.source.pattern or not isinstance(
+                    self.entities[pattern.source.index], Circle2DIR
+                ):
+                    raise ForgeError(
+                        "INVALID_SKETCH_PATTERN",
+                        "Suppression currently requires one circle seed.",
+                        "model_definition",
+                    )
+            if pattern.source.pattern:
+                source = self.patterns[pattern.source.index]
+                if isinstance(source, RectangularPatternIR) and source.suppress:
+                    raise ForgeError(
+                        "INVALID_SKETCH_PATTERN",
+                        "Copying a suppressed grid is not yet supported.",
+                        "model_definition",
+                    )
+
     def to_dict(self) -> dict[str, object]:
         """Serialize independently of any solid or extrusion."""
         from forge.ir.shape import Face
@@ -318,12 +365,15 @@ class SketchIR:
             }
         else:
             plane = {"type": "datum", **self.plane.to_dict()}
-        return {
+        result: dict[str, object] = {
             "type": "sketch",
             "name": self.name,
             "plane": plane,
             "entities": [entity.to_dict() for entity in self.entities],
         }
+        if self.patterns:
+            result["patterns"] = [pattern.to_dict() for pattern in self.patterns]
+        return result
 
 
 def _numeric_point(

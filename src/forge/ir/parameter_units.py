@@ -6,6 +6,7 @@ from dataclasses import fields, is_dataclass
 from forge.ir.parameter import ParameterIR, unit_role
 from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
 from forge.ir.shape import BodyRotateIR
+from forge.ir.sketch_pattern import CircularPatternIR, RectangularPatternIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -68,6 +69,9 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
     if value.operator in ("+", "-"):
         return unit, unit
     if value.operator == "/":
+        left, right = _unit_hint(value.left), _unit_hint(value.right)
+        if unit == "" and left is not None and left == right and left in ("mm", "deg"):
+            return left, left
         return unit, ""
     if unit == "":
         return "", ""
@@ -124,6 +128,11 @@ def _geometry_scalars(
                     if isinstance(value, BodyRotateIR) and field.name == "angles"
                     else unit
                 )
+                if isinstance(value, (RectangularPatternIR, CircularPatternIR)):
+                    if field.name in ("count", "count2"):
+                        role = ""
+                    elif field.name == "angle":
+                        role = "deg"
                 yield from _geometry_scalars(getattr(value, field.name), seen, role)
 
 
@@ -150,6 +159,8 @@ def _unit_hint(value: ScalarIR) -> str | None:
         if value.operator in ("+", "-"):
             return left if left is not None else right
         if value.operator == "/":
+            if left == right and left in ("mm", "deg"):
+                return ""
             return left
         if left == "" or isinstance(value.left, LiteralIR):
             return right

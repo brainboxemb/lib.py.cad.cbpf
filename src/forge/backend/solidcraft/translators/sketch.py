@@ -16,6 +16,7 @@ from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTr
 from forge.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
 )
+from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -87,5 +88,6 @@ class SketchTranslator:
                 commands.extend(entity_commands)
             else:
                 commands.append(entity_commands)
+        commands.extend(translate_pattern(pattern) for pattern in sketch.patterns)
         commands.append(SketchFinishCommand())
         return commands

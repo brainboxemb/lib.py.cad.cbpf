@@ -18,6 +18,7 @@ class ExtrudeCommand(Command):
     operation: str = "new"
     target: str | None = None
     through_all: bool = False
+    all_profiles: bool = False
 
     def bind(self, target: str | None, tool: str | None) -> "ExtrudeCommand":
         """Bind an explicit observed target for an attached Boolean."""
@@ -50,7 +51,11 @@ class ExtrudeCommand(Command):
             params["body_name"] = self.body_name
         if self.distance2 is not None:
             params["distance2"] = self.distance2
-        if self.profiles:
+        if self.all_profiles:
+            if self.profiles:
+                raise ValueError("All and explicit profiles are mutually exclusive.")
+            params["profiles"] = "all"
+        elif self.profiles:
             params["profiles"] = [
                 {"curves": list(boundary)} for boundary in self.profiles
             ]

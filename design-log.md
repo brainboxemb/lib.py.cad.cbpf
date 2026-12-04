@@ -319,3 +319,51 @@ class __init__ inspection. Use inspect.getattr_static for constructor
 identity (no descriptor execution) and exact Ruff format; add independent
 name-conflict and explicit parent identity regressions. Rebase onto accepted
 S31 dev 50aa516f before final qualification.
+
+## S33 — Native sketch copy operations (candidate)
+
+Maintainer authorized S33–S37 roadmap on 2026-12-01, change 0056. Preserve
+production Forge 538faa7e rectangular_pattern/circular_pattern/mirror
+semantics where proven. Typed owner-local source references, original-
+inclusive counts, native command binding from actual curves, no copied
+circle expansion. Sketch patterns are lowered after seed entities, in
+operation order; source chains bind the initial observed curves (not a
+promise of dynamic chain growth). Mixed cm/mm cancellation proof run
+46738946687 passed native. Added typed same-dimension division in neutral
+IR. Native all profiles is explicit for patterned sketches. Initial mirror
+supports local X/Y only; circle center is a fixed XY pair. Suppression
+probe separate; S34 owns explicit profile selection. No production or
+historical source changes. Native qualification pending.
+
+First S33 qualification 46742435318: 418 unit, 51 integration, 131 native
+passed; mirror failed the old frame curve-count assertion (native mirror
+adds construction geometry), static docs export registration and five
+Ruff formatting diffs failed. Rectangular model actually grew from width
+700 to 850 mm and 63 to 77 holes; circular count edit also passed.
+Suppression probes 46740999139 and 46742522934, artifacts 15539050756 and
+15537164110: generated circle construction flags survive pitch, count
+expansion/reduction while IDs survive, save/reopen, and native re-enable.
+Removed/recreated IDs lose flags. Suppressing seed makes newly generated
+copies construction too, so reject it. Add bounded single-circle grid
+suppression via observed grid mapping; no hidden repair or static lists.
+
+Run 46743618807 passed 423 unit, 51 integration and all 133 native tests,
+including mirror construction identity verification and rectangular circle
+suppression edit/reopen/re-enable. Type checks and lint passed. Overall
+qualification failed three formatting diffs and a tuple default YAML/source
+contract mismatch. Circular center=None now explicitly means local origin;
+this avoids a tuple/list metadata mismatch without changing geometry.
+
+## 2026-12-02 — approved retrospective pattern API correction (0059)
+
+Maintainer explicitly authorized correction of S33/S34. Linear exposes
+count, spacing, direction (Axis or planar Vector); rectangular exposes
+count=(nx,ny), spacing=pitch or (dx,dy), using sketch-local X/Y. Shared
+or paired alignment/reversal replaces second-axis keywords. Both use the
+existing RectangularPatternIR and native operation. Prior qualified Git
+commits and production Forge remain unchanged. Examples, public metadata,
+unit and native tests migrated. Requalification of both snapshots required.
+
+Combined run 46830503979: all functional gates passed (48 static/tool, 429 unit, 51 integration, 135 native, 1 docs; 664 total).
+Only two Ruff formatting lines in sketch.py failed; applied exact formatter
+output without semantic changes. Final requalification required.

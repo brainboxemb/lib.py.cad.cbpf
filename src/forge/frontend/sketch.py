@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from contextvars import ContextVar, Token
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from types import TracebackType
+from typing import TYPE_CHECKING
 
 from forge.frontend.authoring import register, require_owned
 from forge.frontend.parameters import Scalar, dimension_value
@@ -13,9 +14,22 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
 from forge.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
+from forge.ir.sketch_pattern import (
+    CircularPatternIR,
+    PatternSourceIR,
+    RectangularPatternIR,
+    SketchMirrorIR,
+    SketchOperationIR,
+)
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.axis import Axis
 from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.plane import Plane
+from forge.shared.geometry.vector import Vector
+
+if TYPE_CHECKING:
+    from forge.frontend.primitives2d.shape import Shape2D
+
 
 _ACTIVE: ContextVar[Sketch | None] = ContextVar("active_sketch", default=None)
 
@@ -38,6 +52,7 @@ class Sketch:
         self._name = name
         self._plane = plane
         self._entities: list[Rectangle2DIR | Circle2DIR | ContourIR] = []
+        self._patterns: list[SketchOperationIR] = []
         self._intent: SketchIR | None = None
         self._token: Token[Sketch | None] | None = None
         self._used = False
@@ -62,7 +77,12 @@ class Sketch:
         assert self._token is not None
         try:
             if exc_type is None:
-                self._intent = SketchIR(self._name, self._plane, tuple(self._entities))
+                self._intent = SketchIR(
+                    self._name,
+                    self._plane,
+                    tuple(self._entities),
+                    tuple(self._patterns),
+                )
                 register(self)
         finally:
             _ACTIVE.reset(self._token)
@@ -115,6 +135,141 @@ class Sketch:
         register(result, self)
         return result
 
+    def linear_pattern(
+        self,
+        source: Shape2D | SketchPattern,
+        *,
+        count: Scalar,
+        spacing: Scalar,
+        direction: Axis | Vector = Axis.X,
+        alignment: str = "right",
+        reversed: bool = False,
+    ) -> SketchPattern:
+        """Repeat sketch geometry along one local in-plane direction.
+
+        Args:
+            source: Earlier geometry in this Sketch.
+            count: Original-inclusive number of instances.
+            spacing: Distance between adjacent instances in mm.
+            direction: Local Axis.X, Axis.Y or nonzero planar Vector.
+            alignment: Left, center or right position of the original.
+            reversed: Reverse the direction.
+
+        Returns:
+            Handle to the associative row and its original source.
+        """
+        operation = RectangularPatternIR(
+            self._pattern_source(source),
+            dimension_value(count),
+            dimension_value(spacing),
+            1,
+            None,
+            _pattern_direction(direction),
+            None,
+            alignment,
+            "right",
+            reversed,
+            False,
+        )
+        return self._add_pattern(operation)
+
+    def rectangular_pattern(
+        self,
+        source: Shape2D | SketchPattern,
+        *,
+        count: tuple[Scalar, Scalar],
+        spacing: Scalar | tuple[Scalar, Scalar],
+        alignment: str | tuple[str, str] = "right",
+        reversed: bool | tuple[bool, bool] = False,
+        suppress: list[tuple[int, int]] | None = None,
+    ) -> SketchPattern:
+        """Repeat geometry along the two orthogonal local sketch axes.
+
+        Args:
+            source: Earlier geometry in this Sketch.
+            count: Original-inclusive counts along local X and Y.
+            spacing: Shared pitch or (X pitch, Y pitch) in mm.
+            alignment: Shared alignment or (X alignment, Y alignment).
+            reversed: Shared reversal or (X reversal, Y reversal).
+            suppress: Initial generated circle positions to omit, by (i, j).
+
+        Returns:
+            Handle to the associative grid and its original source.
+        """
+        if not isinstance(count, tuple) or len(count) != 2:
+            raise _scope_error("Expected count=(nx, ny); use linear_pattern for a row.")
+        pitch = spacing if isinstance(spacing, tuple) else (spacing, None)
+        align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
+        reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
+        if (
+            len(pitch) != 2
+            or len(align) != 2
+            or len(reverse) != 2
+            or (isinstance(spacing, tuple) and spacing[1] is None)
+        ):
+            raise _scope_error("Expected two values for each rectangular pattern pair.")
+        operation = RectangularPatternIR(
+            self._pattern_source(source),
+            dimension_value(count[0]),
+            dimension_value(pitch[0]),
+            dimension_value(count[1]),
+            None if pitch[1] is None else dimension_value(pitch[1]),
+            (1, 0),
+            None,
+            align[0],
+            align[1],
+            reverse[0],
+            reverse[1],
+            () if suppress is None else tuple(suppress),
+        )
+        return self._add_pattern(operation)
+
+    def circular_pattern(
+        self,
+        source: Shape2D | SketchPattern,
+        *,
+        count: Scalar,
+        center: tuple[float, float] | None = None,
+        angle: Scalar = 360,
+        alignment: str = "right",
+        reversed: bool = False,
+    ) -> SketchPattern:
+        """Repeat sketch geometry around a fixed local center."""
+        operation = CircularPatternIR(
+            self._pattern_source(source),
+            dimension_value(count),
+            (0, 0) if center is None else center,
+            dimension_value(angle),
+            alignment,
+            reversed,
+        )
+        return self._add_pattern(operation)
+
+    def mirror(self, source: Shape2D | SketchPattern, axis: Axis) -> SketchPattern:
+        """Create native symmetric copies across a sketch-local X or Y axis."""
+        if not isinstance(axis, Axis):
+            raise _scope_error("Sketch mirror requires Axis.X or Axis.Y.")
+        return self._add_pattern(
+            SketchMirrorIR(self._pattern_source(source), axis.value)
+        )
+
+    def _pattern_source(self, source: Shape2D | SketchPattern) -> PatternSourceIR:
+        from forge.frontend.primitives2d.shape import Shape2D
+
+        if _ACTIVE.get() is not self:
+            raise _scope_error("Patterns must be authored inside the owning Sketch.")
+        if isinstance(source, SketchPattern):
+            if source._owner is self and 0 <= source._index < len(self._patterns):
+                return PatternSourceIR(source._index, True)
+        elif isinstance(source, Shape2D) and source._owner is self:
+            assert source._index is not None
+            return PatternSourceIR(source._index)
+        raise _scope_error("Pattern source must belong to this Sketch.")
+
+    def _add_pattern(self, operation: SketchOperationIR) -> SketchPattern:
+        self._patterns.append(operation)
+        return SketchPattern(self, len(self._patterns) - 1)
+
     def _append(self, entity: Rectangle2DIR | Circle2DIR | ContourIR) -> int:
         self._entities.append(entity)
         return len(self._entities) - 1
@@ -140,9 +295,28 @@ class Sketch:
         )
 
 
+@dataclass(frozen=True, eq=False)
+class SketchPattern:
+    """Handle for a source and its generated sketch curves."""
+
+    _owner: Sketch
+    _index: int
+
+
 def active_sketch() -> Sketch | None:
     """Return the current sketch scope, if any."""
     return _ACTIVE.get()
+
+
+def _pattern_direction(direction: Axis | Vector) -> tuple[float, float]:
+    if direction is Axis.X:
+        return (1, 0)
+    if direction is Axis.Y:
+        return (0, 1)
+    if isinstance(direction, Vector) and direction.z == 0:
+        x, y, _ = direction.unit_vector()
+        return (x, y)
+    raise _scope_error("Pattern direction must lie in the sketch plane.")
 
 
 def _scope_error(message: str) -> ForgeError:

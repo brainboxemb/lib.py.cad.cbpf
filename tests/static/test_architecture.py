@@ -7,6 +7,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 def test_layer_dependencies() -> None:
     allowed = {
         "ir/parameter_units.py": {
+            "forge.ir.sketch_pattern",
             "forge.ir.shape",
             "collections.abc",
             "dataclasses",
@@ -57,6 +58,32 @@ def test_layer_dependencies() -> None:
             "forge.ir.parameter",
             "forge.ir.scalar",
             "forge.shared.diagnostics",
+        },
+        "ir/sketch_pattern.py": {
+            "math",
+            "dataclasses",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
+        },
+        "backend/solidcraft/sketch_grid.py": {
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.shared.diagnostics",
+        },
+        "backend/solidcraft/commands/sketch_pattern.py": {
+            "forge.backend.solidcraft.sketch_grid",
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+            "forge.ir.sketch_pattern",
+        },
+        "backend/solidcraft/translators/sketch_pattern.py": {
+            "forge.backend.solidcraft.sketch_grid",
+            "forge.backend.solidcraft.commands.sketch_pattern",
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.scalar",
+            "forge.ir.sketch_pattern",
         },
         "ir/scalar.py": {
             "builtins",
@@ -219,6 +246,11 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "forge.shared.geometry.vector",
+            "typing",
+            "forge.frontend.primitives2d.shape",
+            "forge.ir.sketch_pattern",
+            "forge.shared.geometry.axis",
             "forge.ir.scalar",
             "forge.frontend.parameters",
             "forge.frontend.authoring",
@@ -403,6 +435,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/sketch.py": {
+            "forge.ir.sketch_pattern",
             "forge.ir.scalar",
             "__future__",
             "math",
@@ -467,6 +500,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.sketch_pattern",
             "forge.backend.solidcraft.translators.parameters",
             "forge.backend.solidcraft.faces",
             "forge.backend.solidcraft.commands.mirror",
@@ -558,6 +592,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "forge.backend.solidcraft.translators.sketch_pattern",
             "typing",
             "forge.backend.solidcraft.commands",
             "forge.backend.solidcraft.commands.sketch",

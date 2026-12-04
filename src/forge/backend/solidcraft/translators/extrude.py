@@ -49,7 +49,13 @@ class ExtrudeTranslator:
             raise _unsupported()
         if intent.through_all:
             return ExtrudePlan(
-                sketch, ExtrudeCommand(None, "negative", through_all=True)
+                sketch,
+                ExtrudeCommand(
+                    None,
+                    "negative",
+                    through_all=True,
+                    all_profiles=bool(sketch.patterns),
+                ),
             )
         if isinstance(intent.distance, ScalarIR):
             direction = (
@@ -61,7 +67,11 @@ class ExtrudeTranslator:
             )
             return ExtrudePlan(
                 sketch,
-                ExtrudeCommand(native_scalar(intent.distance), direction),
+                ExtrudeCommand(
+                    native_scalar(intent.distance),
+                    direction,
+                    all_profiles=bool(sketch.patterns),
+                ),
                 selected,
             )
         lower, upper = intent.bounds()
@@ -73,7 +83,9 @@ class ExtrudeTranslator:
             command = ExtrudeCommand(-lower, "negative")
         else:
             command = ExtrudeCommand(upper, "positive", -lower)
-        return ExtrudePlan(sketch, command, selected)
+        return ExtrudePlan(
+            sketch, replace(command, all_profiles=bool(sketch.patterns)), selected
+        )
 
     def _material(
         self, source: ProfileIR
