@@ -59,6 +59,8 @@ def load_specifications(step: Path, api_ids: set[str]) -> dict[str, Any] | None:
     for path in functional:
         document = _document(path)
         key = path.relative_to(root).with_suffix("").as_posix()
+        if key.split("/", 1)[0] == "verification-matrix":
+            raise ValueError(f"Reserved specification family: {key}")
         if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", key):
             raise ValueError(f"Invalid specification family: {key}")
         if any(
