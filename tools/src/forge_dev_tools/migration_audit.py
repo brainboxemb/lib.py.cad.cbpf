@@ -46,7 +46,7 @@ def audit_migration(
     }
     old_suites = _suites(baseline, moves)
     new_suites = _suites(candidate, {})
-    suites = {}
+    suites: dict[str, dict[str, Any]] = {}
     for name in sorted(old_suites.keys() | new_suites.keys()):
         old, new = old_suites.get(name, {}), new_suites.get(name, {})
         suites[name] = {
