@@ -10,6 +10,12 @@ description: |
   remains unchanged. The bounded cardinal datum path preserves its authored
   frame, with native face history when equivalent or an associative explicit
   datum plane when qualified. See the Step0073 design log.
+  Finite joins and cuts on a supported extrusion's historical datum use
+  its original associative frame and the current exact material receiver.
+  Exact simple-profile side datums, literal rotation and bounded union
+  supports follow the Sketch contract. This is distinct from through-all.
+  General cut/intersection extrema and arbitrary contour-side support are
+  not inferred from initial native geometry.
   A scalar distance follows the sketch normal (negative reverses it).
   Direction.BOTH splits total thickness equally. A tuple defines independent
   signed extent bounds spanning zero.

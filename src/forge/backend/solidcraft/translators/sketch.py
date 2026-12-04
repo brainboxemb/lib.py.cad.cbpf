@@ -67,7 +67,7 @@ class SketchTranslator:
         Args:
             sketch: The immutable sketch owner and its local entities.
             face: Observed native support for an attached face sketch.
-            datum: Qualified through-cut datum frame, when present.
+            datum: Qualified associative datum frame, when present.
 
         Returns:
             Ordered native commands, with one create and one finish.
@@ -100,6 +100,12 @@ class SketchTranslator:
                 project_edges=False,
             )
         elif isinstance(sketch.plane, Reference):
+            if sketch.plane.is_extrusion_datum:
+                raise ForgeError(
+                    "UNBOUND_DATUM",
+                    "Plan the associative extrusion datum before sketch translation.",
+                    "backend_translation",
+                )
             frame = sketch.plane.frame()
             create = SketchCreateCommand(
                 sketch.name,

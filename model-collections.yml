@@ -7,6 +7,7 @@ collections:
     - test_revolve_native.py
     - test_hub75_revolve_native.py
   tube-family:
+    - test_ellipse_shell_performance_hold.py
     - test_tube_saved_edits.py
     - test_public_tube.py
     - test_adapter_shell.py
@@ -131,8 +132,11 @@ collections:
   text:
     - test_text2d_native.py
   datum-through-all:
+    - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_historical_cap_native.py: [datum-through-all, sketch]
+  tests/integration/retired/test_ellipse_shell_performance_hold.py: [shell, tube-family]
   tests/native_legacy/test_component_enum_native.py: [parameters, edges]
   tests/native_legacy/test_composite_reference_native.py: [composite-reference]
   tests/integration/backend/solidcraft/test_modeled_thread_migration_native.py: [runtime, threads-heavy]
@@ -195,8 +199,8 @@ dependencies:
 
   tests/native_legacy/test_contour_transformations_native.py: [sketch-transformations, sketch]
 
-  tests/integration/forge/test_public_tube.py: [tube-family, shell, primitives]
-  tests/integration/extended/test_tube_saved_edits.py: [tube-family, shell, primitives]
+  tests/integration/retired/test_public_tube.py: [tube-family, shell, primitives]
+  tests/integration/retired/test_tube_saved_edits.py: [tube-family, shell, primitives]
   src/forge/frontend/primitives3d/tube.py: [tube-family, shell, primitives]
 
   tests/native_legacy/test_hole_composition_native.py: [hole-composition, holes]

@@ -800,10 +800,18 @@ class ShapeTranslator:
             and (
                 right_geometry.through_all
                 or isinstance(right_geometry.source.plane, Face)
+                or right_geometry.source.plane.is_extrusion_datum
             )
         ):
+            plane = right_geometry.source.plane
+            historical_cap = (
+                isinstance(plane, Reference)
+                and plane.is_extrusion_datum
+                and not right_geometry.through_all
+                and _has_material_owner(geometry.left, plane.owner)
+            )
             if (
-                right_geometry.source.plane.owner is not geometry.left
+                (plane.owner is not geometry.left and not historical_cap)
                 or geometry.operation not in {"join", "cut"}
                 or position != (0, 0, 0)
                 or geometry.right.position != (0, 0, 0)
@@ -1139,3 +1147,20 @@ def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:
                 else native_scalar(options.ease_out)
             )
     return tuple(params.items())
+
+
+def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
+    """Find an exact historical receiver before any later rigid transformation."""
+    while current is not owner:
+        if current.position != (0, 0, 0):
+            return False
+        geometry = current.geometry
+        if isinstance(geometry, BooleanIR) and geometry.operation in {"join", "cut"}:
+            current = geometry.left
+        elif isinstance(
+            geometry, (HoleIR, ShellIR, EdgeModifierIR, BodyPatternIR, BodyRenameIR)
+        ):
+            current = geometry.source
+        else:
+            return False
+    return True
