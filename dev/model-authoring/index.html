@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.forge.DEV/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Model Authoring Guide – Forge DEV</title>
-  <meta name="description" content="Model authoring — for people and agents Current guide: Step0085. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+  <meta name="description" content="Model authoring — for people and agents Current guide: Step0088. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 Structure of a Forge model file Import the public Forge API for the selected snapshot. Declare independent dimensions and fixed constants. Calculate derived geometry using symbolic arithmetic or supported cadmath. Construct shapes, sketches and features, then compose them. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called model is not required. Use an explicit selected model only when intentionally choosing a root or a function/component entry point. from forge import Axis, Box, Cylinder, Sphere size_mm = 50 sphere_radius_mm = size_mm / 1.5 bore_radius_mm = size_mm / 3 body = Sphere(r=sphere_radius_mm, name=&#34;CsgCube&#34;) &amp; Box( size_mm, size_mm, size_mm ) hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X) hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y) hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z) body = body - (hole_x &#43; hole_y &#43; hole_z) Only size_mm is published. The radius expressions are associative, not separately named inputs." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/model-authoring/" itemprop="url" />
 
 <meta property="og:title" content="Model Authoring Guide">
@@ -17,7 +17,7 @@ Structure of a Forge model file Import the public Forge API for the selected sna
   property="og:description"
   content="
     
-      Model authoring — for people and agentsCurrent guide: Step0085. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+      Model authoring — for people and agentsCurrent guide: Step0088. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 Structure of a Forge model file
     
 Import the public Forge API for the selected snapshot.
@@ -61,12 +61,12 @@ Only size_mm is published. The radius expressions are associative, not separatel
 
 
 	<meta itemprop="name" content="Model Authoring Guide">
-	<meta itemprop="description" content="Model authoring — for people and agents Current guide: Step0085. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+	<meta itemprop="description" content="Model authoring — for people and agents Current guide: Step0088. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 Structure of a Forge model file Import the public Forge API for the selected snapshot. Declare independent dimensions and fixed constants. Calculate derived geometry using symbolic arithmetic or supported cadmath. Construct shapes, sketches and features, then compose them. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called model is not required. Use an explicit selected model only when intentionally choosing a root or a function/component entry point. from forge import Axis, Box, Cylinder, Sphere size_mm = 50 sphere_radius_mm = size_mm / 1.5 bore_radius_mm = size_mm / 3 body = Sphere(r=sphere_radius_mm, name=&#34;CsgCube&#34;) &amp; Box( size_mm, size_mm, size_mm ) hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X) hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y) hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z) body = body - (hole_x &#43; hole_y &#43; hole_z) Only size_mm is published. The radius expressions are associative, not separately named inputs.">
-	<meta itemprop="wordCount" content="2579">
+	<meta itemprop="wordCount" content="2678">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Model Authoring Guide">
-	<meta name="twitter:description" content="Model authoring — for people and agents Current guide: Step0085. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+	<meta name="twitter:description" content="Model authoring — for people and agents Current guide: Step0088. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is forge. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 Structure of a Forge model file Import the public Forge API for the selected snapshot. Declare independent dimensions and fixed constants. Calculate derived geometry using symbolic arithmetic or supported cadmath. Construct shapes, sketches and features, then compose them. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called model is not required. Use an explicit selected model only when intentionally choosing a root or a function/component entry point. from forge import Axis, Box, Cylinder, Sphere size_mm = 50 sphere_radius_mm = size_mm / 1.5 bore_radius_mm = size_mm / 3 body = Sphere(r=sphere_radius_mm, name=&#34;CsgCube&#34;) &amp; Box( size_mm, size_mm, size_mm ) hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X) hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y) hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z) body = body - (hole_x &#43; hole_y &#43; hole_z) Only size_mm is published. The radius expressions are associative, not separately named inputs.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -1310,6 +1310,17 @@ Structure of a Forge model file Import the public Forge API for the selected sna
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0088/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0088</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="true">
@@ -1427,6 +1438,12 @@ Structure of a Forge model file Import the public Forge API for the selected sna
                 href="#historical-and-current-cardinal-datums-s82"
                 class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
               >Historical and current cardinal datums (S82)</a>
+            </li>
+          <li>
+              <a
+                href="#native-plastic-features-s88"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >Native plastic features (S88)</a>
             </li>
           <li>
               <a
@@ -6937,6 +6954,70 @@ Structure of a Forge model file Import the public Forge API for the selected sna
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0088/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0088</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0088/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0088/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0088/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0088/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0088/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="true">
@@ -7054,6 +7135,12 @@ Structure of a Forge model file Import the public Forge API for the selected sna
                 href="#historical-and-current-cardinal-datums-s82"
                 class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
               >Historical and current cardinal datums (S82)</a>
+            </li>
+          <li>
+              <a
+                href="#native-plastic-features-s88"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >Native plastic features (S88)</a>
             </li>
           <li>
               <a
@@ -7257,6 +7344,10 @@ Structure of a Forge model file Import the public Forge API for the selected sna
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#native-plastic-features-s88">Native plastic features (S88)
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#check-the-selected-revision">Check the selected revision
         </a>
       </li></ul>
@@ -7281,7 +7372,7 @@ Structure of a Forge model file Import the public Forge API for the selected sna
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <h1 data-hextra-search-id="model-authoring--for-people-and-agents">Model authoring — for people and agents</h1><p><strong>Current guide:</strong> Step0085. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is <code>forge</code>. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.</p>
+          <h1 data-hextra-search-id="model-authoring--for-people-and-agents">Model authoring — for people and agents</h1><p><strong>Current guide:</strong> Step0088. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is <code>forge</code>. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.</p>
 <h2 data-hextra-search-id="structure-of-a-forge-model-file">Structure of a Forge model file<span class="hx:absolute hx:-mt-20" id="structure-of-a-forge-model-file"></span>
     <a href="#structure-of-a-forge-model-file" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ol>
 <li>Import the public Forge API for the selected snapshot.</li>
@@ -7723,6 +7814,34 @@ angular bases and unsupported attached/rotated combinations must fail
 rather than invent a frozen numeric support. The HUB75 Center Coupler is
 qualified using historical XZ cap datums and native saved size edits;
 native configuration tables remain a separate capability.</p>
+<h2 data-hextra-search-id="native-plastic-features-s88">Native plastic features (S88)<span class="hx:absolute hx:-mt-20" id="native-plastic-features-s88"></span>
+    <a href="#native-plastic-features-s88" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Apply <code>Boss</code>, <code>Lip</code>, <code>Rest</code> or <code>SnapFit</code> using <code>body + feature.at(x, y, z)</code>.
+Absolute placement is literal owner XYZ, and feature dimensions may be
+symbolic. The inner-bottom Boss placement uses the exact shell
+face and literal owner XY coordinates, not arbitrary local sketch offsets:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Boss</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">wall_mm</span> <span class="o">=</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="n">boss_height_mm</span> <span class="o">=</span> <span class="mi">4</span>
+</span></span><span class="line"><span class="cl"><span class="n">tray</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="n">wall_mm</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">tray</span> <span class="o">=</span> <span class="n">tray</span> <span class="o">+</span> <span class="n">Boss</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="n">boss_height_mm</span><span class="p">,</span> <span class="n">hole_d</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">tray</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">INNER_BOTTOM</span><span class="p">),</span> <span class="n">x</span><span class="o">=-</span><span class="mi">39</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mf">24.5</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Each successive Boss binds the current receiver. Other face-relative plastic
+operations and symbolic placement coordinates are not supported by this slice.</p>
 <h2 data-hextra-search-id="check-the-selected-revision">Check the selected revision<span class="hx:absolute hx:-mt-20" id="check-the-selected-revision"></span>
     <a href="#check-the-selected-revision" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><code>snapshot/step0083</code> and later contain the installable library at their root.
@@ -7854,7 +7973,7 @@ expectations for a new model. A successful command alone is not validation.</li>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.d00e490fa1a7878d61a6c85baae44dbc2d849a2fa268ba76e8518bcfa6c9a6b2.js" integrity="sha256-0A5JD6Gnh41hpshbquRNvC2Emi&#43;iaLp26FGLz6bJprI="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.3e10b28053c5a540558f19c30978f92106be3b4553b3f7a21537b3e22ad8728d.js" integrity="sha256-PhCygFPFpUBVjxnDCXj5IQa&#43;O0VTs/eiFTez4irYco0="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
