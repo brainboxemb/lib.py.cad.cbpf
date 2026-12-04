@@ -23,6 +23,10 @@ from forge.ir.primitives3d.plastic import BossIR, PlasticIR
     ],
 )
 def test_placed_plastic_retains_receiver(feature):
+    """Given: Each production plastic feature and a named receiving plate.
+    When: Apply the explicitly placed feature to that plate.
+    Then: Neutral IR retains the exact receiver, position and body name.
+    """
     plate = Box(50, 40, 8, name="Plate")
     result = plate + feature.at(0, 0, 4)
     intent = result.to_ir()
@@ -33,6 +37,10 @@ def test_placed_plastic_retains_receiver(feature):
 
 
 def test_symbolic_boss_dimension_and_literal_position():
+    """Given: A symbolic boss height and a receiving plate.
+    When: Construct and apply valid or invalid boss placements and dimensions.
+    Then: Preserve the height expression and reject unsupported inputs.
+    """
     height = Parameter("boss_height_mm", 4)
     plate = Box(50, 40, 8)
     boss = Boss(d=6, h=height, hole_d=2.5)
