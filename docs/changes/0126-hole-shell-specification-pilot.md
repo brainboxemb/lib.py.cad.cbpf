@@ -30,8 +30,11 @@ unchanged test node IDs/owners/geometry expectations.
 4. Qualify tooling/unit and focused native hole/shell cases. Inspect
    exact result artifact and the generated pages. Full primary gate
    required before combined modeling integration. Preserve all old nodes.
-5. Keep remaining Box invalid dimensions/anchor proof gaps explicit if
-   not independently reviewed in this slice. No claim of permanent Pages
+5. Complete remaining Box verification mappings after source review: retain
+   the 48 mixed legacy API/IR negative nodes as one explicit legacy logical
+   test; strengthen the existing bottom-anchor native command assertion to
+   check actual dimension and coordinate dependencies, alongside existing
+   saved-edit geometry. No new native session or changed node IDs. No claim of permanent Pages
    until accepted milestone publishes it.
 
 Changes 0121/0124 and 0125 remain independently integrable; this stacked
