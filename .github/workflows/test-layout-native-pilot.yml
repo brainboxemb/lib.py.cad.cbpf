@@ -1,0 +1,59 @@
+name: Native test architecture pilot (read-only)
+
+on:
+  pull_request:
+    branches: [ci/test-responsibility-layout]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    if: github.head_ref == 'probe/test-layout-native'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install accepted snapshot and candidate shared tooling
+        run: python -m pip install ./step0080 ./tools
+      - name: Exercise separate real native integration owners
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner="$RUNNER_TEMP/test-layout"
+          cp -R probes/test-layout "$owner"
+          cp step0080/runtime.yml "$owner/runtime.yml"
+          export FORGE_STEP="$owner"
+          export FORGE_MODEL_PLAN='{"requested":[],"effective":[]}'
+          export FORGE_NATIVE_BATCH_MODE=batch
+          export FORGE_NATIVE_SCOPE=primary
+          export FORGE_EVIDENCE="$RUNNER_TEMP/layout-primary"
+          mkdir -p "$FORGE_EVIDENCE/tests"
+          python -m forge_dev_tools.test_layout "$owner" "$FORGE_EVIDENCE/tests/review-inventory.json"
+          cd "$owner"
+          python -m pytest tests/integration --ignore=tests/integration/backend --ignore=tests/integration/forge --ignore=tests/integration/extended --ignore=tests/integration/retired -q
+          test ! -f "$FORGE_EVIDENCE/runtime-batch.json"
+          python -m forge_dev_tools.runtime "$owner" "$FORGE_EVIDENCE"
+          python -m forge_dev_tools.native_parallel 3
+          jq -e '.workers == 3 and .test_count == 3 and .all_passed and .identical_inventory' "$FORGE_EVIDENCE/native-parallel.json"
+          jq -e '.batch_container_starts == 3 and .observed_cli_launches == 3' "$FORGE_EVIDENCE/runtime-batch.json"
+          primary="$FORGE_EVIDENCE"
+          export FORGE_NATIVE_SCOPE=extended
+          export FORGE_EVIDENCE="$RUNNER_TEMP/layout-extended"
+          mkdir -p "$FORGE_EVIDENCE/tests"
+          cp "$primary/runtime.json" "$FORGE_EVIDENCE/runtime.json"
+          python -m pytest -p forge_dev_tools.model_collections tests/integration/backend/solidcraft tests/integration/forge tests/integration/extended tests/integration/retired --junitxml="$FORGE_EVIDENCE/tests/backend.xml" -v
+          jq -e '.selected | length == 1' "$FORGE_EVIDENCE/tests/model-selection.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-layout-pilot
+          path: |
+            ${{ runner.temp }}/layout-primary/
+            ${{ runner.temp }}/layout-extended/
