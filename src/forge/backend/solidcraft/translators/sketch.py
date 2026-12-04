@@ -31,11 +31,10 @@ from forge.backend.solidcraft.translators.primitives2d.slot import (
 )
 from forge.backend.solidcraft.translators.primitives2d.text import TextTranslator
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
-from forge.ir.scalar import scale_scalar
 from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR, Text2DIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry.plane import Plane, standard_frame
+from forge.shared.geometry.plane import Plane
 
 
 class SketchTranslator:
@@ -116,17 +115,19 @@ class SketchTranslator:
                 },
                 frame="component",
             )
-        elif sketch.plane is Plane.XZ or (
-            isinstance(sketch.plane, Plane) and sketch.offset != 0
+        elif isinstance(sketch.plane, Plane) and (
+            sketch.plane is Plane.XZ
+            or sketch.offset != 0
+            or sketch.origin is not None
+            or sketch.rotation is not None
         ):
-            # Native XZ has the opposite vertical axis; use the neutral frame.
-            frame = standard_frame(sketch.plane)
+            # Native XZ has the opposite vertical axis; use the authored basis.
+            frame = sketch.standard_basis()
             create = SketchCreateCommand(
                 sketch.name,
                 {
                     "origin": [
-                        native_scalar(scale_scalar(sketch.offset, value))
-                        for value in frame.z
+                        native_scalar(value) for value in sketch.standard_origin()
                     ],
                     "x_dir": list(frame.x),
                     "y_dir": list(frame.y),
