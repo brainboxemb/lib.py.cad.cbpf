@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import math
+from collections.abc import Set
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
@@ -16,6 +17,7 @@ from forge.backend import (
     OccurrenceResult,
     PlacementResult,
 )
+from forge.backend.execution import BodyExecution
 from forge.backend.solidcraft.commands import Command, MoveCommand
 from forge.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
@@ -487,11 +489,9 @@ class SolidCraftBackend(Backend):
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
         plan, roots = self._shape_translator.plan_model(model)
-        results: list[tuple[str, ...]] = []
-        live: set[str] = set()
+        execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         features: list[int] = []
-        named: dict[int, str] = {}
         required: dict[int, tuple[NamedPick, ...]] = {}
         named_observed: dict[int, dict[NamedPick, ObservedPick]] = {}
         for step in plan:
@@ -503,8 +503,9 @@ class SolidCraftBackend(Backend):
         for index, step in enumerate(plan):
             source_bindings: dict[str, str] = {}
             source_sketch: int | None = None
-            target = self._single_result(results, step.target, live)
-            tool = self._single_result(results, step.tool, live)
+            target = execution.operand(step.target)
+            tool = execution.operand(step.tool)
+            live = execution.live
             command = step.command.bind(target, tool)
             if step.hole_face is not None:
                 if not isinstance(command, HoleCommand) or target is None:
@@ -542,7 +543,9 @@ class SolidCraftBackend(Backend):
                 isinstance(command, PatternCommand)
                 and command.feature_source is not None
             ):
-                command = command.bind_feature(named[command.feature_source])
+                command = command.bind_feature(
+                    execution.feature(command.feature_source)
+                )
             if step.pattern_path is not None:
                 if not isinstance(command, PatternCommand):
                     raise self._invalid("Expected path pattern command.")
@@ -596,7 +599,7 @@ class SolidCraftBackend(Backend):
                 name = observed.get("name")
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
-                named[index] = name
+                execution.record_feature(index, name)
                 if step.extrusion is None:
                     features.append(identity)
             if step.extrusion is not None:
@@ -682,13 +685,17 @@ class SolidCraftBackend(Backend):
                 if type(feature) is not int or feature < 0:
                     raise self._invalid("Invalid native history feature identity.")
                 features.append(feature)
-            if target is not None and not isinstance(
-                command, (MirrorCommand, CopyBodyCommand)
-            ):
-                live.remove(target)
-            if tool is not None:
-                live.remove(tool)
-            live.update(identities)
+            consumed = tuple(
+                handle
+                for handle in (
+                    None
+                    if isinstance(command, (MirrorCommand, CopyBodyCommand))
+                    else target,
+                    tool,
+                )
+                if handle is not None
+            )
+            execution.record(identities, consumed=consumed)
             if index in required:
                 if source_sketch is None or len(identities) != 1:
                     raise self._invalid("Missing named extrusion source identity.")
@@ -719,11 +726,7 @@ class SolidCraftBackend(Backend):
                     edge_data["edges"],
                     face_data["faces"],
                 )
-            results.append(identities)
-        final = tuple(name for root in roots for name in results[root])
-        if len(final) != len(set(final)) or live != set(final):
-            raise self._invalid("Unexpected surviving model results.")
-        return final, tuple(sketches), tuple(features)
+        return execution.final(tuple(roots)), tuple(sketches), tuple(features)
 
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
         bodies: tuple[str, ...] = ()
@@ -1103,26 +1106,11 @@ class SolidCraftBackend(Backend):
         return instances
 
     @staticmethod
-    def _single_result(
-        results: list[tuple[str, ...]], index: int | None, live: set[str]
-    ) -> str | None:
-        if index is None:
-            return None
-        identities = results[index]
-        if len(identities) != 1 or identities[0] not in live:
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Operation requires exactly one live operand body.",
-                "backend_execution",
-            )
-        return identities[0]
-
-    @staticmethod
     def _result_bodies(
         response: dict[str, Any],
         target: str | None,
         tool: str | None,
-        live: set[str],
+        live: Set[str],
         move: bool,
     ) -> tuple[str, ...]:
         created = response.get("created_bodies")

@@ -331,6 +331,7 @@ def test_layer_dependencies() -> None:
         "shared/geometry/rotation.py": {"math"},
         "shared/geometry/faces.py": {"enum"},
         "backend/solidcraft/faces.py": {
+            "forge.backend.references",
             "math",
             "dataclasses",
             "typing",
@@ -796,6 +797,21 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.ir.primitives3d",
         },
+        "backend/execution.py": {
+            "collections.abc",
+            "typing",
+            "forge.shared.diagnostics",
+        },
+        "backend/references.py": {
+            "math",
+            "collections.abc",
+            "dataclasses",
+            "typing",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+            "forge.shared.geometry.frame",
+        },
         "backend/__init__.py": {
             "__future__",
             "typing",
@@ -847,6 +863,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.execution",
+            "collections.abc",
             "forge.backend.solidcraft.commands.hole",
             "forge.backend.solidcraft.named_edges",
             "__future__",
