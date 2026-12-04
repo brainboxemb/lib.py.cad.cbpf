@@ -174,9 +174,9 @@ def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
     assert "actions/runs/123" in (out / "_index.md").read_text(encoding="utf-8")
     stale = tmp_path / "stale"
     render_preview(ROOT, stale, "b" * 40, "owner/repo", evidence=evidence, run_id=123)
-    rendered = (
-        stale / "specifications/primitives3d/box/index.md"
-    ).read_text(encoding="utf-8")
+    rendered = (stale / "specifications/primitives3d/box/index.md").read_text(
+        encoding="utf-8"
+    )
     assert "TEST-BOX-NATIVE-GEOMETRY" in rendered
     assert "Declared; no collected cases" in rendered
     assert "| passed |" not in rendered
