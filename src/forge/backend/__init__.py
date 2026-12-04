@@ -20,10 +20,10 @@ class BodyMeasurement:
 
 @dataclass(frozen=True)
 class ExecutionResult:
-    """Actual execution identity and created body references."""
+    """Execution identity and body references from the named backend."""
 
     execution_id: str
-    backend: str
+    backend: str  # Identifies real or simulated execution.
     created_bodies: tuple[str, ...]
 
 

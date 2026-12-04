@@ -1,6 +1,8 @@
-# Step 0002 — Execute one box in SolidCraft
+# Step 0003 — Select a stub or a real backend
 
-The public model remains unchanged:
+This snapshot retains the SolidCraft implementation of step0002 and adds
+an in-process test backend, not a geometry engine. Change 0012 corrects the
+public model contract: the script returns a Shape directly.
 
 ```python
 from forge import Box
@@ -8,13 +10,54 @@ from forge import Box
 model = Box(60, 40, 10)
 ```
 
+Forge loads the Shape into ModelIR. There is no public Model wrapper.
+
 The default Box origin is its center in all three axes (change 0014).
 
-Install independently: `python -m pip install ./step0002`.
-The original `python -m forge step0002/examples/model.py` loads IR
-without a CAD runtime.
+Install independently: `python -m pip install ./step0003`.
 
-## Library API
+```python
+from pathlib import Path
+
+from forge.backend.stub import StubBackend
+from forge.forge import Forge
+
+forge = Forge()
+backend = StubBackend()
+forge.configure_backend(backend)
+with forge:
+    ir = forge.load_model(Path("step0003/examples/model.py"))
+    result = forge.execute(ir)
+
+print(result)
+print(backend.trace)
+```
+
+The same `examples/model.py` is used for IR, stub and real CAD execution.
+
+```sh
+python -m forge step0003/examples/model.py
+python -m forge step0003/examples/model.py --backend stub
+python -m forge step0003/examples/model.py --backend solidcraft
+```
+
+The first two commands need no CAD runtime. The last requires the pinned
+SolidCraft runtime described in runtime.yml and in the S2 documentation.
+Configure a backend before opening Forge; close it before replacing it.
+Each newly opened stub session resets its trace and identity sequence.
+Repeated open/close are harmless. Each successful execution accepts exactly
+one BoxIR and returns a simulated body name and execution ID. These IDs are
+session-local, not CAD handles. The trace is an independent copy and remains
+available after close. Unsupported model intent, measurement, native save and
+screenshot produce structured diagnostics. No geometry, files or images are
+implicitly created. The CLI's --workspace option applies only to SolidCraft.
+
+Qualification records simulated execution in
+examples/stub_single_box/execution.json and actual SolidCraft execution,
+geometry verification, native session and preview in examples/single_box/.
+The stub does not claim observed CAD geometry. Change 0012 also corrects the public script contract in S1 and S2.
+
+## Real CAD execution (retained from S2)
 
 ```python
 from pathlib import Path
@@ -26,7 +69,7 @@ forge = Forge()
 forge.configure_backend(SolidCraftBackend())
 
 with forge:
-    ir = forge.load_model(Path("step0002/examples/model.py"))
+    ir = forge.load_model(Path("step0003/examples/model.py"))
     result = forge.execute(ir)
     bodies = forge.measure()
     forge.save("model.sc")
@@ -44,8 +87,8 @@ file access. It does not create an output directory or write test artifacts.
 The CLI is an optional consumer of these methods. With solidcraft-cli on PATH:
 
 ```sh
-python -m forge step0002/examples/model.py --backend solidcraft
-python -m forge step0002/examples/model.py --backend solidcraft --save model.sc
+python -m forge step0003/examples/model.py --backend solidcraft
+python -m forge step0003/examples/model.py --backend solidcraft --save model.sc
 ```
 
 ## Responsibilities
@@ -60,8 +103,8 @@ preview, independently verify geometry and persist evidence.
 
 CI uses the runtime in runtime.yml and verifies its CLI version, recording
 the image digest. Expected geometry: one closed solid, 24000 mm³, bounds
-[-30,-20,-5] to [30,20,5]. Step0002 translates exactly one BoxIR per
-execution. Change 0012 corrects the public script contract in both S1 and S2.
+[-30,-20,-5] to [30,20,5]. The SolidCraft backend translates exactly one BoxIR per
+execution. The native backend is unchanged by change 0012.
 
 ## Session evidence
 

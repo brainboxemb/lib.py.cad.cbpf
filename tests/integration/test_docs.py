@@ -14,6 +14,7 @@ def test_generated_public_inventory() -> None:
         "forge.ir.BoxIR",
         "forge.ir.ModelIR",
         "forge.forge.Forge",
+        "forge.backend.stub.StubBackend",
     }
     engine = symbols["forge.forge.Forge"]
     assert any(
@@ -53,3 +54,12 @@ def test_generated_public_inventory() -> None:
     assert "Box(60, 40, 10)" in (docs / "concepts.md").read_text(encoding="utf-8")
     if (root / "examples").exists():
         assert (docs / box["ir_evidence"]).is_file()
+
+    stub = symbols["forge.backend.stub.StubBackend"]
+    expected_stub = "not verified"
+    if (docs / stub["stub_evidence"]).is_file():
+        expected_stub = "simulated"
+    assert stub["stub_execution"] == expected_stub
+    assert box["stub_execution"] == expected_stub
+    assert stub["backend_execution"] == "not present"
+    assert "Stub execution:" in (docs / "concepts.md").read_text(encoding="utf-8")

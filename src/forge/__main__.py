@@ -17,22 +17,29 @@ def main() -> None:
     parser.add_argument("model", type=Path)
     parser.add_argument("--error-format", choices=("text", "json"), default="text")
     parser.add_argument("--debug", action="store_true")
-    parser.add_argument("--backend", choices=("solidcraft",))
+    parser.add_argument("--backend", choices=("solidcraft", "stub"))
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--save", type=Path)
     parser.add_argument("--screenshot", type=Path)
     args = parser.parse_args()
     if not args.backend and (args.workspace or args.save or args.screenshot):
         parser.error("Backend options require --backend")
+    if args.backend == "stub" and args.workspace:
+        parser.error("--workspace is only supported by SolidCraft")
     try:
         # Keep user script output away from the machine-readable IR stream.
         with redirect_stdout(sys.stderr):
             forge = Forge()
             ir = forge.load_model(args.model)
-            if args.backend:
+            if args.backend == "solidcraft":
                 from forge.backend.solidcraft import SolidCraftBackend
 
                 forge.configure_backend(SolidCraftBackend(workspace=args.workspace))
+            elif args.backend == "stub":
+                from forge.backend.stub import StubBackend
+
+                forge.configure_backend(StubBackend())
+            if args.backend:
                 with forge as active:
                     result = active.execute(ir)
                     if args.save:

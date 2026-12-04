@@ -1,15 +1,15 @@
-# Step0002 design log — Native execution
+# Step0003 design log — Backend substitution experiment
 
 Retrospective record based on this snapshot's README and repository design decisions. Added during S6; no historical implementation change.
 
 ## Accepted decisions
 
-Explicit Forge backend configuration and lifecycle; typed BoxIR to BoxCommand translation. Measurement, save and screenshot are independent client requests.
+Selectable StubBackend implements the existing Backend contract and records simulated execution, separately from real geometry evidence.
 
 ## Limitations at this step
 
-Only one BoxIR per execution is supported. No Boolean or transform execution, no second real adapter.
+The stub bypasses native translation and protocol processing; it is not a geometry engine. Only one BoxIR is supported.
 
 ## Follow-up / supersession
 
-Later operations extend this baseline; see [README](README.md) and REQ-015.
+Superseded in S5 by connector substitution (change 0018, #36). This historical snapshot retains its original implementation.
