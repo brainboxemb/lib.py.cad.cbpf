@@ -7,6 +7,8 @@ from forge.backend.solidcraft.connector import Connector
 from forge.shared.diagnostics import ForgeError
 from forge.shared.logging import Logger, get_logger
 
+_MAX_NOTIFICATIONS = 1024
+
 
 class SolidCraftSession:
     """Own protocol negotiation, validation and request/response history."""
@@ -89,21 +91,7 @@ class SolidCraftSession:
         self._send(
             {"jsonrpc": "2.0", "id": self._id, "method": method, "params": params}
         )
-        raw = self._connector.receive()
-        try:
-            response = json.loads(raw)
-        except ValueError as error:
-            self.trace.append({"malformed_response": raw})
-            raise ForgeError(
-                "BACKEND_INVALID_RESPONSE", str(error), "backend_execution"
-            ) from error
-        self.trace.append({"response": response})
-        if not isinstance(response, dict) or response.get("id") != self._id:
-            raise ForgeError(
-                "BACKEND_INVALID_RESPONSE",
-                f"Unexpected response to {method}.",
-                "backend_execution",
-            )
+        response = self._receive_response(method)
         if "error" in response:
             raise ForgeError(
                 "BACKEND_COMMAND_FAILED",
@@ -117,3 +105,53 @@ class SolidCraftSession:
                 "BACKEND_INVALID_RESPONSE", "Missing result.", "backend_execution"
             )
         return result
+
+    def _receive_response(self, method: str) -> dict[str, Any]:
+        # A server notification is not a response to the pending request.
+        # Keep it in the actual wire trace and continue to the matching ID.
+        for _ in range(_MAX_NOTIFICATIONS + 1):
+            raw = self._connector.receive()
+            try:
+                response = json.loads(raw)
+            except ValueError as error:
+                self.trace.append({"malformed_response": raw})
+                raise ForgeError(
+                    "BACKEND_INVALID_RESPONSE", str(error), "backend_execution"
+                ) from error
+            if _is_notification(response):
+                self.trace.append({"notification": response})
+                continue
+            self.trace.append({"response": response})
+            if (
+                not isinstance(response, dict)
+                or response.get("jsonrpc") != "2.0"
+                or type(response.get("id")) is not int
+                or response["id"] != self._id
+                or "method" in response
+                or ("result" in response) == ("error" in response)
+            ):
+                raise ForgeError(
+                    "BACKEND_INVALID_RESPONSE",
+                    f"Unexpected response to {method}.",
+                    "backend_execution",
+                    details={"native_response": response},
+                )
+            return response
+        raise ForgeError(
+            "BACKEND_INVALID_RESPONSE",
+            f"Too many notifications before response to {method}.",
+            "backend_execution",
+        )
+
+
+def _is_notification(message: object) -> bool:
+    return (
+        isinstance(message, dict)
+        and message.get("jsonrpc") == "2.0"
+        and isinstance(message.get("method"), str)
+        and message["method"].startswith("notifications/")
+        and "id" not in message
+        and "result" not in message
+        and "error" not in message
+        and ("params" not in message or isinstance(message["params"], (dict, list)))
+    )

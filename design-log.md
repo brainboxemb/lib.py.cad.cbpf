@@ -463,3 +463,47 @@ gate failed on lint, formatting and one session type-narrowing error;
 docs lacked the EmbeddedConnector concept registration. Corrected
 these failures. Direct WIT execution is still unqualified; plugin
 candidate #6 pins the earlier exact S39 head for host investigation.
+
+## S40 — SolidCraft 0.53 runtime qualification
+
+Maintainer explicitly approved starting the upgrade on 2026-12-02
+after the plugin project pinned accepted S39. Change 0064, #187.
+Accepted predecessor 307fe5af2e1a120f699746ac1f3609514015e233.
+First change only runtime pin to immutable v0.3.10 (SolidCraft 0.53.0)
+and independent package identity/documentation. No changes to historical
+snapshots or geometry expectations. Compare production Forge v0.30.1
+538faa7e: existing model API unchanged; production native Slot Family
+volume finding #1038 remains open and does not justify changing tolerances.
+Retain existing fail-closed flip restriction until native orientation
+proof #184. Run all required active-step gates.
+
+Accepted-pin plugin #6 latest run 46873204989 on 0.50.0 passed 38/39
+host cases on each of Linux, Windows and macOS. Remaining diagnostic
+case: RustPython syntax error source filename/line and authored runtime
+line differ from CPython. This is not a geometry or transport failure;
+do not claim a green plugin baseline. User authorized the DEV runtime
+upgrade; plugin diagnostic follow-up and its own 0.53 qualification
+remain separate. No plugin source edits in S40 baseline.
+
+Baseline run 46874027313: 177 native tests failed with unexpected
+tools/call response and one passed; frontend gates unaffected. Upstream
+0.53 source crates/mcp/src/server.rs emits resources/list_changed on
+design changes and flushes queued server notifications after tool replies.
+S39 assumed one incoming line per request. S40 handles valid notification
+envelopes separately, retains wire trace, rejects malformed messages and
+mismatched response IDs, and bounds notifications per request. Add
+scripted and real native tests; no changes to geometry expectations,
+embedded connector, model compiler or frontend. The exact native
+notification/reply sequence still needs qualification.
+
+Focused native probe 46874865346 on 0.53.0 with corrected session:
+179 existing/new native tests passed; both direct flip tests failed
+on bevel orientation (index and point picks). Unequal distances,
+native parameter edits and save/reopen worked. Keep #184 fail-closed;
+no geometry substitute, no changed expectations. Add migration test
+with actual published S39 0.50.0 saved parameter box (Git blob
+9321633857e86c7a473c9cce8b5a85cd996b2816) and verify native edit/save/reopen.
+Official 0.53 release specifies design format 76; retain original old
+files because newly saved 0.53 designs require 0.53 or newer.
+Observed image digest in baseline run:
+sha256:4176c24f7ee45c0074bad51574efe0a7beced4bf5eb18963414f9c303e1a2550.

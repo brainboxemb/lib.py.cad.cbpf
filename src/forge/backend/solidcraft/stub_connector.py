@@ -27,17 +27,17 @@ class StubConnector(Connector):
         self._exchanges = deepcopy(exchanges)
         self._index = 0
         self._active = False
-        self._pending: str | None = None
+        self._pending: list[str] = []
 
     def open(self) -> None:
         """Start a fresh scripted session."""
         self._index = 0
-        self._pending = None
+        self._pending = []
         self._active = True
 
     def send(self, line: str) -> None:
         """Check the serialized request against the next fixture."""
-        if not self._active or self._pending is not None:
+        if not self._active or self._pending:
             raise self._mismatch("Connector inactive or response unread.")
         if self._index >= len(self._exchanges):
             raise self._mismatch("Unexpected request after fixture end.")
@@ -45,26 +45,26 @@ class StubConnector(Connector):
         if json.loads(line) != exchange["request"]:
             raise self._mismatch(f"Request differs at exchange {self._index + 1}.")
         self._index += 1
+        messages = list(exchange.get("notifications", []))
         response = exchange.get("response")
         if response is not None:
-            self._pending = (
-                response if isinstance(response, str) else json.dumps(response)
-            )
+            messages.append(response)
+        self._pending = [
+            item if isinstance(item, str) else json.dumps(item) for item in messages
+        ]
 
     def receive(self) -> str:
         """Return the next scripted response line."""
-        if self._pending is None:
+        if not self._pending:
             raise self._mismatch("No scripted response available.")
-        response = self._pending
-        self._pending = None
-        return response
+        return self._pending.pop(0)
 
     def close(self) -> None:
         """Release the session and reject incomplete fixture consumption."""
         if not self._active:
             return
         self._active = False
-        if self._index != len(self._exchanges) or self._pending is not None:
+        if self._index != len(self._exchanges) or self._pending:
             raise self._mismatch("Unused fixture exchanges or unread response.")
 
     @staticmethod
