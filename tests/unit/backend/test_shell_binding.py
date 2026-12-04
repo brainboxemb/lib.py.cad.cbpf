@@ -7,9 +7,9 @@ from forge.backend.solidcraft.faces import select_face
 from forge.backend.solidcraft.shell_faces import observe_shell_faces, shell_face_name
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import BoxIR, ModelIR, ShapeIR, ShellIR
-from forge.ir.shape import Face
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR
+from forge.ir.shape import Face
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 
