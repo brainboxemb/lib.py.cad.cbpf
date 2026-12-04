@@ -59,6 +59,7 @@ def _verify(backend, kind, size, base):
 
 
 @pytest.mark.parametrize("kind", list(_CASES))
+@pytest.mark.verifies("VER-SC-PLASTIC-SAVED-EDIT", id="TEST-SC-PLASTIC-SAVED-EDIT")
 def test_native_plastic_saved_edit(kind, native_case, native_session, native_query):
     """Given: A production plastic feature on a receiving body.
     When: Apply it natively, save, reopen and edit its dimension.
@@ -101,6 +102,9 @@ def test_native_plastic_saved_edit(kind, native_case, native_session, native_que
 
 
 @pytest.mark.parametrize("face_relative", [False, True])
+@pytest.mark.verifies(
+    "VER-SC-PLASTIC-SHELL-SUPPORT", id="TEST-SC-PLASTIC-SHELL-SUPPORT"
+)
 def test_boss_shell_support_saved_edit(
     face_relative, native_case, native_session, native_query
 ):

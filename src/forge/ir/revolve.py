@@ -46,6 +46,8 @@ class RevolveIR:
         if (
             not isinstance(self.source, SketchIR)
             or not isinstance(self.source.plane, Plane)
+            or self.source.origin is not None
+            or self.source.rotation is not None
             or len(self.source.entities) != 1
             or self.source.patterns
             or isinstance(self.source.entities[0], Text2DIR)

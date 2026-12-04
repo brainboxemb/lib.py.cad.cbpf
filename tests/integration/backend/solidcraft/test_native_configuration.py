@@ -8,6 +8,7 @@ import pytest
 _ROWS = {"Small": (60, True), "Medium": (80, True), "Large": (100, False)}
 
 
+@pytest.mark.verifies("VER-CONFIG-SC-NATIVE-TABLE", id="TEST-CONFIG-SC-NATIVE-TABLE")
 def test_native_configuration_combines_all_three_states(
     native_case, native_session, native_query
 ):
@@ -151,6 +152,7 @@ def _measure(backend, size, installed, suppressed):
     assert body.volume_mm3 == pytest.approx(area * height, abs=1e-5, rel=0)
 
 
+@pytest.mark.verifies("VER-CONFIG-SC-NATIVE-CLAMP", id="TEST-CONFIG-SC-NATIVE-CLAMP")
 def test_native_installed_drive_on_actual_clamp_ring(
     native_case, native_session, native_query
 ):

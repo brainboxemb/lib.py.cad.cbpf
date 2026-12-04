@@ -50,6 +50,8 @@ class Sketch:
         plane: Plane | Reference | Face = Plane.XY,
         *,
         offset: Scalar = 0,
+        origin: tuple[Scalar, Scalar, Scalar] | None = None,
+        rotation: tuple[float, float, float] | None = None,
     ) -> None:
         """Create a named sketch on a plane, object datum or native face.
 
@@ -57,9 +59,24 @@ class Sketch:
             name: User-facing sketch name.
             plane: Local coordinate plane.
             offset: Signed length along a standard plane normal.
+            origin: Explicit owner-local XYZ coordinates in mm.
+            rotation: Fixed owner-axis XYZ rotation in degrees, applied X, Y, Z.
         """
         self._offset = dimension_value(offset)
-        SketchIR(name, plane, (), offset=self._offset)
+        self._origin: (
+            tuple[float | ScalarIR, float | ScalarIR, float | ScalarIR] | None
+        ) = None
+        if origin is not None:
+            if not isinstance(origin, tuple) or len(origin) != 3:
+                raise ForgeError(
+                    "INVALID_SKETCH", "Expected an XYZ origin.", "model_definition"
+                )
+            x, y, z = origin
+            self._origin = (dimension_value(x), dimension_value(y), dimension_value(z))
+        self._rotation = rotation
+        SketchIR(
+            name, plane, (), offset=self._offset, origin=self._origin, rotation=rotation
+        )
         if isinstance(plane, (Reference, Face)):
             require_owned(plane.owner)
         self._name = name
@@ -96,6 +113,8 @@ class Sketch:
                     tuple(self._entities),
                     tuple(self._patterns),
                     self._offset,
+                    self._origin,
+                    self._rotation,
                 )
                 register(self)
         finally:

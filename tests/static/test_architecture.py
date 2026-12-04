@@ -1036,6 +1036,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/sketch.py": {
+            "forge.ir.scalar",
+            "forge.shared.geometry.frame",
+            "forge.shared.geometry.rotation",
             "forge.ir.coordinates",
             "forge.ir.dimensions",
             "forge.ir.primitives2d.text",

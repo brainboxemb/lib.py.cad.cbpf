@@ -7,6 +7,10 @@ from forge.ir.model import ModelIR
 from forge.shared.diagnostics import ForgeError
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-FRONTEND-IDENTITY",
+    id="TEST-CONFIG-FRONTEND-IDENTITY",
+)
 def test_final_shape_configuration_uses_authored_handles():
     """Given: A final shape with an editable dimension and a named cut.
     When: Attach a configuration directly to the final shape.
@@ -31,6 +35,10 @@ def test_final_shape_configuration_uses_authored_handles():
     assert model.configuration is config
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-UNRELATED-PARAMETER",
+    id="TEST-CONFIG-UNRELATED-PARAMETER",
+)
 def test_configuration_rejects_unrelated_parameter():
     """Given: Two distinct authored declarations with the same name.
     When: Configure the unused declaration instead of the model parameter.
@@ -45,6 +53,10 @@ def test_configuration_rejects_unrelated_parameter():
     assert caught.value.code == "INVALID_CONFIGURATION"
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-FRONTEND-SUPPRESSION",
+    id="TEST-CONFIG-FRONTEND-SUPPRESSION",
+)
 def test_initial_suppression_preserves_named_cut():
     """Given: A named cut authored with initial suppression.
     When: Construct the final neutral body intent.
