@@ -65,7 +65,10 @@ collections:
     - test_slot_family_native.py
   mounting-rail:
     - test_mounting_rail_native.py
+  native-placement-probe:
+    - test_native_placement_probe.py
 dependencies:
+  tests/backend/test_native_placement_probe.py: [native-placement-probe]
   tests/backend/test_mounting_rail_native.py: [mounting-rail]
   tests/backend/test_curved_slots_native.py: [curved-slots]
   tests/backend/test_slot_family_native.py: [curved-slots, straight-slots]

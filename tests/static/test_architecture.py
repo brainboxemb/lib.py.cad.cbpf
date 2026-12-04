@@ -863,6 +863,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.align",
             "forge.backend.execution",
             "collections.abc",
             "forge.backend.solidcraft.commands.hole",
@@ -939,6 +940,10 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
+        "backend/solidcraft/commands/align.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
         "backend/solidcraft/commands/move.py": {
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
@@ -952,6 +957,9 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.commands.align",
+            "forge.ir.primitives3d",
+            "forge.shared.geometry",
             "forge.backend.solidcraft.commands.hole",
             "forge.backend.solidcraft.pattern_alignment",
             "forge.backend.solidcraft.named_edges",
