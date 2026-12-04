@@ -14,6 +14,7 @@ from forge_dev_tools.modeling_render import (
     render_cheatsheet,
     render_reference,
 )
+from forge_dev_tools.specifications import generate_specifications
 
 
 def load_contract(step: Path) -> list[dict[str, Any]]:
@@ -381,6 +382,7 @@ def generate_modeling(
             }
             for entry in types
         ]
+    generate_specifications(step, output, operations)
     (output / "modeling.json").write_text(
         json.dumps(data, indent=2) + "\n", encoding="utf-8"
     )
