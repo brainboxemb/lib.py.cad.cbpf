@@ -9,18 +9,25 @@ def render_reference(
     *,
     geometry_path: str | None = None,
     include_geometry: bool = True,
+    section_heading: str | None = None,
+    selected_geometry: list[dict[str, Any]] | None = None,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
-    lines = ["# Modeling API", "", *_provenance(data)]
+    heading = "##" if section_heading else "#"
+    lines = [
+        f"{heading} {section_heading or 'Modeling API'}",
+        "",
+        *_provenance(data),
+    ]
     current = None
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
         if category != current:
-            lines.extend([f"## {_text(category)}", ""])
+            lines.extend([f"{heading}# {_text(category)}", ""])
             current = category
         lines.extend(
             [
-                f"### {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
+                f"{heading}## {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
                 "",
                 *_paragraphs(op["description"]),
                 "",
@@ -76,10 +83,15 @@ def render_reference(
         for label, path in op["evidence"].items():
             lines.append(f"- [{_text(label.replace('_', ' ').title())}]({path})")
         lines.append("")
-    if include_geometry and data.get("geometry_types"):
-        lines.extend(["## Geometry", ""])
-        for entry in data["geometry_types"]:
-            lines.extend(_geometry_lines(entry))
+    geometry = (
+        data.get("geometry_types", [])
+        if selected_geometry is None
+        else selected_geometry
+    )
+    if include_geometry and geometry:
+        lines.extend([f"{heading}# Geometry", ""])
+        for entry in geometry:
+            lines.extend(_geometry_lines(entry, heading=heading + "##"))
     return "\n".join(lines)
 
 
@@ -141,11 +153,11 @@ def operation_anchor(value: str) -> str:
     return value.replace(".", "-")
 
 
-def _geometry_lines(entry: dict[str, Any]) -> list[str]:
+def _geometry_lines(entry: dict[str, Any], *, heading: str = "###") -> list[str]:
     name = entry["name"]
     kind = "Enum" if entry["value_type"] == "enum" else "Value object"
     lines = [
-        f"### {name} {{#geometry-{name.lower()}}}",
+        f"{heading} {name} {{#geometry-{name.lower()}}}",
         "",
         f"**Type:** {kind}",
         "",
