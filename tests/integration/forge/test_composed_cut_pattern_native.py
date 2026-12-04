@@ -64,9 +64,7 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
             assert result.created_bodies == ("Plate",)
             commands = [item.to_dict() for item in backend.last_commands]
             geometry = [
-                item
-                for item in commands
-                if item["command"].startswith("solid.")
+                item for item in commands if item["command"].startswith("solid.")
             ]
             assert [item["command"] for item in geometry] == ["solid.box"] + [
                 "solid.cylinder",
