@@ -17,7 +17,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent |
 | S87 | Shell inner/outer face references (#327) | Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified |
-| S89 | Investigate corner radius and native mirror report (#369) | Invalid CAD-model input proven; positive and negative regression qualification, Change 0129; CAD #408 owns correction |
+| S89 | Investigate corner radius and native mirror report (#369) | Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction |
+| S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Approved scope; production parity, native composition probes and final-model integration |
 | Later | Remaining requirements | See open issues |
 
 CI Change 0103 continues with shared support dependency selection (#360,

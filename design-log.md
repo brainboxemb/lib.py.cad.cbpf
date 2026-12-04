@@ -178,3 +178,22 @@ positive and explicit negative regressions, and hand off model correction
 and Small reference/fit acceptance to CAD #408. No automatic radius clamp,
 no geometry approximation, no solver guard bypass. Full S89 qualification
 and archival still pending.
+
+## Step0090 — native configurations, drives and feature suppression
+
+Change 0134 / #399, maintainer approved three use cases 2026-12-04.
+Production baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, existing
+`configure(active, columns, rows, drives)` final-model contract and
+`feature(name, suppressed=False)` scope. DEV already has a bounded
+`feature(name)` context for one cut/native revolve join; this differs
+from the separate modifier `operation_name` used for edge provenance.
+Reuse the existing cut identity, not a second naming system. Preserve
+production public row and independent drive semantics; typed model-level
+IR owns intent, native name/ID binding stays in the adapter. Probe combined
+rule and row activation on 0.54.1; do not assume rule switches alone apply
+geometry or that linked occurrences own separate history. No new public
+rule vocabulary, joint drive, configuration-axis Cartesian expansion or
+implicit feature suppression of multiple commands. Other backend parity,
+raw expression string unit normalization and independent linked-instance
+suppression need explicit evidence; see change plan. No production code
+changed in design preparation.

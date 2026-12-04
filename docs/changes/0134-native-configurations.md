@@ -1,0 +1,111 @@
+# Change 0134 — Step0090 native configurations and drives
+
+Approved scope #399, maintainer 2026-12-04. S89 accepted at 4409c898,
+permanent 47378905829, immutable snapshot df3447d7247a510b156bf0d95213d50bdba689a5
+with identical tree. Production pin:
+brainboxemb/lib.py.solidcraft.forge@538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+
+## Three distinct use cases
+
+1. Native named rows with parameter columns, active Medium default.
+   Small/Medium/Large alter multiple dimensions atomically in the saved document.
+2. Free/Installed independent checkbox drive of one unitless Parameter.
+   Actual HUB75 clamp bore = 9.6 + installed * 0.4 mm, opening =
+   90 + installed * 9 deg. Same four-arc sketch/extrude, not a second body.
+   Disabled drive restores active row base value on activation.
+3. Native timeline suppression of one authored history operation. Actual
+   panel-pin clearance is suppressed for Small/Medium, enabled Large.
+   Boolean cell True means suppressed, False means enabled.
+
+Combined rows, drives and suppressions must coexist in one saved document,
+with no Python replay, alternate frozen models or zero-sized fake features.
+
+## Production comparison and bounded public direction
+
+Production design docs/design/api/configuration/index.md and installed.md;
+models/configuration-table and configuration-child-feature; native clamp
+probe configuration-installed-parameterized-clamp (46187509022).
+Reuse the existing DEV feature(name) context, which already labels one
+HoleIR or Boolean cut/native revolve join and binds the actual native
+feature via timeline.inspect. The separate operation_name in ShapeIR is
+currently modifier-specific edge provenance, not a general suppression
+identity. Do not add a competing public naming mechanism.
+
+Proposed parity example (document-level final root):
+
+~~~python
+size_mm = Parameter("size_mm", 80)
+installed = Parameter("installed", 0, unit="")
+body = Box(size_mm, 40, 4)
+with feature("panel_pin") as pin:
+    body = body - Hole(d=5).on(body.top)
+body.configure(
+    active="Medium",
+    columns=(size_mm, installed, pin),
+    rows={
+        "Small": (60, 0, True),
+        "Medium": (80, 0, True),
+        "Large": (100, 0, False),
+    },
+    drives={"Installed": (installed, 1)},
+)
+~~~
+
+The example is a proposed contract, not an already qualified executable.
+For real standalone suppression, production feature(name, suppressed=True)
+is the parity extension. A Component may expose an exact local feature
+by name; final-model configuration remains outside reusable build logic.
+No public native config-rule objects, no joint.drive.
+
+## Architecture / review boundaries
+
+- Add neutral immutable configuration metadata to ModelIR, preserving existing
+  geometry-only IR and serialization when absent. Existing parameter
+  publication resolves declarations and units; configuration columns must
+  refer to actual editable parameters, not a same-name unrelated handle.
+  Keep typed parameter values distinct from boolean suppression values.
+- Compiler must support explicit and implicit final root selection without
+  silently dropping configuration, reject duplicate configurations, escaped
+  owners and configuration inside reusable component construction. Existing
+  component and occurrence ownership is authoritative.
+- Bind exact authored feature identity through existing planned-command and
+  observed timeline response; no native name guessing or command-offset
+  arithmetic. A single authored operation that expands to multiple native
+  commands is outside the initial suppression contract. Linked occurrences
+  share their definition history: reject claims of independent suppression
+  without an independently authored definition.
+- Apply native configuration only after observing required parameters and
+  feature identities; use config.configure, observed config.table targets,
+  config.row, config.rule, config.activate and timeline.suppress. Check
+  activation errors, active row, stored rows, rule state and geometry.
+  Capture full response evidence; retain explicit diagnostics on failures.
+- Production uses unit-bearing string expressions and a single checkbox
+  per parameter; DEV uses typed scalar units. Start with finite canonical
+  numeric cells, retain production strings only with explicit validated
+  semantics; do not silently claim full compatibility before proof.
+  Escalate actual public compatibility differences.
+- No MitCAD claim, materials/looks/folders/joints/rule-condition DSL or
+  arbitrary history groups. No new lifecycle or feature manager.
+
+## Ordered work and checkpoints
+
+A. Native integration: one synthetic parametric solid with named native
+   cut, 3 rows, disabled/enabled rule, suppress/restore, save/reopen, change
+   row while drive enabled, disable and restore the active row. Verify
+   dimensions, volume, table/feature identity, and independent direct
+   parameters.change vs rule reactivation semantics. Native-only tests
+   use no frontend/engine. This isolates the unknown 0.54.1 interaction.
+B. Frontend/IR parity contract, validation and compiler integration;
+   backend translation with observed feature IDs. Tests for invalid
+   column/cell counts/types/units, drive targets, ambiguity and ownership.
+C. Public native table, suppression and independent drive examples;
+   qualify consumer-shaped four-arc clamp and single native panel-pin
+   cut, including separate reusable components and linked definition
+   semantics as supported. Avoid synthetic probe as sole consumer evidence.
+D. Full exact-head regression, permanent acceptance and immutable snapshot.
+   Actual catalog geometry and independent STEP (0.05 mm) remain CAD track.
+
+Reuse known production behavior rather than redesigning. Document any
+unresolved API deviations before implementing them. No production Forge
+or catalog edits. Parallel #374 track remains independent; Change 0134
+reserved after staged Change 0133.

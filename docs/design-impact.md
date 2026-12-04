@@ -114,3 +114,16 @@ intent, observed mirror/source IDs, independent connector verification.
 REQ-016: no reflection through occurrence placement. REQ-015: compare
 MitCAD body mirror but do not claim qualification. See [change 0043](changes/0043-shape-mirroring.md).
 Explicit result/source-retention semantics pending approval.
+
+## S90 configuration review (Change 0134)
+
+REQ-017 obtains named row/drive behavior; REQ-013/014 share parameter and
+history dependencies. Final-model metadata must not change Shape geometry or
+Component definition semantics. Compiler collects the configuration only at
+the final design boundary, IR owns typed references and rows, adapter binds
+actual native identities after geometry and activates one native table. No
+second execution subsystem, generated geometry variants, or backend IDs in
+public authoring. Linked occurrences share definition history; independent
+suppression requires independent definitions. REQ-015 remains unproven for
+this feature outside SolidCraft. See Change 0134 for planned proofs and
+compatibility boundaries.
