@@ -135,3 +135,12 @@ scope. They execute normally and active functions are marked `legacy-pending`
 in the review inventory. No new modeling tests belong there. Remove this
 transitional root as ownership and assertions are reviewed; never mistake
 legacy-pending for waived coverage or reviewed documentation.
+
+## Step0084 review policy
+
+Keep reviewed test bodies and independent expected results unchanged when
+moving legacy source tests. Move modules into their actual owner, add
+Given/When/Then descriptions, adjust only import-relative fixture paths if
+needed, and prove identical collected test count. Do not count unreviewed
+native legacy cases as migrated. Review coverage from the generated
+review inventory, not merely the folder names.

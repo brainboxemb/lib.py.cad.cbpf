@@ -136,21 +136,29 @@ def maintenance_entries(
     refs = _remote_refs(repo)
     tip = refs[ARCHIVE]
     _git(repo, "merge-base", "--is-ancestor", legacy[max(legacy)]["commit"], tip)
-    for ref, commit in refs.items():
+    for name, row in legacy.items():
+        if refs.get(f"{TAG_PREFIX}{name}") != row["commit"]:
+            raise ValueError(f"Missing or different immutable tag: {name}")
+    parent = legacy[max(legacy)]["commit"]
+    for ref, commit in sorted(refs.items()):
         name = ref.removeprefix(TAG_PREFIX)
-        if not ref.startswith(TAG_PREFIX) or not STEP.fullmatch(name):
+        if not ref.startswith(TAG_PREFIX) or not STEP.fullmatch(name) or name in legacy:
             continue
-        if name in legacy:
-            if commit != legacy[name]["commit"]:
-                raise ValueError(f"Immutable tag differs: {name}")
-            continue
-        _git(repo, "merge-base", "--is-ancestor", commit, tip)
+        expected = f"step{int(max(rows)[4:]) + 1:04d}"
+        source = _git(repo, "rev-parse", f"{commit}^2")
         if (
-            _git(repo, "show", f"{commit}:step.txt") != name
+            name != expected
+            or _git(repo, "rev-parse", f"{commit}^1") != parent
+            or _git(repo, "show", f"{commit}:step.txt") != name
             or _git(repo, "show", "-s", "--format=%s", commit) != f"Archive {name}"
+            or _git(repo, "rev-parse", f"{source}^{{tree}}")
+            != _git(repo, "rev-parse", f"{commit}^{{tree}}")
         ):
             raise ValueError(f"Invalid archived milestone: {name}")
-        rows[name] = {"step": name, "archive": commit, "source": commit}
+        rows[name] = {"step": name, "archive": commit, "source": source}
+        parent = commit
+    if parent != tip:
+        raise ValueError("Archive tip differs from complete tagged history")
     names = sorted(rows) if selection == "all" else [selection]
     if qualify:
         if selection == "step0000":

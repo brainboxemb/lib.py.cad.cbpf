@@ -471,3 +471,40 @@ def test_root_snapshot_preserves_historical_qualification(tmp_path: Path) -> Non
     assert not generator._matches_step(
         "step0083", active, git("rev-parse", "HEAD"), False
     )
+
+
+def test_accepted_root_history_and_current_plan(tmp_path: Path) -> None:
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(tmp_path), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    (tmp_path / "step.txt").write_text("step0083\n")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src/model.py").write_text("unchanged")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/plan.md").write_text("old plan")
+    git("add", ".")
+    git("commit", "-m", "accepted S83")
+    original = git("rev-parse", "HEAD")
+    git("tag", "snapshot/step0083")
+    git("update-ref", "refs/remotes/origin/main", original)
+    (tmp_path / "step.txt").write_text("step0084\n")
+    (tmp_path / "docs/plan.md").write_text("current development plan")
+    git("commit", "-am", "S84")
+    active = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/dev", active)
+    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
+
+    assert generator._step_source(active, "step0083") == original
+    assert generator._matches_step("step0083", original, active, False)
+    assert not generator._matches_step("step0084", original, active, False)
+    output = tmp_path / "site"
+    generator.generate(output)
+    for lane in (output, output / "dev"):
+        page = (lane / "guide/plan/index.md").read_text()
+        assert "current development plan" in page
+        assert "old plan" not in page

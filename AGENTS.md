@@ -1,6 +1,6 @@
 # Agent guidance
 
-Read this file and README.md, docs/plan.md, docs/handoff.md, requirements.md, architecture.md and design-impact.md on the active development track before implementation. The default authoritative working track is dev; use exp or another named track only when explicitly selected. Inspect live issues and PRs. If an explicitly selected new track is not initialized, read its approved baseline proposal.
+Read this file and README.md, docs/plan.md, docs/handoff.md, docs/requirements.md, docs/architecture.md and docs/design-impact.md on the active development track before implementation. The default authoritative working track is dev; use exp or another named track only when explicitly selected. Inspect live issues and PRs. If an explicitly selected new track is not initialized, read its approved baseline proposal.
 
 Follow [meta.cad.solidcraft](https://github.com/brainboxemb/meta.cad.solidcraft/tree/main):
 [Python coding style](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/python-coding-style.md),

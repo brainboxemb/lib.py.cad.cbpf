@@ -11,25 +11,27 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | --- | --- | --- |
 | S81 | Test architecture adoption | Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated |
 | S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open |
-| S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Active #365 / #364, Change 0106; 83 historical trees verified, root migration candidate |
+| S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified |
+| S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Active #366 / Change 0107 |
 | Later | Remaining modeling and consumer requirements | Reconcile with actual open issues, not old step reservations |
 
 CI Change 0103 continues with shared support dependency selection (#360,
 accepted d5736c18). Ordinary Markdown-only edits do not need software
 qualification. Keep build.yml branch-local, final qualification in ci.yml,
-and work through independent packages during CI. Consumer #380 is separate
-and retains high priority. #344 is superseded, not a future step.
+and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently
+qualified the S83 root layout (47327918934). #349 remains open for generic
+datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
 
 ## Backlog and open requirements
 
 Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
-The broader documentation/readability and test-ownership review remains
-open for a separate discussion after S83. After it, review priorities with the maintainer; these are
-not allocated step numbers.
+S84 addresses the bounded documentation/readability and test-ownership review.
+After S84, review modeling priorities with the maintainer; the remaining
+backlog items are not allocated step numbers.
 
 | Area | Open tracking |
 | --- | --- |
-| CAD consumer parity and associative placement | #180, #349, #210, #249, #302 |
+| CAD consumer parity and associative placement | #349, #210, #249, #302; #180 consumer baseline accepted |
 | Edge / feature parity and generated topology | #261, #184, #294, #327, #326 |
 | Sketch transformations and profile selection | #103, #303, #304, #297, #291 |
 | Parameter and component dependencies | #145, #122, #288, #314 |

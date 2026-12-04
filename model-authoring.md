@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Version:** S68 (change 0091). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Current guide:** Step0084 (maintenance of Step0082 modeling contracts). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -267,15 +267,15 @@ By default fillet and chamfer modify exactly the selected edges. Add `tangent_ch
 
 Fillet and chamfer accept an optional `name=` for the operation, not the body. `Edges.from_operation("outer_corner", faces=(Faces.FRONT, Faces.BACK))` selects current boundaries of exact generated faces adjoining either specified cardinal face. Omit faces to select all generated-face boundaries. Compose with +. Labels are exact and unique in the receiver history; no new meaning for Feature or feature patterns. The SolidCraft adapter captures exact generated face names only when referenced, and resolves current edge indices on demand. Missing/renamed/split lineage is rejected conservatively. General vertex identity, cut-generated topology, copy/join and Mitcad named operations are not qualified.
 
-Step0073 candidate: same-owner through-all subtraction may use a Box-derived top/bottom datum. Preserve the datum's local origin and axes; do not silently substitute a Face with a different frame. Other owner histories and unsupported moved literal support require an explicit Face or a separately qualified contract.
+Step0073: same-owner through-all subtraction may use a Box-derived top/bottom datum. Preserve the datum's local origin and axes; do not silently substitute a Face with a different frame. Other owner histories and unsupported moved literal support require an explicit Face or a separately qualified contract.
 
 Step0074: fixed-direction straight native slots may move by symbolic X/Y offsets. Native mirror handles contain only the reflected copies, while repeating pattern handles include the seed and generated instances. This avoids duplicate regions in mirror-of-mirror chains.
 
-Step0075 candidate: `Edges.between` also accepts an earlier named modifier and an original profile segment, or two named modifiers. The backend intersects their exact observed current face lineages. Existing two-profile shared-vertex semantics remain unchanged; stale, colliding or nonadjacent provenance fails explicitly.
+Step0075: `Edges.between` also accepts an earlier named modifier and an original profile segment, or two named modifiers. The backend intersects their exact observed current face lineages. Existing two-profile shared-vertex semantics remain unchanged; stale, colliding or nonadjacent provenance fails explicitly.
 
-## Tube family (S77 candidate)
+## Tube family (S77)
 
-`Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence.
+`Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. S82 temporarily holds the expensive native Tube-family and true-offset ellipse Shell performance cases outside the routine gate; do not describe them as passed on the current revision.
 
 ## Reusable drilling compositions (#333)
 
@@ -294,3 +294,52 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 A group is not an independent body or a single named feature-pattern source.
 Exact face-bound groups and symbolic rotation angles remain outside this slice.
+
+## Historical and current cardinal datums (S82)
+
+A cardinal Reference such as `base.front` is authored against that exact
+immutable body intent. An explicit `face(Faces.FRONT)` requests a unique
+native planar face and can fail when several parallel faces exist. Do not
+substitute one for the other. The XZ base can retain its original front and
+back even after later material changes:
+
+```python
+from forge import Circle2D, Direction, Plane, Rectangle2D, Sketch
+
+depth_mm = 10
+with Sketch("Base", plane=Plane.XZ) as sketch:
+    Rectangle2D(60, 40)
+base = sketch.extrude(depth_mm)
+with Sketch("Guide", plane=base.back) as sketch:
+    Rectangle2D(20, 10)
+body = base + sketch.extrude(3)
+with Sketch("Marks", plane=base.front) as sketch:
+    Circle2D(d=4).move(x=15)
+body = body - sketch.extrude(2, dir=Direction.NEGATIVE)
+```
+
+On this XZ base the front is at Y=-depth_mm and the back at Y=0.
+The marks cut the current material receiver, not a recreated base body.
+XY and YZ normal-axis caps follow their authored signed extrusion extents.
+Exact side supports are available for single unpatterned rectangle,
+rounded rectangle and circle profiles. Literal rigid rotation carries the
+authored frame. For bounded extrusion-derived unions with matching support
+normals, a current-body datum uses the exact symbolic outer support of both
+operands and can switch supports after a saved edit. This differs from
+a historical owner datum and the S62 observed highest-face path.
+
+General contour-side extrema, arbitrary cut/intersection extrema, symbolic
+angular bases and unsupported attached/rotated combinations must fail
+rather than invent a frozen numeric support. The HUB75 Center Coupler is
+qualified using historical XZ cap datums and native saved size edits;
+native configuration tables remain a separate capability.
+
+## Check the selected revision
+
+- `snapshot/step0083` and later contain the installable library at their root.
+  Keep older commit-based subdirectory pins if maintaining an older consumer.
+- Read the matching generated API, authoring examples and qualification
+  evidence. The source-only path and simulated connector do not demonstrate
+  native CAD geometry.
+- Check actual saved parameters, geometry and persistence against independent
+  expectations for a new model. A successful command alone is not validation.
