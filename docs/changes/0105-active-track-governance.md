@@ -6,9 +6,12 @@ Move existing live guidance and roadmap to dev, retain prior unresolved
 material, and update the main entry documents without merging main into dev.
 Use branch-local build.yml, and work independently during CI.
 
-Ordinary Markdown-only pushes do not trigger Step qualification. PR checks
-remain visible; a cheap preflight compares event revisions and skips software
-qualification and publication when only Markdown changed. A ready code-changing
+Ordinary Markdown-only pushes and PR updates do not execute Step qualification.
+A cheap preflight may trigger, but skips software qualification and publication
+when only Markdown changed. Use the complete Git diff rather than GitHub path
+filters, which can truncate large changed-file lists; ready PRs compare the
+verified synthetic merge tree to its base so unrelated base changes do not
+cause a build. A ready code-changing
 PR still runs full acceptance, even after a docs-only last commit. Manual
 dispatch and uncertain comparisons build conservatively. Executable YAML
 contracts and all non-Markdown changes remain build-relevant. No changes to

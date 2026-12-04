@@ -6,9 +6,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   push:
     branches: [main, dev]
-    paths-ignore:
-      - '**/*.md'
-      - '*.md'
   workflow_dispatch:
     inputs:
       mode:

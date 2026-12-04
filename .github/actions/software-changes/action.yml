@@ -10,3 +10,7 @@ runs:
     - id: classify
       shell: bash
       run: python "$GITHUB_ACTION_PATH/classify.py"
+    - name: Verify change detection
+      if: steps.classify.outputs.software == 'true'
+      shell: bash
+      run: python -m unittest discover -s "$GITHUB_ACTION_PATH" -p 'test_*.py'

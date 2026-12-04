@@ -16,11 +16,21 @@ def needs_build(event_name, event):
         after = pr["head"]["sha"]
         # Draft feedback is incremental; ready PRs always assess the entire
         # proposed code change, including when the latest commit is docs-only.
-        before = (
-            event.get("before")
-            if pr["draft"] and event["action"] == "synchronize"
-            else pr["base"]["sha"]
-        )
+        if pr["draft"] and event["action"] == "synchronize":
+            before = event.get("before")
+        else:
+            before = pr["base"]["sha"]
+            # The checked-out PR merge commit contains the proposed changes
+            # relative to the current base, excluding unrelated base changes.
+            try:
+                parents = subprocess.check_output(
+                    ["git", "rev-list", "--parents", "-n1", "HEAD"], text=True
+                ).split()
+            except (OSError, subprocess.CalledProcessError):
+                return True
+            if len(parents) != 3 or parents[1:] != [before, after]:
+                return True
+            after = parents[0]
     else:
         return True
     if not all(
