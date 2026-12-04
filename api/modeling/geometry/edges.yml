@@ -54,3 +54,9 @@ usage:
       body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
       body = body.chamfer(2, edges=Edges.between("a", "b"), name="bevel")
       model = body.chamfer(0.5, edges=Edges.between("bevel", "a"))
+
+  - description: Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
+    code: |
+      from forge import Box, Edges, Faces
+      tray = Box(95, 66, 24).shell(2, open=Faces.TOP)
+      model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))

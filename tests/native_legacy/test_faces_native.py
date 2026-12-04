@@ -64,7 +64,7 @@ def test_native_faces(case):
             }
             if case == "rotated":
                 expected[Faces.TOP] = (2, 30)
-            selectors = list(Faces) if case == "face_selection" else [Faces.TOP]
+            selectors = list(expected) if case == "face_selection" else [Faces.TOP]
             for selector in selectors:
                 bound = backend._resolve_face(Face(source, selector), body_name)
                 axis, coordinate = expected[selector]

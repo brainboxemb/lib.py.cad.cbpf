@@ -377,10 +377,10 @@ class Shape:
         return result
 
     def face(self, selector: Faces) -> Face:
-        """Select an actual planar face by its owner-local outward normal.
+        """Select a planar cardinal or exact shell-relative face.
 
         Args:
-            selector: One of the six cardinal Faces values.
+            selector: Cardinal or explicit shell-relative Faces value.
 
         Returns:
             An immutable unresolved face reference, not a construction datum.

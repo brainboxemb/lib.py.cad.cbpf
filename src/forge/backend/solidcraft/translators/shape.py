@@ -102,6 +102,8 @@ class PlannedCommand:
     presentation_owner: int | None = None
     revolution: RevolvePlan | None = None
     loft: LoftPlan | None = None
+    shell: ShellIR | None = None
+    edge_owner: ShapeIR | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -606,6 +608,7 @@ class ShapeTranslator:
                     ),
                     source,
                     expected_name=shape.name,
+                    shell=geometry,
                 )
             )
             return len(commands) - 1
@@ -672,6 +675,7 @@ class ShapeTranslator:
                     ),
                     named_source=provenance,
                     named_transforms=transforms,
+                    edge_owner=geometry.source,
                 )
             )
             return len(commands) - 1

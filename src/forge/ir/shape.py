@@ -49,6 +49,7 @@ from forge.ir.sketch import (
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from forge.shared.geometry.direction import Direction
+from forge.shared.geometry.faces import CARDINAL_FACES
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 from forge.shared.geometry.plane import standard_frame
 from forge.shared.geometry.rotation import Matrix3, rotation_matrix
@@ -868,7 +869,7 @@ class Face:
         ):
             raise ForgeError(
                 "INVALID_FACE_REFERENCE",
-                "Expected a Shape and a cardinal Faces value.",
+                "Expected a Shape and a cardinal Faces or shell-relative value.",
                 "model_definition",
             )
 
@@ -1304,7 +1305,7 @@ class ShellIR(SourceOperationIR):
             not isinstance(self.source, ShapeIR)
             or not isinstance(self.open_faces, tuple)
             or not self.open_faces
-            or not all(isinstance(face, Faces) for face in self.open_faces)
+            or not all(face in CARDINAL_FACES for face in self.open_faces)
             or len(set(self.open_faces)) != len(self.open_faces)
         ):
             raise ForgeError(

@@ -1,4 +1,4 @@
-# Current design log — Step0086 (S80–S86 decisions)
+# Current design log — Step0087 (S80–S87 decisions)
 
 Design PR #332 records the two-section contract and retained seam acceptance. Loft([foot, tip], name=None) is the initial review candidate. Keep both owner-local symbolic sketch offsets and order; consume both roots. No generic feature manager, rails, arbitrary frame or approximated slices. Dependent on provisional S79; incorporate all S79 corrections before acceptance. No qualification results claimed.
 
@@ -103,3 +103,27 @@ qualified contract. #371 specialized hole API is not needed for this
 consumer pattern; actual catalog migration remains independent.
 Change 0109 / #379 is included as approved archive checkout maintenance;
 no modification to S85's accepted tree or tag.
+
+S86 accepted at 60f1be9f with permanent run 47349397571, extended run
+47349850489 and exact snapshot 277493a2a3767f40f18258e15760533a69da616c.
+Archive checkout plus targeted ancestry took about 3 seconds versus S85's
+216.5 seconds full fetch. The independent consumer #372 remains open.
+
+## Step0087 — shell-relative face references
+
+Change 0119 / #327, approved continuation 2026-12-04. Production pin
+`538faa7e999b5b40c111d1a7c105bbceb15c7ce5` exposes Anchor.INNER_BOTTOM for
+plastic feature positioning and ordinary cardinal / explicit sketch planes.
+DEV preserves its own Face versus Reference distinction and adds shell
+source-relative Faces.INNER_*, OUTER_* and RIM_* plus explicit face pairs
+in Edges.between. No native names in public IR; no new IR shape type.
+Existing six cardinal selection semantics remain unchanged; enum iteration
+now includes new values, so cardinal-only callers must use the six original
+members. The native rim preserves the original exact face identity;
+the inner face carries shell-generated history. Subsequent exact native
+split discriminators are recognized, but multiple surviving faces fail
+as ambiguous, including the O counter after engraving. No largest-area
+heuristic. Reuse existing attached sketches and native edge selection.
+Copy/mirror/rotation and ambiguous source planes remain unsupported;
+MitCAD does not acquire shell-relative support. The isolated tray test
+does not qualify actual Pi STEP parity or the S88 plastic family.

@@ -7,6 +7,7 @@ from typing import Any
 from forge.backend.references import ObservedFace, select_planar_face
 from forge.ir.shape import Face
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.faces import Faces, shell_selector
 from forge.shared.geometry.frame import XYZ
 
 
@@ -22,7 +23,13 @@ class NativeFace:
     name: str | None = None
 
 
-def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeFace:
+def select_face(
+    reference: Face,
+    body: str,
+    response: dict[str, Any],
+    *,
+    exact_name: str | None = None,
+) -> NativeFace:
     """Require one native planar match; use its pick point, not its centroid."""
     if response.get("body") != body or not isinstance(response.get("faces"), list):
         raise _invalid("Face query did not identify the requested body.")
@@ -46,6 +53,39 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
                 None if point is None else _xyz(point),
             )
         )
+    relative = shell_selector(reference.selector)
+    if relative is not None:
+        if exact_name is None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Shell-relative faces require observed native shell lineage.",
+                "backend_execution",
+            )
+        role, cardinal = relative
+        if role == "inner":
+            cardinal = {
+                Faces.TOP: Faces.BOTTOM,
+                Faces.BOTTOM: Faces.TOP,
+                Faces.FRONT: Faces.BACK,
+                Faces.BACK: Faces.FRONT,
+                Faces.LEFT: Faces.RIGHT,
+                Faces.RIGHT: Faces.LEFT,
+            }[cardinal]
+        reference = Face(reference.owner, cardinal)
+        matches = [
+            item
+            for item in observations
+            if _same_lineage(entries[item.handle].get("name"), exact_name)
+        ]
+        if len(matches) > 1:
+            raise ForgeError(
+                "AMBIGUOUS_FACE",
+                f"Multiple surviving native faces of shell lineage {exact_name}.",
+                "backend_execution",
+            )
+        observations = [
+            item for item in matches if entries[item.handle].get("exact") is True
+        ]
     selected = select_planar_face(reference, body, observations)
     index, actual = selected.handle, selected.normal
     assert actual is not None
@@ -63,6 +103,13 @@ def select_face(reference: Face, body: str, response: dict[str, Any]) -> NativeF
     if name is not None and (not isinstance(name, str) or not name):
         raise _invalid("Invalid native face name.")
     return NativeFace(body, index, _xyz(entry["point"]), actual, exact, name)
+
+
+def _same_lineage(name: object, source: str) -> bool:
+    """Recognize an exact original name or a native split discriminator."""
+    if not isinstance(name, str):
+        return False
+    return name == source or (name.startswith(source + "#[") and name.endswith("]"))
 
 
 def _xyz(value: object) -> XYZ:

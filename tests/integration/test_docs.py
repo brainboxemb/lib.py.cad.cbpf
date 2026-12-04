@@ -240,14 +240,11 @@ def test_public_api_and_qualified_evidence() -> None:
 
     geometry = {item["name"]: item for item in data["geometry_types"]}
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
-    assert {item["name"] for item in geometry["Faces"]["values"]} == {
-        "TOP",
-        "BOTTOM",
-        "LEFT",
-        "RIGHT",
-        "FRONT",
-        "BACK",
+    cardinals = {"TOP", "BOTTOM", "LEFT", "RIGHT", "FRONT", "BACK"}
+    expected_faces = cardinals | {
+        f"{role}_{face}" for role in ("INNER", "OUTER", "RIM") for face in cardinals
     }
+    assert {item["name"] for item in geometry["Faces"]["values"]} == expected_faces
     anchor = {item["name"]: item for item in geometry["Anchor"]["values"]}
     assert len(anchor) == 29
     assert anchor["UP"]["alias_of"] == "TOP"
