@@ -94,10 +94,17 @@ def _source_modules(step: Path) -> list[tuple[Path, str, bool]]:
         else:
             raise ValueError(f"Unknown unit test owner: {path}")
     integration = step / "tests/integration"
-    for path in sorted(integration.glob("test_*.py")):
-        rows.append((path, "integration.legacy", False))
-    for path in sorted((integration / "source").rglob("test_*.py")):
-        rows.append((path, "integration.source", True))
+    roots = native_roots(step)
+    for path in sorted(integration.rglob("test_*.py")):
+        if any(path.is_relative_to(root) for root in roots):
+            continue
+        relative = path.relative_to(integration)
+        if len(relative.parts) == 1:
+            rows.append((path, "integration.legacy", False))
+        elif relative.parts[0] == "source":
+            rows.append((path, "integration.source", True))
+        else:
+            raise ValueError(f"Unknown integration test owner: {path}")
     return rows
 
 
@@ -189,7 +196,9 @@ def _validate_imports(tree: ast.AST, path: Path, owner: str) -> None:
         if any(
             name == "forge" or name.startswith(frontend + concrete) for name in names
         ):
-            raise ValueError(f"Engine test crosses frontend/concrete backend boundary: {path}")
+            raise ValueError(
+                f"Engine test crosses frontend/concrete backend boundary: {path}"
+            )
     elif owner == "unit.shared":
         if any(
             (name == "forge" or name.startswith("forge."))

@@ -57,9 +57,17 @@ def test_review_inventory_records_owners_and_source(snapshot):
     step, _ = snapshot
     rows = review_inventory(step)
     assert [row["owner"] for row in rows] == [
-        "backend", "forge", "extended", "integration.legacy"
+        "backend",
+        "forge",
+        "extended",
+        "integration.legacy",
     ]
-    assert [row["scope"] for row in rows] == ["primary", "primary", "extended", "source"]
+    assert [row["scope"] for row in rows] == [
+        "primary",
+        "primary",
+        "extended",
+        "source",
+    ]
     assert all(row["line"] == 4 for row in rows)
     assert all("Then:" in row["contract"] for row in rows)
     assert rows[-1]["documentation_status"] == "legacy-pending"
@@ -210,16 +218,22 @@ def test_source_review_includes_pending_legacy_and_documented_owners(snapshot):
         assert row["documentation_status"] == "documented"
         assert row["scope"] == "source"
     assert by_source["tests/unit/test_old.py"]["test"] == "TestOld.test_existing"
-    assert by_source["tests/unit/test_old.py"]["documentation_status"] == "legacy-pending"
+    assert (
+        by_source["tests/unit/test_old.py"]["documentation_status"] == "legacy-pending"
+    )
 
 
 @pytest.mark.parametrize(
     "contract",
     [
         _BODY.replace("Given: A known input.", "Given:"),
-        _BODY.replace("Given: A known input.", "Given: A known input.\n    Given: Again."),
-        _BODY.replace("Given: A known input.\n    When: The owning operation runs.",
-                      "When: The owning operation runs.\n    Given: A known input."),
+        _BODY.replace(
+            "Given: A known input.", "Given: A known input.\n    Given: Again."
+        ),
+        _BODY.replace(
+            "Given: A known input.\n    When: The owning operation runs.",
+            "When: The owning operation runs.\n    Given: A known input.",
+        ),
     ],
 )
 def test_source_review_rejects_empty_repeated_or_unordered_contract(snapshot, contract):
@@ -228,4 +242,14 @@ def test_source_review_rejects_empty_repeated_or_unordered_contract(snapshot, co
     target.parent.mkdir()
     target.write_text(contract)
     with pytest.raises(ValueError, match="contract"):
+        review_inventory(step)
+
+
+@pytest.mark.parametrize("folder", ["unit/unowned", "integration/unowned"])
+def test_unowned_source_directories_cannot_escape_inventory(snapshot, folder):
+    step, _ = snapshot
+    target = step / "tests" / folder / "test_unknown.py"
+    target.parent.mkdir(parents=True)
+    target.write_text(_BODY)
+    with pytest.raises(ValueError, match="Unknown .* test owner"):
         review_inventory(step)
