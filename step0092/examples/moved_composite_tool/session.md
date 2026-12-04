@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.374797,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 2.8576460000000004,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -151,7 +151,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box2\"\n  ],\n  \"feature\": 2,\n  \"ms\": 2.455562,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box2\"\n  ],\n  \"feature\": 2,\n  \"ms\": 1.3591630000000001,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -207,7 +207,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [\n    \"Box2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 10.391646,\n  \"name\": \"Box3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [\n    \"Box2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 5.77988,\n  \"name\": \"Box3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -259,7 +259,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [\n    \"Box2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 0.079518,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Box2\"\n  ],\n  \"changed_bodies\": [\n    \"Box2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 0.055173,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -309,7 +309,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 5.27769,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Box2\"\n  ],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 2.949504,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Box2\"\n  ],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -385,7 +385,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bytes\": 42331,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0092/native-workers/worker-1/examples/moved_composite_tool/model.sc\"\n}",
+        "text": "{\n  \"bytes\": 42336,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0092/native-workers/worker-1/examples/moved_composite_tool/model.sc\"\n}",
         "type": "text"
       }
     ]
