@@ -130,3 +130,39 @@ operations:
     return_type: forge.Occurrence
     evidence: forge.Occurrence
     evidence_case: linked_copy
+  components.move-component:
+    symbols: [forge.Component.move]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.rotate-component:
+    symbols: [forge.Component.rotate]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.at-component:
+    symbols: [forge.Component.at]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.move-occurrence:
+    symbols: [forge.Occurrence.move]
+    owner: forge.Occurrence
+    return_type: forge.Occurrence
+    evidence: forge.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.rotate-occurrence:
+    symbols: [forge.Occurrence.rotate]
+    owner: forge.Occurrence
+    return_type: forge.Occurrence
+    evidence: forge.ir.PlacementIR
+    evidence_case: occurrence_placement
+  components.at-occurrence:
+    symbols: [forge.Occurrence.at]
+    owner: forge.Occurrence
+    return_type: forge.Occurrence
+    evidence: forge.ir.PlacementIR
+    evidence_case: occurrence_placement

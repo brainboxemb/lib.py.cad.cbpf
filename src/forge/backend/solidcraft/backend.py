@@ -14,20 +14,23 @@ from forge.backend import (
     ComponentResult,
     ExecutionResult,
     OccurrenceResult,
+    PlacementResult,
 )
 from forge.backend.solidcraft.commands import Command, MoveCommand
 from forge.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
     CopyOccurrenceCommand,
     CreateComponentCommand,
+    PlaceOccurrenceCommand,
 )
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
-from forge.ir.component import ComponentIR, OccurrenceIR
+from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
+from forge.ir.pose import Matrix4, Pose
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -122,7 +125,8 @@ class SolidCraftBackend(Backend):
                     "backend_translation",
                 )
             if any(
-                isinstance(obj, (ComponentIR, OccurrenceIR)) for obj in model.objects
+                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+                for obj in model.objects
             ):
                 return self._execute_components(model, execution_id)
             bodies, sketches, features = self._execute_solids(model)
@@ -196,11 +200,15 @@ class SolidCraftBackend(Backend):
         components: list[ComponentResult] = []
         occurrences: list[OccurrenceResult] = []
         placed: dict[int, tuple[int, int]] = {}
+        poses: dict[int, Pose] = {}
+        placements: list[PlacementResult] = []
         # Validate all solid plans before making any native edit.
-        groups: list[tuple[ComponentIR | OccurrenceIR | None, ModelIR | None]] = []
+        groups: list[
+            tuple[ComponentIR | OccurrenceIR | PlacementIR | None, ModelIR | None]
+        ] = []
         root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
         for obj in model.objects:
-            if isinstance(obj, (ComponentIR, OccurrenceIR)):
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
                 if root_objects:
                     groups.append((None, ModelIR(tuple(root_objects))))
                     root_objects = []
@@ -218,6 +226,14 @@ class SolidCraftBackend(Backend):
             if group is not None:
                 self._shape_translator.plan_model(group)
         for component, group in groups:
+            if isinstance(component, PlacementIR):
+                key = id(component.target)
+                pose = poses[key].apply(component)
+                occurrence = placed[key][1]
+                observed_pose = self._place_occurrence(occurrence, pose)
+                placements.append(PlacementResult(occurrence, observed_pose))
+                poses[key] = pose
+                continue
             if isinstance(component, OccurrenceIR):
                 source_component, source_occurrence = placed[id(component.source)]
                 copy = CopyOccurrenceCommand(source_occurrence)
@@ -234,6 +250,7 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Invalid linked occurrence identity.")
                 assert isinstance(new_id, int)
                 placed[id(component)] = (source_component, new_id)
+                poses[id(component)] = poses[id(component.source)]
                 occurrences.append(
                     OccurrenceResult(source_component, new_id, source_occurrence)
                 )
@@ -277,6 +294,7 @@ class SolidCraftBackend(Backend):
                     ComponentResult(component_id, occurrence_id, name, local, grounded)
                 )
                 placed[id(component)] = (component_id, occurrence_id)
+                poses[id(component)] = Pose()
                 activate = ActivateComponentCommand(0)
                 self._last_commands += (activate,)
                 active = self._payload(session.call("execute", activate.to_dict()))
@@ -291,7 +309,42 @@ class SolidCraftBackend(Backend):
             tuple(features),
             tuple(components),
             tuple(occurrences),
+            tuple(placements),
         )
+
+    def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
+        """Capture a rigid pose and validate the native column-major response."""
+        matrix = pose.matrix()
+        command = PlaceOccurrenceCommand(occurrence, matrix)
+        self._last_commands += (command,)
+        observed = self._payload(
+            self._require_session().call("execute", command.to_dict())
+        )
+        native = observed.get("transform")
+        if (
+            type(observed.get("occurrence")) is not int
+            or observed["occurrence"] != occurrence
+            or observed.get("pending") is not False
+            or observed.get("reverted", False) is not False
+            or not isinstance(native, list)
+            or len(native) != 4
+            or any(not isinstance(col, list) or len(col) != 4 for col in native)
+        ):
+            raise self._invalid("Invalid or uncaptured occurrence placement.")
+        if any(
+            type(value) not in (int, float) or not math.isfinite(value)
+            for column in native
+            for value in column
+        ):
+            raise self._invalid("Invalid occurrence transform values.")
+        actual = tuple(tuple(float(native[j][i]) for j in range(4)) for i in range(4))
+        if any(
+            not math.isclose(actual[i][j], matrix[i][j], abs_tol=1e-8, rel_tol=1e-9)
+            for i in range(4)
+            for j in range(4)
+        ):
+            raise self._invalid("Native occurrence placement differs from request.")
+        return actual
 
     def _execute_solids(
         self, model: ModelIR

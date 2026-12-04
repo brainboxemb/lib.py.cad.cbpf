@@ -1,14 +1,17 @@
-# Step0017 design log — Linked component copy
+# Step0018 — Occurrence placement
 
-Approved change 0040 (#93). S16 permanent qualification 46638412473
-passed; S1–S16 remain frozen. Copy creates a separate occurrence
-of the same definition and inherits the source occurrence pose.
-No geometry rebuild or deep copy. The ordered model-local source
-reference is serialized by root index, never by native ID or name.
-Production comparison: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
-Preserve linked copy and inherited pose; name and placement arguments
-are deferred. Rotation and independent absolute/relative placement are
-S18; locking S19; nested components S20; mirroring separately reviewed.
+Approved change 0041 (#96). S17 permanent qualification 46641956689 passed.
+Local geometry and ordered occurrence actions remain separate. Copy inherits
+the pose at copy time. Placement methods act on the same handle; Shape methods
+retain their immutable semantics. Relative moves use parent axes, rotation
+uses own origin and parent X/Y/Z order; at preserves orientation unless
+explicitly replaced. Native absolute rigid matrix capture validates observed
+identity and pose. No mirror, hierarchy, locking API or arbitrary pivot.
+Production comparison: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, absolute
+Placement and inherited copy pose preserved; imperative methods are an
+experimental extension. Parameter expressions, copy name and placement
+arguments, attachment and full parity deferred. MitCAD grounded-move
+portability gap recorded in change 0041.
 Candidate qualification pending.
 
 ## Carried limitations

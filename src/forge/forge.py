@@ -15,6 +15,7 @@ from forge.frontend.component import Component, Occurrence
 from forge.frontend.primitives2d.shape import Shape2D
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import Sketch
+from forge.ir.component import PlacementIR
 from forge.ir.model import ModelIR
 from forge.run_log import RunLog
 from forge.shared.diagnostics import ForgeError
@@ -211,10 +212,18 @@ class Forge:
             if "model" not in namespace and roots:
                 return ModelIR(
                     tuple(
-                        obj.to_ir()
+                        obj if isinstance(obj, PlacementIR) else obj.to_ir()
                         for obj in roots.values()
                         if isinstance(
-                            obj, (Shape, Shape2D, Sketch, Component, Occurrence)
+                            obj,
+                            (
+                                Shape,
+                                Shape2D,
+                                Sketch,
+                                Component,
+                                Occurrence,
+                                PlacementIR,
+                            ),
                         )
                     )
                 )
@@ -238,7 +247,13 @@ class Forge:
                     "model_load",
                     details={"actual_type": type(model).__name__},
                 )
-            return ModelIR((model.to_ir(),))
+            intent = model.to_ir()
+            actions = tuple(
+                obj
+                for obj in roots.values()
+                if isinstance(obj, PlacementIR) and obj.target is intent
+            )
+            return ModelIR((intent, *actions))
         except ForgeError as error:
             error.locate(path, self._source_line(path, error))
             raise

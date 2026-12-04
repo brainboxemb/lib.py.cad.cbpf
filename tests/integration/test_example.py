@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0017'); "
+        "assert not requires('forge-dev-step0018'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -652,6 +652,67 @@ def test_bad_copy_identity(payload):
     ir = forge.load_model(folder / "model.py")
     fixture = json.loads((folder / "connector-fixture.json").read_text())[:6]
     fixture[-1]["response"]["result"]["content"][0]["text"] = json.dumps(payload)
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
+    with forge:
+        with pytest.raises(ForgeError) as error:
+            forge.execute(ir)
+    assert error.value.code == "BACKEND_INVALID_RESPONSE"
+
+
+def test_occurrence_placement_connector():
+    folder = STEP / "examples/occurrence_placement"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ir)
+    assert len(result.created_components) == 1
+    assert len(result.created_occurrences) == 2
+    assert len(result.placements) == 6
+    assert result.created_bodies == ("LocalBox",)
+    assert result.placements[-1].transform[0][3] == -120
+    assert result.placements[-2].transform[0][3] == 120
+    assert [item["request"] for item in backend.trace if "request" in item] == [
+        item["request"] for item in fixture
+    ]
+    evidence = Path(os.environ["FORGE_EVIDENCE"]) / "examples"
+    output = evidence / "occurrence_placement"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    simulated = evidence / "stub_occurrence_placement"
+    simulated.mkdir(parents=True, exist_ok=True)
+    (simulated / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [
+                    command.to_dict() for command in backend.last_commands
+                ],
+            },
+            indent=2,
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("pending", True), ("reverted", True), ("occurrence", 99), ("transform", [])],
+)
+def test_invalid_placement_response(field, value):
+    folder = STEP / "examples/occurrence_placement"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    fixture = json.loads((folder / "connector-fixture.json").read_text())[:7]
+    message = fixture[-1]["response"]["result"]["content"][0]
+    payload = json.loads(message["text"])
+    payload[field] = value
+    message["text"] = json.dumps(payload)
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
     with forge:
         with pytest.raises(ForgeError) as error:

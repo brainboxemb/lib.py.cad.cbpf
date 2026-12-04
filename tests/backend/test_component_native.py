@@ -288,6 +288,110 @@ def test_native_linked_copy():
     )
 
 
+def test_native_occurrence_placement():
+    evidence = Path(os.environ["FORGE_EVIDENCE"])
+    runtime = json.loads((evidence / "runtime.json").read_text())
+    output = evidence / "examples/occurrence_placement"
+    output.mkdir(parents=True, exist_ok=True)
+    command = (
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-v",
+        f"{output}:{output}",
+        runtime["image_id"],
+        "solidcraft-cli",
+    )
+    forge = Forge()
+    forge.configure_logging(output / "logs")
+    ir = forge.load_model(STEP / "examples/occurrence_placement/model.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    try:
+        with forge:
+            result = forge.execute(ir)
+            tree = _tree(backend)
+            bodies = sorted(forge.measure(), key=lambda body: body.minimum)
+            forge.save(output / "model.sc")
+            forge.screenshot(output / "preview.png")
+    finally:
+        (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    (output / "components.json").write_text(json.dumps(tree, indent=2))
+    (part,) = result.created_components
+    early, right = result.created_occurrences
+    assert early.component == right.component == part.component
+    assert early.source == right.source == part.occurrence
+    nodes = {node["id"]: node for node in tree["components"]}
+    assert tree["active"] == 0
+    assert set(nodes) == {0, part.component}
+    definition = nodes[part.component]
+    assert definition["bodies"] == list(part.bodies)
+    assert len(part.bodies) == 1
+    placements = {item["id"]: item for item in definition["occurrences"]}
+    assert set(placements) == {part.occurrence, early.occurrence, right.occurrence}
+    assert placements[part.occurrence]["grounded"] == part.grounded
+    expected = {
+        part.occurrence: [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [-120, 0, 0, 1]],
+        early.occurrence: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+        right.occurrence: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [120, 0, 0, 1]],
+    }
+    for identity, matrix in expected.items():
+        for actual, wanted in zip(placements[identity]["transform"], matrix):
+            assert actual == pytest.approx(wanted, abs=1e-8)
+    commands = [cmd.to_dict()["command"] for cmd in backend.last_commands]
+    assert commands.count("component.create") == 1
+    assert commands.count("solid.box") == 1
+    assert commands.count("occurrence.copy") == 2
+    assert commands.count("occurrence.move") == 6
+    assert len(bodies) == 3
+    for body, minimum, maximum in zip(
+        bodies,
+        [(-140, -20, -5), (-20, -20, -5), (100, -20, -5)],
+        [(-100, 40, 5), (40, 20, 5), (160, 20, 5)],
+    ):
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(24000)
+        assert body.minimum == pytest.approx(minimum)
+        assert body.maximum == pytest.approx(maximum)
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh = Forge()
+    fresh.configure_backend(reopened)
+    with fresh:
+        reopened._require_session().call(
+            "execute",
+            {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
+        )
+        after = _tree(reopened)
+        after_bodies = sorted(fresh.measure(), key=lambda body: body.minimum)
+    after_nodes = {node["id"]: node for node in after["components"]}
+    assert after_nodes[part.component] == definition
+    assert after_bodies == bodies
+    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+                "definition_body_count": 1,
+                "occurrence_count": 3,
+            },
+            indent=2,
+        )
+    )
+
+
 def _tree(backend):
     return backend._payload(
         backend._require_session().call(

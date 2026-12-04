@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from forge.ir.component import ComponentIR, OccurrenceIR
+from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -16,12 +16,20 @@ class ModelIR:
         objects: Geometry definitions in declaration order.
     """
 
-    objects: tuple[ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR, ...]
+    objects: tuple[
+        ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR, ...
+    ]
 
     def __post_init__(self) -> None:
         """Validate model-local occurrence dependencies by identity."""
         seen: set[int] = set()
         for obj in self.objects:
+            if isinstance(obj, PlacementIR) and id(obj.target) not in seen:
+                raise ForgeError(
+                    "INVALID_PLACEMENT_TARGET",
+                    "Placement must target an earlier model root.",
+                    "model_definition",
+                )
             if isinstance(obj, OccurrenceIR) and (
                 not isinstance(obj.source, (ComponentIR, OccurrenceIR))
                 or id(obj.source) not in seen
@@ -47,6 +55,8 @@ class ModelIR:
             "objects": [
                 obj.to_dict(indices[id(obj.source)])
                 if isinstance(obj, OccurrenceIR)
+                else obj.to_dict(indices[id(obj.target)])
+                if isinstance(obj, PlacementIR)
                 else obj.to_dict()
                 for obj in self.objects
             ],

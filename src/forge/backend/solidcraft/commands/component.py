@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from forge.backend.solidcraft.commands.command import Command
+from forge.ir.pose import Matrix4
 
 
 @dataclass(frozen=True)
@@ -44,4 +45,24 @@ class CopyOccurrenceCommand(Command):
         return {
             "command": "occurrence.copy",
             "params": {"occurrence": self.occurrence},
+        }
+
+
+@dataclass(frozen=True)
+class PlaceOccurrenceCommand(Command):
+    """Capture a proper rigid occurrence pose using its observed ID."""
+
+    occurrence: int
+    matrix: Matrix4
+
+    def to_dict(self) -> dict[str, object]:
+        """Return a row-major native absolute placement request."""
+        return {
+            "command": "occurrence.move",
+            "params": {
+                "occurrence": self.occurrence,
+                "to_matrix": [list(row) for row in self.matrix],
+                "capture": True,
+                "move_grounded": True,
+            },
         }

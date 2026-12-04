@@ -1,7 +1,7 @@
 """Backend-independent model intent."""
 
 from forge.ir.box import BoxIR
-from forge.ir.component import ComponentIR, OccurrenceIR
+from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
@@ -21,6 +21,7 @@ __all__ = [
     "ExtrudeIR",
     "ModelIR",
     "OccurrenceIR",
+    "PlacementIR",
     "Rectangle2DIR",
     "ShapeIR",
     "SketchIR",
