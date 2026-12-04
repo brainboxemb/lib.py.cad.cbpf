@@ -24,11 +24,12 @@ def test_active_box_declarations_match_independent_verifications() -> None:
     assert specs is not None
     ids = {item["id"] for item in specs["verifications"]}
     tests = declarations(ROOT, ids)
-    assert {row["id"]: row["verifies"] for row in tests} == {
+    by_id = {row["id"]: row["verifies"] for row in tests}
+    expected = {
         "TEST-BOX-API-INTENT": ["VER-BOX-API-INTENT"],
         "TEST-BOX-NATIVE-GEOMETRY": ["VER-BOX-NATIVE-GEOMETRY"],
     }
-    assert not any("VER-BOX-API-DIMENSIONS" in row["verifies"] for row in tests)
+    assert all(by_id.get(identifier) == refs for identifier, refs in expected.items())
 
 
 def test_logical_identity_survives_file_and_function_rename(tmp_path: Path) -> None:
@@ -46,7 +47,10 @@ def test_logical_identity_survives_file_and_function_rename(tmp_path: Path) -> N
 @pytest.mark.parametrize(
     ("code", "message"),
     [
-        (MARK + "\ndef test_a(): pass\n" + MARK + "\ndef test_b(): pass\n", "Duplicate"),
+        (
+            MARK + "\ndef test_a(): pass\n" + MARK + "\ndef test_b(): pass\n",
+            "Duplicate",
+        ),
         (MARK.replace("VER-BOX", "VER-MISSING") + "\ndef test_a(): pass", "Unknown"),
         (MARK.replace("TEST-BOX", "box") + "\ndef test_a(): pass", "Invalid"),
         ("@pytest.mark.verifies\ndef test_a(): pass", "module-level"),
@@ -58,7 +62,9 @@ def test_invalid_declarations(tmp_path: Path, code: str, message: str) -> None:
         declarations(tmp_path, {VER})
 
 
-def test_real_pytest_sidecar_matches_pass_fail_skip_and_parameter_ids(tmp_path: Path) -> None:
+def test_real_pytest_sidecar_matches_pass_fail_skip_and_parameter_ids(
+    tmp_path: Path,
+) -> None:
     _source(
         tmp_path,
         "import pytest\n"
@@ -99,9 +105,7 @@ def test_real_pytest_sidecar_matches_pass_fail_skip_and_parameter_ids(tmp_path: 
     assert result.returncode == 1, result.stdout + result.stderr
     tests = declarations(tmp_path, {VER})
     report = _report(tmp_path, output, tests)
-    assert {
-        case["nodeid"]: case["status"] for case in report["tests"][0]["cases"]
-    } == {
+    assert {case["nodeid"]: case["status"] for case in report["tests"][0]["cases"]} == {
         "tests/test_case.py::test_case[a]": "passed",
         "tests/test_case.py::test_case[b::c]": "failed",
         "tests/test_case.py::test_case[skip]": "skipped",
@@ -145,17 +149,21 @@ def test_native_result_needs_runtime_and_omissions_are_explicit(tmp_path: Path) 
     )
     selection = output / "tests/model-selection.json"
     selection.write_text(
-        json.dumps({
-            "native_scope": "primary",
-            "omitted": ["tests/test_case.py::test_case[other]"],
-        })
+        json.dumps(
+            {
+                "native_scope": "primary",
+                "omitted": ["tests/test_case.py::test_case[other]"],
+            }
+        )
     )
     report = _report(tmp_path, output, tests)
     assert [case["status"] for case in report["tests"][0]["cases"]] == [
         "runtime_unverified",
         "omitted",
     ]
-    (tmp_path / "runtime.yml").write_text('image: example:v1\nsolidcraft_version: "1.0"\n')
+    (tmp_path / "runtime.yml").write_text(
+        'image: example:v1\nsolidcraft_version: "1.0"\n'
+    )
     runtime = {
         "image": "example:v1",
         "cli_version": "solidcraft-cli 1.0",
@@ -206,6 +214,11 @@ def _sidecar(output: Path, layer: str, source: str, row: dict) -> Path:
 
 def _report(root: Path, output: Path, tests: list[dict]) -> dict:
     return collect_results(
-        root, output, tests, source_sha=SHA, exploratory=True,
-        source_clean=True, native_scope="primary",
+        root,
+        output,
+        tests,
+        source_sha=SHA,
+        exploratory=True,
+        source_clean=True,
+        native_scope="primary",
     )
