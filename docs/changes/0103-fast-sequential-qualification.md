@@ -405,3 +405,28 @@ snapshot after review of unique coverage.
 ## Accepted sequencing — Step0081 test architecture adoption
 
 Maintainer 2026-12-04 explicitly requests actual adoption now and authorizes moving unaccepted step numbers. S81 is the test architecture snapshot, based on accepted S80 with unchanged library source, API, runtime and examples. #344 moves to S82 or later and must be rebuilt after S81 acceptance. Adopt the qualified #356 owner tests, retain every remaining native test in a clearly named transitional integration inventory until reviewed, and retain every source test not replaced by qualified owner cases. No blanket reduction in coverage. Preserve documented example and composition evidence; record migration gaps explicitly. Do not copy the diagnostic workflow into production. Qualify, merge and publish S81 before resuming modeling.
+
+## S81 qualification checkpoint and scope review
+
+Ready run 47304404857 passed: 393 exact primary native nodes, 1046 units,
+52 source integration cases, 154 tooling tests, docs and composition evidence.
+The 160.7 s runner / 112.8 s native result is a no-reduction baseline for S81.
+31 documented functions, 569 pending. Do not equate this with a full review.
+
+Maintainer correction: #344 is superseded by CAD #380, not deferred to a
+new step; it is closed with its historical branch retained. The actual
+consumer blocker #349 remains distinct. This supersedes the earlier S82
+reservation in this document; no new coupler implementation in Forge.
+
+Before accepting S81, move actual protocol, radius constraint and old runtime
+file compatibility tests to direct adapter integration; preserve every
+assertion and fixture. Move the three existing extended consumer modules to
+the owned extended root and two retired Mitcad modules to retired. Do not
+change their qualification scope. Split expensive public Tube saved-edit
+matrices: primary retains all five initial anchor geometries and full
+representative Z/rectangular saved edits. The complete X/Y/oval edit sequences
+move to Extended, with identical numeric assertions. All documented examples,
+direct Shell true offset/open ends and saved edits stay primary. No composition
+proof nodes reference the Tube matrix. Full original coverage stays executable;
+record exact old/new node mapping, run primary and independently prove
+extended. Remaining old tests stay explicitly pending; no invented review.
