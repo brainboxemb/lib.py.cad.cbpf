@@ -679,12 +679,9 @@ class SolidCraftBackend(Backend):
                     section_ids.append(sketch_id)
                     sketches.append(sketch_id)
                 command = command.bind_sections((section_ids[0], section_ids[1]))
-            if (
-                isinstance(command, PatternCommand)
-                and command.feature_source is not None
-            ):
-                command = command.bind_feature(
-                    execution.feature(command.feature_source)
+            if isinstance(command, PatternCommand) and command.feature_sources:
+                command = command.bind_features(
+                    tuple(execution.feature(index) for index in command.feature_sources)
                 )
             if step.pattern_path is not None:
                 if not isinstance(command, PatternCommand):
@@ -884,7 +881,7 @@ class SolidCraftBackend(Backend):
             if isinstance(command, PatternCommand):
                 if (
                     len(identities)
-                    != (1 if command.feature_source is not None else command.count)
+                    != (1 if command.feature_sources else command.count)
                     or target not in identities
                 ):
                     raise self._invalid(
