@@ -115,6 +115,15 @@ def load_geometry_contract(step: Path) -> dict[str, dict[str, Any]]:
     return concepts
 
 
+def specification_api_ids(
+    step: Path, operations: list[dict[str, Any]]
+) -> set[str]:
+    """Resolve canonical operation and geometry IDs from existing API contracts."""
+    return {op["id"] for op in operations} | {
+        concept["concept"] for concept in load_geometry_contract(step).values()
+    }
+
+
 def validate_bindings(
     step: Path, package: Any, operations: list[dict[str, Any]]
 ) -> dict[str, Any]:
@@ -382,7 +391,9 @@ def generate_modeling(
             }
             for entry in types
         ]
-    generate_specifications(step, output, operations)
+    generate_specifications(
+        step, output, specification_api_ids(step, operations)
+    )
     (output / "modeling.json").write_text(
         json.dumps(data, indent=2) + "\n", encoding="utf-8"
     )
