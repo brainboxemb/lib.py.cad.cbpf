@@ -2,18 +2,12 @@
 
 import json
 from dataclasses import asdict
-from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from forge import FRONT, LEFT, Axis, Box, Cylinder, Edges, Faces
-from forge.backend.solidcraft import SolidCraftBackend
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from forge.forge import Forge
 from forge.ir.model import ModelIR
-
-STEP = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize(
@@ -23,27 +17,34 @@ STEP = Path(__file__).resolve().parents[2]
         ("asymmetric", 59940, 59887.5, {"distance_mm": 3, "distance2_mm": 5}),
     ],
 )
-def test_chamfer_native(case, initial, edited, changes):
+def test_chamfer_native(
+    case,
+    initial,
+    edited,
+    changes,
+    native_case,
+    native_query,
+    forge_session,
+    snapshot_examples,
+):
+    """Given: A documented equal or asymmetric chamfer.
+    When: Execute, save, reopen and edit the native distance parameters.
+    Then: The same closed body retains the independently expected material volume.
+    """
     name = f"chamfer_{case}"
-    folder = STEP / "examples" / name
-    output, command = _runtime(name)
-    forge = Forge()
-    model = forge.load_file_model(folder / "model.py")
-    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    folder = snapshot_examples / name
+    output, command = native_case(name)
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
         result = forge.execute(model)
         (before,) = forge.measure()
         assert before.closed and before.volume_mm3 == pytest.approx(initial)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        changed = _query(reopened, "parameters.change", {"changes": changes})
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        changed = native_query(reopened, "parameters.change", {"changes": changes})
         assert changed["errors"] == []
         (after,) = fresh.measure()
         assert after.closed and after.name == before.name
@@ -64,8 +65,6 @@ def test_chamfer_native(case, initial, edited, changes):
             indent=2,
         )
     )
-    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))
 
 
 @pytest.mark.parametrize(
@@ -80,18 +79,21 @@ def test_chamfer_native(case, initial, edited, changes):
         ("hole", [(6, 0, 7.5)], 1),
     ],
 )
-def test_chamfer_uses_shared_selection(case, selector, count):
-    output, command = _runtime("chamfer_selection_" + case)
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
+def test_chamfer_uses_shared_selection(
+    case, selector, count, native_case, forge_session
+):
+    """Given: A body and an exact edge selector of known cardinality.
+    When: Execute the public chamfer through Forge.
+    Then: The native command has the expected edge count and distance-only fields.
+    """
+    output, command = native_case("chamfer_selection_" + case)
     source = Box(80, 50, 15)
     if case == "cylinder":
         source = Cylinder(d=20, h=15)
     elif case == "hole":
         source = source - Cylinder(d=12, h=30)
     model = source.chamfer(1, edges=selector)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         forge.execute(ModelIR((model.to_ir(),)))
         (body,) = forge.measure()
         assert body.closed and body.volume_mm3 > 0
@@ -106,4 +108,3 @@ def test_chamfer_uses_shared_selection(case, selector, count):
         assert "distance2" not in payload["params"]
         assert "flip" not in payload["params"]
         forge.save(output / "model.sc")
-    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

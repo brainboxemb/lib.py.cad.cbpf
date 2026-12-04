@@ -1,5 +1,6 @@
 """Independent consumer and native edit tests for parametric placement."""
 
+import ast
 import json
 import math
 from dataclasses import asdict
@@ -14,6 +15,7 @@ from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-SC-BOX-ANCHOR-EDIT", id="TEST-SC-BOX-ANCHOR-EDIT")
 def test_unmodified_consumer_bottom_box():
     output, command = _runtime("parametric_bottom_box")
     folder = Path(__file__).resolve().parents[2] / "examples/parametric_bottom_box"
@@ -28,9 +30,26 @@ def test_unmodified_consumer_bottom_box():
         (before,) = forge.measure()
         _verify(before, (-20, -15, 0), (20, 15, 10), 12000)
         assert set(_table(backend)) == {"length_mm", "width_mm", "height_mm"}
-        assert [c.to_dict()["command"] for c in backend.last_commands].count(
-            "solid.box"
-        ) == 1
+        (box_command,) = [
+            command.to_dict()
+            for command in backend.last_commands
+            if command.to_dict()["command"] == "solid.box"
+        ]
+        params = box_command["params"]
+        assert [params[key] for key in ("length", "width", "height")] == [
+            "length_mm",
+            "width_mm",
+            "height_mm",
+        ]
+        x, y, z = params["center"]
+        assert (x, y) == (0, 0)
+        assert isinstance(z, str)
+        dependencies = {
+            node.id
+            for node in ast.walk(ast.parse(z, mode="eval"))
+            if isinstance(node, ast.Name)
+        }
+        assert dependencies == {"height_mm"}
         forge.save(design)
         forge.screenshot(output / "preview.png")
     fresh = Forge()

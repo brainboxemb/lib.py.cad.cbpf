@@ -355,7 +355,7 @@ tray = tray + Boss(d=6, h=boss_height_mm, hole_d=2.5).on(
 Each successive Boss binds the current receiver. Other face-relative plastic
 operations and symbolic placement coordinates are not supported by this slice.
 
-## Native configurations and feature suppression (S90 candidate)
+## Native configurations and feature suppression (S90)
 
 Configure the final authored root, after its geometry has been defined:
 
@@ -395,8 +395,7 @@ component build() method. A completed component or occurrence supports
 for a selected child. Linked occurrences share their definition's feature
 history; independent suppression requires independent definitions.
 Native timeline joins, multi-operation feature groups, MitCAD configuration,
-and GUI automation are outside this scope. Check the matching qualification
-before consuming this candidate.
+and GUI automation are outside this scope. Check the matching qualification before consuming this revision.
 
 ## Check the selected revision
 

@@ -1,0 +1,182 @@
+"""Stable ID deltas are distinct from execution evidence and test selection."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from forge_dev_tools.verification_delta import compare_verification
+
+SHA = "a" * 40
+OTHER = "b" * 40
+
+
+def test_compare_reports_specific_debt_links_and_clause_changes(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    result = compare_verification(baseline, candidate, SHA)
+    assert result["advisory_only"] is True
+    assert result["candidate"]["full_primary"] is False
+    assert result["new_verifications"] == ["VER-E", "VER-F"]
+    assert result["removed_verifications"] == ["VER-D"]
+    assert result["changed_verifications"] == ["VER-A"]
+    assert result["changed_functional_or_backend_clauses"] == ["SPEC-A"]
+    assert result["review_related_verifications"] == ["VER-A"]
+    assert result["resolved_baseline_debt"] == ["VER-B"]
+    assert result["new_unmapped"] == ["VER-E"]
+    assert result["lost_mapping"] == ["VER-C"]
+    assert result["removed_test_ids"] == ["TEST-C"]
+    assert result["removed_links"] == [
+        {"test_id": "TEST-A", "verification_id": "VER-D"},
+        {"test_id": "TEST-C", "verification_id": "VER-C"},
+    ]
+    assert result["added_links"] == [
+        {"test_id": "TEST-B", "verification_id": "VER-B"},
+        {"test_id": "TEST-F", "verification_id": "VER-F"},
+    ]
+    assert result["tests_without_passing_cases"] == ["TEST-B", "TEST-F"]
+    assert result["nonpassing_cases"] == [
+        {"test_id": "TEST-F", "nodeid": "test_F", "status": "omitted"}
+    ]
+
+
+def test_rename_keeps_semantic_test_identity(tmp_path: Path) -> None:
+    baseline, candidate = _pair(tmp_path)
+    path = candidate / "tests/verification.json"
+    data = json.loads(path.read_text())
+    data["tests"][0]["source"] = "tests/renamed.py"
+    data["tests"][0]["cases"][0]["nodeid"] = "tests/renamed.py::test_new"
+    path.write_text(json.dumps(data))
+    result = compare_verification(baseline, candidate, SHA)
+    assert "TEST-A" not in result["removed_test_ids"]
+    assert {"test_id": "TEST-A", "verification_id": "VER-A"} not in result[
+        "removed_links"
+    ]
+
+
+@pytest.mark.parametrize("reason", ["wrong-pin", "focused", "nonpermanent", "dirty"])
+def test_baseline_requires_pinned_clean_full_permanent_evidence(
+    tmp_path: Path, reason: str
+) -> None:
+    baseline, candidate = _pair(tmp_path)
+    path = baseline / "manifest.json"
+    data = json.loads(path.read_text())
+    sha = SHA
+    if reason == "wrong-pin":
+        sha = OTHER
+    elif reason == "focused":
+        data["exploratory"] = True
+    elif reason == "nonpermanent":
+        data["branch"] = "issue/test"
+    else:
+        report = baseline / "tests/verification.json"
+        value = json.loads(report.read_text())
+        value["source_clean"] = False
+        report.write_text(json.dumps(value))
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Baseline must|dirty"):
+        compare_verification(baseline, candidate, sha)
+
+
+@pytest.mark.parametrize("reason", ["missing", "stale", "dangling", "duplicate"])
+def test_missing_or_invalid_candidate_is_not_zero_debt(
+    tmp_path: Path, reason: str
+) -> None:
+    baseline, candidate = _pair(tmp_path)
+    path = candidate / "tests/verification.json"
+    data = json.loads(path.read_text())
+    if reason == "missing":
+        path.unlink()
+    else:
+        if reason == "stale":
+            data["source_sha"] = SHA
+        elif reason == "dangling":
+            data["tests"][0]["verifies"].append("VER-UNKNOWN")
+        else:
+            data["tests"].append(data["tests"][0])
+        path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unavailable|Stale|Invalid test|Duplicate"):
+        compare_verification(baseline, candidate, SHA)
+
+
+def _pair(root: Path) -> tuple[Path, Path]:
+    baseline, candidate = root / "baseline", root / "candidate"
+    for folder, sha, full in [(baseline, SHA, True), (candidate, OTHER, False)]:
+        header = {"schema": 1, "step": "step0088" if full else "step0089"}
+        _write(
+            folder,
+            "manifest.json",
+            {
+                **header,
+                "source_sha": sha,
+                "branch": "dev" if full else "issue/test",
+                "result": "passed",
+                "exploratory": not full,
+                "gates": dict.fromkeys(
+                    ["static", "unit", "integration", "docs", "backend"], "passed"
+                ),
+            },
+        )
+        _write(
+            folder,
+            "docs/specifications.json",
+            {
+                **header,
+                "families": [
+                    {
+                        "specifications": [
+                            {"id": "SPEC-A", "statement": "old" if full else "new"}
+                        ]
+                    }
+                ],
+                "backends": [{"id": "BKS-A", "realizes": ["SPEC-A"]}],
+                "verifications": [
+                    {
+                        "id": "VER-" + key,
+                        "verifies": ["BKS-A" if key == "A" else "api.box"],
+                        "criteria": ["edited" if key == "A" and not full else "same"],
+                    }
+                    for key in ("ABCD" if full else "ABCEF")
+                ],
+            },
+        )
+        _write(
+            folder,
+            "tests/verification.json",
+            {
+                **header,
+                "source_sha": sha,
+                "source_clean": True,
+                "exploratory": not full,
+                "native_scope": "primary",
+                "tests": (
+                    [_test("A", ["A", "D"]), _test("C", ["C"])]
+                    if full
+                    else [
+                        _test("A", ["A"]),
+                        _test("B", ["B"], None),
+                        _test("F", ["F"], "omitted"),
+                    ]
+                ),
+            },
+        )
+    return baseline, candidate
+
+
+def _test(identifier: str, targets: list[str], status: str | None = "passed") -> dict:
+    key = "TEST-" + identifier
+    return {
+        "id": key,
+        "verifies": ["VER-" + target for target in targets],
+        "source": "tests/test_case.py",
+        "cases": (
+            [{"test_id": key, "nodeid": "test_" + identifier, "status": status}]
+            if status is not None
+            else []
+        ),
+    }
+
+
+def _write(root: Path, path: str, data: dict) -> None:
+    target = root / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(data), encoding="utf-8")

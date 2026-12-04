@@ -150,3 +150,13 @@ forms passed. Initial native Hole suppression also passed 47382515904.
 Strengthen table observation to compare stored cell expressions and rule
 payloads, not only names; invalid row shape and discarded configuration tests
 are additive. Clamp ring proofs pending.
+
+Exact focused head b311b7d7 passed 47385445041: 1108 unit, 68 integration,
+82 native, 184 tooling. Both actual clamp ring paths and linked occurrence
+configuration passed, including analytic volumes, bounds and radii at binary
+states. Native table comparison includes exact target identities and stored
+cell/rule values, excluding only native-added length_unit metadata. The
+full test-track bundle #400 at 986cedb9 is incorporated without build.yml;
+qualification.yml retains S90 additions and removes only legacy ownership
+of the two migrated Fillet/Chamfer files. Full combined acceptance required.
+Maintainer approved S91–S98 execution order on 2026-12-04; see plan.

@@ -10,11 +10,9 @@ import yaml
 from forge_dev_tools.layout import step_name
 
 
-def generate_specifications(
-    step: Path, output: Path, operations: list[dict[str, Any]]
-) -> None:
+def generate_specifications(step: Path, output: Path, api_ids: set[str]) -> None:
     """Write independent versioned specification data beside the API evidence."""
-    data = load_specifications(step, {op["id"] for op in operations})
+    data = load_specifications(step, api_ids)
     target = output / "specifications.json"
     if data is None:
         target.unlink(missing_ok=True)
@@ -59,6 +57,8 @@ def load_specifications(step: Path, api_ids: set[str]) -> dict[str, Any] | None:
     for path in functional:
         document = _document(path)
         key = path.relative_to(root).with_suffix("").as_posix()
+        if key.split("/", 1)[0] == "verification-matrix":
+            raise ValueError(f"Reserved specification family: {key}")
         if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", key):
             raise ValueError(f"Invalid specification family: {key}")
         if any(

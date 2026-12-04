@@ -6,6 +6,7 @@ from forge import Box, Edges, Faces, ForgeError, Parameter
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-SHELL-FRONTEND-INTENT", id="TEST-SHELL-FRONTEND-INTENT")
 def test_shell_preserves_source_and_symbolic_thickness():
     """Preserve shell ownership and symbolic wall intent.
 
@@ -23,6 +24,7 @@ def test_shell_preserves_source_and_symbolic_thickness():
 @pytest.mark.parametrize(
     "opening", [[], (), [Faces.TOP, Faces.TOP], "top", Faces.INNER_BOTTOM]
 )
+@pytest.mark.verifies("VER-SHELL-INVALID-OPENING", id="TEST-SHELL-INVALID-OPENING")
 def test_invalid_shell_opening(opening):
     """Reject missing, duplicate and untyped openings.
 
@@ -35,6 +37,7 @@ def test_invalid_shell_opening(opening):
 
 
 @pytest.mark.parametrize("thickness", [0, -1, True])
+@pytest.mark.verifies("VER-SHELL-INVALID-THICKNESS", id="TEST-SHELL-INVALID-THICKNESS")
 def test_invalid_shell_thickness(thickness):
     """Reject nonpositive and boolean wall dimensions.
 
@@ -46,6 +49,7 @@ def test_invalid_shell_thickness(thickness):
         Box(80, 50, 30).shell(thickness)
 
 
+@pytest.mark.verifies("VER-SHELL-PAIR-INTENT", id="TEST-SHELL-PAIR-INTENT")
 def test_shell_relative_edge_pair_is_explicit():
     """Given: Outer back and top opening rim selectors.
     When: Author their shared edge without a native index.

@@ -215,3 +215,8 @@ public Path2D three-point arcs with exact direction vectors at binary states.
 No symbolic sin/cos extension is silently introduced; general continuous
 angle evaluation is not claimed. The independent physical clamp model remains
 in the CAD catalog.
+
+S90 focused 47385445041 green at b311b7d7 (1108 unit, 68 integration,
+82 native, 184 tooling). Both direct and public binary clamp ring and
+linked-occurrence proof passed. Combine fixed test-track #400 with only
+qualification ownership reconciliation; full acceptance pending.

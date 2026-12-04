@@ -14,6 +14,7 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 
 
+@pytest.mark.verifies("VER-SC-SHELL-WIRE-BINDING", id="TEST-SC-SHELL-WIRE-BINDING")
 def test_shell_binds_symbolic_thickness():
     """Preserve native wall expression when binding selected face identities.
 
@@ -44,6 +45,7 @@ def test_shell_binds_symbolic_thickness():
 
 
 @pytest.mark.parametrize("names", [(), ("top",), ("top", "top")])
+@pytest.mark.verifies("VER-SC-SHELL-INVALID-BINDINGS", id="TEST-SC-SHELL-INVALID-FACES")
 def test_shell_rejects_missing_or_duplicate_bound_faces(names):
     """Given: A shell intent with two distinct openings.
     When: Bind missing, incomplete or duplicate native face names.
@@ -55,6 +57,10 @@ def test_shell_rejects_missing_or_duplicate_bound_faces(names):
         command.bind("Tray", None).bind_faces(names)
 
 
+@pytest.mark.verifies(
+    "VER-SC-SHELL-INVALID-BINDINGS",
+    id="TEST-SC-SHELL-INCOMPLETE-BINDING",
+)
 def test_shell_requires_target_and_exact_face_bindings():
     """Given: A shell command with one neutral opening.
     When: Serialize without target or without exact face name.
@@ -70,6 +76,7 @@ def test_shell_requires_target_and_exact_face_bindings():
         command.bind_faces(("top",)).to_dict()
 
 
+@pytest.mark.verifies("VER-SC-SHELL-LINEAGE", id="TEST-SC-SHELL-LINEAGE")
 def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
     """Given: Exact source and generated planes with a distractor parallel plane.
     When: Bind shell-relative selectors using observed feature and plane identity.
