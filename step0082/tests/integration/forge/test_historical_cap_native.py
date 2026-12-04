@@ -4,8 +4,20 @@ import math
 
 import pytest
 
-from forge import Axis, Box, Circle2D, Direction, Parameter, Plane, Rectangle2D, Sketch
+from forge import (
+    Axis,
+    Box,
+    Circle2D,
+    Direction,
+    Faces,
+    ForgeError,
+    Parameter,
+    Plane,
+    Rectangle2D,
+    Sketch,
+)
 from forge.backend.solidcraft import SolidCraftBackend
+from forge.backend.solidcraft.faces import select_face
 from forge.forge import Forge
 from forge.ir import ModelIR
 
@@ -52,6 +64,11 @@ def test_historical_xz_caps_join_cut_and_saved_edit(
         assert len(result.created_bodies) == 1
         assert len(result.created_sketches) == 3
         (initial,) = forge.measure()
+        name = result.created_bodies[0]
+        observed_faces = native_query(backend, "model.faces", {"body": name})
+        with pytest.raises(ForgeError) as caught:
+            select_face(body.face(Faces.FRONT), name, observed_faces)
+        assert caught.value.code == "AMBIGUOUS_FACE"
         frames = [
             native_query(backend, "sketch.inspect", {"sketch": identity})["plane"]
             for identity in result.created_sketches[1:]

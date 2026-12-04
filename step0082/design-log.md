@@ -29,3 +29,16 @@ operand's historical cap. General contour side extrema, symbolic angular
 bases and current cut/intersection extrema remain open in #349. No native
 configuration support is inferred. Native XZ cap save/edit/restore was
 observed in run 47314200053; expanded coverage awaits current-head qualification.
+
+Production comparison, pinned `brainboxemb/lib.py.solidcraft.forge@538faa7e999b5b40c111d1a7c105bbceb15c7ce5`:
+`cadlib/src/scpf/frontend/sketch.py` exposes Sketch(on=target, parent=Anchor.TOP)
+with a default largest +Z planar face, or an explicit world plane/origin
+and fixed XYZ rotation. Its finite signed extrusion and symmetric extent
+provide the established modeling behavior, but the syntax and owner binding
+are not DEV's explicit Boolean and Reference contract. S82 preserves DEV's
+existing named planes and explicit Face ambiguity, extends historical
+associative owner datums without requiring manually calculated world offsets,
+and does not claim production on=/parent=, sym= or exact_regions= syntax
+compatibility. Shared neutral rotation mathematics already used by IR pose
+is reused for rigid datum frames; no frontend, engine or backend dependency
+is introduced into the IR.
