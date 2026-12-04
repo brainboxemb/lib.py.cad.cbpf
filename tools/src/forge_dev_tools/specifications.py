@@ -39,9 +39,13 @@ def load_specifications(
 
     requirements_path = step / "docs/requirements.md"
     requirements = (
-        set(re.findall(r"^\| (REQ-[0-9]+) \|", requirements_path.read_text(
-            encoding="utf-8"
-        ), re.MULTILINE))
+        set(
+            re.findall(
+                r"^\| (REQ-[0-9]+) \|",
+                requirements_path.read_text(encoding="utf-8"),
+                re.MULTILINE,
+            )
+        )
         if requirements_path.is_file()
         else set()
     )
@@ -51,24 +55,33 @@ def load_specifications(
     families = []
     backends = []
     verifications = []
+    family_keys: set[str] = set()
     for path in functional:
         document = _document(path)
         key = path.relative_to(root).with_suffix("").as_posix()
         if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", key):
             raise ValueError(f"Invalid specification family: {key}")
+        if any(
+            key.startswith(other + "/") or other.startswith(key + "/")
+            for other in family_keys
+        ):
+            raise ValueError(f"Conflicting specification family: {key}")
+        family_keys.add(key)
         refs = _links(document, "api", api_ids, required=False)
         clauses = _records(document, "specifications", "SPEC", identifiers)
         for clause in clauses:
             _statement(clause, "statement")
             _links(clause, "refines", requirements, required=False)
             spec_ids.add(clause["id"])
-        families.append({
-            "key": key,
-            "title": _statement(document, "title"),
-            "source": path.relative_to(step).as_posix(),
-            "api": refs,
-            "specifications": clauses,
-        })
+        families.append(
+            {
+                "key": key,
+                "title": _statement(document, "title"),
+                "source": path.relative_to(step).as_posix(),
+                "api": refs,
+                "specifications": clauses,
+            }
+        )
     for path in backend:
         document = _document(path)
         name = _statement(document, "backend")
@@ -78,11 +91,13 @@ def load_specifications(
             _statement(clause, "statement")
             _links(clause, "realizes", spec_ids)
             backend_ids.add(clause["id"])
-            backends.append({
-                **clause,
-                "backend": name,
-                "source": path.relative_to(step).as_posix(),
-            })
+            backends.append(
+                {
+                    **clause,
+                    "backend": name,
+                    "source": path.relative_to(step).as_posix(),
+                }
+            )
     targets = api_ids | spec_ids | backend_ids
     for path in verification:
         document = _document(path)
@@ -95,10 +110,9 @@ def load_specifications(
                 isinstance(value, str) and value.strip() for value in criteria
             ):
                 raise ValueError(f"Invalid criteria: {record['id']}")
-            verifications.append({
-                **record,
-                "source": path.relative_to(step).as_posix(),
-            })
+            verifications.append(
+                {**record, "source": path.relative_to(step).as_posix()}
+            )
     return {
         "schema": 1,
         "step": step_name(step),
@@ -143,7 +157,11 @@ def _statement(record: dict[str, Any], key: str) -> str:
 
 
 def _links(
-    record: dict[str, Any], key: str, targets: set[str], *, required: bool = True
+    record: dict[str, Any],
+    key: str,
+    targets: set[str],
+    *,
+    required: bool = True,
 ) -> list[str]:
     value = record.get(key, [])
     if (
