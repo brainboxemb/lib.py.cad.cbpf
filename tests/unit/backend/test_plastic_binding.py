@@ -52,9 +52,7 @@ def test_invalid_plastic_support(duplicate):
     if duplicate:
         entries.extend([_face(1, "F2:floor"), _face(1, "F2:floor")])
     with pytest.raises(ForgeError) as caught:
-        shell_descendants(
-            face, "Tray", {"body": "Tray", "faces": entries}, "F2:floor"
-        )
+        shell_descendants(face, "Tray", {"body": "Tray", "faces": entries}, "F2:floor")
     expected = "BACKEND_INVALID_RESPONSE" if duplicate else "FACE_NOT_FOUND"
     assert caught.value.code == expected
 
