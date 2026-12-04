@@ -1,4 +1,4 @@
-# Step0031 — Function-root model authoring
+# Step0032 — OO model authoring and component parameters
 
 Approved changes 0053/0054: function-root binding and numeric snapshot naming. Candidate based on accepted S30; see design-log.md
 for qualification evidence and limitations. Simple model scripts now retain
@@ -30,8 +30,8 @@ symbolic coordinates, preserving observed curve identity.
 
 Symbolic extrusion interval bounds, symbolic anchors and origin-dependent
 placement/rotation after an earlier symbolic move, general parametric
-planar Boolean containment, standalone face sketches and component-local
-parameter scopes remain deferred. CADMath sqrt/round/floor currently
+planar Boolean containment, standalone face sketches remain deferred. Automatic local component
+publication remains deferred; explicit shared/local names are supported. CADMath sqrt/round/floor currently
 require unitless inputs; atan returns degrees. No new backend protocol.
 Final acceptance requires all current-head qualification gates.
 
@@ -61,3 +61,32 @@ including defaults and overrides. Public numeric arguments are editable;
 ordinary helper calls and local assignments remain Python. Existing symbolic
 Parameter inputs retain identity. Bare calls, decorated/imported functions
 and class factories retain prior behavior. Variadic roots are rejected.
+
+
+## Component models
+
+```python
+from forge import Box, component
+
+
+@component
+class Plate:
+    width_mm = 60
+    depth_mm = 40
+    height_mm = 10
+
+    def build(self):
+        return Box(self.width_mm, self.depth_mm, self.height_mm)
+
+
+model = Plate(width_mm=80)
+```
+
+The existing normal constructor form remains supported. An explicitly
+selected local @component root exposes reachable public numeric inputs.
+Ordinary component calls keep their numeric defaults fixed; parent symbolic
+inputs retain their identity. Publish a distinct child-local value using
+an explicit named Parameter, e.g. Parameter("left__depth_mm", 40).
+A linked copy shares its source definition and parameters. Distinct names
+must be globally unique in the document. Automatic include=/alias/wildcard
+publication and body-only class roots remain separate review items.

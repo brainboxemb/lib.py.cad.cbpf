@@ -16,6 +16,10 @@ from forge.frontend.authoring import (
     register_placement,
     require_copy_source,
 )
+from forge.frontend.component_parameters import (
+    instantiate_component,
+    take_root_binding,
+)
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.rotation import rotation_arguments
 from forge.frontend.sketch import active_sketch
@@ -291,7 +295,7 @@ def component(
     """Turn a class with build() into a component authoring factory.
 
     Args:
-        cls: Model class with build() and an ordinary Python constructor.
+        cls: Model class with build(), a constructor or declared fields.
         name: Optional definition name instead of the class name.
 
     Returns:
@@ -323,7 +327,9 @@ def _component_factory(
     @wraps(cls, updated=())
     def factory(*args: object, name: str | None = None, **kwargs: object) -> Component:
         with Component(definition_name or cls.__name__, occurrence_name=name) as part:
-            instance = cls(*args, **kwargs)
+            instance = instantiate_component(
+                cls, args, kwargs, take_root_binding(factory)
+            )
             result = instance.build()
             if result is not None and (
                 not isinstance(result, Shape)

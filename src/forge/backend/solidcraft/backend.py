@@ -418,12 +418,8 @@ class SolidCraftBackend(Backend):
             isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
             for obj in model.objects
         ):
-            raise ForgeError(
-                "PARAMETRIC_COMPONENT_SCOPE_DEFERRED",
-                "Parameter scope for components requires a separate qualification.",
-                "backend_translation",
-            )
-        if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
+            self._validate_owner_plans(model)
+        elif len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
             sketch = model.objects[0]
             if isinstance(sketch.plane, Face):
                 raise ForgeError(

@@ -35,35 +35,23 @@ def parameter_candidates(
 
 def root_function_call(tree: ast.Module, path: Path) -> ast.Call | None:
     """Select an explicit model assignment to one local plain function."""
-    writes = module_writes(tree)
     functions = {
-        node.name: node
+        node.name: node.lineno
         for node in tree.body
         if isinstance(node, ast.FunctionDef) and not node.decorator_list
     }
-    for node in parameter_candidates(tree):
-        target = node.targets[0] if isinstance(node, ast.Assign) else node.target
-        call = node.value
-        if (
-            not isinstance(target, ast.Name)
-            or target.id != "model"
-            or not isinstance(call, ast.Call)
-            or not isinstance(call.func, ast.Name)
-            or call.func.id not in functions
-        ):
-            continue
-        function = functions[call.func.id]
-        if len(writes["model"]) != 1 or len(writes[function.name]) != 1:
-            error = ForgeError(
-                "AMBIGUOUS_MODEL_ROOT",
-                "The explicit model and its root function must not be rebound.",
-                "model_load",
-            )
-            error.locate(path, node.lineno)
-            raise error
-        if function.lineno < node.lineno:
-            return call
-    return None
+    return _root_call(tree, path, functions)
+
+
+def root_component_call(tree: ast.Module, path: Path) -> ast.Call | None:
+    """Select a local @component class explicitly assigned to model."""
+    classes = {
+        node.name: node.lineno
+        for node in tree.body
+        if isinstance(node, ast.ClassDef)
+        and any(_component_decorator(item) for item in node.decorator_list)
+    }
+    return _root_call(tree, path, classes)
 
 
 def module_writes(tree: ast.Module) -> dict[str, list[int]]:
@@ -90,3 +78,37 @@ def module_writes(tree: ast.Module) -> dict[str, list[int]]:
 
     visit(tree)
     return writes
+
+
+def _root_call(
+    tree: ast.Module, path: Path, definitions: dict[str, int]
+) -> ast.Call | None:
+    writes = module_writes(tree)
+    for node in parameter_candidates(tree):
+        target = node.targets[0] if isinstance(node, ast.Assign) else node.target
+        call = node.value
+        if (
+            not isinstance(target, ast.Name)
+            or target.id != "model"
+            or not isinstance(call, ast.Call)
+            or not isinstance(call.func, ast.Name)
+            or call.func.id not in definitions
+        ):
+            continue
+        definition_line = definitions[call.func.id]
+        if len(writes["model"]) != 1 or len(writes[call.func.id]) != 1:
+            error = ForgeError(
+                "AMBIGUOUS_MODEL_ROOT",
+                "The explicit model and its root declaration must not be rebound.",
+                "model_load",
+            )
+            error.locate(path, node.lineno)
+            raise error
+        if definition_line < node.lineno:
+            return call
+    return None
+
+
+def _component_decorator(node: ast.expr) -> bool:
+    target = node.func if isinstance(node, ast.Call) else node
+    return isinstance(target, ast.Name) and target.id == "component"

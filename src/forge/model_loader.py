@@ -5,10 +5,21 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from forge.frontend.component_parameters import select_component_root
 from forge.frontend.parameters import Parameter, bind_parameter, track_num_reads
 from forge.ir.model import ModelIR
-from forge.model_parser import module_writes, parse_model, root_function_call
-from forge.model_preprocessor import BINDING_NAME, ROOT_BINDING_NAME, preprocess_model
+from forge.model_parser import (
+    module_writes,
+    parse_model,
+    root_component_call,
+    root_function_call,
+)
+from forge.model_preprocessor import (
+    BINDING_NAME,
+    COMPONENT_ROOT_BINDING_NAME,
+    ROOT_BINDING_NAME,
+    preprocess_model,
+)
 from forge.root_parameter_binding import bind_root_arguments, register_declaration
 from forge.shared.diagnostics import ForgeError
 
@@ -44,6 +55,7 @@ def load_source(path: Path) -> LoadedSource:
     declarations: dict[str, Parameter] = {}
     module_declarations: dict[str, Parameter] = {}
     root = root_function_call(tree, path)
+    component_root = root_component_call(tree, path)
 
     def bind(name: str, value: object) -> object:
         result = bind_parameter(name, value)
@@ -65,14 +77,23 @@ def load_source(path: Path) -> LoadedSource:
     ) -> object:
         return bind_root_arguments(function, args, kwargs, declarations)
 
+    def bind_component_root(
+        factory: Callable[..., object], /, *args: object, **kwargs: object
+    ) -> object:
+        with select_component_root(
+            factory, lambda parameter: register_declaration(declarations, parameter)
+        ):
+            return factory(*args, **kwargs)
+
     namespace: dict[str, object] = {
         "__name__": "<run_path>",
         "__file__": str(path),
         "__package__": "",
         BINDING_NAME: bind,
         ROOT_BINDING_NAME: bind_root,
+        COMPONENT_ROOT_BINDING_NAME: bind_component_root,
     }
-    code = compile(preprocess_model(tree, root), str(path), "exec")
+    code = compile(preprocess_model(tree, root, component_root), str(path), "exec")
     with track_num_reads() as reads:
         exec(code, namespace)
     for name, declaration in module_declarations.items():
@@ -84,4 +105,5 @@ def load_source(path: Path) -> LoadedSource:
             )
     namespace.pop(BINDING_NAME, None)
     namespace.pop(ROOT_BINDING_NAME, None)
+    namespace.pop(COMPONENT_ROOT_BINDING_NAME, None)
     return LoadedSource(namespace, declarations, reads)

@@ -5,7 +5,11 @@ summary: Declare a class as a component factory.
 description: |
   Decorate a class with build(). Calling the decorated class authors a fresh Component.
   Return None for independent roots or the single locally authored final Shape.
-  Ordinary Python constructor arguments are not native CAD parameters.
+  An explicitly selected local model = Plate(...) root exposes reachable
+  public numeric constructor arguments or plain class fields. Ordinary child
+  calls keep numeric inputs fixed; existing symbolic inputs stay symbolic.
+  Inherited class fields are resolved without changing the class. Explicit
+  Parameter inputs can publish independent child dimensions.
   Optional decorator name sets the definition name; invocation name sets the occurrence label.
 usage:
   - description: Declare and author a bracket.
@@ -27,3 +31,6 @@ examples:
   - name: Component decorator
     file: examples/component_decorator/model.py
     expected_file: examples/component_decorator/expected-ir.yml
+  - name: Editable class-based plate
+    file: examples/component_parameter_model/model.py
+    expected_file: examples/component_parameter_model/expected-ir.yml

@@ -295,6 +295,27 @@ declarations. Existing Parameter identity retained; variadic roots deferred.
 Flat and function plate fixtures share independent expected IR and native
 save/reopen/edit verification. No class scope or native protocol changes.
 
-Focused run 46736125005: 48 static/tool tests, 398 unit, 51 integration,
-126 native and 1 documentation test passed; lint/types passed. Only two
-formatting differences failed the overall gate; applied exact Ruff diff.
+## S32 — OO parameter authoring candidate
+
+Maintainer authorized implementation on 2026-12-01. Initial boundary:
+plain inherited class fields or normal Python constructor, one construction
+and build, explicit standalone model = Plate(...), ordinary nested defaults
+fixed, passed expressions preserved, explicit Parameter for independent
+child-local names. No automatic include=/alias mapping. Existing
+Component/Occurrence identity remains unchanged. Remove the S30 backend
+component-parameter guard only with recursive preflight and native proof
+of shared and distinct definitions, linked occurrences and save/reopen.
+Native names remain explicit user-authored names for this slice, not an
+automatic path-to-name scheme. S31 predecessor must be accepted and rebased
+before final qualification. Production comparison: pinned 538faa7e retains
+class fields and include=; DEV supports fields and constructors but defers
+automatic local publication and body-only class roots.
+
+Focused S32 run 46737175581 passed 48 static/tool tests, 405 unit,
+51 integration, 128 native and one docs test. Native class-root edit and
+shared/local three-body save/reopen/linked occurrence tests passed. The
+static gate failed only on one Ruff line and a mypy restriction on direct
+class __init__ inspection. Use inspect.getattr_static for constructor
+identity (no descriptor execution) and exact Ruff format; add independent
+name-conflict and explicit parent identity regressions. Rebase onto accepted
+S31 dev 50aa516f before final qualification.

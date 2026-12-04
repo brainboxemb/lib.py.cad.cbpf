@@ -16,6 +16,10 @@ description: |
   A local plain function explicitly selected by model = function(...) has
   its public numeric arguments bound once, including defaults and overrides.
   Ordinary helper calls, local assignments and bare calls stay Python.
+  An explicitly selected local @component class also exposes its public
+  numeric constructor inputs or class fields. Ordinary child calls retain
+  literal defaults and passed symbolic inputs; use an explicit named
+  Parameter for an independent child-local dimension.
 usage:
   - description: Declare an editable length explicitly.
     code: |
