@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.modeling_api import load_contract
+from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.pages.generator import _verification_cases
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.verification_links import collect_results, declarations
@@ -20,7 +20,7 @@ MARK = '@pytest.mark.verifies("VER-BOX", id="TEST-BOX")'
 
 
 def test_active_box_declarations_match_independent_verifications() -> None:
-    specs = load_specifications(ROOT, {op["id"] for op in load_contract(ROOT)})
+    specs = load_specifications(ROOT, specification_api_ids(ROOT, load_contract(ROOT)))
     assert specs is not None
     ids = {item["id"] for item in specs["verifications"]}
     tests = declarations(ROOT, ids)
