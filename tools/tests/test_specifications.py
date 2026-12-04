@@ -257,6 +257,5 @@ def test_matrix_distinguishes_unmapped_not_collected_and_observed(
         in matrix
     )
     assert (
-        "VER-SC-BOX-ANCHOR-EDIT | [Box](../primitives3d/box/) | Unmapped | —"
-        in matrix
+        "VER-SC-BOX-ANCHOR-EDIT | [Box](../primitives3d/box/) | Unmapped | —" in matrix
     )
