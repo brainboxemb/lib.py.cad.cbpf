@@ -16,15 +16,13 @@ from forge import (
     Rectangle2D,
     Sketch,
 )
-from forge.backend.solidcraft import SolidCraftBackend
 from forge.backend.solidcraft.faces import select_face
-from forge.forge import Forge
 from forge.ir import ModelIR
 
 
 @pytest.mark.parametrize("patterned", [False, True])
 def test_historical_xz_caps_join_cut_and_saved_edit(
-    native_case, native_query, patterned
+    native_case, native_query, forge_session, patterned
 ):
     """Keep the original base front even when a later feature protrudes.
 
@@ -56,10 +54,7 @@ def test_historical_xz_caps_join_cut_and_saved_edit(
             Circle2D(d=4).move(x=15)
     body = body - marks.extrude(2, dir=Direction.NEGATIVE)
 
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((body.to_ir(),)))
         assert len(result.created_bodies) == 1
         assert len(result.created_sketches) == 3
@@ -83,10 +78,7 @@ def test_historical_xz_caps_join_cut_and_saved_edit(
         60 * 40 * 10 + 600 + 400 - mark_count * 8 * math.pi
     )
 
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
         native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for value in (14, 10):
             changed = native_query(
@@ -112,7 +104,16 @@ def test_historical_xz_caps_join_cut_and_saved_edit(
     ],
 )
 def test_signed_translated_caps_saved_edit(
-    native_case, native_query, plane, direction, low, high, axis, x_dir, y_dir
+    native_case,
+    native_query,
+    forge_session,
+    plane,
+    direction,
+    low,
+    high,
+    axis,
+    x_dir,
+    y_dir,
 ):
     """Prove the remaining four world-cardinal cap directions natively.
 
@@ -137,10 +138,7 @@ def test_signed_translated_caps_saved_edit(
         Circle2D(d=4).move(x=15)
     body = body - marks.extrude(2, dir=Direction.NEGATIVE)
 
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((body.to_ir(),)))
         assert len(result.created_bodies) == 1
         assert len(result.created_sketches) == 3
@@ -158,10 +156,7 @@ def test_signed_translated_caps_saved_edit(
         )
         forge.save(output / "model.sc")
 
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
         native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for depth_value, shift_value in ((14, 8), (10, 5)):
             for name, value in (("depth_mm", depth_value), ("shift_mm", shift_value)):
@@ -201,7 +196,9 @@ def _verify_signed_caps(
         )
 
 
-def test_rotated_cap_and_side_datum_saved_edit(native_case, native_query):
+def test_rotated_cap_and_side_datum_saved_edit(
+    native_case, native_query, forge_session
+):
     """Prove the literal rotated body-local cap and side frames.
 
     Given: A symmetric XY extrusion with symbolic width and thickness.
@@ -223,10 +220,7 @@ def test_rotated_cap_and_side_datum_saved_edit(native_case, native_query):
         Circle2D(d=4)
     body = body - marks.extrude(2, dir=Direction.NEGATIVE)
 
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((body.to_ir(),)))
         assert len(result.created_bodies) == 1
         assert len(result.created_sketches) == 3
@@ -235,10 +229,7 @@ def test_rotated_cap_and_side_datum_saved_edit(native_case, native_query):
         )
         forge.save(output / "model.sc")
 
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
         native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for width_value, depth_value in ((68, 14), (60, 10)):
             for name, value in (("width_mm", width_value), ("depth_mm", depth_value)):
@@ -272,7 +263,7 @@ def _verify_rotated(forge, backend, query, sketches, width, depth):
 
 
 def test_current_union_datum_switches_support_after_saved_edit(
-    native_case, native_query
+    native_case, native_query, forge_session
 ):
     """Distinguish a current union support from either historical operand.
 
@@ -300,20 +291,14 @@ def test_current_union_datum_switches_support_after_saved_edit(
         Circle2D(d=4).move(x=-20)
     body = body - historical.extrude(2, dir=Direction.NEGATIVE)
 
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((body.to_ir(),)))
         assert len(result.created_bodies) == 1
         assert len(result.created_sketches) == 4
         _verify_union(forge, backend, native_query, result.created_sketches[2:], 10, 14)
         forge.save(output / "model.sc")
 
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
         native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for a, b in ((16, 12), (10, 14)):
             for name, value in (("left_depth_mm", a), ("right_depth_mm", b)):
@@ -339,7 +324,9 @@ def _verify_union(forge, backend, query, sketches, a, b):
         assert plane["y_dir"] == pytest.approx((0, 1, 0))
 
 
-def test_standalone_extrusion_datum_remains_associative(native_case, native_query):
+def test_standalone_extrusion_datum_remains_associative(
+    native_case, native_query, forge_session
+):
     """Do not freeze an extrusion datum when creating a standalone sketch.
 
     Given: An authored XZ base of symbolic depth and a sketch on its front.
@@ -354,10 +341,7 @@ def test_standalone_extrusion_datum_remains_associative(native_case, native_quer
     with Sketch("Standalone", plane=base.front) as sketch:
         Circle2D(d=4)
 
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((sketch.to_ir(),)))
         assert result.created_bodies == ()
         (identity,) = result.created_sketches
@@ -365,10 +349,7 @@ def test_standalone_extrusion_datum_remains_associative(native_case, native_quer
         assert plane["origin"] == pytest.approx((0, -10, 0))
         forge.save(output / "model.sc")
 
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
         native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for value in (14, 10):
             changed = native_query(
