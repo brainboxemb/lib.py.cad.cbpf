@@ -225,3 +225,14 @@ Full combined 47386966832 passed. Final evidence-link refinement binds
 public configure and component feature reference examples to actual observed
 native execution and geometry, rather than leaving their support status
 unverified. Requalify exact head before merging.
+
+## Step0092 — positioned and rotated sketches
+
+Change 0143, #291 and #297. Production baseline
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5, Sketch(origin=, rotation=).
+Restore that existing explicit frame contract using DEV's right-handed
+standard bases and owner-local coordinates. Length expressions remain
+symbolic; rotations are fixed finite degrees as in production. Preserve
+legacy offset-only IR and all existing face/datum behavior. No public
+reusable plane/mirror contract, symbolic rotation, rotated revolve, loft,
+path pattern or other-backend support claimed. Native qualification pending.
