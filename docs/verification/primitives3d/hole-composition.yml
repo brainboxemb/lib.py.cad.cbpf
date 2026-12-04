@@ -35,7 +35,12 @@ verifications:
     method: Exercise unsupported placed-hole operations.
     criteria:
       - Each of the eleven currently enumerated operations raises ForgeError.
-      - Native feature-pattern rejection and diagnostic-code specificity remain separate proof gaps.
+  - id: VER-HOLE-UNSUPPORTED-PATTERN
+    verifies: [SPEC-HOLE-UNSUPPORTED]
+    owner: unit.frontend
+    method: Attempt to use a composed drilling intent as a native feature-pattern source.
+    criteria:
+      - The unsupported pattern request is rejected explicitly.
   - id: VER-SC-HOLE-NATIVE-SEATS
     verifies: [BKS-SC-HOLE-ORDERED-NATIVE]
     owner: native.legacy
