@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.qualification_scope import load_scope
+from forge_dev_tools.test_layout import native_roots
 
 
 def main() -> None:
@@ -166,7 +167,7 @@ def _pytest(
         "pytest",
         "-p",
         "forge_dev_tools.model_collections",
-        str(step / "tests/backend"),
+        *map(str, native_roots(step)),
     ]
     args += (
         ["--collect-only", "-q"]

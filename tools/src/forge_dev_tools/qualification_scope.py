@@ -5,6 +5,8 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.test_layout import layered, native_modules
+
 
 def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     """Require a complete, disjoint inventory for an opted-in snapshot."""
@@ -16,7 +18,7 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     if (
         not isinstance(data, dict)
         or set(data) != {"schema", *names}
-        or data["schema"] != 1
+        or data["schema"] not in {1, 2}
     ):
         raise ValueError("Invalid native qualification inventory")
     groups: dict[str, frozenset[str]] = {}
@@ -32,11 +34,22 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
             raise ValueError(f"Invalid or overlapping native {name} inventory")
         groups[name] = frozenset(files)
         seen.update(files)
-    actual = {file.name for file in (step / "tests/backend").glob("test_*.py")}
+    modules = native_modules(step)
+    actual = set(modules)
     if seen != actual:
         raise ValueError(f"Unmapped native qualification modules: {seen ^ actual}")
     if not groups["primary"] or not groups["extended"]:
         raise ValueError("Primary and extended native scopes must be nonempty")
+    if layered(step):
+        expected = {
+            name: (
+                "extended" if path.parent.name == "extended" else
+                "retired" if path.parent.name == "retired" else "primary"
+            )
+            for name, path in modules.items()
+        }
+        if any(expected[name] != group for group, files in groups.items() for name in files):
+            raise ValueError("Native directory and qualification scope disagree")
     return groups
 
 

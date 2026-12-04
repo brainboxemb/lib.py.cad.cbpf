@@ -12,6 +12,7 @@ import pytest
 import yaml
 
 from forge_dev_tools.qualification_scope import load_scope, scoped_modules
+from forge_dev_tools.test_layout import native_modules, native_roots
 
 
 @dataclass(frozen=True)
@@ -62,7 +63,7 @@ def plan_models(
             if not feedback_only:
                 return ModelPlan(requested, (), reason, risk)
         required.update(dependencies.get(path, []))
-        if path.startswith("tests/backend/"):
+        if path.startswith("tests/"):
             required.update(
                 name for name, files in groups.items() if Path(path).name in files
             )
@@ -87,6 +88,7 @@ def load_config(
     groups, dependencies = raw["collections"], raw["dependencies"]
     if raw["schema"] != 1 or not isinstance(groups, dict) or "core" not in groups:
         raise ValueError("Invalid model collection schema")
+    modules = native_modules(step)
     for name, files in groups.items():
         if (
             not isinstance(name, str)
@@ -98,7 +100,7 @@ def load_config(
                 or Path(file).name != file
                 or not file.startswith("test_")
                 or not file.endswith(".py")
-                or not (step / "tests/backend" / file).is_file()
+                or file not in modules
                 for file in files
             )
             or len(set(files)) != len(files)
@@ -109,7 +111,7 @@ def load_config(
     for path, names in dependencies.items():
         if (
             not isinstance(path, str)
-            or not path.startswith(("src/", "tests/backend/"))
+            or not path.startswith(("src/", "tests/backend/", "tests/integration/"))
             or ".." in Path(path).parts
             or not isinstance(names, list)
             or not names
@@ -279,8 +281,8 @@ def _changed_paths(previous: Path, step: Path) -> tuple[str, ...]:
     def files(owner: Path) -> dict[str, Path]:
         return {
             path.relative_to(owner).as_posix(): path
-            for folder in ("src", "tests/backend")
-            for path in (owner / folder).rglob("*")
+            for folder in (owner / "src", *native_roots(owner))
+            for path in folder.rglob("*")
             if path.is_file() and "__pycache__" not in path.parts
         }
 
