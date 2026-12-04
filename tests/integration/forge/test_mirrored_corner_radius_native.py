@@ -126,7 +126,8 @@ def test_rounded_cross_saved_edits(
 ):
     """Given: The retained exact cross dimensions and native sketch mirrors.
     When: Save/reopen and atomically edit size, wall and extrusion depth.
-    Then: Every row is closed and matches independent analytic cross geometry.
+    Then: Native fillets reject the invalid Small tangent order; the explicit
+    arc control retains legacy geometry without proving tangent continuity.
     """
     _run_cross(
         count,
@@ -199,7 +200,15 @@ def _run_cross(
         )
         forge.save(output / "model.sc")
     with native_session(output, command, "reopen-session.json") as backend:
-        _edit_saved(backend, native_query, sketch_id, output, count, regular)
+        _edit_saved(
+            backend,
+            native_query,
+            sketch_id,
+            output,
+            count,
+            regular,
+            reject_small=not regular and not explicit,
+        )
 
 
 def _model(count, explicit, *, direct=False, regular=False):
@@ -228,7 +237,9 @@ def _model(count, explicit, *, direct=False, regular=False):
     return ModelIR((sketch.extrude(depth, name="Center").to_ir(),))
 
 
-def _edit_saved(backend, query, sketch_id, output, count, regular=False):
+def _edit_saved(
+    backend, query, sketch_id, output, count, regular=False, *, reject_small=False
+):
     query(backend, "doc.open", {"path": str(output / "model.sc")})
     _verify(backend, query, sketch_id, output, "reopen", _ROWS[0], count, regular)
     for index, row in enumerate(_ROWS[1:], 1):
@@ -243,6 +254,14 @@ def _edit_saved(backend, query, sketch_id, output, count, regular=False):
             (output / f"failed-sketch-{index}.json").write_text(
                 json.dumps(after, indent=2)
             )
+        if reject_small and index == 1:
+            (error,) = response["errors"]
+            assert error["feature"] == "Rounded cross base"
+            assert "would flip the sketch over" in error["error"]
+            assert "would change orientation" in error["error"]
+            assert _expected(row, count)[3] == (6, 10)
+            assert row[0] / 2 - (12.6265625 + 0.25 + row[1]) - 6 - 10 < 0
+            return
         assert response["errors"] == [], response
         _verify(backend, query, sketch_id, output, str(index), row, count, regular)
     backend.save(output / "restored.sc")
@@ -253,7 +272,7 @@ def test_direct_native_corner_replay(
 ):
     """Given: The exact one-quadrant command stream from the public regression.
     When: Replay it in a fresh native session without the Forge engine.
-    Then: The same analytic geometry must survive the same saved edits.
+    Then: The same invalid Small edit is rejected without the Forge engine.
     """
     source, command = native_case("rounded_cross_replay_source")
     with forge_session(source, command) as (forge, backend):
@@ -286,4 +305,4 @@ def test_direct_native_corner_replay(
         _verify(backend, native_query, sketch_id, output, "initial", _ROWS[0], 1)
         backend.save(output / "model.sc")
     with native_session(output, command, "reopen-session.json") as backend:
-        _edit_saved(backend, native_query, sketch_id, output, 1)
+        _edit_saved(backend, native_query, sketch_id, output, 1, reject_small=True)

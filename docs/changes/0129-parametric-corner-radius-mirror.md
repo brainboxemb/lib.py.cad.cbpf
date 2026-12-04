@@ -64,3 +64,27 @@ positive 0.25 mm minimum tangent length and Small inner radius 8.8734375.
 Keep original negative reproductions unchanged until the controlled native
 comparison completes. This diagnostic deliberately changes geometry at
 Small; do not adopt it silently in the CAD catalog or claim STEP parity.
+
+## Disposition: invalid model input, not a Forge defect
+
+Run 47375326392 on bcf881cd: all three positive-gap native tests passed
+all saved size edits and analytic geometry assertions (one quadrant, four
+mirrored quadrants, directly authored whole cross). All five original
+native paths rejected Small, and the explicit-arc historical control passed.
+Maintainer 2026-12-04 approved rejecting the issue as a library bug. No
+production change or new public API is required. Preserve explicit negative
+assertions for the known tangent orientation error, not xfail or ignored
+failures; positive cases must still pass every row. Do not claim failed-edit
+transaction rollback: the native response contains errors and changed values.
+
+Historical source brainboxemb/2026-009-01.cad.HUB75-display-frame at
+87b12b705c1a50ae95dfe10a11b15fec4cd1e48d, file
+`dsg/openscad/components/hub75/middle-coupler/hub75_middle_coupler.scad`
+lines 719–779, has the same independent inside/outside radius clamps and
+polygon ordering. The old model does not subtract the adjacent radius.
+Historical commit 80f8cfb02c7cc1469c81deef98bfd8943c26a2ff separately fixed
+Small guide disappearance from morphological opening with a 1.5 mm radius
+on a 2 mm guide wall. Preserve that existing protection; it is not the
+same defect. CAD handoff brainboxemb/2026-011-02.cad.solidcraft#408 owns
+actual model correction and changed Small reference/fit acceptance. No
+OpenSCAD or CAD source was changed in this investigation.
