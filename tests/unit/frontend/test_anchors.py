@@ -1,3 +1,5 @@
+"""Frontend anchor combinations and absolute/relative placement intent."""
+
 import itertools
 import math
 
@@ -7,6 +9,12 @@ from forge import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
 
 
 def test_all_named_anchors_and_compositions() -> None:
+    """Enumerate all public bounds anchors.
+
+    Given: A box of known dimensions and the 27 axis combinations.
+    When: Compose the named anchors in every order and resolve box centers.
+    Then: Names, directions and centers match the independent bounds formula.
+    """
     assert len(Anchor) == 27
     assert {anchor.vector for anchor in Anchor} == set(
         itertools.product((-1, 0, 1), repeat=3)
@@ -39,6 +47,12 @@ def test_all_named_anchors_and_compositions() -> None:
     ],
 )
 def test_conflicting_anchors(a, b) -> None:
+    """Reject duplicate or opposing anchor axes.
+
+    Given: Two named anchors sharing an axis.
+    When: Compose the anchors with addition.
+    Then: An INVALID_ANCHOR model-definition diagnostic identifies the conflict.
+    """
     with pytest.raises(ForgeError, match="same anchor axis") as caught:
         a + b
     assert caught.value.code == "INVALID_ANCHOR"
@@ -46,6 +60,12 @@ def test_conflicting_anchors(a, b) -> None:
 
 
 def test_absolute_placement_and_relative_move() -> None:
+    """Distinguish absolute placement and relative movement.
+
+    Given: A bottom-anchored box and a sequence of Z positions.
+    When: Move, place and explicitly override the placement anchor.
+    Then: The centers and persistent authored anchor match the requested positions.
+    """
     box = Box(60, 40, 10, anchor=Anchor.BOTTOM)
     placed = box.move(z=5).at(z=20)
     assert placed.to_ir().position == (0, 0, 20)
@@ -60,6 +80,12 @@ def test_absolute_placement_and_relative_move() -> None:
 
 
 def test_curved_bounds_after_orientation() -> None:
+    """Use oriented curved primitive bounds.
+
+    Given: Horizontal and diagonal cylinders and a corner-anchored sphere.
+    When: Resolve the authored bottom or corner anchors.
+    Then: Centers match the analytic support extents.
+    """
     horizontal = Cylinder(d=10, h=20, axis=Axis.X, anchor=Anchor.BOTTOM)
     assert horizontal.to_ir().center_position() == (0, 0, 5)
     cylinder = Cylinder(d=10, h=20, axis=Vector(1, 0, 1), anchor=Anchor.BOTTOM)
@@ -72,11 +98,23 @@ def test_curved_bounds_after_orientation() -> None:
 
 @pytest.mark.parametrize("value", ["not_an_anchor", "inner_bottom", (0, 0, 0)])
 def test_invalid_anchor(value) -> None:
+    """Reject unsupported anchor arguments.
+
+    Given: A string or tuple that is not a named bounds anchor.
+    When: Construct a Box with that anchor.
+    Then: A ForgeError identifies the invalid named anchor.
+    """
     with pytest.raises(ForgeError, match="named bounds anchor"):
         Box(1, 2, 3, anchor=value)
 
 
 def test_invalid_absolute_placement() -> None:
+    """Reject invalid or ambiguous absolute placement.
+
+    Given: Nonfinite coordinates and explicit anchors on composite shapes.
+    When: Request absolute placement through at().
+    Then: Each unsupported input raises the specified diagnostic.
+    """
     with pytest.raises(ForgeError, match="finite int or float"):
         Box(1, 2, 3).at(z=float("nan"))
     with pytest.raises(ForgeError, match="Explicit composite anchors"):
@@ -88,6 +126,12 @@ def test_invalid_absolute_placement() -> None:
 
 
 def test_composite_inherits_authored_left_origin() -> None:
+    """Preserve the authored left origin of composites.
+
+    Given: Three positioned boxes and several Boolean compositions.
+    When: Place and move their composite results.
+    Then: Origins and offsets follow the left operand without mutating it.
+    """
     a = Box(60, 40, 10, anchor=Anchor.BOTTOM).at(3, 4, 5)
     b = Box(20, 20, 10).at(3, 4, 20)
     c = Box(10, 10, 10).at(3, 4, 30)

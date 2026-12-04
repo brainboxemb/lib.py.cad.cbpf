@@ -8,6 +8,12 @@ from forge.ir.scalar import scalar_value
 
 
 def test_sphere_retains_legacy_positional_radius():
+    """Preserve equivalent legacy sphere authoring.
+
+    Given: A sphere with radius 10.
+    When: Author the same sphere with radius aliases and diameter 20.
+    Then: All produce the same IR with radius 10.
+    """
     expected = Sphere(10).to_ir().to_dict()
     assert expected["geometry"]["radius"] == 10
     assert Sphere(radius=10).to_ir().to_dict() == expected
@@ -16,6 +22,12 @@ def test_sphere_retains_legacy_positional_radius():
 
 
 def test_radius_diameter_equivalent_intent():
+    """Normalize round primitive dimensions.
+
+    Given: Equivalent radii and diameters for circles, cylinders and cones.
+    When: Author them using both public sizing conventions.
+    Then: IR is equal, including the zero-radius cone tip.
+    """
     assert Circle2D(r=5).to_ir() == Circle2D(d=10).to_ir()
     assert Cylinder(r=5, h=20).to_ir() == Cylinder(d=10, h=20).to_ir()
     expected = Cone(d=40, top_d=20, h=30).to_ir()
@@ -50,6 +62,12 @@ def test_radius_diameter_equivalent_intent():
     ],
 )
 def test_invalid_round_size_selection(constructor, kwargs):
+    """Reject missing, conflicting or invalid round dimensions.
+
+    Given: A round primitive and invalid constructor arguments.
+    When: Invoke its public constructor.
+    Then: The model-definition diagnostic reports INVALID_DIMENSION.
+    """
     with pytest.raises(ForgeError) as caught:
         constructor(**kwargs)
     assert caught.value.code == "INVALID_DIMENSION"
@@ -57,6 +75,12 @@ def test_invalid_round_size_selection(constructor, kwargs):
 
 
 def test_symbolic_size_conversion_retains_parameter_identity():
+    """Retain symbolic size conversions.
+
+    Given: One named size shared across four primitive families.
+    When: Build a neutral model using radius and diameter inputs.
+    Then: One parameter survives and converted dimensions retain expression IR.
+    """
     size = Parameter("size_mm", 10)
     sphere = Sphere(d=size).to_ir()
     cylinder = Cylinder(r=size, h=20).to_ir()

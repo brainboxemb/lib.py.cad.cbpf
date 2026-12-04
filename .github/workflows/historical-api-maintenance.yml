@@ -1,8 +1,6 @@
 name: Historical API maintenance
 
 on:
-  schedule:
-    - cron: '37 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,11 +13,12 @@ concurrency:
 jobs:
   contracts:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'schedule' && 'dev' || github.ref }}
+          # Exact last legacy corpus, including its own validation tooling.
+          ref: 1d27a6109fb659420ae7bffe3d06c7004fe9c839
           persist-credentials: false
           fetch-depth: 1
       - uses: actions/setup-python@v5
@@ -34,7 +33,7 @@ jobs:
           FORGE_CONTRACT_SCOPE: all
         run: |
           git rev-parse HEAD
-          python -m pytest tools/tests/test_api_contracts.py --junitxml=historical-api.xml
+          python -m pytest tools/tests/test_api_contracts.py tools/tests/test_modeling_api.py --junitxml=historical-api.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,3 +1,5 @@
+"""Source integration: simulated copy execution and retained wire evidence."""
+
 import json
 import os
 from dataclasses import asdict
@@ -6,10 +8,16 @@ from pathlib import Path
 from forge.backend.solidcraft import SolidCraftBackend, StubConnector
 from forge.forge import Forge
 
-STEP = Path(__file__).resolve().parents[2]
+STEP = Path(__file__).resolve().parents[3]
 
 
 def test_native_copy_wire_contract():
+    """Verify body copy through the scripted execution chain.
+
+    Given: The body-copy model, independent IR and connector fixture.
+    When: Load and execute through Forge and the simulated SolidCraft adapter.
+    Then: One primitive and one copy produce the expected named bodies and wire trace.
+    """
     folder = STEP / "examples/body_copy"
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     forge = Forge()

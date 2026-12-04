@@ -185,7 +185,7 @@ class SiteGenerator:
             for name in ("requirements", "architecture", "design-impact", "plan"):
                 path = f"docs/{name}.md"
                 revision = (
-                    self._source.revision("refs/remotes/origin/main")
+                    self._source.revision("refs/remotes/origin/dev")
                     if name == "plan"
                     else head
                 )
