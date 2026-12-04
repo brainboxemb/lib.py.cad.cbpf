@@ -172,7 +172,12 @@ class SiteGenerator:
                         if has_guide
                         else ""
                     )
-                    + "[API Reference](api/) · [Cheatsheet](cheatsheet/)",
+                    + "[API Reference](api/) · [Cheatsheet](cheatsheet/)"
+                    + (
+                        " · [Specifications](specifications/)"
+                        if data.get("specifications")
+                        else ""
+                    ),
                     "",
                 ]
         for step in steps:
@@ -294,6 +299,11 @@ class SiteGenerator:
                 ):
                     lines.append("- [Model Authoring Guide](model-authoring/)")
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
+                lines.append(
+                    "- [Specifications](specifications/)"
+                    if data.get("specifications")
+                    else "- Specification not yet available for this revision."
+                )
             for name in ("reference", "concepts"):
                 path = f"{step}/docs/{name}.md"
                 if path in evidence:
@@ -556,6 +566,12 @@ class SiteGenerator:
         ):
             result = f"{result} (stale)"
         data["qualification"] = result
+        spec_path = f"{step}/docs/specifications.json"
+        if spec_path in evidence:
+            specs = json.loads(self._source.read(build, spec_path))
+            if specs.get("schema") != 1 or specs.get("step") != step:
+                raise ValueError("Invalid specification evidence metadata")
+            data["specifications"] = specs
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
@@ -645,6 +661,8 @@ def _source_prefix(step: str, files: set[str]) -> str:
 
 def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
     data = _modeling_presentation(data)
+    if data.get("specifications"):
+        _specification_pages(folder, data)
     categories: dict[str, list[dict[str, Any]]] = {}
     titles = {}
     for op in data["operations"]:
@@ -721,6 +739,130 @@ def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:
         "Cheatsheet",
         render_cheatsheet(data, "../api/"),
     )
+
+
+def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
+    """Present specifications and current API together, without claiming proof."""
+    specs = data["specifications"]
+    root = folder / "specifications"
+    operations = {op["id"]: op for op in data["operations"]}
+    category_titles = {
+        category["id"]: category["title"]
+        for op in operations.values()
+        for category in op["categories"]
+    }
+    navigation: dict[str, dict[str, str]] = {"": {}}
+    for family in specs["families"]:
+        key = family["key"]
+        if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", key):
+            raise ValueError(f"Invalid specification family: {key}")
+        parts = key.split("/")
+        for depth, part in enumerate(parts):
+            parent = "/".join(parts[:depth])
+            child = "/".join(parts[: depth + 1])
+            title = (
+                family["title"]
+                if depth == len(parts) - 1
+                else category_titles.get(child, part.replace("-", " ").title())
+            )
+            navigation.setdefault(parent, {})[part] = title
+        selected = [operations[api_id] for api_id in family["api"]]
+        api_path = "../" * (len(parts) + 1) + "api/"
+        clauses = family["specifications"]
+        spec_ids = {clause["id"] for clause in clauses}
+        backends = [
+            item
+            for item in specs["backends"]
+            if spec_ids.intersection(item["realizes"])
+        ]
+        targets = spec_ids | set(family["api"]) | {item["id"] for item in backends}
+        verifications = [
+            item
+            for item in specs["verifications"]
+            if targets.intersection(item["verifies"])
+        ]
+        lines = [
+            f"# {_cell(family['title'])}",
+            "",
+            "## Functional specification",
+            "",
+            "| ID | Behavior |",
+            "| --- | --- |",
+        ]
+        for clause in clauses:
+            lines.append(f"| {_cell(clause['id'])} | {_cell(clause['statement'])} |")
+        lines.append("")
+        if selected:
+            lines.extend(
+                [
+                    f"[Standalone API Reference]({api_path})",
+                    "",
+                    render_reference(
+                        {**data, "operations": selected},
+                        geometry_path=api_path + "geometry/",
+                        include_geometry=False,
+                        section_heading="API definition",
+                    ),
+                ]
+            )
+        lines.extend(["", "## Backend specification", ""])
+        for backend in sorted({item["backend"] for item in backends}):
+            lines.extend([f"### {_cell(backend)}", ""])
+            for item in backends:
+                if item["backend"] == backend:
+                    lines.extend(
+                        [
+                            f"**{_cell(item['id'])}** — {_cell(item['statement'])}",
+                            "",
+                            "Realizes: " + _cell(", ".join(item["realizes"])),
+                            "",
+                        ]
+                    )
+        if not backends:
+            lines.extend(["No backend specification available.", ""])
+        lines.extend(
+            [
+                "## Verification specification",
+                "",
+                "Semantic test and result links are not yet mapped in this pilot. "
+                "API example evidence above is separate from semantic verification.",
+                "",
+            ]
+        )
+        for item in verifications:
+            lines.extend(
+                [
+                    f"### {_cell(item['id'])}",
+                    "",
+                    "Verifies: " + _cell(", ".join(item["verifies"])),
+                    "",
+                    f"Owner: {_cell(item['owner'])}",
+                    "",
+                    _cell(item["method"]),
+                    "",
+                    "**Acceptance criteria**",
+                    "",
+                    *[f"- {_cell(criterion)}" for criterion in item["criteria"]],
+                    "",
+                    "Evidence: **Unmapped**.",
+                    "",
+                ]
+            )
+        if not verifications:
+            lines.append("No verification specification available.")
+        _page(root / key / "index.md", family["title"], "\n".join(lines))
+    for key, children in navigation.items():
+        title = (
+            category_titles.get(key, key.rsplit("/", 1)[-1].title())
+            if key
+            else "Specifications"
+        )
+        lines = [
+            "Functional, API and backend specifications with verification criteria.",
+            "",
+            *[f"- [{_cell(name)}]({slug}/)" for slug, name in children.items()],
+        ]
+        _page(root / key / "_index.md", title, "\n".join(lines))
 
 
 def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
