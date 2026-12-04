@@ -92,6 +92,11 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
             "forge.shared.diagnostics",
         },
+        "backend/solidcraft/commands/mirror.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+            "forge.shared.geometry",
+        },
         "backend/solidcraft/commands/component.py": {
             "forge.ir.pose",
             "dataclasses",
@@ -288,6 +293,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.mirror",
             "forge.ir.pose",
             "forge.ir.component",
             "forge.ir.shape",
@@ -350,6 +356,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.commands.mirror",
             "forge.backend.solidcraft.translators.extrude",
             "forge.ir.extrude",
             "dataclasses",

@@ -3,9 +3,16 @@
 from __future__ import annotations
 
 from forge.frontend.authoring import register, require_owned
-from forge.ir.shape import AlignmentIR, AttachmentIR, BooleanIR, Reference, ShapeIR
+from forge.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
+    BodyMirrorIR,
+    BooleanIR,
+    Reference,
+    ShapeIR,
+)
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor
+from forge.shared.geometry import Anchor, Plane
 
 __all__ = ["Shape"]
 
@@ -65,6 +72,20 @@ class Shape:
         """
         require_owned(self)
         result = Shape(self._intent.translated(x, y, z))
+        register(result, self)
+        return result
+
+    def mirror(self, plane: Plane) -> Shape:
+        """Reflect this shape across a named plane of its owning component.
+
+        Args:
+            plane: XY, XZ or YZ plane through the owner origin.
+
+        Returns:
+            A new reflected shape replacing the source among authored roots.
+        """
+        require_owned(self)
+        result = Shape(ShapeIR(BodyMirrorIR(self._intent, plane)))
         register(result, self)
         return result
 

@@ -1,5 +1,5 @@
-# Step0019 — Nested components and occurrence names
+# Step0020 — Native Shape mirroring
 
-See approved change 0042. A component owns bodies and nested component
-placements. Copies retain shared definitions. Occurrence labels are
-Forge semantic names; child access is read-only. No solver or locking.
+See approved change 0043 (#105). A Shape mirrors across an owner-local
+named plane. The result replaces the source among authored roots.
+Native mirror and source removal preserve history. Native acceptance pending.

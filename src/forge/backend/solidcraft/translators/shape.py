@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
@@ -15,7 +16,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
-from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
+from forge.ir.shape import BodyMirrorIR, BodyMoveIR, BooleanIR, ShapeIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -82,7 +83,7 @@ class ShapeTranslator:
         return commands, tuple(roots)
 
     def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
-        """Plan the root; the final command produces the root result."""
+        """Plan one root, including any source cleanup operations."""
         commands: list[PlannedCommand] = []
         self._realize(shape, (0, 0, 0), commands)
         return commands
@@ -100,6 +101,15 @@ class ShapeTranslator:
         """
         position = _position(shape, parent)
         geometry = shape.geometry
+        if isinstance(geometry, BodyMirrorIR):
+            source = self._realize(geometry.source, (0, 0, 0), commands)
+            commands.append(PlannedCommand(MirrorCommand(geometry.plane), source))
+            mirrored = len(commands) - 1
+            commands.append(PlannedCommand(RemoveCommand(), source))
+            if position != (0, 0, 0):
+                commands.append(PlannedCommand(MoveCommand(position, None), mirrored))
+                return len(commands) - 1
+            return mirrored
         if isinstance(geometry, BodyMoveIR):
             source = self._realize(geometry.source, position, commands)
             commands.append(PlannedCommand(MoveCommand(geometry.offset, None), source))
@@ -127,7 +137,7 @@ class ShapeTranslator:
         if (
             geometry.operation == "join"
             and not isinstance(
-                geometry.left.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)
+                geometry.left.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)
             )
             and isinstance(geometry.right.geometry, BooleanIR)
         ):
@@ -150,7 +160,7 @@ class ShapeTranslator:
         """
         position = _position(shape, parent)
         geometry = shape.geometry
-        if not isinstance(geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)):
+        if not isinstance(geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             commands.append(

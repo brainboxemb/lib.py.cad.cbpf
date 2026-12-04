@@ -32,6 +32,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "transformations.align",
         "transformations.at",
         "transformations.attach",
+        "transformations.mirror",
         "transformations.move",
         "transformations.on",
         "booleans.cut",

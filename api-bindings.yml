@@ -38,6 +38,10 @@ operations:
     symbols: [forge.frontend.primitives3d.shape.Shape.at]
     evidence: forge.ir.ShapeIR
     evidence_case: absolute_composite
+  transformations.mirror:
+    symbols: [forge.frontend.primitives3d.shape.Shape.mirror]
+    evidence: forge.ir.BodyMirrorIR
+    evidence_case: mirror_shape
   transformations.move:
     symbols: [forge.frontend.primitives3d.shape.Shape.move]
     evidence: forge.ir.BodyMoveIR

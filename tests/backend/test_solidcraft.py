@@ -16,6 +16,46 @@ STEP = Path(__file__).resolve().parents[2]
     ("case", "example", "volume", "minimum", "maximum", "count"),
     [
         ("single_box", "model.py", 24000, (-30, -20, -5), (30, 20, 5), 1),
+        (
+            "mirror_xy",
+            "mirror_xy/model.py",
+            6000,
+            (7, 8, -35),
+            (17, 28, -5),
+            3,
+        ),
+        (
+            "mirror_xz",
+            "mirror_xz/model.py",
+            6000,
+            (7, -28, 5),
+            (17, -8, 35),
+            3,
+        ),
+        (
+            "mirror_move",
+            "mirror_move/model.py",
+            6000,
+            (-12, 8, 5),
+            (-2, 28, 35),
+            4,
+        ),
+        (
+            "mirror_shape",
+            "mirror_shape/model.py",
+            24000 - 160 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 5),
+            4,
+        ),
+        (
+            "mirror_hole_probe",
+            "mirror_hole_probe/model.py",
+            24000 - 160 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 5),
+            5,
+        ),
         ("move", "move/model.py", 500, (-2, -7, 4), (8, 3, 9), 1),
         ("join", "join/model.py", 3700, (-10, -10, -2.5), (10, 10, 10.5), 2),
         (
@@ -412,6 +452,22 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         "sphere": ["SphereCommand"],
         "moved_sphere": ["SphereCommand"],
         "round_through_hole": ["BoxCommand", "CylinderCommand"],
+        "mirror_xy": ["BoxCommand", "MirrorCommand", "RemoveCommand"],
+        "mirror_xz": ["BoxCommand", "MirrorCommand", "RemoveCommand"],
+        "mirror_move": ["BoxCommand", "MirrorCommand", "RemoveCommand", "MoveCommand"],
+        "mirror_shape": [
+            "BoxCommand",
+            "CylinderCommand",
+            "MirrorCommand",
+            "RemoveCommand",
+        ],
+        "mirror_hole_probe": [
+            "BoxCommand",
+            "CylinderCommand",
+            "MirrorCommand",
+            "RemoveCommand",
+            "CylinderCommand",
+        ],
         "round_boss": ["BoxCommand", "CylinderCommand"],
         "curved_intersect": ["CylinderCommand", "SphereCommand"],
         "anchored_cylinder": ["CylinderCommand"],
@@ -444,6 +500,8 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
             "CombineCommand",
         ],
     }.get(case, ["BoxCommand"] * count)
+    if case.startswith("mirror_"):
+        assert len(result.created_features) == 2
     if case == "composite_intersect":
         expected_types[-1] = "CombineCommand"
     assert execution["command_types"] == expected_types

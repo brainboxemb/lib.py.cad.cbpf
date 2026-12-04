@@ -11,7 +11,7 @@ from forge.ir.cylinder import CylinderIR
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Vector
+from forge.shared.geometry import Anchor, Axis, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 
 
@@ -26,6 +26,7 @@ class ShapeIR:
         | ExtrudeIR
         | BooleanIR
         | BodyMoveIR
+        | BodyMirrorIR
         | AttachmentIR
         | AlignmentIR
     )
@@ -43,6 +44,7 @@ class ShapeIR:
                 ExtrudeIR,
                 BooleanIR,
                 BodyMoveIR,
+                BodyMirrorIR,
                 AttachmentIR,
                 AlignmentIR,
             ),
@@ -54,7 +56,14 @@ class ShapeIR:
         if (
             isinstance(
                 self.geometry,
-                (BooleanIR, BodyMoveIR, AttachmentIR, AlignmentIR, ExtrudeIR),
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    AttachmentIR,
+                    AlignmentIR,
+                    ExtrudeIR,
+                ),
             )
             and anchor is not Anchor.CENTER
         ):
@@ -76,7 +85,7 @@ class ShapeIR:
     def translated(self, x: float, y: float, z: float) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
         offset = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
-        if isinstance(self.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)):
+        if isinstance(self.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
             if offset == (0, 0, 0):
                 return self
             return ShapeIR(BodyMoveIR(self, offset))
@@ -95,7 +104,7 @@ class ShapeIR:
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
         point = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
-        if isinstance(self.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)):
+        if isinstance(self.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
             if anchor is not None:
                 raise ForgeError(
                     "UNSUPPORTED_PLACEMENT",
@@ -135,6 +144,8 @@ class ShapeIR:
         if isinstance(geometry, BooleanIR):
             ox, oy, oz = geometry.left.origin_position()
             return (x + ox, y + oy, z + oz)
+        if isinstance(geometry, BodyMirrorIR):
+            return add(geometry.origin_position(), self.position)
         if isinstance(geometry, BodyMoveIR):
             ox, oy, oz = geometry.source.origin_position()
             dx, dy, dz = geometry.offset
@@ -146,7 +157,7 @@ class ShapeIR:
         if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
             return self.local_frame().point
         if (
-            isinstance(self.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR))
+            isinstance(self.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR))
             or self.anchor is Anchor.CENTER
         ):
             return self.position
@@ -159,7 +170,7 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.center_frame().translated(self.position)
-        if isinstance(geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)):
+        if isinstance(geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
                 "Composite references are deferred.",
@@ -235,7 +246,7 @@ class BodyMoveIR:
     def __post_init__(self) -> None:
         """Validate one composite source and nonzero finite displacement."""
         if not isinstance(self.source, ShapeIR) or not isinstance(
-            self.source.geometry, (BooleanIR, BodyMoveIR, ExtrudeIR)
+            self.source.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)
         ):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
@@ -258,6 +269,40 @@ class BodyMoveIR:
             "type": "body_move",
             "source": self.source.to_dict(),
             "offset": list(self.offset),
+        }
+
+
+@dataclass(frozen=True)
+class BodyMirrorIR:
+    """An ordered reflection of one previously constructed body."""
+
+    source: ShapeIR
+    plane: Plane
+
+    def __post_init__(self) -> None:
+        """Validate one shape and an explicit named plane."""
+        if not isinstance(self.source, ShapeIR) or not isinstance(self.plane, Plane):
+            raise ForgeError(
+                "INVALID_MIRROR",
+                "Expected a shape and named Plane.",
+                "model_definition",
+            )
+
+    def origin_position(self) -> XYZ:
+        """Reflect the authored datum without evaluating geometry."""
+        x, y, z = self.source.origin_position()
+        if self.plane is Plane.XY:
+            return (x, y, -z)
+        if self.plane is Plane.XZ:
+            return (x, -y, z)
+        return (-x, y, z)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the native reflection dependency."""
+        return {
+            "type": "body_mirror",
+            "source": self.source.to_dict(),
+            "plane": self.plane.value,
         }
 
 

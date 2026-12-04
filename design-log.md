@@ -1,16 +1,19 @@
-# Step0019 — Nested components and semantic occurrence names
+# Step0020 — Native Shape mirroring
 
-Approved change 0042 (#100). S18 permanent dev qualification 46645493211
-passed. Nesting reuses existing owner contexts and local ordered IR.
-Named decorator and invocation, named copies and child reference paths
-separate component definitions from occurrence labels. No native rename
-or instance() method. Child paths are read-only; scope-local mutation only.
-Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 supports
-Assembly.group and ModelInstance.copy(name=...), semantic labels rather
-than native occurrence names. Context nesting and child lookup extend
-that API; attachments, reparenting, native label parity remain deferred.
-MitCAD policy can reject nested insertion; no MitCAD qualification claim.
-Candidate qualification pending.
+Change 0043 (#105), approved for implementation 2026-12-01. S19 permanent
+dev qualification 46653880157 passed. Body reflection is distinct from
+rigid occurrence placement. Shape.mirror(Plane) returns a single new
+immutable intent, replacing the source among implicit roots. Native
+mirror followed by remove retains source history. No geometry emulation.
+
+Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 has no
+Shape.mirror; this is an extension, not a breaking change to existing
+Shape transforms. Production sketch mirroring is not implemented here.
+MitCAD 0.77.0 has native body mirror, not qualified here. Nested ownership
+and semantic occurrence labels carry forward unchanged. Explicit retained
+source/copy, feature mirror, custom planes and topology are deferred.
+Native qualification, including local plane semantics and handedness,
+remains pending.
 
 ## Carried limitations
 
@@ -31,3 +34,9 @@ Candidate qualification pending.
 | S11-L03 | No user constraints, profile chains or associative patterns | Dedicated proof |
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
+
+First candidate run 46660234557: 61 native tests passed, including
+asymmetric hole reflection and downstream no-op hole probe. Static format,
+empty owner in cross-component test and missing concept mapping failed;
+corrected in the next candidate. Additional native owner, XY/XZ and
+move/save/reopen coverage added; qualification pending.

@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0019'); "
+        "assert not requires('forge-dev-step0020'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -192,6 +192,7 @@ def test_scripted_connector_evidence() -> None:
         "sphere",
         "moved_sphere",
         "round_through_hole",
+        "mirror_shape",
         "round_boss",
         "curved_intersect",
         "anchor_corner",
@@ -232,6 +233,7 @@ def test_scripted_connector_evidence() -> None:
             "sphere",
             "moved_sphere",
             "round_through_hole",
+            "mirror_shape",
             "round_boss",
             "curved_intersect",
             "anchor_corner",
@@ -251,7 +253,10 @@ def test_scripted_connector_evidence() -> None:
             result = forge.execute(ir)
         assert result.backend == "solidcraft"
         assert result.simulated is True
-        assert result.created_bodies == ("FixtureBody",)
+        expected_body = "FixtureMirror" if case == "mirror_shape" else "FixtureBody"
+        assert result.created_bodies == (expected_body,)
+        if case == "mirror_shape":
+            assert result.created_features == (41, 42)
         expected = [item["request"] for item in fixture]
         sent = [item["request"] for item in backend.trace if "request" in item]
         assert sent == expected

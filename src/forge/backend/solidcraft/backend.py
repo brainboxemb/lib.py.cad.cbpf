@@ -24,6 +24,7 @@ from forge.backend.solidcraft.commands.component import (
     PlaceOccurrenceCommand,
 )
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -426,10 +427,22 @@ class SolidCraftBackend(Backend):
                 if type(feature) is not int or feature < 0:
                     raise self._invalid("Invalid extrusion feature identity.")
                 features.append(feature)
-            identities = self._result_bodies(
-                response, target, tool, live, isinstance(command, MoveCommand)
-            )
-            if target is not None:
+            if isinstance(command, MirrorCommand):
+                identities = self._result_bodies(response, None, None, live, False)
+            else:
+                identities = self._result_bodies(
+                    response, target, tool, live, isinstance(command, MoveCommand)
+                )
+            if isinstance(command, RemoveCommand) and (
+                identities or response["removed_bodies"] != [target]
+            ):
+                raise self._invalid("Remove must consume exactly the mirrored source.")
+            if isinstance(command, (MirrorCommand, RemoveCommand)):
+                feature = response.get("feature")
+                if type(feature) is not int or feature < 0:
+                    raise self._invalid("Invalid mirror history feature identity.")
+                features.append(feature)
+            if target is not None and not isinstance(command, MirrorCommand):
                 live.remove(target)
             if tool is not None:
                 live.remove(tool)
