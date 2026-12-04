@@ -15,19 +15,19 @@ def generate_specifications(
 ) -> None:
     """Write independent versioned specification data beside the API evidence."""
     data = load_specifications(step, {op["id"] for op in operations})
-    if data is not None:
-        (output / "specifications.json").write_text(
-            json.dumps(data, indent=2) + "\n", encoding="utf-8"
-        )
+    target = output / "specifications.json"
+    if data is None:
+        target.unlink(missing_ok=True)
+    else:
+        target.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def load_specifications(
-    step: Path, api_ids: set[str]
-) -> dict[str, Any] | None:
+def load_specifications(step: Path, api_ids: set[str]) -> dict[str, Any] | None:
     """Read optional pilot contracts, rejecting invalid identities and links."""
     root = step / "docs/specifications"
     functional = sorted(
-        path for path in root.rglob("*.yml")
+        path
+        for path in root.rglob("*.yml")
         if not path.is_relative_to(root / "backends")
     )
     backend = sorted((root / "backends").rglob("*.yml"))
@@ -106,8 +106,12 @@ def load_specifications(
             _statement(record, "owner")
             _statement(record, "method")
             criteria = record.get("criteria")
-            if not isinstance(criteria, list) or not criteria or not all(
-                isinstance(value, str) and value.strip() for value in criteria
+            if (
+                not isinstance(criteria, list)
+                or not criteria
+                or not all(
+                    isinstance(value, str) and value.strip() for value in criteria
+                )
             ):
                 raise ValueError(f"Invalid criteria: {record['id']}")
             verifications.append(
