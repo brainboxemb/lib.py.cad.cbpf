@@ -2,11 +2,21 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.frontend.feature import Feature, capture_feature
+from forge.frontend.named_references import (
+    NamedReferences,
+    SegmentReference,
+    VertexReference,
+    segments,
+    vertices,
+)
 from forge.frontend.parameters import Scalar, dimension_value
+from forge.frontend.provenance import contours
 from forge.frontend.rotation import rotation_arguments
 from forge.ir.shape import (
     AlignmentIR,
@@ -39,6 +49,16 @@ class Shape:
         """Own one immutable backend-neutral shape definition."""
         self._intent = capture_feature(intent)
         register(self, intent=self._intent)
+
+    @property
+    def vertices(self) -> NamedReferences[VertexReference]:
+        """Return authored extrusion vertices, not current native topology."""
+        return vertices(contours(self._intent))
+
+    @property
+    def segments(self) -> NamedReferences[SegmentReference]:
+        """Return authored extrusion segments, not current native topology."""
+        return segments(contours(self._intent))
 
     def __add__(self, other: Shape) -> Shape:
         """Create a composite Shape by Boolean union."""
@@ -522,6 +542,36 @@ class Shape:
             selection = Edges.from_anchor(edges)
         else:
             selection = edges
+        if isinstance(selection, Edges) and selection.kind in ("vertices", "profile"):
+            collection = (
+                self.vertices if selection.kind == "vertices" else self.segments
+            )
+            names: list[str] = []
+            for item in selection.names:
+                if isinstance(item, str):
+                    if item in collection:
+                        matches = [item]
+                    else:
+                        matches = [
+                            name for name in collection if fnmatchcase(name, item)
+                        ]
+                else:
+                    actual = collection.get(item.name)
+                    matches = (
+                        [item.name]
+                        if actual is not None
+                        and actual.source is item.source
+                        and actual.index == item.index
+                        else []
+                    )
+                if not matches:
+                    raise ForgeError(
+                        "INVALID_EDGE_SELECTION",
+                        "Unknown named edge or reference from another contour.",
+                        "model_definition",
+                    )
+                names.extend(name for name in matches if name not in names)
+            selection = replace(selection, names=tuple(names))
         result = Shape(
             ShapeIR(
                 EdgeModifierIR(

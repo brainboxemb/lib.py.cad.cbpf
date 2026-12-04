@@ -10,6 +10,7 @@ from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveComman
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
@@ -38,7 +39,7 @@ from forge.ir.shape import (
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry.rotation import about_point
+from forge.shared.geometry.rotation import Matrix4, about_point
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,9 @@ class PlannedCommand:
     expected_name: str | None = None
     named_feature: str | None = None
     pattern_path: SketchIR | None = None
+    named_picks: tuple[NamedPick, ...] = ()
+    named_source: int | None = None
+    named_transforms: tuple[Matrix4, ...] = ()
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -342,7 +346,17 @@ class ShapeTranslator:
                     "Chamfer flip is not qualified on SolidCraft 0.50.0 (#184).",
                     "backend_translation",
                 )
+            picks = (
+                plan_named_edges(
+                    geometry.source, geometry.edges, position, self._extrude.translate
+                )
+                if geometry.edges.kind in ("vertices", "profile")
+                else ()
+            )
             source = self._realize(geometry.source, position, commands, copies)
+            provenance, transforms = (
+                _named_origin(commands, source) if picks else (None, ())
+            )
             commands.append(
                 PlannedCommand(
                     EdgeModifierCommand(
@@ -358,6 +372,9 @@ class ShapeTranslator:
                     ),
                     source,
                     expected_name=shape.name,
+                    named_picks=picks,
+                    named_source=provenance,
+                    named_transforms=transforms,
                 )
             )
             return len(commands) - 1
@@ -559,6 +576,41 @@ class _CopyPlan:
                 self.names.add(candidate)
                 return candidate
             index += 1
+
+
+def _named_origin(
+    commands: list[PlannedCommand], source: int
+) -> tuple[int, tuple[Matrix4, ...]]:
+    """Trace exact target history and retain only supported rigid transforms."""
+    transforms: list[Matrix4] = []
+    while True:
+        step = commands[source]
+        command = step.command
+        if step.extrusion is not None and step.target is None:
+            return source, tuple(reversed(transforms))
+        if isinstance(command, MoveCommand):
+            x, y, z = command.offset
+            if not all(isinstance(value, (int, float)) for value in (x, y, z)):
+                raise _named_history_error("Symbolic body moves are not qualified.")
+            assert isinstance(x, (int, float))
+            assert isinstance(y, (int, float))
+            assert isinstance(z, (int, float))
+            transforms.append(((1, 0, 0, x), (0, 1, 0, y), (0, 0, 1, z), (0, 0, 0, 1)))
+        elif isinstance(command, RotateCommand):
+            if command.matrix is None:
+                raise _named_history_error("Symbolic body rotations are not qualified.")
+            transforms.append(command.matrix)
+        elif not isinstance(command, (EdgeModifierCommand, RenameBodyCommand)) and (
+            getattr(command, "operation", None) != "cut"
+        ):
+            raise _named_history_error("Unsupported named material history.")
+        if step.target is None:
+            raise _named_history_error("Missing observed extrusion source.")
+        source = step.target
+
+
+def _named_history_error(message: str) -> ForgeError:
+    return ForgeError("BACKEND_UNSUPPORTED_OPERATION", message, "backend_translation")
 
 
 def _available(index: int, commands: list[PlannedCommand]) -> bool:

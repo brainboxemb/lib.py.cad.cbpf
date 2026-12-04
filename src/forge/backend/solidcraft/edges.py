@@ -21,19 +21,24 @@ def select_edges(
     selection: Edges, edges: list[dict[str, Any]], faces: list[dict[str, Any]]
 ) -> tuple[int, ...]:
     """Bind the owner-local selector to actual native edge indices."""
-    by_name = {face.get("name"): face for face in faces}
-    if not faces or len(by_name) != len(faces) or None in by_name:
+    by_name: dict[str, dict[str, Any]] = {}
+    for face in faces:
+        name = face.get("name")
+        if not isinstance(name, str) or name in by_name:
+            raise _invalid("Missing or repeated native face names.")
+        by_name[name] = face
+    if not by_name:
         raise _invalid("Missing or repeated native face names.")
     chosen: set[str] = set()
     if selection.kind in ("faces", "pair"):
-        for face in selection.faces:
+        for cardinal_face in selection.faces:
             matches = [
                 record
                 for record in faces
-                if _matches_normal(record.get("plane_normal"), _NORMALS[face])
+                if _matches_normal(record.get("plane_normal"), _NORMALS[cardinal_face])
             ]
             if len(matches) != 1 or matches[0].get("exact") is not True:
-                raise _invalid(f"Expected one exact {face.value} face.")
+                raise _invalid(f"Expected one exact {cardinal_face.value} face.")
             chosen.add(matches[0]["name"])
     elif selection.kind not in ("vertical", "horizontal", "all", "parallel"):
         raise _invalid("Expected a semantic edge selector.")
@@ -48,9 +53,12 @@ def select_edges(
         observed.add(index)
         if not isinstance(name, str):
             raise _invalid("Missing native edge adjacency.")
-        adjacent = set(name.split("|"))
-        if not adjacent <= set(by_name):
-            raise _invalid("Unresolved native edge adjacency.")
+        adjacent = adjacent_faces(name, set(by_name))
+        if adjacent is None:
+            raise _invalid(
+                f"Unresolved native edge adjacency: {name!r}; "
+                f"observed faces: {sorted(by_name)!r}."
+            )
         if len(adjacent) == 1:
             # SolidCraft seam representation, qualified on cylinders.
             continue
@@ -80,6 +88,23 @@ def select_edges(
     if selection.kind == "pair" and len(result) != 1:
         raise _invalid("Expected one shared edge of the two cardinal faces.")
     return tuple(result)
+
+
+def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
+    """Resolve the separator using complete observed names, not split tokens.
+
+    Fillet history can embed separators in the names of its own faces.
+    Accept only a unique exact decomposition, including single-face seams.
+    """
+    matches: set[frozenset[str]] = set()
+    if name in names:
+        matches.add(frozenset((name,)))
+    for i, char in enumerate(name):
+        if char == "|" and name[:i] in names and name[i + 1 :] in names:
+            matches.add(frozenset((name[:i], name[i + 1 :])))
+    if len(matches) != 1:
+        return None
+    return next(iter(matches))
 
 
 def _matches_normal(normal: object, expected: tuple[int, int, int]) -> bool:

@@ -2,6 +2,13 @@
 
 from collections.abc import Sequence
 
+from forge.frontend.named_references import (
+    NamedReferences,
+    SegmentReference,
+    VertexReference,
+    segments,
+    vertices,
+)
 from forge.frontend.primitives2d.shape import Shape2D
 from forge.ir.sketch import ContourIR, ProfileMoveIR
 from forge.shared.diagnostics import ForgeError
@@ -9,6 +16,16 @@ from forge.shared.diagnostics import ForgeError
 
 class Contour2D(Shape2D):
     """Closed contour with backend-independent semantic names."""
+
+    @property
+    def vertices(self) -> NamedReferences[VertexReference]:
+        """Return named theoretical profile vertices."""
+        return vertices((self._contour(),))
+
+    @property
+    def segments(self) -> NamedReferences[SegmentReference]:
+        """Return named authored profile segments."""
+        return segments((self._contour(),))
 
     def segment_names(self) -> tuple[str, ...]:
         """Return authored segment names in boundary order."""

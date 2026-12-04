@@ -34,7 +34,7 @@ value_aliases:
   forge.RIGHT: forge.Anchor.RIGHT
   forge.FRONT: forge.Anchor.FRONT
   forge.BACK: forge.Anchor.BACK
-properties: [forge.frontend.primitives3d.shape.Shape.name]
+properties: [forge.frontend.primitives3d.shape.Shape.name, forge.frontend.primitives2d.contour.Contour2D.vertices, forge.frontend.primitives2d.contour.Contour2D.segments, forge.frontend.primitives3d.shape.Shape.vertices, forge.frontend.primitives3d.shape.Shape.segments]
 operations:
   primitives3d.box:
     symbols: [forge.Box.__init__]
@@ -459,4 +459,32 @@ operations:
     symbols: [forge.frontend.primitives3d.shape.Shape.chamfer]
     evidence: forge.ir.EdgeModifierIR
     evidence_case: chamfer_vertical
+    stub: not verified
+  primitives2d.vertices:
+    symbols: [forge.frontend.primitives2d.contour.Contour2D.vertices]
+    owner: forge.frontend.primitives2d.contour.Contour2D
+    evidence: forge.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+  primitives2d.segments:
+    symbols: [forge.frontend.primitives2d.contour.Contour2D.segments]
+    owner: forge.frontend.primitives2d.contour.Contour2D
+    evidence: forge.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+  body.vertices:
+    symbols: [forge.frontend.primitives3d.shape.Shape.vertices]
+    owner: forge.frontend.primitives3d.shape.Shape
+    evidence: forge.Polygon2D
+    evidence_case: polygon
+    native: not verified
+    stub: not verified
+  body.segments:
+    symbols: [forge.frontend.primitives3d.shape.Shape.segments]
+    owner: forge.frontend.primitives3d.shape.Shape
+    evidence: forge.Polygon2D
+    evidence_case: polygon
+    native: not verified
     stub: not verified

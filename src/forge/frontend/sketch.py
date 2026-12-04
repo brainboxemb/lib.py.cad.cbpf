@@ -295,7 +295,9 @@ class Sketch:
         self._entities.append(entity)
         return len(self._entities) - 1
 
-    def _move(self, index: int, x: float | ScalarIR, y: float | ScalarIR) -> None:
+    def _move(
+        self, index: int, x: float | ScalarIR, y: float | ScalarIR
+    ) -> Rectangle2DIR | Circle2DIR | ContourIR:
         if _ACTIVE.get() is not self:
             raise _scope_error("Entity can only move in its active owner Sketch.")
         if (
@@ -314,6 +316,7 @@ class Sketch:
         self._entities[index] = replace(
             entity, position=(add_scalar(px, x), add_scalar(py, y))
         )
+        return self._entities[index]
 
 
 @dataclass(frozen=True, eq=False)

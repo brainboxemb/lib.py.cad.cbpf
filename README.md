@@ -1,10 +1,3 @@
-# Step0040 — SolidCraft 0.53 runtime qualification
+# Step0041 — Named edge selection
 
-This independent snapshot upgrades the accepted source-first Forge and
-embedded connector from SolidCraft 0.50.0 to 0.53.0, using the immutable
-CAD runtime v0.3.10. The consumer modeling API and application API are
-unchanged. Previous snapshots retain their original runtime.
-
-The first qualification deliberately retains the S39 chamfer flip
-restriction. Native orientation must be proven independently before
-enabling the option. See design-log.md and change 0064.
+Successor snapshot of S40. Read-only named contour collections and named native selectors using actual sketch curve IDs and exact observed native geometry. Direct straight, curved and rounded extrusion selection, modifier chains, native parameter edit/reopen, literal move/rotate/rename and surviving original contour edges after a cut passed focused native qualification. Wall Hook-derived model qualification pending. New cutter contour provenance, pattern, mirror, copy, symbolic body transforms and general multi-contour history remain unsupported. See #196 and change 0065.

@@ -7,6 +7,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 def test_layer_dependencies() -> None:
     allowed = {
         "shared/geometry/edges.py": {
+            "forge.shared.geometry.contour_reference",
             "__future__",
             "math",
             "dataclasses",
@@ -28,6 +29,35 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
             "forge.shared.geometry",
+        },
+        "frontend/named_references.py": {
+            "collections.abc",
+            "typing",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.contour_reference",
+        },
+        "frontend/provenance.py": {
+            "forge.ir.extrude",
+            "forge.ir.shape",
+            "forge.ir.sketch",
+        },
+        "shared/geometry/contour_reference.py": {"dataclasses"},
+        "backend/solidcraft/named_edges.py": {
+            "forge.backend.solidcraft.edges",
+            "__future__",
+            "collections.abc",
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.backend.solidcraft.translators.extrude",
+            "forge.ir.extrude",
+            "forge.ir.shape",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+            "forge.shared.geometry.frame",
+            "forge.shared.geometry.rotation",
         },
         "frontend/feature.py": {
             "__future__",
@@ -353,6 +383,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.direction",
         },
         "frontend/primitives2d/contour.py": {
+            "forge.frontend.named_references",
             "collections.abc",
             "forge.shared.diagnostics",
             "forge.frontend.primitives2d.shape",
@@ -403,6 +434,10 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.named_references",
+            "forge.frontend.provenance",
+            "dataclasses",
+            "fnmatch",
             "forge.frontend.sketch",
             "forge.frontend.feature",
             "forge.frontend.parameters",
@@ -590,6 +625,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.named_edges",
             "__future__",
             "forge.shared.logging",
             "forge.backend.solidcraft.embedded_connector",
@@ -667,6 +703,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.named_edges",
             "forge.backend.solidcraft.commands.edge_modifier",
             "math",
             "forge.backend.solidcraft.commands.pattern",
