@@ -401,3 +401,7 @@ transitive dependency checker. No change to native inventory, runtime,
 worker count, historical snapshots or acceptance gates. The #356 prototype
 is read-only and stays outside production until incorporated into a new
 snapshot after review of unique coverage.
+
+## Accepted sequencing — Step0081 test architecture adoption
+
+Maintainer 2026-12-04 explicitly requests actual adoption now and authorizes moving unaccepted step numbers. S81 is the test architecture snapshot, based on accepted S80 with unchanged library source, API, runtime and examples. #344 moves to S82 or later and must be rebuilt after S81 acceptance. Adopt the qualified #356 owner tests, retain every remaining native test in a clearly named transitional integration inventory until reviewed, and retain every source test not replaced by qualified owner cases. No blanket reduction in coverage. Preserve documented example and composition evidence; record migration gaps explicitly. Do not copy the diagnostic workflow into production. Qualify, merge and publish S81 before resuming modeling.
