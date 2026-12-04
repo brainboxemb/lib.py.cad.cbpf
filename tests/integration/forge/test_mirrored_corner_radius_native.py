@@ -127,7 +127,9 @@ def test_rounded_cross_saved_edits(
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify(backend, native_query, sketch_id, output, "reopen", _ROWS[0], count)
         for index, row in enumerate(_ROWS[1:], 1):
-            changes = dict(zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True))
+            changes = dict(
+                zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True)
+            )
             response = native_query(backend, "parameters.change", {"changes": changes})
             (output / f"edit-{index}.json").write_text(json.dumps(response, indent=2))
             assert response["errors"] == [], response
