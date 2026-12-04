@@ -187,6 +187,71 @@ def test_collected_without_junit_is_not_a_pass(tmp_path: Path) -> None:
     )
 
 
+def test_missing_selected_native_collection_cannot_look_verified(tmp_path: Path) -> None:
+    _source(tmp_path, MARK + "\ndef test_case(): pass")
+    tests = declarations(tmp_path, {VER})
+    output = tmp_path / "out"
+    folder = output / "tests"
+    folder.mkdir(parents=True)
+    (folder / "backend.xml").write_text("<testsuite/>", encoding="utf-8")
+    (folder / "model-selection.json").write_text(
+        json.dumps(
+            {
+                "native_scope": "primary",
+                "selected": ["tests/test_case.py::test_case"],
+                "omitted": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="lack collection evidence"):
+        _report(tmp_path, output, tests)
+
+
+def test_native_worker_sidecars_keep_cases_and_runtime_separate(tmp_path: Path) -> None:
+    _source(tmp_path, MARK + "\ndef test_case(): pass")
+    tests = declarations(tmp_path, {VER})
+    output = tmp_path / "out"
+    (output / "tests").mkdir(parents=True)
+    (tmp_path / "runtime.yml").write_text(
+        'image: example:v1\nsolidcraft_version: "1.0"\n', encoding="utf-8"
+    )
+    runtime = {
+        "image": "example:v1",
+        "cli_version": "solidcraft-cli 1.0",
+        "image_id": "sha256:example",
+        "repo_digests": ["example@sha256:example"],
+    }
+    (output / "runtime.json").write_text(json.dumps(runtime), encoding="utf-8")
+    nodes = []
+    for index in (1, 2):
+        worker = output / "native-workers" / f"worker-{index}"
+        sidecar = _sidecar(worker, "backend", SHA, tests[0])
+        data = json.loads(sidecar.read_text())
+        data["step"] = tmp_path.name
+        data["nodes"][0]["nodeid"] += f"[{index}]"
+        nodes.append(data["nodes"][0]["nodeid"])
+        sidecar.write_text(json.dumps(data), encoding="utf-8")
+        (worker / "runtime.json").write_text(json.dumps(runtime), encoding="utf-8")
+        sidecar.with_name("backend.xml").write_text(
+            f'<testsuite><testcase classname="tests.test_case" name="test_case[{index}]"/>'
+            "</testsuite>",
+            encoding="utf-8",
+        )
+    (output / "tests/model-selection.json").write_text(
+        json.dumps({"native_scope": "primary", "selected": nodes, "omitted": []}),
+        encoding="utf-8",
+    )
+    report = _report(tmp_path, output, tests)
+    assert [case["nodeid"] for case in report["tests"][0]["cases"]] == nodes
+    assert {case["status"] for case in report["tests"][0]["cases"]} == {"passed"}
+    (output / "native-workers/worker-2/runtime.json").write_text(
+        "{}", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="worker runtime mismatch"):
+        _report(tmp_path, output, tests)
+
+
 def _source(root: Path, code: str) -> Path:
     path = root / "tests/test_case.py"
     path.parent.mkdir(parents=True, exist_ok=True)
