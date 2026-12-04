@@ -35,7 +35,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Box; "
-        "assert not requires('forge-dev-step0003'); "
+        "assert not requires('forge-dev-step0004'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().length == 1"
@@ -150,3 +150,75 @@ def test_stub_cli_rejects_native_save(tmp_path: Path) -> None:
     assert not result.stdout
     assert json.loads(result.stderr)["code"] == "BACKEND_UNSUPPORTED_OPERATION"
     assert not output.exists()
+
+
+def test_join_model_without_runtime() -> None:
+    python = os.environ["FORGE_CLEAN_PYTHON"]
+    example = STEP / "examples/join/model.py"
+    result = subprocess.run(
+        [python, "-I", "-m", "forge", str(example)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert json.loads(result.stdout) == {
+        "type": "model",
+        "objects": [
+            {
+                "type": "boolean",
+                "operation": "join",
+                "left": {"type": "box", "length": 10.0, "width": 10.0, "height": 5.0},
+                "right": {
+                    "type": "translation",
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 6.5,
+                    "shape": {
+                        "type": "box",
+                        "length": 20.0,
+                        "width": 20.0,
+                        "height": 8.0,
+                    },
+                },
+            }
+        ],
+    }
+    code = (
+        "import runpy, sys; "
+        "model = runpy.run_path(sys.argv[1])['model']; model.to_ir(); "
+        "assert 'forge.forge' not in sys.modules; "
+        "assert 'forge.backend' not in sys.modules"
+    )
+    subprocess.run([python, "-I", "-c", code, str(example)], check=True)
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/join/ir.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(result.stdout, encoding="utf-8")
+
+
+def test_overlapping_join_intent() -> None:
+    result = subprocess.run(
+        [
+            os.environ["FORGE_CLEAN_PYTHON"],
+            "-I",
+            "-m",
+            "forge",
+            str(STEP / "examples/overlapping_join/model.py"),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert json.loads(result.stdout) == {
+        "type": "model",
+        "objects": [
+            {
+                "type": "boolean",
+                "operation": "join",
+                "left": {"type": "box", "length": 60.0, "width": 40.0, "height": 10.0},
+                "right": {"type": "box", "length": 20.0, "width": 10.0, "height": 15.0},
+            }
+        ],
+    }
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/overlapping_join/ir.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(result.stdout, encoding="utf-8")

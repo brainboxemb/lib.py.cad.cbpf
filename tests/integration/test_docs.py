@@ -15,6 +15,11 @@ def test_generated_public_inventory() -> None:
         "forge.ir.ModelIR",
         "forge.forge.Forge",
         "forge.backend.stub.StubBackend",
+        "forge.frontend.shapes.shape.Shape",
+        "forge.frontend.shapes.shape.BooleanShape",
+        "forge.ir.BooleanIR",
+        "forge.ir.TranslationIR",
+        "forge.frontend.shapes.shape.TranslationShape",
     }
     engine = symbols["forge.forge.Forge"]
     assert any(
@@ -63,3 +68,10 @@ def test_generated_public_inventory() -> None:
     assert box["stub_execution"] == expected_stub
     assert stub["backend_execution"] == "not present"
     assert "Stub execution:" in (docs / "concepts.md").read_text(encoding="utf-8")
+
+    shape = symbols["forge.frontend.shapes.shape.Shape"]
+    assert {"__add__", "__or__", "move"} <= {m["name"] for m in shape["members"]}
+    assert shape["backend_execution"] == "not present"
+    assert shape["example"] == "examples/join/model.py"
+    if (root / "examples").exists():
+        assert (docs / shape["ir_evidence"]).is_file()

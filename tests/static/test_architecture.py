@@ -37,11 +37,34 @@ def test_layer_dependencies() -> None:
             "forge.frontend.shapes.shape",
         },
         "frontend/shapes/box.py": {"forge.ir", "forge.frontend.shapes.shape"},
-        "frontend/shapes/shape.py": {"abc", "forge.ir.shape"},
-        "ir/__init__.py": {"forge.ir.box", "forge.ir.model"},
+        "frontend/shapes/shape.py": {
+            "__future__",
+            "abc",
+            "forge.ir.boolean",
+            "forge.ir.shape",
+            "forge.ir.translation",
+        },
+        "ir/__init__.py": {
+            "forge.ir.boolean",
+            "forge.ir.box",
+            "forge.ir.model",
+            "forge.ir.translation",
+        },
+        "ir/boolean.py": {
+            "dataclasses",
+            "typing",
+            "forge.diagnostics",
+            "forge.ir.shape",
+        },
         "ir/box.py": {"math", "dataclasses", "forge.ir.shape", "forge.diagnostics"},
         "ir/model.py": {"dataclasses", "forge.ir.shape"},
         "ir/shape.py": {"abc"},
+        "ir/translation.py": {
+            "math",
+            "dataclasses",
+            "forge.diagnostics",
+            "forge.ir.shape",
+        },
         "backend/__init__.py": {"abc", "dataclasses", "pathlib", "forge.ir.model"},
         "backend/stub/__init__.py": {"forge.backend.stub.backend"},
         "backend/stub/backend.py": {
@@ -126,6 +149,7 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
     for name in ("forge.py", "__main__.py", "backend/solidcraft/backend.py"):
         tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
         assert not any(
-            isinstance(node, ast.Name) and node.id in {"Box", "BoxIR", "BoxCommand"}
+            isinstance(node, ast.Name)
+            and node.id in {"Box", "BoxIR", "BoxCommand", "BooleanShape", "BooleanIR"}
             for node in ast.walk(tree)
         )

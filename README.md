@@ -1,20 +1,42 @@
-# Step 0003 — Select a stub or a real backend
+# Step 0004 — Boolean Join intent
 
-This snapshot retains the SolidCraft implementation of step0002 and adds
-an in-process test backend, not a geometry engine. Change 0012 corrects the
-public model contract: the script returns a Shape directly.
+Use the production Forge meaning of + and return the shape directly:
 
 ```python
 from forge import Box
 
-model = Box(60, 40, 10)
+lower = Box(10, 10, 5)
+upper = Box(20, 20, 8).move(z=6.5)
+model = lower | upper
 ```
 
-Forge loads the Shape into ModelIR. There is no public Model wrapper.
+The | operator is equivalent to +. move(x=0, y=0, z=0) records a relative
+translation in mm. Boxes are centered on the origin in all three axes,
+matching production Forge (change 0014). Moving the upper box by
+5/2 + 8/2 = 6.5 mm places its lower face on the lower box's upper face.
+Both operators create BooleanShape with two operands. The resulting immutable BooleanIR retains the operand
+tree and the join operation. No geometry is calculated in the frontend.
+The model is one joined intent, not two independent objects. A single Box
+is also a valid script result. Forge normalizes a Shape into ModelIR
+directly, without a frontend Model wrapper. There is no public Model
+class in any corrected snapshot.
 
-The default Box origin is its center in all three axes (change 0014).
+```sh
+python -m pip install ./step0004
+python -m forge step0004/examples/join/model.py
+```
 
-Install independently: `python -m pip install ./step0003`.
+Both inherited backends explicitly reject this new intent in S4. The
+single-box example and both backends remain available and are regression
+tested. S5 will execute translation and join; S6 will add cut and intersection. No
+optional edge rounding or function aliases are introduced.
+
+## Retained S3 contracts
+
+This snapshot retains the corrected S3 public shape contract, the stub
+and the SolidCraft backend.
+
+Install independently: `python -m pip install ./step0004`.
 
 ```python
 from pathlib import Path
@@ -26,7 +48,7 @@ forge = Forge()
 backend = StubBackend()
 forge.configure_backend(backend)
 with forge:
-    ir = forge.load_model(Path("step0003/examples/model.py"))
+    ir = forge.load_model(Path("step0004/examples/model.py"))
     result = forge.execute(ir)
 
 print(result)
@@ -36,9 +58,9 @@ print(backend.trace)
 The same `examples/model.py` is used for IR, stub and real CAD execution.
 
 ```sh
-python -m forge step0003/examples/model.py
-python -m forge step0003/examples/model.py --backend stub
-python -m forge step0003/examples/model.py --backend solidcraft
+python -m forge step0004/examples/model.py
+python -m forge step0004/examples/model.py --backend stub
+python -m forge step0004/examples/model.py --backend solidcraft
 ```
 
 The first two commands need no CAD runtime. The last requires the pinned
@@ -55,7 +77,7 @@ implicitly created. The CLI's --workspace option applies only to SolidCraft.
 Qualification records simulated execution in
 examples/stub_single_box/execution.json and actual SolidCraft execution,
 geometry verification, native session and preview in examples/single_box/.
-The stub does not claim observed CAD geometry. Change 0012 also corrects the public script contract in S1 and S2.
+The stub does not claim observed CAD geometry. Change 0012 also corrects the public script contract in S1–S3.
 
 ## Real CAD execution (retained from S2)
 
@@ -69,7 +91,7 @@ forge = Forge()
 forge.configure_backend(SolidCraftBackend())
 
 with forge:
-    ir = forge.load_model(Path("step0003/examples/model.py"))
+    ir = forge.load_model(Path("step0004/examples/model.py"))
     result = forge.execute(ir)
     bodies = forge.measure()
     forge.save("model.sc")
@@ -87,8 +109,8 @@ file access. It does not create an output directory or write test artifacts.
 The CLI is an optional consumer of these methods. With solidcraft-cli on PATH:
 
 ```sh
-python -m forge step0003/examples/model.py --backend solidcraft
-python -m forge step0003/examples/model.py --backend solidcraft --save model.sc
+python -m forge step0004/examples/model.py --backend solidcraft
+python -m forge step0004/examples/model.py --backend solidcraft --save model.sc
 ```
 
 ## Responsibilities

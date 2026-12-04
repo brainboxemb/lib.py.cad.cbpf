@@ -1,15 +1,15 @@
-# Step0003 design log — Backend substitution experiment
+# Step0004 design log — Typed Boolean and placement intent
 
 Retrospective record based on this snapshot's README and repository design decisions. Added during S6; no historical implementation change.
 
 ## Accepted decisions
 
-Selectable StubBackend implements the existing Backend contract and records simulated execution, separately from real geometry evidence.
+Ordered BooleanIR and TranslationIR preserve the authored tree. + and | mean union. Relative move records intent only.
 
 ## Limitations at this step
 
-The stub bypasses native translation and protocol processing; it is not a geometry engine. Only one BoxIR is supported.
+Both inherited backends reject new join and move intent. Parallel frontend and IR classes are historical.
 
 ## Follow-up / supersession
 
-Superseded in S5 by connector substitution (change 0018, #36). This historical snapshot retains its original implementation.
+Execution and common immutable ShapeIR are introduced in S5 (change 0016, #33); cut/intersect follow in S6.

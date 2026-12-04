@@ -1,4 +1,4 @@
-modules: [backend.stub]
+modules: [backend.stub, frontend.shapes.shape]
 symbols:
   forge.Box:
     concept: primitives.box
@@ -24,3 +24,22 @@ symbols:
     concept: execution.stub-backend
     group: Backends
     stub_evidence: ../examples/stub_single_box/execution.json
+  forge.frontend.shapes.shape.Shape:
+    concept: modeling.boolean-join
+    group: Boolean operations
+    example: examples/join/model.py
+    ir_evidence: ../examples/join/ir.json
+  forge.frontend.shapes.shape.BooleanShape:
+    concept: modeling.boolean-shape
+    group: Boolean operations
+  forge.ir.BooleanIR:
+    concept: inspection.boolean-ir
+    group: IR inspection
+  forge.frontend.shapes.shape.TranslationShape:
+    concept: modeling.translation
+    group: Placement
+    example: examples/join/model.py
+    ir_evidence: ../examples/join/ir.json
+  forge.ir.TranslationIR:
+    concept: inspection.translation-ir
+    group: IR inspection
