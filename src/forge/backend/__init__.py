@@ -1,5 +1,6 @@
 """Backend execution contracts, independent of concrete CAD runtimes."""
 
+import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,6 +33,12 @@ class ExecutionResult:
 
 class Backend(ABC):
     """Provide independent operations on an active CAD session."""
+
+    def configure_logging(self, logger: logging.Logger) -> None:
+        """Accept an optional execution logger without changing model intent."""
+
+    def write_session_evidence(self, directory: Path) -> None:
+        """Persist backend-owned evidence when logging is enabled."""
 
     @abstractmethod
     def open(self) -> None:

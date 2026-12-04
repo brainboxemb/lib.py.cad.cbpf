@@ -1,6 +1,7 @@
 """Native SolidCraft stdio JSON-RPC session."""
 
 import json
+import logging
 from typing import Any
 
 from forge.backend.solidcraft.connector import Connector
@@ -10,9 +11,12 @@ from forge.shared.diagnostics import ForgeError
 class SolidCraftSession:
     """Own protocol negotiation, validation and request/response history."""
 
-    def __init__(self, connector: Connector) -> None:
+    def __init__(
+        self, connector: Connector, logger: logging.Logger | None = None
+    ) -> None:
         """Use the selected line transport."""
         self._connector = connector
+        self._logger = logger or logging.getLogger(__name__)
         self._id = 0
         self.trace: list[dict[str, Any]] = []
 
@@ -49,14 +53,29 @@ class SolidCraftSession:
 
     def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         """Call a native tool and reject tool-level failures."""
-        result = self._request("tools/call", {"name": name, "arguments": arguments})
-        if result.get("isError"):
-            raise ForgeError(
-                "BACKEND_COMMAND_FAILED",
-                f"SolidCraft rejected {name}: {result.get('content')}",
-                "backend_execution",
-                details={"tool": name},
+        operation = arguments.get("command", name)
+        self._logger.info("SolidCraft command: %s", operation)
+        try:
+            result = self._request("tools/call", {"name": name, "arguments": arguments})
+            if result.get("isError"):
+                raise ForgeError(
+                    "BACKEND_COMMAND_FAILED",
+                    f"SolidCraft rejected {name}: {result.get('content')}",
+                    "backend_execution",
+                    details={"native_response": result},
+                )
+        except ForgeError as error:
+            error.details.update(
+                {
+                    "backend": "solidcraft",
+                    "tool": name,
+                    "operation": operation,
+                    "arguments": arguments,
+                    "request_id": self._id,
+                }
             )
+            raise
+        self._logger.info("SolidCraft command completed: %s", operation)
         return result
 
     def close(self) -> None:
@@ -72,9 +91,11 @@ class SolidCraftSession:
         self._send(
             {"jsonrpc": "2.0", "id": self._id, "method": method, "params": params}
         )
+        raw = self._connector.receive()
         try:
-            response = json.loads(self._connector.receive())
+            response = json.loads(raw)
         except ValueError as error:
+            self.trace.append({"malformed_response": raw})
             raise ForgeError(
                 "BACKEND_INVALID_RESPONSE", str(error), "backend_execution"
             ) from error
@@ -90,6 +111,7 @@ class SolidCraftSession:
                 "BACKEND_COMMAND_FAILED",
                 f"{method}: {response['error']}",
                 "backend_execution",
+                details={"native_response": response},
             )
         result = response.get("result")
         if not isinstance(result, dict):

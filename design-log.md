@@ -1,9 +1,15 @@
-# Step0013 design log — Independent bodies
+# Step0014 design log — Diagnostics and logging
 
-Status: candidate; change 0033, #73. S12 base a835a5f46bc252dbaaae012c966e5afe0f692512.
-S12 candidate run 46603042365 passed.
+Status: candidate; approved change 0034, #76. S13 base 95874cda; candidate run 46616315919 passed.
 
 ## Decisions
+
+- Kernel-owned geometric validation; no new geometry calculations.
+- Standard logging with explicit base directory and timestamped sessions.
+- Human-readable logs and structured diagnostics are separate from raw native evidence.
+- Runtime errors propagate; failed execution cannot be continued in the same native session.
+- Existing modeling API and neutral IR unchanged.
+
 
 - Context-local authoring roots replace a mandatory model variable.
 - Boolean operands and transformed children are consumed by identity.
@@ -56,3 +62,13 @@ rejected by SolidCraft (`the intersection is empty`), not represented as a
 successful zero-body result. Preserve the observed rejection and trace as
 an expected native limitation; any other error still fails qualification.
 Issue #44 stays open. No geometry emulation or implicit deletion.
+
+## S14 qualification evidence
+
+Initial candidate run 46620491967 passed all five gates: 32 static/tool,
+181 unit, 25 integration, 52 native passed and one expected native
+limitation, one documentation test. Final acceptance extends the same
+native independent-body and empty-intersection cases with library-owned
+log assertions, plus deterministic collision, repeated sessions, CLI
+failure and malformed-response/cleanup coverage. The empty intersection
+is a passed diagnostic test only, never successful geometry (#44).

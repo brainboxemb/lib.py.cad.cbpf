@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import logging
 import sys
 from contextlib import redirect_stdout
 from dataclasses import asdict
@@ -17,6 +18,10 @@ def main() -> None:
     parser.add_argument("model", type=Path)
     parser.add_argument("--error-format", choices=("text", "json"), default="text")
     parser.add_argument("--debug", action="store_true")
+    parser.add_argument("--log-dir", type=Path)
+    parser.add_argument(
+        "--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="INFO"
+    )
     parser.add_argument("--backend", choices=("solidcraft",))
     parser.add_argument("--connector-fixture", type=Path)
     parser.add_argument("--workspace", type=Path)
@@ -29,10 +34,18 @@ def main() -> None:
         parser.error("Backend options require --backend")
     if args.connector_fixture and (args.save or args.screenshot):
         parser.error("Scripted connector cannot produce native artifacts")
+    if args.error_format == "text":
+        logger = logging.getLogger("forge")
+        logger.setLevel(args.log_level)
+        handler = logging.StreamHandler(sys.stderr)
+        handler.setLevel(args.log_level)
+        logger.addHandler(handler)
+    forge = Forge()
     try:
         # Keep user script output away from the machine-readable IR stream.
         with redirect_stdout(sys.stderr):
-            forge = Forge()
+            if args.log_dir is not None:
+                forge.configure_logging(args.log_dir, level=args.log_level)
             ir = forge.load_model(args.model)
             if args.backend == "solidcraft":
                 from forge.backend.solidcraft import SolidCraftBackend
@@ -65,7 +78,12 @@ def main() -> None:
                 data = asdict(result)
             else:
                 data = ir.to_dict()
+                forge.close()
     except ForgeError as error:
+        try:
+            forge.close()
+        except Exception as cleanup:
+            error.add_note(str(cleanup))
         if args.debug:
             raise
         diagnostic = (

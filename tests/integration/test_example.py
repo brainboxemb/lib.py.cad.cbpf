@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0013'); "
+        "assert not requires('forge-dev-step0014'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -113,6 +113,31 @@ def test_conflicting_anchor_is_compile_error() -> None:
     (output / "exit_status.json").write_text(
         json.dumps({"exit_status": result.returncode}) + "\n", encoding="utf-8"
     )
+
+
+def test_cli_logging_on_load_failure(tmp_path):
+    result = subprocess.run(
+        [
+            os.environ["FORGE_CLEAN_PYTHON"],
+            "-I",
+            "-m",
+            "forge",
+            str(STEP / "examples/unsupported_cone/model.py"),
+            "--error-format",
+            "json",
+            "--log-dir",
+            str(tmp_path),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 1 and not result.stdout
+    error = json.loads(result.stderr)
+    (directory,) = tmp_path.iterdir()
+    assert json.loads((directory / "diagnostics.json").read_text()) == [
+        {**error, "severity": "ERROR"}
+    ]
+    assert "API_SYMBOL_UNAVAILABLE" in (directory / "forge.log").read_text()
 
 
 def test_connector_cli_uses_same_backend() -> None:

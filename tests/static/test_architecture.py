@@ -13,6 +13,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
         },
         "__main__.py": {
+            "logging",
             "argparse",
             "json",
             "sys",
@@ -24,6 +25,10 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "forge.py": {
+            "logging",
+            "collections.abc",
+            "contextlib",
+            "forge.run_log",
             "forge.frontend.authoring",
             "re",
             "runpy",
@@ -35,6 +40,13 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives2d.shape",
             "forge.backend",
             "forge.ir.model",
+            "forge.shared.diagnostics",
+        },
+        "run_log.py": {
+            "json",
+            "logging",
+            "datetime",
+            "pathlib",
             "forge.shared.diagnostics",
         },
         "shared/__init__.py": set(),
@@ -191,13 +203,20 @@ def test_layer_dependencies() -> None:
             "forge.ir.cylinder",
             "forge.ir.sphere",
         },
-        "backend/__init__.py": {"abc", "dataclasses", "pathlib", "forge.ir.model"},
+        "backend/__init__.py": {
+            "abc",
+            "dataclasses",
+            "logging",
+            "pathlib",
+            "forge.ir.model",
+        },
         "backend/solidcraft/__init__.py": {
             "forge.backend.solidcraft.backend",
             "forge.backend.solidcraft.connector",
             "forge.backend.solidcraft.stub_connector",
         },
         "backend/solidcraft/session.py": {
+            "logging",
             "json",
             "typing",
             "forge.shared.diagnostics",
@@ -221,6 +240,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "logging",
             "forge.backend.solidcraft.commands.extrude",
             "base64",
             "dataclasses",

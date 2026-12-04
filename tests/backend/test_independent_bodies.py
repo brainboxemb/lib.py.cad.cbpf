@@ -39,6 +39,7 @@ def test_independent_native_bodies(case, x) -> None:
         "solidcraft-cli",
     )
     forge = Forge()
+    forge.configure_logging(output / "logs")
     ir = forge.load_model(STEP / "examples" / case / "model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -48,6 +49,7 @@ def test_independent_native_bodies(case, x) -> None:
         bodies = sorted(forge.measure(), key=lambda body: body.volume_mm3)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
+    _check_log(forge, backend)
     reopened = SolidCraftBackend(command, workspace=output)
     fresh = Forge()
     fresh.configure_backend(reopened)
@@ -111,6 +113,7 @@ def test_native_boolean_cardinality(case) -> None:
     ir = ModelIR((shape.to_ir(),))
     backend = SolidCraftBackend(command, workspace=output)
     forge = Forge()
+    forge.configure_logging(output / "logs")
     forge.configure_backend(backend)
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
     try:
@@ -127,7 +130,17 @@ def test_native_boolean_cardinality(case) -> None:
             and error.code == "BACKEND_COMMAND_FAILED"
             and "the intersection is empty" in str(error)
         ):
-            pytest.xfail("SolidCraft explicitly rejects empty intersection (#44)")
+            directory = forge.session_directory
+            records = json.loads((directory / "diagnostics.json").read_text())
+            assert records == [{**error.to_dict(), "severity": "ERROR"}]
+            assert error.details["arguments"]["params"]["operation"] == "intersect"
+            assert "the intersection is empty" in (directory / "forge.log").read_text()
+            native = directory / "solidcraft"
+            assert json.loads((native / "session.json").read_text()) == list(
+                backend.trace
+            )
+            assert (native / "stderr.log").is_file()
+            return
         raise
     finally:
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
@@ -138,6 +151,7 @@ def test_native_boolean_cardinality(case) -> None:
         assert body.volume_mm3 == pytest.approx(10000)
         assert body.minimum == pytest.approx(minimum)
         assert body.maximum == pytest.approx(maximum)
+    _check_log(forge, backend)
     reopened = SolidCraftBackend(command, workspace=output)
     fresh = Forge()
     fresh.configure_backend(reopened)
@@ -160,3 +174,15 @@ def _reopen(backend, path):
     backend._require_session().call(
         "execute", {"command": "doc.open", "params": {"path": str(path.resolve())}}
     )
+
+
+def _check_log(forge, backend):
+    directory = forge.session_directory
+    assert directory is not None
+    assert json.loads((directory / "diagnostics.json").read_text()) == []
+    log = (directory / "forge.log").read_text()
+    assert "Execution completed:" in log and "Session closed" in log
+    native = directory / "solidcraft"
+    assert json.loads((native / "session.json").read_text()) == list(backend.trace)
+    assert (native / "stderr.log").is_file()
+    assert not json.loads((native / "backend.json").read_text())["simulated"]

@@ -1,15 +1,28 @@
-# Step0013 — Independent bodies
+# Step0014 — Diagnostics and logging
 
-See [change 0033](../docs/changes/0033-independent-bodies.md) and [design log](design-log.md).
+See [change 0034](../docs/changes/0034-diagnostics-logging.md) and [design log](design-log.md).
+
+The modeling API and kernel responsibilities are unchanged. Opt in before
+loading a model:
 
 ~~~python
-from forge import Box, Cylinder
+from pathlib import Path
+from forge.forge import Forge
 
-base = Box(60, 40, 10)
-pin = Cylinder(d=10, h=30).move(x=40)
+forge = Forge()
+forge.configure_logging("build/logs", level="INFO")
+with forge:
+    ir = forge.load_model(Path("examples/model.py"))
+    # Configure the backend before entering the context if executing.
+print(forge.session_directory)
 ~~~
 
-No required model variable. Existing explicit model scripts remain valid.
-Independent bodies are not implicitly joined.
+CLI: `python -m forge examples/model.py --log-dir build/logs --log-level INFO`.
 
-Install independently with `python -m pip install ./step0013`.
+Each logging session receives a local timestamp directory, with -01, -02
+only on collision. The readable forge.log and diagnostics.json are
+separate from native solidcraft/session.json and stderr.log. Close Forge
+(or use its context manager) to finish the session. No automatic geometry
+output, no new geometry checks, and no suppressed native failures.
+
+Install independently with `python -m pip install ./step0014`.

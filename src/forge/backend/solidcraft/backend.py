@@ -2,6 +2,7 @@
 
 import base64
 import json
+import logging
 import math
 from pathlib import Path
 from typing import Any
@@ -39,6 +40,7 @@ class SolidCraftBackend(Backend):
         self._sketch_translator = SketchTranslator()
         self._session: SolidCraftSession | None = None
         self._active = False
+        self._logger = logging.getLogger(__name__)
         self._last_commands: tuple[Command, ...] = ()
 
     @property
@@ -56,10 +58,29 @@ class SolidCraftBackend(Backend):
         """Return the typed commands translated for the last execution."""
         return self._last_commands
 
+    def configure_logging(self, logger: logging.Logger) -> None:
+        """Use the owning Forge session's logger."""
+        self._logger = logger
+
+    def write_session_evidence(self, directory: Path) -> None:
+        """Write exact protocol exchanges and captured runtime diagnostics."""
+        if self._session is None:
+            return
+        output = directory / "solidcraft"
+        output.mkdir(exist_ok=True)
+        (output / "session.json").write_text(
+            json.dumps(self.trace, indent=2) + "\n", encoding="utf-8"
+        )
+        (output / "stderr.log").write_text(self.stderr, encoding="utf-8")
+        (output / "backend.json").write_text(
+            json.dumps({"simulated": self._connector.simulated}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
     def open(self) -> None:
         """Start a new native design session if not already active."""
         if not self._active:
-            self._session = SolidCraftSession(self._connector)
+            self._session = SolidCraftSession(self._connector, self._logger)
             self._last_commands = ()
             self._session.open()
             self._active = True
@@ -77,6 +98,7 @@ class SolidCraftBackend(Backend):
         session = self._require_session()
         execution_id = str(uuid4())
         self._last_commands = ()
+        self._logger.info("SolidCraft execution %s", execution_id)
         try:
             if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
                 return self._execute_sketch(model.objects[0], execution_id)
@@ -132,6 +154,7 @@ class SolidCraftBackend(Backend):
             )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
+            error.details["backend"] = "solidcraft"
             raise
 
     def measure(self) -> tuple[BodyMeasurement, ...]:
