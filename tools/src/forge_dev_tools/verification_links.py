@@ -4,6 +4,7 @@ import ast
 import json
 import re
 import xml.etree.ElementTree as ET
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +15,7 @@ from forge_dev_tools.native_parallel import junit_identity
 
 
 def marker_links(
-    args: tuple[Any, ...], kwargs: dict[str, Any]
+    args: tuple[Any, ...], kwargs: Mapping[str, Any]
 ) -> tuple[str, list[str]]:
     """Validate the one explicit logical identity and its verification targets."""
     identifier = kwargs.get("id")
