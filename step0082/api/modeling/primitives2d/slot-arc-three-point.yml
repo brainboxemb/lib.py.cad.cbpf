@@ -1,0 +1,44 @@
+{
+  "id": "primitives2d.slot-arc-three-point",
+  "name": "SlotArcThreePoint2D",
+  "form": "constructor",
+  "summary": "Create a native curved slot profile.",
+  "description": "Three fixed local points define the centreline arc, including valid major and clockwise arcs. Width may be symbolic.\n\nEquivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.",
+  "parameters": [
+    {
+      "name": "start",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "Start point."
+    },
+    {
+      "name": "through",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "Intermediate centreline point."
+    },
+    {
+      "name": "end",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "End point."
+    },
+    {
+      "name": "width",
+      "type": "Scalar",
+      "description": "Full slot width."
+    }
+  ],
+  "returns": "SlotArcThreePoint2D",
+  "return_description": "One closed native profile.",
+  "examples": [
+    {
+      "name": "SlotArcThreePoint2D cut in plate",
+      "file": "examples/arc_three_point_slot/model.py",
+      "expected_file": "examples/arc_three_point_slot/expected-ir.yml"
+    }
+  ],
+  "usage": [
+    {
+      "description": "Cut a slot through a plate.",
+      "code": "from forge import Box, Faces, Sketch, SlotArcThreePoint2D\n\nplate = Box(80, 80, 5)\nwith Sketch(\"Slots\", plane=plate.face(Faces.TOP)) as sketch:\n    SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6)\n\nmodel = plate - sketch.extrude(through_all=True)\n"
+    }
+  ]
+}
