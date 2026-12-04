@@ -7,7 +7,7 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.translators.datum import (
     CardinalDatumPlan,
     plan_cardinal_datum,
-    plan_extrusion_cap,
+    plan_extrusion_datum,
 )
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.dimensions import literal_dimension
@@ -107,7 +107,7 @@ class ExtrudeTranslator:
             if intent.through_all:
                 datum = plan_cardinal_datum(sketch.plane)
             elif sketch.plane.is_extrusion_datum:
-                datum = plan_extrusion_cap(sketch.plane)
+                datum = plan_extrusion_datum(sketch.plane)
         return ExtrudePlan(sketch, command, selected, pattern_selection, datum)
 
     def _material(

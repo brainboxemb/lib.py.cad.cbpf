@@ -2,10 +2,11 @@
 
 import pytest
 
-from forge.ir import ExtrudeIR, Rectangle2DIR, ShapeIR, SketchIR
+from forge.ir import Circle2DIR, ExtrudeIR, Rectangle2DIR, ShapeIR, SketchIR
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR, ScalarIR, scalar_value
 from forge.ir.shape import Reference
+from forge.ir.sketch import RoundedRectangle2DIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Direction, Plane
 
@@ -42,7 +43,7 @@ def test_standard_plane_caps(plane, positive, negative, axis, sign, direction, e
         (negative, extents[0], -sign),
     ):
         reference = Reference(owner, name)
-        origin, frame = reference.extrusion_cap()
+        origin, frame = reference.extrusion_datum()
         assert tuple(scalar_value(v) for v in origin)[axis] == sign * (3 + extent)
         assert frame.z[axis] == outward
         if extent != 0:
@@ -61,7 +62,7 @@ def test_translated_cap_keeps_symbolic_offset():
     sketch = SketchIR("Base", Plane.XZ, (Rectangle2DIR(40, 30),))
     owner = ShapeIR(ExtrudeIR(sketch, depth)).translated(0, shift, 0)
 
-    origin, basis = Reference(owner, "front").extrusion_cap()
+    origin, basis = Reference(owner, "front").extrusion_datum()
 
     assert isinstance(origin[1], ScalarIR)
     assert scalar_value(origin[1]) == -7
@@ -69,17 +70,79 @@ def test_translated_cap_keeps_symbolic_offset():
 
 
 def test_side_datum_is_not_frozen_from_initial_profile():
-    """Reject the not-yet-defined side bound explicitly.
-
-    Given: An XZ extrusion with finite depth.
-    When: A side (top) datum is requested.
-    Then: The operation fails rather than silently inventing a numeric support.
-    """
-    sketch = SketchIR("Base", Plane.XZ, (Rectangle2DIR(40, 30),))
+    """Reject multiple-region side extrema without inventing a numeric support."""
+    sketch = SketchIR("Base", Plane.XZ, (Rectangle2DIR(40, 30), Circle2DIR(10)))
     owner = ShapeIR(ExtrudeIR(sketch, 12))
 
-    with pytest.raises(ForgeError, match="side datums"):
-        Reference(owner, "top").extrusion_cap()
+    with pytest.raises(ForgeError, match="Side datums"):
+        Reference(owner, "top").extrusion_datum()
+
+
+@pytest.mark.parametrize(
+    ("plane", "name", "point", "normal"),
+    [
+        (Plane.XY, "right", (24, 0, 3), (1, 0, 0)),
+        (Plane.XY, "left", (-16, 0, 3), (-1, 0, 0)),
+        (Plane.XY, "front", (0, -17, 3), (0, -1, 0)),
+        (Plane.XY, "back", (0, 13, 3), (0, 1, 0)),
+        (Plane.XZ, "right", (24, -3, 0), (1, 0, 0)),
+        (Plane.XZ, "left", (-16, -3, 0), (-1, 0, 0)),
+        (Plane.XZ, "bottom", (0, -3, -17), (0, 0, -1)),
+        (Plane.XZ, "top", (0, -3, 13), (0, 0, 1)),
+        (Plane.YZ, "front", (3, -16, 0), (0, -1, 0)),
+        (Plane.YZ, "back", (3, 24, 0), (0, 1, 0)),
+        (Plane.YZ, "bottom", (3, 0, -17), (0, 0, -1)),
+        (Plane.YZ, "top", (3, 0, 13), (0, 0, 1)),
+    ],
+)
+def test_symbolic_rectangle_side_datums(plane, name, point, normal):
+    """Retain the actual side extent of a displaced symbolic rectangle."""
+    width = ParameterIR("width_mm", LiteralIR(40), "mm")
+    height = ParameterIR("height_mm", LiteralIR(30), "mm")
+    position = ParameterIR("position_mm", LiteralIR(4), "mm")
+    sketch = SketchIR(
+        "Base", plane, (Rectangle2DIR(width, height, (position, -2)),), offset=3
+    )
+    owner = ShapeIR(ExtrudeIR(sketch, 12))
+
+    origin, basis = Reference(owner, name).extrusion_datum()
+
+    assert tuple(scalar_value(v) for v in origin) == point
+    assert basis.z == normal
+    assert any(isinstance(v, ScalarIR) for v in origin)
+
+
+@pytest.mark.parametrize(
+    "profile", [Circle2DIR(40), RoundedRectangle2DIR(40, 30, 2)]
+)
+def test_other_exact_side_profiles(profile):
+    """A circular tangent or rounded-rectangle side has an exact support plane."""
+    owner = ShapeIR(ExtrudeIR(profile, 12))
+    assert Reference(owner, "right").frame().point == (20, 0, 0)
+
+
+def test_literal_rotation_preserves_symbolic_datum_origin():
+    """Apply the same rigid rotation as the backend around the authored pivot."""
+    depth = ParameterIR("depth_mm", LiteralIR(12), "mm")
+    shift = ParameterIR("shift_mm", LiteralIR(5), "mm")
+    owner = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), depth))
+    owner = owner.translated(shift, 0, 0).rotated(0, 90, 0)
+
+    origin, basis = Reference(owner, "top").extrusion_datum()
+
+    assert tuple(scalar_value(v) for v in origin) == (17, 0, 0)
+    assert isinstance(origin[0], ScalarIR)
+    assert basis.x == (0, 0, -1)
+    assert basis.y == (0, 1, 0)
+    assert basis.z == (1, 0, 0)
+
+
+def test_symbolic_rotation_is_explicitly_unsupported():
+    """Do not freeze a parameterized angular basis at the initial value."""
+    angle = ParameterIR("angle_deg", LiteralIR(90), "deg")
+    owner = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 12)).rotated(0, angle, 0)
+    with pytest.raises(ForgeError, match="Symbolic angular datum orientation"):
+        Reference(owner, "top").extrusion_datum()
 
 
 def test_literal_interval_caps():

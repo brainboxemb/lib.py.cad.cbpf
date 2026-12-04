@@ -32,12 +32,19 @@ from forge.ir.primitives3d.hole import (
 )
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
-from forge.ir.sketch import ContourIR, SketchIR
+from forge.ir.sketch import (
+    Circle2DIR,
+    ContourIR,
+    Rectangle2DIR,
+    RoundedRectangle2DIR,
+    SketchIR,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 from forge.shared.geometry.plane import standard_frame
+from forge.shared.geometry.rotation import Matrix3, rotation_matrix
 
 __all__ = [
     "AlignmentIR",
@@ -888,16 +895,15 @@ class Reference:
     def is_extrusion_datum(self) -> bool:
         """Identify a cardinal datum on the supported extrusion history."""
         owner = self.owner
-        while isinstance(owner.geometry, (BodyMoveIR, BodyRenameIR)):
+        while isinstance(owner.geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
             owner = owner.geometry.source
         return isinstance(owner.geometry, ExtrudeIR) and self.name not in {
             "origin",
             "center",
         }
 
-    def extrusion_cap(self) -> tuple[ScalarXYZ, Frame]:
-        """Resolve an authored standard-plane cap without freezing its extent."""
-        origin, axis, lower, upper = _extrusion_extent(self.owner)
+    def extrusion_datum(self) -> tuple[ScalarXYZ, Frame]:
+        """Resolve an authored extrusion datum with its scalar dependencies."""
         normal = {
             "top": (0, 0, 1),
             "bottom": (0, 0, -1),
@@ -906,28 +912,18 @@ class Reference:
             "front": (0, -1, 0),
             "back": (0, 1, 0),
         }.get(self.name)
-        if normal is None or abs(dot(normal, axis)) != 1:
+        if normal is None:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
-                "Only authored extrusion caps are supported; side datums need profile extents.",
+                "Expected a cardinal extrusion datum.",
                 "model_definition",
             )
-        extent = upper if dot(normal, axis) > 0 else lower
-        point = _sum_coordinates(
-            origin,
-            (
-                scale_scalar(extent, axis[0]),
-                scale_scalar(extent, axis[1]),
-                scale_scalar(extent, axis[2]),
-            ),
-        )
-        tangent: XYZ = (0, 1, 0) if normal[0] else (1, 0, 0)
-        return point, Frame(x=tangent, y=cross(normal, tangent), z=normal)
+        return _extrusion_datum(self.owner, normal)
 
     def orientation_frame(self) -> Frame:
         """Resolve only the orientation of a named datum."""
         if self.is_extrusion_datum:
-            return self.extrusion_cap()[1]
+            return self.extrusion_datum()[1]
         center = self.owner.orientation_frame()
         if self.name in {"origin", "center"}:
             return center
@@ -946,7 +942,7 @@ class Reference:
     def frame(self) -> Frame:
         """Resolve the point and outward-facing frame from the owner."""
         if self.is_extrusion_datum:
-            origin, basis = self.extrusion_cap()
+            origin, basis = self.extrusion_datum()
             px, py, pz = (scalar_value(value) for value in origin)
             return basis.translated((px, py, pz))
         center = self.owner.local_frame()
@@ -1360,16 +1356,33 @@ def _negative_coordinates(a: ScalarXYZ) -> ScalarXYZ:
     )
 
 
-def _extrusion_extent(
-    owner: ShapeIR,
-) -> tuple[ScalarXYZ, XYZ, ScalarValue, ScalarValue]:
-    """Return standard-plane origin and scalar cap interval."""
+def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
+    """Resolve the authored frame through supported rigid body history."""
     geometry = owner.geometry
-    if isinstance(geometry, (BodyMoveIR, BodyRenameIR)):
-        origin, axis, lower, upper = _extrusion_extent(geometry.source)
+    if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
+        origin, basis = _extrusion_datum(geometry.source, normal)
         if isinstance(geometry, BodyMoveIR):
             origin = _sum_coordinates(origin, geometry.offset)
-        return _sum_coordinates(origin, owner.position), axis, lower, upper
+        elif isinstance(geometry, BodyRotateIR):
+            if any(isinstance(angle, ScalarIR) for angle in geometry.angles):
+                raise ForgeError(
+                    "UNSUPPORTED_REFERENCE",
+                    "Symbolic angular datum orientation is not qualified.",
+                    "model_definition",
+                )
+            x, y, z = geometry.angles
+            matrix = rotation_matrix(
+                (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+            )
+            pivot = geometry.source.origin_coordinates()
+            relative = _sum_coordinates(origin, _negative_coordinates(pivot))
+            origin = _sum_coordinates(pivot, _rotate_coordinates(matrix, relative))
+            basis = Frame(
+                x=_rotate_vector(matrix, basis.x),
+                y=_rotate_vector(matrix, basis.y),
+                z=_rotate_vector(matrix, basis.z),
+            )
+        return _sum_coordinates(origin, owner.position), basis
     if not isinstance(geometry, ExtrudeIR) or geometry.through_all:
         raise ForgeError(
             "UNSUPPORTED_REFERENCE", "Expected a finite extrusion.", "model_definition"
@@ -1379,30 +1392,99 @@ def _extrusion_extent(
         if not isinstance(source.plane, Plane):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
-                "Only standard-plane extrusion caps are supported.",
+                "Only standard-plane extrusion datums are supported.",
                 "model_definition",
             )
-        axis = standard_frame(source.plane).z
+        sketch_frame = standard_frame(source.plane)
         offset = source.offset
     else:
-        axis = (0, 0, 1)
+        sketch_frame = Frame()
         offset = 0
-    origin = _sum_coordinates(
-        owner.position,
-        (
-            scale_scalar(offset, axis[0]),
-            scale_scalar(offset, axis[1]),
-            scale_scalar(offset, axis[2]),
-        ),
-    )
+    axis = sketch_frame.z
+    origin = _sum_coordinates(owner.position, _scale_vector(offset, axis))
+    projection = dot(normal, axis)
+    if abs(projection) == 1:
+        lower, upper = _extrusion_interval(geometry)
+        extent = upper if projection > 0 else lower
+        point = _sum_coordinates(origin, _scale_vector(extent, axis))
+    else:
+        extent = _profile_side_extent(geometry, sketch_frame, normal)
+        point = _sum_coordinates(origin, _scale_vector(extent, normal))
+    tangent: XYZ = (0, 1, 0) if normal[0] else (1, 0, 0)
+    return point, Frame(x=tangent, y=cross(normal, tangent), z=normal)
+
+
+def _extrusion_interval(geometry: ExtrudeIR) -> tuple[ScalarValue, ScalarValue]:
+    """Retain the signed authored extrusion interval."""
     distance = geometry.distance
     assert distance is not None
     if isinstance(distance, tuple):
-        return origin, axis, distance[0], distance[1]
+        return distance
     if geometry.direction is Direction.BOTH:
-        return origin, axis, scale_scalar(distance, -0.5), scale_scalar(distance, 0.5)
+        return scale_scalar(distance, -0.5), scale_scalar(distance, 0.5)
     if geometry.direction is Direction.NEGATIVE:
-        return origin, axis, scale_scalar(distance, -1), 0
+        return scale_scalar(distance, -1), 0
     if scalar_value(distance) < 0:
-        return origin, axis, distance, 0
-    return origin, axis, 0, distance
+        return distance, 0
+    return 0, distance
+
+
+def _profile_side_extent(
+    geometry: ExtrudeIR, sketch_frame: Frame, normal: XYZ
+) -> ScalarValue:
+    """Resolve only exact side extrema of a single supported profile."""
+    source = geometry.source
+    profile: object
+    if isinstance(source, SketchIR):
+        if source.patterns or geometry.profiles is not None or len(source.entities) != 1:
+            raise _unsupported_side_datum()
+        profile = source.entities[0]
+    else:
+        profile = source
+    if isinstance(profile, (Rectangle2DIR, RoundedRectangle2DIR)):
+        dimension = profile.length if dot(normal, sketch_frame.x) else profile.width
+    elif isinstance(profile, Circle2DIR):
+        dimension = profile.diameter
+    else:
+        raise _unsupported_side_datum()
+    u, v = profile.position
+    position = add_scalar(
+        scale_scalar(u, dot(normal, sketch_frame.x)),
+        scale_scalar(v, dot(normal, sketch_frame.y)),
+    )
+    return add_scalar(position, scale_scalar(dimension, 0.5))
+
+
+def _unsupported_side_datum() -> ForgeError:
+    return ForgeError(
+        "UNSUPPORTED_REFERENCE",
+        "Side datums require exact unpatterned rectangle, rounded rectangle or circle extents.",
+        "model_definition",
+    )
+
+
+def _scale_vector(value: ScalarValue, vector: XYZ) -> ScalarXYZ:
+    x, y, z = vector
+    return scale_scalar(value, x), scale_scalar(value, y), scale_scalar(value, z)
+
+
+def _rotate_coordinates(matrix: Matrix3, point: ScalarXYZ) -> ScalarXYZ:
+    """Apply a literal rotation without evaluating symbolic coordinates."""
+
+    def projected(row: tuple[float, ...]) -> ScalarValue:
+        a, b, c = (
+            scale_scalar(value, factor)
+            for value, factor in zip(point, row, strict=True)
+        )
+        return add_scalar(add_scalar(a, b), c)
+
+    return projected(matrix[0]), projected(matrix[1]), projected(matrix[2])
+
+
+def _rotate_vector(matrix: Matrix3, vector: XYZ) -> XYZ:
+    """Rotate literal orthonormal basis vectors."""
+    return (
+        sum(a * b for a, b in zip(matrix[0], vector, strict=True)),
+        sum(a * b for a, b in zip(matrix[1], vector, strict=True)),
+        sum(a * b for a, b in zip(matrix[2], vector, strict=True)),
+    )

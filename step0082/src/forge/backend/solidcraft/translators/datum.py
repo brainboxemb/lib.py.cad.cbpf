@@ -97,9 +97,9 @@ def plan_cardinal_datum(reference: Reference) -> CardinalDatumPlan:
     )
 
 
-def plan_extrusion_cap(reference: Reference) -> CardinalDatumPlan:
-    """Lower a historical authored cap, not a current observed topology pick."""
-    origin, basis = reference.extrusion_cap()
+def plan_extrusion_datum(reference: Reference) -> CardinalDatumPlan:
+    """Lower an authored extrusion datum, not a current observed topology pick."""
+    origin, basis = reference.extrusion_datum()
     return CardinalDatumPlan(None, origin, 1, False, basis)
 
 
