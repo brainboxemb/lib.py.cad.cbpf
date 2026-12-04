@@ -40,6 +40,23 @@ def _half(h, a, top, bottom, ro, ri):
     )
 
 
+def _reordered_half(h, a, top, bottom, ro, ri):
+    """Same half contour, only the starting vertex/fillet order changes."""
+    return Path2D(
+        [
+            Start(a, top, radius=ri),
+            LineTo(h, top),
+            LineTo(h, bottom, radius=ro),
+            LineTo(a, bottom, radius=ro),
+            LineTo(a, -h, radius=ri),
+            LineTo(0, -h, radius=ro),
+            LineTo(0, h),
+            LineTo(a, h),
+            Close(radius=ro),
+        ]
+    )
+
+
 def _full(h, a, top, bottom, ro, ri):
     return Path2D(
         [
@@ -71,7 +88,7 @@ def _model(variant, row):
     bottom = -10.8852578125 - fit - wall
     ro = cadmath.min(6, (10.8852578125 - 1.395) / 2 + fit + wall - 0.01)
     ri = cadmath.min(
-        10,
+        8 if variant.endswith("-fixed") else 10,
         cadmath.min(h - a, h - cadmath.max(cadmath.abs(top), cadmath.abs(bottom)))
         - ro
         - 0.25,
@@ -80,8 +97,9 @@ def _model(variant, row):
         if variant == "full":
             _full(h, a, top, bottom, ro, ri)
         else:
-            right = _half(h, a, top, bottom, ro, ri)
-            if variant == "mirror":
+            profile = _reordered_half if variant.endswith("-reordered") else _half
+            right = profile(h, a, top, bottom, ro, ri)
+            if variant.startswith("mirror"):
                 stock.mirror(right, Axis.Y)
     return ModelIR(
         (stock.extrude(base + guide, dir=Direction.NEGATIVE, name="Edge").to_ir(),)
@@ -95,7 +113,8 @@ def _expected(row, variant):
     top = 0.25 - 1.395 + wall
     bottom = -10.8852578125 - 0.25 - wall
     ro = min(6, (10.8852578125 - 1.395) / 2 + 0.25 + wall - 0.01)
-    ri = min(10, min(h - a, h - max(abs(top), abs(bottom))) - ro - 0.25)
+    cap = 8 if variant.endswith("-fixed") else 10
+    ri = min(cap, min(h - a, h - max(abs(top), abs(bottom))) - ro - 0.25)
     assert (
         min(
             h - a - ro - ri,
@@ -108,7 +127,7 @@ def _expected(row, variant):
     )
     area = 4 * h * a + 2 * (h - a) * (top - bottom)
     area += (1 - math.pi / 4) * (4 * ri**2 - 8 * ro**2)
-    half = variant == "half"
+    half = variant.startswith("half")
     return (
         area * (base + guide) / (2 if half else 1),
         (0 if half else -h, -base, -h),
@@ -143,7 +162,9 @@ def _edit(backend, query, sketch, output, variant, initial, edits):
         try:
             response = query(backend, "parameters.change", {"changes": changes})
         except ForgeError:
+            print("Failed target row:", changes)
             print("Last successful constraints:", json.dumps(last.get("constraints")))
+            print("Native stream:", (output / "commands.json").read_text())
             raise
         (output / f"edit-{index}.json").write_text(json.dumps(response, indent=2))
         if response["errors"]:
@@ -163,6 +184,12 @@ def _edit(backend, query, sketch, output, variant, initial, edits):
         ("mirror", 0, (2, 0)),
         ("mirror", 2, (1, 2)),
         ("mirror", 1, (2, 0, 1)),
+        ("half", 0, (1, 0, 2, 0)),
+        ("mirror", 0, (1, 0, 2, 0)),
+        ("half-fixed", 0, (1, 2, 0)),
+        ("mirror-fixed", 0, (1, 2, 0)),
+        ("half-reordered", 0, (1, 2, 0)),
+        ("mirror-reordered", 0, (1, 2, 0)),
     ],
 )
 def test_asymmetric_edge_stock_saved_round_trip(
@@ -180,7 +207,7 @@ def test_asymmetric_edge_stock_saved_round_trip(
         commands = [c.to_dict() for c in backend.last_commands]
         (output / "commands.json").write_text(json.dumps(commands, indent=2))
         assert sum(c["command"] == "sketch.mirror" for c in commands) == (
-            variant == "mirror"
+            variant.startswith("mirror")
         )
         assert sum(c["command"] == "sketch.fillet" for c in commands) == (
             12 if variant == "full" else 6

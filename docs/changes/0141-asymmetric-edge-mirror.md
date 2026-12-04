@@ -51,3 +51,22 @@ of tangent arcs found no self-intersections in each row, area error
    qualification remains separate. No production Forge/CAD edits.
 
 Test-track changes 0135–0140 independent; no parallel PR merged here.
+
+## First native result and controlled differential cases
+
+47390055330 reproduced exact Small→Large native orientation rejection on
+half/no mirror, half/native mirror, fresh Small→Large, Large→Small→Large,
+and raw native replay. Medium→Large without visiting Small and directly
+authored full contour both passed. The five failures all target Large;
+initial and last Small geometry are valid by analytic oracle. k3/k4
+(curves 0/1 against arc 8) and k28/k29 (curves 5/6 against arc 13) are
+native tangent constraints on the upper/lower outer rounded corners,
+not mirror symmetry constraints. Native raw replay proves no live Forge
+execution is necessary to reproduce the rejection; this does not by itself
+prove the command construction is the only possible native representation.
+
+Add differential tests: return via Medium before Large (same geometry),
+cap inner radius at 8 across all rows (changes geometry, eliminates radius
+numeric transition), and rotate the starting vertex of the same half contour
+(changes native ordering only). Keep original failing tests strict until
+cause/disposition established. No production change or consumer edit.
