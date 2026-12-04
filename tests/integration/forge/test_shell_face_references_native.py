@@ -60,7 +60,7 @@ def test_shell_exact_face_attachment(native_case, native_session, native_query):
             result = forge.execute(model)
             assert result.created_bodies == ("Tray",)
             _verify_cuts(backend, native_query, *_INITIAL)
-            _verify_selectors(backend, model.objects[0], *_INITIAL)
+            _verify_selectors(backend, model.objects[0], *_INITIAL[:-1])
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
@@ -111,7 +111,7 @@ def test_shell_outer_rim_edge(native_case, native_session, native_query):
         backend.save(output / "edited.sc")
 
 
-def _verify_selectors(backend, owner, width, depth, height, wall, radius):
+def _verify_selectors(backend, owner, width, depth, height, wall):
     expected = {
         Faces.OUTER_BOTTOM: (2, 0),
         Faces.INNER_BOTTOM: (2, wall),
@@ -192,9 +192,7 @@ def _edit(backend, query):
         _EDITED,
         strict=True,
     ):
-        edit = query(
-            backend, "parameters.change", {"name": name, "expression": value}
-        )
+        edit = query(backend, "parameters.change", {"name": name, "expression": value})
         assert edit["errors"] == [], (name, edit)
 
 

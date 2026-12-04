@@ -127,6 +127,7 @@ def _on_plane(face: dict[str, Any], normal: XYZ, offset: float) -> bool:
         isinstance(actual, list)
         and isinstance(point, list)
         and len(actual) == len(point) == 3
+        and all(type(v) in (int, float) and math.isfinite(v) for v in actual + point)
         and all(
             math.isclose(a, b, rel_tol=0, abs_tol=1e-7)
             for a, b in zip(actual, normal, strict=True)

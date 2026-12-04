@@ -1,10 +1,16 @@
 """Backend-only lowering of symbolic shell thickness and native face binding."""
 
+import pytest
+
 from forge.backend.solidcraft.commands.shell import ShellCommand
+from forge.backend.solidcraft.faces import select_face
+from forge.backend.solidcraft.shell_faces import observe_shell_faces, shell_face_name
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import BoxIR, ModelIR, ShapeIR, ShellIR
+from forge.ir.shape import Face
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR
+from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 
 
@@ -26,3 +32,62 @@ def test_shell_binds_symbolic_thickness():
     assert isinstance(command, ShellCommand)
     bound = command.bind("Tray", None).bind_faces(("top", "bottom"))
     assert bound.to_dict()["params"]["thickness"] == "wall_mm"
+
+
+def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
+    """Given: Exact source and generated planes with a distractor parallel plane.
+    When: Bind shell-relative selectors using observed feature and plane identity.
+    Then: Removed, ambiguous and subsequently missing identities fail closed.
+    """
+    source = ShapeIR(BoxIR(80, 50, 30))
+    shell = ShellIR(source, 2, (Faces.TOP,))
+    owner = ShapeIR(shell)
+    before = {
+        "body": "Tray",
+        "faces": [
+            _face(0, "F1:bottom", -1, -15),
+            _face(1, "F1:top", 1, 15),
+        ],
+    }
+    after = {
+        "body": "Tray",
+        "faces": [
+            _face(0, "F1:bottom", -1, -15),
+            _face(1, "F2:floor", 1, -13),
+            _face(2, "F2:rim", 1, 15),
+            _face(3, "F3:unrelated", 1, -13),
+        ],
+    }
+    names = {id(shell): observe_shell_faces(shell, "Tray", before, after, 2)}
+    for selector, expected in (
+        (Faces.INNER_BOTTOM, "F2:floor"),
+        (Faces.OUTER_BOTTOM, "F1:bottom"),
+        (Faces.RIM_TOP, "F2:rim"),
+    ):
+        reference = Face(owner, selector)
+        assert shell_face_name(reference, names) == expected
+        assert select_face(reference, "Tray", after, exact_name=expected).name == expected
+    for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
+        with pytest.raises(ForgeError) as caught:
+            shell_face_name(Face(owner, selector), names)
+        assert caught.value.code == "FACE_NOT_FOUND"
+    reference = Face(owner, Faces.INNER_BOTTOM)
+    stale = {"body": "Tray", "faces": [after["faces"][-1]]}
+    with pytest.raises(ForgeError) as caught:
+        select_face(reference, "Tray", stale, exact_name="F2:floor")
+    assert caught.value.code == "FACE_NOT_FOUND"
+    after["faces"].append(_face(4, "F2:split_floor", 1, -13))
+    names = {id(shell): observe_shell_faces(shell, "Tray", before, after, 2)}
+    with pytest.raises(ForgeError) as caught:
+        shell_face_name(reference, names)
+    assert caught.value.code == "AMBIGUOUS_FACE"
+
+
+def _face(index, name, normal, z):
+    return {
+        "index": index,
+        "name": name,
+        "plane_normal": [0, 0, normal],
+        "point": [0, 0, z],
+        "exact": True,
+    }

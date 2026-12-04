@@ -72,11 +72,19 @@ def select_face(
                 Faces.RIGHT: Faces.LEFT,
             }[cardinal]
         reference = Face(reference.owner, cardinal)
-        observations = [
+        matches = [
             item
             for item in observations
             if entries[item.handle].get("name") == exact_name
-            and entries[item.handle].get("exact") is True
+        ]
+        if len(matches) > 1:
+            raise ForgeError(
+                "AMBIGUOUS_FACE",
+                f"Repeated native shell face identity {exact_name}.",
+                "backend_execution",
+            )
+        observations = [
+            item for item in matches if entries[item.handle].get("exact") is True
         ]
     selected = select_planar_face(reference, body, observations)
     index, actual = selected.handle, selected.normal
