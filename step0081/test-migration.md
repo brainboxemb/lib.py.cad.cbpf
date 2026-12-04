@@ -2,9 +2,10 @@
 
 Baseline: accepted S80, source `41067d614f1441dcbfc69c7cebe2a10b5e70c33f`, permanent qualification
 47298842905, published primary JUnit and composition manifest. This is a
-review aid, not new acceptance evidence. The 392 primary native nodes and
-1043 source unit nodes remain active in production. #356 is a read-only
-migration candidate; none of these tests have been removed from S80.
+review aid, not new acceptance evidence. The S80 snapshot remains unchanged (392 primary native nodes, 1043 unit nodes).
+Step0081 adopts the reviewed tests from #356; all other assertions remain
+executable in primary or extended. The following tables describe the initial
+migration checkpoint, followed by the S81 ownership and scope changes.
 
 ## Reviewed migration slices
 
@@ -131,3 +132,25 @@ independent assertions, preserve exact evidence consumers, and only then
 choose representative primary cases versus independent extended matrices.
 Maintain a mapping from every removed or changed node to replacement proof.
 Do not infer ownership or redundancy solely from names, timings or imports.
+
+## Step0081 actual ownership mapping
+
+Ready run 47304404857 proved the initial adoption: 393 primary native nodes,
+1046 units, 52 source integration cases and all evidence gates. Subsequent
+migration preserves these primary cases and the existing extended scope.
+
+| Original S80 native module | Step0081 owner | Scope |
+| --- | --- | --- |
+| test_session_notifications_native.py | Direct SolidCraft adapter | Primary |
+| test_runtime_migration.py | Direct SolidCraft adapter | Primary |
+| test_modeled_thread_migration_native.py | Direct SolidCraft adapter | Primary |
+| test_radius_constraints_probe.py | Direct SolidCraft adapter | Primary |
+| test_corner_bracket_named_operations_native.py | Extended consumer | Extended |
+| test_consumer_wall_hook_native.py | Extended consumer | Extended |
+| test_simple_mft_consumer_native.py | Extended consumer | Extended |
+| test_mitcad_adapter_native.py | Retired Mitcad | Retired |
+| test_mitcad_feasibility_native.py | Retired Mitcad | Retired |
+
+The three existing extended consumer cases retain the exact independently
+pinned reference bytes, parameter/edit assertions and native tolerances.
+The remaining legacy tests are explicitly pending, not silently reviewed.

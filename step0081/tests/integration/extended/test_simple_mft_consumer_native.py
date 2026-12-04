@@ -7,14 +7,20 @@ from pathlib import Path
 from shutil import copyfile
 
 import pytest
-from test_parameters_native import _query, _runtime, _table
 
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
 
-def test_simple_mft_consumer_production_parity():
-    output, command = _runtime("simple_mft_consumer")
+def test_simple_mft_consumer_production_parity(native_case, native_query):
+    """Compare complete MFT source, native topology and saved configuration edits.
+
+    Given: Byte-verified source, independent STEP and expected parameter/face data.
+    When: Forge builds and reopens the table, then applies the retained edits.
+    Then: Native cut identities, 67 cylindrical walls, bounds, mass, appearance,
+          volume and STEP parity satisfy the independent fixture.
+    """
+    output, command = native_case("simple_mft_consumer")
     fixtures = Path(__file__).parent / "fixtures" / "simple_mft"
     source = fixtures / "model.py.txt"
     expected = json.loads((fixtures / "model.expected.json").read_text())
@@ -33,7 +39,7 @@ def test_simple_mft_consumer_production_parity():
             result = forge.execute(model)
             assert not result.simulated
             (candidate,) = forge.measure()
-            table = _table(backend)
+            table = _table(backend, native_query)
             for name, parameter in expected["parameters"].items():
                 assert table[name]["value"] == pytest.approx(parameter["value"])
                 assert table[name]["unit"] == parameter["unit"]
@@ -46,12 +52,12 @@ def test_simple_mft_consumer_production_parity():
                 assert cut["operation"] == "cut"
                 assert cut["through_all"] is True
                 assert "distance" not in cut
-            identities = _sketch_identities(backend, result.created_sketches)
+            identities = _sketch_identities(backend, result.created_sketches, native_query)
             forge.save(design)
             forge.screenshot(output / "preview.png")
             target = output / reference.name
             copyfile(reference, target)
-            imported = _query(
+            imported = native_query(
                 backend,
                 "file.insert_step",
                 {"path": str(target.resolve()), "name": "Reference", "link": False},
@@ -61,7 +67,7 @@ def test_simple_mft_consumer_production_parity():
                 == hashlib.sha256(reference.read_bytes()).hexdigest()
             )
             (ref,) = [b for b in forge.measure() if b.name != candidate.name]
-            comparison = _query(
+            comparison = native_query(
                 backend,
                 "inspect.compare",
                 {
@@ -91,22 +97,22 @@ def test_simple_mft_consumer_production_parity():
     fresh.configure_backend(reopened)
     with fresh:
         try:
-            _query(reopened, "doc.open", {"path": str(design.resolve())})
-            _verify(fresh, reopened, expected)
-            assert _sketch_identities(reopened, result.created_sketches) == identities
+            native_query(reopened, "doc.open", {"path": str(design.resolve())})
+            _verify(fresh, reopened, expected, native_query)
+            assert _sketch_identities(reopened, result.created_sketches, native_query) == identities
             for edit in expected["edits"]:
-                change = _query(
+                change = native_query(
                     reopened,
                     "parameters.change",
                     {"name": edit["name"], "expression": edit["value"]},
                 )
                 assert change["errors"] == []
-                assert _table(reopened)[edit["name"]]["value"] == pytest.approx(
+                assert _table(reopened, native_query)[edit["name"]]["value"] == pytest.approx(
                     edit["value"]
                 )
-                _verify(fresh, reopened, {**expected, **edit})
+                _verify(fresh, reopened, {**expected, **edit}, native_query)
                 assert (
-                    _sketch_identities(reopened, result.created_sketches) == identities
+                    _sketch_identities(reopened, result.created_sketches, native_query) == identities
                 )
             fresh.save(output / "edited.sc")
         finally:
@@ -120,10 +126,10 @@ def _blob(path):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
-def _sketch_identities(backend, sketches):
+def _sketch_identities(backend, sketches, native_query):
     assert len(sketches) == 2
     observed = [
-        _query(backend, "sketch.inspect", {"sketch": identity}) for identity in sketches
+        native_query(backend, "sketch.inspect", {"sketch": identity}) for identity in sketches
     ]
     assert [len(s["profiles"]) for s in observed] == [63, 8]
     return [
@@ -131,7 +137,7 @@ def _sketch_identities(backend, sketches):
     ]
 
 
-def _verify(forge, backend, expected):
+def _verify(forge, backend, expected, native_query):
     (body,) = forge.measure()
     (wanted,) = expected["bodies"]
     tolerance = expected["tolerance_mm"]
@@ -142,7 +148,7 @@ def _verify(forge, backend, expected):
     assert body.volume_mm3 == pytest.approx(
         wanted["volume_mm3"] + overlap, abs=expected["tolerance_mm3"], rel=0
     )
-    faces = _query(backend, "model.faces", {"body": body.name})["faces"]
+    faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
     cylinders = [f for f in faces if f.get("cylinder")]
     assert len(cylinders) == len(walls) == 67
     for wall in walls:
@@ -174,7 +180,7 @@ def _verify(forge, backend, expected):
                 wall["radial_direction"], abs=0.001, rel=0
             )
     assert not cylinders
-    response = _query(backend, "assembly.mass_properties", {"every_placement": True})
+    response = native_query(backend, "assembly.mass_properties", {"every_placement": True})
     (part,) = [
         b
         for occurrence in response["occurrences"]
@@ -186,7 +192,7 @@ def _verify(forge, backend, expected):
     assert part["mass_kg"] == pytest.approx(
         body.volume_mm3 * presentation["density_g_cm3"] / 1e6
     )
-    look = _query(backend, "appearance.list", {"body": body.name})
+    look = native_query(backend, "appearance.list", {"body": body.name})
     assert look["body"]["appearance"]["color"].upper() == presentation["color"]
     return body
 
@@ -236,3 +242,9 @@ def _distance_to_segment(point, start, end):
     px, py = point[0] - start[0], point[1] - start[1]
     t = max(0, min(1, (px * dx + py * dy) / (dx * dx + dy * dy)))
     return math.hypot(px - t * dx, py - t * dy)
+
+
+def _table(backend, native_query):
+    response = native_query(backend, "parameters.list", {"filter": "user"})
+    assert response["cycles"] == []
+    return {row["name"]: row for row in response["parameters"]}

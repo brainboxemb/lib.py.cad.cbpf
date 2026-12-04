@@ -1,3 +1,3 @@
 # Retired native modules
 
-Existing retired tests remain in the explicit legacy inventory during migration.
+Historical Mitcad feasibility and adapter coverage, collected for inventory but excluded from current runtime qualification.

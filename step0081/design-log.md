@@ -9,4 +9,5 @@ Accepted design: Change 0103, maintainer 2026-12-04. Adopt the real qualified
 change. Preserve all remaining original native and source coverage. The
 legacy native root is transitional and explicitly reported, not an exemption
 from qualification. Further review must reduce duplicate native matrices only
-with a concrete proof mapping. #344 moves to S82 or later.
+with a concrete proof mapping. #344 is superseded and closed; CAD #380 remains the independent consumer.
+The actual Forge blocker is #349, not a second Center Coupler implementation.

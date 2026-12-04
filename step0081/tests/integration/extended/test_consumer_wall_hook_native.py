@@ -6,14 +6,20 @@ from pathlib import Path
 from shutil import copyfile
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
 
-def test_wall_hook_numbered_native_adjacency():
-    output, command = _runtime("consumer_wall_hook")
+def test_wall_hook_numbered_native_adjacency(native_case, native_query):
+    """Verify named perimeter selection and production parity across a saved edit.
+
+    Given: The pinned Wall Hook source and independent production STEP.
+    When: Forge builds, measures the native perimeter, edits chamfer and restores it.
+    Then: The observed perimeter, two fillets, one chamfer, four holes, volume,
+          restored geometry and STEP comparison satisfy the retained contract.
+    """
+    output, command = native_case("consumer_wall_hook")
     source = Path(__file__).parent / "fixtures" / "wall_hook.py"
     forge = Forge()
     model = forge.load_file_model(source)
@@ -45,11 +51,11 @@ def test_wall_hook_numbered_native_adjacency():
     fresh.configure_backend(reopened)
     with fresh:
         try:
-            _query(reopened, "doc.open", {"path": str(design.resolve())})
+            native_query(reopened, "doc.open", {"path": str(design.resolve())})
             (saved,) = fresh.measure()
             assert saved.volume_mm3 == pytest.approx(before.volume_mm3)
             for value in (1.2, 1.5):
-                changed = _query(
+                changed = native_query(
                     reopened,
                     "parameters.change",
                     {"name": "face_chamfer_mm", "expression": value},
@@ -62,7 +68,7 @@ def test_wall_hook_numbered_native_adjacency():
                 else:
                     assert edited.volume_mm3 == pytest.approx(saved.volume_mm3)
             fresh.save(output / "edited.sc")
-            _compare_production_step(fresh, reopened, output, source)
+            _compare_production_step(fresh, reopened, output, source, native_query)
         finally:
             (output / "reopen-session.json").write_text(
                 json.dumps(reopened.trace, indent=2)
@@ -101,7 +107,7 @@ def _verify_perimeter(backend, chamfer):
     assert actual == expected
 
 
-def _compare_production_step(forge, backend, output, source):
+def _compare_production_step(forge, backend, output, source, native_query):
     # The reference is the published production STEP, not regenerated DEV
     # geometry. Import it only after saving the standalone regression model.
     reference = source.with_name("wall_hook_reference.step")
@@ -111,7 +117,7 @@ def _compare_production_step(forge, backend, output, source):
     target = output / "wall_hook_reference.step"
     copyfile(reference, target)
     (candidate,) = forge.measure()
-    imported = _query(
+    imported = native_query(
         backend,
         "file.insert_step",
         {"path": str(target.resolve()), "name": "Reference", "link": False},
@@ -122,7 +128,7 @@ def _compare_production_step(forge, backend, output, source):
     assert len(bodies) == 2
     (reference_body,) = [body for body in bodies if body.name != candidate.name]
     assert reference_body.closed
-    comparison = _query(
+    comparison = native_query(
         backend,
         "inspect.compare",
         {
