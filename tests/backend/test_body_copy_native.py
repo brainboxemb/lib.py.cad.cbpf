@@ -10,31 +10,16 @@ from forge import Box, Cylinder, Plane, Rectangle2D, Sketch, Sphere
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
+from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
 
 
 def test_native_copy_retains_one_source_history_and_independent_geometry():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples/body_copy"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples/body_copy/model.py")
@@ -116,25 +101,9 @@ def test_native_copy_retains_one_source_history_and_independent_geometry():
 )
 def test_native_body_name_edges(case):
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples" / f"body_name_{case}"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     if case == "unnamed":
         source = Sphere(5)
         copy = source.copy().move(x=30)

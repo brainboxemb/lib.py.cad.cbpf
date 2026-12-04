@@ -12,6 +12,7 @@ from forge import Box, Faces, Polygon2D, Sketch
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
+from forge_dev_tools.native_batch import native_command
 
 
 @pytest.mark.parametrize(
@@ -20,23 +21,7 @@ from forge.ir import ModelIR
 def test_rounded_native(case):
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
-    runtime = json.loads((output.parents[1] / "runtime.json").read_text())
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     correction = 1 - math.pi / 4
     if case == "rounded_concave":
         points = [(0, 0), (60, 0, 5), (60, 20, 2), (20, 20, 8), (20, 40), (0, 40, 10)]

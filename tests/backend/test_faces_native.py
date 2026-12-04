@@ -12,6 +12,7 @@ from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
 from forge.ir.shape import ShapeIR
+from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -19,27 +20,11 @@ STEP = Path(__file__).resolve().parents[2]
 @pytest.mark.parametrize("case", ["face_selection", "cut", "rotated", "sphere", "step"])
 def test_native_faces(case):
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples" / f"native_{case}_faces"
     if case == "face_selection":
         output = evidence / "examples/face_selection"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

@@ -9,6 +9,7 @@ from forge import Box, ForgeError
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
+from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -19,25 +20,9 @@ STEP = Path(__file__).resolve().parents[2]
 )
 def test_independent_native_bodies(case, x) -> None:
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples" / case / "model.py")
@@ -81,25 +66,9 @@ def test_independent_native_bodies(case, x) -> None:
 @pytest.mark.parametrize("case", ["empty_intersection", "split_cut"])
 def test_native_boolean_cardinality(case) -> None:
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     base = Box(60, 40, 10)
     if case == "empty_intersection":
         shape = base & Box(10, 10, 20).move(x=100)

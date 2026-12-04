@@ -2,16 +2,14 @@
 
 import json
 import math
-import os
-import subprocess
 
 import pytest
-from test_mitcad_feasibility_native import _IMAGE
 from test_parameters_native import _query, _runtime
 
 from forge.backend.mitcad import MitcadBackend
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
+from forge_dev_tools.native_batch import native_command
 
 _SOURCE = """
 from forge import Anchor, Box, Hole, Parameter
@@ -26,25 +24,9 @@ model = body + Hole(d=bore, through_all=True).on(body.top)
 
 def test_same_authored_model_two_native_backends():
     output, solidcraft_command = _runtime("native_two_backend_plate")
-    subprocess.run(["docker", "pull", _IMAGE], check=True, timeout=180)
     mitcad_output = output / "mitcad"
     mitcad_output.mkdir(exist_ok=True)
-    mitcad_command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{mitcad_output}:{mitcad_output}",
-        _IMAGE,
-        "mitcad-cli",
-    )
+    mitcad_command = native_command(mitcad_output, role="mitcad")
     compiler = Forge()
     model = compiler.load_model(_SOURCE, filename="two_backend_plate.py")
     (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))

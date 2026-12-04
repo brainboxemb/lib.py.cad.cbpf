@@ -12,6 +12,7 @@ from forge import ArcBy, Box, Close, Faces, Left, Path2D, Right, Sketch, Start, 
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
+from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -20,23 +21,7 @@ STEP = Path(__file__).resolve().parents[2]
 def test_mixed_path_native(case):
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
-    runtime = json.loads((output.parents[1] / "runtime.json").read_text())
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

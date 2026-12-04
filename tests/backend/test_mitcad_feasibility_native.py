@@ -10,16 +10,12 @@ from threading import Thread
 
 import pytest
 
-_IMAGE = (
-    "ghcr.io/brainboxemb/cad-mitcad@sha256:"
-    "c649ad2770ef25608a1bc5bf8fea2cfd29fa472ea16a34617eee4a57318c4d70"
-)
+from forge_dev_tools.native_batch import native_command
 
 
 def test_native_mitcad_box_fillet_hole_reopen():
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/mitcad_feasibility"
     output.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["docker", "pull", _IMAGE], check=True, timeout=180)
     with _Probe(output, "initial") as session:
         document = session.tool("document_create", {})["document"]
         for name, value in (("height_mm", 10), ("bore_mm", 6)):
@@ -180,20 +176,7 @@ class _Probe:
         self.stderr = (self.output / (self.label + "-stderr.log")).open("w+")
         self.process = subprocess.Popen(
             [
-                "docker",
-                "run",
-                "--rm",
-                "-i",
-                "--network",
-                "none",
-                "--user",
-                f"{os.getuid()}:{os.getgid()}",
-                "-e",
-                "HOME=/tmp",
-                "-v",
-                f"{self.output}:{self.output}",
-                _IMAGE,
-                "mitcad-cli",
+                *native_command(self.output, role="mitcad"),
                 "mcp",
                 "--workspace",
                 str(self.output),

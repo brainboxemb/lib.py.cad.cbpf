@@ -6,31 +6,16 @@ import pytest
 
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
+from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
 
 
 def test_standalone_sketch_native_history() -> None:
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text(encoding="utf-8"))
     output = evidence / "examples/sketch_plate"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     ir = forge.load_file_model(STEP / "examples/sketch_plate/model.py")
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))

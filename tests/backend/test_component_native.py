@@ -8,6 +8,7 @@ import pytest
 
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
+from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
 
@@ -15,25 +16,9 @@ STEP = Path(__file__).resolve().parents[2]
 @pytest.mark.parametrize("case", ["component_context", "component_decorator"])
 def test_native_component_ownership(case):
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples" / case / "model.py")
@@ -111,25 +96,9 @@ def test_native_component_ownership(case):
 
 def test_native_sibling_components():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples/component_siblings"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples/component_siblings/model.py")
@@ -179,25 +148,9 @@ def test_native_sibling_components():
 
 def test_native_linked_copy():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples/linked_copy"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples/linked_copy/model.py")
@@ -290,25 +243,9 @@ def test_native_linked_copy():
 
 def test_native_occurrence_placement():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples/occurrence_placement"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples/occurrence_placement/model.py")
@@ -394,25 +331,9 @@ def test_native_occurrence_placement():
 
 def test_native_nested_components():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples/nested_components"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples/nested_components/model.py")
@@ -518,25 +439,9 @@ def test_native_nested_components():
 
 def test_native_mirror_components():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples/mirror_components"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples/mirror_components/model.py")
@@ -588,25 +493,9 @@ def test_native_mirror_components():
 
 def test_native_rotate_components():
     evidence = Path(os.environ["FORGE_EVIDENCE"])
-    runtime = json.loads((evidence / "runtime.json").read_text())
     output = evidence / "examples/rotate_components"
     output.mkdir(parents=True, exist_ok=True)
-    command = (
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network",
-        "none",
-        "--user",
-        f"{os.getuid()}:{os.getgid()}",
-        "-e",
-        "HOME=/tmp",
-        "-v",
-        f"{output}:{output}",
-        runtime["image_id"],
-        "solidcraft-cli",
-    )
+    command = native_command(output)
     forge = Forge()
     forge.configure_logging(output / "logs")
     ir = forge.load_file_model(STEP / "examples/rotate_components/model.py")
