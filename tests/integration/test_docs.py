@@ -10,9 +10,11 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives.box",
         "primitives.cylinder",
         "primitives.sphere",
+        "transformations.align",
         "transformations.at",
         "transformations.attach",
         "transformations.move",
+        "transformations.on",
         "booleans.cut",
         "booleans.intersect",
         "booleans.union",
@@ -31,6 +33,8 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "Sphere(radius, *, anchor=Anchor.CENTER)" in reference
     assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in reference
     assert "shape.attach(target, child)" in reference
+    assert "shape.align(target, child)" in reference
+    assert "shape.on(target, *, x=0, y=0)" in reference
     assert {item["name"] for item in data["geometry_types"]} == {
         "Anchor",
         "Axis",

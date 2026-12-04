@@ -14,6 +14,14 @@ operations:
   primitives.sphere:
     symbols: [forge.Sphere.__init__]
     evidence: forge.Sphere
+  transformations.align:
+    symbols: [forge.frontend.shapes.shape.Shape.align]
+    evidence: forge.ir.AlignmentIR
+    evidence_case: align_top
+  transformations.on:
+    symbols: [forge.frontend.shapes.shape.Shape.on]
+    evidence: forge.ir.AttachmentIR
+    evidence_case: on_top
   transformations.attach:
     symbols: [forge.frontend.shapes.shape.Shape.attach]
     evidence: forge.ir.AttachmentIR
