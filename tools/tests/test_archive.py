@@ -148,6 +148,10 @@ def test_archive_exact_source_and_evidence(
         with pytest.raises(ValueError, match="accepted step order"):
             archive_accepted(repo, source, evidence)
         monkeypatch.setattr(archive, "PARKED_STEPS", frozenset({"step0002"}))
+        git("push", "origin", f"{parent}:refs/tags/snapshot/step0002")
+        with pytest.raises(ValueError, match="must not have snapshot tags"):
+            archive_accepted(repo, source, evidence)
+        git("push", "origin", ":refs/tags/snapshot/step0002")
     commit = archive_accepted(repo, source, evidence)
     assert git("rev-parse", f"{commit}^{{tree}}") == git(
         "rev-parse", f"{source}^{{tree}}"

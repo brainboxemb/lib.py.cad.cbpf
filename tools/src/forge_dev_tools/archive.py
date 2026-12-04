@@ -90,6 +90,8 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
         "refs/heads/build/dev",
     )
     refs = _remote_refs(repo)
+    if any(f"{TAG_PREFIX}{step}" in refs for step in PARKED_STEPS):
+        raise ValueError("Parked milestones must not have snapshot tags")
     _git(repo, "merge-base", "--is-ancestor", source, refs["refs/heads/dev"])
     _git(repo, "merge-base", "--is-ancestor", evidence, refs["refs/heads/build/dev"])
     parent = refs[ARCHIVE]
