@@ -12,6 +12,8 @@ TAG_PREFIX = "refs/tags/snapshot/"
 INDEX = "docs/history/snapshots.json"
 STEP = re.compile(r"step[0-9]{4}")
 SHA = re.compile(r"[0-9a-f]{40}")
+# Maintainer-approved non-accepted milestone: #403 / Change 0141.
+PARKED_STEPS = frozenset({"step0091"})
 
 
 def verify_legacy(repo: Path) -> dict[str, dict[str, str]]:
@@ -57,6 +59,8 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
     name = (repo / "step.txt").read_text(encoding="utf-8").strip()
     if not STEP.fullmatch(name):
         raise ValueError("Invalid active milestone")
+    if name in PARKED_STEPS:
+        raise ValueError(f"Cannot archive parked milestone: {name}")
     manifest = json.loads(_git(repo, "show", f"{evidence}:{name}/manifest.json"))
     if (
         manifest["source_sha"] != source
@@ -103,8 +107,8 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
         commit = tag
     else:
         previous = _git(repo, "show", "-s", "--format=%s", parent)
-        expected = f"Archive step{int(name[4:]) - 1:04d}"
-        if previous != expected:
+        match = re.fullmatch(r"Archive (step[0-9]{4})", previous)
+        if match is None or name != _next_accepted_step(match[1]):
             raise ValueError("Archive must advance in accepted step order")
         commit = _git(
             repo,
@@ -144,7 +148,7 @@ def maintenance_entries(
         name = ref.removeprefix(TAG_PREFIX)
         if not ref.startswith(TAG_PREFIX) or not STEP.fullmatch(name) or name in legacy:
             continue
-        expected = f"step{int(max(rows)[4:]) + 1:04d}"
+        expected = _next_accepted_step(max(rows))
         source = _git(repo, "rev-parse", f"{commit}^2")
         if (
             name != expected
@@ -185,6 +189,14 @@ def main() -> None:
     else:
         rows = maintenance_entries(root, args.step, qualify=args.operation == "select")
         print(json.dumps({"include": rows}, separators=(",", ":")))
+
+
+def _next_accepted_step(previous: str) -> str:
+    """Advance across only explicitly recorded, non-accepted milestones."""
+    number = int(previous[4:]) + 1
+    while f"step{number:04d}" in PARKED_STEPS:
+        number += 1
+    return f"step{number:04d}"
 
 
 def _require_sha(value: Any) -> None:
