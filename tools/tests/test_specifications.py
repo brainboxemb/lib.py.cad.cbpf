@@ -5,11 +5,14 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.documentation import generate
 from forge_dev_tools.modeling_api import load_contract
 from forge_dev_tools.modeling_render import render_reference
 from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.specification_preview import render_preview
 from forge_dev_tools.specifications import generate_specifications, load_specifications
+from forge_dev_tools.verification_links import declarations
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -134,3 +137,48 @@ def test_pages_never_substitute_other_step_specifications(
     assert data is not None
     assert data["source_sha"] == source
     assert data["specifications"]["step"] == step
+
+
+def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
+    evidence = tmp_path / "evidence"
+    docs = evidence / "docs"
+    generate(ROOT, docs)
+    specs = json.loads((docs / "specifications.json").read_text(encoding="utf-8"))
+    step = specs["step"]
+    source = "a" * 40
+    tests = declarations(ROOT, {item["id"] for item in specs["verifications"]})
+    for test in tests:
+        test["cases"] = [
+            {"nodeid": f"{test['source']}::{test['function']}", "status": "passed"}
+        ]
+    report = {
+        "schema": 1,
+        "step": step,
+        "source_sha": source,
+        "source_clean": True,
+        "exploratory": True,
+        "tests": tests,
+    }
+    (evidence / "tests").mkdir()
+    (evidence / "tests/verification.json").write_text(json.dumps(report))
+    (evidence / "manifest.json").write_text(
+        json.dumps({"step": step, "source_sha": source, "result": "passed"})
+    )
+    out = tmp_path / "preview"
+    render_preview(ROOT, out, source, "owner/repo", evidence=evidence, run_id=123)
+    page = out / "specifications/primitives3d/box/index.md"
+    rendered = page.read_text(encoding="utf-8")
+    assert "TEST-BOX-NATIVE-GEOMETRY" in rendered
+    assert "| passed |" in rendered
+    assert "Diagnostic evidence only" in rendered
+    assert "actions/runs/123" in (out / "_index.md").read_text(encoding="utf-8")
+    stale = tmp_path / "stale"
+    render_preview(ROOT, stale, "b" * 40, "owner/repo", evidence=evidence, run_id=123)
+    rendered = (
+        stale / "specifications/primitives3d/box/index.md"
+    ).read_text(encoding="utf-8")
+    assert "TEST-BOX-NATIVE-GEOMETRY" in rendered
+    assert "Declared; no collected cases" in rendered
+    assert "| passed |" not in rendered
+    assert "no executed test evidence" in rendered
+    assert "actions/runs/123" not in (stale / "_index.md").read_text(encoding="utf-8")
