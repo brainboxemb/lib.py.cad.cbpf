@@ -20,6 +20,7 @@ from forge.ir.shape import (
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces, Plane
+from forge.shared.geometry.faces import CARDINAL_FACES
 from forge.shared.geometry.frame import XYZ, Frame, dot
 from forge.shared.geometry.plane import standard_frame
 
@@ -42,6 +43,12 @@ def select_planar_face(
     candidates: Iterable[ObservedFace[FaceHandle]],
 ) -> ObservedFace[FaceHandle]:
     """Resolve a cardinal TOP datum or an explicit unique-normal face."""
+    if reference.selector not in CARDINAL_FACES:
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Shell-relative faces require observed native shell lineage.",
+            "backend_execution",
+        )
     normal: XYZ = {
         Faces.TOP: (0, 0, 1),
         Faces.BOTTOM: (0, 0, -1),

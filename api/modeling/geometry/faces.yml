@@ -2,7 +2,7 @@ id: geometry.faces
 symbol: forge.Faces
 group: Geometric values
 value_type: enum
-description: Select an actual planar surface by its outward owner-local cardinal normal.
+description: Select a planar cardinal surface or an explicit source-face lineage after native Shell.
 values:
   - {name: TOP, value: top, description: Positive Z.}
   - {name: BOTTOM, value: bottom, description: Negative Z.}
@@ -10,6 +10,24 @@ values:
   - {name: RIGHT, value: right, description: Positive X.}
   - {name: FRONT, value: front, description: Negative Y.}
   - {name: BACK, value: back, description: Positive Y.}
+  - {name: INNER_TOP, value: inner_top, description: Inward offset of the source top face.}
+  - {name: INNER_BOTTOM, value: inner_bottom, description: Inward offset of the source bottom face.}
+  - {name: INNER_LEFT, value: inner_left, description: Inward offset of the source left face.}
+  - {name: INNER_RIGHT, value: inner_right, description: Inward offset of the source right face.}
+  - {name: INNER_FRONT, value: inner_front, description: Inward offset of the source front face.}
+  - {name: INNER_BACK, value: inner_back, description: Inward offset of the source back face.}
+  - {name: OUTER_TOP, value: outer_top, description: Surviving exterior of the source top face.}
+  - {name: OUTER_BOTTOM, value: outer_bottom, description: Surviving exterior of the source bottom face.}
+  - {name: OUTER_LEFT, value: outer_left, description: Surviving exterior of the source left face.}
+  - {name: OUTER_RIGHT, value: outer_right, description: Surviving exterior of the source right face.}
+  - {name: OUTER_FRONT, value: outer_front, description: Surviving exterior of the source front face.}
+  - {name: OUTER_BACK, value: outer_back, description: Surviving exterior of the source back face.}
+  - {name: RIM_TOP, value: rim_top, description: Rim at the removed source top face.}
+  - {name: RIM_BOTTOM, value: rim_bottom, description: Rim at the removed source bottom face.}
+  - {name: RIM_LEFT, value: rim_left, description: Rim at the removed source left face.}
+  - {name: RIM_RIGHT, value: rim_right, description: Rim at the removed source right face.}
+  - {name: RIM_FRONT, value: rim_front, description: Rim at the removed source front face.}
+  - {name: RIM_BACK, value: rim_back, description: Rim at the removed source back face.}
 usage:
   - description: Select the top face of a plate.
     code: |

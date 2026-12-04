@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Box, Faces, ForgeError, Parameter
+from forge import Box, Edges, Faces, ForgeError, Parameter
 from forge.ir.model import ModelIR
 
 
@@ -20,7 +20,9 @@ def test_shell_preserves_source_and_symbolic_thickness():
     assert result.to_ir().geometry.source is source.to_ir()
 
 
-@pytest.mark.parametrize("opening", [[], (), [Faces.TOP, Faces.TOP], "top"])
+@pytest.mark.parametrize(
+    "opening", [[], (), [Faces.TOP, Faces.TOP], "top", Faces.INNER_BOTTOM]
+)
 def test_invalid_shell_opening(opening):
     """Reject missing, duplicate and untyped openings.
 
@@ -42,3 +44,17 @@ def test_invalid_shell_thickness(thickness):
     """
     with pytest.raises(ForgeError):
         Box(80, 50, 30).shell(thickness)
+
+
+def test_shell_relative_edge_pair_is_explicit():
+    """Given: Outer back and top opening rim selectors.
+    When: Author their shared edge without a native index.
+    Then: The pair is retained and cannot be used as a cardinal-only group.
+    """
+    pair = Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)
+    assert pair.kind == "pair"
+    assert pair.faces == (Faces.OUTER_BACK, Faces.RIM_TOP)
+    with pytest.raises(ForgeError):
+        Edges.between(Faces.OUTER_BACK, "rim")
+    with pytest.raises(ForgeError):
+        Edges.from_faces(Faces.INNER_BOTTOM)
