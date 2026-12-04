@@ -976,9 +976,7 @@ def _verification_cases(identifier: str, observed: dict[str, Any] | None) -> lis
     if observed is None:
         return ["Evidence: **Mapping unavailable**.", ""]
     tests = [
-        test
-        for test in observed.get("tests", [])
-        if identifier in test["verifies"]
+        test for test in observed.get("tests", []) if identifier in test["verifies"]
     ]
     if not tests:
         return ["Evidence: **Unmapped**.", ""]
