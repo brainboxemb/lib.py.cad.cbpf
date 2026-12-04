@@ -63,3 +63,7 @@ Extend the same retained native case to the consumer's four sequential grids,
 80/60/100/80 size-derived counts, signed directions and independent floor
 measurements before final acceptance. The simplified plate isolates the public
 contract; it is not the actual Center Coupler STEP comparison.
+
+Four-grid public regression passed focused run [47348242810](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47348242810): 76 native cases (36.2 s backend), 1087 unit tests, 57 source integration tests. One closed plate, four ordered two-feature native patterns, 16/8/24/16 holes after save/reopen and 80/60/100/80 edits, exact measured geometry. No special public Hole API or repeated Python instances. Actual catalog consumer verification remains separate.
+
+Coordinated Change 0115 / #384: incorporate active-root collection completeness guard and additional collection membership for imported constants; keep the S86 branch-local build request and new composed-pattern collection. Both new regressions also belong to pattern and parameter selections.

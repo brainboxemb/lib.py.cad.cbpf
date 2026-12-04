@@ -53,6 +53,8 @@ collections:
     - test_rounded_contour_native.py
     - test_radius_constraints_probe.py
   patterns:
+    - test_imported_constants_native.py
+    - test_composed_cut_pattern_native.py
     - test_direct_hole_pattern_native.py
     - test_direct_vent_pattern_native.py
     - test_shape_patterns_native.py
@@ -66,6 +68,8 @@ collections:
     - test_named_contour_native.py
     - test_named_contour_probe_native.py
   parameters:
+    - test_imported_constants_native.py
+    - test_composed_cut_pattern_native.py
     - test_cadmath_native.py
     - test_component_parameter_scope.py
     - test_component_enum_native.py
@@ -138,8 +142,8 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
-  tests/integration/forge/test_imported_constants_native.py: [dimensioned-constants]
-  tests/integration/forge/test_composed_cut_pattern_native.py: [composed-cut-pattern]
+  tests/integration/forge/test_imported_constants_native.py: [dimensioned-constants, parameters, patterns]
+  tests/integration/forge/test_composed_cut_pattern_native.py: [composed-cut-pattern, patterns, parameters]
   tests/integration/forge/test_historical_cap_native.py: [datum-through-all, sketch]
   tests/integration/retired/test_ellipse_shell_performance_hold.py: [shell, tube-family]
   tests/native_legacy/test_component_enum_native.py: [parameters, edges]
