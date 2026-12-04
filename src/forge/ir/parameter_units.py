@@ -79,12 +79,16 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
         if unit == "":
             # A required ratio may give a plain Python number the known
             # operand's canonical unit. A length result still means scaling.
-            if left is not None and left in ("mm", "deg") and (
-                left == right or isinstance(value.right, LiteralIR)
+            if (
+                left is not None
+                and left in ("mm", "deg")
+                and (left == right or isinstance(value.right, LiteralIR))
             ):
                 return left, left
-            if right is not None and right in ("mm", "deg") and isinstance(
-                value.left, LiteralIR
+            if (
+                right is not None
+                and right in ("mm", "deg")
+                and isinstance(value.left, LiteralIR)
             ):
                 return right, right
         return unit, ""
