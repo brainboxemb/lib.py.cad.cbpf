@@ -44,7 +44,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - id: changes
+        uses: ./.github/actions/software-changes
       - uses: ./.github/actions/qualify
+        if: steps.changes.outputs.software == 'true'
         with:
           mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode || 'active-step' }}
           step: ${{ inputs.step || '' }}
@@ -61,13 +64,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+      - id: changes
+        uses: ./.github/actions/software-changes
       - uses: ./.github/actions/qualify
+        if: steps.changes.outputs.software == 'true'
         with:
           mode: ${{ inputs.mode || 'active-step' }}
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
       - name: Publish qualified evidence
+        if: steps.changes.outputs.software == 'true'
         id: publish
         shell: bash
         run: |
@@ -75,6 +82,7 @@ jobs:
           evidence_sha="$(python -m forge_dev_tools.publish_evidence)"
           echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
       - name: Request independent Pages publication
+        if: steps.changes.outputs.software == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -83,6 +91,7 @@ jobs:
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi
       - name: Request independent extended model qualification
+        if: steps.changes.outputs.software == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           EVIDENCE_SHA: ${{ steps.publish.outputs.evidence_sha }}
