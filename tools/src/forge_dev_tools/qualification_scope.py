@@ -45,7 +45,9 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     if layered(step):
         legacy = data.get("legacy", [])
         actual_legacy = {
-            name for name, path in modules.items() if path.parent.name == "native_legacy"
+            name
+            for name, path in modules.items()
+            if path.parent.name == "native_legacy"
         }
         if (
             not isinstance(legacy, list)
