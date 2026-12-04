@@ -19,7 +19,6 @@ from forge import (
 )
 from forge.ir.model import ModelIR
 
-
 _ROWS = ((80, 4, 3), (60, 2, 2), (100, 6, 4), (80, 4, 3))
 
 
