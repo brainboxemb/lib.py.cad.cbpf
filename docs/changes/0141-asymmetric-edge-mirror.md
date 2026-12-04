@@ -70,3 +70,14 @@ cap inner radius at 8 across all rows (changes geometry, eliminates radius
 numeric transition), and rotate the starting vertex of the same half contour
 (changes native ordering only). Keep original failing tests strict until
 cause/disposition established. No production change or consumer edit.
+
+Differential run 47390686014: same half/mirror geometry passes when
+Small→Medium→Large (no direct Small→Large jump). Cap 8 mm passes the
+original direct jump with and without mirror, but increases the Small gap
+and changes larger rows, so not an equivalent fix. Reordering the start
+vertex still fails at the same physical outer corners (constraint IDs
+renumbered). Add a cap 8.8734375 constant control retaining the exact Small
+radius/gap and native multi-corner fillet tests grouping the two original
+radius expressions, both group orders, on the unmirrored half. All original
+geometry assertions remain; batch is diagnostic only and may alter native
+radius equality/provenance, no public translator change yet.

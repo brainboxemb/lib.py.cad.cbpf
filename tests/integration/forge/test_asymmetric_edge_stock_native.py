@@ -77,6 +77,14 @@ def _full(h, a, top, bottom, ro, ri):
     )
 
 
+def _inner_cap(variant):
+    if variant.endswith("-fixed"):
+        return 8
+    if variant.endswith("-same-small"):
+        return 8.8734375
+    return 10
+
+
 def _model(variant, row):
     size, wall, base, guide = (
         Parameter(name, value) for name, value in zip(_KEYS, row, strict=True)
@@ -88,7 +96,7 @@ def _model(variant, row):
     bottom = -10.8852578125 - fit - wall
     ro = cadmath.min(6, (10.8852578125 - 1.395) / 2 + fit + wall - 0.01)
     ri = cadmath.min(
-        8 if variant.endswith("-fixed") else 10,
+        _inner_cap(variant),
         cadmath.min(h - a, h - cadmath.max(cadmath.abs(top), cadmath.abs(bottom)))
         - ro
         - 0.25,
@@ -113,8 +121,9 @@ def _expected(row, variant):
     top = 0.25 - 1.395 + wall
     bottom = -10.8852578125 - 0.25 - wall
     ro = min(6, (10.8852578125 - 1.395) / 2 + 0.25 + wall - 0.01)
-    cap = 8 if variant.endswith("-fixed") else 10
-    ri = min(cap, min(h - a, h - max(abs(top), abs(bottom))) - ro - 0.25)
+    ri = min(
+        _inner_cap(variant), min(h - a, h - max(abs(top), abs(bottom))) - ro - 0.25
+    )
     assert (
         min(
             h - a - ro - ri,
@@ -190,6 +199,8 @@ def _edit(backend, query, sketch, output, variant, initial, edits):
         ("mirror-fixed", 0, (1, 2, 0)),
         ("half-reordered", 0, (1, 2, 0)),
         ("mirror-reordered", 0, (1, 2, 0)),
+        ("half-same-small", 0, (1, 2, 0)),
+        ("mirror-same-small", 0, (1, 2, 0)),
     ],
 )
 def test_asymmetric_edge_stock_saved_round_trip(
@@ -252,3 +263,59 @@ def test_asymmetric_edge_stock_raw_native_replay(
         backend.save(output / "model.sc")
     with native_session(output, command, "reopen-session.json") as backend:
         _edit(backend, native_query, sketch, output, "mirror", 0, (1, 2, 0))
+
+
+@pytest.mark.parametrize("inner_first", [False, True])
+def test_asymmetric_edge_stock_batched_native_fillets(
+    inner_first, native_case, forge_session, native_session, native_query
+):
+    """Given: The exact half contour and its two repeated radius expressions.
+    When: Apply native multi-corner fillets, then the original saved edits.
+    Then: Preserve the exact geometry and determine whether grouping helps.
+    """
+    order = "inner_first" if inner_first else "outer_first"
+    source, command = native_case(f"edge_stock_batch_source_{order}")
+    with forge_session(source, command) as (forge, backend):
+        forge.execute(_model("half", _ROWS[0]))
+        original = [c.to_dict() for c in backend.last_commands]
+    groups = {}
+    for item in original:
+        if item["command"] == "sketch.fillet":
+            params = item["params"]
+            groups.setdefault(params["radius"], []).append(
+                {"a": params["a"], "b": params["b"]}
+            )
+    assert [len(points) for points in groups.values()] == [4, 2]
+    items = list(groups.items())
+    if inner_first:
+        items.reverse()
+    commands = []
+    emitted = False
+    for item in original:
+        if item["command"] != "sketch.fillet":
+            commands.append(item)
+        elif not emitted:
+            commands.extend(
+                {
+                    "command": "sketch.fillet",
+                    "params": {"radius": radius, "points": points},
+                }
+                for radius, points in items
+            )
+            emitted = True
+    output, command = native_case(f"edge_stock_batch_{order}")
+    (output / "commands.json").write_text(json.dumps(commands, indent=2))
+    with native_session(output, command) as backend:
+        sketch = None
+        for item in commands:
+            name, params = item["command"], item["params"]
+            response = native_query(backend, name, params)
+            if name == "sketch.create":
+                sketch = response["sketch"]
+            if name == "sketch.fillet":
+                print("Grouped native fillet:", json.dumps(response))
+        assert sketch is not None
+        _verify(backend, native_query, sketch, output, "initial", _ROWS[0], "half")
+        backend.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        _edit(backend, native_query, sketch, output, "half", 0, (1, 2, 0))
