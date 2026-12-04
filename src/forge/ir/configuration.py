@@ -43,7 +43,9 @@ class ConfigurationIR:
             or len(set(names)) != len(names)
             or self.active not in names
         ):
-            raise invalid_configuration("Expected unique rows and a declared active row.")
+            raise invalid_configuration(
+                "Expected unique rows and a declared active row."
+            )
         for _, cells in self.rows:
             if len(cells) != len(self.columns):
                 raise invalid_configuration("Wrong configuration cell count.")
@@ -74,7 +76,9 @@ class ConfigurationIR:
     ) -> None:
         """Require one final body and exact reachable authored column identities."""
         if len(objects) != 1 or not isinstance(objects[0], ShapeIR):
-            raise invalid_configuration("This configuration slice requires one final body.")
+            raise invalid_configuration(
+                "This configuration slice requires one final body."
+            )
         history: list[ShapeIR] = []
         current = objects[0]
         while True:
@@ -94,9 +98,11 @@ class ConfigurationIR:
                     column.expression, LiteralIR
                 ):
                     raise invalid_configuration("Expected an editable model parameter.")
-            elif not any(column is item for item in history) or sum(
-                item.feature_name == column.feature_name for item in history
-            ) != 1:
+            elif (
+                not any(column is item for item in history)
+                or sum(item.feature_name == column.feature_name for item in history)
+                != 1
+            ):
                 raise invalid_configuration("Expected one exact named history feature.")
 
     def to_dict(self) -> dict[str, object]:
@@ -140,7 +146,9 @@ def validate_value(value: Cell) -> None:
         and math.isfinite(value)
     ):
         return
-    raise invalid_configuration("Parameter cells require a finite number or expression.")
+    raise invalid_configuration(
+        "Parameter cells require a finite number or expression."
+    )
 
 
 def invalid_configuration(message: str) -> ForgeError:

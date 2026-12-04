@@ -223,7 +223,10 @@ class SolidCraftBackend(Backend):
             )
             if model.configuration is not None:
                 apply_configuration(
-                    model.configuration, model.parameters, names, self._configuration_call
+                    model.configuration,
+                    model.parameters,
+                    names,
+                    self._configuration_call,
                 )
             return ExecutionResult(
                 execution_id,

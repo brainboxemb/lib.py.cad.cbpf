@@ -45,7 +45,9 @@ body.configure(active="Medium", columns=(size_mm, installed, pin),
             ("Small", 60, 1, True),
             ("Medium", 80, 0, True),
         ):
-            query(backend, "config.rule", {"rule": {**rule, "enabled": bool(installed)}})
+            query(
+                backend, "config.rule", {"rule": {**rule, "enabled": bool(installed)}}
+            )
             result = query(backend, "config.activate", {"row": row})
             assert result["errors"] == [] and result["matches"]
             _measure(backend, size, installed, suppressed)
