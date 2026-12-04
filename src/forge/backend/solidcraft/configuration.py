@@ -107,7 +107,10 @@ def apply_configuration(
         != expected_rows
         or table.get("rules") != expected_rules
     ):
-        raise _invalid("Native configuration state differs from authored intent.")
+        raise _invalid(
+            f"Native configuration state differs from authored intent: "
+            f"{table!r}; expected rows {expected_rows!r}, rules {expected_rules!r}."
+        )
 
 
 def _expression(value: Cell, unit: str) -> str:
