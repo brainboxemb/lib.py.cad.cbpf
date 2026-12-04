@@ -113,13 +113,18 @@ class SiteGenerator:
         build = self._source.revision(f"refs/remotes/origin/build/{lane}")
         source_files = set(self._source.files(head)) if head else set()
         evidence = set(self._source.files(build)) if build else set()
-        steps = sorted(
-            {
-                path.split("/")[0]
-                for path in source_files | evidence
-                if re.match(r"^step[0-9]{4}/", path)
-            }
-        )
+        step_ids = {
+            path.split("/")[0]
+            for path in source_files | evidence
+            if re.match(r"^step[0-9]{4}/", path)
+        }
+        if head and "step.txt" in source_files:
+            active = self._source.read(head, "step.txt").strip()
+            if not re.fullmatch(r"step[0-9]{4}", active):
+                raise ValueError("Invalid active source step")
+            step_ids.add(active)
+            step_ids.update(self._archive_index(head, source_files))
+        steps = sorted(step_ids)
         lines = [
             "# Forge development evidence",
             "",
@@ -180,7 +185,7 @@ class SiteGenerator:
             for name in ("requirements", "architecture", "design-impact", "plan"):
                 path = f"docs/{name}.md"
                 revision = (
-                    self._source.revision("refs/remotes/origin/main")
+                    self._source.revision("refs/remotes/origin/dev")
                     if name == "plan"
                     else head
                 )
@@ -238,16 +243,19 @@ class SiteGenerator:
         if candidate:
             source = qualified if qualified == head else None
         else:
-            source = qualified or (head if not manifest else None)
+            source = qualified or (
+                self._step_source(head, step) if not manifest else None
+            )
         files = set(self._source.files(source)) if source else set()
-        if candidate:
-            if head:
-                lines.extend([f"[Tested source]({self._link(head, step)})", ""])
+        prefix = _source_prefix(step, files)
+        if candidate and head:
+            path = prefix.rstrip("/")
+            lines.extend([f"[Tested source]({self._link(head, path)})", ""])
         if manifest and not source:
             lines.extend(
                 ["Tested source is unavailable; current source is not substituted.", ""]
             )
-        readme = f"{step}/README.md"
+        readme = f"{prefix}README.md"
         if source and readme in files:
             lines.extend(
                 [
@@ -255,7 +263,7 @@ class SiteGenerator:
                     "",
                 ]
             )
-        design_log = f"{step}/design-log.md"
+        design_log = f"{prefix}design-log.md"
         if source and design_log in files:
             lines.extend([f"[Design log]({self._link(source, design_log)})", ""])
         lines.extend(
@@ -401,8 +409,11 @@ class SiteGenerator:
 
     def _authoring_page(self, folder: Path, step: str, source: str | None) -> bool:
         """Render only the authoring guide from the matching source snapshot."""
-        path = f"{step}/model-authoring.md"
-        if not source or path not in self._source.files(source):
+        if not source:
+            return False
+        files = set(self._source.files(source))
+        path = f"{_source_prefix(step, files)}model-authoring.md"
+        if path not in files:
             return False
         text = self._source.read(source, path)
         _page(folder / "model-authoring/index.md", "Model Authoring Guide", text)
@@ -428,9 +439,14 @@ class SiteGenerator:
                     models.setdefault(case, {})[artifact] = path
 
         sources: dict[str, str] = {}
+        source_prefix = f"{_source_prefix(step, files)}examples/"
         for path in sorted(files) if source else []:
-            if path.startswith(prefix) and path.endswith("/model.py"):
-                case = path.removeprefix(prefix).removesuffix("model.py").rstrip("/")
+            if path.startswith(source_prefix) and path.endswith("/model.py"):
+                case = (
+                    path.removeprefix(source_prefix)
+                    .removesuffix("model.py")
+                    .rstrip("/")
+                )
                 case = case or "single_box"
                 sources[case] = path
                 models.setdefault(case, {})
@@ -558,11 +574,73 @@ class SiteGenerator:
             return True
         if candidate:
             return False
+        current = self._step_source(head, step)
+        if current is None:
+            return False
         original = self._source.tree(qualified, step)
-        return original is not None and original == self._source.tree(head, step)
+        if original is not None:
+            tree = self._source.tree(current, step) or self._source.root_tree(current)
+            return original == tree
+        if (
+            "step.txt" in self._source.files(qualified)
+            and "step.txt" in self._source.files(current)
+            and self._source.read(qualified, "step.txt").strip() == step
+            and self._source.read(current, "step.txt").strip() == step
+        ):
+            return self._source.active_signature(qualified) == (
+                self._source.active_signature(current)
+            )
+        return False
+
+    def _archive_index(self, head: str, files: set[str]) -> dict[str, dict[str, str]]:
+        path = "docs/history/snapshots.json"
+        if path not in files:
+            return {}
+        data = json.loads(self._source.read(head, path))
+        if data.get("schema") != 1 or data.get("archive") != "archive/steps":
+            raise ValueError("Invalid historical snapshot index")
+        return {
+            name: row
+            for name, row in data["steps"].items()
+            if re.fullmatch(r"step[0-9]{4}", name)
+        }
+
+    def _step_source(self, head: str | None, step: str) -> str | None:
+        if not head:
+            return None
+        if self._source.tree(head, step):
+            return head
+        files = set(self._source.files(head))
+        if "step.txt" not in files:
+            return None
+        active = self._source.read(head, "step.txt").strip()
+        if step == active:
+            return head
+        if step > active:
+            return None
+        row = self._archive_index(head, files).get(step)
+        if row:
+            revision = self._source.revision(row["commit"])
+            if revision and self._source.root_tree(revision) == row["tree"]:
+                return revision
+            return None
+        revision = self._source.revision(f"refs/tags/snapshot/{step}")
+        if (
+            revision
+            and "step.txt" in self._source.files(revision)
+            and self._source.read(revision, "step.txt").strip() == step
+        ):
+            return revision
+        return None
 
     def _link(self, revision: str, path: str) -> str:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"
+
+
+def _source_prefix(step: str, files: set[str]) -> str:
+    """Map logical step IDs to legacy subdirectories or root source files."""
+    prefix = f"{step}/"
+    return prefix if any(path.startswith(prefix) for path in files) else ""
 
 
 def _modeling_pages(folder: Path, data: dict[str, Any]) -> None:

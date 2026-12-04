@@ -61,6 +61,45 @@ class GitSource:
         ).strip()
         return identity if kind == "tree" else None
 
+    def root_tree(self, revision: str) -> str | None:
+        """Resolve the complete immutable root tree."""
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", f"{revision}^{{tree}}"],
+            cwd=self._root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return result.stdout.strip() if result.returncode == 0 else None
+
+    def active_signature(self, revision: str) -> str:
+        """Compare all active qualification inputs, not changing planning notes."""
+        return subprocess.check_output(
+            [
+                "git",
+                "ls-tree",
+                revision,
+                "--",
+                "step.txt",
+                "src",
+                "tests",
+                "examples",
+                "api",
+                "api-bindings.yml",
+                "api-concepts.yml",
+                "composition.yml",
+                "model-collections.yml",
+                "qualification.yml",
+                "runtime.yml",
+                "pyproject.toml",
+                "ci.yml",
+                ".github/actions/qualify",
+                "tools",
+            ],
+            cwd=self._root,
+            text=True,
+        )
+
     def files(self, revision: str) -> list[str]:
         """List paths belonging to a resolved revision."""
         return subprocess.check_output(

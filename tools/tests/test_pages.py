@@ -415,3 +415,96 @@ def test_model_authoring_uses_qualified_snapshot(tmp_path: Path, monkeypatch) ->
     assert generator._authoring_page(tmp_path, "step0049", source)
     page = (tmp_path / "model-authoring/index.md").read_text(encoding="utf-8")
     assert "Qualified authoring rules" in page
+
+
+def test_root_snapshot_preserves_historical_qualification(tmp_path: Path) -> None:
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(tmp_path), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    old = tmp_path / "step0082"
+    old.mkdir()
+    (old / "README.md").write_text("Historical source")
+    git("add", ".")
+    git("commit", "-m", "legacy")
+    legacy = git("rev-parse", "HEAD")
+    tree = git("rev-parse", f"{legacy}:step0082")
+    archive = git("commit-tree", tree, "-p", legacy, "-m", "Archive step0082")
+    git("branch", "archive/steps", archive)
+    git("rm", "-r", "step0082")
+    (tmp_path / "step.txt").write_text("step0083\n")
+    (tmp_path / "examples").mkdir()
+    (tmp_path / "examples/model.py").write_text("model = Box(1, 2, 3)")
+    index = tmp_path / "docs/history/snapshots.json"
+    index.parent.mkdir(parents=True)
+    index.write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "archive": "archive/steps",
+                "steps": {"step0082": {"commit": archive, "tree": tree}},
+            }
+        )
+    )
+    git("add", ".")
+    git("commit", "-m", "root")
+    active = git("rev-parse", "HEAD")
+    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
+    assert generator._matches_step("step0082", legacy, active, False)
+    assert generator._step_source(active, "step0082") == archive
+    assert generator._step_source(active, "step0083") == active
+    page = "\n".join(
+        generator._model_results("step0083", active, {"examples/model.py"}, None, set())
+    )
+    assert f"/{active}/examples/model.py" in page
+    assert "model = Box(1, 2, 3)" in page
+    (tmp_path / "docs/plan.md").write_text("Changed plan")
+    git("add", ".")
+    git("commit", "-m", "plan")
+    assert generator._matches_step("step0083", active, git("rev-parse", "HEAD"), False)
+    (tmp_path / "examples/model.py").write_text("changed")
+    git("commit", "-am", "changed model")
+    assert not generator._matches_step(
+        "step0083", active, git("rev-parse", "HEAD"), False
+    )
+
+
+def test_accepted_root_history_and_current_plan(tmp_path: Path) -> None:
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(tmp_path), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    (tmp_path / "step.txt").write_text("step0083\n")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src/model.py").write_text("unchanged")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/plan.md").write_text("old plan")
+    git("add", ".")
+    git("commit", "-m", "accepted S83")
+    original = git("rev-parse", "HEAD")
+    git("tag", "snapshot/step0083")
+    git("update-ref", "refs/remotes/origin/main", original)
+    (tmp_path / "step.txt").write_text("step0084\n")
+    (tmp_path / "docs/plan.md").write_text("current development plan")
+    git("commit", "-am", "S84")
+    active = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/dev", active)
+    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
+
+    assert generator._step_source(active, "step0083") == original
+    assert generator._matches_step("step0083", original, active, False)
+    assert not generator._matches_step("step0084", original, active, False)
+    output = tmp_path / "site"
+    generator.generate(output)
+    for lane in (output, output / "dev"):
+        page = (lane / "guide/plan/index.md").read_text()
+        assert "current development plan" in page
+        assert "old plan" not in page
