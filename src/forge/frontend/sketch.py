@@ -295,6 +295,11 @@ class Sketch:
         self._entities.append(entity)
         return len(self._entities) - 1
 
+    def _replace_entity(self, index: int, entity: SketchEntityIR) -> None:
+        if _ACTIVE.get() is not self:
+            raise _scope_error("Entity can only change in its active owner Sketch.")
+        self._entities[index] = entity
+
     def _move(
         self, index: int, x: float | ScalarIR, y: float | ScalarIR
     ) -> SketchEntityIR:

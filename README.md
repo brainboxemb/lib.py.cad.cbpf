@@ -1,3 +1,3 @@
-# Step0075 — exact named face provenance (#317)
+# Step0076 — Sketch Transformations (#303)
 
-Bounded operation/profile and operation/operation edge selection on direct contour extrusion history. Initial candidate; complete native consumer qualification pending.
+Initial consumer-driven proof of the existing exact closed contour and native mirror-of-mirror. Independent contour transformations are the subsequent bounded slice; no new API contract is assumed by this probe.

@@ -501,6 +501,13 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.direction",
         },
         "frontend/primitives2d/contour.py": {
+            "copy",
+            "dataclasses",
+            "typing",
+            "forge.frontend.authoring",
+            "forge.frontend.sketch",
+            "forge.ir.scalar",
+            "forge.shared.geometry.axis",
             "forge.frontend.named_references",
             "collections.abc",
             "forge.shared.diagnostics",
