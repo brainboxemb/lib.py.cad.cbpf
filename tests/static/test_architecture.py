@@ -6,6 +6,31 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/loft.py": {
+            "forge.frontend.authoring",
+            "forge.frontend.primitives3d.shape",
+            "forge.frontend.sketch",
+            "forge.ir.loft",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+        },
+        "ir/loft.py": {
+            "dataclasses",
+            "forge.ir.scalar",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.plane",
+        },
+        "backend/solidcraft/commands/loft.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/translators/loft.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.loft",
+            "forge.ir.loft",
+            "forge.ir.sketch",
+        },
         "frontend/axis_line.py": {
             "dataclasses",
             "forge.frontend.parameters",
@@ -321,6 +346,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
+            "forge.frontend.loft",
             "forge.frontend.axis_line",
             "forge.frontend.primitives3d",
             "forge.frontend.features.feature",
@@ -769,6 +795,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/__init__.py": {
+            "forge.ir.loft",
             "forge.ir.revolve",
             "forge.ir.component",
             "forge.ir.extrude",
@@ -978,6 +1005,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/shape.py": {
+            "forge.ir.loft",
             "forge.ir.revolve",
             "forge.ir.presentation",
             "forge.ir.coordinates",
@@ -1059,6 +1087,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.loft",
             "forge.backend.solidcraft.commands.revolve",
             "forge.backend.solidcraft.translators.datum",
             "forge.backend.solidcraft.commands.shell",
@@ -1160,6 +1189,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.translators.loft",
+            "forge.ir.loft",
             "forge.backend.solidcraft.translators.revolve",
             "forge.ir.revolve",
             "forge.backend.solidcraft.commands.shell",

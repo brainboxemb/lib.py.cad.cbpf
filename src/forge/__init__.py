@@ -41,6 +41,7 @@ from forge.frontend import (
 from forge.frontend.axis_line import AxisLine
 from forge.frontend.components.component import ChildReference, Occurrence, component
 from forge.frontend.features.feature import Feature, feature
+from forge.frontend.loft import Loft
 from forge.frontend.parameters import Parameter, half, midpoint, num
 from forge.frontend.primitives3d import (
     CounterboreHole,
@@ -84,6 +85,7 @@ __all__ = [
     "Close",
     "Down",
     "Left",
+    "Loft",
     "LineBy",
     "LineTo",
     "Path2D",

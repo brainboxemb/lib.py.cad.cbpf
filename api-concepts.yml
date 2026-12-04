@@ -1,5 +1,15 @@
 modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
 symbols:
+  forge.Loft:
+    concept: features.loft
+    group: Features
+    example: examples/loft_frustum/model.py
+    ir_evidence: ../examples/loft_frustum/ir.json
+    execution_evidence: ../examples/loft_frustum/execution.json
+    verification_evidence: ../examples/loft_frustum/verification.json
+  forge.ir.LoftIR:
+    concept: inspection.loft-ir
+    group: IR inspection
   forge.ir.AxisLineIR:
     concept: inspection.axis-line-ir
     group: IR inspection

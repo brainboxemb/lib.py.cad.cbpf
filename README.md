@@ -1,3 +1,3 @@
-# Step0079 — Native Revolve
+# Step0080 — Native Loft
 
-Candidate on accepted S78. Production-compatible Sketch.revolve, AxisLine, associative standard-plane offset and direct native revolve joins/cuts. Exact applied feature pattern source for HUB75. Qualification and public contract review required before acceptance.
+Dependent candidate on S79, not an accepted snapshot. Exact ordered two-section native loft, new body or direct receiver join/cut. Requires full predecessor synchronization and qualification before merge.

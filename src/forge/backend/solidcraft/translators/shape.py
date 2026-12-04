@@ -18,6 +18,7 @@ from forge.backend.solidcraft.named_edges import NamedPick, plan_named_member
 from forge.backend.solidcraft.pattern_alignment import native_alignment
 from forge.backend.solidcraft.presentation import presentation_shapes
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
+from forge.backend.solidcraft.translators.loft import LoftPlan, translate_loft
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
@@ -32,6 +33,7 @@ from forge.backend.solidcraft.translators.primitives3d.torus import TorusTransla
 from forge.backend.solidcraft.translators.revolve import RevolvePlan, translate_revolve
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
 from forge.ir.presentation import MaterialIR
 from forge.ir.primitives3d import BoxIR, CylinderIR
@@ -99,6 +101,7 @@ class PlannedCommand:
     appearance: str | None = None
     presentation_owner: int | None = None
     revolution: RevolvePlan | None = None
+    loft: LoftPlan | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -686,6 +689,17 @@ class ShapeTranslator:
                     PlannedCommand(MoveCommand(position, None), len(commands) - 1)
                 )
             return len(commands) - 1
+        if isinstance(geometry, LoftIR):
+            loft = translate_loft(geometry)
+            loft_command = replace(loft.command, body_name=shape.name)
+            commands.append(
+                PlannedCommand(loft_command, loft=loft, expected_name=shape.name)
+            )
+            if position != (0, 0, 0):
+                commands.append(
+                    PlannedCommand(MoveCommand(position, None), len(commands) - 1)
+                )
+            return len(commands) - 1
         if isinstance(geometry, ExtrudeIR):
             if geometry.through_all or (
                 isinstance(geometry.source, SketchIR)
@@ -734,6 +748,31 @@ class ShapeTranslator:
                     revolve_command,
                     left,
                     revolution=revolution,
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
+        if isinstance(right_geometry, LoftIR):
+            if (
+                geometry.operation not in {"join", "cut"}
+                or position != (0, 0, 0)
+                or geometry.right.position != (0, 0, 0)
+                or geometry.right.name is not None
+                or id(geometry.right) in copies.dependencies
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Direct loft requires an unshifted unnamed join or cut tool.",
+                    "backend_translation",
+                )
+            left = self._realize(geometry.left, position, commands, copies)
+            loft = translate_loft(right_geometry)
+            loft_command = replace(loft.command, operation=geometry.operation)
+            commands.append(
+                PlannedCommand(
+                    loft_command,
+                    left,
+                    loft=loft,
                     expected_name=shape.name,
                 )
             )
@@ -806,6 +845,7 @@ class ShapeTranslator:
                     BodyRotateIR,
                     ExtrudeIR,
                     RevolveIR,
+                    LoftIR,
                 ),
             )
             and isinstance(geometry.right.geometry, BooleanIR)
@@ -848,6 +888,7 @@ class ShapeTranslator:
                 BodyRotateIR,
                 ExtrudeIR,
                 RevolveIR,
+                LoftIR,
             ),
         ):
             primitive = shape.primitive_geometry()

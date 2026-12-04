@@ -19,6 +19,7 @@ from forge.ir.dimensions import (
     positive_scalar_dimension,
 )
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.loft import LoftIR
 from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
@@ -73,6 +74,7 @@ class ShapeIR:
         PrimitiveIR
         | ExtrudeIR
         | RevolveIR
+        | LoftIR
         | BooleanIR
         | BodyMoveIR
         | BodyMirrorIR
@@ -102,6 +104,7 @@ class ShapeIR:
                 PrimitiveIR,
                 ExtrudeIR,
                 RevolveIR,
+                LoftIR,
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
@@ -177,6 +180,7 @@ class ShapeIR:
                     AlignmentIR,
                     ExtrudeIR,
                     RevolveIR,
+                    LoftIR,
                 ),
             )
             and anchor is not Anchor.CENTER
@@ -272,6 +276,7 @@ class ShapeIR:
                 BodyRotateIR,
                 ExtrudeIR,
                 RevolveIR,
+                LoftIR,
             ),
         ):
             if offset == (0, 0, 0):
@@ -382,6 +387,7 @@ class ShapeIR:
                     BodyRotateIR,
                     ExtrudeIR,
                     RevolveIR,
+                    LoftIR,
                 ),
             )
             or self.anchor is Anchor.CENTER
@@ -431,6 +437,7 @@ class ShapeIR:
                 BodyRotateIR,
                 ExtrudeIR,
                 RevolveIR,
+                LoftIR,
             ),
         ):
             raise ForgeError(
@@ -564,6 +571,7 @@ class BodyMoveIR(SourceOperationIR):
                     BodyRotateIR,
                     ExtrudeIR,
                     RevolveIR,
+                    LoftIR,
                 ),
             )
         ):

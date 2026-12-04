@@ -1,5 +1,8 @@
 schema: 1
 collections:
+  loft:
+    - test_loft_native.py
+    - test_hub75_seam_loft_native.py
   revolve:
     - test_revolve_native.py
     - test_hub75_revolve_native.py
@@ -197,3 +200,10 @@ dependencies:
   src/forge/frontend/axis_line.py: [revolve]
   src/forge/backend/solidcraft/commands/revolve.py: [revolve]
   src/forge/backend/solidcraft/translators/revolve.py: [revolve]
+  tests/backend/test_loft_native.py: [loft]
+  tests/backend/test_hub75_seam_loft_native.py: [loft]
+  tests/backend/fixtures/hub75_seam_sections.json: [loft]
+  src/forge/ir/loft.py: [loft]
+  src/forge/frontend/loft.py: [loft]
+  src/forge/backend/solidcraft/commands/loft.py: [loft]
+  src/forge/backend/solidcraft/translators/loft.py: [loft]

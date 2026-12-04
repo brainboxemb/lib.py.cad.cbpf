@@ -29,6 +29,7 @@ from forge.backend.solidcraft.commands.component import (
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
+from forge.backend.solidcraft.commands.loft import LoftCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
@@ -658,6 +659,17 @@ class SolidCraftBackend(Backend):
                 )
                 sketches.append(sketch_id)
                 command = command.bind_sketch(sketch_id)
+            if step.loft is not None:
+                if not isinstance(command, LoftCommand):
+                    raise self._invalid("Expected a loft command.")
+                section_ids = []
+                for section in step.loft.sections:
+                    sketch_id, _, _, _ = self._create_sketch(
+                        section, require_single_profile=True
+                    )
+                    section_ids.append(sketch_id)
+                    sketches.append(sketch_id)
+                command = command.bind_sections((section_ids[0], section_ids[1]))
             if (
                 isinstance(command, PatternCommand)
                 and command.feature_source is not None
@@ -791,9 +803,17 @@ class SolidCraftBackend(Backend):
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
                 execution.record_feature(index, name)
-                if step.extrusion is None and step.revolution is None:
+                if (
+                    step.extrusion is None
+                    and step.revolution is None
+                    and step.loft is None
+                ):
                     features.append(identity)
-            if step.extrusion is not None or step.revolution is not None:
+            if (
+                step.extrusion is not None
+                or step.revolution is not None
+                or step.loft is not None
+            ):
                 feature = response.get("feature")
                 if type(feature) is not int or feature < 0:
                     raise self._invalid("Invalid sketch-based feature identity.")
@@ -866,7 +886,7 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Missing native pattern feature identity.")
                 features.append(identity)
             if (
-                isinstance(command, (ExtrudeCommand, RevolveCommand))
+                isinstance(command, (ExtrudeCommand, RevolveCommand, LoftCommand))
                 and command.operation != "new"
                 and identities != (target,)
             ):
