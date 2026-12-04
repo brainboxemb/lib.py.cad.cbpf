@@ -33,6 +33,7 @@ from forge.ir.shape import (
     HoleIR,
     Reference,
     ShapeIR,
+    ShellIR,
     body_label,
 )
 from forge.shared.diagnostics import ForgeError
@@ -600,6 +601,40 @@ class Shape:
         return self._edge_modifier(
             "chamfer", distance, edges, distance2, flip, tangent_chain, name
         )
+
+    def shell(
+        self,
+        thickness: Scalar,
+        *,
+        open: Faces | list[Faces] | tuple[Faces, ...] = Faces.TOP,
+    ) -> Shape:
+        """Create a native inward shell with the selected faces removed.
+
+        Args:
+            thickness: Positive wall thickness in mm.
+            open: One or more distinct cardinal faces in component coordinates.
+
+        Returns:
+            The same body history with the native shell operation.
+        """
+        require_owned(self)
+        openings: tuple[Faces, ...]
+        if isinstance(open, Faces):
+            openings = (open,)
+        elif isinstance(open, (list, tuple)):
+            openings = tuple(open)
+        else:
+            raise ForgeError(
+                "INVALID_SHELL", "Expected cardinal Faces.", "model_definition"
+            )
+        result = Shape(
+            ShapeIR(
+                ShellIR(self._intent, dimension_value(thickness), openings),
+                name=self.name,
+            )
+        )
+        register(result, self)
+        return result
 
     def to_ir(self) -> ShapeIR:
         """Return the immutable intent; no second tree is built."""

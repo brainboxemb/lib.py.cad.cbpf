@@ -1,3 +1,3 @@
-# Step0071 — editable Text2D
+# Step0072 — native inward Shell
 
-Approved change 0094 / #255. Restore attached text engraving and raised lettering on exact faces. Standalone multi-body text deferred #298. Independent successor to qualified S70.
+Change 0095 / #256. Production-compatible shell API, exact cardinal openings and native inward thickness. Dependent candidate on S71, not accepted until rebased and qualified.

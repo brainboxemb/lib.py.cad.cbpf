@@ -17,6 +17,7 @@ from forge.ir.shape import (
     EdgeModifierIR,
     HoleIR,
     ShapeIR,
+    ShellIR,
 )
 from forge.ir.sketch import (
     ArcThroughSegmentIR,
@@ -55,6 +56,7 @@ __all__ = [
     "PlacementIR",
     "Rectangle2DIR",
     "ShapeIR",
+    "ShellIR",
     "SketchIR",
     "SphereIR",
     "TorusIR",

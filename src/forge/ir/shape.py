@@ -49,6 +49,7 @@ __all__ = [
     "CountersinkIR",
     "Depth",
     "EdgeModifierIR",
+    "ShellIR",
     "Face",
     "HoleIR",
     "HoleThreadIR",
@@ -77,6 +78,7 @@ class ShapeIR:
         | BodyRenameIR
         | BodyPatternIR
         | EdgeModifierIR
+        | ShellIR
         | HoleIR
         | BodyRotateIR
         | AttachmentIR
@@ -104,6 +106,7 @@ class ShapeIR:
                 BodyRenameIR,
                 BodyPatternIR,
                 EdgeModifierIR,
+                ShellIR,
                 HoleIR,
                 BodyRotateIR,
                 AttachmentIR,
@@ -159,6 +162,7 @@ class ShapeIR:
                     BodyRenameIR,
                     BodyPatternIR,
                     EdgeModifierIR,
+                    ShellIR,
                     HoleIR,
                     BodyRotateIR,
                     AttachmentIR,
@@ -193,7 +197,14 @@ class ShapeIR:
             geometry = current.geometry
             if isinstance(
                 geometry,
-                (EdgeModifierIR, HoleIR, BodyMoveIR, BodyRotateIR, BodyRenameIR),
+                (
+                    EdgeModifierIR,
+                    ShellIR,
+                    HoleIR,
+                    BodyMoveIR,
+                    BodyRotateIR,
+                    BodyRenameIR,
+                ),
             ):
                 current = geometry.source
             elif isinstance(geometry, BooleanIR) and geometry.operation == "cut":
@@ -232,6 +243,7 @@ class ShapeIR:
                 BodyRenameIR,
                 BodyPatternIR,
                 EdgeModifierIR,
+                ShellIR,
                 HoleIR,
                 BodyRotateIR,
                 ExtrudeIR,
@@ -340,6 +352,7 @@ class ShapeIR:
                     BodyRenameIR,
                     BodyPatternIR,
                     EdgeModifierIR,
+                    ShellIR,
                     HoleIR,
                     BodyRotateIR,
                     ExtrudeIR,
@@ -387,6 +400,7 @@ class ShapeIR:
                 BodyRenameIR,
                 BodyPatternIR,
                 EdgeModifierIR,
+                ShellIR,
                 HoleIR,
                 BodyRotateIR,
                 ExtrudeIR,
@@ -509,6 +523,7 @@ class BodyMoveIR(SourceOperationIR):
                     BodyRenameIR,
                     BodyPatternIR,
                     EdgeModifierIR,
+                    ShellIR,
                     HoleIR,
                     BodyRotateIR,
                     ExtrudeIR,
@@ -957,6 +972,7 @@ class AttachmentIR:
                     HoleIR,
                     BodyPatternIR,
                     EdgeModifierIR,
+                    ShellIR,
                     BodyMoveIR,
                     BodyRenameIR,
                     BodyCopyIR,
@@ -1169,6 +1185,42 @@ class EdgeModifierIR(SourceOperationIR):
         if self.tangent_chain:
             result["tangent_chain"] = True
         return result
+
+
+@dataclass(frozen=True)
+class ShellIR(SourceOperationIR):
+    """One native inward shell with exact authored cardinal openings."""
+
+    source: ShapeIR
+    thickness: ScalarValue
+    open_faces: tuple[Faces, ...]
+
+    def __post_init__(self) -> None:
+        """Validate positive wall thickness and distinct typed openings."""
+        if (
+            not isinstance(self.source, ShapeIR)
+            or not isinstance(self.open_faces, tuple)
+            or not self.open_faces
+            or not all(isinstance(face, Faces) for face in self.open_faces)
+            or len(set(self.open_faces)) != len(self.open_faces)
+        ):
+            raise ForgeError(
+                "INVALID_SHELL",
+                "Expected a shape and distinct nonempty Faces selectors.",
+                "model_definition",
+            )
+        object.__setattr__(
+            self, "thickness", positive_scalar_dimension(self.thickness, "thickness")
+        )
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the source history, positive length and cardinal openings."""
+        return {
+            "type": "shell",
+            "source": self.source.to_dict(),
+            "thickness": dimension_dict(self.thickness),
+            "open": [face.value for face in self.open_faces],
+        }
 
 
 def body_label(name: str | None) -> str | None:

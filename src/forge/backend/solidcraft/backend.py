@@ -33,6 +33,7 @@ from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveComman
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
     SketchEntityCommand,
@@ -685,6 +686,25 @@ class SolidCraftBackend(Backend):
                         indices = select_edges(member, edges["edges"], faces["faces"])
                     selected_edges.extend(indices)
                 command = command.bind_edges(tuple(dict.fromkeys(selected_edges)))
+            if isinstance(command, ShellCommand):
+                if target is None:
+                    raise self._invalid("Missing shell target.")
+                response = self._payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
+                    )
+                )
+                openings = [
+                    select_face(reference, target, response)
+                    for reference in command.openings
+                ]
+                names: list[str] = []
+                for opening in openings:
+                    if not opening.exact or not opening.name:
+                        raise self._invalid("Shell requires exact native face names.")
+                    names.append(opening.name)
+                command = command.bind_faces(tuple(names))
             before_faces = None
             if index in operation_required:
                 before_faces = self._payload(
@@ -777,18 +797,14 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Missing native hole feature identity.")
                 if step.named_feature is None:
                     features.append(identity)
-            if isinstance(command, EdgeModifierCommand):
+            if isinstance(command, (EdgeModifierCommand, ShellCommand)):
                 if identities != (target,) or response.get("changed_bodies") != [
                     target
                 ]:
-                    raise self._invalid(
-                        "Edge modifier must retain exactly one target body."
-                    )
+                    raise self._invalid("Modifier must retain exactly one target body.")
                 identity = response.get("feature")
                 if type(identity) is not int or identity < 0:
-                    raise self._invalid(
-                        "Missing native edge modifier feature identity."
-                    )
+                    raise self._invalid("Missing native modifier feature identity.")
                 features.append(identity)
             if isinstance(command, PatternCommand):
                 if (

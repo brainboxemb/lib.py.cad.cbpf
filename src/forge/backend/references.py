@@ -15,6 +15,7 @@ from forge.ir.shape import (
     EdgeModifierIR,
     Face,
     HoleIR,
+    ShellIR,
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -132,6 +133,7 @@ def local_owner_orientation(reference: Face) -> Frame:
                 BodyRenameIR,
                 EdgeModifierIR,
                 HoleIR,
+                ShellIR,
             ),
         ):
             owner = geometry.source

@@ -72,6 +72,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "features.shape-linear-pattern",
         "features.shape-path-pattern",
         "features.shape-rectangular-pattern",
+        "features.shell",
         "transformations.align",
         "transformations.at",
         "transformations.attach",

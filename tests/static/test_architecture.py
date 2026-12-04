@@ -666,6 +666,11 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.ir.shape",
         },
+        "backend/solidcraft/commands/shell.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+            "forge.ir.shape",
+        },
         "backend/solidcraft/commands/extrude.py": {
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
@@ -979,6 +984,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.shell",
             "forge.backend.solidcraft.text",
             "forge.ir.presentation",
             "forge.backend.solidcraft.presentation",
@@ -1077,6 +1083,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.commands.shell",
             "forge.ir.presentation",
             "forge.backend.solidcraft.presentation",
             "forge.backend.references",

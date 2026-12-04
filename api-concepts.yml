@@ -1,5 +1,12 @@
 modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
 symbols:
+  forge.ir.ShellIR:
+    concept: inspection.shell-ir
+    group: IR inspection
+    example: examples/shell_box/model.py
+    ir_evidence: ../examples/shell_box/ir.json
+    execution_evidence: ../examples/shell_box/execution.json
+    verification_evidence: ../examples/shell_box/verification.json
   forge.Text2D:
     concept: primitives2d.text
     group: Primitives 2D

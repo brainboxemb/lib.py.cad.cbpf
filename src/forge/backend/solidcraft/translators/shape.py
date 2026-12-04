@@ -13,6 +13,7 @@ from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveComman
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
 from forge.backend.solidcraft.pattern_alignment import native_alignment
 from forge.backend.solidcraft.presentation import presentation_shapes
@@ -53,6 +54,7 @@ from forge.ir.shape import (
     HoleThreadIR,
     ScalarXYZ,
     ShapeIR,
+    ShellIR,
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -577,6 +579,21 @@ class ShapeTranslator:
                 )
             )
             return len(commands) - 1
+        if isinstance(geometry, ShellIR):
+            source = self._realize(geometry.source, position, commands, copies)
+            commands.append(
+                PlannedCommand(
+                    ShellCommand(
+                        native_scalar(geometry.thickness),
+                        tuple(
+                            Face(geometry.source, face) for face in geometry.open_faces
+                        ),
+                    ),
+                    source,
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
         if isinstance(geometry, EdgeModifierIR):
             if geometry.flip:
                 raise ForgeError(
@@ -731,6 +748,7 @@ class ShapeTranslator:
                     BodyRenameIR,
                     BodyPatternIR,
                     EdgeModifierIR,
+                    ShellIR,
                     HoleIR,
                     BodyRotateIR,
                     ExtrudeIR,
@@ -771,6 +789,7 @@ class ShapeTranslator:
                 BodyRenameIR,
                 BodyPatternIR,
                 EdgeModifierIR,
+                ShellIR,
                 HoleIR,
                 BodyRotateIR,
                 ExtrudeIR,
@@ -836,6 +855,7 @@ class _CopyPlan:
                 BodyRotateIR,
                 BodyPatternIR,
                 EdgeModifierIR,
+                ShellIR,
                 HoleIR,
             ),
         ):

@@ -494,6 +494,12 @@ operations:
     evidence_case: shape_pattern_path
     stub: not verified
 
+  features.shell:
+    symbols: [forge.frontend.primitives3d.shape.Shape.shell]
+    evidence: forge.ir.ShellIR
+    evidence_case: shell_box
+    stub: not verified
+
   features.fillet:
     symbols: [forge.frontend.primitives3d.shape.Shape.fillet]
     evidence: forge.ir.EdgeModifierIR
