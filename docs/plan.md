@@ -18,15 +18,18 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S87 | Shell inner/outer face references (#327) | Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified |
 | S89 | Investigate corner radius and native mirror report (#369) | Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction |
-| S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Focused qualification 47385445041 green; combine staged #400 and full acceptance pending |
-| S91 | Valid asymmetric Edge native mirror/fillet saved round trip (#403) | Maintainer-approved next investigation; no assumed library defect |
-| S92 | Positioned and rotated construction planes (#291, #297) | Design and native qualification |
+| S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Accepted #401, 7be749cb; full 47388131348, permanent 47389010005 and extended 47389622166 passed; snapshot/step0090 verified |
+| S91 | Valid asymmetric Edge native mirror/fillet saved round trip (#403) | Parked #403 / closed unmerged diagnostic PR #409; no accepted S91 snapshot, not a consumer blocker |
+| S92 | Positioned and rotated construction planes (#291, #297) | Next active modeling milestone; audit already-qualified standard sketch offsets, then design and qualify reusable rotated/positioned planes |
 | S93 | Component material and appearance (#314) | Geometry-independent assignment |
 | S94 | Generated face and edge references (#317, #294, #302, #349) | Semantic provenance, scoped by consumer evidence |
 | S95 | Production API parity audit | Identify remaining actual migration blockers |
 | S96 | Forge-owned modeling skills and API knowledge bundle (#339) | Versioned validated knowledge |
-| S97 | Assemblies, joints and constraints | Design and native feasibility before implementation |
-| S98 | Stabilization and release qualification | Stable public contract and release readiness |
+| S97 | Assembly ownership, semantic attachments and native joints (#412) | Restore production parity incrementally; existing Component/Occurrence is the foundation |
+| S98 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
+| S99 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
+| S100 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
+| S101 | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later | Remaining requirements | See open issues |
 
 CI Change 0103 continues with shared support dependency selection (#360,
@@ -35,6 +38,27 @@ qualification. Keep build.yml branch-local, final qualification in ci.yml,
 and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently
 qualified the S83 root layout (47327918934). #349 remains open for generic
 datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
+
+## Non-blocking investigations and remaining production parity
+
+Maintainer direction 2026-12-04: do not let an unresolved investigation
+block unrelated modeling if a verified consumer workaround exists. Park
+#403 with exact diagnostic evidence in [Change 0141](changes/0141-asymmetric-edge-mirror.md).
+No S91 implementation was accepted; dev and snapshot/step0090 remain the
+qualified source baseline for S92. Leave #403 open for a future solver update
+or a concrete consumer blocker. Do not silently relax native checks or change
+consumer geometry. Preserve numbering, not an invented accepted snapshot.
+
+DEV S90 already supports nested Component/@component, linked occurrences,
+explicit placement/move/rotate, child feature references and configuration.
+Production Assembly/@assembly, semantic attach, assembly-owned anchors and
+native joint relationships remain distinct gaps (#412). Restore them without
+rebuilding the existing component architecture. Treat drawing/exploded/BOM
+parity as separate scope. Sheet-metal modeling (#413) is a separate capability
+from material/appearance (#314); native sheet rules, base, bends and continuation
+features, formed/flat state and manufacturing evidence must be explicitly
+qualified. The S98–S101 split is a planning proposal, not approval of new public
+syntax; adjust the decomposition after reviewing the pinned production API.
 
 ## Parallel test infrastructure (independent of modeling step order)
 
@@ -59,6 +83,9 @@ is covered in Forge. Specific new public contracts remain subject to design appr
 | Edge / feature parity and generated topology | #261, #184, #294, #327, #326, #372, #371 |
 | Sketch transformations and profile selection | #103, #303, #304, #297, #291 |
 | Parameter and component dependencies | #145, #122, #288, #314; #176 accepted in S85 |
+| Assembly and joint parity | #412 |
+| Native sheet-metal parity | #413 |
+| Parked non-blocking native solver investigation | #403; preserved evidence, revisit only on trigger |
 | Runtime and test architecture | #374, #201, #347, #246 |
 | Forge-owned knowledge / authoring | #339 |
 | Licensing | #359 |
