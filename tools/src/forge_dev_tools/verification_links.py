@@ -106,6 +106,7 @@ def collect_results(
     if len(indexed) != len(tests) or len({row["id"] for row in tests}) != len(tests):
         raise ValueError("Ambiguous logical test declaration")
     cases: dict[str, dict[str, Any]] = {}
+    identities: set[tuple[str, str]] = set()
     runtime = _runtime(step, output)
     scope = step_name(step)
     sidecars = sorted((output / "tests").glob("*.verification-collection.json"))
@@ -123,7 +124,8 @@ def collect_results(
         ):
             raise ValueError(f"Stale verification collection: {path}")
         report = path.with_name(path.name.replace(".verification-collection.json", ".xml"))
-        outcomes = _junit_results(report)
+        wanted = {junit_identity(item["nodeid"]) for item in data["nodes"]}
+        outcomes = _junit_results(report, wanted)
         native = report.name == "backend.xml"
         if native and data.get("native_scope") != native_scope:
             raise ValueError("Verification native scope mismatch")
@@ -134,7 +136,6 @@ def collect_results(
                 or json.loads(worker_runtime.read_text(encoding="utf-8")) != runtime
             ):
                 raise ValueError("Verification worker runtime mismatch")
-        normalized: set[str] = set()
         for item in data["nodes"]:
             node = item["nodeid"]
             function = node.partition("[")[0]
@@ -146,9 +147,10 @@ def collect_results(
             ):
                 raise ValueError(f"Collected marker differs from declaration: {node}")
             identity = junit_identity(node)
-            if node in cases or identity in normalized:
+            key = (report.name, identity)
+            if node in cases or key in identities:
                 raise ValueError(f"Duplicate or ambiguous collected case: {node}")
-            normalized.add(identity)
+            identities.add(key)
             status = outcomes.get(identity, "not_run")
             if status == "passed" and native and runtime is None:
                 status = "runtime_unverified"
@@ -195,7 +197,7 @@ def collect_results(
     }
 
 
-def _junit_results(path: Path) -> dict[str, str]:
+def _junit_results(path: Path, wanted: set[str]) -> dict[str, str]:
     if not path.is_file():
         return {}
     outcomes: dict[str, str] = {}
@@ -203,10 +205,16 @@ def _junit_results(path: Path) -> dict[str, str]:
         if "classname" not in case.attrib or "name" not in case.attrib:
             continue
         identity = f"{case.attrib['classname']}::{case.attrib['name']}"
+        if identity not in wanted:
+            continue
         if identity in outcomes:
             raise ValueError(f"Ambiguous JUnit outcome: {identity}")
         status = "passed"
-        for tag, outcome in (("error", "error"), ("failure", "failed"), ("skipped", "skipped")):
+        for tag, outcome in (
+            ("error", "error"),
+            ("failure", "failed"),
+            ("skipped", "skipped"),
+        ):
             if case.find(tag) is not None:
                 status = outcome
                 break
