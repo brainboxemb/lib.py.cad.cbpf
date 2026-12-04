@@ -42,9 +42,7 @@ def compare_verification(
     }
     changed_verifications = {key for key in shared if old[key] != new[key]}
     related_changes = {
-        key
-        for key, record in new.items()
-        if affected.intersection(record["verifies"])
+        key for key, record in new.items() if affected.intersection(record["verifies"])
     }
     return {
         "schema": 1,
