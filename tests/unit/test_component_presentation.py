@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Box, Component, ForgeError, Material, component
+from forge import Box, Component, ForgeError, Material, Parameter, component
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.frontend.authoring import collect_roots
 from forge.ir.model import ModelIR
@@ -116,3 +116,22 @@ def test_invalid_component_defaults_rejected():
         Component("Part", appearance="orange")
     with pytest.raises(ForgeError):
         Material("PETG", density_g_cm3=0)
+
+
+def test_configuration_seals_component_defaults():
+    height = Parameter("height_mm", 5)
+    with collect_roots():
+        with Component("Part") as part:
+            Box(10, 10, height)
+        part.with_material(Material("PETG", density_g_cm3=1.27))
+        part.configure(active="A", columns=(height,), rows={"A": (5,)})
+        with pytest.raises(ForgeError, match="before exposing"):
+            part.with_appearance("#112233")
+
+
+def test_multi_body_pattern_defaults_fail_before_execution():
+    with Component("Part", material=Material("PETG", density_g_cm3=1.27)) as part:
+        Box(10, 10, 5).linear_pattern(count=2, spacing=20)
+    owner = part.to_ir()
+    with pytest.raises(ForgeError, match="single-body roots"):
+        ShapeTranslator().plan_model(ModelIR(owner.objects), owner=owner)

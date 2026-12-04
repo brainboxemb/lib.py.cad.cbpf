@@ -92,6 +92,49 @@ with Component("B", material=Material("petg", density_g_cm3=2)):
         assert backend.last_commands == ()
 
 
+
+def test_component_copy_default_override(native_case, forge_session, native_query):
+    """Given: A body with explicit material/color and its independent copy.
+    When: Apply component defaults and a different physical material to the copy.
+    Then: Both explicit colors survive and the copy has the requested density.
+    """
+    output, command = native_case("component_presentation_copy")
+    source = """
+from forge import Box, Component, Material
+petg = Material("PETG", density_g_cm3=1.27, color="#30343B")
+with Component("Part", material=petg, appearance="#202020"):
+    seed = Box(10, 10, 5, name="Seed").with_material(
+        "Aluminum", density_g_cm3=2.7
+    ).with_appearance("#112233")
+    seed.copy(name="Copied").move(x=20).with_material(
+        "PETG", density_g_cm3=1.27, color="#30343B"
+    )
+"""
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="copy.py")
+        forge.execute(model)
+        mass = native_query(
+            backend, "assembly.mass_properties", {"every_placement": True}
+        )
+        bodies = {
+            body["name"]: body
+            for occurrence in mass["occurrences"]
+            for body in occurrence["bodies"]
+        }
+        assert set(bodies) == {"Seed", "Copied"}
+        for name, material, density in (
+            ("Seed", "Aluminum", 2.7),
+            ("Copied", "PETG", 1.27),
+        ):
+            body = bodies[name]
+            assert body["volume_mm3"] == pytest.approx(500)
+            assert body["material"] == material
+            assert body["mass_kg"] == pytest.approx(500 * density / 1e6)
+            look = native_query(backend, "appearance.list", {"body": name})
+            assert look["body"]["appearance"]["color"].upper() == "#112233"
+        assert len(backend.measure()) == 2
+
+
 def _verify(backend, query, height):
     mass = query(backend, "assembly.mass_properties", {"every_placement": True})
     observed = Counter()
