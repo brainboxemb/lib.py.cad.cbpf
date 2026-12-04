@@ -11,7 +11,8 @@ jobs:
     if: >-
       !github.event.issue.pull_request &&
       github.event.comment.user.login == github.repository_owner &&
-      startsWith(github.event.comment.body, '/build ')
+      (startsWith(github.event.comment.body, '/build ') ||
+       startsWith(github.event.comment.body, '/maintenance '))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -24,6 +25,12 @@ jobs:
           REQUEST: ${{ github.event.comment.body }}
         run: |
           set -euo pipefail
+          if [[ "$REQUEST" =~ ^/maintenance\ (verify|qualify|publish)\ (all|step[0-9]{4})$ ]]; then
+            gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f operation="${BASH_REMATCH[1]}" -f step="${BASH_REMATCH[2]}"
+            echo "Explicit historical maintenance requested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           case "$REQUEST" in
             '/build dev all-steps')
               gh workflow run maintenance.yml --repo "$GITHUB_REPOSITORY" --ref main \
@@ -32,7 +39,7 @@ jobs:
               ;;
             '/build main all-steps') ref=main ;;
             *)
-              echo "::error::Unsupported build request. Use /build dev all-steps or /build main all-steps."
+              echo "::error::Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX."
               exit 2
               ;;
           esac
