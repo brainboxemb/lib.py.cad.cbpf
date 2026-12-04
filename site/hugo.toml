@@ -43,3 +43,11 @@ enableRobotsTXT = false
   weight = 5
   [menu.main.params]
     type = "search"
+
+# Historical step details remain published and linked from the step landing.
+# Avoid expanding every historical API tree into every desktop/mobile sidebar.
+[[cascade]]
+  [cascade.params.sidebar]
+    exclude = true
+  [cascade.target]
+    path = "{/steps/step*/*,/steps/step*/**,/dev/steps/step*/*,/dev/steps/step*/**}"
