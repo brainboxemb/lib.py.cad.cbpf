@@ -91,17 +91,28 @@ def select_edges(
 
 
 def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
-    """Resolve the separator using complete observed names, not split tokens.
+    """Resolve native adjacency against complete observed face names.
 
-    Fillet history can embed separators in the names of its own faces.
-    Accept only a unique exact decomposition, including single-face seams.
+    History names can contain separators and numeric suffixes. A repeated
+    edge may append ~N to its pair; consider both exact and numbered
+    interpretations and accept only one distinct observed adjacency.
     """
     matches: set[frozenset[str]] = set()
     if name in names:
         matches.add(frozenset((name,)))
-    for i, char in enumerate(name):
-        if char == "|" and name[:i] in names and name[i + 1 :] in names:
-            matches.add(frozenset((name[:i], name[i + 1 :])))
+    candidates = [name]
+    base, separator, number = name.rpartition("~")
+    if (
+        separator
+        and number.isascii()
+        and number.isdecimal()
+        and not number.startswith("0")
+    ):
+        candidates.append(base)
+    for candidate in candidates:
+        for i, char in enumerate(candidate):
+            if char == "|" and candidate[:i] in names and candidate[i + 1 :] in names:
+                matches.add(frozenset((candidate[:i], candidate[i + 1 :])))
     if len(matches) != 1:
         return None
     return next(iter(matches))

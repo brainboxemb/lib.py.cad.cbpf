@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Version:** S62 (change 0085). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Version:** S64 (change 0087). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 

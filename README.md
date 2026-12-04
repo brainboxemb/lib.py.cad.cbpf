@@ -1,3 +1,5 @@
-# Step0063 — Python Enum create-time inputs
+# Step0064 — Native edge resolution and modifier parity
 
-Change 0086, #257. Ordinary enum members are preserved in component fields and automatic numeric binding. Selected branches author normal features; no native enum parameter or configuration. Candidate qualification pending.
+Change 0087, #262/#253. Preserve public edge semantics while resolving numbered
+native adjacency against exact observed faces. Candidate qualification pending.
+See the design log for production comparison and outstanding evidence.
