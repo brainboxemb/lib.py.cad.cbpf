@@ -1,0 +1,878 @@
+{
+  "schema": 1,
+  "step": "step0090",
+  "source_sha": "7be749cb1d16df7d64dafe5da102d907637fec0c",
+  "source_clean": true,
+  "exploratory": false,
+  "native_scope": "primary",
+  "runtime": {
+    "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.11",
+    "image_id": "sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039",
+    "repo_digests": [
+      "ghcr.io/brainboxemb/cad-solidcraft@sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039"
+    ],
+    "cli_version": "solidcraft-cli 0.54.1"
+  },
+  "tests": [
+    {
+      "id": "TEST-BOX-NATIVE-GEOMETRY",
+      "verifies": [
+        "VER-BOX-NATIVE-GEOMETRY"
+      ],
+      "source": "tests/integration/backend/solidcraft/test_adapter_box.py",
+      "function": "test_adapter_box_geometry",
+      "line": 9,
+      "cases": [
+        {
+          "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry",
+          "test_id": "TEST-BOX-NATIVE-GEOMETRY",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-SHELL-NATIVE-WALL-EDIT",
+      "verifies": [
+        "VER-SC-SHELL-NATIVE-WALL-EDIT"
+      ],
+      "source": "tests/integration/backend/solidcraft/test_adapter_shell.py",
+      "function": "test_adapter_shell_saved_edits",
+      "line": 23,
+      "cases": [
+        {
+          "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[rect]",
+          "test_id": "TEST-SC-SHELL-NATIVE-WALL-EDIT",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        },
+        {
+          "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[round]",
+          "test_id": "TEST-SC-SHELL-NATIVE-WALL-EDIT",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-SHELL-IMPOSSIBLE",
+      "verifies": [
+        "VER-SC-SHELL-IMPOSSIBLE"
+      ],
+      "source": "tests/integration/backend/solidcraft/test_adapter_shell.py",
+      "function": "test_adapter_shell_impossible_thickness",
+      "line": 65,
+      "cases": [
+        {
+          "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_impossible_thickness",
+          "test_id": "TEST-SC-SHELL-IMPOSSIBLE",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SHELL-NATIVE-RIM",
+      "verifies": [
+        "VER-SHELL-NATIVE-RIM"
+      ],
+      "source": "tests/integration/forge/test_shell_face_references_native.py",
+      "function": "test_shell_outer_rim_edge",
+      "line": 49,
+      "cases": [
+        {
+          "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_outer_rim_edge",
+          "test_id": "TEST-SHELL-NATIVE-RIM",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+      "verifies": [
+        "VER-SHELL-NATIVE-FACE-SELECT",
+        "VER-SHELL-NATIVE-ATTACHED-CUTS"
+      ],
+      "source": "tests/integration/forge/test_shell_face_references_native.py",
+      "function": "test_shell_exact_face_attachment",
+      "line": 97,
+      "cases": [
+        {
+          "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[False]",
+          "test_id": "TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        },
+        {
+          "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[True]",
+          "test_id": "TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-HOLE-NATIVE-SEATS",
+      "verifies": [
+        "VER-SC-HOLE-NATIVE-SEATS"
+      ],
+      "source": "tests/native_legacy/test_hole_composition_native.py",
+      "function": "test_native_composed_seat_on_orthogonal_arms",
+      "line": 27,
+      "cases": [
+        {
+          "nodeid": "tests/native_legacy/test_hole_composition_native.py::test_native_composed_seat_on_orthogonal_arms",
+          "test_id": "TEST-SC-HOLE-NATIVE-SEATS",
+          "status": "passed",
+          "report": "native-workers/worker-3/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-HOLE-PUBLIC-EXAMPLE",
+      "verifies": [
+        "VER-SC-HOLE-PUBLIC-EXAMPLE"
+      ],
+      "source": "tests/native_legacy/test_hole_composition_native.py",
+      "function": "test_native_hole_composition_documented_example",
+      "line": 110,
+      "cases": [
+        {
+          "nodeid": "tests/native_legacy/test_hole_composition_native.py::test_native_hole_composition_documented_example",
+          "test_id": "TEST-SC-HOLE-PUBLIC-EXAMPLE",
+          "status": "passed",
+          "report": "native-workers/worker-3/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-BOX-ANCHOR-EDIT",
+      "verifies": [
+        "VER-SC-BOX-ANCHOR-EDIT"
+      ],
+      "source": "tests/native_legacy/test_parametric_placement_native.py",
+      "function": "test_unmodified_consumer_bottom_box",
+      "line": 19,
+      "cases": [
+        {
+          "nodeid": "tests/native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box",
+          "test_id": "TEST-SC-BOX-ANCHOR-EDIT",
+          "status": "passed",
+          "report": "native-workers/worker-1/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-SHELL-WIRE-BINDING",
+      "verifies": [
+        "VER-SC-SHELL-WIRE-BINDING"
+      ],
+      "source": "tests/unit/backend/test_shell_binding.py",
+      "function": "test_shell_binds_symbolic_thickness",
+      "line": 18,
+      "cases": [
+        {
+          "nodeid": "tests/unit/backend/test_shell_binding.py::test_shell_binds_symbolic_thickness",
+          "test_id": "TEST-SC-SHELL-WIRE-BINDING",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-SHELL-INVALID-FACES",
+      "verifies": [
+        "VER-SC-SHELL-INVALID-BINDINGS"
+      ],
+      "source": "tests/unit/backend/test_shell_binding.py",
+      "function": "test_shell_rejects_missing_or_duplicate_bound_faces",
+      "line": 49,
+      "cases": [
+        {
+          "nodeid": "tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names0]",
+          "test_id": "TEST-SC-SHELL-INVALID-FACES",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names1]",
+          "test_id": "TEST-SC-SHELL-INVALID-FACES",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names2]",
+          "test_id": "TEST-SC-SHELL-INVALID-FACES",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-SHELL-INCOMPLETE-BINDING",
+      "verifies": [
+        "VER-SC-SHELL-INVALID-BINDINGS"
+      ],
+      "source": "tests/unit/backend/test_shell_binding.py",
+      "function": "test_shell_requires_target_and_exact_face_bindings",
+      "line": 64,
+      "cases": [
+        {
+          "nodeid": "tests/unit/backend/test_shell_binding.py::test_shell_requires_target_and_exact_face_bindings",
+          "test_id": "TEST-SC-SHELL-INCOMPLETE-BINDING",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-SC-SHELL-LINEAGE",
+      "verifies": [
+        "VER-SC-SHELL-LINEAGE"
+      ],
+      "source": "tests/unit/backend/test_shell_binding.py",
+      "function": "test_shell_lineage_distinguishes_floor_rim_and_stale_faces",
+      "line": 80,
+      "cases": [
+        {
+          "nodeid": "tests/unit/backend/test_shell_binding.py::test_shell_lineage_distinguishes_floor_rim_and_stale_faces",
+          "test_id": "TEST-SC-SHELL-LINEAGE",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-HOLE-COPY-IDENTITY",
+      "verifies": [
+        "VER-HOLE-COPY-IDENTITY"
+      ],
+      "source": "tests/unit/frontend/test_hole_copy.py",
+      "function": "test_copy_renews_every_authored_identity_without_application",
+      "line": 10,
+      "cases": [
+        {
+          "nodeid": "tests/unit/frontend/test_hole_copy.py::test_copy_renews_every_authored_identity_without_application[False]",
+          "test_id": "TEST-HOLE-COPY-IDENTITY",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_hole_copy.py::test_copy_renews_every_authored_identity_without_application[True]",
+          "test_id": "TEST-HOLE-COPY-IDENTITY",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-HOLE-UNSUPPORTED-PATTERN",
+      "verifies": [
+        "VER-HOLE-UNSUPPORTED-PATTERN"
+      ],
+      "source": "tests/unit/frontend/test_hole_pattern_source.py",
+      "function": "test_composed_hole_is_not_a_native_pattern_source",
+      "line": 12,
+      "cases": [
+        {
+          "nodeid": "tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source[circular]",
+          "test_id": "TEST-HOLE-UNSUPPORTED-PATTERN",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source[linear]",
+          "test_id": "TEST-HOLE-UNSUPPORTED-PATTERN",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source[path]",
+          "test_id": "TEST-HOLE-UNSUPPORTED-PATTERN",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_hole_pattern_source.py::test_composed_hole_is_not_a_native_pattern_source[rectangular]",
+          "test_id": "TEST-HOLE-UNSUPPORTED-PATTERN",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-SHELL-FRONTEND-INTENT",
+      "verifies": [
+        "VER-SHELL-FRONTEND-INTENT"
+      ],
+      "source": "tests/unit/frontend/test_shell.py",
+      "function": "test_shell_preserves_source_and_symbolic_thickness",
+      "line": 10,
+      "cases": [
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_shell_preserves_source_and_symbolic_thickness",
+          "test_id": "TEST-SHELL-FRONTEND-INTENT",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-SHELL-INVALID-OPENING",
+      "verifies": [
+        "VER-SHELL-INVALID-OPENING"
+      ],
+      "source": "tests/unit/frontend/test_shell.py",
+      "function": "test_invalid_shell_opening",
+      "line": 28,
+      "cases": [
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_opening[Faces.INNER_BOTTOM]",
+          "test_id": "TEST-SHELL-INVALID-OPENING",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_opening[opening0]",
+          "test_id": "TEST-SHELL-INVALID-OPENING",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_opening[opening1]",
+          "test_id": "TEST-SHELL-INVALID-OPENING",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_opening[opening2]",
+          "test_id": "TEST-SHELL-INVALID-OPENING",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_opening[top]",
+          "test_id": "TEST-SHELL-INVALID-OPENING",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-SHELL-INVALID-THICKNESS",
+      "verifies": [
+        "VER-SHELL-INVALID-THICKNESS"
+      ],
+      "source": "tests/unit/frontend/test_shell.py",
+      "function": "test_invalid_shell_thickness",
+      "line": 41,
+      "cases": [
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_thickness[-1]",
+          "test_id": "TEST-SHELL-INVALID-THICKNESS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_thickness[0]",
+          "test_id": "TEST-SHELL-INVALID-THICKNESS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_invalid_shell_thickness[True]",
+          "test_id": "TEST-SHELL-INVALID-THICKNESS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-SHELL-PAIR-INTENT",
+      "verifies": [
+        "VER-SHELL-PAIR-INTENT"
+      ],
+      "source": "tests/unit/frontend/test_shell.py",
+      "function": "test_shell_relative_edge_pair_is_explicit",
+      "line": 53,
+      "cases": [
+        {
+          "nodeid": "tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit",
+          "test_id": "TEST-SHELL-PAIR-INTENT",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-BOX-API-INTENT",
+      "verifies": [
+        "VER-BOX-API-INTENT"
+      ],
+      "source": "tests/unit/test_box.py",
+      "function": "test_box_intent",
+      "line": 10,
+      "cases": [
+        {
+          "nodeid": "tests/unit/test_box.py::test_box_intent",
+          "test_id": "TEST-BOX-API-INTENT",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-BOX-API-DIMENSIONS",
+      "verifies": [
+        "VER-BOX-API-DIMENSIONS"
+      ],
+      "source": "tests/unit/test_box.py",
+      "function": "test_invalid_dimensions",
+      "line": 34,
+      "cases": [
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[-1-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[0-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[None-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[True-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[inf-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-0-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-0-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-1-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-1-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-2-BoxIR]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        },
+        {
+          "nodeid": "tests/unit/test_box.py::test_invalid_dimensions[nan-2-Box]",
+          "test_id": "TEST-BOX-API-DIMENSIONS",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-HOLE-ORDER-POSE",
+      "verifies": [
+        "VER-HOLE-ORDER-POSE"
+      ],
+      "source": "tests/unit/test_hole_composition.py",
+      "function": "test_composed_seat_order_rotation_and_copy",
+      "line": 23,
+      "cases": [
+        {
+          "nodeid": "tests/unit/test_hole_composition.py::test_composed_seat_order_rotation_and_copy",
+          "test_id": "TEST-HOLE-ORDER-POSE",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-HOLE-MIXED-ROTATION",
+      "verifies": [
+        "VER-HOLE-MIXED-ROTATION"
+      ],
+      "source": "tests/unit/test_hole_composition.py",
+      "function": "test_nonzero_pivot_and_mixed_axis_rotation",
+      "line": 58,
+      "cases": [
+        {
+          "nodeid": "tests/unit/test_hole_composition.py::test_nonzero_pivot_and_mixed_axis_rotation",
+          "test_id": "TEST-HOLE-MIXED-ROTATION",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-HOLE-OPTIONS-APPLICATION",
+      "verifies": [
+        "VER-HOLE-OPTIONS-APPLICATION"
+      ],
+      "source": "tests/unit/test_hole_composition.py",
+      "function": "test_all_hole_options_and_duplicate_application",
+      "line": 74,
+      "cases": [
+        {
+          "nodeid": "tests/unit/test_hole_composition.py::test_all_hole_options_and_duplicate_application",
+          "test_id": "TEST-HOLE-OPTIONS-APPLICATION",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    },
+    {
+      "id": "TEST-HOLE-INVALID-INTENT",
+      "verifies": [
+        "VER-HOLE-INVALID-INTENT"
+      ],
+      "source": "tests/unit/test_hole_composition.py",
+      "function": "test_unsupported_intents_fail_explicitly",
+      "line": 94,
+      "cases": [
+        {
+          "nodeid": "tests/unit/test_hole_composition.py::test_unsupported_intents_fail_explicitly",
+          "test_id": "TEST-HOLE-INVALID-INTENT",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    }
+  ]
+}
