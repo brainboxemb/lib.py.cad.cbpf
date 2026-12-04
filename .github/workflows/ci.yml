@@ -72,35 +72,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          source_ref="refs/heads/$GITHUB_REF_NAME"
-          target_ref="refs/heads/build/$GITHUB_REF_NAME"
-          test "$(git ls-remote origin "$source_ref" | cut -f1)" = "$GITHUB_SHA"
-          target="$(git ls-remote origin "$target_ref" | cut -f1)"
-          work="$RUNNER_TEMP/publish"
-          if [[ -n "$target" ]]; then
-            git fetch --no-tags origin "$target_ref"
-            git worktree add --detach "$work" FETCH_HEAD
-          else
-            git worktree add --detach "$work" HEAD
-            git -C "$work" switch --orphan "publish-$GITHUB_RUN_ID"
-          fi
-          python -c 'import json; s=json.load(open("build/summary.json")); assert s["mode"]=="qualification" and s["result"]=="passed"'
-          for step in build/step*; do
-            test -f "$step/manifest.json"
-            python -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"] == sys.argv[2] and not m["exploratory"] and m["result"]=="passed" and all(v=="passed" for v in m["gates"].values())' "$step/manifest.json" "$GITHUB_SHA"
-            name="$(basename "$step")"
-            rm -rf "$work/$name"
-            cp -R "$step" "$work/$name"
-          done
-          git -C "$work" config user.name "github-actions[bot]"
-          git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$work" add -A
-          if ! git -C "$work" diff --cached --quiet; then
-            git -C "$work" commit -m "build: qualify $GITHUB_REF_NAME at $GITHUB_SHA"
-            test "$(git ls-remote origin "$source_ref" | cut -f1)" = "$GITHUB_SHA"
-            git -C "$work" push origin "HEAD:$target_ref"
-          fi
-          echo "evidence_sha=$(git -C "$work" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          evidence_sha="$(python -m forge_dev_tools.publish_evidence)"
+          echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
       - name: Request independent Pages publication
         env:
           GH_TOKEN: ${{ github.token }}
