@@ -1061,7 +1061,7 @@ class SolidCraftBackend(Backend):
                         "execute", {"command": "model.faces", "params": {"body": target}}
                     )
                 )["faces"]
-                current_edges = []
+                current_edges: list[dict[str, Any]] = []
                 if any(
                     join_observed[request][1] is not None for request in join_requests
                 ):

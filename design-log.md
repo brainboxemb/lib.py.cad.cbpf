@@ -257,3 +257,22 @@ native inventory plus S92's two new cases. Final exact gate pending.
 ## Step0093 — Component presentation
 
 Change 0146 / #314. Approved fluent defaults after build; no interception of decorated constructor fields. Production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 already has body presentation; keep that API and native commands unchanged. New Material construction function returns the existing immutable neutral MaterialIR. Component defaults apply to direct single-body roots only; nested definitions remain independent, linked copies share the definition. Exact body and inherited copy annotations win per category; material before explicit RGB. Seal IR before references escape. No per-occurrence material, pattern multi-body defaults or material library in this slice. Qualification pending.
+
+## Step0094 — Boolean-generated edge references (candidate)
+
+Change 0167 / #294. Pinned production Forge 538faa7e retains existing
+body fillet/chamfer and semantic selections; S94 extends DEV's existing
+S75 between/operation vocabulary with ordered named operand cardinals.
+Do not infer compatibility for broader production topology or add aliases.
+Keep ordinary Boolean operators, old edge selection kinds, and existing
+lowering unchanged when this selector is absent. Exact operand face names
+are observed only in the SolidCraft adapter, not exposed in authored IR.
+
+Temporary scope: uninterrupted native combine-join history from an
+independent named receiver and tools, including rigid copied/mirrored
+operands. Direct-lowered primitive/face-extrusion joins, cut/intersection,
+split lineage and intervening modifier histories are intentionally not
+qualified. #302 and #349 remain independent; #317's S75 evidence survives.
+No general topology manager. Reuse #429 native feasibility, require new
+public integration and saved edit evidence before accepting this step.
+Candidate qualification and test-track #442 delivery remain pending.
