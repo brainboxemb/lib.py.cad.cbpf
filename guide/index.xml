@@ -349,7 +349,108 @@ Explicit result/source-retention semantics pending approval.&lt;/p&gt;
       <description>
         
         
-        &lt;h1 data-hextra-search-id=&#34;stable-release-plan-pointer&#34;&gt;Stable release plan pointer&lt;/h1&gt;&lt;p&gt;The current development plan lives on &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/dev/docs/plan.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;dev&lt;/a&gt;, or on the explicitly selected working track. Main is a stable release snapshot, not a second live plan.&lt;/p&gt;
+        &lt;h1 data-hextra-search-id=&#34;forge-dev-plan&#34;&gt;Forge DEV plan&lt;/h1&gt;&lt;p&gt;This is the authoritative current development plan on dev. For an explicitly
+selected experimental track, consult that track&amp;rsquo;s plan and handoff instead.
+Main is a stable release snapshot, not an independently maintained live plan.
+Inspect live GitHub issues, PRs and accepted evidence before acting.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;current-execution-order-maintainer-decision-2026-12-04&#34;&gt;Current execution order (maintainer decision 2026-12-04)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;current-execution-order-maintainer-decision-2026-12-04&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#current-execution-order-maintainer-decision-2026-12-04&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Step&lt;/th&gt;
+					&lt;th&gt;Scope&lt;/th&gt;
+					&lt;th&gt;State / dependency&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S81&lt;/td&gt;
+					&lt;td&gt;Test architecture adoption&lt;/td&gt;
+					&lt;td&gt;Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S82&lt;/td&gt;
+					&lt;td&gt;Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold&lt;/td&gt;
+					&lt;td&gt;Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S83&lt;/td&gt;
+					&lt;td&gt;Single active source and immutable historical archive; repository/CI/Pages migration only&lt;/td&gt;
+					&lt;td&gt;Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S84&lt;/td&gt;
+					&lt;td&gt;P0–P2 maintenance, consumer reconciliation, documentation and test ownership&lt;/td&gt;
+					&lt;td&gt;Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Later&lt;/td&gt;
+					&lt;td&gt;Remaining modeling and consumer requirements&lt;/td&gt;
+					&lt;td&gt;Reconcile with actual open issues, not old step reservations&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;CI Change 0103 continues with shared support dependency selection (#360,
+accepted d5736c18). Ordinary Markdown-only edits do not need software
+qualification. Keep build.yml branch-local, final qualification in ci.yml,
+and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently
+qualified the S83 root layout (47327918934). #349 remains open for generic
+datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;backlog-and-open-requirements&#34;&gt;Backlog and open requirements&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;backlog-and-open-requirements&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#backlog-and-open-requirements&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
+S84 addresses the bounded documentation/readability and test-ownership review.
+After S84, review modeling priorities with the maintainer; the remaining
+backlog items are not allocated step numbers.&lt;/p&gt;
+&lt;p&gt;Current consumer reconciliation (2026-12-04): CAD #385 also merged after
+full catalog regression 47331711559. Exact-arc control remains editable;
+new native radius/mirror gap #369 and imported fixed-dimension constants
+#176 are distinct from the accepted Center Coupler baseline. Proposed next
+review: #369 exact native replay and #176 explicit fixed scalar; then #327
+Shell inner/outer face provenance and dependent #326 native Boss for Pi
+Enclosure. Wall Hook #253 requires a current-revision actual consumer rerun
+before a new implementation, since the original numbered-edge parser case
+is covered in Forge. No new modeling scope or step number is approved here.&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Area&lt;/th&gt;
+					&lt;th&gt;Open tracking&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;CAD consumer parity and associative placement&lt;/td&gt;
+					&lt;td&gt;#349, #210, #249, #302; #180 consumer baseline accepted&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Edge / feature parity and generated topology&lt;/td&gt;
+					&lt;td&gt;#261, #184, #294, #327, #326&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Sketch transformations and profile selection&lt;/td&gt;
+					&lt;td&gt;#369, #103, #303, #304, #297, #291&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Parameter and component dependencies&lt;/td&gt;
+					&lt;td&gt;#176, #145, #122, #288, #314&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Runtime and test architecture&lt;/td&gt;
+					&lt;td&gt;#201, #347, #246&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Forge-owned knowledge / authoring&lt;/td&gt;
+					&lt;td&gt;#339&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Licensing&lt;/td&gt;
+					&lt;td&gt;#359&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The &lt;a href=&#34;plan-history-20261204.md&#34;&gt;former main roadmap&lt;/a&gt; retains all prior
+reservations and detailed qualification history. Those reservations are
+historical; use the current execution order above and current issues.&lt;/p&gt;
 
       </description>
     </item>

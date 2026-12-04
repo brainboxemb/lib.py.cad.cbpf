@@ -11,7 +11,7 @@
 <title>Cheatsheet – Forge DEV</title>
   <meta name="description" content="Modeling cheatsheet Snapshot: step0020
 Qualified source: c0ae0d4b8181159a006ccece6a2178a8831fa800
-Qualification: passed (stale)
+Qualification: passed
 Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a centered circle independently or in the active sketch. Rectangle2D Rectangle2D(length, width) Create a centered rectangle independently or in the active sketch. Primitives 3D Operation Syntax Description Box Box(length, width, height, *, anchor=Anchor.CENTER) Create a rectangular solid with a selectable local origin. Cylinder Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER) Create an oriented cylindrical solid with a selectable origin. Sphere Sphere(radius, *, anchor=Anchor.CENTER) Create a spherical solid with a selectable origin. Sketch Operation Syntax Description Sketch Sketch(name=&#39;Sketch&#39;, plane=Plane.XY) Collect ordered 2D geometry on a named plane. Components Operation Syntax Description at component.at(x=0, y=0, z=0, *, rotation=None) Set the absolute origin; preserve orientation unless explicitly supplied. at occurrence.at(x=0, y=0, z=0, *, rotation=None) Set the absolute origin; preserve orientation unless explicitly supplied. child component.child(name) Select one direct child occurrence by semantic name. child occurrence.child(name) Select one direct child occurrence by semantic name. child child_reference.child(name) Select one direct child occurrence by semantic name. Component Component(name, *, occurrence_name=None) Author independent solids in a named component. copy component.copy(*, name=None) Create a linked occurrence of the same definition. copy occurrence.copy(*, name=None) Create a linked occurrence of the same definition. component component(cls=None, *, name=None) Declare a class as a component factory. move component.move(x=0, y=0, z=0) Translate the same occurrence in parent axes, in mm. move occurrence.move(x=0, y=0, z=0) Translate the same occurrence in parent axes, in mm. rotate component.rotate(x=0, y=0, z=0) Rotate about its own origin in parent X, Y, Z order, in degrees. rotate occurrence.rotate(x=0, y=0, z=0) Rotate about its own origin in parent X, Y, Z order, in degrees. Features Operation Syntax Description extrude profile.extrude(distance, *, dir=None) Extrude an authored planar source into a solid. extrude sketch.extrude(distance, *, dir=None) Extrude an authored planar source into a solid. Transformations Operation Syntax Description align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move (3D) shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. move (2D) entity.move(x=0, y=0) Move a planar value or an entity inside its owning sketch. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. Booleans Operation Syntax Description Cut a - b Subtract the right shape from the left shape. Cut 2D a - b Remove the right planar material from the left. Intersect a &amp; b Keep only the geometry shared by both shapes. Intersect 2D a &amp; b Retain the planar material shared by both operands. Union a &#43; b / a | b Combine shapes into a single geometry. Union 2D a &#43; b / a | b Combine both planar material areas. A contained circle does not create a hole. Geometry Type Usage Anchor Anchor.CENTER Axis Axis.X Direction Direction.POSITIVE Plane Plane.XY Reference Reference(owner: ShapeIR, name: Literal[&#39;origin&#39;, &#39;center&#39;, &#39;top&#39;, &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;, &#39;front&#39;, &#39;back&#39;]) Vector Vector(x: float, y: float, z: float) Examples Circle2D" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/steps/step0020/cheatsheet/" itemprop="url" />
 
 <meta property="og:title" content="Cheatsheet">
@@ -21,7 +21,7 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
     
       Modeling cheatsheetSnapshot: step0020
 Qualified source: c0ae0d4b8181159a006ccece6a2178a8831fa800
-Qualification: passed (stale)
+Qualification: passed
 Primitives 2D
     
 	
@@ -328,14 +328,14 @@ Examples
 	<meta itemprop="name" content="Cheatsheet">
 	<meta itemprop="description" content="Modeling cheatsheet Snapshot: step0020
 Qualified source: c0ae0d4b8181159a006ccece6a2178a8831fa800
-Qualification: passed (stale)
+Qualification: passed
 Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a centered circle independently or in the active sketch. Rectangle2D Rectangle2D(length, width) Create a centered rectangle independently or in the active sketch. Primitives 3D Operation Syntax Description Box Box(length, width, height, *, anchor=Anchor.CENTER) Create a rectangular solid with a selectable local origin. Cylinder Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER) Create an oriented cylindrical solid with a selectable origin. Sphere Sphere(radius, *, anchor=Anchor.CENTER) Create a spherical solid with a selectable origin. Sketch Operation Syntax Description Sketch Sketch(name=&#39;Sketch&#39;, plane=Plane.XY) Collect ordered 2D geometry on a named plane. Components Operation Syntax Description at component.at(x=0, y=0, z=0, *, rotation=None) Set the absolute origin; preserve orientation unless explicitly supplied. at occurrence.at(x=0, y=0, z=0, *, rotation=None) Set the absolute origin; preserve orientation unless explicitly supplied. child component.child(name) Select one direct child occurrence by semantic name. child occurrence.child(name) Select one direct child occurrence by semantic name. child child_reference.child(name) Select one direct child occurrence by semantic name. Component Component(name, *, occurrence_name=None) Author independent solids in a named component. copy component.copy(*, name=None) Create a linked occurrence of the same definition. copy occurrence.copy(*, name=None) Create a linked occurrence of the same definition. component component(cls=None, *, name=None) Declare a class as a component factory. move component.move(x=0, y=0, z=0) Translate the same occurrence in parent axes, in mm. move occurrence.move(x=0, y=0, z=0) Translate the same occurrence in parent axes, in mm. rotate component.rotate(x=0, y=0, z=0) Rotate about its own origin in parent X, Y, Z order, in degrees. rotate occurrence.rotate(x=0, y=0, z=0) Rotate about its own origin in parent X, Y, Z order, in degrees. Features Operation Syntax Description extrude profile.extrude(distance, *, dir=None) Extrude an authored planar source into a solid. extrude sketch.extrude(distance, *, dir=None) Extrude an authored planar source into a solid. Transformations Operation Syntax Description align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move (3D) shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. move (2D) entity.move(x=0, y=0) Move a planar value or an entity inside its owning sketch. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. Booleans Operation Syntax Description Cut a - b Subtract the right shape from the left shape. Cut 2D a - b Remove the right planar material from the left. Intersect a &amp; b Keep only the geometry shared by both shapes. Intersect 2D a &amp; b Retain the planar material shared by both operands. Union a &#43; b / a | b Combine shapes into a single geometry. Union 2D a &#43; b / a | b Combine both planar material areas. A contained circle does not create a hole. Geometry Type Usage Anchor Anchor.CENTER Axis Axis.X Direction Direction.POSITIVE Plane Plane.XY Reference Reference(owner: ShapeIR, name: Literal[&#39;origin&#39;, &#39;center&#39;, &#39;top&#39;, &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;, &#39;front&#39;, &#39;back&#39;]) Vector Vector(x: float, y: float, z: float) Examples Circle2D">
-	<meta itemprop="wordCount" content="1246">
+	<meta itemprop="wordCount" content="1245">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Cheatsheet">
 	<meta name="twitter:description" content="Modeling cheatsheet Snapshot: step0020
 Qualified source: c0ae0d4b8181159a006ccece6a2178a8831fa800
-Qualification: passed (stale)
+Qualification: passed
 Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a centered circle independently or in the active sketch. Rectangle2D Rectangle2D(length, width) Create a centered rectangle independently or in the active sketch. Primitives 3D Operation Syntax Description Box Box(length, width, height, *, anchor=Anchor.CENTER) Create a rectangular solid with a selectable local origin. Cylinder Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER) Create an oriented cylindrical solid with a selectable origin. Sphere Sphere(radius, *, anchor=Anchor.CENTER) Create a spherical solid with a selectable origin. Sketch Operation Syntax Description Sketch Sketch(name=&#39;Sketch&#39;, plane=Plane.XY) Collect ordered 2D geometry on a named plane. Components Operation Syntax Description at component.at(x=0, y=0, z=0, *, rotation=None) Set the absolute origin; preserve orientation unless explicitly supplied. at occurrence.at(x=0, y=0, z=0, *, rotation=None) Set the absolute origin; preserve orientation unless explicitly supplied. child component.child(name) Select one direct child occurrence by semantic name. child occurrence.child(name) Select one direct child occurrence by semantic name. child child_reference.child(name) Select one direct child occurrence by semantic name. Component Component(name, *, occurrence_name=None) Author independent solids in a named component. copy component.copy(*, name=None) Create a linked occurrence of the same definition. copy occurrence.copy(*, name=None) Create a linked occurrence of the same definition. component component(cls=None, *, name=None) Declare a class as a component factory. move component.move(x=0, y=0, z=0) Translate the same occurrence in parent axes, in mm. move occurrence.move(x=0, y=0, z=0) Translate the same occurrence in parent axes, in mm. rotate component.rotate(x=0, y=0, z=0) Rotate about its own origin in parent X, Y, Z order, in degrees. rotate occurrence.rotate(x=0, y=0, z=0) Rotate about its own origin in parent X, Y, Z order, in degrees. Features Operation Syntax Description extrude profile.extrude(distance, *, dir=None) Extrude an authored planar source into a solid. extrude sketch.extrude(distance, *, dir=None) Extrude an authored planar source into a solid. Transformations Operation Syntax Description align shape.align(target, child) Make two parallel datum planes coincide. at shape.at(x=0, y=0, z=0, *, anchor=None) Place a shape at absolute XYZ coordinates. attach shape.attach(target, child) Mate two object-owned reference frames. mirror shape.mirror(plane) Reflect a shape across a named plane. move (3D) shape.move(x=0, y=0, z=0) Move a shape by relative XYZ offsets. move (2D) entity.move(x=0, y=0) Move a planar value or an entity inside its owning sketch. on shape.on(target, *, x=0, y=0) Place the local bottom on a target datum. Booleans Operation Syntax Description Cut a - b Subtract the right shape from the left shape. Cut 2D a - b Remove the right planar material from the left. Intersect a &amp; b Keep only the geometry shared by both shapes. Intersect 2D a &amp; b Retain the planar material shared by both operands. Union a &#43; b / a | b Combine shapes into a single geometry. Union 2D a &#43; b / a | b Combine both planar material areas. A contained circle does not create a hole. Geometry Type Usage Anchor Anchor.CENTER Axis Axis.X Direction Direction.POSITIVE Plane Plane.XY Reference Reference(owner: ShapeIR, name: Literal[&#39;origin&#39;, &#39;center&#39;, &#39;top&#39;, &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;, &#39;front&#39;, &#39;back&#39;]) Vector Vector(x: float, y: float, z: float) Examples Circle2D">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -614,6 +614,16 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
   </div>
               <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0000/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0000</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0001/"
@@ -1187,6 +1197,16 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
               
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0053/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0053</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0054/"
       
@@ -1515,8 +1535,29 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0084/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0084</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
@@ -1974,6 +2015,16 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
   </div>
               <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0000/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0000</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0001/"
@@ -4884,6 +4935,16 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0053/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0053</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.forge.DEV/dev/steps/step0054/"
       
@@ -6790,10 +6851,94 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
     </a>
   </div>
               
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0083/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0084/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0084</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0084/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0084/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0084/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0084/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0084/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
             </li></ul>
       </div>
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
@@ -6977,7 +7122,7 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
           
           <h1 data-hextra-search-id="modeling-cheatsheet">Modeling cheatsheet</h1><p>Snapshot: <strong>step0020</strong></p>
 <p>Qualified source: <code>c0ae0d4b8181159a006ccece6a2178a8831fa800</code></p>
-<p>Qualification: <strong>passed (stale)</strong></p>
+<p>Qualification: <strong>passed</strong></p>
 <h2 data-hextra-search-id="primitives-2d">Primitives 2D<span class="hx:absolute hx:-mt-20" id="primitives-2d"></span>
     <a href="#primitives-2d" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
 	<thead>
@@ -8139,7 +8284,7 @@ Primitives 2D Operation Syntax Description Circle2D Circle2D(*, d) Create a cent
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.132412b69fbba59f51f7bad8b6c1f740d206ba2774070a31734d2a8a9134f029.js" integrity="sha256-EyQStp&#43;7pZ9R97rYtsH3QNIGuid0Bwoxc00qipE08Ck="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.8cb5b5aedd1639dea3e28123e2c88232de2ea49476ea64a34af33b825ba9036f.js" integrity="sha256-jLW1rt0WOd6j4oEj4siCMt4upJR26mSjSvM7glupA28="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
