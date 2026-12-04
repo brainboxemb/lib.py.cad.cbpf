@@ -4,6 +4,11 @@ import math
 from dataclasses import dataclass
 
 from forge.ir.dimensions import dimension_dict
+from forge.ir.profile_selection import (
+    PatternProfileSelectionIR,
+    PointProfileSelectionIR,
+    ProfileSelectionIR,
+)
 from forge.ir.scalar import ScalarIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -18,6 +23,7 @@ class ExtrudeIR:
     distance: float | ScalarIR | tuple[float, float] | None
     direction: Direction | None = None
     through_all: bool = False
+    profiles: ProfileSelectionIR | None = None
 
     def __post_init__(self) -> None:
         """Validate source and preserve scalar, symmetric or interval intent."""
@@ -25,6 +31,17 @@ class ExtrudeIR:
             raise ForgeError(
                 "INVALID_EXTRUDE", "Expected planar source.", "model_definition"
             )
+        if self.profiles is not None:
+            if not isinstance(self.source, SketchIR) or not isinstance(
+                self.profiles, (PointProfileSelectionIR, PatternProfileSelectionIR)
+            ):
+                raise ForgeError(
+                    "INVALID_PROFILE_SELECTION",
+                    "Selection requires an explicit Sketch.",
+                    "model_definition",
+                )
+            if isinstance(self.profiles, PatternProfileSelectionIR):
+                self.profiles.selected_indices(self.source)
         if type(self.through_all) is not bool:
             raise _invalid()
         if self.through_all:
@@ -103,6 +120,8 @@ class ExtrudeIR:
         }
         if self.through_all:
             result["through_all"] = True
+        if self.profiles is not None:
+            result["profiles"] = self.profiles.to_dict()
         return result
 
 

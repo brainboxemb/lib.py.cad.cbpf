@@ -11,6 +11,11 @@ from forge.frontend.authoring import register, require_owned
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.profile_selection import (
+    PatternProfileSelectionIR,
+    PointProfileSelectionIR,
+    ProfileSelectionIR,
+)
 from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
 from forge.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
@@ -105,6 +110,7 @@ class Sketch:
         through_all: bool = False,
         dir: Direction | None = None,
         name: str | None = None,
+        profiles: list[tuple[float, float]] | SketchProfileSelection | None = None,
     ) -> Shape:
         """Extrude this completed planar source into a solid.
 
@@ -113,6 +119,8 @@ class Sketch:
             through_all: Deferred through extent for a same-source subtraction.
             dir: Optional explicit direction; BOTH means total thickness.
             name: Optional authored body name.
+            profiles: Exact closed regions containing local XY points, or an
+                owner-local grid selection.
 
         Returns:
             An extrusion Shape, or a deferred through-all tool for subtraction.
@@ -129,8 +137,21 @@ class Sketch:
             if distance is None or isinstance(distance, tuple)
             else dimension_value(distance)
         )
+        selection: ProfileSelectionIR | None = None
+        if isinstance(profiles, SketchProfileSelection):
+            if profiles._owner is not self:
+                raise _scope_error("Profile selection belongs to another Sketch.")
+            selection = profiles._intent
+        elif profiles is not None:
+            if not isinstance(profiles, list):
+                raise _scope_error(
+                    "Expected a list of profile points or grid selection."
+                )
+            selection = PointProfileSelectionIR(tuple(profiles))
         result = Shape(
-            ShapeIR(ExtrudeIR(self.to_ir(), extent, dir, through_all), name=name)
+            ShapeIR(
+                ExtrudeIR(self.to_ir(), extent, dir, through_all, selection), name=name
+            )
         )
         register(result, self)
         return result
@@ -301,6 +322,26 @@ class SketchPattern:
 
     _owner: Sketch
     _index: int
+
+    def select(self, indices: list[tuple[int, int]]) -> SketchProfileSelection:
+        """Select initial normal grid positions for extrusion."""
+        return SketchProfileSelection(
+            self._owner, PatternProfileSelectionIR(self._index, tuple(indices))
+        )
+
+    def exclude(self, indices: list[tuple[int, int]]) -> SketchProfileSelection:
+        """Select remaining initial normal grid positions for extrusion."""
+        return SketchProfileSelection(
+            self._owner, PatternProfileSelectionIR(self._index, tuple(indices), True)
+        )
+
+
+@dataclass(frozen=True, eq=False)
+class SketchProfileSelection:
+    """Owner-local selection for a subsequent sketch extrusion."""
+
+    _owner: Sketch
+    _intent: PatternProfileSelectionIR
 
 
 def active_sketch() -> Sketch | None:

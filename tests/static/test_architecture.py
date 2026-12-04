@@ -247,6 +247,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/sketch.py": {
             "forge.shared.geometry.vector",
+            "forge.ir.profile_selection",
             "typing",
             "forge.frontend.primitives2d.shape",
             "forge.ir.sketch_pattern",
@@ -371,7 +372,16 @@ def test_layer_dependencies() -> None:
         "shared/geometry/anchor.py": {"__future__", "enum", "forge.shared.diagnostics"},
         "shared/geometry/axis.py": {"enum"},
         "shared/geometry/direction.py": {"enum"},
+        "ir/profile_selection.py": {
+            "math",
+            "dataclasses",
+            "forge.ir.scalar",
+            "forge.ir.sketch",
+            "forge.ir.sketch_pattern",
+            "forge.shared.diagnostics",
+        },
         "ir/extrude.py": {
+            "forge.ir.profile_selection",
             "forge.ir.dimensions",
             "forge.ir.scalar",
             "math",
@@ -386,6 +396,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translators/extrude.py": {
+            "forge.ir.profile_selection",
             "forge.backend.solidcraft.translators.parameters",
             "forge.ir.dimensions",
             "forge.ir.scalar",
@@ -500,6 +511,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.ir.profile_selection",
             "forge.backend.solidcraft.commands.sketch_pattern",
             "forge.backend.solidcraft.translators.parameters",
             "forge.backend.solidcraft.faces",

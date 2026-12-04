@@ -44,6 +44,7 @@ from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
 from forge.ir.pose import Matrix4, Pose
+from forge.ir.profile_selection import PatternProfileSelectionIR
 from forge.ir.shape import Face, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -472,12 +473,15 @@ class SolidCraftBackend(Backend):
                     if target is None:
                         raise self._invalid("Missing observed face support body.")
                     face = self._resolve_face(sketch.plane, target)
-                sketch_id, curves, normal_sign = self._create_sketch(sketch, face)
+                sketch_id, curves, normal_sign, selected = self._create_sketch(
+                    sketch, face, step.extrusion.pattern_selection
+                )
                 if command.through_all and normal_sign < 0:
                     command = replace(command, direction="positive")
                 sketches.append(sketch_id)
                 command = command.bind_sketch(
-                    sketch_id, tuple(curves[i] for i in step.extrusion.selected)
+                    sketch_id,
+                    selected or tuple(curves[i] for i in step.extrusion.selected),
                 )
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
@@ -553,7 +557,7 @@ class SolidCraftBackend(Backend):
             if len(bodies) != 1:
                 raise self._invalid("Expected one native support body.")
             face = self._resolve_face(sketch.plane, bodies[0])
-        identity, _, _ = self._create_sketch(sketch, face)
+        identity, _, _, _ = self._create_sketch(sketch, face)
         return ExecutionResult(
             execution_id,
             "solidcraft",
@@ -573,8 +577,11 @@ class SolidCraftBackend(Backend):
         return select_face(reference, body, response)
 
     def _create_sketch(
-        self, sketch: SketchIR, face: NativeFace | None = None
-    ) -> tuple[int, tuple[tuple[str, ...], ...], float]:
+        self,
+        sketch: SketchIR,
+        face: NativeFace | None = None,
+        selection: PatternProfileSelectionIR | None = None,
+    ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         session = self._require_session()
         commands = self._sketch_translator.translate(sketch, face)
         create, finish = commands[0], commands[-1]
@@ -722,7 +729,36 @@ class SolidCraftBackend(Backend):
                     raise ValueError("Native sketch frame or authored curves differ.")
             except (KeyError, TypeError, ValueError) as error:
                 raise self._invalid(str(error)) from error
-        return identity, tuple(tuple(boundary) for boundary in boundaries), normal_sign
+        selected: tuple[tuple[str, ...], ...] = ()
+        if selection is not None:
+            pattern_commands = [
+                command
+                for command in commands
+                if isinstance(command, SketchPatternCommand)
+            ]
+            grid = pattern_commands[selection.pattern].grid
+            instances = patterns[selection.pattern]
+            if grid is None:
+                raise self._invalid("Missing observed rectangular grid binding.")
+            indexed = grid.resolve(instances[0], instances, inspected)
+            selected = tuple(
+                (indexed[index],) for index in selection.selected_indices(sketch)
+            )
+            normal_profiles = {
+                tuple(profile["curves"])
+                for profile in inspected["profiles"]
+                if not profile.get("holes")
+            }
+            if not set(selected) <= normal_profiles:
+                raise self._invalid(
+                    "Grid selection does not identify exact disk regions."
+                )
+        return (
+            identity,
+            tuple(tuple(boundary) for boundary in boundaries),
+            normal_sign,
+            selected,
+        )
 
     def _execute_sketch_pattern(
         self,

@@ -28,9 +28,11 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives3d.cylinder",
         "primitives3d.sphere",
         "sketch.circular-pattern",
+        "sketch.exclude",
         "sketch.linear-pattern",
         "sketch.mirror",
         "sketch.rectangular-pattern",
+        "sketch.select",
         "sketch.sketch",
         "components.at-component",
         "components.at-occurrence",
@@ -112,7 +114,7 @@ def test_public_api_and_qualified_evidence() -> None:
     }
     assert "profile.extrude(distance, *, dir=None, name=None)" in reference
     assert (
-        "sketch.extrude(distance=None, *, through_all=False, dir=None, name=None)"
+        "sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None)"
         in reference
     )
     assert "entity.move(x=0, y=0)" in reference

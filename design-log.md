@@ -354,6 +354,15 @@ qualification failed three formatting diffs and a tuple default YAML/source
 contract mismatch. Circular center=None now explicitly means local origin;
 this avoids a tuple/list metadata mismatch without changing geometry.
 
+## S34 — Profile selection
+
+Approved roadmap change 0057. Native feasibility run 46743892053 passed
+136 backend tests (including nested region point selections and shape
+pattern probes). Explicit points use exact native region selection;
+rectangular grid subsets bind initial observed circle identities, never
+rebuild geometry or approximate containment. Grid selection is not
+suppression. Circular, multi-curve and mixed selectors remain deferred.
+
 ## 2026-12-02 — approved retrospective pattern API correction (0059)
 
 Maintainer explicitly authorized correction of S33/S34. Linear exposes
@@ -364,6 +373,6 @@ existing RectangularPatternIR and native operation. Prior qualified Git
 commits and production Forge remain unchanged. Examples, public metadata,
 unit and native tests migrated. Requalification of both snapshots required.
 
-Combined run 46830503979: all functional gates passed (48 static/tool, 429 unit, 51 integration, 135 native, 1 docs; 664 total).
+Combined run 46830503979: all functional gates passed (48 static/tool, 436 unit, 51 integration, 140 native, 1 docs; 676 total).
 Only two Ruff formatting lines in sketch.py failed; applied exact formatter
 output without semantic changes. Final requalification required.

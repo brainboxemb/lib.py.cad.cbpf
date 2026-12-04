@@ -7,6 +7,10 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.profile_selection import (
+    PatternProfileSelectionIR,
+    PointProfileSelectionIR,
+)
 from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.sketch import (
     Boolean2DIR,
@@ -31,6 +35,7 @@ class ExtrudePlan:
     sketch: SketchIR
     command: ExtrudeCommand
     selected: tuple[int, ...] = ()
+    pattern_selection: PatternProfileSelectionIR | None = None
 
 
 class ExtrudeTranslator:
@@ -48,16 +53,8 @@ class ExtrudeTranslator:
         if not sketch.entities:
             raise _unsupported()
         if intent.through_all:
-            return ExtrudePlan(
-                sketch,
-                ExtrudeCommand(
-                    None,
-                    "negative",
-                    through_all=True,
-                    all_profiles=bool(sketch.patterns),
-                ),
-            )
-        if isinstance(intent.distance, ScalarIR):
+            command = ExtrudeCommand(None, "negative", through_all=True)
+        elif isinstance(intent.distance, ScalarIR):
             direction = (
                 "symmetric"
                 if intent.direction is Direction.BOTH
@@ -65,27 +62,25 @@ class ExtrudeTranslator:
                 if intent.direction is Direction.NEGATIVE
                 else "positive"
             )
-            return ExtrudePlan(
-                sketch,
-                ExtrudeCommand(
-                    native_scalar(intent.distance),
-                    direction,
-                    all_profiles=bool(sketch.patterns),
-                ),
-                selected,
-            )
-        lower, upper = intent.bounds()
-        if intent.direction is Direction.BOTH:
-            command = ExtrudeCommand(upper - lower, "symmetric")
-        elif lower == 0:
-            command = ExtrudeCommand(upper, "positive")
-        elif upper == 0:
-            command = ExtrudeCommand(-lower, "negative")
+            command = ExtrudeCommand(native_scalar(intent.distance), direction)
         else:
-            command = ExtrudeCommand(upper, "positive", -lower)
-        return ExtrudePlan(
-            sketch, replace(command, all_profiles=bool(sketch.patterns)), selected
-        )
+            lower, upper = intent.bounds()
+            if intent.direction is Direction.BOTH:
+                command = ExtrudeCommand(upper - lower, "symmetric")
+            elif lower == 0:
+                command = ExtrudeCommand(upper, "positive")
+            elif upper == 0:
+                command = ExtrudeCommand(-lower, "negative")
+            else:
+                command = ExtrudeCommand(upper, "positive", -lower)
+        pattern_selection = None
+        if isinstance(intent.profiles, PointProfileSelectionIR):
+            command = replace(command, points=intent.profiles.points)
+        elif isinstance(intent.profiles, PatternProfileSelectionIR):
+            pattern_selection = intent.profiles
+        elif sketch.patterns:
+            command = replace(command, all_profiles=True)
+        return ExtrudePlan(sketch, command, selected, pattern_selection)
 
     def _material(
         self, source: ProfileIR

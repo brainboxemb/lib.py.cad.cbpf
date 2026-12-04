@@ -1,4 +1,4 @@
-# Step0033 — Associative sketch patterns (candidate)
+# Step0034 — Exact profile selection (candidate)
 
 Approved changes 0053/0054: function-root binding and numeric snapshot naming. Candidate based on accepted S30; see design-log.md
 for qualification evidence and limitations. Simple model scripts now retain
@@ -121,4 +121,26 @@ unitless counts. Generated rectangular circle instances can be suppressed with s
 Indices increase along local X/Y at the initial count. Seed
 suppression is rejected because native new copies inherit seed construction.
 Deleted and recreated instances lose suppression; surviving IDs retain it.
-Circular suppression and chaining suppressed grids remain deferred. Profile selection is S34.
+Circular suppression and chaining suppressed grids remain deferred.
+
+## Exact profile selection
+
+With nested closed regions, `sketch.extrude(10, profiles=[(x, y)])`
+selects the exact native material region containing a fixed sketch-local
+point. It is not a region of interest or a search radius.
+
+For a centered 60 x 40 rectangle and diameter-8 circle:
+
+| profiles | Material |
+| --- | --- |
+| `[(-20, 0)]` | Plate with a hole |
+| `[(0, 0)]` | Only the circular disk |
+| `[(-20, 0), (0, 0)]` | Entire rectangle without a hole |
+
+See the three `profile_points_*` executable examples and native previews.
+
+For a single-circle rectangular grid, `grid.select([(0, 0)])` and
+`grid.exclude([(0, 0)])` select an initial set of observed native curves.
+Use `profiles=None` to retain the original default. These selections are
+not dynamic suppression: newly generated curves are not selected, and
+deleting selected identities can invalidate native history.
