@@ -171,3 +171,15 @@ primary. No composition proof refers to the relocated Tube edit matrix.
 Both scopes use the same independent wall-volume formula. Complete saved-edit
 matrices execute in Extended, not retired. The primary tests still observe all
 initial anchor geometries and two full representative saved edit sequences.
+
+## Step0084 source-test ownership slice
+
+Reviewed source modules: translation intent, round dimensions, anchors,
+contour transformations, named references, standard-plane frame and local
+path direction (split by owner), function-root authoring and simulated body
+copy. Move them to frontend, shared or source integration as appropriate.
+All original executable assertions and parameterization remain; the two
+integration modules adjust only the path to the root example fixtures.
+No native scope or performance hold changes. The active review inventory
+is generated during CI; do not treat documented functions as a count of
+parameterized cases or as proof that the remaining legacy modules are reviewed.

@@ -18,6 +18,12 @@ from forge.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR
 
 
 def test_independent_owned_copy_and_mirror():
+    """Keep copied sketch contours independent.
+
+    Given: A named symbolic polygon inside one sketch.
+    When: Copy, mirror and move the independent contours.
+    Then: Ownership, segment names, radii and symbolic reflected vertices survive.
+    """
     width = Parameter("width_mm", 10)
     with Sketch() as sketch:
         seed = Polygon2D([("a", (2, 3, 1)), ("b", (width, 3)), ("c", (2, 8))])
@@ -42,6 +48,12 @@ def test_independent_owned_copy_and_mirror():
 
 
 def test_standalone_moved_arc_mirror_preserves_source_and_offset():
+    """Reflect a moved standalone arc contour.
+
+    Given: An arc contour with a separate translation.
+    When: Copy and mirror about its X axis.
+    Then: The reflected arc and offset are correct; the original is unchanged.
+    """
     seed = Path2D([Start(0, 0), ArcTo(through=(5, 5), end=(10, 0)), Close()])
     moved = seed.move(12, 4)
     mirrored = moved.copy().mirror(Axis.X)
@@ -59,6 +71,12 @@ def test_standalone_moved_arc_mirror_preserves_source_and_offset():
 
 
 def test_contour_transform_scope_is_explicit():
+    """Reject transformations outside the contour owner.
+
+    Given: Standalone and sketch-owned polygons in distinct contexts.
+    When: Try invalid copy scopes and a nonplanar mirror axis.
+    Then: Each invalid ownership or direction raises ForgeError.
+    """
     standalone = Polygon2D([(0, 0), (10, 0), (0, 10)])
     with Sketch():
         owned = Polygon2D([(0, 0), (10, 0), (0, 10)])

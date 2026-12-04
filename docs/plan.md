@@ -18,8 +18,9 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 CI Change 0103 continues with shared support dependency selection (#360,
 accepted d5736c18). Ordinary Markdown-only edits do not need software
 qualification. Keep build.yml branch-local, final qualification in ci.yml,
-and work through independent packages during CI. Consumer #380 merged on exp with the S82 pin and qualified S/M/L edits;
-#349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
+and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently
+qualified the S83 root layout (47327918934). #349 remains open for generic
+datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
 
 ## Backlog and open requirements
 
@@ -30,7 +31,7 @@ backlog items are not allocated step numbers.
 
 | Area | Open tracking |
 | --- | --- |
-| CAD consumer parity and associative placement | #180, #349, #210, #249, #302 |
+| CAD consumer parity and associative placement | #349, #210, #249, #302; #180 consumer baseline accepted |
 | Edge / feature parity and generated topology | #261, #184, #294, #327, #326 |
 | Sketch transformations and profile selection | #103, #303, #304, #297, #291 |
 | Parameter and component dependencies | #145, #122, #288, #314 |

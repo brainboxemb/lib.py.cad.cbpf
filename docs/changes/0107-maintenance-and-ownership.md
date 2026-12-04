@@ -42,3 +42,14 @@ standard plane frames into shared geometry and frontend path intent,
 and move function-root authoring to source integration. Preserve all
 original assertions and parameterization; adjust only the relative fixture
 path and import ownership. Native inventories are untouched.
+
+CAD exp subsequently upgraded to S83 root layout at 6c56caf3c7797807ff57bc5807419622509701fd;
+its permanent CI 47327918934 passed. The Rust runtime still pins S77
+b54cb6c0 with legacy paths on dev; that valid existing pin is not a failure.
+Upgrade of its embedded source manifest belongs to the runtime owner.
+Remote and runtime have independent active PRs; no writes to either repo.
+
+S84 review also migrates anchors, contour transformations, named reference
+collections and the simulated copy chain, and updates the authoring guide
+from the older S68 header to current bounded S82 contracts. No modeling
+implementation or executable API contract is altered.

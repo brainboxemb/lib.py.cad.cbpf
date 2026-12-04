@@ -8,6 +8,12 @@ from forge import Box, Edges, ForgeError, Polygon2D, Sketch
 
 
 def test_named_collections():
+    """Expose immutable named reference collections.
+
+    Given: A named quadrilateral profile and its extrusion.
+    When: Inspect vertex and segment mappings and derived bodies.
+    Then: Names, ordering, identity and read-only mapping contracts are retained.
+    """
     profile = Polygon2D(
         [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
     )
@@ -38,6 +44,12 @@ def test_named_collections():
 
 
 def test_sketch_extrusion_collections():
+    """Propagate named contour references through sketch extrusion.
+
+    Given: A sketch containing one named triangular polygon.
+    When: Extrude the sketch and inspect its reference collections.
+    Then: The vertex and segment names are available in authored order.
+    """
     with Sketch() as sketch:
         Polygon2D([("a", (0, 0)), ("b", (20, 0)), ("c", (0, 20))])
     body = sketch.extrude(10)
@@ -46,6 +58,12 @@ def test_sketch_extrusion_collections():
 
 
 def test_named_selector_ownership_and_wildcards():
+    """Resolve selectors against their authored owner.
+
+    Given: A named profile and another equal but independent profile.
+    When: Select explicit vertices and wildcard profile edges for modifiers.
+    Then: Valid names become edge intent; a foreign owner is rejected.
+    """
     profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
     body = profile.extrude(15)
     selected = body.fillet(2, edges=Edges.from_vertices(body.vertices["b"]))
@@ -58,6 +76,12 @@ def test_named_selector_ownership_and_wildcards():
 
 
 def test_rounded_segments_include_native_fillet_labels():
+    """Expose the rounded corner's authored segment name.
+
+    Given: A named triangular contour with a rounded first vertex.
+    When: Extrude and inspect profile and body segment collections.
+    Then: The fillet_a segment is retained by name.
+    """
     profile = Polygon2D([("a", (0, 0, 3)), ("b", (60, 0)), ("c", (0, 40))])
     body = profile.extrude(15)
     assert profile.segments.names == ("fillet_a", "a", "b", "c")
@@ -66,6 +90,12 @@ def test_rounded_segments_include_native_fillet_labels():
 
 
 def test_named_reference_after_sketch_entity_move():
+    """Preserve named ownership after sketch placement.
+
+    Given: A named profile moved within a sketch.
+    When: Extrude the sketch and fillet an authored vertex.
+    Then: The exact named vertex is preserved as the edge selection.
+    """
     with Sketch() as sketch:
         profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
         profile.move(10, 5)
@@ -76,6 +106,12 @@ def test_named_reference_after_sketch_entity_move():
 
 
 def test_invalid_and_ambiguous_named_selectors():
+    """Reject empty, wrong-kind or ambiguous named references.
+
+    Given: Named profiles with missing or duplicate selector names.
+    When: Request invalid edge selections or duplicate vertex collections.
+    Then: The public API fails rather than guessing a matching reference.
+    """
     profile = Polygon2D([("a", (0, 0)), ("b", (20, 0)), ("c", (0, 20))])
     body = profile.extrude(10)
     with pytest.raises(ForgeError):
