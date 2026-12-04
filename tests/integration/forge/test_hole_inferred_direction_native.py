@@ -3,11 +3,8 @@
 import math
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from forge import Anchor, Box, ForgeError, Hole, Parameter
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
@@ -15,16 +12,17 @@ from forge.ir.model import ModelIR
     ("rotation", "entry"),
     [(0, (0, 0, 5)), (0, (0, 0, -5)), (90, (5, 0, 0)), (90, (-5, 0, 0))],
 )
-def test_inward_native_normal(rotation, entry):
-    output, command = _runtime(f"inferred_hole_{rotation}_{entry}")
+def test_inward_native_normal(rotation, entry, native_case, forge_session):
+    """Given: A plate and an entry on its actual planar face after rotation.
+    When: Drill through all with direction omitted.
+    Then: The volume and native target are correct without explicit direction.
+    """
+    output, command = native_case(f"inferred_hole_{rotation}_{entry}")
     body = Box(60, 40, 10, name="Plate")
     if rotation:
         body = body.rotate(y=rotation)
     model = body + Hole(d=6, through_all=True).at(*entry)
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         forge.execute(ModelIR((model.to_ir(),)))
         (actual,) = forge.measure()
         assert actual.closed
@@ -36,48 +34,54 @@ def test_inward_native_normal(rotation, entry):
 
 
 @pytest.mark.parametrize("entry", [(0, 0, 20), (30, 0, 5), (30, 20, 5)])
-def test_undefined_or_ambiguous_native_normal_fails_closed(entry):
-    output, command = _runtime(f"inferred_hole_invalid_{entry}")
+def test_undefined_or_ambiguous_native_normal_fails_closed(
+    entry, native_case, forge_session
+):
+    """Given: An entry off the plate, on an edge or at a corner.
+    When: Request native drilling with no explicit direction.
+    Then: Execution rejects the undefined or ambiguous normal.
+    """
+    output, command = native_case(f"inferred_hole_invalid_{entry}")
     body = Box(60, 40, 10, name="Plate")
     model = body + Hole(d=6, through_all=True).at(*entry)
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge, pytest.raises(ForgeError) as caught:
+    with (
+        forge_session(output, command) as (forge, _),
+        pytest.raises(ForgeError) as caught,
+    ):
         forge.execute(ModelIR((model.to_ir(),)))
     assert caught.value.phase == "backend_execution"
 
 
-def test_symbolic_absolute_entry_keeps_native_expression_after_reopen():
-    output, command = _runtime("native_inferred_symbolic_entry")
+def test_symbolic_absolute_entry_keeps_native_expression_after_reopen(
+    native_case, native_query, forge_session
+):
+    """Given: A through-hole with symbolic absolute entry on an anchored plate.
+    When: Save, reopen and edit height and entry position.
+    Then: Native expressions, volume and the measured hole center agree.
+    """
+    output, command = native_case("native_inferred_symbolic_entry")
     height = Parameter("height_mm", 10)
     x = Parameter("entry_x_mm", 5)
     plate = Box(60, 40, height, anchor=Anchor.BOTTOM, name="Plate")
     model = plate + Hole(r=3, through_all=True).at(x, 0, height)
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
     design = output / "model.sc"
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         forge.execute(ModelIR((model.to_ir(),)))
         params = backend.last_commands[-1].to_dict()["params"]
         assert params["position"] == ["entry_x_mm", 0, "height_mm"]
         assert "direction" not in params
         forge.save(design)
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
-        _query(reopened, "doc.open", {"path": str(design.resolve())})
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
+        native_query(reopened, "doc.open", {"path": str(design.resolve())})
         for name, value in (("height_mm", 12), ("entry_x_mm", 10)):
-            response = _query(
+            response = native_query(
                 reopened, "parameters.change", {"name": name, "expression": value}
             )
             assert response["errors"] == []
         (body,) = fresh.measure()
         assert body.closed
         assert body.volume_mm3 == pytest.approx((60 * 40 - math.pi * 9) * 12)
-        faces = _query(reopened, "model.faces", {"body": body.name})["faces"]
+        faces = native_query(reopened, "model.faces", {"body": body.name})["faces"]
         centers = {
             tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
             for face in faces

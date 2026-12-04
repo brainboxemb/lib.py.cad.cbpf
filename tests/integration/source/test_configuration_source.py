@@ -19,6 +19,7 @@ body.configure(active="Medium", columns=(size_mm, installed, pin),
 """
 
 
+@pytest.mark.verifies("VER-CONFIG-SOURCE-INTENT", id="TEST-CONFIG-SOURCE-INTENT")
 def test_configuration_preserves_exact_model_intent():
     """Given: A body with editable parameters and one named native cut.
     When: Compile its final-model configuration without any backend.
@@ -49,6 +50,7 @@ def test_configuration_preserves_exact_model_intent():
         ("(installed, 1)", "(Parameter('installed', 0, unit=''), 1)"),
     ],
 )
+@pytest.mark.verifies("VER-CONFIG-SOURCE-INVALID", id="TEST-CONFIG-SOURCE-INVALID")
 def test_configuration_rejects_invalid_intent(old, new):
     """Given: A configuration with one invalid row, column or drive reference.
     When: Compile the model without native execution.
@@ -59,6 +61,10 @@ def test_configuration_rejects_invalid_intent(old, new):
     assert caught.value.code == "INVALID_CONFIGURATION"
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-DEFINITION",
+    id="TEST-CONFIG-SOURCE-DEFINITION",
+)
 def test_component_configuration_references_definition_not_occurrence():
     """Given: A child definition and a linked occurrence of that definition.
     When: Configure the child feature through its semantic occurrence path.
@@ -94,6 +100,10 @@ model.configure(active="Medium", columns=(size_mm, pin),
     assert caught.value.code == "INVALID_CONFIGURATION"
 
 
+@pytest.mark.verifies(
+    "VER-CONFIG-SOURCE-FINAL-OWNER",
+    id="TEST-CONFIG-SOURCE-FINAL-OWNER",
+)
 def test_configuration_cannot_be_silently_discarded_by_later_geometry():
     """Given: A completed configured final body.
     When: Author additional geometry consuming that configured body.

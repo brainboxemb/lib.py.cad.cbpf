@@ -29,7 +29,9 @@ class LoftIR:
             or first is second
             or scalar_value(first.offset) == scalar_value(second.offset)
             or any(
-                len(s.entities) != 1
+                s.origin is not None
+                or s.rotation is not None
+                or len(s.entities) != 1
                 or s.patterns
                 or isinstance(s.entities[0], Text2DIR)
                 for s in self.sections

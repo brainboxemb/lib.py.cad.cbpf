@@ -20,7 +20,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S89 | Investigate corner radius and native mirror report (#369) | Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction |
 | S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Accepted #401, 7be749cb; full 47388131348, permanent 47389010005 and extended 47389622166 passed; snapshot/step0090 verified |
 | S91 | Valid asymmetric Edge native mirror/fillet saved round trip (#403) | Parked #403 / closed unmerged diagnostic PR #409; no accepted S91 snapshot, not a consumer blocker |
-| S92 | Positioned and rotated construction planes (#291, #297) | Next active modeling milestone; audit already-qualified standard sketch offsets, then design and qualify reusable rotated/positioned planes |
+| S92 | Positioned and rotated sketch frames (#291, #297) | Candidate #416; production explicit origin/rotation and native diagonal mirror capability focused-qualified 47397224004; full acceptance pending. Public reusable plane/mirror contract remains #297 for review. |
 | S93 | Component material and appearance (#314) | Geometry-independent assignment |
 | S94 | Generated face and edge references (#317, #294, #302, #349) | Semantic provenance, scoped by consumer evidence |
 | S95 | Production API parity audit | Identify remaining actual migration blockers |

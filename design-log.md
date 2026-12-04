@@ -225,3 +225,31 @@ Full combined 47386966832 passed. Final evidence-link refinement binds
 public configure and component feature reference examples to actual observed
 native execution and geometry, rather than leaving their support status
 unverified. Requalify exact head before merging.
+
+## Step0092 — positioned and rotated sketches
+
+Change 0143, #291 and #297. Production baseline
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5, Sketch(origin=, rotation=).
+Restore that existing explicit frame contract using DEV's right-handed
+standard bases and owner-local coordinates. Length expressions remain
+symbolic; rotations are fixed finite degrees as in production. Preserve
+legacy offset-only IR and all existing face/datum behavior. No public
+reusable plane/mirror contract, symbolic rotation, rotated revolve, loft,
+path pattern or other-backend support claimed. Native qualification pending.
+
+S92 cheap run 47396817680 passed static/unit/integration/docs; first
+two runs exposed native inventory and allowed neutral-import omissions,
+both repaired without bypassing a gate. The 0.54.1 solid.mirror schema
+already supports explicit plane origin and normal; a direct native
+asymmetric box proof is included to avoid speculative solver research.
+
+Focused native run 47397224004 at 39baade6 green: 1122 unit, 68 source
+integration, 98 selected native. Native explicit rotated sketch origin
+follows saved elevation and depth changes; independent asymmetric box
+mirror across x=y exchanges exact XY bounds after reopening. Existing
+standard offset and sketch frame conventions remain unchanged. The
+new public reusable Plane.rotate/mirror contract remains #297, not
+implemented as a hidden extension to production parity. Integrate
+qualified independent test packages #407/#408/#410/#415 for the next
+full acceptance boundary, preserving their source blobs and original
+native inventory plus S92's two new cases. Final exact gate pending.
