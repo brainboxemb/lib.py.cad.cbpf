@@ -56,10 +56,13 @@ def snapshot(tmp_path):
 def test_review_inventory_records_owners_and_source(snapshot):
     step, _ = snapshot
     rows = review_inventory(step)
-    assert [row["owner"] for row in rows] == ["backend", "forge", "extended"]
-    assert [row["scope"] for row in rows] == ["primary", "primary", "extended"]
+    assert [row["owner"] for row in rows] == [
+        "backend", "forge", "extended", "integration.legacy"
+    ]
+    assert [row["scope"] for row in rows] == ["primary", "primary", "extended", "source"]
     assert all(row["line"] == 4 for row in rows)
     assert all("Then:" in row["contract"] for row in rows)
+    assert rows[-1]["documentation_status"] == "legacy-pending"
     assert rows[0]["source"] == "tests/integration/backend/solidcraft/test_adapter.py"
 
 
@@ -84,7 +87,7 @@ def test_missing_contract_fails(snapshot):
     step, _ = snapshot
     path = native_roots(step)[1] / "test_public.py"
     path.write_text(_BODY.replace("Then:", "Note:"))
-    with pytest.raises(ValueError, match="Missing Then contract"):
+    with pytest.raises(ValueError, match="Missing or repeated Then contract"):
         review_inventory(step)
 
 
@@ -162,3 +165,67 @@ def test_runner_separates_source_and_native_and_requires_review(snapshot, tmp_pa
         assert f"--ignore={root}" in by_name["integration"].command
         assert str(root) in by_name["backend"].command
     assert "test_layout" in by_name["test_contracts"].command[2]
+
+
+@pytest.mark.parametrize(
+    ("owner", "statement", "error"),
+    [
+        ("backend", "from forge import Box", "Backend test crosses"),
+        ("frontend", "from forge.backend import Backend", "Frontend test crosses"),
+        ("ir", "from forge.frontend import Box", "IR test crosses"),
+        ("engine", "from forge.backend import solidcraft", "Engine test crosses"),
+        ("engine", "from forge import Box", "Engine test crosses"),
+        ("shared", "from forge.ir import BoxIR", "Shared test crosses"),
+    ],
+)
+def test_owned_source_unit_rejects_wrong_layer(snapshot, owner, statement, error):
+    step, _ = snapshot
+    target = step / "tests/unit" / owner / "test_owned.py"
+    target.parent.mkdir(parents=True)
+    target.write_text(_BODY + "\n" + statement + "\n")
+    with pytest.raises(ValueError, match=error):
+        review_inventory(step)
+
+
+def test_source_review_includes_pending_legacy_and_documented_owners(snapshot):
+    step, _ = snapshot
+    paths = (
+        "unit/backend/test_owned.py",
+        "unit/engine/test_engine.py",
+        "unit/ir/test_ir.py",
+        "unit/frontend/test_frontend.py",
+        "unit/shared/test_shared.py",
+        "integration/source/test_cli.py",
+    )
+    for relative in paths:
+        path = step / "tests" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_BODY)
+    legacy = step / "tests/unit/test_old.py"
+    legacy.write_text("class TestOld:\n    def test_existing(self):\n        pass\n")
+    rows = review_inventory(step)
+    by_source = {row["source"]: row for row in rows}
+    for relative in paths:
+        row = by_source[f"tests/{relative}"]
+        assert row["documentation_status"] == "documented"
+        assert row["scope"] == "source"
+    assert by_source["tests/unit/test_old.py"]["test"] == "TestOld.test_existing"
+    assert by_source["tests/unit/test_old.py"]["documentation_status"] == "legacy-pending"
+
+
+@pytest.mark.parametrize(
+    "contract",
+    [
+        _BODY.replace("Given: A known input.", "Given:"),
+        _BODY.replace("Given: A known input.", "Given: A known input.\n    Given: Again."),
+        _BODY.replace("Given: A known input.\n    When: The owning operation runs.",
+                      "When: The owning operation runs.\n    Given: A known input."),
+    ],
+)
+def test_source_review_rejects_empty_repeated_or_unordered_contract(snapshot, contract):
+    step, _ = snapshot
+    target = step / "tests/integration/source/test_cli.py"
+    target.parent.mkdir()
+    target.write_text(contract)
+    with pytest.raises(ValueError, match="contract"):
+        review_inventory(step)
