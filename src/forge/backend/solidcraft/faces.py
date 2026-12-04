@@ -105,6 +105,34 @@ def select_face(
     return NativeFace(body, index, _xyz(entry["point"]), actual, exact, name)
 
 
+def shell_descendants(
+    reference: Face, body: str, response: dict[str, Any], exact_name: str
+) -> tuple[NativeFace, ...]:
+    """Expose exact lineage candidates for a subsequent explicit point pick."""
+    if response.get("body") != body or not isinstance(response.get("faces"), list):
+        raise _invalid("Face query did not identify the requested body.")
+    matches = [
+        entry
+        for entry in response["faces"]
+        if isinstance(entry, dict) and _same_lineage(entry.get("name"), exact_name)
+    ]
+    if not matches:
+        raise ForgeError(
+            "FACE_NOT_FOUND", "Missing exact shell descendants.", "backend_execution"
+        )
+    candidates = tuple(
+        select_face(
+            reference, body, {**response, "faces": [entry]}, exact_name=exact_name
+        )
+        for entry in matches
+    )
+    if len({face.index for face in candidates}) != len(candidates) or len(
+        {face.name for face in candidates}
+    ) != len(candidates):
+        raise _invalid("Repeated exact shell descendant identity.")
+    return candidates
+
+
 def _same_lineage(name: object, source: str) -> bool:
     """Recognize an exact original name or a native split discriminator."""
     if not isinstance(name, str):

@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Current guide:** Step0085. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Current guide:** Step0088. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -333,6 +333,27 @@ angular bases and unsupported attached/rotated combinations must fail
 rather than invent a frozen numeric support. The HUB75 Center Coupler is
 qualified using historical XZ cap datums and native saved size edits;
 native configuration tables remain a separate capability.
+
+## Native plastic features (S88)
+
+Apply `Boss`, `Lip`, `Rest` or `SnapFit` using `body + feature.at(x, y, z)`.
+Absolute placement is literal owner XYZ, and feature dimensions may be
+symbolic. The inner-bottom Boss placement uses the exact shell
+face and literal owner XY coordinates, not arbitrary local sketch offsets:
+
+```python
+from forge import BOTTOM, Boss, Box, Faces
+
+wall_mm = 2
+boss_height_mm = 4
+tray = Box(95, 66, 24, anchor=BOTTOM).shell(wall_mm, open=Faces.TOP)
+tray = tray + Boss(d=6, h=boss_height_mm, hole_d=2.5).on(
+    tray.face(Faces.INNER_BOTTOM), x=-39, y=-24.5
+)
+```
+
+Each successive Boss binds the current receiver. Other face-relative plastic
+operations and symbolic placement coordinates are not supported by this slice.
 
 ## Check the selected revision
 

@@ -1,0 +1,88 @@
+{
+  "id": "features.lip",
+  "name": "Lip",
+  "form": "function",
+  "summary": "Create a native shell rim lip.",
+  "description": "Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.",
+  "parameters": [
+    {
+      "name": "width",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "width."
+    },
+    {
+      "name": "height",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "height."
+    }
+  ],
+  "returns": "PlasticFeature",
+  "return_description": "Feature awaiting placement.",
+  "usage": [
+    {
+      "description": "Create a native shell rim lip.",
+      "code": "from forge import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Create a native shell rim lip.",
+      "code": "from forge import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "shell",
+                  "source": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 50,
+                      "width": 40,
+                      "height": 20
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "anchor": "bottom"
+                  },
+                  "thickness": 3,
+                  "open": [
+                    "top"
+                  ]
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "kind": "lip",
+              "feature": {
+                "width": 2,
+                "height": 3
+              },
+              "position": [
+                0,
+                -18.5,
+                20
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

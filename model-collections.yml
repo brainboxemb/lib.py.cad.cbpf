@@ -1,5 +1,7 @@
 schema: 1
 collections:
+  plastic:
+    - test_plastic_native.py
   composed-cut-pattern:
     - test_composed_cut_pattern_native.py
   loft:
@@ -143,6 +145,11 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_plastic_native.py: [plastic]
+  src/forge/backend/solidcraft/commands/plastic.py: [plastic]
+  src/forge/backend/solidcraft/translators/plastic.py: [plastic]
+  src/forge/frontend/primitives3d/plastic.py: [plastic]
+  src/forge/ir/primitives3d/plastic.py: [plastic]
   src/forge/backend/solidcraft/shell_faces.py: [shell]
   tests/integration/forge/test_shell_face_references_native.py: [shell]
   tests/integration/forge/test_imported_constants_native.py: [dimensioned-constants, parameters, patterns]

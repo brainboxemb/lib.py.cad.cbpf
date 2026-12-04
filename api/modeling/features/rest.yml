@@ -1,0 +1,101 @@
+{
+  "id": "features.rest",
+  "name": "Rest",
+  "form": "function",
+  "summary": "Create a native support pad.",
+  "description": "Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.",
+  "parameters": [
+    {
+      "name": "width",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "width."
+    },
+    {
+      "name": "height",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "height."
+    },
+    {
+      "name": "length",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "length.",
+      "default": null
+    },
+    {
+      "name": "along",
+      "type": "XYZ | None",
+      "kind": "keyword-only",
+      "description": "along.",
+      "default": null
+    },
+    {
+      "name": "direction",
+      "type": "XYZ | None",
+      "kind": "keyword-only",
+      "description": "direction.",
+      "default": null
+    }
+  ],
+  "returns": "PlasticFeature",
+  "return_description": "Feature awaiting placement.",
+  "usage": [
+    {
+      "description": "Create a native support pad.",
+      "code": "from forge import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Create a native support pad.",
+      "code": "from forge import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 60,
+                  "width": 60,
+                  "height": 3
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "kind": "rest",
+              "feature": {
+                "width": 10,
+                "height": 4,
+                "length": 20,
+                "along": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              "position": [
+                0,
+                0,
+                3
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

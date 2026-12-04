@@ -16,9 +16,12 @@ from typing import Any
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
 from forge_dev_tools.layout import step_name, step_path
 from forge_dev_tools.model_collections import plan_models
+from forge_dev_tools.modeling_api import load_contract
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
+from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.test_layout import layered, native_roots
+from forge_dev_tools.verification_links import collect_results, declarations
 
 
 def main() -> None:
@@ -129,6 +132,16 @@ def run_step(
     if output.exists():
         shutil.rmtree(output)
     (output / "tests").mkdir(parents=True)
+    verification = None
+    if (step / "docs/specifications").is_dir():
+        api_ids = {op["id"] for op in load_contract(step)}
+        verification = load_specifications(step, api_ids)
+    logical_tests = (
+        declarations(step, {item["id"] for item in verification["verifications"]})
+        if verification is not None
+        else []
+    )
+    source_clean = _source_clean(root, source) if verification is not None else False
     models = plan_models(
         root,
         step,
@@ -175,6 +188,7 @@ def run_step(
             "FORGE_MODEL_PLAN": json.dumps(asdict(models)),
             "FORGE_NATIVE_SCOPE": native_scope,
             "FORGE_COMPOSITION_SOURCE": source,
+            "FORGE_VERIFICATION_SOURCE": source if verification is not None else "",
             "FORGE_COMPOSITION_EXPLORATORY": str(
                 int(selection.mode != "qualification")
             ),
@@ -238,6 +252,20 @@ def run_step(
             status = "passed"
         else:
             status = "failed"
+        if verification is not None:
+            evidence = collect_results(
+                step,
+                output,
+                logical_tests,
+                source_sha=source,
+                source_clean=source_clean and _source_clean(root, source),
+                exploratory=selection.mode != "qualification",
+                native_scope=native_scope,
+            )
+            _write_json(output / "tests/verification.json", evidence)
+            for test in evidence["tests"]:
+                outcomes = ", ".join(case["status"] for case in test["cases"])
+                print(f"Verification {test['id']}: {outcomes or 'not collected'}")
         manifest = {
             "step": name,
             "source_sha": source,
@@ -439,6 +467,8 @@ def _checks(
                     "-m",
                     "pytest",
                     *stop,
+                    "-p",
+                    "forge_dev_tools.verification_collection",
                     str(step / "tests/unit"),
                     "--cov=forge",
                     f"--cov-report=xml:{tests / 'coverage.xml'}",
@@ -473,6 +503,8 @@ def _checks(
                     "-m",
                     "pytest",
                     *stop,
+                    "-p",
+                    "forge_dev_tools.verification_collection",
                     str(step / "tests/integration"),
                     *(
                         f"--ignore={path}"
@@ -552,6 +584,8 @@ def _checks(
                         "-v",
                         "-p",
                         "forge_dev_tools.model_collections",
+                        "-p",
+                        "forge_dev_tools.verification_collection",
                         *map(str, native_roots(step)),
                         f"--junitxml={tests / 'backend.xml'}",
                     ),
@@ -639,6 +673,19 @@ def _api_checks(
             )
         )
     return checks
+
+
+def _source_clean(root: Path, source: str) -> bool:
+    try:
+        actual = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True
+        ).strip()
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=root, text=True
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return actual == source and not status
 
 
 def _status(results: list[CheckResult]) -> str:

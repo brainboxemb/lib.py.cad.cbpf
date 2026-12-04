@@ -30,6 +30,7 @@ from forge.ir.primitives3d.hole import (
     HoleIR,
     HoleThreadIR,
 )
+from forge.ir.primitives3d.plastic import PlasticIR
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import (
     FunctionIR,
@@ -71,6 +72,7 @@ __all__ = [
     "ShellIR",
     "Face",
     "HoleIR",
+    "PlasticIR",
     "HoleThreadIR",
     "PrimitiveIR",
     "Reference",
@@ -101,6 +103,7 @@ class ShapeIR:
         | EdgeModifierIR
         | ShellIR
         | HoleIR
+        | PlasticIR
         | BodyRotateIR
         | AttachmentIR
         | AlignmentIR
@@ -131,6 +134,7 @@ class ShapeIR:
                 EdgeModifierIR,
                 ShellIR,
                 HoleIR,
+                PlasticIR,
                 BodyRotateIR,
                 AttachmentIR,
                 AlignmentIR,
@@ -192,6 +196,7 @@ class ShapeIR:
                     EdgeModifierIR,
                     ShellIR,
                     HoleIR,
+                    PlasticIR,
                     BodyRotateIR,
                     AttachmentIR,
                     AlignmentIR,
@@ -231,6 +236,7 @@ class ShapeIR:
                     EdgeModifierIR,
                     ShellIR,
                     HoleIR,
+                    PlasticIR,
                     BodyMoveIR,
                     BodyRotateIR,
                     BodyRenameIR,
@@ -290,6 +296,7 @@ class ShapeIR:
                 EdgeModifierIR,
                 ShellIR,
                 HoleIR,
+                PlasticIR,
                 BodyRotateIR,
                 ExtrudeIR,
                 RevolveIR,
@@ -401,6 +408,7 @@ class ShapeIR:
                     EdgeModifierIR,
                     ShellIR,
                     HoleIR,
+                    PlasticIR,
                     BodyRotateIR,
                     ExtrudeIR,
                     RevolveIR,
@@ -451,6 +459,7 @@ class ShapeIR:
                 EdgeModifierIR,
                 ShellIR,
                 HoleIR,
+                PlasticIR,
                 BodyRotateIR,
                 ExtrudeIR,
                 RevolveIR,
@@ -585,6 +594,7 @@ class BodyMoveIR(SourceOperationIR):
                     EdgeModifierIR,
                     ShellIR,
                     HoleIR,
+                    PlasticIR,
                     BodyRotateIR,
                     ExtrudeIR,
                     RevolveIR,
@@ -1074,6 +1084,7 @@ class AttachmentIR:
                 (
                     BooleanIR,
                     HoleIR,
+                    PlasticIR,
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,

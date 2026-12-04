@@ -6,6 +6,7 @@ from forge import Box, ForgeError
 from forge.ir import BoxIR
 
 
+@pytest.mark.verifies("VER-BOX-API-INTENT", id="TEST-BOX-API-INTENT")
 def test_box_intent() -> None:
     ir = Box(60, 40, 10).to_ir().geometry
     assert ir == BoxIR(60.0, 40.0, 10.0)

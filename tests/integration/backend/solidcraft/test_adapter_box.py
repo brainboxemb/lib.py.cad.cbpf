@@ -5,6 +5,7 @@ import pytest
 from forge.ir import BoxIR, ModelIR, ShapeIR
 
 
+@pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
 def test_adapter_box_geometry(native_backend):
     """Realize the centered box without frontend or engine.
 

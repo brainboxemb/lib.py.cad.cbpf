@@ -65,8 +65,8 @@ def validate_entry(
     point: XYZ,
     picks: dict[str, Any],
     topology: dict[str, Any],
-) -> None:
-    """Require an actual unique planar face interior on the requested body."""
+) -> int:
+    """Return the index of the actual unique planar face interior."""
     hits = picks.get("hits")
     if (
         picks.get("frame") != "rays"
@@ -118,6 +118,7 @@ def validate_entry(
             "Inferred absolute hole direction requires an observed planar face.",
             "backend_execution",
         )
+    return selected
 
 
 def _invalid(message: str) -> ForgeError:

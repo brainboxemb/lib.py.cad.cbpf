@@ -6,6 +6,44 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "ir/primitives3d/plastic.py": {
+            "__future__",
+            "dataclasses",
+            "typing",
+            "forge.ir.coordinates",
+            "forge.ir.dimensions",
+            "forge.ir.operations.origin",
+            "forge.ir.scalar",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.faces",
+            "forge.shared.geometry.frame",
+            "forge.shared.geometry.vector",
+        },
+        "frontend/primitives3d/plastic.py": {
+            "__future__",
+            "dataclasses",
+            "forge.frontend.parameters",
+            "forge.ir.coordinates",
+            "forge.ir.primitives3d.plastic",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.frame",
+        },
+        "backend/solidcraft/commands/plastic.py": {
+            "dataclasses",
+            "typing",
+            "forge.backend.solidcraft.commands.command",
+            "forge.shared.geometry.frame",
+        },
+        "backend/solidcraft/translators/plastic.py": {
+            "typing",
+            "forge.ir.coordinates",
+            "forge.backend.solidcraft.commands.plastic",
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.primitives3d.plastic",
+            "forge.shared.geometry.frame",
+        },
         "frontend/loft.py": {
             "forge.frontend.authoring",
             "forge.frontend.primitives3d.shape",
@@ -346,6 +384,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
+            "forge.frontend.primitives3d.plastic",
             "forge.frontend.loft",
             "forge.frontend.axis_line",
             "forge.frontend.primitives3d",
@@ -675,6 +714,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.primitives3d.plastic",
             "forge.ir.presentation",
             "forge.frontend.primitives3d.hole",
             "forge.frontend.named_references",
@@ -1016,6 +1056,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/shape.py": {
+            "forge.ir.primitives3d.plastic",
             "forge.shared.geometry.faces",
             "forge.shared.geometry.rotation",
             "forge.shared.geometry.direction",
@@ -1103,6 +1144,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.plastic",
             "forge.shared.geometry.faces",
             "forge.backend.solidcraft.shell_faces",
             "forge.backend.solidcraft.commands.loft",
@@ -1207,6 +1249,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.translators.plastic",
             "forge.backend.solidcraft.translators.loft",
             "forge.ir.loft",
             "forge.backend.solidcraft.translators.revolve",
