@@ -69,6 +69,7 @@ from forge.backend.solidcraft.presentation import (
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.text import observe_text, text_regions
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
+from forge.backend.solidcraft.translators.datum import CardinalDatumPlan
 from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
@@ -614,11 +615,20 @@ class SolidCraftBackend(Backend):
                     if target is None:
                         raise self._invalid("Missing observed face support body.")
                     face = self._resolve_face(sketch.plane, target)
+                datum = step.extrusion.datum
+                if datum is not None:
+                    if target is None:
+                        raise self._invalid("Missing observed datum support body.")
+                    datum_face = self._resolve_face(datum.support, target)
+                    datum.validate_support(datum_face)
+                    if datum.attach_face:
+                        face = datum_face
                 sketch_id, curves, normal_sign, selected = self._create_sketch(
                     sketch,
                     face,
                     step.extrusion.pattern_selection,
                     source_bindings if index in required else None,
+                    datum=datum,
                 )
                 source_sketch = sketch_id
                 if command.through_all and normal_sign < 0:
@@ -1014,9 +1024,11 @@ class SolidCraftBackend(Backend):
         face: NativeFace | None = None,
         selection: PatternProfileSelectionIR | None = None,
         named_bindings: dict[str, str] | None = None,
+        *,
+        datum: CardinalDatumPlan | None = None,
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         session = self._require_session()
-        commands = self._sketch_translator.translate(sketch, face)
+        commands = self._sketch_translator.translate(sketch, face, datum)
         create, finish = commands[0], commands[-1]
         self._last_commands += (create,)
         created = self._payload(session.call("execute", create.to_dict()))
@@ -1166,13 +1178,15 @@ class SolidCraftBackend(Backend):
         ):
             raise self._invalid("Invalid finished sketch identity or profiles.")
         normal_sign = 1.0
-        if face is not None or verify_curves:
+        if face is not None or datum is not None or verify_curves:
             inspected = self._payload(
                 session.call(
                     "execute",
                     {"command": "sketch.inspect", "params": {"sketch": identity}},
                 )
             )
+            if datum is not None:
+                datum.validate_frame(inspected.get("plane"))
             if verify_curves:
                 fully_constrained = {
                     curve["id"]

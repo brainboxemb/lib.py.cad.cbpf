@@ -1,3 +1,3 @@
-# Step0072 — native inward Shell
+# Step0073 — cardinal datum through-all cuts
 
-Change 0095 / #256. Production-compatible shell API, exact cardinal openings and native inward thickness. Dependent candidate on S71, not accepted until rebased and qualified.
+Change 0097 / #307. Bounded same-owner Box top/bottom datum cut candidate. Qualification pending.

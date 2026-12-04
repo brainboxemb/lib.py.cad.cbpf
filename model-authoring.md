@@ -266,3 +266,5 @@ By default fillet and chamfer modify exactly the selected edges. Add `tangent_ch
 ## Named operations (S68)
 
 Fillet and chamfer accept an optional `name=` for the operation, not the body. `Edges.from_operation("outer_corner", faces=(Faces.FRONT, Faces.BACK))` selects current boundaries of exact generated faces adjoining either specified cardinal face. Omit faces to select all generated-face boundaries. Compose with +. Labels are exact and unique in the receiver history; no new meaning for Feature or feature patterns. The SolidCraft adapter captures exact generated face names only when referenced, and resolves current edge indices on demand. Missing/renamed/split lineage is rejected conservatively. General vertex identity, cut-generated topology, copy/join and Mitcad named operations are not qualified.
+
+Step0073 candidate: same-owner through-all subtraction may use a Box-derived top/bottom datum. Preserve the datum's local origin and axes; do not silently substitute a Face with a different frame. Other owner histories and unsupported moved literal support require an explicit Face or a separately qualified contract.

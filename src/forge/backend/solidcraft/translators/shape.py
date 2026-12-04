@@ -52,6 +52,7 @@ from forge.ir.shape import (
     Face,
     HoleIR,
     HoleThreadIR,
+    Reference,
     ScalarXYZ,
     ShapeIR,
     ShellIR,
@@ -708,7 +709,11 @@ class ShapeTranslator:
         if (
             isinstance(right_geometry, ExtrudeIR)
             and isinstance(right_geometry.source, SketchIR)
-            and isinstance(right_geometry.source.plane, Face)
+            and isinstance(right_geometry.source.plane, (Face, Reference))
+            and (
+                right_geometry.through_all
+                or isinstance(right_geometry.source.plane, Face)
+            )
         ):
             if (
                 right_geometry.source.plane.owner is not geometry.left

@@ -80,6 +80,24 @@ collections:
     - test_mitcad_adapter_native.py
   composite-reference:
     - test_composite_reference_native.py
+  consumer-geometry:
+    - test_consumer_wall_hook_native.py
+    - test_corner_bracket_named_operations_native.py
+  edge-lineage:
+    - test_edge_composition_native.py
+    - test_named_operations_native.py
+    - test_tangent_chain_native.py
+  presentation:
+    - test_presentation_native.py
+  shell:
+    - test_shell_native.py
+  signed-extrusion:
+    - test_signed_extrusion_hole_native.py
+    - test_standard_plane_frames_native.py
+  text:
+    - test_text2d_native.py
+  datum-through-all:
+    - test_cardinal_datum_through_all_native.py
 dependencies:
   tests/backend/test_component_enum_native.py: [parameters, edges]
   tests/backend/test_composite_reference_native.py: [composite-reference]
@@ -116,3 +134,14 @@ dependencies:
   tests/backend/test_shape_patterns_native.py: [patterns]
   tests/backend/test_sketch_patterns_native.py: [patterns]
   tests/backend/test_profile_selection_native.py: [patterns]
+  tests/backend/test_consumer_wall_hook_native.py: [consumer-geometry]
+  tests/backend/test_corner_bracket_named_operations_native.py: [consumer-geometry]
+  tests/backend/test_edge_composition_native.py: [edge-lineage]
+  tests/backend/test_named_operations_native.py: [edge-lineage]
+  tests/backend/test_tangent_chain_native.py: [edge-lineage]
+  tests/backend/test_presentation_native.py: [presentation]
+  tests/backend/test_shell_native.py: [shell]
+  tests/backend/test_signed_extrusion_hole_native.py: [signed-extrusion]
+  tests/backend/test_standard_plane_frames_native.py: [signed-extrusion]
+  tests/backend/test_text2d_native.py: [text]
+  tests/backend/test_cardinal_datum_through_all_native.py: [datum-through-all]

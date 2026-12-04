@@ -473,7 +473,7 @@ class BooleanIR(AuthoredOriginIR):
             and (
                 self.operation != "cut"
                 or not isinstance(right.source, SketchIR)
-                or not isinstance(right.source.plane, Face)
+                or not isinstance(right.source.plane, (Face, Reference))
                 or right.source.plane.owner is not self.left
                 or self.right.position != (0, 0, 0)
             )
