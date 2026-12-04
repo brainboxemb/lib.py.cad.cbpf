@@ -123,3 +123,15 @@ layout, review inventory and actual JUnit results provide distinct evidence.
 Start migration with representative adapter/Forge pairs and preserve the
 previous native inventory until unique coverage is reviewed. Do not edit
 accepted snapshots to force adoption.
+
+## Transitional native inventory
+
+Step0081 adopts the reviewed test families in production. Unmigrated native
+modules temporarily live in `tests/native_legacy/` at their original depth
+so their independent fixtures, source references and test imports retain
+meaning. Every such module must be explicitly listed in `qualification.yml`
+under `legacy` and still belong to exactly one primary/extended/retired
+scope. They execute normally and active functions are marked `legacy-pending`
+in the review inventory. No new modeling tests belong there. Remove this
+transitional root as ownership and assertions are reviewed; never mistake
+legacy-pending for waived coverage or reviewed documentation.

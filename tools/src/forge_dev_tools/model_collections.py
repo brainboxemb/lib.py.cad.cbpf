@@ -111,7 +111,9 @@ def load_config(
     for path, names in dependencies.items():
         if (
             not isinstance(path, str)
-            or not path.startswith(("src/", "tests/backend/", "tests/integration/"))
+            or not path.startswith(
+                ("src/", "tests/backend/", "tests/integration/", "tests/native_legacy/")
+            )
             or ".." in Path(path).parts
             or not isinstance(names, list)
             or not names
