@@ -1,12 +1,17 @@
 """Backend execution contracts, independent of concrete CAD runtimes."""
 
-import logging
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from forge.ir.model import ModelIR
 from forge.ir.pose import Matrix4
+from forge.shared.logging import Logger
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -70,7 +75,7 @@ class ExecutionResult:
 class Backend(ABC):
     """Provide independent operations on an active CAD session."""
 
-    def configure_logging(self, logger: logging.Logger) -> None:
+    def configure_logging(self, logger: Logger) -> None:
         """Accept an optional execution logger without changing model intent."""
 
     def write_session_evidence(self, directory: Path) -> None:

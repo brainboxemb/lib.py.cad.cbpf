@@ -1,13 +1,12 @@
 """Native SolidCraft implementation of independent CAD operations."""
 
+from __future__ import annotations
+
 import base64
 import json
-import logging
 import math
 from dataclasses import replace
-from pathlib import Path
-from typing import Any
-from uuid import uuid4
+from typing import TYPE_CHECKING, Any
 
 from forge.backend import (
     Backend,
@@ -40,6 +39,7 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
 )
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import select_edges
+from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
@@ -52,6 +52,10 @@ from forge.ir.shape import Face, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.frame import cross, dot, sub
+from forge.shared.logging import Logger, get_logger
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class SolidCraftBackend(Backend):
@@ -62,19 +66,22 @@ class SolidCraftBackend(Backend):
         command: tuple[str, ...] = ("solidcraft-cli",),
         *,
         workspace: Path | None = None,
-        connector: Connector | None = None,
+        connector: Connector | EmbeddedConnector | None = None,
     ) -> None:
         """Configure the executable and native filesystem permission boundary."""
-        self._connector = (
-            connector
-            if connector is not None
-            else SolidCraftConnector(command, (workspace or Path.cwd()).resolve())
-        )
+        if connector is None:
+            from pathlib import Path
+
+            connector = SolidCraftConnector(
+                command, (workspace or Path.cwd()).resolve()
+            )
+        self._connector = connector
         self._shape_translator = ShapeTranslator()
         self._sketch_translator = SketchTranslator()
-        self._session: SolidCraftSession | None = None
+        self._session: SolidCraftSession | EmbeddedConnector | None = None
         self._active = False
-        self._logger = logging.getLogger(__name__)
+        self._logger = get_logger(__name__)
+        self._execution_sequence = 0
         self._last_commands: tuple[Command, ...] = ()
 
     @property
@@ -92,7 +99,7 @@ class SolidCraftBackend(Backend):
         """Return the typed commands translated for the last execution."""
         return self._last_commands
 
-    def configure_logging(self, logger: logging.Logger) -> None:
+    def configure_logging(self, logger: Logger) -> None:
         """Use the owning Forge session's logger."""
         self._logger = logger
 
@@ -114,9 +121,15 @@ class SolidCraftBackend(Backend):
     def open(self) -> None:
         """Start a new native design session if not already active."""
         if not self._active:
-            self._session = SolidCraftSession(self._connector, self._logger)
+            session: SolidCraftSession | EmbeddedConnector
+            if isinstance(self._connector, EmbeddedConnector):
+                self._connector.configure_logging(self._logger)
+                session = self._connector
+            else:
+                session = SolidCraftSession(self._connector, self._logger)
+            self._session = session
             self._last_commands = ()
-            self._session.open()
+            session.open()
             self._active = True
 
     def close(self) -> None:
@@ -130,7 +143,13 @@ class SolidCraftBackend(Backend):
     def execute(self, model: ModelIR) -> ExecutionResult:
         """Translate and execute geometry; return actual native identities."""
         self._require_session()
-        execution_id = str(uuid4())
+        if isinstance(self._connector, EmbeddedConnector):
+            self._execution_sequence += 1
+            execution_id = f"embedded-{self._execution_sequence}"
+        else:
+            from uuid import uuid4
+
+            execution_id = str(uuid4())
         self._last_commands = ()
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
@@ -972,7 +991,7 @@ class SolidCraftBackend(Backend):
             raise SolidCraftBackend._invalid("Inconsistent observed body identities.")
         return result
 
-    def _require_session(self) -> SolidCraftSession:
+    def _require_session(self) -> SolidCraftSession | EmbeddedConnector:
         if not self._active or self._session is None:
             raise ForgeError(
                 "BACKEND_NOT_OPEN", "Open the backend first.", "backend_execution"

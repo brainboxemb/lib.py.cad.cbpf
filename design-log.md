@@ -438,3 +438,28 @@ Standalone file/logging adapters imported lazily; default logical filename
 <model>. Migrate all S38 file test callers and CLI, preserve old snapshots.
 Real host proof still required. Upgrade to SolidCraft 0.53 is separately
 scheduled in #187 after embedded Forge is qualified on the current host.
+
+## S39 — embedded connector support (candidate)
+
+Maintainer-approved direction #174, source-first S38 #185. WIT
+craft:plugin/commands.run(command, args) -> result<json, plugin-error>
+is the host boundary, not a JSON-RPC server. One SolidCraftBackend
+uses either existing stdio session or EmbeddedConnector injected with
+a synchronous callback. Embedded open/close only delimit guest scope;
+never create/reset/close the host document or widen capabilities.
+Normalize actual native JSON at the session boundary to reuse backend
+validation; trace the real native requests/replies, not invented RPC.
+File save/screenshot stay unsupported through this connector; host owns
+document I/O. Inspect.measure is a proposed mapping to qualify in host.
+No external process modules or UUID entropy required on embedded path;
+execution IDs are backend-local, not native identities. Standalone UUID
+behavior and existing protocol fixtures unchanged. Real host proof,
+permission errors, rollback, native identities and plugin package size
+must be verified before acceptance. S37/S38 predecessor gates remain.
+
+Initial S39 run 46863854017: 48 static tests, 487 unit, 51 integration
+and 178 existing real native standalone tests passed. Static overall
+gate failed on lint, formatting and one session type-narrowing error;
+docs lacked the EmbeddedConnector concept registration. Corrected
+these failures. Direct WIT execution is still unqualified; plugin
+candidate #6 pins the earlier exact S39 head for host investigation.

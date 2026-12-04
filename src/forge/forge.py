@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from types import TracebackType
@@ -11,9 +10,9 @@ from typing import TYPE_CHECKING
 from forge.ir.model import ModelIR
 from forge.model_compiler import compile_model_source
 from forge.shared.diagnostics import ForgeError
+from forge.shared.logging import Logger, get_logger
 
 if TYPE_CHECKING:
-    import logging
     from pathlib import Path
 
     from forge.backend import Backend, BodyMeasurement, ExecutionResult
@@ -240,13 +239,8 @@ class Forge:
         return data
 
     @property
-    def _logger(self) -> logging.Logger | _SilentLogger:
-        if self._run_log is not None:
-            return self._run_log.logger
-        logging_module = sys.modules.get("logging")
-        if logging_module is not None:
-            return logging_module.getLogger(__name__)
-        return _SilentLogger()
+    def _logger(self) -> Logger:
+        return self._run_log.logger if self._run_log else get_logger(__name__)
 
     def _start_log(self) -> None:
         if self._log_base is None or self._run_log is not None:
@@ -329,19 +323,6 @@ class Forge:
                 "backend_execution",
             )
         return self._backend
-
-
-class _SilentLogger:
-    """No-op logging adapter when the embedding host has no logging module."""
-
-    def info(self, message: object, *args: object) -> None:
-        """Discard informational messages."""
-
-    def warning(self, message: object, *args: object) -> None:
-        """Discard warnings in the absence of a configured logger."""
-
-    def error(self, message: object, *args: object) -> None:
-        """Discard log messages; exceptions still reach the caller."""
 
 
 __all__ = ["Forge"]

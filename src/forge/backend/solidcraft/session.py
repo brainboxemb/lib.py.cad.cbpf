@@ -1,22 +1,20 @@
 """Native SolidCraft stdio JSON-RPC session."""
 
 import json
-import logging
 from typing import Any
 
 from forge.backend.solidcraft.connector import Connector
 from forge.shared.diagnostics import ForgeError
+from forge.shared.logging import Logger, get_logger
 
 
 class SolidCraftSession:
     """Own protocol negotiation, validation and request/response history."""
 
-    def __init__(
-        self, connector: Connector, logger: logging.Logger | None = None
-    ) -> None:
+    def __init__(self, connector: Connector, logger: Logger | None = None) -> None:
         """Use the selected line transport."""
         self._connector = connector
-        self._logger = logger or logging.getLogger(__name__)
+        self._logger = logger or get_logger(__name__)
         self._id = 0
         self.trace: list[dict[str, Any]] = []
 

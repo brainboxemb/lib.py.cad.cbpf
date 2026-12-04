@@ -1,14 +1,16 @@
 """Line-oriented transport for the SolidCraft protocol."""
 
-import subprocess
-import tempfile
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
-from pathlib import Path
-from queue import Empty, Queue
-from threading import Thread
-from typing import IO
+from typing import IO, TYPE_CHECKING
 
 from forge.shared.diagnostics import ForgeError
+
+if TYPE_CHECKING:
+    import subprocess
+    from pathlib import Path
+    from queue import Queue
 
 
 class Connector(ABC):
@@ -41,6 +43,8 @@ class SolidCraftConnector(Connector):
         self, command: tuple[str, ...], workspace: Path, timeout: float = 60.0
     ) -> None:
         """Configure native process startup and response timeout."""
+        from queue import Queue
+
         self._command = command
         self._workspace = workspace
         self._timeout = timeout
@@ -50,6 +54,11 @@ class SolidCraftConnector(Connector):
 
     def open(self) -> None:
         """Start the native process."""
+        import subprocess
+        import tempfile
+        from queue import Queue
+        from threading import Thread
+
         self._responses = Queue()
         self.stderr = ""
         try:
@@ -91,6 +100,8 @@ class SolidCraftConnector(Connector):
 
     def receive(self) -> str:
         """Read a response within the configured timeout."""
+        from queue import Empty
+
         try:
             line = self._responses.get(timeout=self._timeout)
         except Empty as error:
@@ -107,6 +118,8 @@ class SolidCraftConnector(Connector):
 
     def close(self) -> None:
         """Close stdin and stop the process within a bounded interval."""
+        import subprocess
+
         process = self._process
         if process is not None:
             try:

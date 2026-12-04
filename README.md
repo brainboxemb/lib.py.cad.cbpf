@@ -1,14 +1,19 @@
-# Step0038 — Source-first model loading (candidate)
+# Step0039 — Embedded Connector Support (candidate)
 
 ```python
 from forge.forge import Forge
+from forge.backend.solidcraft import EmbeddedConnector, SolidCraftBackend
 
 forge = Forge()
-ir = forge.load_model("from forge import Box\nmodel = Box(20, 10, 5)")
+forge.configure_backend(SolidCraftBackend(connector=EmbeddedConnector(host_run)))
+ir = forge.load_model(source, filename="model.py")
+with forge:
+    result = forge.execute(ir)
 ```
 
-For existing files use `forge.load_file_model(path)`. Both use the same
-source compiler. `load_model` accepts text or bytes, and optional
-`filename="model.py"` labels diagnostics without opening a file.
-The default logical label is `<model>`. No path guessing or compatibility
-alias. Native transport is a separate step.
+The host callback accepts the native command name and JSON arguments and
+returns native JSON. The same backend translates and binds actual native
+identities; no separate geometry engine, subprocess or MCP handshake in
+embedded mode. Host owns document persistence, permissions and rollback.
+Embedded execution IDs are local to the backend instance. Native host
+qualification is required; see design-log.md.

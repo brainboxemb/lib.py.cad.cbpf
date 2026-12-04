@@ -184,6 +184,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "forge.py": {
+            "forge.shared.logging",
             "__future__",
             "sys",
             "typing",
@@ -215,6 +216,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "shared/__init__.py": set(),
+        "shared/logging.py": {"sys", "typing"},
         "shared/diagnostics.py": {"__future__", "typing", "pathlib"},
         "frontend/__init__.py": {
             "forge.frontend.component",
@@ -538,6 +540,9 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/__init__.py": {
+            "__future__",
+            "typing",
+            "forge.shared.logging",
             "forge.ir.pose",
             "abc",
             "dataclasses",
@@ -546,11 +551,20 @@ def test_layer_dependencies() -> None:
             "forge.ir.model",
         },
         "backend/solidcraft/__init__.py": {
+            "forge.backend.solidcraft.embedded_connector",
             "forge.backend.solidcraft.backend",
             "forge.backend.solidcraft.connector",
             "forge.backend.solidcraft.stub_connector",
         },
+        "backend/solidcraft/embedded_connector.py": {
+            "json",
+            "collections.abc",
+            "typing",
+            "forge.shared.diagnostics",
+            "forge.shared.logging",
+        },
         "backend/solidcraft/session.py": {
+            "forge.shared.logging",
             "logging",
             "json",
             "typing",
@@ -558,6 +572,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/connector.py": {
+            "__future__",
             "abc",
             "subprocess",
             "tempfile",
@@ -575,6 +590,9 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "__future__",
+            "forge.shared.logging",
+            "forge.backend.solidcraft.embedded_connector",
             "forge.backend.solidcraft.edges",
             "forge.backend.solidcraft.commands.edge_modifier",
             "forge.backend.solidcraft.commands.pattern",
