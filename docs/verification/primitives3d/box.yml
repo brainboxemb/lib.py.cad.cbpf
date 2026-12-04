@@ -20,3 +20,10 @@ verifications:
     criteria:
       - The selected datum remains fixed under independently varied dimensions.
       - Native coordinate expressions retain the required dependencies.
+  - id: VER-BOX-API-INTENT
+    verifies: [primitives3d.box]
+    owner: unit.frontend
+    method: Construct a literal Box and inspect its neutral geometry intent.
+    criteria:
+      - The three dimensions are represented as normalized floats.
+      - The resulting BoxIR is immutable.
