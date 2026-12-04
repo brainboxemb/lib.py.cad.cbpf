@@ -290,3 +290,99 @@ def test_no_contract_does_not_validate_unselected_owners(tmp_path):
     by_name = {check.name: check for check in checks}
     assert "active_api_contract" not in by_name
     assert "historical_api_contracts" not in by_name
+
+
+@pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
+def test_clean_setup_order_preserves_independent_install_and_runtime_gate(
+    tmp_path, strategy
+):
+    step = tmp_path / "step0080"
+    (step / "api/modeling").mkdir(parents=True)
+    checks = _checks(
+        tmp_path,
+        step,
+        tmp_path / "output",
+        ["static", "unit", "integration", "docs", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        strategy,
+        tmp_path / "runtime",
+    )
+    names = [check.name for check in checks]
+    by_name = {check.name: check for check in checks}
+    assert by_name["clean_install"].needs == ("clean_env", "dev_install")
+    assert set(by_name["integration"].needs) == {"dev_install", "clean_install"}
+    assert "clean_install" in by_name["api_examples"].needs
+    assert {"integration", "api_examples", "unit", "types"} <= set(
+        by_name["runtime_health"].needs
+    )
+    if strategy == "continue-on-error":
+        assert by_name["clean_env"].overlap and by_name["clean_install"].overlap
+        assert names.index("clean_env") < names.index("dev_install")
+        assert names.index("dev_install") < names.index("clean_install")
+        assert names.index("clean_install") < names.index("types")
+    else:
+        assert not by_name["clean_env"].overlap
+        assert not by_name["clean_install"].overlap
+        assert names.index("unit") < names.index("clean_env")
+
+
+def test_clean_preparation_overlaps_only_independent_work(tmp_path, monkeypatch):
+    checks = _checks(
+        tmp_path,
+        tmp_path / "step0080",
+        tmp_path / "output",
+        ["static", "integration", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+    clean_started = Event()
+    dev_installed = Event()
+    clean_install_started = Event()
+    source_checked = Event()
+
+    def execute(check):
+        if check.name == "clean_env":
+            clean_started.set()
+            assert dev_installed.wait(5)
+        elif check.name == "dev_install":
+            assert clean_started.wait(5)
+            dev_installed.set()
+        elif check.name == "clean_install":
+            assert dev_installed.is_set()
+            clean_install_started.set()
+            assert source_checked.wait(5)
+        elif check.name == "types":
+            assert clean_install_started.wait(5)
+            source_checked.set()
+        return CheckResult("passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    assert all(result.status == "passed" for result in runner.run(checks).values())
+
+
+def test_clean_install_failure_blocks_integration_and_native(tmp_path, monkeypatch):
+    checks = _checks(
+        tmp_path,
+        tmp_path / "step0080",
+        tmp_path / "output",
+        ["static", "integration", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        return CheckResult("failed" if check.name == "clean_install" else "passed")
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    result = runner.run(checks)
+    assert result["types"].status == "passed"
+    assert result["integration"].status == "blocked"
+    assert result["runtime_health"].status == "blocked"
+    assert result["backend"].status == "blocked"

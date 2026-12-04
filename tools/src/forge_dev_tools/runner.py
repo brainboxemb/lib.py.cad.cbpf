@@ -340,10 +340,23 @@ def _checks(
                     ("api_preflight",),
                 )
             )
+    overlap_clean = "integration" in layers and strategy == "continue-on-error"
+    clean_env = Check(
+        "clean_env", "setup", (host, "-m", "venv", str(clean)), overlap=overlap_clean
+    )
+    clean_install = Check(
+        "clean_install",
+        "setup",
+        (_python(clean), "-m", "pip", "install", str(step)),
+        ("clean_env", "dev_install"),
+        overlap=overlap_clean,
+    )
     if set(layers) & {"static", "unit", "integration", "backend"}:
+        checks.append(Check("dev_env", "setup", (host, "-m", "venv", str(dev))))
+        if overlap_clean:
+            checks.append(clean_env)
         checks.extend(
             [
-                Check("dev_env", "setup", (host, "-m", "venv", str(dev))),
                 Check(
                     "dev_install",
                     "setup",
@@ -358,6 +371,10 @@ def _checks(
                 ),
             ]
         )
+        if overlap_clean:
+            # Both installations may write to the snapshot's setuptools metadata.
+            # Prepare the second venv concurrently, not two builds of one source.
+            checks.append(clean_install)
     if "static" in layers:
         checks.extend(
             [
@@ -429,31 +446,24 @@ def _checks(
             )
         )
     if "integration" in layers:
-        checks.extend(
-            [
-                Check("clean_env", "setup", (host, "-m", "venv", str(clean))),
-                Check(
-                    "clean_install",
-                    "setup",
-                    (_python(clean), "-m", "pip", "install", str(step)),
-                    ("clean_env",),
+        if not overlap_clean:
+            checks.extend([clean_env, clean_install])
+        checks.append(
+            Check(
+                "integration",
+                "integration",
+                (
+                    python,
+                    "-m",
+                    "pytest",
+                    *stop,
+                    str(step / "tests/integration"),
+                    f"--ignore={step / 'tests/integration/test_docs.py'}",
+                    f"--ignore={step / 'tests/integration/test_docs_contract.py'}",
+                    f"--junitxml={tests / 'integration.xml'}",
                 ),
-                Check(
-                    "integration",
-                    "integration",
-                    (
-                        python,
-                        "-m",
-                        "pytest",
-                        *stop,
-                        str(step / "tests/integration"),
-                        f"--ignore={step / 'tests/integration/test_docs.py'}",
-                        f"--ignore={step / 'tests/integration/test_docs_contract.py'}",
-                        f"--junitxml={tests / 'integration.xml'}",
-                    ),
-                    ("dev_install", "clean_install"),
-                ),
-            ]
+                ("dev_install", "clean_install"),
+            )
         )
     if "integration" in layers and (step / "api/modeling").is_dir():
         checks.append(
