@@ -1,13 +1,19 @@
 """Translate typed plastic intent to the existing native feature family."""
 
+from typing import Literal
+
 from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.translators.parameters import native_scalar
+from forge.ir.coordinates import ScalarValue
 from forge.ir.primitives3d.plastic import BossIR, LipIR, PlasticIR, RestIR
 from forge.shared.geometry.frame import XYZ
 
 
 def translate_plastic(geometry: PlasticIR, position: XYZ) -> PlasticCommand:
     """Keep authored dimension expressions and optional direction vectors."""
+    dimensions: tuple[tuple[str, ScalarValue | None], ...]
+    vectors: tuple[tuple[str, XYZ | None], ...]
+    kind: Literal["boss", "lip", "rest", "snap_fit"]
     spec = geometry.feature
     if isinstance(spec, BossIR):
         dimensions = (

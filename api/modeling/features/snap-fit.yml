@@ -56,5 +56,58 @@
       "description": "Create a native cantilever snap fit.",
       "code": "from forge import BOTTOM, Box, SnapFit\n\nmodel = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)\n"
     }
+  ],
+  "examples": [
+    {
+      "name": "Create a native cantilever snap fit.",
+      "code": "from forge import BOTTOM, Box, SnapFit\n\nmodel = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 40,
+                  "width": 40,
+                  "height": 4
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "kind": "snapfit",
+              "feature": {
+                "length": 15,
+                "thickness": 1.5,
+                "width": 6,
+                "catch_depth": 1,
+                "catch_length": 3,
+                "hook": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              "position": [
+                0,
+                0,
+                4
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
   ]
 }

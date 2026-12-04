@@ -25,5 +25,64 @@
       "description": "Create a native shell rim lip.",
       "code": "from forge import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n"
     }
+  ],
+  "examples": [
+    {
+      "name": "Create a native shell rim lip.",
+      "code": "from forge import BOTTOM, Box, Lip, Faces\n\nbody = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP)\nmodel = body + Lip(width=2, height=3).at(0, -18.5, 20)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "shell",
+                  "source": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 50,
+                      "width": 40,
+                      "height": 20
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "anchor": "bottom"
+                  },
+                  "thickness": 3,
+                  "open": [
+                    "top"
+                  ]
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "kind": "lip",
+              "feature": {
+                "width": 2,
+                "height": 3
+              },
+              "position": [
+                0,
+                -18.5,
+                20
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
   ]
 }

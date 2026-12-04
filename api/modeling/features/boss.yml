@@ -39,5 +39,51 @@
       "description": "Create a native screw boss.",
       "code": "from forge import BOTTOM, Box, Boss\n\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)\n"
     }
+  ],
+  "examples": [
+    {
+      "name": "Create a native screw boss.",
+      "code": "from forge import BOTTOM, Box, Boss\n\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 50,
+                  "width": 40,
+                  "height": 8
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "kind": "boss",
+              "feature": {
+                "diameter": 10,
+                "height": 8,
+                "hole_diameter": 3
+              },
+              "position": [
+                0,
+                0,
+                8
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
   ]
 }
