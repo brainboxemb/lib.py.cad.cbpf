@@ -165,6 +165,39 @@ def select_operation_edges(
     return tuple(result)
 
 
+def select_provenance_edges(
+    first: frozenset[str],
+    second: frozenset[str],
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+) -> tuple[int, ...]:
+    """Select exactly the current boundary between two disjoint face lineages."""
+    records = _face_records(faces)
+    if (
+        not first
+        or not second
+        or first & second
+        or not (first | second).issubset(records)
+        or any(records[name].get("exact") is not True for name in first | second)
+    ):
+        raise _invalid("Missing, overlapping or stale exact face provenance.")
+    observed: set[int] = set()
+    result: list[int] = []
+    for edge in edges:
+        index, name = edge.get("index"), edge.get("name")
+        if type(index) is not int or index < 0 or index in observed:
+            raise _invalid("Invalid native edge index.")
+        observed.add(index)
+        pair = adjacent_faces(name, set(records)) if isinstance(name, str) else None
+        if pair is None:
+            raise _invalid("Unresolved native edge adjacency.")
+        if len(pair) == 2 and pair & first and pair & second:
+            result.append(index)
+    if not result:
+        raise _invalid("No shared edges between the requested face lineages.")
+    return tuple(result)
+
+
 def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
     """Resolve native adjacency against complete observed face names.
 

@@ -3,7 +3,12 @@
 import pytest
 
 from forge import FRONT, RIGHT, Box, Edges, Faces, ForgeError
-from forge.backend.solidcraft.edges import generated_faces, select_operation_edges
+from forge.backend.solidcraft.edges import (
+    generated_faces,
+    select_operation_edges,
+    select_provenance_edges,
+)
+from forge.backend.solidcraft.named_edges import NamedPick, ObservedPick, profile_faces
 from forge.backend.solidcraft.translators import ShapeTranslator
 from forge.ir.model import ModelIR
 
@@ -91,4 +96,42 @@ def test_operation_filter_requires_each_face_and_exact_lineage():
             frozenset({blend}),
             edges,
             [_face(blend, exact=False), *faces[1:]],
+        )
+
+
+def test_profile_face_from_two_exact_cap_observations():
+    a = NamedPick("inner", "profile", "inner", "", -10, 10, -10)
+    b = NamedPick("inner", "profile", "inner", "", -10, 10, 10)
+    origin = (0, 0, 0)
+    observed = {
+        a: ObservedPick("inner", origin, origin, adjacency=frozenset({"side", "cap1"})),
+        b: ObservedPick("inner", origin, origin, adjacency=frozenset({"side", "cap2"})),
+    }
+    assert profile_faces("inner", observed) == {"side"}
+    with pytest.raises(ForgeError, match="Missing exact cap"):
+        profile_faces("inner", {a: observed[a]})
+    with pytest.raises(ForgeError, match="one exact side"):
+        profile_faces("inner", {a: observed[a], b: observed[a]})
+
+
+def test_provenance_pair_selects_actual_shared_edges_and_rejects_stale_faces():
+    faces = [_face(n) for n in ("inside", "other", "F2:a", "F2:b", "cap")]
+    edges = [
+        {"index": 9, "name": "inside|F2:a"},
+        {"index": 3, "name": "F2:b|inside"},
+        {"index": 8, "name": "other|F2:a"},
+        {"index": 7, "name": "inside|cap"},
+    ]
+    first, second = frozenset({"F2:a", "F2:b"}), frozenset({"inside"})
+    assert select_provenance_edges(first, second, edges, faces) == (9, 3)
+    assert select_provenance_edges(second, first, edges, faces) == (9, 3)
+    with pytest.raises(ForgeError, match="stale"):
+        select_provenance_edges(first, second, edges, faces[:-2])
+    with pytest.raises(ForgeError, match="No shared"):
+        select_provenance_edges(first, frozenset({"cap"}), edges, faces)
+    with pytest.raises(ForgeError, match="overlapping"):
+        select_provenance_edges(first, first, edges, faces)
+    with pytest.raises(ForgeError, match="stale"):
+        select_provenance_edges(
+            first, second, edges, [_face("inside", exact=False), *faces[1:]]
         )

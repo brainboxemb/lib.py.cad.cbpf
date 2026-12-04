@@ -53,6 +53,52 @@ class ObservedPick:
     center: XYZ | None = None
     radius: float | None = None
     edge_name: str | None = None
+    adjacency: frozenset[str] = frozenset()
+
+
+def plan_named_member(
+    source: ShapeIR,
+    selection: Edges,
+    position: XYZ,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
+) -> tuple[tuple[NamedPick, ...], tuple[str, ...]]:
+    """Resolve named members and classify operation/profile face operands."""
+    if selection.kind == "between":
+        operations = tuple(
+            name
+            for name in selection.names
+            if isinstance(name, str) and name in source.operation_names()
+        )
+        if operations:
+            contour, _ = _material_contour(source, position, translate)
+            profiles = contour.segment_names()
+            if any(name in profiles for name in operations):
+                raise ForgeError(
+                    "INVALID_EDGE_SELECTION",
+                    "Operation and profile face names collide.",
+                    "backend_translation",
+                )
+            picks: list[NamedPick] = []
+            for name in selection.names:
+                if not isinstance(name, str):
+                    raise _unsupported()
+                if name in operations:
+                    continue
+                if name not in profiles:
+                    raise ForgeError(
+                        "INVALID_EDGE_SELECTION",
+                        "Expected an exact profile face or receiver operation.",
+                        "backend_translation",
+                    )
+                picks.extend(
+                    plan_named_edges(
+                        source, Edges.from_profile(name), position, translate
+                    )
+                )
+            return tuple(picks), operations
+    if selection.kind in ("vertices", "profile", "between", "at_start", "at_end"):
+        return plan_named_edges(source, selection, position, translate), ()
+    return (), ()
 
 
 def plan_named_edges(
@@ -62,36 +108,7 @@ def plan_named_edges(
     translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> tuple[NamedPick, ...]:
     """Plan a direct contour extrusion and supported downstream history."""
-    while True:
-        if source.position != (0, 0, 0):
-            raise _unsupported()
-        current = source.geometry
-        if isinstance(current, BooleanIR) and current.operation == "cut":
-            source = current.left
-        elif isinstance(
-            current, (EdgeModifierIR, BodyMoveIR, BodyRotateIR, BodyRenameIR, HoleIR)
-        ):
-            source = current.source
-        else:
-            break
-    geometry = source.geometry
-    if (
-        not isinstance(geometry, ExtrudeIR)
-        or geometry.through_all
-        or geometry.profiles is not None
-        or source.position != (0, 0, 0)
-        or position != (0, 0, 0)
-    ):
-        raise _unsupported()
-    plan = translate(geometry)
-    if (
-        len(plan.sketch.entities) != 1
-        or plan.sketch.patterns
-        or not isinstance(plan.sketch.plane, Plane)
-        or not isinstance(plan.sketch.entities[0], ContourIR)
-    ):
-        raise _unsupported()
-    contour = plan.sketch.entities[0]
+    contour, geometry = _material_contour(source, position, translate)
     lower, upper = geometry.bounds()
     result: list[NamedPick] = []
     names = selection.names
@@ -202,6 +219,10 @@ def observe_named_edges(
                 radius,
             )
         edge = _match(observed, edges, faces)
+        exact = {face["name"] for face in faces if face.get("exact") is True}
+        adjacency = adjacent_faces(edge["name"], exact)
+        if adjacency is None or len(adjacency) != 2:
+            raise _invalid("Expected exact source face adjacency.")
         result[pick] = ObservedPick(
             observed.name,
             observed.start,
@@ -209,8 +230,24 @@ def observe_named_edges(
             observed.center,
             observed.radius,
             edge["name"],
+            adjacency,
         )
     return result
+
+
+def profile_faces(name: str, observed: dict[NamedPick, ObservedPick]) -> frozenset[str]:
+    """Recover the one original side shared by both observed cap boundaries."""
+    caps = [
+        item.adjacency
+        for pick, item in observed.items()
+        if pick.kind == "profile" and pick.name == name
+    ]
+    if len(caps) != 2 or any(len(pair) != 2 for pair in caps):
+        raise _invalid(f"Missing exact cap observations for profile {name!r}.")
+    side = caps[0] & caps[1]
+    if len(side) != 1:
+        raise _invalid(f"Expected one exact side face for profile {name!r}.")
+    return side
 
 
 def bind_named_edges(
@@ -243,6 +280,44 @@ def bind_named_edges(
             raise _invalid("Invalid or repeated native named edge.")
         result.append(index)
     return tuple(result)
+
+
+def _material_contour(
+    source: ShapeIR,
+    position: XYZ,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
+) -> tuple[ContourIR, ExtrudeIR]:
+    """Resolve the same bounded material history for all named selectors."""
+    while True:
+        if source.position != (0, 0, 0):
+            raise _unsupported()
+        current = source.geometry
+        if isinstance(current, BooleanIR) and current.operation == "cut":
+            source = current.left
+        elif isinstance(
+            current, (EdgeModifierIR, BodyMoveIR, BodyRotateIR, BodyRenameIR, HoleIR)
+        ):
+            source = current.source
+        else:
+            break
+    geometry = source.geometry
+    if (
+        not isinstance(geometry, ExtrudeIR)
+        or geometry.through_all
+        or geometry.profiles is not None
+        or source.position != (0, 0, 0)
+        or position != (0, 0, 0)
+    ):
+        raise _unsupported()
+    plan = translate(geometry)
+    if (
+        len(plan.sketch.entities) != 1
+        or plan.sketch.patterns
+        or not isinstance(plan.sketch.plane, Plane)
+        or not isinstance(plan.sketch.entities[0], ContourIR)
+    ):
+        raise _unsupported()
+    return plan.sketch.entities[0], geometry
 
 
 def _transform(matrix: Matrix4, point: XYZ) -> XYZ:

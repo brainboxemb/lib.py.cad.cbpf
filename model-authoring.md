@@ -270,3 +270,5 @@ Fillet and chamfer accept an optional `name=` for the operation, not the body. `
 Step0073 candidate: same-owner through-all subtraction may use a Box-derived top/bottom datum. Preserve the datum's local origin and axes; do not silently substitute a Face with a different frame. Other owner histories and unsupported moved literal support require an explicit Face or a separately qualified contract.
 
 Step0074: fixed-direction straight native slots may move by symbolic X/Y offsets. Native mirror handles contain only the reflected copies, while repeating pattern handles include the seed and generated instances. This avoids duplicate regions in mirror-of-mirror chains.
+
+Step0075 candidate: `Edges.between` also accepts an earlier named modifier and an original profile segment, or two named modifiers. The backend intersects their exact observed current face lineages. Existing two-profile shared-vertex semantics remain unchanged; stale, colliding or nonadjacent provenance fails explicitly.

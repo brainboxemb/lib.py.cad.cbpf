@@ -1,3 +1,3 @@
-# Step0074 — symbolic native diagonal slot placement
+# Step0075 — exact named face provenance (#317)
 
-Change 0098 / #310. Dependent implementation candidate based on S72; transplant onto accepted S73 before final qualification. Native evidence pending.
+Bounded operation/profile and operation/operation edge selection on direct contour extrusion history. Initial candidate; complete native consumer qualification pending.

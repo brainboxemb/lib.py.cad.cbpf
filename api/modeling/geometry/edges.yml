@@ -47,3 +47,10 @@ usage:
       from forge import Box, Edges, Faces, FRONT, RIGHT
       body = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name="outer_corner")
       model = body.chamfer(0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,)))
+
+  - description: Select actual shared edges between a named modifier's generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.
+    code: |
+      from forge import Edges, Polygon2D
+      body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+      body = body.chamfer(2, edges=Edges.between("a", "b"), name="bevel")
+      model = body.chamfer(0.5, edges=Edges.between("bevel", "a"))

@@ -230,7 +230,7 @@ class Edges:
 
     @classmethod
     def between(cls, first: str, second: str) -> Edges:
-        """Select the extrusion edge from two exactly named adjacent segments."""
+        """Select an exact boundary between named segments or modifier faces."""
         return cls("between", names=(first, second))
 
     @classmethod

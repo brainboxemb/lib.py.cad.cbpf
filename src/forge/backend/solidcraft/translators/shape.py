@@ -14,7 +14,7 @@ from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBody
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
-from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
+from forge.backend.solidcraft.named_edges import NamedPick, plan_named_member
 from forge.backend.solidcraft.pattern_alignment import native_alignment
 from forge.backend.solidcraft.presentation import presentation_shapes
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
@@ -84,6 +84,7 @@ class PlannedCommand:
     expected_name: str | None = None
     named_feature: str | None = None
     operation_sources: tuple[int | None, ...] = ()
+    face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
     pattern_source: bool = False
     pattern_path: SketchIR | None = None
     named_picks: tuple[NamedPick, ...] = ()
@@ -611,15 +612,13 @@ class ShapeTranslator:
                     "Compose semantic edge selections, not fixed point picks.",
                     "backend_translation",
                 )
-            groups = tuple(
-                plan_named_edges(
+            named_members = tuple(
+                plan_named_member(
                     geometry.source, member, position, self._extrude.translate
                 )
-                if member.kind
-                in ("vertices", "profile", "between", "at_start", "at_end")
-                else ()
                 for member in members
             )
+            groups = tuple(group for group, _ in named_members)
             picks = tuple(dict.fromkeys(pick for group in groups for pick in group))
             source = self._realize(geometry.source, position, commands, copies)
             provenance, transforms = (
@@ -649,6 +648,14 @@ class ShapeTranslator:
                         if member.kind == "operation"
                         else None
                         for member in members
+                    ),
+                    face_pairs=tuple(
+                        _face_pair(commands, source, member.names, operations)
+                        if operations
+                        else None
+                        for member, (_, operations) in zip(
+                            members, named_members, strict=True
+                        )
                     ),
                     named_source=provenance,
                     named_transforms=transforms,
@@ -920,6 +927,22 @@ def _operation_source(commands: list[PlannedCommand], source: int, name: str) ->
     if len(matches) != 1:
         raise _named_history_error("Expected one exact named operation on receiver.")
     return matches[0]
+
+
+def _face_pair(
+    commands: list[PlannedCommand],
+    source: int,
+    names: tuple[object, ...],
+    operations: tuple[str, ...],
+) -> tuple[int | str, int | str]:
+    """Bind operation operands to prior command indices and keep profile names."""
+    first, second = names
+    if not isinstance(first, str) or not isinstance(second, str):
+        raise _named_history_error("Expected exact face provenance names.")
+    return (
+        _operation_source(commands, source, first) if first in operations else first,
+        _operation_source(commands, source, second) if second in operations else second,
+    )
 
 
 def _named_origin(

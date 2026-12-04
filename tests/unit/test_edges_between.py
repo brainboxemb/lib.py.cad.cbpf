@@ -155,3 +155,43 @@ def test_invalid_endpoint_selector():
     for value in ("", " ", 3):
         with pytest.raises(ForgeError):
             Edges.at_start(value)
+
+
+@pytest.mark.parametrize("names", [("bevel", "a"), ("a", "bevel")])
+def test_between_operation_and_profile_keeps_exact_receiver_provenance(names):
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    body = body.chamfer(2, edges=Edges.between("a", "b"), name="bevel")
+    model = body.chamfer(0.5, edges=Edges.between(*names)).to_ir()
+    plan = ShapeTranslator().translate(ModelIR((model,)))
+    step = plan[-1]
+    expected = (1, "a") if names[0] == "bevel" else ("a", 1)
+    assert step.face_pairs == (expected,)
+    assert step.named_source == 0
+    assert len(step.named_picks) == 2
+    assert all(pick.kind == "profile" and pick.name == "a" for pick in step.named_picks)
+
+
+def test_between_two_named_operations_and_reject_collision():
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    first = body.chamfer(2, edges=Edges.between("a", "b"), name="first")
+    second = first.chamfer(2, edges=Edges.between("b", "c"), name="second")
+    plan = ShapeTranslator().translate(
+        ModelIR((second.chamfer(0.5, edges=Edges.between("first", "second")).to_ir(),))
+    )
+    assert plan[-1].face_pairs == ((1, 2),)
+    assert not plan[-1].named_picks
+    collided = body.chamfer(2, edges=Edges.between("a", "b"), name="a")
+    with pytest.raises(ForgeError, match="names collide"):
+        ShapeTranslator().translate(
+            ModelIR((collided.chamfer(0.5, edges=Edges.between("a", "c")).to_ir(),))
+        )
+    with pytest.raises(ForgeError, match="exact profile face"):
+        ShapeTranslator().translate(
+            ModelIR(
+                (first.chamfer(0.5, edges=Edges.between("first", "missing")).to_ir(),)
+            )
+        )

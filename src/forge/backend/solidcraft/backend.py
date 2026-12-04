@@ -51,6 +51,7 @@ from forge.backend.solidcraft.edges import (
     generated_faces,
     select_edges,
     select_operation_edges,
+    select_provenance_edges,
 )
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
@@ -60,6 +61,7 @@ from forge.backend.solidcraft.named_edges import (
     ObservedPick,
     bind_named_edges,
     observe_named_edges,
+    profile_faces,
 )
 from forge.backend.solidcraft.presentation import (
     PresentationCommand,
@@ -558,6 +560,14 @@ class SolidCraftBackend(Backend):
             for source in step.operation_sources
             if source is not None
         }
+        operation_required.update(
+            operand
+            for step in plan
+            for pair in step.face_pairs
+            if pair is not None
+            for operand in pair
+            if isinstance(operand, int)
+        )
         operation_faces: dict[int, frozenset[str]] = {}
         for step in plan:
             if step.named_source is not None:
@@ -671,13 +681,29 @@ class SolidCraftBackend(Backend):
                     )
                 )
                 selected_edges: list[int] = []
-                for member, picks, operation in zip(
+                for member, picks, operation, pair in zip(
                     command.selection.constituents(),
                     step.named_groups,
                     step.operation_sources,
+                    step.face_pairs,
                     strict=True,
                 ):
-                    if operation is not None:
+                    if pair is not None:
+                        profile_observations = (
+                            named_observed[step.named_source]
+                            if step.named_source is not None
+                            else {}
+                        )
+                        first, second = (
+                            operation_faces[operand]
+                            if isinstance(operand, int)
+                            else profile_faces(operand, profile_observations)
+                            for operand in pair
+                        )
+                        indices = select_provenance_edges(
+                            first, second, edges["edges"], faces["faces"]
+                        )
+                    elif operation is not None:
                         indices = select_operation_edges(
                             member,
                             operation_faces[operation],
