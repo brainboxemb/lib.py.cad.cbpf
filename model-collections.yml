@@ -131,6 +131,7 @@ collections:
   presentation:
     - test_presentation_native.py
   shell:
+    - test_shell_face_references_native.py
     - test_adapter_shell.py
     - test_public_shell.py
   signed-extrusion:
@@ -142,6 +143,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_shell_face_references_native.py: [shell]
   tests/integration/forge/test_imported_constants_native.py: [dimensioned-constants, parameters, patterns]
   tests/integration/forge/test_composed_cut_pattern_native.py: [composed-cut-pattern, patterns, parameters]
   tests/integration/forge/test_historical_cap_native.py: [datum-through-all, sketch]
