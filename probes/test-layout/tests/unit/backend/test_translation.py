@@ -1,0 +1,168 @@
+"""Backend translation contracts with direct neutral IR inputs."""
+
+import pytest
+
+from forge.backend.solidcraft.commands import BoxCommand
+from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.ir import BodyMoveIR, BooleanIR, BoxIR, ModelIR, ShapeIR
+
+
+@pytest.mark.parametrize(
+    ("dimensions", "corner"),
+    [((60, 40, 10), (-30, -20, -5)), ((7, 3, 5), (-3.5, -1.5, -2.5))],
+)
+def test_box_translation(dimensions, corner) -> None:
+    """Translate a centered primitive independently of public authoring.
+    
+    Given: Neutral BoxIR dimensions and their independently calculated corner.
+    When: The SolidCraft shape translator creates a command plan.
+    Then: Both root and shape translation yield the exact expected BoxCommand.
+    """
+    ir = ShapeIR(BoxIR(*dimensions))
+    translator = ShapeTranslator()
+    commands = translator.translate(ModelIR((ir,)))
+    assert [step.command for step in commands] == [
+        BoxCommand(*dimensions, corner, "Box")
+    ]
+    assert translator.translate_shape(ir) == commands
+
+
+def test_nested_placement() -> None:
+    """Keep left- and right-associated union histories distinct.
+    
+    Given: Three positioned box intents, two association orders and an X move.
+    When: Each explicit IR tree is translated.
+    Then: The ordered new/join targets, corners and final bound move are exact.
+    """
+    a = ShapeIR(BoxIR(30, 30, 5))
+    b = ShapeIR(BoxIR(20, 20, 8), position=(0, 0, 6.5))
+    c = ShapeIR(BoxIR(10, 10, 5), position=(0, 0, 13))
+    left_join = ShapeIR(BooleanIR(ShapeIR(BooleanIR(a, b)), c))
+    right_join = ShapeIR(BooleanIR(a, ShapeIR(BooleanIR(b, c))))
+
+    translator = ShapeTranslator()
+    left = translator.translate_shape(ShapeIR(BodyMoveIR(left_join, (2, 0, 0))))
+    right = translator.translate_shape(ShapeIR(BodyMoveIR(right_join, (2, 0, 0))))
+    for commands in (left, right):
+        assert [step.command.operation for step in commands[:3]] == [
+            "new",
+            "join",
+            "join",
+        ]
+        assert [step.command.body_name for step in commands[:3]] == ["Box", None, None]
+        assert [step.target for step in commands] == [None, 0, 1, 2]
+    assert [step.command.length for step in left[:3]] == [30, 20, 10]
+    assert [step.command.length for step in right[:3]] == [20, 10, 30]
+    assert [step.command.corner for step in right[:3]] == [
+        (-10, -10, 2.5),
+        (-5, -5, 10.5),
+        (-15, -15, -2.5),
+    ]
+
+    assert right[-1].bind(["A", "A", "A"]).to_dict() == {
+        "command": "solid.move",
+        "params": {"bodies": ["A"], "translate": [2, 0, 0]},
+    }
+
+
+def test_repeated_body_moves_preserve_history() -> None:
+    """Retain two sequential feature transformations.
+    
+    Given: A union followed by X=2 and Y=3 relative moves.
+    When: The adapter translates the typed history.
+    Then: Two separately bound native moves preserve order and offsets.
+    """
+    a, b = ShapeIR(BoxIR(30, 30, 5)), ShapeIR(BoxIR(20, 20, 5))
+    joined = ShapeIR(BooleanIR(a, b))
+    moved_x = ShapeIR(BodyMoveIR(joined, (2, 0, 0)))
+    moved_y = ShapeIR(BodyMoveIR(moved_x, (0, 3, 0)))
+
+    plan = ShapeTranslator().translate_shape(moved_y)
+    assert [step.target for step in plan] == [None, 0, 1, 2]
+    assert plan[2].bind(["Actual", "Actual"]).to_dict()["params"] == {
+        "bodies": ["Actual"],
+        "translate": [2, 0, 0],
+    }
+    assert plan[3].bind(["Actual", "Actual", "Actual"]).to_dict()["params"] == {
+        "bodies": ["Actual"],
+        "translate": [0, 3, 0],
+    }
+
+
+def test_two_composite_unions_are_not_flattened() -> None:
+    """Preserve two independent material histories before joining them.
+    
+    Given: Two nested unions of different box pairs.
+    When: The backend translates their final union.
+    Then: Two new roots and three joins bind the correct target/tool indices.
+    """
+    a, b, c, d = (ShapeIR(BoxIR(n, n, n)) for n in (30, 20, 10, 5))
+    left, right = ShapeIR(BooleanIR(a, b)), ShapeIR(BooleanIR(c, d))
+    intent = ShapeIR(BooleanIR(left, right))
+
+    plan = ShapeTranslator().translate_shape(intent)
+    assert [step.command.operation for step in plan] == [
+        "new",
+        "join",
+        "new",
+        "join",
+        "join",
+    ]
+    assert [(step.target, step.tool) for step in plan] == [
+        (None, None),
+        (0, None),
+        (None, None),
+        (2, None),
+        (1, 3),
+    ]
+
+
+def test_plan_multiple_objects() -> None:
+    """Avoid implicit union between independent roots.
+    
+    Given: Two equal box intents in one neutral model.
+    When: The translator plans the model.
+    Then: Two distinct named roots exist without target relationships.
+    """
+    box = ShapeIR(BoxIR(1, 2, 3))
+    plan, roots = ShapeTranslator().plan_model(ModelIR((box, box)))
+    assert roots == (0, 1)
+    assert [step.command.body_name for step in plan] == ["Box", "Box2"]
+    assert all(step.target is None for step in plan)
+
+
+def test_composite_tool_is_not_flattened() -> None:
+    """Intersect with the composite tool, not its individual operands.
+    
+    Given: A target box and a union of two displaced tool boxes.
+    When: The adapter translates the intersection.
+    Then: The final combine intersects A with the observed joined tool B.
+    """
+    a = ShapeIR(BoxIR(60, 40, 10))
+    b = ShapeIR(BoxIR(20, 20, 20), position=(-5, 0, 0))
+    c = ShapeIR(BoxIR(20, 20, 20), position=(5, 0, 0))
+    tool = ShapeIR(BooleanIR(b, c))
+    intent = ShapeIR(BooleanIR(a, tool, "intersect"))
+
+    plan = ShapeTranslator().translate_shape(intent)
+    assert [step.command.operation for step in plan] == [
+        "new",
+        "new",
+        "join",
+        "intersect",
+    ]
+    assert [(step.target, step.tool) for step in plan] == [
+        (None, None),
+        (None, None),
+        (1, None),
+        (0, 2),
+    ]
+    assert plan[-1].bind(["A", "B", "B"]).to_dict() == {
+        "command": "solid.combine",
+        "params": {
+            "operation": "intersect",
+            "target": "A",
+            "tools": ["B"],
+            "keep_tools": False,
+        },
+    }
