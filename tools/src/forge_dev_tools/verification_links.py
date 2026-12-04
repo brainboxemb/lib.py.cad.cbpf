@@ -185,7 +185,9 @@ def collect_results(
             if node.partition("[")[0] in indexed
         }
         if native_report.is_file() and selected_marked - cases.keys():
-            raise ValueError("Selected native verification cases lack collection evidence")
+            raise ValueError(
+                "Selected native verification cases lack collection evidence"
+            )
         for node in plan.get("omitted", []):
             row = indexed.get(node.partition("[")[0])
             if row is not None and node not in cases:
