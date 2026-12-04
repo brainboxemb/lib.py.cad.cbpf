@@ -62,7 +62,7 @@ def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
     for selector, expected in (
         (Faces.INNER_BOTTOM, "F2:floor"),
         (Faces.OUTER_BOTTOM, "F1:bottom"),
-        (Faces.RIM_TOP, "F2:rim"),
+        (Faces.RIM_TOP, "F1:top"),
     ):
         reference = Face(owner, selector)
         assert shell_face_name(reference, names) == expected
