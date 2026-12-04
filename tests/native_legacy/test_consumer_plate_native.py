@@ -12,6 +12,7 @@ from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
 
+@pytest.mark.verifies("VER-SOLPAT-NATIVE-PLATE", id="TEST-SOLPAT-NATIVE-PLATE")
 def test_consumer_plate_native():
     output, command = _runtime("consumer_plate")
     folder = Path(__file__).resolve().parents[2] / "examples/consumer_plate"

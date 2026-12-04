@@ -46,6 +46,7 @@ for sign in (-1, 1):
 """
 
 
+@pytest.mark.verifies("VER-SOLPAT-NATIVE-COMPOSED", id="TEST-SOLPAT-NATIVE-COMPOSED")
 def test_composed_cut_pattern_saved_edits(native_case, native_session, native_query):
     """Given: The consumer's reusable cylinder/frustum cutter and four grids.
     When: Apply and pattern it; reopen and edit 80/60/100/80 dimensions.

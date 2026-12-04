@@ -180,6 +180,9 @@ def test_mixed_patterns_and_double_mirror():
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-NATIVE-LINEAR-ALIGNMENT", id="TEST-SOLPAT-NATIVE-LINEAR-ALIGNMENT"
+)
 def test_solid_alignment_matrix():
     output, command = _runtime("solid_alignment_matrix")
     rows = (
