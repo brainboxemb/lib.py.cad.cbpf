@@ -450,3 +450,19 @@ modules remain transitional, explicitly pending review; the inventory has
 not a claim that the full old suite has been reviewed. Next native review
 priority: orthogonal reusable-seat edit matrix and exact signed-extrusion
 consumer case. No new modeling or consumer repository changes in this step.
+
+## S81 follow-up — focused selection includes shared test support
+
+S81 merged bc806835, final ready 47306958966 passed (127.2 s total,
+87.9 s native; 393 exact primary cases). The accepted schema 2 test roots
+share fixtures and independent oracles outside native_roots. The old
+_changed_paths inventory scans only src and native roots, so changes to
+shared tests/conftest.py, integration ancestor fixtures or tube_geometry.py
+could escape conservative native collection escalation. For schema 2,
+compare the entire test tree (including shared fixtures and unowned helpers)
+when planning explicit native collections. Unknown dependencies escalate;
+draft-only targeted feedback retains its existing explicit warning. Legacy
+snapshot selection remains unchanged, and final acceptance stays complete.
+Prove changed/added/deleted shared files trigger escalation, while unchanged
+support still allows a mapped local change. No snapshot, modeling, runtime,
+worker or consumer changes.
