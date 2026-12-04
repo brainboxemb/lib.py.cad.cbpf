@@ -40,9 +40,7 @@ def compare_verification(
         for key, record in new_clauses.items()
         if changed_clauses.intersection(record.get("realizes", []))
     }
-    changed_verifications = {
-        key for key in shared if old[key] != new[key]
-    }
+    changed_verifications = {key for key in shared if old[key] != new[key]}
     related_changes = {
         key
         for key, record in new.items()
@@ -132,6 +130,15 @@ def _load(root: Path) -> dict[str, Any]:
         ),
         **_index(specs["backends"], "BKS"),
     }
+    for identifier, record in clauses.items():
+        for target in record.get("realizes", []):
+            if target not in clauses or not target.startswith("SPEC-"):
+                raise ValueError(f"Unknown functional target: {identifier} -> {target}")
+    for identifier, record in verifications.items():
+        for target in record["verifies"]:
+            if target.startswith(("SPEC-", "BKS-")) and target not in clauses:
+                raise ValueError(f"Unknown clause target: {identifier} -> {target}")
+    observed_nodes: set[str] = set()
     for identifier, test in tests.items():
         targets = test.get("verifies")
         if (
@@ -142,6 +149,16 @@ def _load(root: Path) -> dict[str, Any]:
             or not isinstance(test.get("cases"), list)
         ):
             raise ValueError(f"Invalid test links or cases: {identifier}")
+        for case in test["cases"]:
+            nodeid = case.get("nodeid")
+            if (
+                not isinstance(nodeid, str)
+                or nodeid in observed_nodes
+                or case.get("test_id") != identifier
+                or not isinstance(case.get("status"), str)
+            ):
+                raise ValueError(f"Invalid or duplicate case: {identifier}")
+            observed_nodes.add(nodeid)
     gates = manifest.get("gates", {})
     return {
         "step": step,
@@ -196,9 +213,7 @@ def _rows(links: set[tuple[str, str]]) -> list[dict[str, str]]:
 
 
 def _summary(data: dict[str, Any]) -> dict[str, Any]:
-    return {
-        key: data[key] for key in ("step", "source_sha", "branch", "full_primary")
-    }
+    return {key: data[key] for key in ("step", "source_sha", "branch", "full_primary")}
 
 
 def _read(path: Path) -> dict[str, Any]:
