@@ -771,7 +771,9 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         clauses = family["specifications"]
         spec_ids = {clause["id"] for clause in clauses}
         backends = [
-            item for item in specs["backends"] if spec_ids.intersection(item["realizes"])
+            item
+            for item in specs["backends"]
+            if spec_ids.intersection(item["realizes"])
         ]
         targets = spec_ids | set(family["api"]) | {item["id"] for item in backends}
         verifications = [
