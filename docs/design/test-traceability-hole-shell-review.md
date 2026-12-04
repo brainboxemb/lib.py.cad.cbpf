@@ -99,3 +99,22 @@ do not infer exact identity from volume alone.
    focused unit tests before adding expensive native tests.
 5. Produce candidate combined Pages and reverse verification views.
    Keep current modeling ownership and qualification unchanged.
+
+## Narrow proof additions after the pilot
+
+The actual S87 implementation explains why a direct copy proof is needed:
+PlacedHole.copy replaces each member's _identity, but rotate, reposition and
+_application_members also create new identities. For a frontend unit proof,
+compare the exact original/copy members before those other operations,
+converting each member to neutral HoleIR against the same receiver if
+needed. Assert equal entries/directions/options and distinct
+authored_source identities, including repeated copy calls and the unchanged
+original. This is intentionally a focused internal unit boundary; a native
+rebuild would be both more expensive and unable to isolate the defect.
+
+ShellCommand.to_dict currently emits body, faces, thickness, direction and
+tangent_chain. Extend the existing backend-only symbolic wall test with
+independent assertions for command "solid.shell", body "Tray", faces
+["top", "bottom"], direction "inside", tangent_chain false; add separate
+rejection of duplicate/missing face bindings if not already covered. Do
+not use the serializer's own generated output as expected values.
