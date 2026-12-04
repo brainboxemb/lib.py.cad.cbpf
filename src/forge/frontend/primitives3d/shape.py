@@ -29,6 +29,7 @@ from forge.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
+    HoleIR,
     Reference,
     ShapeIR,
     body_label,
@@ -388,6 +389,7 @@ class Shape:
 
     def linear_pattern(
         self,
+        source: Shape | PlacedHole | None = None,
         *,
         count: Scalar,
         spacing: Scalar,
@@ -396,7 +398,7 @@ class Shape:
         reversed: bool = False,
         feature: Feature | None = None,
     ) -> Shape:
-        """Repeat the body or a named cut along one owner-local direction."""
+        """Repeat the body or an applied cut along one owner-local direction."""
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -407,11 +409,13 @@ class Shape:
                 alignment=(alignment,),
                 reversed=(reversed,),
                 feature=None if feature is None else feature._reference(self._intent),
+                source_step=self._pattern_source(source, feature),
             )
         )
 
     def rectangular_pattern(
         self,
+        source: Shape | PlacedHole | None = None,
         *,
         count: tuple[Scalar, Scalar],
         spacing: Scalar | tuple[Scalar, Scalar],
@@ -420,7 +424,7 @@ class Shape:
         reversed: bool | tuple[bool, bool] = False,
         feature: Feature | None = None,
     ) -> Shape:
-        """Repeat the body or a named cut on two axes of an owner-local plane."""
+        """Repeat the body or an applied cut on two axes of an owner-local plane."""
         if (
             not isinstance(count, tuple)
             or len(count) != 2
@@ -451,11 +455,13 @@ class Shape:
                 alignment=align,
                 reversed=reverse,
                 feature=None if feature is None else feature._reference(self._intent),
+                source_step=self._pattern_source(source, feature),
             )
         )
 
     def circular_pattern(
         self,
+        source: Shape | PlacedHole | None = None,
         *,
         count: Scalar,
         angle: Scalar = 360,
@@ -464,7 +470,7 @@ class Shape:
         reversed: bool = False,
         feature: Feature | None = None,
     ) -> Shape:
-        """Repeat the body or a named cut around an axis through the owner origin."""
+        """Repeat the body or an applied cut around an axis through the owner origin."""
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -476,11 +482,13 @@ class Shape:
                 alignment=(alignment,),
                 reversed=(reversed,),
                 feature=None if feature is None else feature._reference(self._intent),
+                source_step=self._pattern_source(source, feature),
             )
         )
 
     def path_pattern(
         self,
+        source: Shape | PlacedHole | None = None,
         *,
         path: Sketch,
         count: Scalar,
@@ -509,6 +517,7 @@ class Shape:
             (dimension_value(spacing),),
             (1, 0, 0),
             feature=None if feature is None else feature._reference(self._intent),
+            source_step=self._pattern_source(source, feature),
             path=path.to_ir(),
         )
         result = Shape(ShapeIR(intent))
@@ -608,6 +617,43 @@ class Shape:
         )
         register(result, self)
         return result
+
+    def _pattern_source(
+        self, source: Shape | PlacedHole | None, feature: Feature | None
+    ) -> int | None:
+        """Bind an exact authored operand to one cut of this receiver."""
+        if source is None:
+            return None
+        if feature is not None or not isinstance(source, (Shape, PlacedHole)):
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Pass one applied source, or a named feature, not both.",
+                "model_definition",
+            )
+        if isinstance(source, Shape):
+            require_owned(self, source)
+        matches = []
+        for index, cut in enumerate(self._intent.cut_history()):
+            geometry = cut.geometry
+            if isinstance(source, PlacedHole):
+                matched = (
+                    isinstance(geometry, HoleIR)
+                    and geometry.authored_source is source._identity
+                )
+            else:
+                intent = source.to_ir()
+                matched = cut is intent or (
+                    isinstance(geometry, BooleanIR) and geometry.right is intent
+                )
+            if matched:
+                matches.append(index)
+        if len(matches) != 1:
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Pattern source must identify exactly one applied cut of this body.",
+                "model_definition",
+            )
+        return matches[0]
 
     def _pattern(self, intent: BodyPatternIR) -> Shape:
         require_owned(self)

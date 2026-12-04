@@ -155,6 +155,22 @@ class ShapeIR:
             (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
 
+    def cut_history(self) -> tuple[ShapeIR, ...]:
+        """Return exact applied cut snapshots, newest first, on the receiver."""
+        cuts: list[ShapeIR] = []
+        current = self
+        while True:
+            geometry = current.geometry
+            if isinstance(geometry, HoleIR):
+                cuts.append(current)
+                current = geometry.source
+            elif isinstance(geometry, BooleanIR):
+                if geometry.operation == "cut":
+                    cuts.append(current)
+                current = geometry.left
+            else:
+                return tuple(cuts)
+
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
         offset = scalar_coordinates(x, y, z)
@@ -588,7 +604,7 @@ class BodyRotateIR(SourceOperationIR):
 
 @dataclass(frozen=True)
 class BodyPatternIR(SourceOperationIR):
-    """Repeat one body or one explicitly named operation in its history."""
+    """Repeat one body or one exact applied cut in its history."""
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
@@ -601,6 +617,7 @@ class BodyPatternIR(SourceOperationIR):
     reversed: tuple[bool, ...] = (False,)
     feature: str | None = None
     path: SketchIR | None = None
+    source_step: int | None = None
 
     def __post_init__(self) -> None:
         """Validate original-inclusive quantities and one source history."""
@@ -661,29 +678,28 @@ class BodyPatternIR(SourceOperationIR):
             raise ForgeError(
                 "INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition"
             )
-        if self.feature is not None:
+        if self.feature is not None or self.source_step is not None:
             self.feature_source()
 
     def feature_source(self) -> ShapeIR:
-        """Resolve the unique named cut on the left-hand history."""
-        source = self.source
-        matches = []
-        while True:
-            if source.feature_name == self.feature:
-                matches.append(source)
-            if isinstance(source.geometry, BooleanIR):
-                source = source.geometry.left
-            elif isinstance(source.geometry, HoleIR):
-                source = source.geometry.source
-            else:
-                break
-        if self.feature is None or len(matches) != 1:
-            raise ForgeError(
-                "INVALID_FEATURE",
-                "Expected one named cut in the source history.",
-                "model_definition",
-            )
-        return matches[0]
+        """Resolve the exact cut using a neutral history index or legacy label."""
+        cuts = self.source.cut_history()
+        if self.source_step is not None:
+            if (
+                self.feature is None
+                and type(self.source_step) is int
+                and 0 <= self.source_step < len(cuts)
+            ):
+                return cuts[self.source_step]
+        elif self.feature is not None:
+            matches = [cut for cut in cuts if cut.feature_name == self.feature]
+            if len(matches) == 1:
+                return matches[0]
+        raise ForgeError(
+            "INVALID_FEATURE",
+            "Expected one applied cut in the source history.",
+            "model_definition",
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored pattern quantities, never native IDs."""
@@ -700,6 +716,8 @@ class BodyPatternIR(SourceOperationIR):
             "reversed": list(self.reversed),
             "feature": self.feature,
         }
+        if self.source_step is not None:
+            result["source_step"] = self.source_step
         if self.path is not None:
             result["path"] = self.path.to_dict()
         return result

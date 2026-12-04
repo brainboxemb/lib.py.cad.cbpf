@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from forge.frontend.parameters import Scalar, dimension_value, round_dimension
@@ -207,6 +207,7 @@ class PlacedHole:
     entry: ScalarXYZ
     direction: XYZ | None
     face: Face | None = None
+    _identity: object = field(default_factory=object, compare=False, repr=False)
 
     def to_ir(self, source: ShapeIR) -> HoleIR:
         """Bind the operation to the exact authored receiver."""
@@ -218,6 +219,7 @@ class PlacedHole:
             self.direction,
             self.hole.options,
             self.face,
+            self._identity,
         )
 
 

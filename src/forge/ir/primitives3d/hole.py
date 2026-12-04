@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import TYPE_CHECKING, Literal
 
@@ -150,6 +150,7 @@ class HoleIR(SourceOperationIR):
     direction: XYZ | None
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None = None
     face: Face | None = None
+    authored_source: object | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         """Validate initial dimensions and retain symbolic entry coordinates."""

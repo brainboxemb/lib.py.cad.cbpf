@@ -6,6 +6,8 @@ description: |
   Path must be a completed principal-plane Sketch with one unrounded
   closed Polygon2D or Path2D contour. Native curves are bound in authored
   order. Copies keep identical orientation. Count includes the original.
+  Omit source for whole-body copies; pass an exact applied cut in the current Hole/Boolean
+  history to repeat that operation. Arbitrary modifier and multiple-source histories are deferred.
   Open paths and other orientation modes are deferred.
 usage:
   - description: Repeat a body along a closed path.
@@ -19,12 +21,13 @@ usage:
           Polygon2D([(0, 0), (120, 0), (120, 60), (0, 60)])
       
       seed = Box(10, 6, 4)
-      model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
+      seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 parameters:
+  - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
   - {name: path, type: Sketch, kind: keyword-only, description: Completed one-contour path sketch.}
   - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive number of instances.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch along the path in mm.}
-  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Repeat the named cut instead of copying the body.}
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
 returns: Shape
 return_description: Native pattern result.
 examples:

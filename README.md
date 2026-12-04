@@ -1,3 +1,3 @@
-# Step0057 — Mitcad second-adapter feasibility
+# Step0058 — Direct applied-operation patterns and concise authoring
 
-Candidate bounded public adapter under review. Existing SolidCraft functionality remains unchanged. One neutral unshifted bottom-anchored Box, optional vertical fillet and centered through-all Hole on TOP are the first Mitcad-supported contracts; other modeling intents and screenshot are explicitly unsupported. Use `Forge.configure_backend(MitcadBackend(...))`; native document path must be inside workspace. String feature IDs are actual Mitcad IDs, not converted SolidCraft identities. Qualification pending.
+Change 0082, #242. Candidate stacked on S57; not yet qualified. Patterns accept the exact applied Hole or cut tool without feature context. Legacy named history remains available. Normal body variables are automatically collected. Native scope remains bounded to existing supported cuts.

@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Version:** S49 (change 0072). Use this contract only with matching qualified S49 or later evidence. S29–S48 automatically name public derived assignments; do not assume S49 behavior on older snapshots. Select the actual qualified snapshot before generating code.
+**Version:** S58 (change 0082). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -8,7 +8,7 @@
 2. Declare independent dimensions and fixed constants.
 3. Calculate derived geometry using symbolic arithmetic or supported cadmath.
 4. Construct shapes, sketches and features, then compose them.
-5. Assign the intended root to model. Use an explicit root to avoid ambiguity.
+5. Keep composing the same body variable. Forge automatically collects the final unconsumed geometry roots; a variable called `model` is not required. Use an explicit selected `model` only when intentionally choosing a root or a function/component entry point.
 
 ```python
 from forge import Axis, Box, Cylinder, Sphere
@@ -23,12 +23,12 @@ body = Sphere(r=sphere_radius_mm, name="CsgCube") & Box(
 hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
 hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
 hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
-model = body - (hole_x + hole_y + hole_z)
+body = body - (hole_x + hole_y + hole_z)
 ```
 
-Only size_mm is intended to be published in S49. The radius expressions are associative, not separately named inputs.
+Only size_mm is published. The radius expressions are associative, not separately named inputs.
 
-## Parameter and Python rules (S49)
+## Parameter and Python rules
 
 | Form | Meaning |
 | --- | --- |
@@ -86,6 +86,67 @@ A slot is a closed planar profile, not an automatic subtractive feature. To make
 
 The mounting rail uses a fixed start anchor, a single length_mm input and three native sketch patterns. Count expressions derive from the last complete opening, not from the number of complete repeat units. See the mounting_rail_m8 example. No Python loop creates hole copies.
 
-## Native Hole primitives (S52)
+## Native Hole primitives
 
-Apply a placed Hole using +, not -. For example `body = body + Hole(r=4).on(body.top)`. The Hole family is target-dependent, not a standalone solid. Use d or r, not both; recesses also accept diameter or radius. A named feature context can capture the applied hole for native patterns. Cardinal face intent is resolved on the actual receiver by the backend; ambiguous or unsupported local frames fail explicitly. Use solid subtraction for cutting with a Cylinder or extruded tool.
+Apply a placed Hole using +, not -. For example `body = body + Hole(r=4).on(body.top)`. The Hole family is target-dependent, not a standalone solid. Use d or r, not both; recesses also accept diameter or radius. Keep the placed Hole in a variable when you want to repeat it. Pass it directly to the body pattern after application; no named feature context is required. Cardinal face intent is resolved on the actual receiver by the backend; ambiguous or unsupported local frames fail explicitly. Use solid subtraction for cutting with a Cylinder or extruded tool.
+
+## Repeat an applied operation, not a body
+
+```python
+from forge import Anchor, Box, Hole, half
+
+length_mm = 100
+width_mm = 60
+thickness_mm = 10
+hole_diameter_mm = 8
+hole_spacing_x_mm = 70
+hole_spacing_y_mm = 30
+
+plate = Box(length_mm, width_mm, thickness_mm, anchor=Anchor.BOTTOM)
+hole = Hole(d=hole_diameter_mm, through_all=True).on(
+    plate.top,
+    x=-half(hole_spacing_x_mm),
+    y=-half(hole_spacing_y_mm),
+)
+plate = plate + hole
+plate = plate.rectangular_pattern(
+    hole,
+    count=(2, 2),
+    spacing=(hole_spacing_x_mm, hole_spacing_y_mm),
+)
+```
+
+The original is included in the counts. Use the same exact placed Hole or previously
+applied cut tool, not a newly created equal object. For a sketch cut, keep the
+extrusion in a variable, subtract it, then pass that variable to the pattern.
+Without a source argument, the pattern copies the entire body. A pattern must
+resolve to exactly one applied cut of the receiver's current Hole/Boolean history.
+References across other modifiers or copied bodies and multiple source groups
+are not qualified by this step. The native backend owns the
+actual feature identity. The optional feature() context is for explicit named
+history; future suppression/configuration and component export are separate
+capabilities, not prerequisites for a pattern.
+
+
+For a vent, author one rectangle in the exact receiver's face sketch, not a
+grid of duplicate rectangles when a native history pattern is desired:
+
+```python
+from forge import Anchor, Box, Faces, Rectangle2D, Sketch
+
+plate = Box(120, 80, 4, anchor=Anchor.BOTTOM + Anchor.LEFT + Anchor.FRONT)
+with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
+    Rectangle2D(6, 14).move(x=21, y=19)
+
+vent_cut = sketch.extrude(through_all=True)
+plate = plate - vent_cut
+plate = plate.rectangular_pattern(vent_cut, count=(6, 3), spacing=(16, 22))
+```
+
+This is one source cut followed by one native pattern. The face sketch uses
+the native attachment frame, not an automatically centered face origin.
+For this corner-anchored, unrotated plate on SolidCraft, the top sketch uses
+the XY origin at the plate corner. Use positive offsets from that origin;
+do not subtract half the plate dimensions. Other face orientations and
+backend frames must be verified independently. A sketch pattern is a
+separate useful operation when repeating planar geometry is actually intended.

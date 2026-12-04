@@ -76,6 +76,7 @@ class PlannedCommand:
     extrusion: ExtrudePlan | None = None
     expected_name: str | None = None
     named_feature: str | None = None
+    pattern_source: bool = False
     pattern_path: SketchIR | None = None
     named_picks: tuple[NamedPick, ...] = ()
     named_source: int | None = None
@@ -295,6 +296,9 @@ class ShapeTranslator:
                 raise _copy_error("Duplicate named feature in owner.")
             copies.named_features[shape.feature_name] = index
             commands[index] = replace(commands[index], named_feature=shape.feature_name)
+        if key in copies.pattern_sources:
+            copies.applied_results[key] = index
+            commands[index] = replace(commands[index], pattern_source=True)
         if tracked:
             copies.results[key] = index
             self._emit_copies(shape, index, commands, copies)
@@ -355,7 +359,18 @@ class ShapeTranslator:
                 raise _copy_error("Pattern requires an unshifted owner-local source.")
             source = self._realize(geometry.source, parent, commands, copies)
             feature_index = None
-            if geometry.feature is not None:
+            if geometry.source_step is not None:
+                feature_index = copies.applied_results.get(
+                    id(geometry.feature_source())
+                )
+                ancestor: int | None = source
+                while ancestor is not None and ancestor != feature_index:
+                    ancestor = commands[ancestor].target
+                if feature_index is None or ancestor is None:
+                    raise _copy_error(
+                        "Missing exact applied operation in native history."
+                    )
+            elif geometry.feature is not None:
                 feature_index = copies.named_features.get(geometry.feature)
                 if feature_index is None:
                     raise _copy_error("Missing named feature in source history.")
@@ -692,6 +707,8 @@ class _CopyPlan:
     seen: set[int] = field(default_factory=set)
     names: set[str] = field(default_factory=set)
     named_features: dict[str, int] = field(default_factory=dict)
+    pattern_sources: set[int] = field(default_factory=set)
+    applied_results: dict[int, int] = field(default_factory=dict)
 
     def collect(self, shape: ShapeIR) -> None:
         if id(shape) in self.seen:
@@ -700,6 +717,8 @@ class _CopyPlan:
         if shape.name is not None:
             self.names.add(shape.name)
         geometry = shape.geometry
+        if isinstance(geometry, BodyPatternIR) and geometry.source_step is not None:
+            self.pattern_sources.add(id(geometry.feature_source()))
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         if isinstance(

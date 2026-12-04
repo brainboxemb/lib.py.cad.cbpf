@@ -9,12 +9,14 @@ description: |
   drill into the face; an explicit direction is passed to the native single
   hole. The sketch point follows upstream face and parameter changes.
   Ambiguous or missing faces and different receiver snapshots are rejected.
+  Keep the placed Hole in a variable to use it directly as a pattern source.
 usage:
   - description: Drill a plate using a face-relative entry.
     code: |
       from forge import Box, Hole
       plate = Box(60, 40, 10)
-      model = plate + Hole(d=6).on(plate.top, x=10, y=5)
+      hole = Hole(d=6).on(plate.top, x=10, y=5)
+      plate = plate + hole
 parameters:
   - {name: target, type: "Face | Reference", description: Exact receiver face or cardinal datum.}
   - {name: x, type: Scalar, kind: keyword-only, default: 0, description: Face-local X offset in mm.}
