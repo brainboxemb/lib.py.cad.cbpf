@@ -17,6 +17,7 @@ from forge.frontend.authoring import (
     require_copy_source,
 )
 from forge.frontend.primitives3d.shape import Shape
+from forge.frontend.rotation import rotation_arguments
 from forge.frontend.sketch import active_sketch
 from forge.ir.component import (
     ComponentIR,
@@ -27,6 +28,7 @@ from forge.ir.component import (
     occurrence_label,
 )
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Axis
 from forge.shared.geometry.vector import Vector
 
 
@@ -115,9 +117,38 @@ class Component:
         _place(self, "move", (x, y, z))
         return self
 
-    def rotate(self, x: float = 0, y: float = 0, z: float = 0) -> Component:
-        """Rotate about this origin in parent X, Y, Z order, in degrees."""
-        _place(self, "rotate", (x, y, z))
+    @overload
+    def rotate(self, axis: Axis, angle: float) -> Component: ...
+
+    @overload
+    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Component: ...
+
+    def rotate(
+        self,
+        axis: Axis | None = None,
+        angle: float | None = None,
+        *,
+        x: float | None = None,
+        y: float | None = None,
+        z: float | None = None,
+    ) -> Component:
+        """Rotate about this origin in parent axes using degrees.
+
+        Args:
+            axis: Principal parent axis, together with angle.
+            angle: Degrees about axis.
+            x: Rotation about parent X; omitted means zero.
+            y: Rotation about parent Y; omitted means zero.
+            z: Rotation about parent Z; omitted means zero.
+
+        Returns:
+            The same placement handle, without changing its definition.
+
+        Raises:
+            ForgeError: Invalid or mixed rotation forms, or invalid angles.
+        """
+        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
+        _place(self, "rotate", angles)
         return self
 
     def at(
@@ -165,9 +196,38 @@ class Occurrence:
         _place(self, "move", (x, y, z))
         return self
 
-    def rotate(self, x: float = 0, y: float = 0, z: float = 0) -> Occurrence:
-        """Rotate about this origin in parent X, Y, Z order, in degrees."""
-        _place(self, "rotate", (x, y, z))
+    @overload
+    def rotate(self, axis: Axis, angle: float) -> Occurrence: ...
+
+    @overload
+    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Occurrence: ...
+
+    def rotate(
+        self,
+        axis: Axis | None = None,
+        angle: float | None = None,
+        *,
+        x: float | None = None,
+        y: float | None = None,
+        z: float | None = None,
+    ) -> Occurrence:
+        """Rotate about this origin in parent axes using degrees.
+
+        Args:
+            axis: Principal parent axis, together with angle.
+            angle: Degrees about axis.
+            x: Rotation about parent X; omitted means zero.
+            y: Rotation about parent Y; omitted means zero.
+            z: Rotation about parent Z; omitted means zero.
+
+        Returns:
+            The same placement handle, without changing its definition.
+
+        Raises:
+            ForgeError: Invalid or mixed rotation forms, or invalid angles.
+        """
+        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
+        _place(self, "rotate", angles)
         return self
 
     def at(

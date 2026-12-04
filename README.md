@@ -1,4 +1,5 @@
-# Step0022 — Native Shape rotation
+# Step0023 — Unified rotation call forms
 
-Approved change 0046 (#120). XYZ degree rotation about the authored origin,
-retaining native body identity, naming and history. Qualification pending.
+Approved change 0047 (#129). Shape, Component and Occurrence accept the
+same principal Axis/angle or keyword-only XYZ syntax while retaining
+their separate geometric and placement semantics. Qualification pending.

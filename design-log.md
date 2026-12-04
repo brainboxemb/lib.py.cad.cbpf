@@ -1,18 +1,29 @@
-# Step0022 — Native Shape rotation
+# Step0023 — Unified rotation call forms
 
-Approved change 0046 (#120), 2026-12-01. Based on S21 dev 3886798a,
-candidate full qualification 46676096356 passed. Rotation about the
-authored origin uses ordered owner-axis X/Y/Z degrees. Retain the source
-IR and lower to a single native solid.move rigid matrix, with observed
-body identity and feature ID. Shared numerical rotation math is reused
-by occurrence Pose without sharing their different placement semantics.
+Approved change 0047 (#129), based on S22 dev 36d1f64d. Shared frontend
+argument normalization; body rotation and placement lowering remain
+independent and unchanged. Component and Occurrence now accept Axis/angle
+or keyword-only XYZ; numeric positional XYZ is deliberately removed from
+these DEV receivers. Shape behavior and old snapshots remain unchanged.
+Placement keeps its origin, parent axes, same-handle behavior, definition
+identity and ordered native history. No backend changes.
 
 Production comparison at pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
-old Shape.transform(axis=..., angle=..., origin=..., translate=...)
-creates native history, default pivot (0,0,0). New rotate is an extension
-with a different pivot/default and XYZ convenience API, not a compatible
-replacement. Explicit pivot, axis-angle and combined transform feature
-remain deferred. No prior DEV API or production code changed.
+S22 documented production Shape.transform as a distinct explicit-pivot
+contract. This change only aligns DEV call syntax; it does not claim
+production Component/Occurrence signature compatibility. Production
+frontend/model_components.py defines absolute Placement(rotation=(axis,
+degrees)), including arbitrary nonzero vectors, and ModelInstance.copy
+with placement=. It has no imperative ModelInstance.rotate method.
+S23 preserves S18's experimental imperative semantics; principal-axis
+convenience is an extension, not full production placement parity.
+Arbitrary vector axes, absolute placement parity and expressions remain
+deferred.
+
+Qualification: existing occurrence-placement example uses both Axis forms
+and the unchanged independent IR/connector fixtures; native regression
+and parameterized unit tests prove the same placement semantics. All gates
+pending.
 
 S22-L01: general topology/cardinal reference and attach on a rotated
 body are deferred; do not flatten rotated history into a new primitive.
@@ -41,14 +52,3 @@ offsets remains explicitly unsupported. No synthetic source rebuild.
 
 
 
-Native copy + rotation, nested owner rotation and save/reopen tests are
-included. Each new public method is bound to the documentation contract,
-independently authored IR/command fixtures, and observed native evidence.
-The earlier S21 permanent qualification 46677411978 passed.
-
-Maintainer approved equivalent principal Axis/angle and keyword-only XYZ
-call forms. Both normalize in the frontend to the same neutral IR and
-native matrix plan. Documentation validates both typed overloads and the
-actual implementation signature; executable examples cover both. Prior
-candidate run 46678186175 passed geometric rotation and matrix checks;
-nested save/reopen comparison had inconsistent sorting, now corrected.

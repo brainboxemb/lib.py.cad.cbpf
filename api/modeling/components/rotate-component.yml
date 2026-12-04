@@ -5,26 +5,37 @@ receiver: component
 summary: Rotate about its own origin in parent X, Y, Z order, in degrees.
 description: |
   Rotate about its own origin in parent X, Y, Z order, in degrees.
+  Use either a principal Axis and its angle, or keyword-only XYZ degrees.
+  The two forms are equivalent; do not combine them.
   The component definition remains unchanged; returns the same handle.
+  Unlike Shape.rotate, this changes placement, not body geometry.
 usage:
   - description: Place linked occurrences independently.
     code: |
-      from forge import Box, Component
+      from forge import Axis, Box, Component
       
       with Component("Bracket") as bracket:
           Box(60, 40, 10).move(x=10)
       
       early = bracket.copy()
-      bracket.move(x=-100).rotate(z=90)
+      bracket.move(x=-100).rotate(Axis.Z, 90)
       right = bracket.copy()
       right.move(x=200)
-      right.rotate(x=90)
+      right.rotate(axis=Axis.X, angle=90)
       right.at(x=120, rotation=(0, 0, 0))
       bracket.at(x=-120)
 parameters:
-  - {name: x, type: float, default: 0, unit: deg, description: X angle.}
-  - {name: y, type: float, default: 0, unit: deg, description: Y angle.}
-  - {name: z, type: float, default: 0, unit: deg, description: Z angle.}
+  - {name: axis, type: "Axis | None", default: null, description: Principal parent axis for the axis-angle form.}
+  - {name: angle, type: "float | None", default: null, unit: degrees, description: Required with axis.}
+  - {name: x, type: "float | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about parent X; omitted means zero.}
+  - {name: y, type: "float | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about parent Y; omitted means zero.}
+  - {name: z, type: "float | None", kind: keyword-only, default: null, unit: degrees, description: Rotation about parent Z; omitted means zero.}
+overloads:
+  - - {name: axis, type: Axis}
+    - {name: angle, type: float}
+  - - {name: x, type: float, kind: keyword-only, default: 0}
+    - {name: y, type: float, kind: keyword-only, default: 0}
+    - {name: z, type: float, kind: keyword-only, default: 0}
 returns: Component
 return_description: The same placement handle.
 examples:

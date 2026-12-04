@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
+from forge.frontend.rotation import rotation_arguments
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -115,25 +116,8 @@ class Shape:
             ForgeError: Invalid or mixed rotation forms, or invalid angles.
         """
         require_owned(self)
-        if axis is not None or angle is not None:
-            if (
-                not isinstance(axis, Axis)
-                or angle is None
-                or any(value is not None for value in (x, y, z))
-            ):
-                raise ForgeError(
-                    "INVALID_ROTATION",
-                    "Use axis and angle together, or keyword XYZ degrees.",
-                    "model_definition",
-                )
-            x = angle if axis is Axis.X else 0
-            y = angle if axis is Axis.Y else 0
-            z = angle if axis is Axis.Z else 0
-        result = Shape(
-            self._intent.rotated(
-                0 if x is None else x, 0 if y is None else y, 0 if z is None else z
-            )
-        )
+        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
+        result = Shape(self._intent.rotated(*angles))
         register(result, self)
         return result
 
