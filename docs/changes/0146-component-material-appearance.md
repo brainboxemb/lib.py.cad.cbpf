@@ -113,3 +113,62 @@ remain unchanged.
 
 No material database, per-occurrence overrides, assembly joints, sheet
 metal or general appearance inheritance expansion in this slice.
+
+## S92-closeout implementation preparation (not an approval)
+
+Reviewed accepted S92 source 6430d952e3912258f5fd3f598ea6f858137ab837.
+Reuse existing body presentation tests and owner-local execution.
+
+- Component.__exit__ freezes ComponentIR and registers the frontend handle.
+  AuthoringScope keeps the handle, but OccurrenceIR.source, PlacementIR.target
+  and ChildReference.path hold the actual immutable IR object. Replacing it
+  after any of these exists invalidates identity-based owner resolution.
+  Explicit external to_ir() access must also seal that revision; don't merely
+  search the active scope for placements. Use the existing handle lifecycle,
+  not a second registry. Preserve geometry and configuration feature identity.
+- ShapeTranslator.plan_model returns ordered final root indices;
+  BodyExecution.final verifies all surviving identities but flattens
+  multi-result roots. In _execute_components, contiguous solid groups are
+  interleaved with nested components and placements. Pass definition defaults
+  into the direct solid-group execution; do not zip a flattened all-component
+  body list with authored roots or repaint nested bodies. Bind defaults via
+  observed per-root identities, preserving existing validation and ordering.
+- Resolve material and appearance together, then assign physical material
+  before the effective explicit color. Applying a default material after
+  existing explicit body appearance without restoring that appearance can
+  violate the already-qualified precedence contract.
+- Body copies differ from linked component occurrences. The existing
+  test_public_copy_material_reuse_and_saved_edit proves a native independent
+  copy inherits source material and can override its look. Recommend
+  preserving explicit inherited copy annotations unless overridden on the
+  copy, before applying component defaults; confirm this precedence with
+  the proposed public contract. Do not equate unannotated native defaults
+  with explicit user assignments.
+- _validate_materials currently walks annotated ShapeIR and validates
+  case-insensitive material names, density and color before geometry.
+  Extend the existing preflight to effective component definitions. Never
+  create an unused material solely because a parent default exists. Confirm
+  conflict handling for a fully shadowed default rather than silently
+  relaxing authored-material conflict rules.
+
+### Minimal additional qualification matrix
+
+| Case | Expected independent evidence |
+| --- | --- |
+| Context defaults versus fluent assignment | Same neutral defaults and geometry; no extra CAD parameters. |
+| Explicit body material + component appearance | Body density wins, explicit component display color only. |
+| Component material + explicit body appearance | Component density wins, body display color survives. |
+| Both categories in either order | Same effective assignment and native mass/color. |
+| Direct final bodies separated by a nested definition | Both direct groups receive defaults; child remains independent. |
+| Linked and independently built definitions | Linked occurrence shares identity/material; independent component does not. |
+| Copy of explicitly annotated body | Existing native copy inheritance remains compatible. |
+| Assignment after copy/placement/child reference/configure/exposed IR | Explicit diagnostic; original owner references remain valid. |
+| Conflicting effective material definitions | No native geometry or material edit before rejection. |
+| Saved dimension edit | Exact geometry/bounds, analytical mass and effective appearance survive reopening. |
+
+Use one batched native fixture where possible; source and scripted tests
+cover ordering/validation. Existing S69+ material creation, RGB validation,
+native inheritance, body-level conflict and copy tests remain required.
+The intended S93 surface, constructor compatibility and copy precedence
+remain subject to specific maintainer review; this preparation does not
+advance step.txt.
