@@ -1,10 +1,32 @@
 # Specification-led design and verification (T02)
 
-Status: direction approved to develop by maintainer, 2026-12-04; concrete
-pilot schema and acceptance proposal below. Tracking #374. See
+Status: approved specification-led architecture, 2026-12-04; first Box
+pilot accepted in S88. Historical design examples below are retained for
+review context, not authoritative copies of current contracts. Tracking #374. See
 [parallel program](test-infrastructure-program.md).
 This replaces the earlier API-YAML behavior-metadata proposal. Do not add
 verification obligations to API YAML.
+
+## Current implementation and developer entrypoint
+
+Accepted S88 0b9c1877: Changes 0121/0124, published specification and
+verification JSON with two exact observed Box test IDs. Full permanent
+qualification and archive 47369960371 passed. Qualified candidate #391
+extends the pilot to three families, selected geometry API definitions and
+the verification matrix (24 VER, 23 mapped, 81 passing cases). Mixed
+Box/BoxIR negative cases remain correctly labeled legacy rather than
+frontend-only. Candidate #397 proves the last unmapped pattern obligation
+but its marker must be joined with #391 before claiming closure.
+
+See [authoring and evidence guide](specification-authoring.md) for the actual
+working contract and commands. The trusted main Pages renderer backport
+#393 has passed stable S1 and rendered real accepted S88 Box evidence; live
+publication requires reviewed stable merge. T05 #392 and T07 #398 are
+qualified advisory tools, not automatic test selection or gate enforcement.
+[Backend implementation links](backend-implementation-traceability.md) are
+a separate proposed schema decision, not part of the accepted pilot.
+The [Pages publication boundary](specification-pages-publication.md)
+records the stable-lane deployment dependency.
 
 ## Ownership and direction
 
@@ -148,15 +170,14 @@ A test can share a verification only if it meets that verification's scope.
 If frontend and backend evidence differ, create different VER IDs.
 
 ~~~python
-@pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-SC-BOX-GEOMETRY")
+@pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
 def test_adapter_box_geometry(native_backend):
     ...
 ~~~
 
 The existing adapter test actually constructs BoxIR(60, 40, 10), measures
 one closed body of 24000 mm³ and independently checks bounds
-(-30, -20, -5) to (30, 20, 5). This is a credible candidate link, not a claim
-that the marker has been installed or a result joined. The public constructor
+(-30, -20, -5) to (30, 20, 5). This link was subsequently installed and observed in the accepted S88 artifact. The public constructor
 and backend anchor-edit verification require their own proofs. Existing
 mixed Box/BoxIR negative cases cannot be marked as frontend-only until split
 or scoped correctly.
@@ -295,9 +316,10 @@ candidates for explicit owner links, not a second registry.
 
 **Parametrization rule:** a function-level marker applies to every collected
 case. Do not mark a mixed Box/BoxIR or box/sphere/cylinder matrix as if every
-case verified Box frontend behavior. For the pilot, split mixed-responsibility
-tests into homogeneous logical tests with an explicit old-node to new-node
-mapping and identical input/assertion coverage; use existing pytest case IDs.
+case verified Box frontend behavior. For a mixed-responsibility test, either retain its explicitly scoped legacy
+owner and verify both boundaries, as the T06 Box pilot does, or split it into
+homogeneous logical tests with reviewed old-to-new node mapping and identical
+input/assertion coverage. Use existing pytest case IDs where practical.
 Avoid introducing per-case marker complexity until a real need remains.
 The unsupported-hole-intent loop also groups eleven distinct rejection
 scenarios into one pytest node; a future bounded refactor should expose
