@@ -66,7 +66,8 @@ def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
     ):
         reference = Face(owner, selector)
         assert shell_face_name(reference, names) == expected
-        assert select_face(reference, "Tray", after, exact_name=expected).name == expected
+        bound = select_face(reference, "Tray", after, exact_name=expected)
+        assert bound.name == expected
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
             shell_face_name(Face(owner, selector), names)
