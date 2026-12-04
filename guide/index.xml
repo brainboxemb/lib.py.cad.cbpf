@@ -384,9 +384,29 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.&lt;/p&gt;
 					&lt;td&gt;Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
+					&lt;td&gt;S85&lt;/td&gt;
+					&lt;td&gt;Imported Python model libraries and fixed dimensional constants (#176)&lt;/td&gt;
+					&lt;td&gt;Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S86&lt;/td&gt;
+					&lt;td&gt;Composed geometry and Boolean patterns (#372; #371 dependent)&lt;/td&gt;
+					&lt;td&gt;Next; review native capability and public composition&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S87&lt;/td&gt;
+					&lt;td&gt;Shell inner/outer face references (#327)&lt;/td&gt;
+					&lt;td&gt;Planned&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S88&lt;/td&gt;
+					&lt;td&gt;Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326)&lt;/td&gt;
+					&lt;td&gt;Planned after S87; use production parity&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
 					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Remaining modeling and consumer requirements&lt;/td&gt;
-					&lt;td&gt;Reconcile with actual open issues, not old step reservations&lt;/td&gt;
+					&lt;td&gt;Corner radius + sketch mirror saved edits (#369), remaining requirements&lt;/td&gt;
+					&lt;td&gt;Bounded feature; lower priority&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
@@ -396,20 +416,18 @@ qualification. Keep build.yml branch-local, final qualification in ci.yml,
 and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently
 qualified the S83 root layout (47327918934). #349 remains open for generic
 datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.&lt;/p&gt;
+&lt;h2 data-hextra-search-id=&#34;parallel-test-infrastructure-independent-of-modeling-step-order&#34;&gt;Parallel test infrastructure (independent of modeling step order)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;parallel-test-infrastructure-independent-of-modeling-step-order&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#parallel-test-infrastructure-independent-of-modeling-step-order&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Maintainer-approved 2026-12-04: &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/374&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;#374&lt;/a&gt; tracks T01–T10 in a separate continuing chat. See &lt;a href=&#34;design/test-infrastructure-program.md&#34;&gt;the program&lt;/a&gt; for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;backlog-and-open-requirements&#34;&gt;Backlog and open requirements&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;backlog-and-open-requirements&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#backlog-and-open-requirements&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
 S84 addresses the bounded documentation/readability and test-ownership review.
-After S84, review modeling priorities with the maintainer; the remaining
-backlog items are not allocated step numbers.&lt;/p&gt;
+The maintainer prioritized S85–S88 on 2026-12-04. Qualification and concrete consumer regressions belong to each step, not a separate maintenance milestone.&lt;/p&gt;
 &lt;p&gt;Current consumer reconciliation (2026-12-04): CAD #385 also merged after
 full catalog regression 47331711559. Exact-arc control remains editable;
 new native radius/mirror gap #369 and imported fixed-dimension constants
-#176 are distinct from the accepted Center Coupler baseline. Proposed next
-review: #369 exact native replay and #176 explicit fixed scalar; then #327
-Shell inner/outer face provenance and dependent #326 native Boss for Pi
-Enclosure. Wall Hook #253 requires a current-revision actual consumer rerun
+#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. #176 is resolved in Forge S85 for ordinary canonical fixed numbers; actual CAD consumer migration remains independent. Next #372, then #327 and the complete production plastic geometry family #326. #369 is deferred. Wall Hook #253 requires a current-revision actual consumer rerun
 before a new implementation, since the original numbered-edge parser case
-is covered in Forge. No new modeling scope or step number is approved here.&lt;/p&gt;
+is covered in Forge. Specific new public contracts remain subject to design approval.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -424,7 +442,7 @@ is covered in Forge. No new modeling scope or step number is approved here.&lt;/
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Edge / feature parity and generated topology&lt;/td&gt;
-					&lt;td&gt;#261, #184, #294, #327, #326&lt;/td&gt;
+					&lt;td&gt;#261, #184, #294, #327, #326, #372, #371&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Sketch transformations and profile selection&lt;/td&gt;
@@ -432,11 +450,11 @@ is covered in Forge. No new modeling scope or step number is approved here.&lt;/
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Parameter and component dependencies&lt;/td&gt;
-					&lt;td&gt;#176, #145, #122, #288, #314&lt;/td&gt;
+					&lt;td&gt;#145, #122, #288, #314; #176 accepted in S85&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Runtime and test architecture&lt;/td&gt;
-					&lt;td&gt;#201, #347, #246&lt;/td&gt;
+					&lt;td&gt;#374, #201, #347, #246&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Forge-owned knowledge / authoring&lt;/td&gt;
