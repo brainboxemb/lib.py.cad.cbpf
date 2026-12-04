@@ -148,3 +148,20 @@ def test_unqualified_native_flip_is_rejected_before_geometry_plan():
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+
+
+def test_group_selects_union_without_dropping_invalid_member():
+    faces = [
+        {"name": "top", "exact": True, "plane_normal": [0, 0, 1]},
+        {"name": "x", "exact": True, "plane_normal": [1, 0, 0]},
+        {"name": "y", "exact": True, "plane_normal": [0, 1, 0]},
+    ]
+    edges = [
+        {"index": 1, "name": "top|x"},
+        {"index": 2, "name": "top|y"},
+    ]
+    top = Edges.from_faces(Faces.TOP)
+    right = Edges.from_faces(Faces.RIGHT)
+    assert select_edges(right + top + right, edges, faces) == (1, 2)
+    with pytest.raises(ForgeError):
+        select_edges(top + Edges.from_faces(Faces.BOTTOM), edges, faces)

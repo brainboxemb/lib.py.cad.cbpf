@@ -29,6 +29,9 @@ class Edges:
         "vertices",
         "profile",
         "between",
+        "at_start",
+        "at_end",
+        "union",
     ]
     faces: tuple[Faces, ...] = ()
     points: tuple[tuple[float, float, float], ...] = ()
@@ -36,6 +39,7 @@ class Edges:
 
     names: tuple[str | VertexReference | SegmentReference, ...] = ()
     sides: Literal["both"] = "both"
+    members: tuple[Edges, ...] = ()
 
     VERTICAL: ClassVar[Edges]
     HORIZONTAL: ClassVar[Edges]
@@ -120,6 +124,31 @@ class Edges:
                 )
                 and self.sides == "both"
             )
+        elif self.kind in ("at_start", "at_end"):
+            valid = (
+                not self.faces
+                and not self.points
+                and self.direction is None
+                and isinstance(self.names, tuple)
+                and len(self.names) == 1
+                and isinstance(self.names[0], str)
+                and bool(self.names[0].strip())
+                and self.sides == "both"
+            )
+        elif self.kind == "union":
+            valid = (
+                not self.faces
+                and not self.points
+                and self.direction is None
+                and not self.names
+                and self.sides == "both"
+                and isinstance(self.members, tuple)
+                and len(self.members) >= 2
+                and all(
+                    isinstance(member, Edges) and member.kind != "union"
+                    for member in self.members
+                )
+            )
         elif self.kind == "between":
             valid = (
                 not self.faces
@@ -132,6 +161,8 @@ class Edges:
                 and self.sides == "both"
             )
         elif self.names or self.sides != "both":
+            valid = False
+        if self.kind != "union" and self.members:
             valid = False
         if not valid:
             raise ForgeError(
@@ -189,6 +220,26 @@ class Edges:
         """Select the extrusion edge from two exactly named adjacent segments."""
         return cls("between", names=(first, second))
 
+    @classmethod
+    def at_start(cls, segment: str) -> Edges:
+        """Select the extrusion edge at the authored segment start vertex."""
+        return cls("at_start", names=(segment,))
+
+    @classmethod
+    def at_end(cls, segment: str) -> Edges:
+        """Select the extrusion edge at the authored segment end vertex."""
+        return cls("at_end", names=(segment,))
+
+    def __add__(self, other: Edges) -> Edges:
+        """Combine selectors without changing either operand."""
+        if not isinstance(other, Edges):
+            return NotImplemented
+        return Edges("union", members=self.constituents() + other.constituents())
+
+    def constituents(self) -> tuple[Edges, ...]:
+        """Return the flat ordered selectors composing this selection."""
+        return self.members if self.kind == "union" else (self,)
+
     def to_dict(self) -> dict[str, object]:
         """Retain the semantic selection for inspection."""
         result: dict[str, object] = {
@@ -196,6 +247,8 @@ class Edges:
             "faces": [face.value for face in self.faces],
             "points": [list(point) for point in self.points],
         }
+        if self.members:
+            result["members"] = [member.to_dict() for member in self.members]
         if self.direction is not None:
             result["direction"] = list(self.direction)
         if self.names:

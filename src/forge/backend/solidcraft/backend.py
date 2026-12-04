@@ -598,17 +598,23 @@ class SolidCraftBackend(Backend):
                         {"command": "model.faces", "params": {"body": target}},
                     )
                 )
-                command = command.bind_edges(
-                    bind_named_edges(
-                        step.named_picks,
-                        named_observed[step.named_source],
-                        edges["edges"],
-                        faces["faces"],
-                        step.named_transforms,
-                    )
-                    if step.named_source is not None
-                    else select_edges(command.selection, edges["edges"], faces["faces"])
-                )
+                selected_edges: list[int] = []
+                for member, picks in zip(
+                    command.selection.constituents(), step.named_groups, strict=True
+                ):
+                    if picks:
+                        assert step.named_source is not None
+                        indices = bind_named_edges(
+                            picks,
+                            named_observed[step.named_source],
+                            edges["edges"],
+                            faces["faces"],
+                            step.named_transforms,
+                        )
+                    else:
+                        indices = select_edges(member, edges["edges"], faces["faces"])
+                    selected_edges.extend(indices)
+                command = command.bind_edges(tuple(dict.fromkeys(selected_edges)))
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
             if step.named_feature is not None or step.pattern_source:

@@ -81,6 +81,7 @@ class PlannedCommand:
     pattern_source: bool = False
     pattern_path: SketchIR | None = None
     named_picks: tuple[NamedPick, ...] = ()
+    named_groups: tuple[tuple[NamedPick, ...], ...] = ()
     named_source: int | None = None
     named_transforms: tuple[Matrix4, ...] = ()
     hole_face: Face | None = None
@@ -555,13 +556,25 @@ class ShapeTranslator:
                     "Chamfer flip is not qualified on SolidCraft 0.50.0 (#184).",
                     "backend_translation",
                 )
-            picks = (
-                plan_named_edges(
-                    geometry.source, geometry.edges, position, self._extrude.translate
+            members = geometry.edges.constituents()
+            if geometry.edges.kind == "union" and any(
+                member.kind == "points" for member in members
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Compose semantic edge selections, not fixed point picks.",
+                    "backend_translation",
                 )
-                if geometry.edges.kind in ("vertices", "profile", "between")
+            groups = tuple(
+                plan_named_edges(
+                    geometry.source, member, position, self._extrude.translate
+                )
+                if member.kind
+                in ("vertices", "profile", "between", "at_start", "at_end")
                 else ()
+                for member in members
             )
+            picks = tuple(dict.fromkeys(pick for group in groups for pick in group))
             source = self._realize(geometry.source, position, commands, copies)
             provenance, transforms = (
                 _named_origin(commands, source) if picks else (None, ())
@@ -582,6 +595,7 @@ class ShapeTranslator:
                     source,
                     expected_name=shape.name,
                     named_picks=picks,
+                    named_groups=groups,
                     named_source=provenance,
                     named_transforms=transforms,
                 )

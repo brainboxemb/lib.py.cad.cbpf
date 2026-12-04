@@ -37,3 +37,8 @@ usage:
       from forge import Edges, Polygon2D
       body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
       model = body.fillet(2, edges=Edges.between("a", "b"))
+  - description: Select the extrusion edge at a directed segment endpoint. Combine selectors with + for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.
+    code: |
+      from forge import Edges, Polygon2D
+      body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
+      model = body.fillet(2, edges=Edges.at_start("a") + Edges.at_end("b"))

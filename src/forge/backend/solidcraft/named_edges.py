@@ -108,10 +108,21 @@ def plan_named_edges(
             )
         vertex = contour.vertices[index]
         names = (vertex.name,)
+    elif selection.kind in ("at_start", "at_end"):
+        (segment,) = names
+        matches = [i for i, item in enumerate(contour.segments) if item.name == segment]
+        if len(matches) != 1:
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected one exact authored segment name.",
+                "backend_translation",
+            )
+        index = (matches[0] + (selection.kind == "at_end")) % len(contour.vertices)
+        names = (contour.vertices[index].name,)
     for name in names:
         if not isinstance(name, str):
             raise _unsupported()
-        if selection.kind in ("vertices", "between"):
+        if selection.kind in ("vertices", "between", "at_start", "at_end"):
             matches = [
                 i for i, vertex in enumerate(contour.vertices) if vertex.name == name
             ]

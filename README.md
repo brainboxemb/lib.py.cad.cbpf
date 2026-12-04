@@ -1,5 +1,3 @@
-# Step0064 — Native edge resolution and modifier parity
+# Step0065 — Composed semantic edges and segment endpoints
 
-Change 0087, #262/#253. Preserve public edge semantics while resolving numbered
-native adjacency against exact observed faces. Candidate qualification pending.
-See the design log for production comparison and outstanding evidence.
+Changes 0087–0088, #260/#265. Candidate only, based on unqualified S64.

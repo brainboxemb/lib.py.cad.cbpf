@@ -532,7 +532,8 @@ class Shape:
     ) -> Shape:
         """Round selected edges with one exact radius in mm.
 
-        Native tangent chaining is disabled. A list of XYZ points selects
+        Combine named or semantic selections with +. Native tangent chaining
+        is disabled. A list of XYZ points selects
         fixed locations in the owning component's coordinates.
         """
         return self._edge_modifier("fillet", radius, edges)
@@ -572,7 +573,34 @@ class Shape:
             selection = Edges.from_anchor(edges)
         else:
             selection = edges
-        if isinstance(selection, Edges) and selection.kind in ("vertices", "profile"):
+        if isinstance(selection, Edges):
+            selection = self._normalize_edges(selection)
+        result = Shape(
+            ShapeIR(
+                EdgeModifierIR(
+                    self._intent,
+                    dimension_value(size),
+                    selection,
+                    kind=kind,
+                    distance2=None if distance2 is None else dimension_value(distance2),
+                    flip=flip,
+                ),
+                name=self.name,
+            )
+        )
+        register(result, self)
+        return result
+
+    def _normalize_edges(self, selection: Edges) -> Edges:
+        """Resolve authored names and ownership independently for each member."""
+        if selection.kind == "union":
+            return replace(
+                selection,
+                members=tuple(
+                    self._normalize_edges(member) for member in selection.members
+                ),
+            )
+        if selection.kind in ("vertices", "profile"):
             collection = (
                 self.vertices if selection.kind == "vertices" else self.segments
             )
@@ -602,21 +630,7 @@ class Shape:
                     )
                 names.extend(name for name in matches if name not in names)
             selection = replace(selection, names=tuple(names))
-        result = Shape(
-            ShapeIR(
-                EdgeModifierIR(
-                    self._intent,
-                    dimension_value(size),
-                    selection,
-                    kind=kind,
-                    distance2=None if distance2 is None else dimension_value(distance2),
-                    flip=flip,
-                ),
-                name=self.name,
-            )
-        )
-        register(result, self)
-        return result
+        return selection
 
     def _pattern_source(
         self, source: Shape | PlacedHole | None, feature: Feature | None

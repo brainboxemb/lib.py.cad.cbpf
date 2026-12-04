@@ -1,6 +1,6 @@
 import pytest
 
-from forge import Edges, ForgeError, Polygon2D
+from forge import ArcTo, Close, Edges, ForgeError, LineTo, Path2D, Polygon2D, Start
 from forge.backend.solidcraft.translators import ShapeTranslator
 from forge.ir.model import ModelIR
 
@@ -45,3 +45,113 @@ def test_between_does_not_invent_removed_rounded_vertex():
     model = body.fillet(2, edges=Edges.between("a", "b")).to_ir()
     with pytest.raises(ForgeError):
         ShapeTranslator().translate(ModelIR((model,)))
+
+
+@pytest.mark.parametrize(
+    ("selector", "pair", "vertex"),
+    [
+        (Edges.at_start("a"), ("d", "a"), "a"),
+        (Edges.at_end("a"), ("a", "b"), "b"),
+        (Edges.at_end("d"), ("d", "a"), "a"),
+        (Edges.at_start("c"), ("b", "c"), "c"),
+    ],
+)
+def test_endpoint_matches_shared_vertex(selector, pair, vertex):
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    intent = body.fillet(2, edges=selector).to_ir()
+    plan = ShapeTranslator().translate(ModelIR((intent,)))
+    reference = body.fillet(2, edges=Edges.between(*pair)).to_ir()
+    expected = ShapeTranslator().translate(ModelIR((reference,)))
+    assert plan[-1].named_picks == expected[-1].named_picks
+    assert plan[-1].named_picks[0].name == vertex
+    assert intent.geometry.edges.kind == selector.kind
+
+
+def test_endpoint_composition_retains_members_and_deduplicates_provenance():
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    first = Edges.at_start("a")
+    combined = first + Edges.at_end("d") + Edges.between("b", "c")
+    intent = body.chamfer(1, edges=combined).to_ir()
+    assert first.kind == "at_start"
+    assert intent.geometry.edges.to_dict()["members"] == [
+        member.to_dict() for member in combined.members
+    ]
+    plan = ShapeTranslator().translate(ModelIR((intent,)))
+    assert len(plan[-1].named_groups) == 3
+    assert len(plan[-1].named_picks) == 2
+
+
+@pytest.mark.parametrize("selector", [Edges.at_start("missing"), Edges.at_end("*")])
+def test_missing_endpoint_is_not_guessed(selector):
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    intent = body.fillet(2, edges=selector).to_ir()
+    with pytest.raises(ForgeError, match="exact authored segment"):
+        ShapeTranslator().translate(ModelIR((intent,)))
+
+
+def test_endpoint_does_not_invent_removed_rounded_vertex():
+    body = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0, 3)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    intent = body.fillet(2, edges=Edges.at_end("a")).to_ir()
+    with pytest.raises(ForgeError):
+        ShapeTranslator().translate(ModelIR((intent,)))
+
+
+def test_reversed_segment_traversal():
+    body = Path2D(
+        [
+            Start(0, 0),
+            LineTo(0, 40, name="left"),
+            LineTo(60, 40, name="top"),
+            LineTo(60, 0, name="right"),
+            Close(name="bottom"),
+        ]
+    ).extrude(15)
+    first = body.chamfer(1, edges=Edges.at_start("right")).to_ir()
+    second = body.chamfer(1, edges=Edges.between("top", "right")).to_ir()
+    a = ShapeTranslator().translate(ModelIR((first,)))[-1].named_picks
+    b = ShapeTranslator().translate(ModelIR((second,)))[-1].named_picks
+    assert a == b
+
+
+def test_arc_endpoint_retains_sharp_vertex():
+    body = Path2D(
+        [
+            Start(0, 0),
+            LineTo(30, 0, name="base"),
+            ArcTo(through=(35, 10), end=(30, 20), name="curve"),
+            LineTo(0, 20, name="top"),
+            Close(name="left"),
+        ]
+    ).extrude(15)
+    a = body.fillet(1, edges=Edges.at_end("curve")).to_ir()
+    b = body.fillet(1, edges=Edges.at_start("top")).to_ir()
+    assert (
+        ShapeTranslator().translate(ModelIR((a,)))[-1].named_picks
+        == ShapeTranslator().translate(ModelIR((b,)))[-1].named_picks
+    )
+
+
+def test_group_preserves_typed_reference_ownership():
+    first = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    other = Polygon2D(
+        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
+    ).extrude(15)
+    selection = Edges.at_end("b") + Edges.from_vertices(other.vertices["a"])
+    with pytest.raises(ForgeError, match="another contour"):
+        first.fillet(1, edges=selection)
+
+
+def test_invalid_endpoint_selector():
+    for value in ("", " ", 3):
+        with pytest.raises(ForgeError):
+            Edges.at_start(value)

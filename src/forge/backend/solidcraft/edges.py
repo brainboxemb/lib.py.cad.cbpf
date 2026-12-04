@@ -21,6 +21,14 @@ def select_edges(
     selection: Edges, edges: list[dict[str, Any]], faces: list[dict[str, Any]]
 ) -> tuple[int, ...]:
     """Bind the owner-local selector to actual native edge indices."""
+    if selection.kind == "union":
+        return tuple(
+            dict.fromkeys(
+                index
+                for member in selection.members
+                for index in select_edges(member, edges, faces)
+            )
+        )
     by_name: dict[str, dict[str, Any]] = {}
     for face in faces:
         name = face.get("name")
