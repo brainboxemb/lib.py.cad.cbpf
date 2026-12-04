@@ -28,8 +28,16 @@ def test_active_box_declarations_match_independent_verifications() -> None:
     expected = {
         "TEST-BOX-API-INTENT": ["VER-BOX-API-INTENT"],
         "TEST-BOX-NATIVE-GEOMETRY": ["VER-BOX-NATIVE-GEOMETRY"],
+        "TEST-BOX-API-DIMENSIONS": ["VER-BOX-API-DIMENSIONS"],
+        "TEST-SC-BOX-ANCHOR-EDIT": ["VER-SC-BOX-ANCHOR-EDIT"],
     }
     assert all(by_id.get(identifier) == refs for identifier, refs in expected.items())
+    assert by_id["TEST-HOLE-COPY-IDENTITY"] == ["VER-HOLE-COPY-IDENTITY"]
+    assert by_id["TEST-SHELL-NATIVE-FACE-ATTACHMENT"] == [
+        "VER-SHELL-NATIVE-FACE-SELECT",
+        "VER-SHELL-NATIVE-ATTACHED-CUTS",
+    ]
+    assert not any("VER-HOLE-UNSUPPORTED-PATTERN" in refs for refs in by_id.values())
 
 
 def test_logical_identity_survives_file_and_function_rename(tmp_path: Path) -> None:
