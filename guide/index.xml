@@ -401,12 +401,12 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.&lt;/p&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S88&lt;/td&gt;
 					&lt;td&gt;Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326)&lt;/td&gt;
-					&lt;td&gt;Candidate #387 / Change 0122; focused production and Boss.on native proof 47368542602 passed; full combined acceptance pending&lt;/td&gt;
+					&lt;td&gt;Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S89&lt;/td&gt;
-					&lt;td&gt;Parametric Path2D corner radii + native sketch mirror saved edits (#369)&lt;/td&gt;
-					&lt;td&gt;Maintainer priority: immediately after S88 acceptance and archive; isolate lowering vs solver, retain exact geometry&lt;/td&gt;
+					&lt;td&gt;Investigate corner radius and native mirror report (#369)&lt;/td&gt;
+					&lt;td&gt;Invalid CAD-model input proven; positive and negative regression qualification, Change 0129; CAD #408 owns correction&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Later&lt;/td&gt;
@@ -429,8 +429,8 @@ S84 addresses the bounded documentation/readability and test-ownership review.
 The maintainer prioritized S85–S88 on 2026-12-04. Qualification and concrete consumer regressions belong to each step, not a separate maintenance milestone.&lt;/p&gt;
 &lt;p&gt;Current consumer reconciliation (2026-12-04): CAD #385 also merged after
 full catalog regression 47331711559. Exact-arc control remains editable;
-new native radius/mirror gap #369 and imported fixed-dimension constants
-#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. #176 is resolved in Forge S85 for ordinary canonical fixed numbers; actual CAD consumer migration remains independent. #372 is closed after actual Center Coupler qualification; #327 is accepted in S87. Finish native plastics #326 in S88, then address #369 as the next modeling step (S89), per maintainer decision 2026-12-04. The independent CAD track can continue Edge and Corner Couplers with the qualified explicit-arc approach; no need to wait for S89. Wall Hook #253 requires a current-revision actual consumer rerun
+reported radius/mirror issue #369 (invalid CAD input, not a library gap) and imported fixed-dimension constants
+#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. #176 is resolved in Forge S85 for ordinary canonical fixed numbers; actual CAD consumer migration remains independent. #372 is closed after actual Center Coupler qualification; #327 is accepted in S87. S88 native plastics accepted. S89 investigation proved the original Small radii violate tangent order; valid radii pass native fillets and mirrors. CAD #408 owns the model correction. No Forge API change; Edge and Corner remain independent but must check their own radius domains. Wall Hook #253 requires a current-revision actual consumer rerun
 before a new implementation, since the original numbered-edge parser case
 is covered in Forge. Specific new public contracts remain subject to design approval.&lt;/p&gt;
 &lt;table&gt;
@@ -451,7 +451,7 @@ is covered in Forge. Specific new public contracts remain subject to design appr
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Sketch transformations and profile selection&lt;/td&gt;
-					&lt;td&gt;#369, #103, #303, #304, #297, #291&lt;/td&gt;
+					&lt;td&gt;#103, #303, #304, #297, #291&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;Parameter and component dependencies&lt;/td&gt;
