@@ -96,6 +96,7 @@ collections:
     - test_basic_3d_native.py
     - test_round_dimensions_native.py
   dimensioned-constants:
+    - test_imported_constants_native.py
     - test_dimensioned_constants_native.py
   straight-slots:
     - test_straight_slots_native.py
@@ -137,6 +138,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_imported_constants_native.py: [dimensioned-constants]
   tests/integration/backend/solidcraft/test_composed_cut_pattern_probe.py: [composed-cut-pattern]
   tests/integration/forge/test_historical_cap_native.py: [datum-through-all, sketch]
   tests/integration/retired/test_ellipse_shell_performance_hold.py: [shell, tube-family]
