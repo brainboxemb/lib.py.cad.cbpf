@@ -139,7 +139,15 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
         assert face.exact and face.name
         assert face.point[axis] == pytest.approx(coordinate)
         names.add(face.name)
-    assert not failures, (failures, _topology_diagnostic(backend))
+    if failures:
+        pytest.fail(
+            json.dumps(
+                {
+                    "failures": failures,
+                    "planes": _responses(backend, "model.faces")[-1]["faces"],
+                }
+            )
+        )
     assert len(names) == len(expected)
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:

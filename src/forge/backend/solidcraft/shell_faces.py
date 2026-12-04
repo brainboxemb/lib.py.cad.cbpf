@@ -73,7 +73,7 @@ def observe_shell_faces(
                     for face in after["faces"]
                     if face.get("name") == source.name and face.get("exact") is True
                 ]
-                if role == "outer"
+                if role in ("outer", "rim")
                 else generated
             )
             result[Faces(f"{role}_{cardinal.value}")] = tuple(

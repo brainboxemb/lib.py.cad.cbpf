@@ -54,7 +54,7 @@ def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
         "faces": [
             _face(0, "F1:bottom", -1, -15),
             _face(1, "F2:floor", 1, -13),
-            _face(2, "F2:rim", 1, 15),
+            _face(2, "F1:top", 1, 15),
             _face(3, "F3:unrelated", 1, -13),
         ],
     }
