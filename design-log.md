@@ -1,4 +1,4 @@
-# Current design log — Step0085 (S80–S85 decisions)
+# Current design log — Step0086 (S80–S86 decisions)
 
 Design PR #332 records the two-section contract and retained seam acceptance. Loft([foot, tip], name=None) is the initial review candidate. Keep both owner-local symbolic sketch offsets and order; consume both roots. No generic feature manager, rails, arbitrary frame or approximated slices. Dependent on provisional S79; incorporate all S79 corrections before acceptance. No qualification results claimed.
 
@@ -80,4 +80,26 @@ operand supplies the dimension. Explicit conflicting units and ambiguous
 products remain rejected. No new IR/backend dependency or public export.
 Ordinary imported constants use canonical mm/degrees, not name-derived
 noncanonical conversions. Exact production parity of every new symbolic
-function combination is not claimed. Qualification pending.
+function combination is not claimed. Qualified in PR #373 and permanent run
+47340636279, with 392 primary native tests and three saved edits of an imported
+constant pattern; extended run 47341182057 passed. Immutable S85 snapshot
+c3458f1360f5f3eaba64eef70535c8489f975e6c matches the accepted source tree.
+
+## Step0086 — composed cut feature patterns
+
+Change 0114 / #372, maintainer approved 2026-12-04. Production pin
+`538faa7e999b5b40c111d1a7c105bbceb15c7ce5` exposes multiple feature pattern
+sources and its SolidCraft adapter emits an ordered native feature list.
+DEV preserves the existing single authored applied-cutter source and
+observed native IDs, rather than adding production's public list syntax.
+For an exact selected rectangular cut of an unnamed translated union of
+cylinder and cone leaves, subtract the leaves in authored order and repeat
+their observed features in one native pattern. Native multi-feature saved
+edits proved in 47346190505; public initial proof 47347485069. No IR changes.
+Unpatterned Booleans retain their existing lowering. Mixed, named, copied
+or otherwise unsupported composite tools, circular/path group patterns
+and consumption of terminal body-pattern results remain outside the
+qualified contract. #371 specialized hole API is not needed for this
+consumer pattern; actual catalog migration remains independent.
+Change 0109 / #379 is included as approved archive checkout maintenance;
+no modification to S85's accepted tree or tag.

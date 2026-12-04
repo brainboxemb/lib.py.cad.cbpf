@@ -25,8 +25,8 @@ def test_named_cut_is_distinct_from_body():
     result = plate.linear_pattern(feature=hole, count=4, spacing=30, direction=Axis.X)
     plan = ShapeTranslator().translate_shape(result.to_ir())
     assert plan[1].named_feature == "hole"
-    assert plan[-1].command.feature_source == 1
-    bound = plan[-1].command.bind("plate", None).bind_feature("ObservedCut")
+    assert plan[-1].command.feature_sources == (1,)
+    bound = plan[-1].command.bind("plate", None).bind_features(("ObservedCut",))
     assert bound.to_dict()["params"]["features"] == ["ObservedCut"]
     assert "bodies" not in bound.to_dict()["params"]
 

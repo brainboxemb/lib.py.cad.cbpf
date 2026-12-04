@@ -107,3 +107,12 @@ work performed during CI, necessary dependency waits versus avoidable idle or
 polling, unnecessary design/test complexity, independent decisions and next-step
 improvements. Distinguish unavailable measurements from observed facts. This
 is normal step completion reporting, not a separate milestone or CI gate.
+
+## Parallel development workstreams
+
+Maintainer-approved 2026-12-04; see [test infrastructure program](docs/design/test-infrastructure-program.md) and #374. The modeling and test-infrastructure chats are separate continuing workstreams on the same authoritative dev branch. A continuation request resumes the assigned workstream; do not switch tracks or assume responsibility for the other chat's PRs.
+
+- Modeling owns production source, API, new feature tests, step numbers, and accepted snapshot publication. The test track owns shared fixtures, test tooling, traceability and explicitly scoped migration of existing tests. Neither track waits for the entire backlog of the other.
+- Use short-lived issue PRs, inspect live PRs before editing shared files, coordinate overlapping test families, and refresh against current dev before acceptance. Test-only software merges must not race a modeling step's permanent qualification/archive; agree a compatible integration boundary. Never advance step.txt or overwrite an accepted snapshot from the test track. If the current step is already archived, stage the qualified test changes for the next modeling snapshot rather than publishing a different tree under the same step.
+- New infrastructure is initially additive/advisory. Keep existing qualification gates, unique assertions and independent geometric expectations. Gradually enforce approved contracts for new or migrated tests; existing legacy debt is not a reason to block unrelated modeling.
+- In both chats, "ga verder en probeer 30 minuten door te gaan" invokes the autonomous workflow above. Use the approximately 30-minute productive-work target when the session permits it. Continue approved independent work during CI, record progress in issue/change documentation, and report actual completion, evidence, waits, decisions and next action. Do not promise unattended work or invent elapsed time.

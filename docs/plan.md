@@ -13,8 +13,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open |
 | S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified |
 | S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 |
-| S85 | Imported Python model libraries and fixed dimensional constants (#176) | Approved ordinary Python authoring; implementation PR #373, Change 0108 |
-| S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Next; review native capability and public composition |
+| S85 | Imported Python model libraries and fixed dimensional constants (#176) | Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified |
+| S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Candidate #383; four-grid focused proof 47348242810 passed; full qualification pending; incorporates Changes 0109 (#379) and 0115 (#384) |
 | S87 | Shell inner/outer face references (#327) | Planned |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Planned after S87; use production parity |
 | Later | Corner radius + sketch mirror saved edits (#369), remaining requirements | Bounded feature; lower priority |
@@ -26,6 +26,10 @@ and work through independent packages during CI. Consumer #380 merged on exp wit
 qualified the S83 root layout (47327918934). #349 remains open for generic
 datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
 
+## Parallel test infrastructure (independent of modeling step order)
+
+Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/374) tracks T01–T10 in a separate continuing chat. See [the program](design/test-infrastructure-program.md) for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.
+
 ## Backlog and open requirements
 
 Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
@@ -35,7 +39,7 @@ The maintainer prioritized S85–S88 on 2026-12-04. Qualification and concrete c
 Current consumer reconciliation (2026-12-04): CAD #385 also merged after
 full catalog regression 47331711559. Exact-arc control remains editable;
 new native radius/mirror gap #369 and imported fixed-dimension constants
-#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. Address #176 first, then #372, #327 and the complete production plastic geometry family #326. #369 is deferred. Wall Hook #253 requires a current-revision actual consumer rerun
+#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. #176 is resolved in Forge S85 for ordinary canonical fixed numbers; actual CAD consumer migration remains independent. Next #372, then #327 and the complete production plastic geometry family #326. #369 is deferred. Wall Hook #253 requires a current-revision actual consumer rerun
 before a new implementation, since the original numbered-edge parser case
 is covered in Forge. Specific new public contracts remain subject to design approval.
 
@@ -44,8 +48,8 @@ is covered in Forge. Specific new public contracts remain subject to design appr
 | CAD consumer parity and associative placement | #349, #210, #249, #302; #180 consumer baseline accepted |
 | Edge / feature parity and generated topology | #261, #184, #294, #327, #326, #372, #371 |
 | Sketch transformations and profile selection | #369, #103, #303, #304, #297, #291 |
-| Parameter and component dependencies | #176, #145, #122, #288, #314 |
-| Runtime and test architecture | #201, #347, #246 |
+| Parameter and component dependencies | #145, #122, #288, #314; #176 accepted in S85 |
+| Runtime and test architecture | #374, #201, #347, #246 |
 | Forge-owned knowledge / authoring | #339 |
 | Licensing | #359 |
 

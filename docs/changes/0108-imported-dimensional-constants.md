@@ -97,3 +97,27 @@ REQ-001/002/013/018/021/024/026. No new module or IR/backend type.
 Preferred scope: no changes to Python import machinery, automatic parameter ownership,
 native command vocabulary, model geometry, frozen snapshots, production
 Forge or main release lane. No broad parameter refactor.
+
+## Accepted evidence and retrospective
+
+Merged #373 into dev at `f3fcb496ff881cf2185fbb9c4841eda9e0feca28`.
+The tested PR tree and archive tag tree match exactly.
+Focused 47339837306: 32.3s, 1087 unit, 54 integration, 155 tooling passed.
+Full 47340063142: 138.1s, 392 primary native tests, 26 composition cases;
+permanent 47340636279: 159.2s, publication and archive passed.
+Extended 47341182057 passed. Snapshot tag `snapshot/step0085` points to
+`c3458f1360f5f3eaba64eef70535c8489f975e6c`.
+The native regression changes 250/5 to 354/15, 450/8 and back to 250/5
+(length/key height), proving 2/3/4/2 instances, width/height and two editable
+names after reopen. CAD consumer PR #386 is not modified or requalified.
+
+The first focused run failed only on Ruff formatting (0.2s checks, 15s
+workflow); corrected before native qualification. No native retry or new
+feasibility PR. One implementation PR, 31 added and 2 removed functional
+resolver lines plus a literal docstring clarification. S86 native design
+preparation continued during CI (issue #372). Some waiting was necessary for
+full current-head CI and archive; exact active/idle work durations were not
+instrumented. Archive checkout fetch took 216.5s, whereas append/tag push
+was approximately 3s; #347 tracks this avoidable infrastructure cost.
+The separate Pages dispatch was cancelled; publication to build/dev is verified.
+No main promotion, new public API or import machinery change.
