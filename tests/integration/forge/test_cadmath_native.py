@@ -79,7 +79,7 @@ def test_native_round_ties(native_case, native_query, forge_session):
     Then: Both agree with independently specified tie results.
     """
     output, command = native_case("parameter_math_round_ties")
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command) as (_, backend):
         cases = ((2.5, 3), (3.5, 4), (-2.5, -3), (-3.5, -4))
         for index, (value, expected) in enumerate(cases):
             name = f"tie_{index}"
