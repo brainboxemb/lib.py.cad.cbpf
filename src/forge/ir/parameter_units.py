@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from dataclasses import fields, is_dataclass
 
-from forge.ir.parameter import ParameterIR, unit_role
+from forge.ir.parameter import DimensionedLiteralIR, ParameterIR, unit_role
 from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
 from forge.ir.shape import BodyPatternIR, BodyRotateIR, CountersinkIR
 from forge.ir.sketch_pattern import CircularPatternIR, RectangularPatternIR
@@ -44,6 +44,9 @@ def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
             resolved[value.name] = ParameterIR(
                 value.name, value.expression, unit if value.unit is None else value.unit
             )
+        elif isinstance(value, DimensionedLiteralIR):
+            if unit_role(value.unit) != unit:
+                raise _unit_error("dimensioned literal", unit, value.unit)
         elif isinstance(value, BinaryIR):
             left, right = operand_units(value, unit)
             visit(value.left, left)
@@ -144,6 +147,8 @@ def _geometry_scalars(
 
 
 def _unit_hint(value: ScalarIR) -> str | None:
+    if isinstance(value, DimensionedLiteralIR):
+        return unit_role(value.unit)
     if isinstance(value, ParameterIR):
         return (
             unit_role(value.unit)

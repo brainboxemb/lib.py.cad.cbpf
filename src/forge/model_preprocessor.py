@@ -2,7 +2,7 @@
 
 import ast
 
-from forge.model_parser import parameter_candidates
+from forge.model_parser import dimensioned_constant_candidates, parameter_candidates
 
 BINDING_NAME = "_forge_bind_parameter"
 ROOT_BINDING_NAME = "_forge_bind_root"
@@ -29,7 +29,7 @@ def preprocess_model(
                 ast.Name(id=binding, ctx=ast.Load()), function
             )
             selected.args.insert(0, function)
-    for node in parameter_candidates(tree):
+    for node in (*parameter_candidates(tree), *dimensioned_constant_candidates(tree)):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
         assert isinstance(target, ast.Name)
         assert node.value is not None

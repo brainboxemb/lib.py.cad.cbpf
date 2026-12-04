@@ -8,7 +8,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Literal, TypeAlias
 
-from forge.ir.parameter import ParameterIR
+from forge.ir.parameter import DimensionedLiteralIR, ParameterIR, unit_from_name
 from forge.ir.scalar import (
     BinaryIR,
     FunctionIR,
@@ -115,7 +115,7 @@ class Parameter(Expression):
         """
         super().__init__(
             ParameterIR(
-                name, _scalar_ir(value), _unit_from_name(name) if unit is None else unit
+                name, _scalar_ir(value), unit_from_name(name) if unit is None else unit
             )
         )
 
@@ -193,7 +193,17 @@ def round_dimension(
 
 
 def bind_parameter(name: str, value: object) -> object:
-    """Bind a direct public assignment; leave ordinary non-scalars unchanged."""
+    """Bind a parameter or a non-editable dimensioned module constant."""
+    if name.isupper():
+        unit = unit_from_name(name)
+        if (
+            unit not in (None, "")
+            and isinstance(value, (int, float))
+            and not isinstance(value, bool)
+        ):
+            assert unit is not None
+            return Expression(DimensionedLiteralIR(value, unit))
+        return value
     if isinstance(value, Parameter) and isinstance(value.ir, ParameterIR):
         if value.ir.name == name:
             return value
@@ -218,12 +228,3 @@ def _scalar_ir(value: Scalar) -> ScalarIR:
     if isinstance(value, Expression):
         return value.ir
     return LiteralIR(value)
-
-
-def _unit_from_name(name: str) -> str | None:
-    suffix = name.rsplit("_", 1)[-1] if "_" in name else None
-    if suffix in ("count", "ratio"):
-        return ""
-    if suffix in ("mm", "cm", "m", "in", "ft", "deg", "rad"):
-        return suffix
-    return None

@@ -1,7 +1,7 @@
 """Render neutral expressions only at the SolidCraft translation boundary."""
 
 from forge.backend.solidcraft.commands.parameters import AddParameterCommand
-from forge.ir.parameter import ParameterIR, unit_role
+from forge.ir.parameter import DimensionedLiteralIR, ParameterIR, unit_role
 from forge.ir.parameter_units import function_units, operand_units
 from forge.ir.scalar import (
     BinaryIR,
@@ -78,6 +78,8 @@ def cylinder_base(
 
 
 def _expression(value: ScalarIR, unit: str) -> str:
+    if isinstance(value, DimensionedLiteralIR):
+        return f"{_number(value.value)} {value.unit}".rstrip()
     if isinstance(value, LiteralIR):
         return f"{_number(value.value)} {unit}".rstrip()
     if isinstance(value, ParameterIR):

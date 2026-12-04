@@ -1,3 +1,3 @@
-# Step0046 — Native Cone and Torus
+# Step0047 — Dimensioned constants
 
-Approved change 0069. Native cone/frustum and ring torus, with S45 symbolic bounds placement and existing Shape operations. Acceptance requires native geometry and parameter edit evidence; relative datum attachment and topology-changing apex edits are not yet qualified.
+Approved change 0070 (#176). Preserve unit intent of numeric uppercase module constants, without publishing editable parameters. The exact pitch/count consumer example and ordinary Python constant compatibility are acceptance tests. Based on accepted S46 697bfd57, including radius/diameter alternatives.

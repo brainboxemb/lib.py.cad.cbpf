@@ -8,7 +8,13 @@ description: |
   or to control the name and unit. Expressions remain symbolic.
   A lowercase name is public; uppercase constants and leading underscores
   are not automatically published. Only geometry-reachable declarations
-  become native parameters. Geometry uses canonical mm and degrees; an explicit display unit or suffix
+  become native parameters. Direct uppercase numeric module assignments with a
+  recognized length or angle suffix (for example PITCH_MM = 100) retain their
+  unit as non-editable literals, never as native parameters. Suffix matching
+  ignores case; unsuffixed or unitless uppercase constants remain plain Python
+  values. Module constants can be used inside functions and classes; automatic
+  wrapping of local variables and class attributes is not part of this contract.
+  Geometry uses canonical mm and degrees; an explicit display unit or suffix
   (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table.
   A numeric declaration uses its declared unit, whereas arithmetic literals
   in dimensional expressions are canonical mm or degrees. num() returns the
@@ -48,3 +54,6 @@ examples:
   - name: Function-based editable plate
     file: examples/parameter_plate_function/model.py
     expected_file: examples/parameter_plate_function/expected-ir.yml
+  - name: Dimensioned constant in native pattern count and spacing
+    file: examples/dimensioned_constants/model.py
+    expected_file: examples/dimensioned_constants/expected-ir.yml
