@@ -198,6 +198,57 @@ def select_provenance_edges(
     return tuple(result)
 
 
+def observe_join_inputs(
+    target_faces: list[dict[str, Any]],
+    tool_faces: list[dict[str, Any]],
+    first_selector: Faces,
+    second_selector: Faces,
+    previous: tuple[str, str | None] | None,
+    *,
+    select_tool: bool,
+) -> tuple[str, str | None]:
+    """Capture original operand faces before the join consumes the tool."""
+    target = _face_records(target_faces)
+    tool = _face_records(tool_faces)
+    first, second = (
+        (_exact_cardinal(target, first_selector), None)
+        if previous is None
+        else previous
+    )
+    for name in (first, second):
+        if name is not None and (
+            name not in target or target[name].get("exact") is not True or name in tool
+        ):
+            raise _invalid("Missing or overlapping receiver face lineage.")
+    if select_tool:
+        if second is not None:
+            raise _invalid("Join tool lineage was already captured.")
+        second = _exact_cardinal(tool, second_selector)
+        if second in target:
+            raise _invalid("Overlapping join operand face identities.")
+    return first, second
+
+
+def validate_join_result(
+    pair: tuple[str, str | None],
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+) -> int | None:
+    """Require surviving receiver lineage and exactly one established join edge."""
+    first, second = pair
+    if second is None:
+        records = _face_records(faces)
+        if first not in records or records[first].get("exact") is not True:
+            raise _invalid("Missing exact original receiver face lineage.")
+        return None
+    indices = select_provenance_edges(
+        frozenset((first,)), frozenset((second,)), edges, faces
+    )
+    if len(indices) != 1:
+        raise _invalid("Expected one exact surviving join edge.")
+    return indices[0]
+
+
 def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
     """Resolve native adjacency against complete observed face names.
 
@@ -236,6 +287,17 @@ def _face_records(faces: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     if not records:
         raise _invalid("Missing native faces.")
     return records
+
+
+def _exact_cardinal(records: dict[str, dict[str, Any]], selector: Faces) -> str:
+    matches = [
+        name
+        for name, face in records.items()
+        if _matches_normal(face.get("plane_normal"), _NORMALS[selector])
+    ]
+    if len(matches) != 1 or records[matches[0]].get("exact") is not True:
+        raise _invalid(f"Expected one exact {selector.value} operand face.")
+    return matches[0]
 
 
 def _matches_normal(normal: object, expected: tuple[int, int, int]) -> bool:

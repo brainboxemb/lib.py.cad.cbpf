@@ -18,7 +18,7 @@ from forge.backend import (
     PlacementResult,
 )
 from forge.backend.execution import BodyExecution
-from forge.backend.solidcraft.commands import Command, MoveCommand
+from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
@@ -56,9 +56,11 @@ from forge.backend.solidcraft.configuration import (
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import (
     generated_faces,
+    observe_join_inputs,
     select_edges,
     select_operation_edges,
     select_provenance_edges,
+    validate_join_result,
 )
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face, shell_descendants
@@ -89,6 +91,7 @@ from forge.backend.solidcraft.translators.datum import (
     plan_extrusion_datum,
 )
 from forge.backend.solidcraft.translators.parameters import translate_parameters
+from forge.backend.solidcraft.translators.shape import JoinEdgePlan
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
 from forge.ir.pose import Matrix4, Pose
@@ -638,6 +641,15 @@ class SolidCraftBackend(Backend):
             if isinstance(operand, int)
         )
         operation_faces: dict[int, frozenset[str]] = {}
+        join_required: dict[int, list[JoinEdgePlan]] = {}
+        join_observed: dict[JoinEdgePlan, tuple[str, str | None]] = {}
+        for step in plan:
+            for request in step.join_edges:
+                if request is not None:
+                    for join in request.joins:
+                        requests = join_required.setdefault(join, [])
+                        if request not in requests:
+                            requests.append(request)
         for step in plan:
             if step.named_source is not None:
                 current = required.get(step.named_source, ())
@@ -651,6 +663,34 @@ class SolidCraftBackend(Backend):
             tool = execution.operand(step.tool)
             live = execution.live
             command = step.command.bind(target, tool)
+            join_requests = join_required.get(index, [])
+            if join_requests:
+                if (
+                    not isinstance(command, CombineCommand)
+                    or command.operation != "join"
+                    or target is None
+                    or tool is None
+                ):
+                    raise self._invalid("Missing independent join operands.")
+                target_faces = self._payload(
+                    session.call(
+                        "execute", {"command": "model.faces", "params": {"body": target}}
+                    )
+                )["faces"]
+                tool_faces = self._payload(
+                    session.call(
+                        "execute", {"command": "model.faces", "params": {"body": tool}}
+                    )
+                )["faces"]
+                for request in join_requests:
+                    join_observed[request] = observe_join_inputs(
+                        target_faces,
+                        tool_faces,
+                        request.faces[0],
+                        request.faces[1],
+                        join_observed.get(request),
+                        select_tool=index == request.join,
+                    )
             if step.attachment is not None:
                 if not isinstance(command, AlignCommand) or target is None:
                     raise self._invalid("Expected one native attachment.")
@@ -770,14 +810,22 @@ class SolidCraftBackend(Backend):
                     )
                 )
                 selected_edges: list[int] = []
-                for member, picks, operation, pair in zip(
+                for member, picks, operation, pair, join_edge in zip(
                     command.selection.constituents(),
                     step.named_groups,
                     step.operation_sources,
                     step.face_pairs,
+                    step.join_edges or (None,) * len(step.named_groups),
                     strict=True,
                 ):
-                    if member.kind == "pair" and any(
+                    if join_edge is not None:
+                        joined = validate_join_result(
+                            join_observed[join_edge], edges["edges"], faces["faces"]
+                        )
+                        if joined is None:
+                            raise self._invalid("Missing observed join edge.")
+                        indices = (joined,)
+                    elif member.kind == "pair" and any(
                         face not in CARDINAL_FACES for face in member.faces
                     ):
                         if target is None or step.edge_owner is None:
@@ -1005,6 +1053,28 @@ class SolidCraftBackend(Backend):
                 )
             if step.expected_name is not None and identities != (step.expected_name,):
                 raise self._invalid("Native body did not preserve requested name.")
+            if join_requests:
+                if identities != (target,):
+                    raise self._invalid("Join must preserve the original receiver.")
+                current_faces = self._payload(
+                    session.call(
+                        "execute", {"command": "model.faces", "params": {"body": target}}
+                    )
+                )["faces"]
+                current_edges = []
+                if any(
+                    join_observed[request][1] is not None for request in join_requests
+                ):
+                    current_edges = self._payload(
+                        session.call(
+                            "execute",
+                            {"command": "model.edges", "params": {"body": target}},
+                        )
+                    )["edges"]
+                for request in join_requests:
+                    validate_join_result(
+                        join_observed[request], current_edges, current_faces
+                    )
             if isinstance(command, RemoveCommand) and (
                 identities or response["removed_bodies"] != [target]
             ):
