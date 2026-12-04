@@ -147,3 +147,10 @@ are inferred. Actual Pi model migration belongs to the CAD catalog.
 Focused run 47364935285 passed all four production-sized geometry and saved
 dimension edit cases (79 selected native, 1095 unit, 57 integration).
 Full qualification and immutable archive remain pending.
+
+The S88 native literal four-boss probe passed in 47366348919, including
+saved shell-thickness and boss-height edits. The bounded follow-up uses
+Boss.on with exact shell inner-bottom lineage and observed unique point
+membership in owner XY. This is not a general face-local frame API; the
+native Point3 command retains its observed support association. Full public
+face-relative qualification remains pending.

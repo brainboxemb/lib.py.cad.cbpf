@@ -14,7 +14,8 @@ from forge.ir.primitives3d.plastic import (
     RestIR,
     SnapFitIR,
 )
-from forge.ir.shape import ShapeIR
+from forge.ir.shape import Face, ShapeIR
+from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.frame import XYZ
 
 
@@ -97,6 +98,18 @@ class PlasticFeature:
             self.feature, (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z"))
         )
 
+    def on(
+        self, target: Face, *, x: float = 0, y: float = 0
+    ) -> PlacedPlasticFeature:
+        """Place a Boss on the exact shell inner bottom in owner XY coordinates."""
+        if not isinstance(target, Face):
+            raise ForgeError(
+                "INVALID_PLASTIC_FEATURE", "Expected an explicit Face.", "model_definition"
+            )
+        return PlacedPlasticFeature(
+            self.feature, (coordinate(x, "x"), coordinate(y, "y"), 0), target
+        )
+
 
 @dataclass(frozen=True)
 class PlacedPlasticFeature:
@@ -104,7 +117,8 @@ class PlacedPlasticFeature:
 
     feature: PlasticSpec
     position: XYZ
+    face: Face | None = None
 
     def to_ir(self, source: ShapeIR) -> PlasticIR:
         """Retain the exact source body and native feature intent."""
-        return PlasticIR(source, self.feature, self.position)
+        return PlasticIR(source, self.feature, self.position, self.face)

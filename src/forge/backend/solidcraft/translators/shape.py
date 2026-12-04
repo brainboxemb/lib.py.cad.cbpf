@@ -98,6 +98,7 @@ class PlannedCommand:
     named_source: int | None = None
     named_transforms: tuple[Matrix4, ...] = ()
     hole_face: Face | None = None
+    plastic_face: Face | None = None
     attachment: AttachmentPlan | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
@@ -578,6 +579,7 @@ class ShapeTranslator:
                     translate_plastic(geometry, geometry.position),
                     source,
                     expected_name=shape.name,
+                    plastic_face=geometry.face,
                 )
             )
             return len(commands) - 1

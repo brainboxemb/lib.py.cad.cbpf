@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Boss, Box, ForgeError, Lip, Parameter, Rest, SnapFit
+from forge import Boss, Box, Faces, ForgeError, Lip, Parameter, Rest, SnapFit
 from forge.ir.primitives3d.plastic import BossIR, PlasticIR
 
 
@@ -54,3 +54,25 @@ def test_symbolic_boss_dimension_and_literal_position():
         plate + boss
     with pytest.raises(ForgeError):
         Boss(d=6, h=4, hole_d=6)
+
+
+def test_boss_exact_inner_bottom_intent():
+    """Given: A shell receiver and its explicit inner bottom face.
+    When: Apply a face-relative boss with literal XY coordinates.
+    Then: Preserve the support and reject a different receiver or feature.
+    """
+    tray = Box(50, 40, 20).shell(2, open=Faces.TOP)
+    face = tray.face(Faces.INNER_BOTTOM)
+    boss = Boss(d=6, h=4)
+    placed = boss.on(face, x=10, y=-5)
+    intent = (tray + placed).to_ir().geometry
+    assert isinstance(intent, PlasticIR)
+    assert intent.face is face
+    assert intent.position == (10, -5, 0)
+    assert intent.to_dict()["face"] == "inner_bottom"
+    with pytest.raises(ForgeError):
+        Box(50, 40, 20) + placed
+    with pytest.raises(ForgeError):
+        tray + Lip(width=1, height=2).on(face)
+    with pytest.raises(ForgeError):
+        tray + boss.on(tray.face(Faces.RIM_TOP))

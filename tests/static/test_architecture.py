@@ -16,6 +16,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
             "forge.ir.shape",
             "forge.shared.diagnostics",
+            "forge.shared.geometry.faces",
             "forge.shared.geometry.frame",
             "forge.shared.geometry.vector",
         },
@@ -26,6 +27,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.coordinates",
             "forge.ir.primitives3d.plastic",
             "forge.ir.shape",
+            "forge.shared.diagnostics",
             "forge.shared.geometry.frame",
         },
         "backend/solidcraft/commands/plastic.py": {

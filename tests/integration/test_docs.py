@@ -82,6 +82,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "features.lip",
         "features.loft",
         "features.plastic-at",
+        "features.plastic-on",
         "features.rest",
         "features.revolve",
         "features.shape-circular-pattern",

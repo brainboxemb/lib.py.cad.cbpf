@@ -10,11 +10,12 @@ from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
 from forge.ir.operations.origin import SourceOperationIR
 from forge.ir.scalar import scalar_value
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.faces import Faces
 from forge.shared.geometry.frame import XYZ, dot
 from forge.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
-    from forge.ir.shape import ShapeIR
+    from forge.ir.shape import Face, ShapeIR
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,7 @@ class PlasticIR(SourceOperationIR):
     source: ShapeIR
     feature: PlasticSpec
     position: XYZ
+    face: Face | None = None
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
@@ -106,6 +108,16 @@ class PlasticIR(SourceOperationIR):
             self.feature, (BossIR, LipIR, RestIR, SnapFitIR)
         ):
             raise _invalid("Expected one receiver and a typed plastic feature.")
+        if self.face is not None and (
+            not isinstance(self.face, Face)
+            or self.face.owner is not self.source
+            or self.face.local
+            or self.face.selector is not Faces.INNER_BOTTOM
+            or not isinstance(self.feature, BossIR)
+            or self.feature.direction not in (None, (0, 0, 1))
+            or self.position[2] != 0
+        ):
+            raise _invalid("Expected a Boss on the exact receiver's inner bottom.")
         x, y, z = self.position
         object.__setattr__(
             self,
@@ -122,13 +134,16 @@ class PlasticIR(SourceOperationIR):
                 spec[field.name] = (
                     list(value) if isinstance(value, tuple) else dimension_dict(value)
                 )
-        return {
+        result: dict[str, object] = {
             "type": "plastic",
             "source": self.source.to_dict(),
             "kind": type(self.feature).__name__.removesuffix("IR").lower(),
             "feature": spec,
             "position": list(self.position),
         }
+        if self.face is not None:
+            result["face"] = self.face.selector.value
+        return result
 
 
 def _validate(

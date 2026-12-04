@@ -49,3 +49,13 @@ and verifies annular top and blind bore floor by rays, plus analytic
 shell/annulus volume, after save/reopen, wall and boss-height edits and
 restoration. It deliberately tests literal native support association
 before any new face-placement contract is implemented.
+
+Focused run 47366348919 (3c51d168) passed the literal four-boss shell
+support probe: exact annular tops and blind floors, analytic volume and
+four native wall/height edits including restoration. All 80 selected native
+nodes passed. Implement bounded Boss.on on the exact inner-bottom Face,
+with literal owner XY (not arbitrary native sketch-frame offsets). Resolve
+shell lineage and actual unique ray hit before passing native Point3; this
+allows a point to identify one coplanar descendant without changing the
+existing ambiguous standalone Face selector. No extra sketch or fallback.
+Other plastic features, arbitrary faces, and symbolic XY remain unqualified.

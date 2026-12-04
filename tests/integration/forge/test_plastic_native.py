@@ -100,12 +100,16 @@ def test_native_plastic_saved_edit(kind, native_case, native_session, native_que
         backend.save(output / "edited.sc")
 
 
-def test_boss_shell_support_saved_edit(native_case, native_session, native_query):
+@pytest.mark.parametrize("face_relative", [False, True])
+def test_boss_shell_support_saved_edit(
+    face_relative, native_case, native_session, native_query
+):
     """Given: Four production-sized bosses on the exact initial tray floor.
     When: Save, reopen and change the native shell thickness and boss height.
     Then: Each annulus follows the support, with a blind bore at the floor.
     """
-    output, command = native_case("plastic_boss_shell_support")
+    case = "plastic_boss_shell_face" if face_relative else "plastic_boss_shell_support"
+    output, command = native_case(case)
     source = """
 from forge import BOTTOM, Boss, Box, Edges, Faces
 
@@ -117,8 +121,12 @@ body = body.shell(wall_mm, open=Faces.TOP)
 for x, y in ((-39, -24.5), (19, -24.5), (-39, 24.5), (19, 24.5)):
     body = body + Boss(d=6, h=boss_height_mm, hole_d=2.5).at(x, y, 2)
 """
+    if face_relative:
+        source = source.replace(
+            ".at(x, y, 2)", ".on(body.face(Faces.INNER_BOTTOM), x=x, y=y)"
+        )
     forge = Forge()
-    model = forge.load_model(source, filename="plastic_boss_shell_support.py")
+    model = forge.load_model(source, filename=f"{case}.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
@@ -132,6 +140,12 @@ for x, y in ((-39, -24.5), (19, -24.5), (-39, 24.5), (19, 24.5)):
             ]
             assert len(commands) == 4
             assert all(c["body"] == "Tray" for c in commands)
+            assert [tuple(c["position"]) for c in commands] == [
+                (-39, -24.5, 2),
+                (19, -24.5, 2),
+                (-39, 24.5, 2),
+                (19, 24.5, 2),
+            ]
             _verify_boss_support(backend, native_query, 2, 4)
             forge.save(output / "model.sc")
         finally:
