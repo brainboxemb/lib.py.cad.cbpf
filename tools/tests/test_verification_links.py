@@ -187,7 +187,9 @@ def test_collected_without_junit_is_not_a_pass(tmp_path: Path) -> None:
     )
 
 
-def test_missing_selected_native_collection_cannot_look_verified(tmp_path: Path) -> None:
+def test_missing_selected_native_collection_cannot_look_verified(
+    tmp_path: Path,
+) -> None:
     _source(tmp_path, MARK + "\ndef test_case(): pass")
     tests = declarations(tmp_path, {VER})
     output = tmp_path / "out"
@@ -245,9 +247,7 @@ def test_native_worker_sidecars_keep_cases_and_runtime_separate(tmp_path: Path) 
     report = _report(tmp_path, output, tests)
     assert [case["nodeid"] for case in report["tests"][0]["cases"]] == nodes
     assert {case["status"] for case in report["tests"][0]["cases"]} == {"passed"}
-    (output / "native-workers/worker-2/runtime.json").write_text(
-        "{}", encoding="utf-8"
-    )
+    (output / "native-workers/worker-2/runtime.json").write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError, match="worker runtime mismatch"):
         _report(tmp_path, output, tests)
 
