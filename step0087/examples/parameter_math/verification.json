@@ -1,0 +1,219 @@
+{
+  "result": "passed",
+  "execution_id": "07cd0f6d-aa06-419b-9516-b9f0c3e44662",
+  "bodies": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 8000.000000000001,
+      "minimum": [
+        -20.50609665440988,
+        -20.506096654409877,
+        -10.0
+      ],
+      "maximum": [
+        20.50609665440988,
+        20.506096654409877,
+        10.0
+      ]
+    }
+  ],
+  "edited": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 9600.0,
+      "minimum": [
+        -20.0,
+        -4.0,
+        -15.0
+      ],
+      "maximum": [
+        20.0,
+        4.0,
+        15.0
+      ]
+    }
+  ],
+  "parameters": {
+    "width_mm": {
+      "comment": "",
+      "display_value": 60.0,
+      "error": null,
+      "expression": "60",
+      "favorite": false,
+      "name": "width_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "limited_mm"
+      ],
+      "uses": [],
+      "value": 60.0
+    },
+    "limited_mm": {
+      "comment": "",
+      "display_value": 50.0,
+      "error": null,
+      "expression": "min(width_mm, 50 mm, 70 mm)",
+      "favorite": false,
+      "name": "limited_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d1"
+      ],
+      "uses": [
+        "width_mm"
+      ],
+      "value": 50.0
+    },
+    "signed_mm": {
+      "comment": "",
+      "display_value": -8.0,
+      "error": null,
+      "expression": "-8",
+      "favorite": false,
+      "name": "signed_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "large_mm"
+      ],
+      "uses": [],
+      "value": -8.0
+    },
+    "large_mm": {
+      "comment": "",
+      "display_value": 8.0,
+      "error": null,
+      "expression": "max(abs(signed_mm), 6 mm)",
+      "favorite": false,
+      "name": "large_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d2"
+      ],
+      "uses": [
+        "signed_mm"
+      ],
+      "value": 8.0
+    },
+    "thickness_mm": {
+      "comment": "",
+      "display_value": 10.0,
+      "error": null,
+      "expression": "10",
+      "favorite": false,
+      "name": "thickness_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [],
+      "value": 10.0
+    },
+    "scale_ratio": {
+      "comment": "",
+      "display_value": 4.0,
+      "error": null,
+      "expression": "4",
+      "favorite": false,
+      "name": "scale_ratio",
+      "source": "user",
+      "unit": "",
+      "used_by": [
+        "floored_ratio",
+        "root_ratio",
+        "rounded_ratio"
+      ],
+      "uses": [],
+      "value": 4.0
+    },
+    "root_ratio": {
+      "comment": "",
+      "display_value": 2.0,
+      "error": null,
+      "expression": "sqrt(scale_ratio)",
+      "favorite": false,
+      "name": "root_ratio",
+      "source": "user",
+      "unit": "",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [
+        "scale_ratio"
+      ],
+      "value": 2.0
+    },
+    "rounded_ratio": {
+      "comment": "",
+      "display_value": 4.0,
+      "error": null,
+      "expression": "round(scale_ratio)",
+      "favorite": false,
+      "name": "rounded_ratio",
+      "source": "user",
+      "unit": "",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [
+        "scale_ratio"
+      ],
+      "value": 4.0
+    },
+    "floored_ratio": {
+      "comment": "",
+      "display_value": 4.0,
+      "error": null,
+      "expression": "floor(scale_ratio)",
+      "favorite": false,
+      "name": "floored_ratio",
+      "source": "user",
+      "unit": "",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [
+        "scale_ratio"
+      ],
+      "value": 4.0
+    },
+    "rise_ratio": {
+      "comment": "",
+      "display_value": 1.0,
+      "error": null,
+      "expression": "1",
+      "favorite": false,
+      "name": "rise_ratio",
+      "source": "user",
+      "unit": "",
+      "used_by": [
+        "angle_deg"
+      ],
+      "uses": [],
+      "value": 1.0
+    },
+    "angle_deg": {
+      "comment": "",
+      "display_value": 45.0,
+      "error": null,
+      "expression": "atan(rise_ratio)",
+      "favorite": false,
+      "name": "angle_deg",
+      "source": "user",
+      "unit": "deg",
+      "used_by": [
+        "d7"
+      ],
+      "uses": [
+        "rise_ratio"
+      ],
+      "value": 45.0
+    }
+  }
+}
