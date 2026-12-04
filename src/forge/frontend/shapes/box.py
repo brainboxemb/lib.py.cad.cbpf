@@ -1,6 +1,6 @@
 """Public CAD primitives."""
 
-from forge.frontend.shape import Shape
+from forge.frontend.shapes.shape import Shape
 from forge.ir import BoxIR
 
 

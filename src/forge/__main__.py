@@ -1,9 +1,10 @@
-"""Run a Python model file without a backend."""
+"""Load or execute a Python model file."""
 
 import argparse
 import json
 import sys
 from contextlib import redirect_stdout
+from dataclasses import asdict
 from pathlib import Path
 
 from forge.diagnostics import ForgeError
@@ -16,11 +17,31 @@ def main() -> None:
     parser.add_argument("model", type=Path)
     parser.add_argument("--error-format", choices=("text", "json"), default="text")
     parser.add_argument("--debug", action="store_true")
+    parser.add_argument("--backend", choices=("solidcraft",))
+    parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--save", type=Path)
+    parser.add_argument("--screenshot", type=Path)
     args = parser.parse_args()
+    if not args.backend and (args.workspace or args.save or args.screenshot):
+        parser.error("Backend options require --backend")
     try:
         # Keep user script output away from the machine-readable IR stream.
         with redirect_stdout(sys.stderr):
-            ir = Forge().load_model(args.model)
+            forge = Forge()
+            ir = forge.load_model(args.model)
+            if args.backend:
+                from forge.backend.solidcraft import SolidCraftBackend
+
+                forge.configure_backend(SolidCraftBackend(workspace=args.workspace))
+                with forge as active:
+                    result = active.execute(ir)
+                    if args.save:
+                        active.save(args.save)
+                    if args.screenshot:
+                        active.screenshot(args.screenshot)
+                data = asdict(result)
+            else:
+                data = ir.to_dict()
     except ForgeError as error:
         if args.debug:
             raise
@@ -31,7 +52,7 @@ def main() -> None:
         )
         print(diagnostic, file=sys.stderr)
         raise SystemExit(1) from None
-    print(json.dumps(ir.to_dict(), indent=2))
+    print(json.dumps(data, indent=2, default=str))
 
 
 if __name__ == "__main__":

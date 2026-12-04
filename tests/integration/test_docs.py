@@ -21,7 +21,33 @@ def test_generated_public_inventory() -> None:
     )
     box = symbols["forge.Box"]
     assert box["concept"] == "primitives.box"
-    assert box["backend_execution"] == "not present"
+    verification = docs / box["verification_evidence"]
+    execution = docs / box["execution_evidence"]
+    expected = "not verified"
+    if verification.is_file() and execution.is_file():
+        checked = json.loads(verification.read_text(encoding="utf-8"))
+        executed = json.loads(execution.read_text(encoding="utf-8"))
+        if (
+            checked["result"] == "passed"
+            and executed["status"] == "passed"
+            and checked["execution_id"] == executed["execution_id"]
+        ):
+            expected = "observed"
+    assert box["backend_execution"] == expected
+    assert box["execution_evidence"].endswith("execution.json")
+    assert {
+        "configure_backend",
+        "open",
+        "close",
+        "execute",
+        "measure",
+        "save",
+        "screenshot",
+    } <= {m["name"] for m in engine["members"]}
+    assert any(
+        m["signature"] == "configure_backend(backend: Backend) -> None"
+        for m in engine["members"]
+    )
     assert any("to_ir() -> BoxIR" in item["signature"] for item in box["members"])
     assert "length: float" in (docs / "reference.md").read_text(encoding="utf-8")
     assert "Box(60, 40, 10)" in (docs / "concepts.md").read_text(encoding="utf-8")

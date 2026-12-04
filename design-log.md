@@ -1,15 +1,15 @@
-# Step0001 design log — Backend-free modeling
+# Step0002 design log — Native execution
 
 Retrospective record based on this snapshot's README and repository design decisions. Added during S6; no historical implementation change.
 
 ## Accepted decisions
 
-A trusted Python script returns a Shape directly; Forge loads it into ModelIR. Box is centered on all XYZ axes. The frontend and IR do not import execution layers.
+Explicit Forge backend configuration and lifecycle; typed BoxIR to BoxCommand translation. Measurement, save and screenshot are independent client requests.
 
 ## Limitations at this step
 
-Only Box intent is available. Sphere and independent objects are unsupported; no actual geometry is evaluated.
+Only one BoxIR per execution is supported. No Boolean or transform execution, no second real adapter.
 
 ## Follow-up / supersession
 
-Native execution begins in S2. Independent objects and references require later proofs. See changes 0003, 0012 and 0014.
+Later operations extend this baseline; see [README](README.md) and REQ-015.

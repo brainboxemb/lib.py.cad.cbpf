@@ -31,7 +31,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Box; "
-        "assert not requires('forge-dev-step0001'); "
+        "assert not requires('forge-dev-step0002'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().length == 1"
