@@ -9,6 +9,7 @@ import griffe
 import yaml
 
 from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
+from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import generate_modeling, load_geometry_contract
 
 
@@ -206,7 +207,9 @@ def generate(step: Path, output: Path) -> None:
                 ]
             )
     (output / "api.json").write_text(
-        json.dumps({"schema": 1, "step": step.name, "symbols": inventory}, indent=2)
+        json.dumps(
+            {"schema": 1, "step": step_name(step), "symbols": inventory}, indent=2
+        )
         + "\n",
         encoding="utf-8",
     )

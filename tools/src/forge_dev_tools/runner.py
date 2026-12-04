@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
+from forge_dev_tools.layout import step_name, step_path
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
@@ -62,7 +63,7 @@ def main() -> None:
     if args.extended:
         if not args.step or len(args.step) != 1 or args.layer != ["backend"]:
             parser.error("--extended requires one --step and --layer backend")
-        if load_scope(root / args.step[0]) is None:
+        if load_scope(step_path(root, args.step[0])) is None:
             parser.error("Extended qualification requires a declared inventory")
         selection = RunSelection(
             selection.steps,
@@ -123,7 +124,7 @@ def run_step(
 ) -> dict[str, Any]:
     """Qualify one step without importing another step's installed package."""
     started = time.monotonic()
-    step = root / name
+    step = step_path(root, name)
     output = root / "build" / name
     if output.exists():
         shutil.rmtree(output)
@@ -623,7 +624,7 @@ def _api_checks(
     checks = []
 
     def node(owner: Path) -> str:
-        return f"{module}::test_real_contracts_and_bindings[{owner.name}]"
+        return f"{module}::test_real_contracts_and_bindings[{step_name(owner)}]"
 
     if (step / "api/modeling").is_dir():
         checks.append(

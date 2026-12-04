@@ -11,8 +11,8 @@ Engineering text is English; user interaction follows the user's language.
 - Document changes and design impact before implementation; obtain explicit approval before implementing the change.
 - Public/high-level definitions first; private helpers later. No unnecessary wrappers or speculative managers. Use type hints and Google-style public docstrings.
 - Keep frontend and IR free of engine/backend dependencies. Forge Engine owns execution, not frontend semantics.
-- Each completed step is a standalone historical snapshot; do not silently rewrite it or import from previous steps.
-- Maintain `design-log.md` in each step, separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. Historical logs are retrospective documentation, not permission to change frozen implementation.
+- Maintain exactly one active root package (`src/forge`, `tests`, `examples`, `api`); `step.txt` identifies its milestone. Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
+- Maintain root `design-log.md` for the active milestone, separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. Historical logs are retrospective documentation, not permission to change frozen implementation.
 - Each new step's design log must compare public contracts against a pinned production Forge revision: preserved behavior, extensions, deferred compatibility gaps and breaking changes. Do not silently equate deferred features with compatibility or change production Forge.
 - Prove contracts at the cheapest reliable layer. Use executable user examples and retain useful evidence. Batch compatible expensive runtime tests.
 - Follow [test architecture and review guidance](docs/test-architecture.md) for new tests. A backend integration test consumes neutral IR/native commands, not frontend constructors or the Forge engine. Describe the test contract in code before adding expensive native coverage.
@@ -57,14 +57,14 @@ not necessary to ask again for routine implementation choices.
   qualification, diagnosis and repair, review of evidence, and merge to dev.
   Merge only when the required current-head checks pass and acceptance criteria
   are met. Preserve the existing review requirement for promotion to main.
-- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Configure build.yml when creating the branch; use ci.yml for final acceptance. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
+- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Configure build.yml when creating the branch; use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
 - Ordinary Markdown-only changes, including AGENTS.md, do not execute software qualification on any track. Executable contracts, test inputs, code and CI configuration remain build-relevant. A triggered workflow may report that there is nothing to build. Final acceptance must still qualify a code-changing PR at its current head.
 - Use substantial coherent work batches. Do not stop merely because a commit
   was created, a PR was opened, or CI is running. Correct ordinary bugs,
   formatting, typing, tests and documentation independently. Internal refactoring
   is permitted within the approved design and scope.
 - Complete one active modeling step at a time: implement, qualify, merge to dev,
-  and publish its accepted evidence before starting the next dependent step.
+  publish its accepted evidence, and archive its exact revision before starting the next dependent step.
   Design preparation may continue, but do not stack unaccepted implementations.
   Consumer catalog, Extended and Pages work remain independent; do not wait
   on their PRs or jobs before continuing Forge development. Preserve frozen

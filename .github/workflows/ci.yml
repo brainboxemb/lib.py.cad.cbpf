@@ -9,12 +9,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Full qualification, focused work or all-step regression
+        description: Full active qualification or focused work
         type: choice
-        options: [all-steps, focused, qualification]
-        default: all-steps
+        options: [focused, qualification]
+        default: qualification
       step:
-        description: Focused step (e.g. step0003); empty uses build.yml or all steps with a layer
+        description: Focused active step; empty uses build.yml
         type: string
         default: ""
       layer:
@@ -60,6 +60,8 @@ jobs:
     permissions:
       contents: write
       actions: write
+    outputs:
+      evidence_sha: ${{ steps.publish.outputs.evidence_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,7 +89,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if ! gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"; then
+          renderer=main
+          if [[ -f step.txt ]]; then renderer="$GITHUB_REF_NAME"; fi
+          if ! gh workflow run pages.yml --ref "$renderer" --repo "$GITHUB_REPOSITORY"; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi
       - name: Request independent extended model qualification
@@ -108,3 +112,13 @@ jobs:
               echo "::warning::Extended qualification dispatch failed for $step at $GITHUB_SHA; retry with published evidence $EVIDENCE_SHA."
             fi
           done
+
+  archive-accepted:
+    needs: qualify-and-publish
+    if: github.ref_name == 'dev' && needs.qualify-and-publish.outputs.evidence_sha != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/archive.yml
+    with:
+      source_sha: ${{ github.sha }}
+      evidence_sha: ${{ needs.qualify-and-publish.outputs.evidence_sha }}

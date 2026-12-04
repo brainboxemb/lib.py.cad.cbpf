@@ -1,5 +1,0 @@
-# S48 — Native straight slots
-
-Maintainer approved 2026-12-02. Production pin 538faa7e: old native straight-slot lowering uses sketch.draw.dimensioned with length, then centre_line horizontal/vertical constraint and middle point horizontal/vertical dimensions. SolidCraft 0.53 direct creator point fields are numeric; width accepts expression. Atomic dimensioned drawing also offers as_drawn and locate, requiring native verification of degrees of freedom and edits. For overall slots verify length remains overall, not center distance, on width edits. For center-point verify complete centerline is twice center-to-end distance. Use actual created IDs and verify construction geometry, not inferred curve order. S46/S47 predecessor candidates must be reconciled before acceptance. No synthetic Path2D, no relaxed geometric checks.
-
-Reconciled on S46 accepted 697bfd57 and S47 candidate bfc27088, preserving the exact frozen S46 directory. Inherit round size alternatives and final documentation assertions; explicit Stub support is not verified for native slots. S47 must be accepted and S48 reconciled again if its tree changes before final S48 qualification.

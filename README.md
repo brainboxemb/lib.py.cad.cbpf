@@ -2,8 +2,10 @@
 
 An independent, incremental experiment to understand and rebuild a Python CAD library. It is not a replacement for the production Forge repository.
 
-Start with [requirements](docs/requirements.md), [architecture](docs/architecture.md), [design impact](docs/design-impact.md) and the [plan](docs/plan.md). The [handoff](docs/handoff.md) is the entry point for a new session.
+Start with [requirements](docs/requirements.md), [architecture](docs/architecture.md), [design impact](docs/design-impact.md), [plan](docs/plan.md) and [handoff](docs/handoff.md).
 
-Each `stepXXXX/` is a complete, independently runnable historical snapshot. Active and accepted development snapshots are integrated on `dev`; stable source promotion to `main` remains a separate reviewed action. The current plan on `dev` describes unfinished work (or on an explicitly selected working track), and the log records qualified development milestones.
+The repository contains one active Python package in `src/forge`, with tests, examples, API contracts and runtime configuration at the root. Install with `python -m pip install .`. The current milestone is recorded in `step.txt`.
 
-For model authors and agents, start with the [model authoring guide](docs/model-authoring.md) before choosing API commands. It identifies the applicable snapshot and parameter rules.
+Historical steps are immutable source snapshots on `archive/steps`, tagged `snapshot/stepXXXX`; see the [snapshot index](docs/history/snapshots.json). Normal qualification uses only the active source. Historical maintenance is a separate operation. Stable promotion to main remains reviewed.
+
+For model authors and agents, use the [model authoring guide](model-authoring.md) and the qualified API reference for your selected revision.

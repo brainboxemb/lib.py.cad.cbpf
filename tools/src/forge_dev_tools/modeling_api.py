@@ -8,6 +8,7 @@ from typing import Any
 import yaml
 
 from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
+from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_render import (
     operation_anchor,
     render_cheatsheet,
@@ -366,7 +367,7 @@ def generate_modeling(
             }
             for symbol in binding["symbols"]
         ]
-    data = {"schema": 1, "step": step.name, "operations": operations}
+    data = {"schema": 1, "step": step_name(step), "operations": operations}
     config = _load_yaml(step / "api-bindings.yml")
     auxiliary = set(config.get("auxiliary_types", []))
     types = [entry for entry in inventory if "value_type" in entry]

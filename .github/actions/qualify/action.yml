@@ -22,6 +22,7 @@ runs:
         cache: pip
         cache-dependency-path: |
           tools/pyproject.toml
+          pyproject.toml
           step*/pyproject.toml
     - name: Install shared tools
       shell: bash
