@@ -37,9 +37,7 @@ def test_active_box_declarations_match_independent_verifications() -> None:
         "VER-SHELL-NATIVE-FACE-SELECT",
         "VER-SHELL-NATIVE-ATTACHED-CUTS",
     ]
-    assert by_id["TEST-HOLE-UNSUPPORTED-PATTERN"] == [
-        "VER-HOLE-UNSUPPORTED-PATTERN"
-    ]
+    assert by_id["TEST-HOLE-UNSUPPORTED-PATTERN"] == ["VER-HOLE-UNSUPPORTED-PATTERN"]
 
 
 def test_logical_identity_survives_file_and_function_rename(tmp_path: Path) -> None:
