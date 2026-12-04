@@ -5,8 +5,18 @@ import math
 
 import pytest
 
-from forge import ArcTo, Axis, Close, LineTo, Parameter, Path2D, Plane, Sketch, Start
-from forge import cadmath
+from forge import (
+    ArcTo,
+    Axis,
+    Close,
+    LineTo,
+    Parameter,
+    Path2D,
+    Plane,
+    Sketch,
+    Start,
+    cadmath,
+)
 from forge.ir.model import ModelIR
 
 
@@ -15,28 +25,32 @@ _ROWS = ((80, 4, 3), (60, 2, 2), (100, 6, 4), (80, 4, 3))
 
 def _quadrant(h, a, b, ro, ri, explicit):
     if not explicit:
-        return Path2D([
+        return Path2D(
+            [
+                Start(0, 0),
+                LineTo(0, h),
+                LineTo(a, h),
+                LineTo(a, b, radius=ro),
+                LineTo(h, b, radius=ri),
+                LineTo(h, 0, radius=ro),
+                Close(),
+            ]
+        )
+    s = math.sqrt(0.5)
+    return Path2D(
+        [
             Start(0, 0),
             LineTo(0, h),
-            LineTo(a, h),
-            LineTo(a, b, radius=ro),
-            LineTo(h, b, radius=ri),
-            LineTo(h, 0, radius=ro),
+            LineTo(a - ro, h),
+            ArcTo(through=(a - ro + ro * s, h - ro + ro * s), end=(a, h - ro)),
+            LineTo(a, b + ri),
+            ArcTo(through=(a + ri - ri * s, b + ri - ri * s), end=(a + ri, b)),
+            LineTo(h - ro, b),
+            ArcTo(through=(h - ro + ro * s, b - ro + ro * s), end=(h, b - ro)),
+            LineTo(h, 0),
             Close(),
-        ])
-    s = math.sqrt(0.5)
-    return Path2D([
-        Start(0, 0),
-        LineTo(0, h),
-        LineTo(a - ro, h),
-        ArcTo(through=(a - ro + ro * s, h - ro + ro * s), end=(a, h - ro)),
-        LineTo(a, b + ri),
-        ArcTo(through=(a + ri - ri * s, b + ri - ri * s), end=(a + ri, b)),
-        LineTo(h - ro, b),
-        ArcTo(through=(h - ro + ro * s, b - ro + ro * s), end=(h, b - ro)),
-        LineTo(h, 0),
-        Close(),
-    ])
+        ]
+    )
 
 
 def _expected(row, count):
@@ -64,7 +78,8 @@ def _verify(backend, query, sketch_id, output, label, row, count):
     assert body.maximum == pytest.approx(maximum, abs=1e-5)
     assert body.volume_mm3 == pytest.approx(volume, abs=1e-4, rel=0)
     arcs = [
-        curve for curve in inspected["curves"]
+        curve
+        for curve in inspected["curves"]
         if curve["type"] == "arc" and not curve.get("construction")
     ]
     assert sorted(curve["radius"] for curve in arcs) == pytest.approx(
@@ -97,9 +112,9 @@ def test_rounded_cross_saved_edits(
         seed = _quadrant(h, a, b, ro, ri, explicit)
         if count >= 2:
             left = sketch.mirror(seed, Axis.Y)
-        if count == 4:
-            sketch.mirror(seed, Axis.X)
-            sketch.mirror(left, Axis.X)
+            if count == 4:
+                sketch.mirror(seed, Axis.X)
+                sketch.mirror(left, Axis.X)
     model = ModelIR((sketch.extrude(depth, name="Center").to_ir(),))
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(model)
