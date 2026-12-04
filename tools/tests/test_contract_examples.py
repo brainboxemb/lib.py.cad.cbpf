@@ -69,7 +69,9 @@ def test_examples_reject_mismatch_without_publishing_evidence(tmp_path, monkeypa
     assert not (tmp_path / "api-examples/test.bad/1.json").exists()
 
 
-def test_identical_source_aliases_keep_every_evidence_path(tmp_path, monkeypatch, capsys):
+def test_identical_source_aliases_keep_every_evidence_path(
+    tmp_path, monkeypatch, capsys
+):
     cases = [
         {
             "id": "test.first",
