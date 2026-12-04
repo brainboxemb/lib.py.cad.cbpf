@@ -17,7 +17,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent |
 | S87 | Shell inner/outer face references (#327) | Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Candidate #387 / Change 0122; production parity implementation; qualification pending |
-| Later | Corner radius + sketch mirror saved edits (#369), remaining requirements | Bounded feature; lower priority |
+| S89 | Parametric Path2D corner radii + native sketch mirror saved edits (#369) | Maintainer priority: immediately after S88 acceptance and archive; isolate lowering vs solver, retain exact geometry |
+| Later | Remaining requirements | See open issues |
 
 CI Change 0103 continues with shared support dependency selection (#360,
 accepted d5736c18). Ordinary Markdown-only edits do not need software
@@ -39,7 +40,7 @@ The maintainer prioritized S85–S88 on 2026-12-04. Qualification and concrete c
 Current consumer reconciliation (2026-12-04): CAD #385 also merged after
 full catalog regression 47331711559. Exact-arc control remains editable;
 new native radius/mirror gap #369 and imported fixed-dimension constants
-#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. #176 is resolved in Forge S85 for ordinary canonical fixed numbers; actual CAD consumer migration remains independent. Next #372, then #327 and the complete production plastic geometry family #326. #369 is deferred. Wall Hook #253 requires a current-revision actual consumer rerun
+#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. #176 is resolved in Forge S85 for ordinary canonical fixed numbers; actual CAD consumer migration remains independent. #372 is closed after actual Center Coupler qualification; #327 is accepted in S87. Finish native plastics #326 in S88, then address #369 as the next modeling step (S89), per maintainer decision 2026-12-04. The independent CAD track can continue Edge and Corner Couplers with the qualified explicit-arc approach; no need to wait for S89. Wall Hook #253 requires a current-revision actual consumer rerun
 before a new implementation, since the original numbered-edge parser case
 is covered in Forge. Specific new public contracts remain subject to design approval.
 
