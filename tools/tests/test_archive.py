@@ -92,21 +92,39 @@ def test_archive_exact_source_and_evidence(
             check=True,
         )
         subprocess.run(
-            ["git", "-C", str(remote), "config", "uploadpack.allowAnySHA1InWant", "true"],
+            [
+                "git",
+                "-C",
+                str(remote),
+                "config",
+                "uploadpack.allowAnySHA1InWant",
+                "true",
+            ],
             check=True,
         )
         repo = tmp_path / "targeted"
         subprocess.run(
             [
-                "git", "clone", "--branch", "dev", "--single-branch",
-                "--depth=1", "--no-tags", "--filter=blob:none",
-                remote.as_uri(), str(repo),
+                "git",
+                "clone",
+                "--branch",
+                "dev",
+                "--single-branch",
+                "--depth=1",
+                "--no-tags",
+                "--filter=blob:none",
+                remote.as_uri(),
+                str(repo),
             ],
             check=True,
         )
         assert git("rev-parse", "--is-shallow-repository") == "true"
         git(
-            "fetch", "--unshallow", "--no-tags", "--filter=blob:none", "origin",
+            "fetch",
+            "--unshallow",
+            "--no-tags",
+            "--filter=blob:none",
+            "origin",
             "+refs/heads/dev:refs/remotes/origin/dev",
             "+refs/heads/build/dev:refs/remotes/origin/build/dev",
             "+refs/heads/archive/steps:refs/remotes/origin/archive/steps",
