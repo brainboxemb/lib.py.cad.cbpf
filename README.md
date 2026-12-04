@@ -1,66 +1,49 @@
-# Step 0000 — Shared tooling
+# Step 0001 — Generic model loading without a backend
 
-The repository root owns coding checks, step selection and evidence generation.
-Each functional step owns its installable library and its tests. See [testing design](../docs/design/testing.md) and [step0001](../step0001/README.md).
+The user owns [model.py](examples/model.py). Box is centered at the origin
+in X, Y and Z (change 0014).
 
-Run from the repository root with Python 3.12:
+```python
+from forge import Box
+
+model = Box(60, 40, 10)
+```
+
+From the repository root in an isolated Python 3.12 environment:
 
 ```sh
-python -m venv .venv
-# Activate .venv using the platform's usual command.
-python -m pip install -e tools
-python -m forge_dev_tools --branch dev
+python -m pip install ./step0001
+python -m forge step0001/examples/model.py
+python -m forge step0001/examples/unsupported_sphere/model.py --error-format json
 ```
 
-The runner creates isolated temporary environments for each selected step and
-writes results to build/. The default run is full qualification. For focused
-local or draft-PR development, use the branch-local build.yml contract:
+The first command invoking Forge returns a ModelIR containing BoxIR. The
+second invocation intentionally fails: Sphere is not available in this step.
+The engine executes trusted Python, not sandboxed input.
 
-```yaml
-schema: 1
-branch: issue/17
-steps: [step0003]
-layers: [unit, integration]
-run_strategy: fail-fast
+Programmatic use:
+
+```python
+from pathlib import Path
+
+from forge.forge import Forge
+
+ir = Forge().load_model(Path("step0001/examples/model.py"))
 ```
 
-A draft PR automatically uses build.yml if present. A ready-for-review PR
-always runs full qualification (including all frozen snapshots). Remove
-build.yml before integration. Focused runs are exploratory and their artifacts
-are available in Actions, not promoted to the shared qualified PR preview.
-Permanent qualification ignores branch-local selection.
+## Architecture
 
-From the repository root, explicit selection needs no build.yml edit:
+Forge loads a Shape directly and returns ModelIR. Neither engine nor CLI
+knows concrete shape types. Shape converts polymorphically to ShapeIR;
+Box and BoxIR own their specific behavior. The IR root delegates
+inspection serialization to its children. The frontend and IR do not import
+the engine or backend. Structured ForgeError diagnostics are shared by the
+engine, CLI and future MCP consumers; source locations are included when known.
 
-```sh
-python -m forge_dev_tools --step step0003
-python -m forge_dev_tools --step step0003 --layer unit
-python -m forge_dev_tools --step step0003 --layer integration
-python -m forge_dev_tools --step step0003 --layer unit --layer integration
-python -m forge_dev_tools --focus
-```
+The step has one package and no backend dependencies. Geometry is model
+intent, not actual CAD geometry. Independent-object qualification is deferred. Change 0012 corrects the
+unnecessary public wrapper in this snapshot.
 
-The current Git branch is inferred unless --branch is supplied (required
-in a detached checkout). Explicit selection overrides branch focus. A layer
-must be applicable to every selected step; no layer means all configured
-layers for that step. Manual Actions runs use mode focused and optional
-step/layer inputs. A focused run is read-only on every branch.
-
-## Failure strategy and maintenance
-
-The default is continue-on-error, which retains evidence from independent
-checks after a failure. Use fail-fast to stop at the first failed required
-check. Both modes return nonzero for failed or incomplete qualification.
-
-```sh
-python -m forge_dev_tools --branch dev --run-strategy fail-fast
-python -m forge_dev_tools --branch dev --all-steps
-python -m forge_dev_tools --branch issue/3 --focus --run-strategy continue-on-error
-```
-
-All-step mode ignores build.yml. Each step runs in isolated environments on
-the same CI runner. A failed prerequisite blocks only dependent checks.
-Inspect build/<step>/manifest.json, build/<step>/logs/ and
-build/regression-summary.json (all-step mode) or build/summary.json.
-Manual GitHub Actions all-steps mode is read-only and uploads artifacts.
-Ordinary green permanent qualification alone publishes build branches.
+See [step0000](../step0000/README.md) for qualification and
+[change 0003](../docs/changes/0003-generic-model-and-diagnostics.md) for the
+diagnostic contract and impact. Evidence is under build/step0001/.

@@ -1,0 +1,71 @@
+import ast
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
+
+
+def test_layer_dependencies() -> None:
+    allowed = {
+        "__init__.py": {"forge.frontend", "forge.diagnostics"},
+        "__main__.py": {
+            "argparse",
+            "json",
+            "sys",
+            "contextlib",
+            "pathlib",
+            "forge.forge",
+            "forge.diagnostics",
+        },
+        "forge.py": {
+            "re",
+            "runpy",
+            "traceback",
+            "pathlib",
+            "forge.frontend.shape",
+            "forge.ir.model",
+            "forge.diagnostics",
+        },
+        "diagnostics.py": {"pathlib"},
+        "frontend/__init__.py": {"forge.frontend.box"},
+        "frontend/box.py": {"forge.ir", "forge.frontend.shape"},
+        "frontend/shape.py": {"abc", "forge.ir.shape"},
+        "ir/__init__.py": {"forge.ir.box", "forge.ir.model"},
+        "ir/box.py": {"math", "dataclasses", "forge.ir.shape", "forge.diagnostics"},
+        "ir/model.py": {"dataclasses", "forge.ir.shape"},
+        "ir/shape.py": {"abc"},
+        "backend/__init__.py": set(),
+    }
+    assert {str(p.relative_to(SOURCE)) for p in SOURCE.rglob("*.py")} == set(allowed)
+    for name, imports in allowed.items():
+        tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
+        actual = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                actual.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                assert node.level == 0
+                actual.add(node.module)
+        assert actual <= imports
+
+
+def test_public_definitions_precede_private_helpers() -> None:
+    for path in SOURCE.rglob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        scopes = [tree, *(n for n in tree.body if isinstance(n, ast.ClassDef))]
+        for scope in scopes:
+            private_seen = False
+            for node in scope.body:
+                if isinstance(node, (ast.ClassDef, ast.FunctionDef)):
+                    if node.name.startswith("_") and not node.name.startswith("__"):
+                        private_seen = True
+                    elif not node.name.startswith("_"):
+                        assert not private_seen, (path, node.name)
+
+
+def test_engine_has_no_concrete_geometry_dependency() -> None:
+    for name in ("forge.py", "__main__.py"):
+        tree = ast.parse((SOURCE / name).read_text(encoding="utf-8"))
+        assert not any(
+            isinstance(node, ast.Name) and node.id in {"Box", "BoxIR"}
+            for node in ast.walk(tree)
+        )
