@@ -9,18 +9,24 @@ def render_reference(
     *,
     geometry_path: str | None = None,
     include_geometry: bool = True,
+    section_heading: str | None = None,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
-    lines = ["# Modeling API", "", *_provenance(data)]
+    heading = "##" if section_heading else "#"
+    lines = [
+        f"{heading} {section_heading or 'Modeling API'}",
+        "",
+        *_provenance(data),
+    ]
     current = None
     for op in data["operations"]:
         category = " / ".join(c["title"] for c in op["categories"])
         if category != current:
-            lines.extend([f"## {_text(category)}", ""])
+            lines.extend([f"{heading}# {_text(category)}", ""])
             current = category
         lines.extend(
             [
-                f"### {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
+                f"{heading}## {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
                 "",
                 *_paragraphs(op["description"]),
                 "",
