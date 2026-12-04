@@ -76,6 +76,26 @@ def native_session():
 
 
 @pytest.fixture
+def forge_session():
+    """Open and close the public Forge chain; retain each phase's wire trace."""
+    from forge.backend.solidcraft import SolidCraftBackend
+    from forge.forge import Forge
+
+    @contextmanager
+    def open_session(output, command, trace="session.json"):
+        forge = Forge()
+        backend = SolidCraftBackend(command, workspace=output)
+        forge.configure_backend(backend)
+        try:
+            with forge:
+                yield forge, backend
+        finally:
+            (output / trace).write_text(json.dumps(backend.trace, indent=2))
+
+    return open_session
+
+
+@pytest.fixture
 def native_query():
     """Send an explicit native command without adding frontend/engine behavior."""
 

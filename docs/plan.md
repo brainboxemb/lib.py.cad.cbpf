@@ -16,7 +16,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S85 | Imported Python model libraries and fixed dimensional constants (#176) | Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified |
 | S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent |
 | S87 | Shell inner/outer face references (#327) | Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified |
-| S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Candidate #387 / Change 0122; production parity implementation; qualification pending |
+| S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Candidate #387 / Change 0122; focused production and Boss.on native proof 47368542602 passed; full combined acceptance pending |
 | S89 | Parametric Path2D corner radii + native sketch mirror saved edits (#369) | Maintainer priority: immediately after S88 acceptance and archive; isolate lowering vs solver, retain exact geometry |
 | Later | Remaining requirements | See open issues |
 

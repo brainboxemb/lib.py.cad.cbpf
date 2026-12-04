@@ -154,3 +154,12 @@ Boss.on with exact shell inner-bottom lineage and observed unique point
 membership in owner XY. This is not a general face-local frame API; the
 native Point3 command retains its observed support association. Full public
 face-relative qualification remains pending.
+
+Public Boss.on focused proof 47368542602 at 182f0108 passed (1099 unit,
+57 integration, 81 selected native): all four production features plus
+both absolute and exact face-bound four-boss tray cases. The native floor
+height follows 2→3→2 wall edits and boss height 4→5→4, preserving blind
+bore floors and analytic volume. The existing generic Face ambiguity
+contract remains unchanged; a point can select one exact coplanar descendant.
+Stage separately qualified test infrastructure #388/#389/#390 and design
+#381 before full exact-head qualification; exclude their build.yml files.

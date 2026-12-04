@@ -140,12 +140,13 @@ def verify_junit(root: ET.Element, expected: set[str]) -> None:
         if any(case.find(tag) is not None for tag in ("error", "failure", "skipped")):
             raise RuntimeError("Native worker has a non-passing test outcome")
         actual.append(f"{case.attrib['classname']}::{case.attrib['name']}")
-    wanted = [_junit_id(node) for node in expected]
+    wanted = [junit_identity(node) for node in expected]
     if Counter(actual) != Counter(wanted) or len(set(wanted)) != len(wanted):
         raise RuntimeError("Native JUnit inventory mismatch")
 
 
-def _junit_id(node: str) -> str:
+def junit_identity(node: str) -> str:
+    """Normalize a pytest node ID to its exact xunit2 identity."""
     path, name = node.split("::", 1)
     member, bracket, params = name.partition("[")
     parts = member.split("::")
@@ -167,6 +168,8 @@ def _pytest(
         "pytest",
         "-p",
         "forge_dev_tools.model_collections",
+        "-p",
+        "forge_dev_tools.verification_collection",
         *map(str, native_roots(step)),
     ]
     args += (

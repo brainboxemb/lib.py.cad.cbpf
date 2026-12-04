@@ -59,3 +59,13 @@ shell lineage and actual unique ray hit before passing native Point3; this
 allows a point to identify one coplanar descendant without changing the
 existing ambiguous standalone Face selector. No extra sketch or fallback.
 Other plastic features, arbitrary faces, and symbolic XY remain unqualified.
+
+Public face-relative focused qualification 47368542602 at 182f0108 passed:
+1099 unit, 57 integration, 81 selected native (338 deselected), and the
+new exact API example. Both the literal and face-relative four-boss tray
+cases preserved exact ray heights, volume and native wall/height edits.
+Before final acceptance, incorporate the independently qualified and
+staged test infrastructure blobs from #388 af53e08e, #389 88d555cd,
+#390 bf07e4ec (excluding branch-local build.yml). They do not overlap
+S88's files. Include #381 design documentation; combined full qualification
+must cover this exact candidate tree. No changes to the earlier archive.

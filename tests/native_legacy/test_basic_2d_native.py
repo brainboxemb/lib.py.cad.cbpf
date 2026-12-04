@@ -6,7 +6,6 @@ from dataclasses import asdict
 from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from forge import (
     Circle2D,
@@ -29,8 +28,10 @@ from forge.ir.model import ModelIR
         ("regular_polygon2d", 6 * 6.5**2 * math.tan(math.pi / 6), 6, 2),
     ],
 )
-def test_native_basic_profiles(case, area, curve_count, construction_count):
-    output, command = _runtime(case)
+def test_native_basic_profiles(
+    case, area, curve_count, construction_count, native_case, native_query
+):
+    output, command = native_case(case)
     folder = Path(__file__).resolve().parents[2] / "examples" / case
     forge = Forge()
     model = forge.load_file_model(folder / "model.py")
@@ -42,7 +43,7 @@ def test_native_basic_profiles(case, area, curve_count, construction_count):
         (body,) = forge.measure()
         assert body.closed
         assert body.volume_mm3 == pytest.approx(area * 10)
-        inspected = _query(
+        inspected = native_query(
             backend, "sketch.inspect", {"sketch": result.created_sketches[0]}
         )
         assert (
@@ -74,8 +75,8 @@ def test_native_basic_profiles(case, area, curve_count, construction_count):
 
 
 @pytest.mark.parametrize("kind", ["rounded", "ellipse", "polygon"])
-def test_profile_parameter_edit(kind):
-    output, command = _runtime("parameter_" + kind + "_2d")
+def test_profile_parameter_edit(kind, native_case, native_query):
+    output, command = native_case("parameter_" + kind + "_2d")
     size = Parameter("size_mm", 10)
     if kind == "rounded":
         profile = RoundedRectangle2D(60, 40, radius=size)
@@ -102,8 +103,8 @@ def test_profile_parameter_edit(kind):
     reopened = SolidCraftBackend(command, workspace=output)
     fresh.configure_backend(reopened)
     with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        changed = _query(
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        changed = native_query(
             reopened, "parameters.change", {"name": "size_mm", "expression": 12}
         )
         assert changed["errors"] == []
@@ -112,23 +113,23 @@ def test_profile_parameter_edit(kind):
 
 
 @pytest.mark.parametrize("kind", ["polygon", "rounded", "rounded_expression"])
-def test_direct_native_basic_profile_contract(kind):
+def test_direct_native_basic_profile_contract(kind, native_case, native_query):
     """Diagnose actual construction IDs and constraints without Forge lowering."""
-    output, command = _runtime("native_basic_probe_" + kind)
+    output, command = native_case("native_basic_probe_" + kind)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
-        _query(
+        native_query(
             backend,
             "parameters.add",
             {"name": "size_mm", "expression": 10, "unit": "mm"},
         )
-        sketch = _query(backend, "sketch.create", {"name": "Probe", "plane": "XY"})[
-            "sketch"
-        ]
+        sketch = native_query(
+            backend, "sketch.create", {"name": "Probe", "plane": "XY"}
+        )["sketch"]
         if kind == "polygon":
-            result = _query(
+            result = native_query(
                 backend,
                 "sketch.polygon.circumscribed",
                 {"center": [0, 0], "diameter": "size_mm", "sides": 6},
@@ -143,7 +144,7 @@ def test_direct_native_basic_profile_contract(kind):
                 if kind == "rounded_expression"
                 else {"p0": [-28, -17], "p1": [32, 23]}
             )
-            result = _query(
+            result = native_query(
                 backend,
                 "sketch.rectangle.rounded",
                 {**corners, "radius": "size_mm"},
@@ -151,13 +152,13 @@ def test_direct_native_basic_profile_contract(kind):
             expected_area = 2400 - (4 - math.pi) * 100
         if kind == "rounded":
             assert result["sketch"]["dof"] == 4
-            _query(
+            native_query(
                 backend,
                 "sketch.constraint.fix",
                 {"entities": [result["centre"]], "fixed": True},
             )
             for side, value in (("bottom", "60 mm"), ("right", "40 mm")):
-                _query(
+                native_query(
                     backend,
                     "sketch.dimension",
                     {
@@ -167,16 +168,16 @@ def test_direct_native_basic_profile_contract(kind):
                         "scale_sketch": False,
                     },
                 )
-        before = _query(backend, "sketch.inspect", {"sketch": sketch})
+        before = native_query(backend, "sketch.inspect", {"sketch": sketch})
         if kind != "polygon":
             assert before["dof"] == 0
-        _query(backend, "sketch.finish", {})
-        _query(backend, "solid.extrude", {"sketch": sketch, "distance": 10})
+        native_query(backend, "sketch.finish", {})
+        native_query(backend, "solid.extrude", {"sketch": sketch, "distance": 10})
         assert forge.measure()[0].volume_mm3 == pytest.approx(expected_area * 10)
-        changed = _query(
+        changed = native_query(
             backend, "parameters.change", {"name": "size_mm", "expression": 12}
         )
-        after = _query(backend, "sketch.inspect", {"sketch": sketch})
+        after = native_query(backend, "sketch.inspect", {"sketch": sketch})
         report = {"draw": result, "before": before, "change": changed, "after": after}
         (output / "probe.json").write_text(json.dumps(report, indent=2))
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
@@ -197,8 +198,8 @@ def test_direct_native_basic_profile_contract(kind):
         )
 
 
-def test_rounded_rectangle_with_other_sketch_geometry():
-    output, command = _runtime("rounded_rectangle_with_circle")
+def test_rounded_rectangle_with_other_sketch_geometry(native_case, native_query):
+    output, command = native_case("rounded_rectangle_with_circle")
     radius = Parameter("radius_mm", 5)
     with Sketch("Plate") as sketch:
         Circle2D(d=8)
@@ -210,7 +211,7 @@ def test_rounded_rectangle_with_other_sketch_geometry():
     with forge:
         forge.execute(model)
         for value in (5, 8):
-            response = _query(
+            response = native_query(
                 backend,
                 "parameters.change",
                 {"name": "radius_mm", "expression": value},
@@ -223,8 +224,8 @@ def test_rounded_rectangle_with_other_sketch_geometry():
             assert body.maximum == pytest.approx((30, 20, 10), abs=1e-6)
 
 
-def test_rounded_rectangle_all_symbolic_dimensions():
-    output, command = _runtime("rounded_rectangle_all_dimensions")
+def test_rounded_rectangle_all_symbolic_dimensions(native_case, native_query):
+    output, command = native_case("rounded_rectangle_all_dimensions")
     width = Parameter("width_mm", 60)
     depth = Parameter("depth_mm", 40)
     radius = Parameter("radius_mm", 5)
@@ -240,13 +241,13 @@ def test_rounded_rectangle_all_symbolic_dimensions():
     reopened = SolidCraftBackend(command, workspace=output)
     fresh.configure_backend(reopened)
     with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for name, value, w, d, r in (
             ("width_mm", 70, 70, 40, 5),
             ("depth_mm", 50, 70, 50, 5),
             ("radius_mm", 8, 70, 50, 8),
         ):
-            response = _query(
+            response = native_query(
                 reopened, "parameters.change", {"name": name, "expression": value}
             )
             assert response["errors"] == []
