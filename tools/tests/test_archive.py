@@ -9,7 +9,10 @@ import pytest
 from forge_dev_tools.archive import archive_accepted, maintenance_entries, verify_legacy
 
 
-def test_archive_exact_source_and_evidence(tmp_path: Path) -> None:
+@pytest.mark.parametrize("targeted_checkout", [False, True])
+def test_archive_exact_source_and_evidence(
+    tmp_path: Path, targeted_checkout: bool
+) -> None:
     repo = tmp_path / "source"
     remote = tmp_path / "remote.git"
     repo.mkdir()
@@ -82,6 +85,36 @@ def test_archive_exact_source_and_evidence(tmp_path: Path) -> None:
     git("switch", "dev")
     git("remote", "add", "origin", str(remote))
     git("push", "origin", "dev", "archive/steps", "build/dev")
+
+    if targeted_checkout:
+        subprocess.run(
+            ["git", "-C", str(remote), "config", "uploadpack.allowFilter", "true"],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", str(remote), "config", "uploadpack.allowAnySHA1InWant", "true"],
+            check=True,
+        )
+        repo = tmp_path / "targeted"
+        subprocess.run(
+            [
+                "git", "clone", "--branch", "dev", "--single-branch",
+                "--depth=1", "--no-tags", "--filter=blob:none",
+                remote.as_uri(), str(repo),
+            ],
+            check=True,
+        )
+        assert git("rev-parse", "--is-shallow-repository") == "true"
+        git(
+            "fetch", "--unshallow", "--no-tags", "--filter=blob:none", "origin",
+            "+refs/heads/dev:refs/remotes/origin/dev",
+            "+refs/heads/build/dev:refs/remotes/origin/build/dev",
+            "+refs/heads/archive/steps:refs/remotes/origin/archive/steps",
+        )
+        assert git("rev-parse", "--is-shallow-repository") == "false"
+        assert not git("tag", "--list")
+        git("config", "user.name", "Test")
+        git("config", "user.email", "test@example.invalid")
 
     assert verify_legacy(repo) == rows
     with pytest.raises(ValueError, match="checkout differs"):
