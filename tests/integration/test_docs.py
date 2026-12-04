@@ -11,6 +11,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives.cylinder",
         "primitives.sphere",
         "transformations.at",
+        "transformations.attach",
         "transformations.move",
         "booleans.cut",
         "booleans.intersect",
@@ -29,4 +30,11 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "Vector(1, 1, 0)" in reference
     assert "Sphere(radius, *, anchor=Anchor.CENTER)" in reference
     assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in reference
+    assert "shape.attach(target, child)" in reference
+    assert {item["name"] for item in data["geometry_types"]} == {
+        "Anchor",
+        "Axis",
+        "Reference",
+        "Vector",
+    }
     assert "BooleanIR" not in reference

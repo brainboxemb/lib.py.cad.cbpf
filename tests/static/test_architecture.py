@@ -6,7 +6,12 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "__init__.py": {"forge.frontend", "forge.diagnostics", "forge.geometry"},
+        "__init__.py": {
+            "forge.frontend",
+            "forge.diagnostics",
+            "forge.geometry",
+            "forge.ir.shape",
+        },
         "__main__.py": {
             "argparse",
             "json",
@@ -42,7 +47,12 @@ def test_layer_dependencies() -> None:
             "forge.frontend.shapes.shape",
             "forge.geometry",
         },
-        "frontend/shapes/shape.py": {"__future__", "forge.ir.shape", "forge.geometry"},
+        "frontend/shapes/shape.py": {
+            "__future__",
+            "forge.ir.shape",
+            "forge.geometry",
+            "forge.diagnostics",
+        },
         "frontend/shapes/cylinder.py": {
             "forge.frontend.shapes.shape",
             "forge.geometry",
@@ -60,6 +70,7 @@ def test_layer_dependencies() -> None:
         },
         "geometry/anchor.py": {"__future__", "enum", "forge.diagnostics"},
         "geometry/axis.py": {"enum"},
+        "geometry/frame.py": {"__future__", "math", "dataclasses"},
         "geometry/vector.py": {"math", "dataclasses", "forge.diagnostics"},
         "ir/__init__.py": {
             "forge.ir.box",
@@ -80,6 +91,7 @@ def test_layer_dependencies() -> None:
         "ir/model.py": {"dataclasses", "forge.ir.shape"},
         "ir/shape.py": {
             "forge.geometry",
+            "forge.geometry.frame",
             "__future__",
             "math",
             "dataclasses",

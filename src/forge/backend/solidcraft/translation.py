@@ -50,7 +50,7 @@ class SolidCraftTranslator:
         if len(model.objects) != 1:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0008 supports exactly one geometry root.",
+                "Step0009 supports exactly one geometry root.",
                 "backend_translation",
             )
         return self.translate_shape(model.objects[0])
@@ -74,6 +74,7 @@ class SolidCraftTranslator:
             commands.append(PlannedCommand(MoveCommand(geometry.offset, None), source))
             return len(commands) - 1
         if not isinstance(geometry, BooleanIR):
+            geometry = shape.primitive_geometry()
             name = (
                 "Box"
                 if isinstance(geometry, BoxIR)
@@ -109,7 +110,10 @@ class SolidCraftTranslator:
         geometry = shape.geometry
         if not isinstance(geometry, (BooleanIR, BodyMoveIR)):
             commands.append(
-                PlannedCommand(_primitive(geometry, position, operation, None), target)
+                PlannedCommand(
+                    _primitive(shape.primitive_geometry(), position, operation, None),
+                    target,
+                )
             )
         else:
             tool = self._realize(shape, parent, commands)
