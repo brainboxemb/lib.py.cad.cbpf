@@ -236,3 +236,9 @@ symbolic; rotations are fixed finite degrees as in production. Preserve
 legacy offset-only IR and all existing face/datum behavior. No public
 reusable plane/mirror contract, symbolic rotation, rotated revolve, loft,
 path pattern or other-backend support claimed. Native qualification pending.
+
+S92 cheap run 47396817680 passed static/unit/integration/docs; first
+two runs exposed native inventory and allowed neutral-import omissions,
+both repaired without bypassing a gate. The 0.54.1 solid.mirror schema
+already supports explicit plane origin and normal; a direct native
+asymmetric box proof is included to avoid speculative solver research.

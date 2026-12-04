@@ -57,3 +57,20 @@ backends. No new dependencies, engine or connector lifecycle.
    a dependent modeling step. No acceptance claimed in this design.
 
 Do not reopen #403 unless its recorded trigger occurs.
+
+## Native capability audit
+
+The pinned SolidCraft 0.54.1 reference in tool.cad.reference
+(versions/0.54.1/describe/solid.mirror.json) explicitly supports a plane
+name/id or an explicit origin/normal or origin/x_dir/y_dir. It follows
+length expressions in the origin. No rotation-copy workaround is required
+by the documented command. Add one direct native asymmetric box mirror
+with independent expected world bounds and save/reopen. This is native
+capability evidence only, not public Plane.rotate / Shape.mirror support.
+The same reference confirms sketch.create explicit symbolic origin and
+component frame.
+
+Cheap qualification 47396817680 passed after registering the new native
+module and exact neutral frame dependencies. Initial runs failed before
+CAD (unmapped native module and restricted import inventory respectively).
+Next gate batches native signed extrusion and construction-plane cases.
