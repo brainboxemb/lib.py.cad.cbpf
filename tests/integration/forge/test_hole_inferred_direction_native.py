@@ -44,7 +44,10 @@ def test_undefined_or_ambiguous_native_normal_fails_closed(
     output, command = native_case(f"inferred_hole_invalid_{entry}")
     body = Box(60, 40, 10, name="Plate")
     model = body + Hole(d=6, through_all=True).at(*entry)
-    with forge_session(output, command) as (forge, _), pytest.raises(ForgeError) as caught:
+    with (
+        forge_session(output, command) as (forge, _),
+        pytest.raises(ForgeError) as caught,
+    ):
         forge.execute(ModelIR((model.to_ir(),)))
     assert caught.value.phase == "backend_execution"
 
