@@ -31,8 +31,10 @@ tests/
     ir/
     engine/
     backend/
+    shared/
   integration/
-    test_*.py                 # source-only / CLI / simulated
+    test_*.py                 # legacy source tests, pending migration
+    source/                   # source-only / CLI / simulated
     backend/
       solidcraft/             # adapter + real runtime, no frontend or engine
     forge/                    # full public chain
@@ -104,10 +106,16 @@ contract rather than repeating every adapter geometry assertion.
 
 ## Automated review
 
-For schema 2, the static gate validates every active native module and
-function-level test contract, and rejects direct frontend/engine imports in
-backend integration. It emits `tests/review-inventory.json` with owner,
-qualification scope, source path, line, test name and docstring.
+For schema 2, the static gate validates every active native module and every
+source test in an owned directory. It requires nonempty ordered Given/When/Then
+contracts and checks direct imports against the tested owner. Engine units
+may use the abstract Backend boundary, not a concrete adapter; shared units
+own common geometry and diagnostics. Existing flat source tests continue to
+run normally and are explicitly marked legacy-pending in the review report.
+New source tests belong in the owned directories; flat files are transitional,
+not an alternative for bypassing documentation. The report emits
+`tests/review-inventory.json` with owner, scope, source path, line, test name,
+contract and documentation status. Documented does not mean reviewed.
 
 This check cannot prove the prose is true, the assertions sufficient, or
 indirect helper dependencies correct. Review those explicitly. The source

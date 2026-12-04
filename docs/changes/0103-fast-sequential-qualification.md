@@ -372,3 +372,32 @@ or transitive dependencies. Generate a review inventory with owner, scope,
 source location and contract text. Existing tests are not retrospectively
 claimed to meet this standard. No test exclusion, worker count, runtime pin,
 consumer or frozen snapshot changes in this infrastructure slice.
+
+## Follow-up — review the source test owners as well
+
+#355 accepted 41067d61; ready 47298350328 and permanent 47298842905
+passed (392 exact legacy primary native nodes, three workers). Real schema 2
+pilot 47298314447 passed. The expanded migration pilot #356, fa9af77e,
+qualified all five existing Shell and eight Tube native cases in their
+new owner boundaries (run 47299402451). Four Shell nodes consume typed IR
+directly; the documented public Shell and eight Tube nodes retain the
+complete Forge chain and evidence. No coverage reduction yet. Source
+migration 0022ba06, run 47300261301: 38 unit cases in 0.30 s (18 frontend,
+18 backend, two engine), one source-only integration, no runtime batch;
+14 primary native nodes including the Box pilot and independent extended
+case passed. No accepted snapshot changes or allocated successor step.
+
+The review contract also applies to source tests, not only native tests.
+For schema 2, inventory migrated unit owners frontend, ir, engine, backend
+and shared (common geometry/diagnostics), plus source-only integration
+under tests/integration/source. Require meaningful module/test docstrings
+with nonempty ordered Given/When/Then and direct import boundaries. Keep
+flat legacy unit/integration files visible as pending migration in the same
+report; continue running them normally. Do not silently label old tests
+as reviewed, and do not require a big-bang conversion of 1043 unit nodes
+before moving native integration. New tests must use an owned directory.
+This is a documentation/import check, not semantic coverage approval or a
+transitive dependency checker. No change to native inventory, runtime,
+worker count, historical snapshots or acceptance gates. The #356 prototype
+is read-only and stays outside production until incorporated into a new
+snapshot after review of unique coverage.
