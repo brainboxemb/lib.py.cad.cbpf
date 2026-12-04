@@ -246,3 +246,46 @@ def _verify_ring(backend, query, sketch, installed):
         if curve["type"] == "arc" and not curve.get("construction")
     ]
     assert sorted(arcs) == pytest.approx([1, 1, inner, outer], abs=1e-5)
+
+
+def test_linked_occurrence_configuration_uses_shared_definition(
+    native_case, forge_session, native_session, native_query, snapshot_examples
+):
+    """Given: A configured child and a linked occurrence of that child.
+    When: Switch the saved table through the linked feature reference.
+    Then: The shared definition has one cut and both occurrences share its state.
+    """
+    output, command = native_case("linked_configuration")
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(
+            snapshot_examples / "configured_component/model.py"
+        )
+        result = forge.execute(model)
+        parts = {part.occurrence_name: part for part in result.created_components}
+        child = parts["Left"]
+        (copy,) = result.created_occurrences
+        assert copy.component == child.component
+        assert copy.source == child.occurrence
+        (identity,) = result.created_features
+        forge.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        query = native_query
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        for row, size, suppressed in (
+            ("Small", 60, True),
+            ("Large", 100, False),
+            ("Medium", 80, True),
+        ):
+            result = query(backend, "config.activate", {"row": row})
+            assert result["errors"] == [] and result["matches"]
+            assert query(backend, "timeline.inspect", {"feature": identity})[
+                "suppressed"
+            ] is suppressed
+            bodies = backend.measure()
+            assert len(bodies) in (1, 2)
+            volume = (size * 20 - (0 if suppressed else math.pi * 2.5**2)) * 4
+            assert all(body.closed for body in bodies)
+            assert [body.volume_mm3 for body in bodies] == pytest.approx(
+                [volume] * len(bodies)
+            )
+        backend.save(output / "restored.sc")

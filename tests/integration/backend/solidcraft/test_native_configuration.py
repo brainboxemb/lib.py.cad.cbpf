@@ -209,12 +209,19 @@ def test_native_installed_drive_on_actual_clamp_ring(
         query(
             backend,
             "solid.extrude",
-            {"sketch": sketch, "distance": 12, "operation": "new", "body_name": "Clamp"},
+            {
+                "sketch": sketch,
+                "distance": 12,
+                "operation": "new",
+                "body_name": "Clamp",
+            },
         )
         query(backend, "config.configure", {"params": ["installed"]})
         query(backend, "config.row", {"name": "Default", "rename": "Normal"})
         query(
-            backend, "config.row", {"name": "Normal", "values": {"param:installed": "0"}}
+            backend,
+            "config.row",
+            {"name": "Normal", "values": {"param:installed": "0"}},
         )
         _drive(backend, query, False)
         result = query(backend, "config.activate", {"row": "Normal"})
