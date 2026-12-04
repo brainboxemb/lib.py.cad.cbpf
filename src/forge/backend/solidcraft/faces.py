@@ -109,9 +109,7 @@ def _same_lineage(name: object, source: str) -> bool:
     """Recognize an exact original name or a native split discriminator."""
     if not isinstance(name, str):
         return False
-    return name == source or (
-        name.startswith(source + "#[") and name.endswith("]")
-    )
+    return name == source or (name.startswith(source + "#[") and name.endswith("]"))
 
 
 def _xyz(value: object) -> XYZ:

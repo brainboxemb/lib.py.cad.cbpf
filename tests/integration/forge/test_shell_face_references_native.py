@@ -87,30 +87,33 @@ def test_shell_outer_rim_edge(native_case, native_session, native_query):
         backend.save(output / "edited.sc")
 
 
-def test_shell_exact_face_attachment(native_case, native_session, native_query):
+@pytest.mark.parametrize("rim", [False, True])
+def test_shell_exact_face_attachment(rim, native_case, native_session, native_query):
     """Given: A rounded native shell with editable dimensions.
     When: Attach exact exterior port, inner engraving and exterior floor vent.
     Then: Persist the native links, one-sided cuts and independent volume.
     """
-    output, command = native_case("shell_face_references")
+    case = "shell_combined" if rim else "shell_face_references"
+    output, command = native_case(case)
     forge = Forge()
-    model = forge.load_model(_BASE + _CUTS, filename="shell_face_references.py")
+    source = _BASE + (_RIM if rim else "") + _CUTS
+    model = forge.load_model(source, filename=f"{case}.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
         try:
             result = forge.execute(model)
             assert result.created_bodies == ("Tray",)
-            _verify_cuts(backend, native_query, *_INITIAL)
+            _verify_cuts(backend, native_query, *_INITIAL, rim=rim)
             _verify_selectors(backend, model.objects[0], *_INITIAL[:-1])
             forge.save(output / "model.sc")
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
-        _verify_cuts(backend, native_query, *_INITIAL)
+        _verify_cuts(backend, native_query, *_INITIAL, rim=rim)
         _edit(backend, native_query)
-        _verify_cuts(backend, native_query, *_EDITED)
+        _verify_cuts(backend, native_query, *_EDITED, rim=rim)
         backend.save(output / "edited.sc")
 
 
@@ -159,18 +162,21 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
         assert caught.value.code == "FACE_NOT_FOUND"
 
 
-def _verify_cuts(backend, query, width, depth, height, wall, radius):
+def _verify_cuts(backend, query, width, depth, height, wall, radius, *, rim):
     (body,) = backend.measure()
     assert body.closed and body.name == "Tray"
     assert body.minimum == pytest.approx((-width / 2, -depth / 2, 0))
     assert body.maximum == pytest.approx((width / 2, depth / 2, height))
     text_area = 30.9410358408
     removed = 8 * math.pi * wall + text_area * 0.6
-    assert body.volume_mm3 == pytest.approx(
-        _shell_volume(width, depth, height, wall, radius) - removed,
-        abs=1e-4,
-        rel=0,
-    )
+    remaining = _shell_volume(width, depth, height, wall, radius) - removed
+    if rim:
+        # Straight R1 segment removes this cross-section, with corner transitions.
+        straight = (width - 2 * radius) * (1 - math.pi / 4)
+        assert straight <= remaining - body.volume_mm3 <= straight + 2 * radius
+        _verify_rim(backend, query, width, depth, height, wall, radius)
+    else:
+        assert body.volume_mm3 == pytest.approx(remaining, abs=1e-4, rel=0)
     for name, axis, coordinate in (
         ("Inner floor", 2, wall),
         ("Outer floor vent", 2, 0),

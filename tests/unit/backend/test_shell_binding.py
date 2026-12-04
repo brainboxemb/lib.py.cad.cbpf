@@ -79,9 +79,8 @@ def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
     assert caught.value.code == "FACE_NOT_FOUND"
     survivor = _face(5, "F2:floor#[F4:side]", 1, -13)
     split = {"body": "Tray", "faces": [survivor]}
-    assert select_face(reference, "Tray", split, exact_name="F2:floor").name == (
-        survivor["name"]
-    )
+    bound = select_face(reference, "Tray", split, exact_name="F2:floor")
+    assert bound.name == survivor["name"]
     split["faces"].append(_face(6, "F2:floor#[F4:other]", 1, -13))
     with pytest.raises(ForgeError) as caught:
         select_face(reference, "Tray", split, exact_name="F2:floor")
