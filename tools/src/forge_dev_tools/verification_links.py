@@ -44,7 +44,9 @@ def declarations(step: Path, verification_ids: set[str]) -> list[dict[str, Any]]
             if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")
         }
         for node in ast.walk(tree):
-            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if not isinstance(
+                node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+            ):
                 continue
             marks = [
                 decorator
@@ -73,7 +75,9 @@ def declarations(step: Path, verification_ids: set[str]) -> list[dict[str, Any]]
                     raise ValueError("Invalid marker keywords")
                 identifier, refs = marker_links(args, kwargs)
             except (ValueError, TypeError) as error:
-                raise ValueError(f"Invalid verifies marker: {path}:{node.lineno}") from error
+                raise ValueError(
+                    f"Invalid verifies marker: {path}:{node.lineno}"
+                ) from error
             if identifier in identifiers:
                 raise ValueError(f"Duplicate logical test ID: {identifier}")
             if missing := set(refs) - verification_ids:
@@ -123,7 +127,9 @@ def collect_results(
             or data.get("step") != scope
         ):
             raise ValueError(f"Stale verification collection: {path}")
-        report = path.with_name(path.name.replace(".verification-collection.json", ".xml"))
+        report = path.with_name(
+            path.name.replace(".verification-collection.json", ".xml")
+        )
         wanted = {junit_identity(item["nodeid"]) for item in data["nodes"]}
         outcomes = _junit_results(report, wanted)
         native = report.name == "backend.xml"
@@ -230,7 +236,8 @@ def _runtime(step: Path, output: Path) -> dict[str, Any] | None:
     observed = json.loads(evidence.read_text(encoding="utf-8"))
     if (
         observed.get("image") != expected.get("image")
-        or observed.get("cli_version") != f"solidcraft-cli {expected.get('solidcraft_version')}"
+        or observed.get("cli_version")
+        != f"solidcraft-cli {expected.get('solidcraft_version')}"
         or not observed.get("image_id")
         or not observed.get("repo_digests")
     ):
