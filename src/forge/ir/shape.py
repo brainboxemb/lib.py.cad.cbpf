@@ -8,13 +8,17 @@ from typing import Literal
 
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
-from forge.ir.dimensions import dimension_dict, literal_dimension
+from forge.ir.dimensions import (
+    dimension_dict,
+    literal_dimension,
+    positive_scalar_dimension,
+)
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
+from forge.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 
 ScalarValue = float | ScalarIR
@@ -36,6 +40,7 @@ class ShapeIR:
         | BodyCopyIR
         | BodyRenameIR
         | BodyPatternIR
+        | EdgeModifierIR
         | BodyRotateIR
         | AttachmentIR
         | AlignmentIR
@@ -60,6 +65,7 @@ class ShapeIR:
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
+                EdgeModifierIR,
                 BodyRotateIR,
                 AttachmentIR,
                 AlignmentIR,
@@ -89,6 +95,7 @@ class ShapeIR:
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
+                    EdgeModifierIR,
                     BodyRotateIR,
                     AttachmentIR,
                     AlignmentIR,
@@ -126,6 +133,7 @@ class ShapeIR:
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
+                EdgeModifierIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -186,6 +194,7 @@ class ShapeIR:
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
+                EdgeModifierIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -230,7 +239,8 @@ class ShapeIR:
             ox, oy, oz = geometry.left.origin_position()
             return (x + ox, y + oy, z + oz)
         if isinstance(
-            geometry, (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR)
+            geometry,
+            (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR, EdgeModifierIR),
         ):
             return add(geometry.source.origin_position(), self.position)
         if isinstance(geometry, BodyMirrorIR):
@@ -259,6 +269,7 @@ class ShapeIR:
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
+                    EdgeModifierIR,
                     BodyRotateIR,
                     ExtrudeIR,
                 ),
@@ -284,6 +295,7 @@ class ShapeIR:
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
+                EdgeModifierIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -399,6 +411,7 @@ class BodyMoveIR:
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
+                    EdgeModifierIR,
                     BodyRotateIR,
                     ExtrudeIR,
                 ),
@@ -915,6 +928,35 @@ class AlignmentIR:
             "type": "alignment",
             "target": self.target.to_dict(),
             "child": self.child.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
+class EdgeModifierIR:
+    """One native exact edge-rounding operation and its authored selection."""
+
+    source: ShapeIR
+    size: ScalarValue
+    edges: Edges
+
+    def __post_init__(self) -> None:
+        """Validate the source, positive radius and selection."""
+        if not isinstance(self.source, ShapeIR) or not isinstance(self.edges, Edges):
+            raise ForgeError(
+                "INVALID_EDGE_MODIFIER",
+                "Expected a shape and edge selector.",
+                "model_definition",
+            )
+        object.__setattr__(self, "size", positive_scalar_dimension(self.size, "radius"))
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain selection intent rather than transient native edge indices."""
+        return {
+            "type": "edge_modifier",
+            "kind": "fillet",
+            "source": self.source.to_dict(),
+            "size": dimension_dict(self.size),
+            "edges": self.edges.to_dict(),
         }
 
 

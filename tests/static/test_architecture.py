@@ -6,6 +6,28 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "shared/geometry/edges.py": {
+            "__future__",
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.faces",
+            "forge.shared.geometry.anchor",
+            "forge.shared.geometry.axis",
+            "forge.shared.geometry.vector",
+        },
+        "backend/solidcraft/edges.py": {
+            "math",
+            "typing",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+        },
+        "backend/solidcraft/commands/edge_modifier.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+            "forge.shared.geometry",
+        },
         "frontend/feature.py": {
             "__future__",
             "contextvars",
@@ -377,6 +399,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "shared/geometry/__init__.py": {
+            "forge.shared.geometry.edges",
             "forge.shared.geometry.faces",
             "forge.shared.geometry.direction",
             "forge.shared.geometry.anchor",
@@ -526,6 +549,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.edges",
+            "forge.backend.solidcraft.commands.edge_modifier",
             "forge.backend.solidcraft.commands.pattern",
             "forge.ir.profile_selection",
             "forge.backend.solidcraft.commands.sketch_pattern",
@@ -598,6 +623,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.commands.edge_modifier",
             "math",
             "forge.backend.solidcraft.commands.pattern",
             "forge.ir.dimensions",

@@ -26,7 +26,14 @@ constructors:
   - forge.Box
   - forge.Cylinder
   - forge.Sphere
-auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction, forge.Faces]
+auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction, forge.Faces, forge.Edges]
+value_aliases:
+  forge.TOP: forge.Anchor.TOP
+  forge.BOTTOM: forge.Anchor.BOTTOM
+  forge.LEFT: forge.Anchor.LEFT
+  forge.RIGHT: forge.Anchor.RIGHT
+  forge.FRONT: forge.Anchor.FRONT
+  forge.BACK: forge.Anchor.BACK
 properties: [forge.frontend.primitives3d.shape.Shape.name]
 operations:
   primitives3d.box:
@@ -440,4 +447,10 @@ operations:
     symbols: [forge.frontend.primitives3d.shape.Shape.path_pattern]
     evidence: forge.ir.BodyPatternIR
     evidence_case: shape_pattern_path
+    stub: not verified
+
+  features.fillet:
+    symbols: [forge.frontend.primitives3d.shape.Shape.fillet]
+    evidence: forge.ir.EdgeModifierIR
+    evidence_case: fillet_vertical
     stub: not verified

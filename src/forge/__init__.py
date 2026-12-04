@@ -29,9 +29,34 @@ from forge.frontend.feature import Feature, feature
 from forge.frontend.parameters import Parameter, half, midpoint, num
 from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Direction, Faces, Plane, Vector
+from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
+
+# Cardinal selectors share the existing Anchor composition vocabulary.
+TOP: Anchor = Anchor.TOP
+"""Alias for Anchor.TOP."""
+
+BOTTOM: Anchor = Anchor.BOTTOM
+"""Alias for Anchor.BOTTOM."""
+
+LEFT: Anchor = Anchor.LEFT
+"""Alias for Anchor.LEFT."""
+
+RIGHT: Anchor = Anchor.RIGHT
+"""Alias for Anchor.RIGHT."""
+
+FRONT: Anchor = Anchor.FRONT
+"""Alias for Anchor.FRONT."""
+
+BACK: Anchor = Anchor.BACK
+"""Alias for Anchor.BACK."""
 
 __all__ = [
+    "TOP",
+    "BOTTOM",
+    "LEFT",
+    "RIGHT",
+    "FRONT",
+    "BACK",
     "ArcBy",
     "ArcTo",
     "Close",
@@ -52,6 +77,7 @@ __all__ = [
     "Cylinder",
     "Direction",
     "Face",
+    "Edges",
     "Faces",
     "ForgeError",
     "Feature",

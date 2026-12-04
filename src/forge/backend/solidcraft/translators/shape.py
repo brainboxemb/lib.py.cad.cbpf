@@ -5,6 +5,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
@@ -31,6 +32,7 @@ from forge.ir.shape import (
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
+    EdgeModifierIR,
     Face,
     ShapeIR,
 )
@@ -333,6 +335,16 @@ class ShapeTranslator:
                 commands.append(PlannedCommand(MoveCommand(position, None), mirrored))
                 return len(commands) - 1
             return mirrored
+        if isinstance(geometry, EdgeModifierIR):
+            source = self._realize(geometry.source, position, commands, copies)
+            commands.append(
+                PlannedCommand(
+                    EdgeModifierCommand(native_scalar(geometry.size), geometry.edges),
+                    source,
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
         if isinstance(geometry, BodyMoveIR):
             source = self._realize(geometry.source, position, commands, copies)
             dx, dy, dz = geometry.offset
@@ -418,6 +430,8 @@ class ShapeTranslator:
                     BodyMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
+                    BodyPatternIR,
+                    EdgeModifierIR,
                     BodyRotateIR,
                     ExtrudeIR,
                 ),
@@ -455,6 +469,7 @@ class ShapeTranslator:
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
+                EdgeModifierIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -512,6 +527,7 @@ class _CopyPlan:
                 BodyMirrorIR,
                 BodyRotateIR,
                 BodyPatternIR,
+                EdgeModifierIR,
             ),
         ):
             self.collect(geometry.source)

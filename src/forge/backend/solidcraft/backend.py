@@ -24,6 +24,7 @@ from forge.backend.solidcraft.commands.component import (
     CreateComponentCommand,
     PlaceOccurrenceCommand,
 )
+from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
@@ -38,6 +39,7 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
     SketchPatternCommand,
 )
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
+from forge.backend.solidcraft.edges import select_edges
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
@@ -498,6 +500,25 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Expected one native path contour.")
                 sketches.append(path_id)
                 command = command.bind_path(path_id, boundaries[0])
+            if (
+                isinstance(command, EdgeModifierCommand)
+                and command.selection.kind != "points"
+            ):
+                edges = self._payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.edges", "params": {"body": target}},
+                    )
+                )
+                faces = self._payload(
+                    session.call(
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
+                    )
+                )
+                command = command.bind_edges(
+                    select_edges(command.selection, edges["edges"], faces["faces"])
+                )
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
             if step.named_feature is not None:
@@ -547,6 +568,19 @@ class SolidCraftBackend(Backend):
                     live,
                     isinstance(command, (MoveCommand, RotateCommand)),
                 )
+            if isinstance(command, EdgeModifierCommand):
+                if identities != (target,) or response.get("changed_bodies") != [
+                    target
+                ]:
+                    raise self._invalid(
+                        "Edge modifier must retain exactly one target body."
+                    )
+                identity = response.get("feature")
+                if type(identity) is not int or identity < 0:
+                    raise self._invalid(
+                        "Missing native edge modifier feature identity."
+                    )
+                features.append(identity)
             if isinstance(command, PatternCommand):
                 if (
                     len(identities)

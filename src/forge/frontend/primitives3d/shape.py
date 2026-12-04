@@ -16,13 +16,14 @@ from forge.ir.shape import (
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
+    EdgeModifierIR,
     Face,
     Reference,
     ShapeIR,
     body_label,
 )
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
+from forge.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
 
 if TYPE_CHECKING:
     from forge.frontend.sketch import Sketch
@@ -471,6 +472,33 @@ class Shape:
         )
         result = Shape(ShapeIR(intent))
         register(result, self, path)
+        return result
+
+    def fillet(
+        self,
+        radius: Scalar,
+        *,
+        edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
+    ) -> Shape:
+        """Round selected edges with one exact radius in mm.
+
+        Native tangent chaining is disabled. A list of XYZ points selects
+        fixed locations in the owning component's coordinates.
+        """
+        require_owned(self)
+        if isinstance(edges, list):
+            selection = Edges("points", points=tuple(edges))
+        elif isinstance(edges, Anchor):
+            selection = Edges.from_anchor(edges)
+        else:
+            selection = edges
+        result = Shape(
+            ShapeIR(
+                EdgeModifierIR(self._intent, dimension_value(radius), selection),
+                name=self.name,
+            )
+        )
+        register(result, self)
         return result
 
     def to_ir(self) -> ShapeIR:
