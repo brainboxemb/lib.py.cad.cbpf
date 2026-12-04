@@ -1,0 +1,22 @@
+verifications:
+  - id: VER-BOX-NATIVE-GEOMETRY
+    verifies: [SPEC-BOX-GEOMETRY]
+    owner: integration.backend.solidcraft
+    method: Execute neutral BoxIR and independently measure the native body.
+    criteria:
+      - Exactly one closed body.
+      - Volume equals length * width * height.
+      - Bounds equal half extents around the default origin.
+  - id: VER-BOX-API-DIMENSIONS
+    verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS]
+    owner: unit.frontend
+    method: Reject invalid dimensions at public construction.
+    criteria:
+      - INVALID_DIMENSION for each unsupported dimension input.
+  - id: VER-SC-BOX-ANCHOR-EDIT
+    verifies: [BKS-SC-BOX-PLACEMENT]
+    owner: integration.backend.solidcraft
+    method: Inspect native dependencies and measure after saved edits.
+    criteria:
+      - The selected datum remains fixed under independently varied dimensions.
+      - Native coordinate expressions retain the required dependencies.
