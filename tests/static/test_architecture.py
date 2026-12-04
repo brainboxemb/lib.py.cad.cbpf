@@ -95,6 +95,16 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.rotation",
         },
         "shared/geometry/rotation.py": {"math"},
+        "shared/geometry/faces.py": {"enum"},
+        "backend/solidcraft/faces.py": {
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+            "forge.shared.geometry.frame",
+        },
         "backend/solidcraft/commands/rotate.py": {
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
@@ -193,6 +203,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "shared/geometry/__init__.py": {
+            "forge.shared.geometry.faces",
             "forge.shared.geometry.direction",
             "forge.shared.geometry.anchor",
             "forge.shared.geometry.axis",
@@ -315,6 +326,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.faces",
             "forge.backend.solidcraft.commands.mirror",
             "forge.backend.solidcraft.commands.naming",
             "forge.backend.solidcraft.commands.rotate",

@@ -37,6 +37,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "transformations.on",
         "transformations.rotate",
         "body.copy",
+        "body.face",
         "body.name",
         "body.rename",
         "booleans.cut",
@@ -73,6 +74,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "Anchor",
         "Axis",
         "Direction",
+        "Faces",
         "Plane",
         "Reference",
         "Vector",
@@ -80,6 +82,7 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "profile.extrude(distance, *, dir=None, name=None)" in reference
     assert "sketch.extrude(distance, *, dir=None, name=None)" in reference
     assert "entity.move(x=0, y=0)" in reference
+    assert "shape.face(selector)" in reference
     assert "shape.copy(*, name=None)" in reference
     assert "shape.rename(name)" in reference
     assert "shape.name" in reference
@@ -91,6 +94,14 @@ def test_public_api_and_qualified_evidence() -> None:
 
     geometry = {item["name"]: item for item in data["geometry_types"]}
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
+    assert {item["name"] for item in geometry["Faces"]["values"]} == {
+        "TOP",
+        "BOTTOM",
+        "LEFT",
+        "RIGHT",
+        "FRONT",
+        "BACK",
+    }
     anchor = {item["name"]: item for item in geometry["Anchor"]["values"]}
     assert len(anchor) == 29
     assert anchor["UP"]["alias_of"] == "TOP"

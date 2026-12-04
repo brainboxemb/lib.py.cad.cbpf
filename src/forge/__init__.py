@@ -10,9 +10,9 @@ from forge.frontend import (
     Sphere,
 )
 from forge.frontend.component import ChildReference, Occurrence, component
-from forge.ir.shape import Reference
+from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Direction, Plane, Vector
+from forge.shared.geometry import Anchor, Axis, Direction, Faces, Plane, Vector
 
 __all__ = [
     "Anchor",
@@ -23,6 +23,8 @@ __all__ = [
     "Component",
     "Cylinder",
     "Direction",
+    "Face",
+    "Faces",
     "ForgeError",
     "Occurrence",
     "Plane",

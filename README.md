@@ -1,5 +1,5 @@
-# Step0023 — Unified rotation call forms
+# Step0024 — Native planar face selection
 
-Approved change 0047 (#129). Shape, Component and Occurrence accept the
-same principal Axis/angle or keyword-only XYZ syntax while retaining
-their separate geometric and placement semantics. Qualification pending.
+Approved change 0048 (#121). Shape.face(Faces.TOP) authors a neutral
+reference to actual native topology. This step qualifies selection and
+observed binding separately from the S25 consuming sketch.

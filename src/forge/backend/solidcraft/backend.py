@@ -29,12 +29,13 @@ from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBody
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
+from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
 from forge.ir.pose import Matrix4, Pose
-from forge.ir.shape import ShapeIR
+from forge.ir.shape import Face, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 
@@ -487,6 +488,15 @@ class SolidCraftBackend(Backend):
         return ExecutionResult(
             execution_id, "solidcraft", (), self._connector.simulated, (identity,)
         )
+
+    def _resolve_face(self, reference: Face, body: str) -> NativeFace:
+        """Resolve a face on an already observed, live owner-local body."""
+        response = self._payload(
+            self._require_session().call(
+                "execute", {"command": "model.faces", "params": {"body": body}}
+            )
+        )
+        return select_face(reference, body, response)
 
     def _create_sketch(
         self, sketch: SketchIR

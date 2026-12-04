@@ -11,7 +11,7 @@ from forge.ir.cylinder import CylinderIR
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Plane, Vector
+from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 
 
@@ -455,6 +455,23 @@ class BodyRotateIR:
             "source": self.source.to_dict(),
             "angles": list(self.angles),
         }
+
+
+@dataclass(frozen=True)
+class Face:
+    """An unresolved native planar face on an exact authored Shape snapshot."""
+
+    owner: ShapeIR
+    selector: Faces
+
+    def __post_init__(self) -> None:
+        """Reject invalid face intent without consulting a kernel."""
+        if not isinstance(self.owner, ShapeIR) or not isinstance(self.selector, Faces):
+            raise ForgeError(
+                "INVALID_FACE_REFERENCE",
+                "Expected a Shape and a cardinal Faces value.",
+                "model_definition",
+            )
 
 
 @dataclass(frozen=True)

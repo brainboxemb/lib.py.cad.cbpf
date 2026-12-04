@@ -13,12 +13,13 @@ from forge.ir.shape import (
     BodyMirrorIR,
     BodyRenameIR,
     BooleanIR,
+    Face,
     Reference,
     ShapeIR,
     body_label,
 )
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Plane
+from forge.shared.geometry import Anchor, Axis, Faces, Plane
 
 __all__ = ["Shape"]
 
@@ -269,6 +270,18 @@ class Shape:
         result = Shape(ShapeIR(AlignmentIR(target, child), name=self.name))
         register(result, self)
         return result
+
+    def face(self, selector: Faces) -> Face:
+        """Select an actual planar face by its owner-local outward normal.
+
+        Args:
+            selector: One of the six cardinal Faces values.
+
+        Returns:
+            An immutable unresolved face reference, not a construction datum.
+        """
+        require_owned(self)
+        return Face(self._intent, selector)
 
     @property
     def origin(self) -> Reference:

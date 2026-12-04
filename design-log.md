@@ -1,35 +1,31 @@
-# Step0023 — Unified rotation call forms
+# Step0024 — Native planar face selection
 
-Approved change 0047 (#129), based on S22 dev 36d1f64d. Shared frontend
-argument normalization; body rotation and placement lowering remain
-independent and unchanged. Component and Occurrence now accept Axis/angle
-or keyword-only XYZ; numeric positional XYZ is deliberately removed from
-these DEV receivers. Shape behavior and old snapshots remain unchanged.
-Placement keeps its origin, parent axes, same-handle behavior, definition
-identity and ordered native history. No backend changes.
+Approved [change 0048](../docs/changes/0048-shape-face-selection.md)
+(#121), based on S23 dev 68b55f9b. The six old Forge Faces values are
+unchanged; actual unique planar owner-local normal matching replaces
+the production largest-face policy. Face carries an exact authored
+ShapeIR snapshot and selector; native index/point/history are session
+evidence. Neither authoring nor selection consumes source roots.
+No Component/Occurrence face API. No new public runtime query engine.
 
-Production comparison at pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
-S22 documented production Shape.transform as a distinct explicit-pivot
-contract. This change only aligns DEV call syntax; it does not claim
-production Component/Occurrence signature compatibility. Production
-frontend/model_components.py defines absolute Placement(rotation=(axis,
-degrees)), including arbitrary nonzero vectors, and ModelInstance.copy
-with placement=. It has no imperative ModelInstance.rotate method.
-S23 preserves S18's experimental imperative semantics; principal-axis
-convenience is an extension, not full production placement parity.
-Arbitrary vector axes, absolute placement parity and expressions remain
-deferred.
+Native model.faces response validates body identity, unique index,
+unit planar normal and real pick point. Sphere/no-match, stepped box
+ambiguity, moved/rotated/Boolean geometry have separate native proofs.
+S25 will consume this binding in a sketch; no claims about attachment
+persistence or cross-owner placement yet.
 
-Qualification: existing occurrence-placement example uses both Axis forms
-and the unchanged independent IR/connector fixtures; native regression
-and parameterized unit tests prove the same placement semantics. All gates
-pending.
+Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+old frontend/selectors.py exports the same six Faces values and native
+lowering chooses largest matching planar face. DEV deliberately rejects
+ambiguity and exposes a separate Shape-owned neutral reference.
 
-S22-L01: general topology/cardinal reference and attach on a rotated
-body are deferred; do not flatten rotated history into a new primitive.
-The authored origin remains available in IR for at/move/rotate.
+S24-L01: no curved/noncardinal or explicit point/area selectors, no
+cross-occurrence binding; revisit with topology feature use cases.
+S24-L02: native selection tested independently, not yet consumed by
+model execution. S25 adds attachment and explicit Boolean extrusion.
+S22-L01: construction datums on composite/rotated bodies remain deferred.
 S21-L01 (#122): copy across execution groups or nonzero inherited parent
-offsets remains explicitly unsupported. No synthetic source rebuild.
+offsets remains unsupported. No synthetic source rebuild.
 
 ## Carried limitations
 
