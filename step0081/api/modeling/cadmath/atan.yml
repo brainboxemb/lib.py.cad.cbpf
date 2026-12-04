@@ -1,0 +1,25 @@
+id: cadmath.atan
+name: cadmath.atan
+form: function
+summary: Return the inverse tangent of a unitless value in degrees.
+description: |
+  Return the inverse tangent of a unitless value in degrees.
+  Numeric inputs return a number. Symbolic inputs retain an expression tree
+  and native parameter dependencies.
+usage:
+  - description: Return the inverse tangent of a unitless value in degrees.
+    code: |
+      from forge import Parameter, cadmath
+
+      value = Parameter("value", 4)
+      _result = cadmath.atan(value)
+parameters:
+  - name: value
+    type: Scalar
+    description: Numeric or symbolic scalar input.
+returns: Scalar
+return_description: Numeric value or symbolic scalar expression.
+examples:
+  - name: Native mathematical dependencies
+    file: examples/parameter_math/model.py
+    expected_file: examples/parameter_math/expected-ir.yml
