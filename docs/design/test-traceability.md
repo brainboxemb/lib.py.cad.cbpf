@@ -1,173 +1,268 @@
-# Traceability design options (T02)
+# Specification-led design and verification (T02)
 
-Status: proposal for review, not implementation approval. Tracking #374. See [parallel program](test-infrastructure-program.md).
+Status: direction approved to develop by maintainer, 2026-12-04; concrete
+pilot schema and acceptance proposal below. Tracking #374. See
+[parallel program](test-infrastructure-program.md).
+This replaces the earlier API-YAML behavior-metadata proposal. Do not add
+verification obligations to API YAML.
 
-## Reuse first
+## Ownership and direction
 
-Keep existing requirement IDs in docs/requirements.md; operation IDs and executable examples in api/modeling; public symbol bindings in api-bindings.yml (Griffe resolves actual definitions); composition.yml for combination proofs; qualification.yml and model-selection.json for native scopes; review-inventory.json for ownership; JUnit/manifest for observed execution. Do not copy all of these into a manually maintained second registry.
+The functional specification is the normative description of Forge behavior.
+The API and backend contracts are two branches derived from it; verification
+is a separate authored source, not a second API reference. Existing system
+requirements in docs/requirements.md remain stable and can be refined by
+functional specifications. The existing public API YAML, examples, binding
+checks and standalone API Reference remain intact.
 
-Sphinx-Needs supports typed engineering objects and bidirectional typed links, filtering and import/export of needs.json. Sphinx-Test-Reports can transform JUnit XML into needs. These are useful established reporting technologies, but Forge's existing YAML/API/Pages pipeline remains the source of truth. Prefer an optional exporter/isolated documentation pilot, not a wholesale Sphinx migration or a new dependency in ordinary qualification. Test whether the imported IDs, typed links, stable parameterized test identities and versioned results can be retained without manual duplication. The documentation pilot is not required for modeling or T01/T04.
+~~~text
+                  Functional specification (SPEC)
+                          /           \
+               API contract          Backend specification
+                    |                    |
+             Frontend / IR          Adapter / CAD runtime
+                    \                    /
+                     Verification (VER)
+                              |
+                        pytest (TEST)
+                              |
+                    Collected cases / results
+~~~
 
-References consulted 2026-12-04:
-- https://sphinx-needs.readthedocs.io/en/latest/
-- https://sphinx-needs.readthedocs.io/en/stable/directives/needimport.html
-- https://sphinx-test-reports.readthedocs.io/en/stable/cli.html
-- https://pytest-cov.readthedocs.io/en/stable/config.html
-- https://coverage.readthedocs.io/en/stable/contexts.html
+The specification is the logical input to design decisions. Existing API YAML
+remains the canonical storage of signatures, types, defaults, usage and public
+examples; the functional specification references API IDs and automatically
+includes those fields in its rendered view. There is no manual copy, no reverse
+generation of API YAML, and no implication that a signature alone specifies
+CAD behavior. If behavior and API conflict, reconcile the specification and
+contract in a reviewed change rather than silently choose the implementation.
 
-## Proposed relation semantics
-
-| Entity | Source | Link |
+| Authored entity | Canonical identity | Links authored here |
 | --- | --- | --- |
-| Requirement | existing REQ ID | refined by behavior/API |
-| Public operation or geometry concept | existing canonical API ID | binds to implementation symbol |
-| Observable behavior | proposed stable ID scoped to API or internal contract | realizes requirement; verified by tests |
-| Implementation | actual Python symbol and resolved source file | explicit responsibility or inferred dependency |
-| Logical test | stable identity and declared behavior references in pytest metadata | collected into exact node IDs |
-| Composition | existing case ID, explicit proof nodes | uses APIs and verifies combination |
-| Run/result | manifest source SHA, runtime identity, JUnit outcome | observed for exact node |
-| Coverage context | optional pytest-cov test context | observed execution, NOT proof of behavior |
+| System requirement | Existing REQ ID | Existing baseline unchanged |
+| Functional specification | SPEC-* | refines REQ IDs; API IDs derived from it via links below |
+| API contract | Existing canonical API ID | Existing binding unchanged; specification's API references establish derivation |
+| Backend specification | BKS-* | realizes one or more SPEC IDs, backend identity |
+| Verification specification | VER-* | verifies SPEC and/or API and/or BKS IDs, test owner/evidence criteria |
+| Logical test | TEST-* | verifies one or more VER IDs in pytest metadata |
+| Collected test case | exact pytest node ID | generated relation to logical test |
+| Result | source SHA, run, scope, node ID | generated result and evidence links |
 
-Internal engine/IR/transport behavior must not be forced into fictitious public API entries. Shared symbols can implement multiple operations. A declared verification link is an assertion of intent until reviewed; a green run verifies only its actual observed cases. Neither AST imports nor coverage prove a contract.
+All reverse links are generated. A specification can have several API
+operations or none (internal behavior); several specs can share an API.
+Backend-specific obligations refer to common functional behavior but do not
+become common requirements merely because SolidCraft implements them. A VER
+can have multiple tests, a test can prove multiple VERs. Only cite a layer
+which the actual assertions prove. The dependency direction of production
+Python remains unchanged.
 
-Candidate authoring syntax (not yet implemented):
-```python
-@pytest.mark.verifies("primitives3d.hole-compose#order", id="TEST-HOLE-COMPOSE-ORDER")
-def test_composed_hole_order():
-    ...
-```
-Prefer one explicit declaration per logical test; API/requirement reverse links derived from behavior. For parameterized cases preserve collected node IDs and meaningful pytest parameter IDs. A test may verify multiple behaviors. Stable logical ID should survive moving/renaming files. Avoid guessing ID links from names; initial legacy rows remain unmapped. Determine whether API behavior metadata belongs in existing operation YAML (preferred if additive) or a bounded companion for internal-only behavior. Do not change published schemas or add required markers until T02 is approved and T06 qualified.
+## Candidate sources and minimal pilot
 
-## Impact queries and enforcement
+Keep new source contracts outside api/modeling. Proposed layout at the active
+root (never a new step directory):
 
-Initial query by API, symbol, file or Git diff should return explicit links plus labeled inferred imports/dependencies and optional observed per-test coverage. Include unknown/unmapped scope; broad/shared/compiler/runtime changes escalate to existing conservative selection (#201). Full current-head acceptance stays mandatory. Do not use partial mappings to omit qualification. Export machine-readable graph/report with source commit; do not join stale JUnit or coverage from other revisions as if current. Failed/skipped/not run/unsupported are distinct statuses.
+~~~text
+api/modeling/                         # unchanged
+docs/specifications/primitives3d/box.yml
+docs/specifications/backends/solidcraft/box.yml
+docs/verification/primitives3d/box.yml
+tests/                               # existing ownership
+~~~
 
-Validation should detect duplicate IDs, dangling links and missing or contradictory dispositions. Existing debts remain visible; newly introduced obligations are enforced after pilot. A source rename with the same stable test ID must not appear as lost proof; record deliberate semantic splits and require preserved unique assertions. Report gap reasons and review triggers.
+These paths and schemas are pilot choices, not a new public API. The
+functional input can be a concise family document with separately identifiable
+clauses. Do not invent a clause for every parameter when one independently
+verifiable property suffices.
 
-## First implementation boundary
+Actual Box API at the inspected dev revision is `primitives3d.box`, with
+length along X, width along Y, height along Z, optional keyword-only anchor
+(default Anchor.CENTER) and name. The earlier conversational width/depth
+signature was illustrative, not the current contract.
 
-T01: explicit collect-only inventory, no metadata/schema or runner change required. T04: shared lifecycle fixture pilot preserving existing runtime batching and evidence. T02 decision: approve the relation semantics and authoring convention before T03; choose Needs pilot after a small real graph exists. Acceptance of the pilot must show a human or agent can answer API → tests, implementation → tests, behavior → proof and reverse lookup, with unknowns visible. Measure overhead before integrating ordinary CI.
-
-## Recommended T03 pilot contract
-
-Use the smallest additive authoring surface. Existing API IDs are canonical,
-not renamed to satisfy an external documentation tool. Extend operation YAML
-with optional requirement/behavior metadata; introduce an internal-only
-contract owner only where an observable behavior has no public operation.
-Reuse Griffe alias resolution from validate_bindings for public implementation
-paths. Do not copy resolved paths or node IDs into API YAML manually.
-
-Illustrative operation metadata, pending approval:
+Example independent functional source (illustrative, not yet executable):
 
 ~~~yaml
-id: primitives3d.hole-compose
-requirements: [REQ-014]
-behaviors:
-  - id: order
-    statement: Composed hole operations preserve authored order.
-    required_evidence: [unit.frontend, integration.forge]
+title: Box
+api: [primitives3d.box]
+specifications:
+  - id: SPEC-BOX-GEOMETRY
+    refines: [REQ-010]
+    statement: >
+      Create one closed rectangular solid with length along local X,
+      width along local Y and height along local Z; default origin is center.
+  - id: SPEC-BOX-DIMENSIONS
+    statement: Dimensions must be finite and strictly positive.
+  - id: SPEC-BOX-ANCHOR
+    refines: [REQ-013]
+    statement: >
+      The selected bounds datum remains invariant when editable
+      symbolic dimensions change.
 ~~~
 
-A separate `primitives3d.hole-rotate` operation owns the `pose` behavior
-(rotating each entry and direction around the first entry in XYZ order).
-The canonical behavior keys are `primitives3d.hole-compose#order` and
-`primitives3d.hole-rotate#pose`; do not duplicate a behavior simply because
-multiple API descriptions share wording. Required evidence layers are
-per-behavior rather than a blanket rule for all APIs. Negative cases and
-explicit unsupported dispositions have their own behavior or gap records.
+Example backend source:
 
-One function-level marker is the semantic declaration:
+~~~yaml
+backend: solidcraft
+specifications:
+  - id: BKS-SC-BOX-PLACEMENT
+    realizes: [SPEC-BOX-GEOMETRY, SPEC-BOX-ANCHOR]
+    statement: >
+      Map the Forge bounds datum to the native corner-based placement.
+      Preserve dimension dependencies in the native coordinate expressions.
+~~~
+
+This is a backend mapping, not a guarantee of how every future backend works.
+Mitcad gets its own specifications and explicit unsupported/not-qualified
+status until proven; no fictitious mappings or tests.
+
+Example verification source:
+
+~~~yaml
+verifications:
+  - id: VER-BOX-NATIVE-GEOMETRY
+    verifies: [SPEC-BOX-GEOMETRY]
+    owner: integration.backend.solidcraft
+    method: Execute neutral BoxIR and independently measure the native body.
+    criteria:
+      - Exactly one closed body.
+      - Volume equals length * width * height.
+      - Bounds equal half extents around the default origin.
+  - id: VER-BOX-API-DIMENSIONS
+    verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS]
+    owner: unit.frontend
+    method: Reject invalid dimensions at public construction.
+    criteria:
+      - INVALID_DIMENSION for each unsupported dimension input.
+  - id: VER-SC-BOX-ANCHOR-EDIT
+    verifies: [BKS-SC-BOX-PLACEMENT]
+    owner: integration.backend.solidcraft
+    method: Inspect native dependencies and measure after saved edits.
+    criteria:
+      - The selected datum remains fixed under independently varied dimensions.
+      - Native coordinate expressions retain the required dependencies.
+~~~
+
+Verification describes the method and independent acceptance criteria, not
+duplicated fixture values; test code owns concrete inputs and assertions.
+A test can share a verification only if it meets that verification's scope.
+If frontend and backend evidence differ, create different VER IDs.
 
 ~~~python
-@pytest.mark.verifies(
-    "primitives3d.hole-compose#order",
-    "primitives3d.hole-rotate#pose",
-    id="TEST-HOLE-COMPOSITION-POSE",
-)
-def test_composed_seat_order_rotation_and_copy():
+@pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-SC-BOX-GEOMETRY")
+def test_adapter_box_geometry(native_backend):
     ...
 ~~~
 
-That is illustrative, not a claim that the existing function already has
-the marker or that its assertions have been fully reviewed. Use a single
-stable logical test ID per function; parameters automatically retain pytest
-node IDs and their logical parent. A move or rename should preserve the
-logical ID, not rely on filename as identity. Test owners derive from the
-existing layout. Do not require manual requirements/API/implementation links
-on every test when they can be inferred from its behavior references.
+The existing adapter test actually constructs BoxIR(60, 40, 10), measures
+one closed body of 24000 mm³ and independently checks bounds
+(-30, -20, -5) to (30, 20, 5). This is a credible candidate link, not a claim
+that the marker has been installed or a result joined. The public constructor
+and backend anchor-edit verification require their own proofs. Existing
+mixed Box/BoxIR negative cases cannot be marked as frontend-only until split
+or scoped correctly.
 
-| Proposed pilot | Existing evidence to inspect | Gap to establish |
-| --- | --- | --- |
-| Box: positive dimensions, centered geometry, invalid dimensions | test_box.py::test_box_intent / test_invalid_dimensions; test_adapter_box.py::test_adapter_box_geometry | Separate frontend vs IR validation ownership; map native geometry without duplicating every assertion |
-| Hole composition: order, copy/rotation, receiver identity | test_hole_composition.py::test_composed_seat_order_rotation_and_copy; test_hole_composition_native.py::test_native_composed_seat_on_orthogonal_arms | Existing API binding and example, but no composition case for hole-compose; review assertions before declaring links |
-| Shell: symbolic thickness, openings, impossible thickness, saved edits | test_shell.py::test_shell_preserves_source_and_symbolic_thickness; test_adapter_shell.py::test_adapter_shell_saved_edits; test_public_shell.py::test_documented_shell_box | Preserve direct adapter vs public Forge ownership; do not infer inner/outer face coverage from shell volume |
+## Generated combined specification: the primary developer reading view
 
-The machine-readable index is generated, not an additional handwritten
-registry. Each edge has a relationship and basis: declared verification,
-resolved public implementation, inferred dependency/import, observed coverage
-or existing composition proof. A query returns distinct categories, including
-unknown/unmapped. For internal implementation changes, explicit ownership
-where necessary plus conservative import/dependency closure and observed
-coverage are candidates; no claim of complete static Python call analysis.
-Use the existing model-collection selector for conservative escalation,
-not a new competing runner.
+The reader should not have to navigate between four pages to understand one
+operation. Generate an integrated page for each functional family with a
+stable heading and the following order:
 
-## Reporting / Sphinx-Needs decision evidence
+1. Functional intent and stable SPEC IDs (authored specification).
+2. API definition in place: actual signature, parameter table, return,
+   description and usage (existing normalized API contracts, no hand copy).
+3. Backend realizations by backend, including BKS IDs, neutral/native
+   boundary, feature/parameter semantics and explicit support/gaps.
+4. Verification criteria and links to their SPEC/API/BKS targets; owning
+   layer, logical test IDs, source links and collected cases (expandable).
+5. Version-bound results, evidence, and gaps (expandable detailed results).
 
-Sphinx-Needs supports typed links/backlinks and declarative schema rules;
-Sphinx-Test-Reports can import JUnit results. Its source-location-derived
-case ID path requires JUnit file/line fields; pytest's default xunit2 output
-does not include them. Forge already validates native JUnit identities
-against actual collected nodes in native_parallel.verify_junit. Preserve
-that wire contract and join collection + JUnit in the exporter, rather than
-change every test runner or install another pytest plugin. Logical test
-identity must survive file moves; source-location-based IDs alone do not.
+Use the same category hierarchy as Modeling API where sensible, with a
+separate internal/architecture category when no public API exists. A single
+functional family page may embed multiple API definitions. Keep the existing
+API Reference and cheatsheet, plus separate verification reference and
+traceability matrix for specialized workflows; use links/backlinks for
+navigation, not as a substitute for inlining the relevant API and summaries.
 
-For optional Needs export, derive safe unique Needs IDs from canonical
-typed Forge keys and store the original canonical key as a field. In
-particular, dots have special meaning for need parts; do not assume public
-API IDs can be copied into every Needs ID position. Test collision/reverse
-lookup and typed links on the pilot; no second manually maintained ID
-namespace. Use Needs tables/flows/schema validation rather than implement
-another reporting framework. Pin any later documentation-only dependency
-and keep it out of the default Forge runtime and qualification until measured.
-The exporter and dependency are not implemented or qualified yet.
+### GitHub Pages delivery
 
-Additional references:
-- https://sphinx-needs.readthedocs.io/en/stable/schema/
-- https://sphinx-needs.readthedocs.io/en/stable/configuration.html
-- https://sphinx-test-reports.readthedocs.io/en/stable/pytest.html
+Existing Pages pipeline is Hugo: `.github/actions/render-pages/action.yml`
+runs `python -m forge_dev_tools.pages --root . --out build/site/content`
+without CAD, then Hugo renders all evidence lanes. Reuse
+`modeling_api.load_contract` and normalized API render data, and existing
+`modeling_render` formatting rather than parse API signatures independently.
+The Pages renderer consumes generated versioned JSON, not live dev source for
+older revisions. Extend the accepted evidence bundle with specifications,
+verification links and provenance; use the existing Pages rendering path.
 
-Observed coverage via pytest-cov --cov-context=test is an optional,
-source-revision-bound diagnostic input. Keep line/branch execution and
-setup/teardown separate from declared behavior verification. Measure overhead
-on a focused suite before deciding whether to retain it in routine CI.
-No coverage context may turn an unmapped test into a verified contract.
+Add a sibling **Specifications** navigation entry on the active lane, with
+category index and family pages; verification view and matrix can be
+secondary. Keep existing API URLs and geometry links stable. On a
+revision with no new evidence show "Specification not yet available", never
+reuse current dev specifications for an old snapshot. main, dev and PR
+preview must render their own source/evidence only. Historical snapshots
+remain frozen. PR Pages preview builds should prove navigation and links
+without requiring a CAD startup. Permanent publishing uses existing lanes
+and existing acceptance; do not create an alternate Pages deployment.
 
-## T03 acceptance proposal
+T08 is not an excuse to defer readability: ship the first combined Box
+page and index as part of the T03 pilot, even while test-result links are
+explicitly unmapped/not-run; extend full reporting later. Review the
+[Box combined-page design example](test-traceability-box-example.md) before
+broad rollout. Check generated Markdown and rendered Hugo pages, links,
+HTML escaping, stable anchors, same-revision data and missing historical
+data behavior. Changes to API signature must automatically flow to the
+combined view; test this without modifying the public reference.
 
-- New metadata optional at first; invalid explicit references, duplicate
-  logical IDs, unknown behavior and ambiguous node/result matches are errors.
-- Existing operation/binding/example and snapshot validation remains intact.
-  Historical contracts without metadata remain valid and frozen.
-- Produce bidirectional queries for the three pilot families and explicit
-  unknowns. One declared verification link without a matching current result
-  is not a pass. Distinguish declaration, review, collected, passed, failed,
-  skipped, omitted, unsupported and not-run states.
-- Require source SHA, collection scope and runtime pin where applicable
-  before combining execution evidence. A dirty checkout is diagnostic only.
-- Qualify negative cases for stale results, renamed tests with unchanged
-  logical IDs, parameterized identity collisions, shared implementation
-  impact, and an unmapped legacy behavior. No weakening of full gates.
-- After the pilot is accepted, ratchet against specific legacy exceptions
-  and require metadata only for new/migrated tests. Full legacy migration is
-  independent of new feature delivery.
+## Evidence, reporting and reuse
+
+Reuse existing operation IDs, examples, api-bindings.yml (Griffe),
+composition.yml, qualification.yml, model-selection.json, review-inventory,
+T01 collection and JUnit/manifest. Resolve implementation paths automatically
+when available; no duplicate manually maintained registry. Preserve xunit2
+and existing native_parallel.verify_junit normalization. Stable test IDs
+survive renames; every collected parameter case has its own exact node ID.
+One function marker applies to all of its cases. Unknown, unsupported,
+unmapped, not run, skipped, failed, passed, and stale evidence must remain
+distinct; a declared link is not proof of sufficient assertions.
+
+Sphinx-Needs remains an optional downstream reporting/schema pilot. It can
+import typed links and provide filtered views; evaluate reuse instead of
+writing a second reporting system. Canonical Forge IDs need not be renamed;
+generate safe Needs IDs with a reversible mapping. Do not install Sphinx
+in the CAD runtime or change the default JUnit format to support the
+documentation pilot. Existing Hugo Pages is the primary reading experience.
+Observed coverage and import inference are advisory, not proof.
+
+## Ordered implementation and acceptance
+
+1. T03a: document a numbered change, author the Box sources, implement a
+   small standalone schema/loader and reference validation against existing
+   API IDs; no production API changes. Validate duplicate IDs, unresolved
+   references, cycles where applicable and missing required fields. Optional
+   sources for old snapshots; no global requirement for new files yet.
+2. T03b: collect stable logical test IDs and VER targets, join exact pytest
+   nodes and current JUnit with source SHA/runtime/scope checks. Explicit
+   unknowns, no invented links. Unit negative cases for stale results,
+   renamed tests, parameter identities and conflicting/missing IDs.
+3. T03c: produce version-bound data and combined Box Pages page/index;
+   validate automatic API synchronization and actual Hugo preview. Include
+   no-evidence and historical scenarios. Measure overhead at cheap gates.
+4. T06: extend to Hole and Shell, review assertions and fill real gaps,
+   preserve qualification and owner boundaries; coordinate with modeling.
+5. T05/T07/T08/T09: advisory impact, targeted ratchet, full verification
+   views, and incremental migration after the pilot is accepted.
+
+T01/T04 continue independently. No modeling step numbers are reserved.
+No source or test change onto an already accepted snapshot; stage qualified
+software into a compatible modeling step before combined exact-head
+acceptance. No weakening of full gates. A design approval is not proof that
+any implementation or publishing has been completed.
 
 ## Reviewed S85 pilot evidence and limits
 
 Read actual source and assertions at dev
 `84b660a9d8fe6f9395efd8960895653f5ddeac47` (S85 modeling source accepted
-at f3fcb496). These are candidate semantic links, not generated verification
+at f3fcb496). These are candidate semantic links from the superseded draft (the API#behavior labels are review shorthand, not proposed IDs), not generated verification
 claims or approval to add new contracts. Preserve legacy nodes and assertions
 until ownership changes are qualified. The table uses abbreviated test paths
 for human review; the actual generated index must use full collected IDs.
@@ -209,10 +304,9 @@ scenarios into one pytest node; a future bounded refactor should expose
 individual case IDs and exact diagnostics where established.
 
 **Loader and evidence integration:** current `modeling_api.load_contract`
-retains optional operation fields and normalizes category/examples, while
-`validate_bindings` checks the same set of operation IDs. Validate the new
-metadata in a small opt-in extension, preserving old YAML/JSON contract
-reading and published API signatures. Reuse the JUnit identity normalization
+normalizes category/examples; `validate_bindings` checks operation IDs.
+Load independent specification and verification sources separately; reuse
+normalized API data, preserving existing YAML/JSON contracts and signatures. Reuse the JUnit identity normalization
 already present in `native_parallel.verify_junit` (path/class/function plus
 parameter ID); do not use the display-only concatenated name from
 `pages/test_reports.py` as a stable logical ID. Separate explicit assertion
@@ -220,8 +314,3 @@ intent from observed execution and actual review. For T06, a missing copy or
 face-binding assertion should become an honest gap or a small reviewed test
 improvement, not a misleading metadata link.
 
-The design decision requested is approval of the optional semantic marker
-plus behavior metadata in the existing operation YAML, with the above
-ownership/parameter rules. Sphinx-Needs remains an optional downstream
-export experiment; do not make a Sphinx runtime dependency or redesign the
-runner before the three-family pilot is usable.
