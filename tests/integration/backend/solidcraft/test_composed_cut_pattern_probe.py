@@ -7,9 +7,7 @@ import pytest
 from forge.ir import BoxIR, ModelIR, ShapeIR
 
 
-def test_native_two_cut_features_saved_pattern(
-    native_case, native_session, native_query
-):
+def test_native_two_cut_features_saved_pattern(native_case, native_session, native_query):
     """Verify native pattern support before changing the public adapter.
 
     Given: A plate with a cylindrical bore and adjoining truncated cone cut.
@@ -53,9 +51,7 @@ def test_native_two_cut_features_saved_pattern(
             },
         )
         names = [
-            query(backend, "timeline.inspect", {"feature": result["feature"]})[
-                "name"
-            ]
+            query(backend, "timeline.inspect", {"feature": result["feature"]})["name"]
             for result in (cylinder, cone)
         ]
         assert len(set(names)) == 2
@@ -106,7 +102,10 @@ def _verify(backend, query, count, rows, pitch, straight):
     assert body.volume_mm3 == pytest.approx(40000 - count * rows * (cylinder + frustum))
     faces = query(backend, "model.faces", {"body": body.name})["faces"]
     centers = {
-        (round(face["cylinder"]["origin"][0], 6), round(face["cylinder"]["origin"][2], 6))
+        (
+            round(face["cylinder"]["origin"][0], 6),
+            round(face["cylinder"]["origin"][2], 6),
+        )
         for face in faces
         if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(1.5)
     }
