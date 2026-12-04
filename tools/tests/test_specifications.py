@@ -28,7 +28,9 @@ def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
     page = family.read_text(encoding="utf-8")
     assert page.index("Functional specification") < page.index("API definition")
     assert page.index("API definition") < page.index("Backend specification")
-    assert page.index("Backend specification") < page.index("Verification specification")
+    assert page.index("Backend specification") < page.index(
+        "Verification specification"
+    )
     assert box["syntax"] in page
     assert "SPEC-BOX-GEOMETRY" in page
     assert "BKS-SC-BOX-PLACEMENT" in page
@@ -50,8 +52,10 @@ def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
 
 def test_no_specification_is_valid_for_old_snapshots(tmp_path: Path) -> None:
     assert load_specifications(tmp_path, {"primitives3d.box"}) is None
+    target = tmp_path / "specifications.json"
+    target.write_text("stale", encoding="utf-8")
     generate_specifications(tmp_path, tmp_path, [{"id": "primitives3d.box"}])
-    assert not (tmp_path / "specifications.json").exists()
+    assert not target.exists()
 
 
 @pytest.mark.parametrize(
@@ -98,7 +102,9 @@ def test_dangling_verification_is_rejected(tmp_path: Path) -> None:
         load_specifications(tmp_path, {"primitives3d.box"})
 
 
-def test_pages_never_substitute_other_step_specifications(tmp_path, monkeypatch) -> None:
+def test_pages_never_substitute_other_step_specifications(
+    tmp_path, monkeypatch
+) -> None:
     step = "step0086"
     build = "b" * 40
     source = "a" * 40
@@ -112,7 +118,9 @@ def test_pages_never_substitute_other_step_specifications(tmp_path, monkeypatch)
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(build, step, set(artifacts), head=None, candidate=True)
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=None, candidate=True
+    )
     assert data is not None
     assert "specifications" not in data
     path = f"{prefix}specifications.json"
@@ -120,7 +128,9 @@ def test_pages_never_substitute_other_step_specifications(tmp_path, monkeypatch)
     with pytest.raises(ValueError, match="Invalid specification evidence metadata"):
         generator._modeling_data(build, step, set(artifacts), head=None, candidate=True)
     artifacts[path] = json.dumps({"schema": 1, "step": step, "families": []})
-    data = generator._modeling_data(build, step, set(artifacts), head=None, candidate=True)
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=None, candidate=True
+    )
     assert data is not None
     assert data["source_sha"] == source
     assert data["specifications"]["step"] == step
