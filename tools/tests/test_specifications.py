@@ -211,12 +211,14 @@ def test_shell_and_hole_pages_use_existing_api_and_geometry(tmp_path: Path) -> N
     faces["description"] = "Updated face contract text."
     _modeling_pages(tmp_path, data)
     assert faces["description"] in shell.read_text(encoding="utf-8")
-    assert faces["description"] in (
-        tmp_path / "api/geometry/faces/index.md"
-    ).read_text(encoding="utf-8")
+    assert faces["description"] in (tmp_path / "api/geometry/faces/index.md").read_text(
+        encoding="utf-8"
+    )
 
 
-def test_matrix_distinguishes_unmapped_not_collected_and_observed(tmp_path: Path) -> None:
+def test_matrix_distinguishes_unmapped_not_collected_and_observed(
+    tmp_path: Path,
+) -> None:
     docs = tmp_path / "docs"
     generate(ROOT, docs)
     data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
@@ -242,10 +244,19 @@ def test_matrix_distinguishes_unmapped_not_collected_and_observed(tmp_path: Path
         ],
     }
     _modeling_pages(tmp_path, data)
-    matrix = (
-        tmp_path / "specifications/verification-matrix/index.md"
-    ).read_text(encoding="utf-8")
+    matrix = (tmp_path / "specifications/verification-matrix/index.md").read_text(
+        encoding="utf-8"
+    )
     assert "Diagnostic evidence only" in matrix
-    assert "VER-HOLE-COPY-IDENTITY | [Hole composition](../primitives3d/hole-composition/) | 1 | passed: 1, skipped: 1" in matrix
-    assert "VER-SHELL-NATIVE-RIM | [Shell](../features/shell/) | 1 | not collected (logical test): 1" in matrix
-    assert "VER-SC-BOX-ANCHOR-EDIT | [Box](../primitives3d/box/) | Unmapped | —" in matrix
+    assert (
+        "VER-HOLE-COPY-IDENTITY | [Hole composition](../primitives3d/hole-composition/) | 1 | passed: 1, skipped: 1"
+        in matrix
+    )
+    assert (
+        "VER-SHELL-NATIVE-RIM | [Shell](../features/shell/) | 1 | not collected (logical test): 1"
+        in matrix
+    )
+    assert (
+        "VER-SC-BOX-ANCHOR-EDIT | [Box](../primitives3d/box/) | Unmapped | —"
+        in matrix
+    )
