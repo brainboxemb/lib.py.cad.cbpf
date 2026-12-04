@@ -98,13 +98,13 @@ class PlasticFeature:
             self.feature, (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z"))
         )
 
-    def on(
-        self, target: Face, *, x: float = 0, y: float = 0
-    ) -> PlacedPlasticFeature:
+    def on(self, target: Face, *, x: float = 0, y: float = 0) -> PlacedPlasticFeature:
         """Place a Boss on the exact shell inner bottom in owner XY coordinates."""
         if not isinstance(target, Face):
             raise ForgeError(
-                "INVALID_PLASTIC_FEATURE", "Expected an explicit Face.", "model_definition"
+                "INVALID_PLASTIC_FEATURE",
+                "Expected an explicit Face.",
+                "model_definition",
             )
         return PlacedPlasticFeature(
             self.feature, (coordinate(x, "x"), coordinate(y, "y"), 0), target
