@@ -9,7 +9,7 @@ from forge.backend.solidcraft.commands.command import BodyCommand
 class SphereCommand(BodyCommand):
     """Create or combine a native sphere using millimeter coordinates."""
 
-    radius: float
+    radius: float | str
     center: tuple[float, float, float]
     body_name: str | None
     operation: str = "new"

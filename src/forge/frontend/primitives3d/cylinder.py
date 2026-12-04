@@ -1,5 +1,6 @@
 """Public cylinder primitive."""
 
+from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir import CylinderIR, ShapeIR
 from forge.shared.geometry import Anchor, Axis, Vector
@@ -11,8 +12,8 @@ class Cylinder(Shape):
     def __init__(
         self,
         *,
-        d: float,
-        h: float,
+        d: Scalar,
+        h: Scalar,
         axis: Axis | Vector | str = Axis.Z,
         anchor: Anchor | str = Anchor.CENTER,
         name: str | None = None,
@@ -26,4 +27,10 @@ class Cylinder(Shape):
             anchor: Bounds datum selected after orientation.
             name: Optional authored body name.
         """
-        super().__init__(ShapeIR(CylinderIR(d, h, axis), anchor=anchor, name=name))
+        super().__init__(
+            ShapeIR(
+                CylinderIR(dimension_value(d), dimension_value(h), axis),
+                anchor=anchor,
+                name=name,
+            )
+        )

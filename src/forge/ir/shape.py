@@ -8,6 +8,7 @@ from typing import Literal
 
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
+from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.sketch import SketchIR
 from forge.ir.sphere import SphereIR
@@ -530,11 +531,19 @@ class Reference:
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             geometry = geometry.child.owner.geometry
         if isinstance(geometry, BoxIR):
-            half = (geometry.length / 2, geometry.width / 2, geometry.height / 2)
+            half = (
+                literal_dimension(geometry.length) / 2,
+                literal_dimension(geometry.width) / 2,
+                literal_dimension(geometry.height) / 2,
+            )
         elif isinstance(geometry, CylinderIR):
-            half = (geometry.diameter / 2, geometry.diameter / 2, geometry.height / 2)
+            half = (
+                literal_dimension(geometry.diameter) / 2,
+                literal_dimension(geometry.diameter) / 2,
+                literal_dimension(geometry.height) / 2,
+            )
         elif isinstance(geometry, SphereIR):
-            half = (geometry.radius, geometry.radius, geometry.radius)
+            half = (literal_dimension(geometry.radius),) * 3
         else:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
@@ -761,16 +770,20 @@ def _anchor_offset(
     geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor
 ) -> tuple[float, float, float]:
     if isinstance(geometry, BoxIR):
-        extents = (geometry.length / 2, geometry.width / 2, geometry.height / 2)
+        extents = (
+            literal_dimension(geometry.length) / 2,
+            literal_dimension(geometry.width) / 2,
+            literal_dimension(geometry.height) / 2,
+        )
     elif isinstance(geometry, SphereIR):
-        extents = (geometry.radius, geometry.radius, geometry.radius)
+        extents = (literal_dimension(geometry.radius),) * 3
     else:
         axis = geometry.axis
         if isinstance(axis, str):
             axis = Axis(axis)
         ux, uy, uz = axis.unit_vector()
-        radius = geometry.diameter / 2
-        half = geometry.height / 2
+        radius = literal_dimension(geometry.diameter) / 2
+        half = literal_dimension(geometry.height) / 2
         extents = (
             half * abs(ux) + radius * math.hypot(uy, uz),
             half * abs(uy) + radius * math.hypot(ux, uz),

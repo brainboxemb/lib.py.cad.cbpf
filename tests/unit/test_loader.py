@@ -66,3 +66,36 @@ def test_shape_substitution(tmp_path: Path) -> None:
             }
         ],
     }
+
+
+def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
+    script = tmp_path / "model.py"
+    script.write_text(
+        "from forge import Box, pv\n"
+        "width_mm = 60\n"
+        "hole_count = 3\n"
+        "def helper(value):\n"
+        "    local = 2\n"
+        "    return value + local\n"
+        "for i in range(pv(hole_count)):\n"
+        "    pass\n"
+        "model = Box(pv(helper(width_mm)), 4, 3)\n",
+        encoding="utf-8",
+    )
+    assert Forge().load_model(script) == ModelIR((ShapeIR(BoxIR(62, 4, 3)),))
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["width_mm = 30", "width_mm += 2", "for width_mm in range(2):\n    pass"],
+)
+def test_loader_rejects_parameter_reassignment(tmp_path: Path, change: str):
+    script = tmp_path / "model.py"
+    script.write_text(
+        "from forge import Box\nwidth_mm = 60\n" + change + "\nmodel = Box(1, 2, 3)\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ForgeError) as caught:
+        Forge().load_model(script)
+    assert caught.value.code == "PARAMETER_REASSIGNMENT"
+    assert caught.value.location["line"] == 3

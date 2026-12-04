@@ -20,12 +20,13 @@ class BoxCommand(BodyCommand):
         body_name: Requested native body name.
     """
 
-    length: float
-    width: float
-    height: float
-    corner: tuple[float, float, float]
+    length: float | str
+    width: float | str
+    height: float | str
+    corner: tuple[float, float, float] | None
     body_name: str | None
     operation: str = "new"
+    center: tuple[float, float, float] | None = None
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the observed target while preserving this command's fields."""
@@ -41,9 +42,14 @@ class BoxCommand(BodyCommand):
             "length": self.length,
             "width": self.width,
             "height": self.height,
-            "corner": list(self.corner),
             "operation": self.operation,
         }
+        if self.center is not None:
+            params["center"] = list(self.center)
+        elif self.corner is not None:
+            params["corner"] = list(self.corner)
+        else:
+            raise ValueError("Native box position has not been specified.")
         if self.operation == "new":
             params["body_name"] = self.body_name
         elif self.operation in {"join", "cut", "intersect"}:

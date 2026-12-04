@@ -9,9 +9,9 @@ from forge.backend.solidcraft.commands.command import BodyCommand
 class CylinderCommand(BodyCommand):
     """Create or combine a native cylinder using millimeter coordinates."""
 
-    diameter: float
-    height: float
-    base: tuple[float, float, float]
+    diameter: float | str
+    height: float | str
+    base: tuple[float | str, float | str, float | str]
     axis: str | tuple[float, float, float]
     body_name: str | None
     operation: str = "new"

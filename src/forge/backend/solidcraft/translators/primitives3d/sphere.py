@@ -1,6 +1,7 @@
 """Native sphere translation."""
 
 from forge.backend.solidcraft.commands.sphere import SphereCommand
+from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
@@ -18,4 +19,4 @@ class SphereTranslator(PrimitiveTranslator[SphereIR]):
         self, geometry: SphereIR, position: XYZ, operation: str, name: str | None
     ) -> SphereCommand:
         """Convert the placed primitive to its native command."""
-        return SphereCommand(geometry.radius, position, name, operation)
+        return SphereCommand(native_scalar(geometry.radius), position, name, operation)

@@ -60,6 +60,10 @@ def test_public_api_and_qualified_evidence() -> None:
         "booleans.intersect2d",
         "booleans.union",
         "booleans.union2d",
+        "parameters.half",
+        "parameters.midpoint",
+        "parameters.parameter",
+        "parameters.pv",
     ]
     for item in data["operations"]:
         assert item["support"]["Frontend"] == "available"
@@ -104,6 +108,14 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "shape.rename(name)" in reference
     assert "shape.name" in reference
     assert "shape.name()" not in reference
+    assert "Parameter(name, value, *, unit=None)" in reference
+    assert "half(value)" in reference
+    assert "midpoint(a, b)" in reference
+    assert "pv(value)" in reference
+    for item in data["operations"]:
+        if item["id"].startswith("parameters."):
+            assert item["support"]["SolidCraft"] == "observed"
+            assert item["support"]["Stub"] == "simulated"
     assert "BooleanIR" not in reference
     assert "component(cls=None, *, name=None)" in reference
     assert "component.copy(*, name=None)" in reference

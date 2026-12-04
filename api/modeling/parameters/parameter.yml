@@ -1,0 +1,37 @@
+id: parameters.parameter
+name: Parameter
+form: constructor
+summary: Declare an explicit named scalar.
+description: |
+  Direct public numeric assignments in a model script loaded by Forge become
+  named parameters. Use Parameter explicitly for programmatic construction
+  or to control the name and unit. Expressions remain symbolic.
+  A lowercase name is public; uppercase constants and leading underscores
+  are not automatically published. Only geometry-reachable declarations
+  become native parameters. In S29, length inputs use mm and dimensionless
+  scaling factors use an empty unit. Other unit conversions are deferred.
+usage:
+  - description: Declare an editable length explicitly.
+    code: |
+      from forge import Box, Parameter
+
+      width_mm = Parameter("width_mm", 60)
+      Box(width_mm, 40, 10)
+parameters:
+  - name: name
+    type: str
+    description: Public identifier.
+  - name: value
+    type: Scalar
+    description: Numeric default or symbolic dependency.
+  - name: unit
+    type: str | None
+    kind: keyword-only
+    default: null
+    description: Explicit unit or infer from suffix and use.
+returns: Parameter
+return_description: Named symbolic scalar, not a native geometry object.
+examples:
+  - name: Editable centered box
+    file: examples/parameter_box/model.py
+    expected_file: examples/parameter_box/expected-ir.yml

@@ -1,6 +1,7 @@
 """Native cylinder translation."""
 
 from forge.backend.solidcraft.commands.cylinder import CylinderCommand
+from forge.backend.solidcraft.translators.parameters import cylinder_base, native_scalar
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
@@ -24,11 +25,14 @@ class CylinderTranslator(PrimitiveTranslator[CylinderIR]):
         if isinstance(axis, str):
             axis = Axis(axis)
         ux, uy, uz = axis.unit_vector()
-        half = geometry.height / 2
         return CylinderCommand(
-            geometry.diameter,
-            geometry.height,
-            (x - half * ux, y - half * uy, z - half * uz),
+            native_scalar(geometry.diameter),
+            native_scalar(geometry.height),
+            (
+                cylinder_base(x, geometry.height, ux),
+                cylinder_base(y, geometry.height, uy),
+                cylinder_base(z, geometry.height, uz),
+            ),
             axis.value if isinstance(axis, Axis) else (ux, uy, uz),
             name,
             operation,

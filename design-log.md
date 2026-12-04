@@ -114,3 +114,45 @@ unnamed rows can mix; no parallel names= or ids= input. Names label
 the theoretical vertex and outgoing segment, independently allocated
 in the existing namespaces. Native geometry and Path2D are unchanged.
 The original Git history is retained; requalification is required.
+
+## S29 — Parameter foundation (draft)
+
+Approved direction in change 0052, #145, on 2026-12-01. Initial scalar
+IR, frontend arithmetic, parser and narrow preprocessor are independent
+modules with unit tests. Ordinary script execution is not yet wired to these
+modules; geometry and native lowering remain literal-only until the next
+implementation batch. Rebinding detection, unit validation at use sites,
+reachability, pv diagnostics, native parameter edit/save/reopen and API
+documentation are outstanding. Do not merge as a qualified S29.
+
+Production comparison at 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+preserve symbolic arithmetic and explicit pv(), half(), midpoint(); extend
+declaration recognition to direct public module assignments. Function-based
+root parameters and reusable OO scopes remain planned for S31/S32, with
+symbolic geometry and cadmath in S30. Existing limitations are carried
+forward until individually qualified.
+
+Source loading now executes the bounded AST transformation and tracks module
+writes/pv reads. Geometry remains literal-only in this intermediate batch;
+parameter IR publication and primitive lowering are being wired separately.
+
+S29 draft now retains scalar IR in Box/Cylinder/Sphere dimensions,
+collects reachable named declarations in dependency order, infers the
+initial length/unitless roles and renders parameter declarations and native
+primitive expressions. Native box center and cylinder base expressions
+preserve centered dimensions; original literal command form is retained.
+Non-center anchors and symbolic datum calculations are explicitly deferred,
+as are component parameter scopes and non-mm conversions. Unit validation,
+connector/native edit proofs and documentation remain to be qualified.
+
+## S29 focused qualification
+
+Run 46719746457 passed 352 unit, 46 integration and 106 native tests,
+including independent parameter table, dependent Box dimension edits,
+save/reopen, unitless ratio edits, and centered Cylinder/Sphere edits.
+Static architecture/tool tests passed (47); formatting and the inherited
+exact docs operation list failed. Corrected formatting, extended the
+expected API list, and linked observed/simulated evidence by execution ID.
+Final qualification required. Parameters on non-center anchors, geometric
+references, component scopes, sketches, transforms and non-mm unit conversion
+remain explicitly outside this proof. No claims of native angle use yet.

@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0028'); "
+        "assert not requires('forge-dev-step0029'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -868,3 +868,36 @@ def test_mixed_path_independent_connector_fixture():
             indent=2,
         )
     )
+
+
+def test_parameter_script_and_observed_commands():
+    folder = STEP / "examples/parameter_box"
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    forge = Forge()
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    ir = forge.load_model(folder / "model.py")
+    assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    with forge:
+        result = forge.execute(ir)
+    assert result.simulated
+    assert result.created_bodies == ("FixtureBody",)
+    assert [item["request"] for item in backend.trace if "request" in item] == [
+        item["request"] for item in fixture
+    ]
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/stub_parameter_box"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [c.to_dict() for c in backend.last_commands],
+            },
+            indent=2,
+        )
+    )
+    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))

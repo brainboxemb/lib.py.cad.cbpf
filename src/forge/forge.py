@@ -2,7 +2,6 @@
 
 import logging
 import re
-import runpy
 import traceback
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -17,6 +16,7 @@ from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import Sketch
 from forge.ir.component import PlacementIR
 from forge.ir.model import ModelIR
+from forge.model_loader import load_source
 from forge.run_log import RunLog
 from forge.shared.diagnostics import ForgeError
 
@@ -208,9 +208,10 @@ class Forge:
 
         try:
             with collect_roots() as roots:
-                namespace = runpy.run_path(str(path))
+                loaded = load_source(path)
+                namespace = loaded.namespace
             if "model" not in namespace and roots:
-                return ModelIR(
+                result = ModelIR(
                     tuple(
                         obj if isinstance(obj, PlacementIR) else obj.to_ir()
                         for obj in roots.values()
@@ -227,6 +228,8 @@ class Forge:
                         )
                     )
                 )
+                loaded.report_parameters(result, self._logger)
+                return result
             if "model" not in namespace:
                 raise ForgeError(
                     "MODEL_MISSING",
@@ -259,7 +262,9 @@ class Forge:
                 for obj in roots.values()
                 if isinstance(obj, PlacementIR) and obj.target is intent
             )
-            return ModelIR((intent, *actions))
+            result = ModelIR((intent, *actions))
+            loaded.report_parameters(result, self._logger)
+            return result
         except ForgeError as error:
             error.locate(path, self._source_line(path, error))
             raise

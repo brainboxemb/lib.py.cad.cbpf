@@ -33,6 +33,7 @@ from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
+from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
 from forge.ir.pose import Matrix4, Pose
@@ -122,6 +123,8 @@ class SolidCraftBackend(Backend):
         self._last_commands = ()
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
+            if model.parameters:
+                self._declare_parameters(model)
             if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
                 return self._execute_sketch(model.objects[0], execution_id)
             if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
@@ -406,6 +409,32 @@ class SolidCraftBackend(Backend):
         ):
             raise self._invalid("Native occurrence placement differs from request.")
         return actual
+
+    def _declare_parameters(self, model: ModelIR) -> None:
+        if any(
+            isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+            for obj in model.objects
+        ):
+            raise ForgeError(
+                "PARAMETRIC_COMPONENT_SCOPE_DEFERRED",
+                "Parameter scope for components requires a separate qualification.",
+                "backend_translation",
+            )
+        self._shape_translator.plan_model(model)
+        commands = translate_parameters(model.parameters)
+        session = self._require_session()
+        for command in commands:
+            self._last_commands += (command,)
+            observed = self._payload(session.call("execute", command.to_dict()))
+            value = observed.get("value")
+            if (
+                observed.get("name") != command.name
+                or observed.get("unit") != command.unit
+                or isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isclose(value, command.expected_value, abs_tol=1e-8)
+            ):
+                raise self._invalid("Native parameter differs from authored intent.")
 
     def _execute_solids(
         self, model: ModelIR

@@ -3,7 +3,9 @@ shape: forge.frontend.primitives3d.shape.Shape
 method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face]
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face]
 decorators: [forge.component]
+functions: [forge.half, forge.midpoint, forge.pv]
 constructors:
+  - forge.Parameter
   - forge.ArcBy
   - forge.ArcTo
   - forge.Close
@@ -305,3 +307,23 @@ operations:
     return_type: forge.Up
     evidence: forge.Up
     evidence_case: path_mixed
+  parameters.parameter:
+    symbols: [forge.Parameter.__init__]
+    return_type: forge.Parameter
+    evidence: forge.Parameter
+    evidence_case: parameter_box
+  parameters.half:
+    symbols: [forge.half]
+    value_return: Scalar
+    evidence: forge.half
+    evidence_case: parameter_box
+  parameters.midpoint:
+    symbols: [forge.midpoint]
+    value_return: Scalar
+    evidence: forge.midpoint
+    evidence_case: parameter_box
+  parameters.pv:
+    symbols: [forge.pv]
+    value_return: int | float
+    evidence: forge.pv
+    evidence_case: parameter_box
