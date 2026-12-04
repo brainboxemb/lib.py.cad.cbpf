@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "step": "step0089",
+  "source_sha": "4409c8983e6b1bad37a023ee259f9c058f02033a",
+  "source_clean": true,
+  "exploratory": false,
+  "native_scope": "primary",
+  "runtime": {
+    "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.11",
+    "image_id": "sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039",
+    "repo_digests": [
+      "ghcr.io/brainboxemb/cad-solidcraft@sha256:558ed1e01eee94607f0eb568dc2e37c77c1c66c4385a3f90a8d5cdb551ab5039"
+    ],
+    "cli_version": "solidcraft-cli 0.54.1"
+  },
+  "tests": [
+    {
+      "id": "TEST-BOX-NATIVE-GEOMETRY",
+      "verifies": [
+        "VER-BOX-NATIVE-GEOMETRY"
+      ],
+      "source": "tests/integration/backend/solidcraft/test_adapter_box.py",
+      "function": "test_adapter_box_geometry",
+      "line": 9,
+      "cases": [
+        {
+          "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry",
+          "test_id": "TEST-BOX-NATIVE-GEOMETRY",
+          "status": "passed",
+          "report": "native-workers/worker-3/tests/backend.xml",
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "TEST-BOX-API-INTENT",
+      "verifies": [
+        "VER-BOX-API-INTENT"
+      ],
+      "source": "tests/unit/test_box.py",
+      "function": "test_box_intent",
+      "line": 10,
+      "cases": [
+        {
+          "nodeid": "tests/unit/test_box.py::test_box_intent",
+          "test_id": "TEST-BOX-API-INTENT",
+          "status": "passed",
+          "report": "tests/unit.xml",
+          "native": false
+        }
+      ]
+    }
+  ]
+}

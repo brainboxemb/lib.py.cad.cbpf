@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "step": "step0089",
+  "families": [
+    {
+      "key": "primitives3d/box",
+      "title": "Box",
+      "source": "docs/specifications/primitives3d/box.yml",
+      "api": [
+        "primitives3d.box"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-BOX-GEOMETRY",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "Create one closed rectangular solid with length along local X, width along local Y and height along local Z; default origin is center.\n"
+        },
+        {
+          "id": "SPEC-BOX-DIMENSIONS",
+          "statement": "Dimensions must be finite and strictly positive."
+        },
+        {
+          "id": "SPEC-BOX-ANCHOR",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "The selected bounds datum remains invariant when editable symbolic dimensions change.\n"
+        }
+      ]
+    }
+  ],
+  "backends": [
+    {
+      "id": "BKS-SC-BOX-PLACEMENT",
+      "realizes": [
+        "SPEC-BOX-GEOMETRY",
+        "SPEC-BOX-ANCHOR"
+      ],
+      "statement": "Map the Forge bounds datum to native corner-based placement. Preserve dimension dependencies in the native coordinate expressions.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/box.yml"
+    }
+  ],
+  "verifications": [
+    {
+      "id": "VER-BOX-NATIVE-GEOMETRY",
+      "verifies": [
+        "SPEC-BOX-GEOMETRY"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Execute neutral BoxIR and independently measure the native body.",
+      "criteria": [
+        "Exactly one closed body.",
+        "Volume equals length * width * height.",
+        "Bounds equal half extents around the default origin."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-BOX-API-DIMENSIONS",
+      "verifies": [
+        "primitives3d.box",
+        "SPEC-BOX-DIMENSIONS"
+      ],
+      "owner": "unit.frontend",
+      "method": "Reject invalid dimensions at public construction.",
+      "criteria": [
+        "INVALID_DIMENSION for each unsupported dimension input."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-SC-BOX-ANCHOR-EDIT",
+      "verifies": [
+        "BKS-SC-BOX-PLACEMENT"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Inspect native dependencies and measure after saved edits.",
+      "criteria": [
+        "The selected datum remains fixed under independently varied dimensions.",
+        "Native coordinate expressions retain the required dependencies."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-BOX-API-INTENT",
+      "verifies": [
+        "primitives3d.box"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct a literal Box and inspect its neutral geometry intent.",
+      "criteria": [
+        "The three dimensions are represented as normalized floats.",
+        "The resulting BoxIR is immutable."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    }
+  ]
+}
