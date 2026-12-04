@@ -98,3 +98,86 @@ def test_native_plastic_saved_edit(kind, native_case, native_session, native_que
         assert edit["errors"] == [], edit
         _verify(backend, kind, edited, base)
         backend.save(output / "edited.sc")
+
+
+def test_boss_shell_support_saved_edit(native_case, native_session, native_query):
+    """Given: Four production-sized bosses on the exact initial tray floor.
+    When: Save, reopen and change the native shell thickness and boss height.
+    Then: Each annulus follows the support, with a blind bore at the floor.
+    """
+    output, command = native_case("plastic_boss_shell_support")
+    source = """
+from forge import BOTTOM, Boss, Box, Edges, Faces
+
+wall_mm = 2
+boss_height_mm = 4
+body = Box(95, 66, 24, anchor=BOTTOM, name="Tray")
+body = body.fillet(5, edges=Edges.VERTICAL)
+body = body.shell(wall_mm, open=Faces.TOP)
+for x, y in ((-39, -24.5), (19, -24.5), (-39, 24.5), (19, 24.5)):
+    body = body + Boss(d=6, h=boss_height_mm, hole_d=2.5).at(x, y, 2)
+"""
+    forge = Forge()
+    model = forge.load_model(source, filename="plastic_boss_shell_support.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        try:
+            result = forge.execute(model)
+            assert result.created_bodies == ("Tray",)
+            commands = [
+                c.to_dict()["params"]
+                for c in backend.last_commands
+                if c.to_dict()["command"] == "plastic.boss"
+            ]
+            assert len(commands) == 4
+            assert all(c["body"] == "Tray" for c in commands)
+            _verify_boss_support(backend, native_query, 2, 4)
+            forge.save(output / "model.sc")
+        finally:
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        _verify_boss_support(backend, native_query, 2, 4)
+        for name, value, wall, height in (
+            ("wall_mm", 3, 3, 4),
+            ("boss_height_mm", 5, 3, 5),
+            ("wall_mm", 2, 2, 5),
+            ("boss_height_mm", 4, 2, 4),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == [], (name, edit)
+            _verify_boss_support(backend, native_query, wall, height)
+        backend.save(output / "restored.sc")
+
+
+def _verify_boss_support(backend, query, wall, height):
+    (body,) = backend.measure()
+    assert body.closed and body.name == "Tray"
+    assert body.minimum == pytest.approx((-47.5, -33, 0))
+    assert body.maximum == pytest.approx((47.5, 33, 24))
+    outer = 95 * 66 - (4 - math.pi) * 25
+    inner = (95 - 2 * wall) * (66 - 2 * wall) - (4 - math.pi) * (5 - wall) ** 2
+    expected = outer * 24 - inner * (24 - wall)
+    expected += 4 * math.pi * (9 - 1.25**2) * height
+    points = [
+        (x + offset, y)
+        for x, y in ((-39, -24.5), (19, -24.5), (-39, 24.5), (19, 24.5))
+        for offset in (0, 2)
+    ]
+    hits = query(
+        backend,
+        "view.pick",
+        {
+            "bodies": ["Tray"],
+            "clouds": False,
+            "rays": [
+                {"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points
+            ],
+        },
+    )["hits"]
+    assert len(hits) == 8
+    assert [hit["point"][2] for hit in hits] == pytest.approx([wall, wall + height] * 4)
+    assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)

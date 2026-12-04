@@ -1,4 +1,4 @@
-# Current design log — Step0087 (S80–S87 decisions)
+# Current design log — Step0088 (S80–S88 decisions)
 
 Design PR #332 records the two-section contract and retained seam acceptance. Loft([foot, tip], name=None) is the initial review candidate. Keep both owner-local symbolic sketch offsets and order; consume both roots. No generic feature manager, rails, arbitrary frame or approximated slices. Dependent on provisional S79; incorporate all S79 corrections before acceptance. No qualification results claimed.
 
@@ -127,3 +127,23 @@ heuristic. Reuse existing attached sketches and native edge selection.
 Copy/mirror/rotation and ambiguous source planes remain unsupported;
 MitCAD does not acquire shell-relative support. The isolated tray test
 does not qualify actual Pi STEP parity or the S88 plastic family.
+
+
+## Step0088 — native plastic features
+
+Change 0122 / #326, approved continuation 2026-12-04. Production pin
+`538faa7e999b5b40c111d1a7c105bbceb15c7ce5` supplies the four constructor
+contracts and native plastic command mappings. DEV preserves their
+dimensions and optional vectors but uses its own explicit
+`body + feature.at(x, y, z)` receiver contract, not production
+`attach(parent=Anchor.INNER_BOTTOM)` or generic feature Shapes.
+PlasticIR retains the receiver and typed feature intent; the SolidCraft
+adapter owns native command names and point picks. No new engine lifecycle,
+feature manager, cutter body or fallback Boolean. Only literal owner-frame
+XYZ placement is currently exposed; native support association after
+a saved shell edit is a separate strict probe, not an accepted API claim.
+No MitCAD parity, pattern support or optional additional native dimensions
+are inferred. Actual Pi model migration belongs to the CAD catalog.
+Focused run 47364935285 passed all four production-sized geometry and saved
+dimension edit cases (79 selected native, 1095 unit, 57 integration).
+Full qualification and immutable archive remain pending.

@@ -39,3 +39,13 @@ and private SolidCraft command lowering needed by the four features.
 No modification of production Forge, CAD catalog or accepted S87 snapshot.
 Native optional draft/ribs/groove/thickness options beyond the pinned
 production API are deferred, not claimed as parity.
+
+## Focused evidence and support probe
+
+Run 47364935285 on 3c18ee2e passed all four native plastic parity cases,
+79 selected native tests, 1095 unit and 57 integration. The independent
+four-boss rounded-tray test uses the actual initial floor coordinates
+and verifies annular top and blind bore floor by rays, plus analytic
+shell/annulus volume, after save/reopen, wall and boss-height edits and
+restoration. It deliberately tests literal native support association
+before any new face-placement contract is implemented.
