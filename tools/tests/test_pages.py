@@ -458,9 +458,7 @@ def test_root_snapshot_preserves_historical_qualification(tmp_path: Path) -> Non
     assert generator._step_source(active, "step0082") == archive
     assert generator._step_source(active, "step0083") == active
     page = "\n".join(
-        generator._model_results(
-            "step0083", active, {"examples/model.py"}, None, set()
-        )
+        generator._model_results("step0083", active, {"examples/model.py"}, None, set())
     )
     assert f"/{active}/examples/model.py" in page
     assert "model = Box(1, 2, 3)" in page

@@ -113,7 +113,7 @@ class SiteGenerator:
         build = self._source.revision(f"refs/remotes/origin/build/{lane}")
         source_files = set(self._source.files(head)) if head else set()
         evidence = set(self._source.files(build)) if build else set()
-        steps = {
+        step_ids = {
             path.split("/")[0]
             for path in source_files | evidence
             if re.match(r"^step[0-9]{4}/", path)
@@ -122,9 +122,9 @@ class SiteGenerator:
             active = self._source.read(head, "step.txt").strip()
             if not re.fullmatch(r"step[0-9]{4}", active):
                 raise ValueError("Invalid active source step")
-            steps.add(active)
-            steps.update(self._archive_index(head, source_files))
-        steps = sorted(steps)
+            step_ids.add(active)
+            step_ids.update(self._archive_index(head, source_files))
+        steps = sorted(step_ids)
         lines = [
             "# Forge development evidence",
             "",
@@ -443,7 +443,9 @@ class SiteGenerator:
         for path in sorted(files) if source else []:
             if path.startswith(source_prefix) and path.endswith("/model.py"):
                 case = (
-                    path.removeprefix(source_prefix).removesuffix("model.py").rstrip("/")
+                    path.removeprefix(source_prefix)
+                    .removesuffix("model.py")
+                    .rstrip("/")
                 )
                 case = case or "single_box"
                 sources[case] = path
@@ -590,9 +592,7 @@ class SiteGenerator:
             )
         return False
 
-    def _archive_index(
-        self, head: str, files: set[str]
-    ) -> dict[str, dict[str, str]]:
+    def _archive_index(self, head: str, files: set[str]) -> dict[str, dict[str, str]]:
         path = "docs/history/snapshots.json"
         if path not in files:
             return {}
