@@ -33,6 +33,7 @@ from forge.backend.solidcraft.commands.loft import LoftCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
@@ -56,7 +57,7 @@ from forge.backend.solidcraft.edges import (
     select_provenance_edges,
 )
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
-from forge.backend.solidcraft.faces import NativeFace, select_face
+from forge.backend.solidcraft.faces import NativeFace, select_face, shell_descendants
 from forge.backend.solidcraft.hole_entry import entry_rays, validate_entry
 from forge.backend.solidcraft.named_edges import (
     NamedPick,
@@ -623,6 +624,10 @@ class SolidCraftBackend(Backend):
                 command = command.bind_frames(
                     child_face.name, support, support_face.name
                 )
+            if step.plastic_face is not None:
+                if not isinstance(command, PlasticCommand) or target is None:
+                    raise self._invalid("Expected one attached native boss.")
+                command = self._bind_plastic_floor(step.plastic_face, target, command)
             if step.hole_face is not None:
                 if not isinstance(command, HoleCommand) or target is None:
                     raise self._invalid("Expected one attached native hole.")
@@ -913,7 +918,7 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Missing native hole feature identity.")
                 if step.named_feature is None:
                     features.append(identity)
-            if isinstance(command, (EdgeModifierCommand, ShellCommand)):
+            if isinstance(command, (EdgeModifierCommand, PlasticCommand, ShellCommand)):
                 if identities != (target,) or response.get("changed_bodies") != [
                     target
                 ]:
@@ -1048,6 +1053,48 @@ class SolidCraftBackend(Backend):
             else shell_face_name(reference, self._shell_faces)
         )
         return select_face(reference, body, response, exact_name=name)
+
+    def _bind_plastic_floor(
+        self, reference: Face, body: str, command: PlasticCommand
+    ) -> PlasticCommand:
+        """Bind the requested owner XY point to exact coplanar shell descendants."""
+        session = self._require_session()
+        topology = self._payload(
+            session.call(
+                "execute", {"command": "model.faces", "params": {"body": body}}
+            )
+        )
+        name = shell_face_name(reference, self._shell_faces)
+        candidates = shell_descendants(reference, body, topology, name)
+        height = candidates[0].point[2]
+        if any(
+            not math.isclose(face.point[2], height, abs_tol=1e-6, rel_tol=0)
+            for face in candidates
+        ):
+            raise self._invalid("Shell floor descendants are not coplanar.")
+        x, y, _ = command.position
+        point = (x, y, height)
+        picks = self._payload(
+            session.call(
+                "execute",
+                {
+                    "command": "view.pick",
+                    "params": {
+                        "rays": entry_rays(point, topology),
+                        "bodies": [body],
+                        "clouds": False,
+                    },
+                },
+            )
+        )
+        selected = validate_entry(body, point, picks, topology)
+        if selected not in {face.index for face in candidates}:
+            raise ForgeError(
+                "INVALID_PLASTIC_SUPPORT",
+                "Boss point does not lie on the exact shell inner bottom.",
+                "backend_execution",
+            )
+        return replace(command, position=point)
 
     def _validate_hole_entry(self, body: str, hole: HoleCommand) -> None:
         """Observe actual entry membership without freezing native expressions."""

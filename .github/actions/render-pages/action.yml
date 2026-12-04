@@ -19,6 +19,30 @@ runs:
       env:
         PYTHONPATH: tools/src
       run: python -m forge_dev_tools.pages --root . --out build/site/content
+    - name: Generate candidate specification preview
+      if: github.event_name == 'pull_request'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        PYTHONPATH: tools/src
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [[ ! -d docs/specifications ]]; then exit 0; fi
+        python -m pip install ./tools
+        evidence="$RUNNER_TEMP/forge-specification-preview-evidence"
+        mkdir -p "$evidence"
+        args=()
+        run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
+          --commit "$PR_HEAD_SHA" --event pull_request --status completed \
+          --json databaseId --jq '.[0].databaseId // empty' --limit 5 || true)"
+        if [[ -n "$run" ]] && gh run download "$run" --repo "$GITHUB_REPOSITORY" \
+          --name step-evidence --dir "$evidence"; then
+          args=(--evidence "$evidence/$(cat step.txt)" --run-id "$run")
+        fi
+        python -m forge_dev_tools.pages.specification_preview --root . \
+          --out build/site/content/candidate-specification-preview \
+          --repository "$GITHUB_REPOSITORY" "${args[@]}"
     - name: Render all evidence lanes
       shell: bash
       run: |
@@ -27,3 +51,12 @@ runs:
         test -f build/site/public/dev/index.html
         test -f build/site/public/pr/index.html
         grep -Fq 'Development' build/site/public/dev/index.html
+        if [[ -f build/site/content/candidate-specification-preview/_index.md ]]; then
+          test -f build/site/public/candidate-specification-preview/specifications/index.html
+          box=build/site/public/candidate-specification-preview/specifications/primitives3d/box/index.html
+          if [[ -f "$box" ]]; then
+            grep -Fq 'SPEC-BOX-GEOMETRY' "$box"
+            grep -Fq 'VER-BOX-NATIVE-GEOMETRY' "$box"
+            grep -Fq 'TEST-BOX-NATIVE-GEOMETRY' "$box"
+          fi
+        fi

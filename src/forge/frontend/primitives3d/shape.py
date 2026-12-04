@@ -17,6 +17,7 @@ from forge.frontend.named_references import (
 )
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.hole import Hole, PlacedHole
+from forge.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
 from forge.frontend.provenance import contours
 from forge.frontend.transformations.rotation import rotation_arguments
 from forge.ir.presentation import MaterialIR, rgb_color
@@ -64,8 +65,21 @@ class Shape:
         """Return authored extrusion segments, not current native topology."""
         return segments(contours(self._intent))
 
-    def __add__(self, other: Shape | Hole | PlacedHole) -> Shape:
-        """Join a shape or apply a placed native hole."""
+    def __add__(
+        self, other: Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature
+    ) -> Shape:
+        """Join a shape or apply a placed native feature."""
+        if isinstance(other, PlasticFeature):
+            raise ForgeError(
+                "INVALID_PLASTIC_FEATURE",
+                "Place the feature first.",
+                "model_definition",
+            )
+        if isinstance(other, PlacedPlasticFeature):
+            require_owned(self)
+            result = Shape(ShapeIR(other.to_ir(self.to_ir()), name=self.name))
+            register(result, self)
+            return result
         if isinstance(other, Hole):
             raise ForgeError(
                 "INVALID_HOLE", "Place the hole first.", "model_definition"

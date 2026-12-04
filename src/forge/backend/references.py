@@ -15,6 +15,7 @@ from forge.ir.shape import (
     EdgeModifierIR,
     Face,
     HoleIR,
+    PlasticIR,
     ShellIR,
 )
 from forge.ir.sketch import SketchIR
@@ -140,6 +141,7 @@ def local_owner_orientation(reference: Face) -> Frame:
                 BodyRenameIR,
                 EdgeModifierIR,
                 HoleIR,
+                PlasticIR,
                 ShellIR,
             ),
         ):
