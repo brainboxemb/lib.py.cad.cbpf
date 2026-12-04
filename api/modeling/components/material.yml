@@ -1,0 +1,25 @@
+id: components.material
+name: Material
+form: function
+summary: Create an immutable physical material definition.
+description: |
+  Create a reusable design-owned material value without publishing a CAD
+  parameter or creating native geometry.
+usage:
+  - description: Define a reusable physical material.
+    code: |
+      from forge import Box, Component, Material
+
+      petg = Material("PETG", density_g_cm3=1.27, color="#30343B")
+      with Component("Bracket", material=petg):
+          Box(10, 10, 5)
+parameters:
+  - {name: name, type: str, description: Design-owned material name.}
+  - {name: density_g_cm3, type: float, kind: keyword-only, description: Density in g/cm³.}
+  - {name: color, type: "str | None", kind: keyword-only, default: null, description: Optional opaque RGB default.}
+returns: MaterialIR
+return_description: Immutable material value for reuse by component definitions.
+examples:
+  - name: Component material and appearance
+    file: examples/component_presentation/model.py
+    expected_file: examples/component_presentation/expected-ir.yml

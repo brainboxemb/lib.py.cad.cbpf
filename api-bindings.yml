@@ -4,7 +4,7 @@ method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.pr
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
 decorators: [forge.component]
 function_modules: [forge.cadmath]
-functions: [forge.Boss, forge.Lip, forge.Rest, forge.SnapFit, forge.Loft, forge.Tube, forge.RectTube, forge.OvalTube, forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
+functions: [forge.Material, forge.Boss, forge.Lip, forge.Rest, forge.SnapFit, forge.Loft, forge.Tube, forge.RectTube, forge.OvalTube, forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
   - forge.Text2D
   - forge.SlotArcCenter2D
@@ -214,6 +214,26 @@ operations:
     owner: forge.Sketch
     evidence: forge.Sketch
     evidence_case: face_through
+  components.material:
+    symbols: [forge.Material]
+    value_return: MaterialIR
+    evidence: forge.Component
+    evidence_case: component_presentation
+    stub: not verified
+  components.with-material:
+    symbols: [forge.Component.with_material]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.Component
+    evidence_case: component_presentation
+    stub: not verified
+  components.with-appearance:
+    symbols: [forge.Component.with_appearance]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.Component
+    evidence_case: component_presentation
+    stub: not verified
   components.component:
     symbols: [forge.Component.__init__]
     return_type: forge.Component

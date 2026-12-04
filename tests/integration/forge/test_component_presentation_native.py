@@ -1,0 +1,117 @@
+"""Public component defaults, native material ownership and saved edits."""
+
+import json
+from collections import Counter
+from dataclasses import asdict
+
+import pytest
+
+from forge import ForgeError
+
+
+def test_component_presentation(
+    native_case, forge_session, native_session, native_query, snapshot_examples
+):
+    """Given: Direct defaults, explicit overrides, nested and linked components.
+    When: Execute the documented example, save and reopen, edit height.
+    Then: Every occurrence has the correct density, RGB and exact volume.
+    """
+    output, command = native_case("component_presentation")
+    query = native_query
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(
+            snapshot_examples / "component_presentation" / "model.py"
+        )
+        result = forge.execute(model)
+        assert len(result.created_components) == 4
+        (linked,) = result.created_occurrences
+        bracket = next(
+            item for item in result.created_components if item.name == "Bracket"
+        )
+        assert linked.component == bracket.component
+        measured = _verify(backend, query, 5)
+        commands = [item.to_dict() for item in backend.last_commands]
+        material_creates = [
+            item["params"]["name"]
+            for item in commands
+            if item["command"] == "material.create"
+        ]
+        assert set(material_creates) == {
+            "PETG prototype", "Aluminum prototype", "Wood prototype"
+        }
+        assert len(material_creates) == 3
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+        (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+        (output / "execution.json").write_text(
+            json.dumps({**asdict(result), "status": "passed", "commands": commands}, indent=2)
+        )
+        (output / "verification.json").write_text(
+            json.dumps(
+                {
+                    "result": "passed",
+                    "execution_id": result.execution_id,
+                    "bodies": [asdict(body) for body in measured],
+                },
+                indent=2,
+            )
+        )
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        _verify(backend, query, 5)
+        change = query(
+            backend, "parameters.change", {"name": "height_mm", "expression": 4}
+        )
+        assert change["errors"] == []
+        _verify(backend, query, 4)
+        backend.save(output / "edited.sc")
+
+
+def test_component_material_conflict_before_native_edits(native_case, forge_session):
+    """Conflicting material definitions must not create geometry or materials."""
+    output, command = native_case("component_material_conflict")
+    source = """
+from forge import Box, Component, Material
+with Component("A", material=Material("PETG", density_g_cm3=1.27)):
+    Box(10, 10, 5)
+with Component("B", material=Material("petg", density_g_cm3=2)):
+    Box(10, 10, 5)
+"""
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="conflict.py")
+        with pytest.raises(ForgeError, match="petg|PETG"):
+            forge.execute(model)
+        assert backend.measure() == ()
+        assert backend.last_commands == ()
+
+
+def _verify(backend, query, height):
+    mass = query(backend, "assembly.mass_properties", {"every_placement": True})
+    observed = Counter()
+    expected = {
+        100 * height: ("PETG prototype", 1.27, "#202020", 2),
+        600: ("Aluminum prototype", 2.7, "#202020", 2),
+        700: ("PETG prototype", 1.27, "#FF8000", 2),
+        800: ("Wood prototype", 0.7, "#B08040", 2),
+        900: ("Aluminum prototype", 2.7, "#AABBCC", 1),
+    }
+    for occurrence in mass["occurrences"]:
+        for body in occurrence["bodies"]:
+            volume = round(body["volume_mm3"])
+            name, density, color, _ = expected[volume]
+            assert body["volume_mm3"] == pytest.approx(volume)
+            assert body["material"] == name
+            assert body["mass_kg"] == pytest.approx(volume * density / 1e6)
+            look = query(backend, "appearance.list", {"body": body["name"]})
+            assert look["body"]["appearance"]["color"].upper() == color
+            observed[volume] += 1
+    assert observed == Counter({v: item[3] for v, item in expected.items()})
+    measured = backend.measure()
+    assert measured and all(body.closed for body in measured)
+    for body in measured:
+        volume = round(body.volume_mm3)
+        assert volume in expected
+        assert body.volume_mm3 == pytest.approx(volume)
+        spans = tuple(b - a for a, b in zip(body.minimum, body.maximum, strict=True))
+        assert spans == pytest.approx((10, 10, volume / 100))
+    return measured
