@@ -9,20 +9,20 @@ verifications:
       - Bounds equal half extents around the default origin.
   - id: VER-BOX-API-DIMENSIONS
     verifies: [primitives3d.box, SPEC-BOX-DIMENSIONS]
-    owner: unit.frontend
-    method: Reject invalid dimensions at public construction.
+    owner: unit.legacy
+    method: Exercise both public Box construction and direct neutral BoxIR construction.
     criteria:
-      - INVALID_DIMENSION for each unsupported dimension input.
+      - INVALID_DIMENSION for each unsupported dimension input in each axis at both boundaries.
   - id: VER-SC-BOX-ANCHOR-EDIT
     verifies: [BKS-SC-BOX-PLACEMENT]
-    owner: integration.backend.solidcraft
-    method: Inspect native dependencies and measure after saved edits.
+    owner: native.legacy
+    method: Inspect the native bottom-anchored Box command and measure after independent saved dimension edits.
     criteria:
       - The selected datum remains fixed under independently varied dimensions.
-      - Native coordinate expressions retain the required dependencies.
+      - The three native dimensions retain their parameter names and the center Z expression depends on height.
   - id: VER-BOX-API-INTENT
     verifies: [primitives3d.box]
-    owner: unit.frontend
+    owner: unit.legacy
     method: Construct a literal Box and inspect its neutral geometry intent.
     criteria:
       - The three dimensions are represented as normalized floats.

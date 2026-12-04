@@ -307,6 +307,11 @@ operations:
     evidence: forge.ir.ShapeIR
     evidence_case: presentation
     stub: not verified
+  body.configure:
+    symbols: [forge.frontend.primitives3d.shape.Shape.configure]
+    evidence: forge.ir.ShapeIR
+    evidence_case: configured_body
+    stub: not verified
   body.copy:
     symbols: [forge.frontend.primitives3d.shape.Shape.copy]
     evidence: forge.ir.BodyCopyIR
@@ -713,4 +718,36 @@ operations:
     return_type: forge.PlacedPlasticFeature
     evidence: forge.PlasticFeature
     native: not verified
+    stub: not verified
+
+  components.configure:
+    symbols: [forge.Component.configure]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.Component
+    evidence_case: configured_component
+    stub: not verified
+
+  components.feature-component:
+    symbols: [forge.Component.feature]
+    owner: forge.Component
+    return_type: forge.Feature
+    evidence: forge.Component
+    evidence_case: configured_component
+    stub: not verified
+
+  components.feature-occurrence:
+    symbols: [forge.Occurrence.feature]
+    owner: forge.Occurrence
+    return_type: forge.Feature
+    evidence: forge.Occurrence
+    evidence_case: configured_component
+    stub: not verified
+
+  components.feature-reference:
+    symbols: [forge.ChildReference.feature]
+    owner: forge.ChildReference
+    return_type: forge.Feature
+    evidence: forge.ChildReference
+    evidence_case: configured_component
     stub: not verified

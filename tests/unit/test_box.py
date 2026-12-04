@@ -30,6 +30,7 @@ def test_box_intent() -> None:
         10**1000,
     ],
 )
+@pytest.mark.verifies("VER-BOX-API-DIMENSIONS", id="TEST-BOX-API-DIMENSIONS")
 def test_invalid_dimensions(owner, index, bad) -> None:
     dimensions = [1, 2, 3]
     dimensions[index] = bad

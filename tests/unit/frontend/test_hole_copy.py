@@ -6,6 +6,7 @@ from forge import Box, CounterboreHole, Hole, Parameter, Vector
 
 
 @pytest.mark.parametrize("composed", [False, True])
+@pytest.mark.verifies("VER-HOLE-COPY-IDENTITY", id="TEST-HOLE-COPY-IDENTITY")
 def test_copy_renews_every_authored_identity_without_application(composed):
     """Given: A placed drilling intent with editable dimensions and options.
     When: Copy the single operation or ordered composition twice.

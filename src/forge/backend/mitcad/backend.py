@@ -90,6 +90,12 @@ class MitcadBackend(Backend):
 
     def execute(self, model: ModelIR) -> ExecutionResult:
         """Execute a preflighted shape chain using observed native identities."""
+        if model.configuration is not None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Configurations require SolidCraft.",
+                "backend_translation",
+            )
         plan = Plan.from_model(model)
         if self._bodies() or self._timeline():
             raise ForgeError(

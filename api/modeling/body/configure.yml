@@ -1,0 +1,49 @@
+{
+  "id": "body.configure",
+  "name": "configure",
+  "form": "method",
+  "summary": "Attach native editable configurations to a final body.",
+  "description": "One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.",
+  "usage": [
+    {
+      "description": "Define a native size table.",
+      "code": "from forge import Box, Parameter\n\nsize_mm = Parameter(\"size_mm\", 80)\nmodel = Box(size_mm, 20, 4)\nmodel.configure(active=\"Medium\", columns=(size_mm,), rows={\"Medium\": (80,), \"Small\": (60,)})\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "active",
+      "type": "str",
+      "description": "Default named row.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "columns",
+      "type": "tuple[Parameter | Feature, ...]",
+      "description": "Exact editable model parameters and completed named features.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "rows",
+      "type": "dict[str, tuple[Cell, ...]]",
+      "description": "Ordered row values.",
+      "kind": "keyword-only"
+    },
+    {
+      "name": "drives",
+      "type": "dict[str, tuple[Parameter, Cell]] | None",
+      "description": "Independent checkbox overrides.",
+      "default": null,
+      "kind": "keyword-only"
+    }
+  ],
+  "returns": "Shape",
+  "return_description": "The same final shape.",
+  "examples": [
+    {
+      "name": "Size table",
+      "file": "examples/configured_body/model.py",
+      "expected_file": "examples/configured_body/expected-ir.yml"
+    }
+  ]
+}

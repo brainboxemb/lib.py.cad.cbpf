@@ -2,15 +2,8 @@
 
 import json
 from dataclasses import asdict
-from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime
-
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
-
-STEP = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize(
@@ -21,28 +14,28 @@ STEP = Path(__file__).resolve().parents[2]
         ("hole", 58268.769288058764, 58222.59526930639),
     ],
 )
-def test_fillet(kind, initial, edited):
+def test_fillet(
+    kind, initial, edited, native_case, native_query, forge_session, snapshot_examples
+):
+    """Given: A documented fillet on vertical, top or hole edges.
+    When: Execute, save, reopen and edit the radius in the native design.
+    Then: The same closed body has the independently recorded expected volumes.
+    """
     name = f"fillet_{kind}"
-    output, command = _runtime(name)
-    folder = STEP / "examples" / name
-    forge = Forge()
-    model = forge.load_file_model(folder / "model.py")
-    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    output, command = native_case(name)
+    folder = snapshot_examples / name
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
         result = forge.execute(model)
         before = forge.measure()
         assert len(before) == 1 and before[0].closed
         assert before[0].volume_mm3 == pytest.approx(initial)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        changed = _query(
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        changed = native_query(
             reopened, "parameters.change", {"name": "radius_mm", "expression": 3}
         )
         assert changed["errors"] == []
@@ -66,5 +59,3 @@ def test_fillet(kind, initial, edited):
             indent=2,
         )
     )
-    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    (output / "reopen-session.json").write_text(json.dumps(reopened.trace, indent=2))

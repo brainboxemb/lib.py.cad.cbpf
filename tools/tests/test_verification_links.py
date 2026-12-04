@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.modeling_api import load_contract
+from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.pages.generator import _verification_cases
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.verification_links import collect_results, declarations
@@ -20,7 +20,7 @@ MARK = '@pytest.mark.verifies("VER-BOX", id="TEST-BOX")'
 
 
 def test_active_box_declarations_match_independent_verifications() -> None:
-    specs = load_specifications(ROOT, {op["id"] for op in load_contract(ROOT)})
+    specs = load_specifications(ROOT, specification_api_ids(ROOT, load_contract(ROOT)))
     assert specs is not None
     ids = {item["id"] for item in specs["verifications"]}
     tests = declarations(ROOT, ids)
@@ -28,8 +28,16 @@ def test_active_box_declarations_match_independent_verifications() -> None:
     expected = {
         "TEST-BOX-API-INTENT": ["VER-BOX-API-INTENT"],
         "TEST-BOX-NATIVE-GEOMETRY": ["VER-BOX-NATIVE-GEOMETRY"],
+        "TEST-BOX-API-DIMENSIONS": ["VER-BOX-API-DIMENSIONS"],
+        "TEST-SC-BOX-ANCHOR-EDIT": ["VER-SC-BOX-ANCHOR-EDIT"],
     }
     assert all(by_id.get(identifier) == refs for identifier, refs in expected.items())
+    assert by_id["TEST-HOLE-COPY-IDENTITY"] == ["VER-HOLE-COPY-IDENTITY"]
+    assert by_id["TEST-SHELL-NATIVE-FACE-ATTACHMENT"] == [
+        "VER-SHELL-NATIVE-FACE-SELECT",
+        "VER-SHELL-NATIVE-ATTACHED-CUTS",
+    ]
+    assert by_id["TEST-HOLE-UNSUPPORTED-PATTERN"] == ["VER-HOLE-UNSUPPORTED-PATTERN"]
 
 
 def test_logical_identity_survives_file_and_function_rename(tmp_path: Path) -> None:

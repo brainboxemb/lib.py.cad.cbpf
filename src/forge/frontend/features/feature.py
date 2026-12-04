@@ -6,6 +6,7 @@ from contextvars import ContextVar, Token
 from dataclasses import replace
 from types import TracebackType
 
+from forge.ir.configuration import local_features
 from forge.ir.shape import BooleanIR, HoleIR, ShapeIR, body_label
 from forge.shared.diagnostics import ForgeError
 
@@ -13,11 +14,14 @@ from forge.shared.diagnostics import ForgeError
 class Feature:
     """Context handle referring to one authored cut, not its body result."""
 
-    def __init__(self, name: str) -> None:
+    def __init__(self, name: str, *, suppressed: bool = False) -> None:
         """Initialize an unbound semantic feature label."""
         label = body_label(name)
         if label is None:
             raise _invalid("Expected a feature name.")
+        if type(suppressed) is not bool:
+            raise _invalid("Suppressed must be bool.")
+        self._suppressed = suppressed
         self._name = label
         self._intent: ShapeIR | None = None
         self._token: Token[Feature | None] | None = None
@@ -44,6 +48,12 @@ class Feature:
                 "Feature context must contain one cut or native revolve join."
             )
 
+    def _configuration_target(self) -> ShapeIR:
+        """Return the exact completed history operation for internal authoring."""
+        if self._intent is None or self._token is not None:
+            raise _invalid("Complete the feature context before configuring it.")
+        return self._intent
+
     def _reference(self, source: ShapeIR) -> str:
         """Resolve this exact authored operation on the source's left history."""
         if self._intent is not None and self._token is None:
@@ -63,9 +73,25 @@ class Feature:
 _ACTIVE: ContextVar[Feature | None] = ContextVar("feature", default=None)
 
 
-def feature(name: str) -> Feature:
-    """Name exactly one cut in a context; construct cutters outside it."""
-    return Feature(name)
+def feature(name: str, *, suppressed: bool = False) -> Feature:
+    """Name one cut and optionally suppress its native history feature.
+
+    Args:
+        name: Owner-local semantic feature label.
+        suppressed: Initial native suppression state (for cuts).
+    """
+    return Feature(name, suppressed=suppressed)
+
+
+def feature_reference(objects: tuple[object, ...], name: str) -> Feature:
+    """Resolve exactly one local authored feature in a completed definition."""
+    matches = [shape for shape in local_features(objects) if shape.feature_name == name]
+    if len(matches) != 1:
+        raise _invalid(f"Expected one feature named {name!r}; found {len(matches)}.")
+    target = matches[0]
+    result = Feature(name, suppressed=target.feature_suppressed)
+    result._intent = target
+    return result
 
 
 def capture_feature(intent: ShapeIR) -> ShapeIR:
@@ -86,7 +112,9 @@ def capture_feature(intent: ShapeIR) -> ShapeIR:
         raise _invalid(
             "Feature context requires one cut or native revolve join; author helpers outside."
         )
-    result = replace(intent, feature_name=scope._name)
+    result = replace(
+        intent, feature_name=scope._name, feature_suppressed=scope._suppressed
+    )
     scope._intent = result
     return result
 

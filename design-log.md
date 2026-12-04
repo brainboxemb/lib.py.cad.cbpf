@@ -178,3 +178,50 @@ positive and explicit negative regressions, and hand off model correction
 and Small reference/fit acceptance to CAD #408. No automatic radius clamp,
 no geometry approximation, no solver guard bypass. Full S89 qualification
 and archival still pending.
+
+## Step0090 — native configurations, drives and feature suppression
+
+Change 0134 / #399, maintainer approved three use cases 2026-12-04.
+Production baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, existing
+`configure(active, columns, rows, drives)` final-model contract and
+`feature(name, suppressed=False)` scope. DEV already has a bounded
+`feature(name)` context for one cut/native revolve join; this differs
+from the separate modifier `operation_name` used for edge provenance.
+Reuse the existing cut identity, not a second naming system. Preserve
+production public row and independent drive semantics; typed model-level
+IR owns intent, native name/ID binding stays in the adapter. Probe combined
+rule and row activation on 0.54.1; do not assume rule switches alone apply
+geometry or that linked occurrences own separate history. No new public
+rule vocabulary, joint drive, configuration-axis Cartesian expansion or
+implicit feature suppression of multiple commands. Other backend parity,
+raw expression string unit normalization and independent linked-instance
+suppression need explicit evidence; see change plan. No production code
+changed in design preparation.
+
+Native combined table/drive/suppression probe 47380002845 passed. First public
+slice preserves exact Parameter and completed Feature identities on a final
+Shape. Production expression strings are retained for native validation;
+finite numeric cells use declared parameter units. Component references and
+standalone suppression follow independently; no new naming scheme.
+
+First public configured-body proof 47382020552 green. Component extension
+keeps the existing semantic child path and native definition identity;
+independent authored definitions may share semantic names without collision,
+linked occurrences cannot be independently suppressed. No copied public
+feature-name registry or global backend names in IR.
+
+Actual clamp ring tests use the production native trigonometric replay and
+public Path2D three-point arcs with exact direction vectors at binary states.
+No symbolic sin/cos extension is silently introduced; general continuous
+angle evaluation is not claimed. The independent physical clamp model remains
+in the CAD catalog.
+
+S90 focused 47385445041 green at b311b7d7 (1108 unit, 68 integration,
+82 native, 184 tooling). Both direct and public binary clamp ring and
+linked-occurrence proof passed. Combine fixed test-track #400 with only
+qualification ownership reconciliation; full acceptance pending.
+
+Full combined 47386966832 passed. Final evidence-link refinement binds
+public configure and component feature reference examples to actual observed
+native execution and geometry, rather than leaving their support status
+unverified. Requalify exact head before merging.

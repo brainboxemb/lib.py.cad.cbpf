@@ -73,6 +73,7 @@ def test_authoring_guide_examples_are_executable():
         set(),  # Reusable hole composition uses only literal dimensions.
         {"depth_mm"},  # Historical datum follows the original extrusion input.
         {"wall_mm", "boss_height_mm"},  # Native Boss dimensions and shell support.
+        {"size_mm", "installed"},  # Configuration uses exact editable parameters.
     ]
     assert len(examples) == len(expected)
     for source, names in zip(examples, expected, strict=True):
