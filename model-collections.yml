@@ -38,6 +38,7 @@ collections:
   parameters:
     - test_cadmath_native.py
     - test_component_parameter_scope.py
+    - test_component_enum_native.py
     - test_parameter_units_native.py
     - test_parameters_native.py
     - test_parameter_transforms_native.py
@@ -80,6 +81,7 @@ collections:
   composite-reference:
     - test_composite_reference_native.py
 dependencies:
+  tests/backend/test_component_enum_native.py: [parameters, edges]
   tests/backend/test_composite_reference_native.py: [composite-reference]
   tests/backend/test_modeled_thread_migration_native.py: [runtime, threads-heavy]
   tests/backend/test_direct_hole_pattern_native.py: [patterns, holes]

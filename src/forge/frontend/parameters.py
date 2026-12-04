@@ -6,6 +6,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
+from enum import Enum
 from typing import Literal, TypeAlias
 
 from forge.ir.parameter import DimensionedLiteralIR, ParameterIR, unit_from_name
@@ -193,7 +194,9 @@ def round_dimension(
 
 
 def bind_parameter(name: str, value: object) -> object:
-    """Publish numeric inputs; preserve symbolic values and fixed constants."""
+    """Publish numeric inputs; preserve enum choices and fixed constants."""
+    if isinstance(value, Enum):
+        return value
     if name.isupper():
         unit = unit_from_name(name)
         if (

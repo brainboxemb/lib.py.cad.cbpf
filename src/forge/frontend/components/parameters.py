@@ -4,6 +4,7 @@ import inspect
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
+from enum import Enum
 from typing import Any
 
 from forge.frontend.parameters import Expression, Parameter, bind_parameter
@@ -100,7 +101,9 @@ def _class_fields(cls: type) -> dict[str, object]:
         for name, value in vars(base).items():
             if name.startswith("__") or name.isupper() or name == "name":
                 continue
-            if value is None or isinstance(value, (int, float, str, tuple, Expression)):
+            if value is None or isinstance(
+                value, (int, float, str, tuple, Expression, Enum)
+            ):
                 values[name] = value
             else:
                 values.pop(name, None)

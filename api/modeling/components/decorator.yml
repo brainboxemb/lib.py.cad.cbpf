@@ -10,6 +10,9 @@ description: |
   calls keep numeric inputs fixed; existing symbolic inputs stay symbolic.
   Inherited class fields are resolved without changing the class. Explicit
   Parameter inputs can publish independent child dimensions.
+  Ordinary Python Enum members are create-time choices, including IntEnum.
+  Defaults, overrides and constructors preserve member identity. Only the
+  selected branch authors features; no native enum parameter is created.
   Optional decorator name sets the definition name; invocation name sets the occurrence label.
 usage:
   - description: Declare and author a bracket.

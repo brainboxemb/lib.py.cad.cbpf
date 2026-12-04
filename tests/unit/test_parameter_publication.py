@@ -69,6 +69,7 @@ def test_authoring_guide_examples_are_executable():
             "bolt_circle_mm",
             "bolt_count",
         },
+        {"inner_corner_size_mm"},
     ]
     assert len(examples) == len(expected)
     for source, names in zip(examples, expected, strict=True):
