@@ -51,8 +51,11 @@ class Edges:
         face_values = (
             isinstance(self.faces, tuple)
             and bool(self.faces)
-            and all(face in CARDINAL_FACES for face in self.faces)
+            and all(isinstance(face, Faces) for face in self.faces)
             and len(set(self.faces)) == len(self.faces)
+        )
+        cardinal_values = face_values and all(
+            face in CARDINAL_FACES for face in self.faces
         )
         valid = (
             (
@@ -74,7 +77,7 @@ class Edges:
             )
             or (
                 self.kind == "faces"
-                and face_values
+                and cardinal_values
                 and not self.points
                 and self.direction is None
             )
@@ -85,8 +88,8 @@ class Edges:
                 and sum(
                     a * b
                     for a, b in zip(
-                        Anchor(self.faces[0].value).vector,
-                        Anchor(self.faces[1].value).vector,
+                        Anchor(self.faces[0].value.rsplit("_", 1)[-1]).vector,
+                        Anchor(self.faces[1].value.rsplit("_", 1)[-1]).vector,
                     )
                 )
                 == 0
@@ -140,7 +143,7 @@ class Edges:
             valid = (
                 not self.points
                 and self.direction is None
-                and (self.faces == () or face_values)
+                and (self.faces == () or cardinal_values)
                 and isinstance(self.names, tuple)
                 and len(self.names) == 1
                 and isinstance(self.names[0], str)
@@ -229,9 +232,17 @@ class Edges:
         return cls("profile", names=names, sides=sides)
 
     @classmethod
-    def between(cls, first: str, second: str) -> Edges:
-        """Select an exact boundary between named segments or modifier faces."""
-        return cls("between", names=(first, second))
+    def between(cls, first: str | Faces, second: str | Faces) -> Edges:
+        """Select an exact boundary between named or explicit planar faces."""
+        if isinstance(first, Faces) and isinstance(second, Faces):
+            return cls("pair", faces=(first, second))
+        if isinstance(first, str) and isinstance(second, str):
+            return cls("between", names=(first, second))
+        raise ForgeError(
+            "INVALID_EDGE_SELECTION",
+            "Expected two names or two Faces selectors.",
+            "model_definition",
+        )
 
     @classmethod
     def at_start(cls, segment: str) -> Edges:

@@ -20,7 +20,9 @@ def test_shell_preserves_source_and_symbolic_thickness():
     assert result.to_ir().geometry.source is source.to_ir()
 
 
-@pytest.mark.parametrize("opening", [[], (), [Faces.TOP, Faces.TOP], "top", Faces.INNER_BOTTOM])
+@pytest.mark.parametrize(
+    "opening", [[], (), [Faces.TOP, Faces.TOP], "top", Faces.INNER_BOTTOM]
+)
 def test_invalid_shell_opening(opening):
     """Reject missing, duplicate and untyped openings.
 

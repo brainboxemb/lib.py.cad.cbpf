@@ -77,16 +77,12 @@ def observe_shell_faces(
                 else generated
             )
             result[Faces(f"{role}_{cardinal.value}")] = tuple(
-                face["name"]
-                for face in candidates
-                if _on_plane(face, normal, offset)
+                face["name"] for face in candidates if _on_plane(face, normal, offset)
             )
     return result
 
 
-def shell_face_name(
-    reference: Face, observed: dict[int, ShellFaceNames]
-) -> str:
+def shell_face_name(reference: Face, observed: dict[int, ShellFaceNames]) -> str:
     """Find one exact identity from the same material receiver's shell history."""
     shell = _shell_source(reference.owner)
     if shell is None or id(shell) not in observed:
@@ -117,9 +113,7 @@ def _shell_source(owner: ShapeIR) -> ShellIR | None:
             if geometry.source_step is None and geometry.feature is None:
                 return None
             owner = geometry.source
-        elif isinstance(
-            geometry, (BodyMoveIR, BodyRenameIR, EdgeModifierIR, HoleIR)
-        ):
+        elif isinstance(geometry, (BodyMoveIR, BodyRenameIR, EdgeModifierIR, HoleIR)):
             owner = geometry.source
         else:
             return None

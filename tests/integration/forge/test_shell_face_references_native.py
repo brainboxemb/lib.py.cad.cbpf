@@ -1,164 +1,213 @@
-"""Native shell face lineage and attached sketch feasibility for issue #327."""
+"""Public shell-relative face and rim selection against actual native geometry."""
 
 import json
 import math
 
 import pytest
 
+from forge import Face, Faces, ForgeError
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 
-_SOURCE = """
-from forge import BOTTOM, Box, Edges
+_BASE = """
+from forge import BOTTOM, Box, Circle2D, Edges, Faces, Sketch, Text2D
 
 width_mm = 95
 depth_mm = 66
 height_mm = 24
+wall_mm = 2
 radius_mm = 5
 
 body = Box(width_mm, depth_mm, height_mm, anchor=BOTTOM, name="Tray")
 body = body.fillet(radius_mm, edges=Edges.VERTICAL)
+body = body.shell(wall_mm, open=Faces.TOP)
 """
+
+_CUTS = """
+with Sketch("Front port", plane=body.face(Faces.OUTER_FRONT)) as port:
+    Circle2D(d=4).move(y=12)
+body = body - port.extrude(-wall_mm)
+
+with Sketch("Inner floor", plane=body.face(Faces.INNER_BOTTOM)) as label:
+    Text2D("IO", height=6).move(x=-10, y=-3)
+body = body - label.extrude(-0.6)
+
+with Sketch("Outer floor vent", plane=body.face(Faces.OUTER_BOTTOM)) as vent:
+    Circle2D(d=4).move(x=20)
+body = body - vent.extrude(-wall_mm)
+"""
+
+_RIM = """
+body = body.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))
+"""
+
+_INITIAL = (95, 66, 24, 2, 5)
+_EDITED = (100, 70, 28, 3, 6)
 
 
 def test_shell_exact_face_attachment(native_case, native_session, native_query):
-    """Given: A rounded box with editable source dimensions.
-    When: Shell and attach sketches to exact inner floor and outer side faces.
-    Then: Native links survive saved edits and cuts reach only intended walls.
+    """Given: A rounded native shell with editable dimensions.
+    When: Attach exact exterior port, inner engraving and exterior floor vent.
+    Then: Persist the native links, one-sided cuts and independent volume.
     """
     output, command = native_case("shell_face_references")
     forge = Forge()
-    # The source has no wall consumer until the native shell is applied.
-    model = forge.load_model(_SOURCE, filename="shell_face_references.py")
+    model = forge.load_model(_BASE + _CUTS, filename="shell_face_references.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
-    query = native_query
     with forge:
-        forge.execute(model)
-        query(
-            backend,
-            "parameters.add",
-            {"name": "wall_mm", "expression": 2, "unit": "mm"},
-        )
-        before = query(backend, "model.faces", {"body": "Tray"})["faces"]
-        top = _face(before, (0, 0, 1), 2, 24)
-        shell = query(
-            backend,
-            "solid.shell",
-            {
-                "body": "Tray",
-                "faces": [top["name"]],
-                "thickness": "wall_mm",
-                "direction": "inside",
-                "tangent_chain": False,
-            },
-        )
-        after = query(backend, "model.faces", {"body": "Tray"})["faces"]
-        (output / "shell-topology.json").write_text(
-            json.dumps({"before": before, "after": after, "shell": shell}, indent=2)
-        )
-        inner = _face(after, (0, 0, 1), 2, 2)
-        underside = _face(after, (0, 0, -1), 2, 0)
-        front = _face(after, (0, -1, 0), 1, -33)
-        inner_front = _face(after, (0, 1, 0), 1, -31)
-        assert len({f["name"] for f in (inner, underside, front, inner_front)}) == 4
-        # The geometry checks independently establish actual source planes.
-        assert underside["name"] == _face(before, (0, 0, -1), 2, 0)["name"]
-        assert front["name"] == _face(before, (0, -1, 0), 1, -33)["name"]
-        assert inner["name"].startswith(f"F{shell['feature']}:")
-        assert inner_front["name"].startswith(f"F{shell['feature']}:")
-        _cut(backend, query, inner, "Inner floor", (0, 0, 2), 0.6)
-        _cut(backend, query, front, "Front port", (0, -33, 12), 4)
-        _verify(backend, query, 95, 66, 24, 2, 5)
-        forge.save(output / "model.sc")
-    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-
+        try:
+            result = forge.execute(model)
+            assert result.created_bodies == ("Tray",)
+            _verify_cuts(backend, native_query, *_INITIAL)
+            _verify_selectors(backend, model.objects[0], *_INITIAL)
+            forge.save(output / "model.sc")
+        finally:
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
     with native_session(output, command, "reopen-session.json") as backend:
-        query(backend, "doc.open", {"path": str(output / "model.sc")})
-        _verify(backend, query, 95, 66, 24, 2, 5)
-        for name, value in (
-            ("wall_mm", 3),
-            ("height_mm", 28),
-            ("width_mm", 100),
-            ("depth_mm", 70),
-            ("radius_mm", 6),
-        ):
-            edit = query(
-                backend, "parameters.change", {"name": name, "expression": value}
-            )
-            assert edit["errors"] == [], (name, edit)
-        _verify(backend, query, 100, 70, 28, 3, 6)
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        _verify_cuts(backend, native_query, *_INITIAL)
+        _edit(backend, native_query)
+        _verify_cuts(backend, native_query, *_EDITED)
         backend.save(output / "edited.sc")
 
 
-def _face(faces, normal, axis, coordinate):
-    matches = [
-        f
-        for f in faces
-        if f.get("plane_normal") == pytest.approx(normal)
-        and f["point"][axis] == pytest.approx(coordinate)
-    ]
-    assert len(matches) == 1, matches
-    (face,) = matches
-    assert face["exact"] and face["name"]
-    return face
+def test_shell_outer_rim_edge(native_case, native_session, native_query):
+    """Given: The rounded shell's exterior and interior rear rim edges.
+    When: Select the exact outer rear edge and apply native R1 fillet.
+    Then: Only the outer edge is rounded and persists after saved edits.
+    """
+    output, command = native_case("shell_outer_rim")
+    forge = Forge()
+    model = forge.load_model(_BASE + _RIM, filename="shell_outer_rim.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        try:
+            forge.execute(model)
+            commands = [
+                c.to_dict()["params"]
+                for c in backend.last_commands
+                if c.to_dict()["command"] == "solid.fillet"
+            ]
+            assert len(commands) == 2
+            (edge,) = commands[-1]["edges"]
+            observed = _responses(backend, "model.edges")[-1]["edges"]
+            (selected,) = [e for e in observed if e["index"] == edge["index"]]
+            assert selected["start"][1:] == pytest.approx((33, 24))
+            assert selected["end"][1:] == pytest.approx((33, 24))
+            assert sorted((selected["start"][0], selected["end"][0])) == pytest.approx(
+                (-42.5, 42.5)
+            )
+            _verify_rim(backend, native_query, *_INITIAL)
+            forge.save(output / "model.sc")
+        finally:
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        _verify_rim(backend, native_query, *_INITIAL)
+        _edit(backend, native_query)
+        _verify_rim(backend, native_query, *_EDITED)
+        backend.save(output / "edited.sc")
 
 
-def _cut(backend, query, face, label, center, distance):
-    created = query(
-        backend,
-        "sketch.create",
-        {
-            "name": label,
-            "plane": {
-                "face": face["point"],
-                "body": "Tray",
-                "index": face["index"],
-            },
-            "project_edges": False,
-        },
-    )
-    assert created["attachment"] == "exact_face"
-    sketch = created["sketch"]
-    plane = query(backend, "sketch.inspect", {"sketch": sketch})["plane"]
-    displacement = [a - b for a, b in zip(center, plane["origin"], strict=True)]
-    local = [
-        sum(a * b for a, b in zip(displacement, plane[key], strict=True))
-        for key in ("x_dir", "y_dir")
-    ]
-    query(backend, "sketch.circle.center", {"center": local, "diameter": 4})
-    query(backend, "sketch.finish", {})
-    query(
-        backend,
-        "solid.extrude",
-        {
-            "sketch": sketch,
-            "profiles": "all",
-            "direction": "negative",
-            "distance": distance,
-            "operation": "cut",
-            "targets": ["Tray"],
-        },
-    )
+def _verify_selectors(backend, owner, width, depth, height, wall, radius):
+    expected = {
+        Faces.OUTER_BOTTOM: (2, 0),
+        Faces.INNER_BOTTOM: (2, wall),
+        Faces.OUTER_FRONT: (1, -depth / 2),
+        Faces.INNER_FRONT: (1, -depth / 2 + wall),
+        Faces.OUTER_BACK: (1, depth / 2),
+        Faces.INNER_BACK: (1, depth / 2 - wall),
+        Faces.OUTER_LEFT: (0, -width / 2),
+        Faces.INNER_LEFT: (0, -width / 2 + wall),
+        Faces.OUTER_RIGHT: (0, width / 2),
+        Faces.INNER_RIGHT: (0, width / 2 - wall),
+        Faces.RIM_TOP: (2, height),
+    }
+    names = set()
+    for selector, (axis, coordinate) in expected.items():
+        face = backend._resolve_face(Face(owner, selector), "Tray")
+        assert face.exact and face.name
+        assert face.point[axis] == pytest.approx(coordinate)
+        names.add(face.name)
+    assert len(names) == len(expected)
+    for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
+        with pytest.raises(ForgeError) as caught:
+            backend._resolve_face(Face(owner, selector), "Tray")
+        assert caught.value.code == "FACE_NOT_FOUND"
 
 
-def _verify(backend, query, width, depth, height, wall, radius):
+def _verify_cuts(backend, query, width, depth, height, wall, radius):
     (body,) = backend.measure()
     assert body.closed and body.name == "Tray"
     assert body.minimum == pytest.approx((-width / 2, -depth / 2, 0))
     assert body.maximum == pytest.approx((width / 2, depth / 2, height))
-    outer = width * depth - (4 - math.pi) * radius**2
-    inner = (width - 2 * wall) * (depth - 2 * wall) - (4 - math.pi) * (
-        radius - wall
-    ) ** 2
+    text_area = 30.9410358408
+    removed = 8 * math.pi * wall + text_area * 0.6
     assert body.volume_mm3 == pytest.approx(
-        outer * height - inner * (height - wall) - 4 * math.pi * (wall + 0.6),
+        _shell_volume(width, depth, height, wall, radius) - removed,
         abs=1e-4,
         rel=0,
     )
     for name, axis, coordinate in (
         ("Inner floor", 2, wall),
+        ("Outer floor vent", 2, 0),
         ("Front port", 1, -depth / 2),
     ):
-        plane = query(backend, "sketch.inspect", {"sketch": name})["plane"]
-        assert plane["origin"][axis] == pytest.approx(coordinate)
+        sketch = query(backend, "sketch.inspect", {"sketch": name})
+        assert sketch["plane"]["origin"][axis] == pytest.approx(coordinate)
+        if name == "Inner floor":
+            (link,) = [item for item in sketch["links"] if item["kind"] == "text"]
+            assert link["source"]["height"] == pytest.approx(6)
+            assert link["source"]["font"] == "DejaVu Sans Bold"
+
+
+def _verify_rim(backend, query, width, depth, height, wall, radius):
+    (body,) = backend.measure()
+    assert body.closed and body.name == "Tray"
+    assert 0 < body.volume_mm3 < _shell_volume(width, depth, height, wall, radius)
+    rays = [
+        {"origin": [0, y, height + 10], "dir": [0, 0, -1]}
+        for y in (depth / 2 - 0.25, depth / 2 - wall + 0.25)
+    ]
+    hits = query(
+        backend, "view.pick", {"bodies": ["Tray"], "clouds": False, "rays": rays}
+    )["hits"]
+    assert hits[0]["point"][2] == pytest.approx(height - 1 + math.sqrt(1 - 0.75**2))
+    assert hits[1]["point"][2] == pytest.approx(height)
+
+
+def _shell_volume(width, depth, height, wall, radius):
+    outer = width * depth - (4 - math.pi) * radius**2
+    inner = (width - 2 * wall) * (depth - 2 * wall) - (4 - math.pi) * (
+        radius - wall
+    ) ** 2
+    return outer * height - inner * (height - wall)
+
+
+def _edit(backend, query):
+    for name, value in zip(
+        ("width_mm", "depth_mm", "height_mm", "wall_mm", "radius_mm"),
+        _EDITED,
+        strict=True,
+    ):
+        edit = query(
+            backend, "parameters.change", {"name": name, "expression": value}
+        )
+        assert edit["errors"] == [], (name, edit)
+
+
+def _responses(backend, command):
+    requests = set()
+    responses = []
+    for entry in backend.trace:
+        request = entry.get("request", {})
+        if request.get("method") == "tools/call":
+            arguments = request.get("params", {}).get("arguments", {})
+            if arguments.get("command") == command:
+                requests.add(request["id"])
+        response = entry.get("response", {})
+        if response.get("id") in requests and "result" in response:
+            responses.append(backend._payload(response["result"]))
+    return responses

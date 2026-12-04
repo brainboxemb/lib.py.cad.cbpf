@@ -723,7 +723,28 @@ class SolidCraftBackend(Backend):
                     step.face_pairs,
                     strict=True,
                 ):
-                    if pair is not None:
+                    if member.kind == "pair" and any(
+                        face not in CARDINAL_FACES for face in member.faces
+                    ):
+                        if target is None or step.edge_owner is None:
+                            raise self._invalid("Missing shell edge receiver.")
+                        selected_names: list[str] = []
+                        for selector in member.faces:
+                            face = self._select_face(
+                                Face(step.edge_owner, selector), target, faces
+                            )
+                            if not face.exact or face.name is None:
+                                raise self._invalid("Expected an exact shell face.")
+                            selected_names.append(face.name)
+                        indices = select_provenance_edges(
+                            frozenset((selected_names[0],)),
+                            frozenset((selected_names[1],)),
+                            edges["edges"],
+                            faces["faces"],
+                        )
+                        if len(indices) != 1:
+                            raise self._invalid("Expected one exact shell edge.")
+                    elif pair is not None:
                         profile_observations = (
                             named_observed[step.named_source]
                             if step.named_source is not None
@@ -1015,6 +1036,12 @@ class SolidCraftBackend(Backend):
                 "execute", {"command": "model.faces", "params": {"body": body}}
             )
         )
+        return self._select_face(reference, body, response)
+
+    def _select_face(
+        self, reference: Face, body: str, response: dict[str, Any]
+    ) -> NativeFace:
+        """Reuse the current native topology when binding a face pair."""
         name = (
             None
             if reference.selector in CARDINAL_FACES
