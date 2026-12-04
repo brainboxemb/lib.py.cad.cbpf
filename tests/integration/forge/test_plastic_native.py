@@ -173,9 +173,7 @@ def _verify_boss_support(backend, query, wall, height):
         {
             "bodies": ["Tray"],
             "clouds": False,
-            "rays": [
-                {"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points
-            ],
+            "rays": [{"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points],
         },
     )["hits"]
     assert len(hits) == 8
