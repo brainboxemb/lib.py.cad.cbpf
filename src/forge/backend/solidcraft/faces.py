@@ -120,12 +120,17 @@ def shell_descendants(
         raise ForgeError(
             "FACE_NOT_FOUND", "Missing exact shell descendants.", "backend_execution"
         )
-    return tuple(
+    candidates = tuple(
         select_face(
             reference, body, {**response, "faces": [entry]}, exact_name=exact_name
         )
         for entry in matches
     )
+    if len({face.index for face in candidates}) != len(candidates) or len(
+        {face.name for face in candidates}
+    ) != len(candidates):
+        raise _invalid("Repeated exact shell descendant identity.")
+    return candidates
 
 
 def _same_lineage(name: object, source: str) -> bool:
