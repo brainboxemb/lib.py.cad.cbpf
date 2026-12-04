@@ -30,6 +30,21 @@ its requested cases and consumer qualification pass. Do not silently use a
 bounding box measured at initial values as a symbolic datum. Separate unit
 and native integration proof, including native save/edit/restore.
 
+## Bounded follow-through for package F
+
+Use the existing authored cardinal basis. For a finite unpatterned extrusion
+of one rectangle, rounded rectangle or circle, a side support is the exact
+projected profile extremum; its tangential coordinates remain the projection
+of the original sketch origin, matching the cap convention. Retain the
+profile position and dimension expressions. Do not infer the extrema of
+arbitrary contours, selected regions or patterned profiles from initial
+coordinates. For a literal rigid rotation of a supported extrusion datum,
+rotate its complete frame about the existing authored body pivot; preserve
+scalar origins and reject symbolic angular orientation until native associative
+basis expressions are proven. General current-body Boolean support still
+requires exact material extrema; do not treat a cut as preserving an extremum
+without proof. No new public syntax.
+
 ## Temporary test hold
 
 The maintainer explicitly authorizes switching off the native Tube family
@@ -56,9 +71,9 @@ CI pauses. Continue independent work while GitHub checks run.
 | --- | --- | --- | --- |
 | A | Inspect #349 and CAD #380; establish S82 scope | Approved contract and consumer scenarios identified | Design recorded |
 | B | Create successor and temporary performance hold | Exact excluded inventory; source tests retained; honest documentation evidence | Implemented, not qualified |
-| C | Neutral standard-plane cap derivation | Signed/interval/translated symbolic extent and unsupported-side unit tests | Implementation started |
-| D | Backend datum lowering and historical receiver binding | Direct IR translation tests; no arbitrary face selection or recreated history | Implementation started |
-| E | Native public integration | Actual cap frames, finite joins/cuts, save/edit/restore, measured volume | Pending |
+| C | Neutral standard-plane cap derivation | Signed/interval/translated symbolic extent and unsupported-side unit tests | Focused run 47314200053 passed |
+| D | Backend datum lowering and historical receiver binding | Direct IR translation tests; no arbitrary face selection or recreated history | Focused run 47314200053 passed |
+| E | Native public integration | Actual cap frames, finite joins/cuts, save/edit/restore, measured volume | XZ passed 47314200053; XY/YZ candidate added |
 | F | Remaining #349 requirements | Review composite current-body support, side extrema and transformed owners against actual consumer needs; implement and prove required cases | Pending |
 | G | Final qualification and publication | Current-head full required gates, explicit performance exclusions, permanent accepted evidence | Pending |
 | H | Consumer handoff | Exact accepted revision and remaining blockers; consumer qualification required before closing #349 | Pending |
