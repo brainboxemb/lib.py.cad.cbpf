@@ -72,8 +72,13 @@ class Shape:
             )
         if isinstance(other, PlacedHole):
             require_owned(self)
-            result = Shape(ShapeIR(other.to_ir(self.to_ir()), name=self.name))
-            register(result, self)
+            result = self
+            for member in other._application_members():
+                previous = result
+                result = Shape(
+                    ShapeIR(member.to_ir(previous.to_ir()), name=previous.name)
+                )
+                register(result, previous)
             return result
         if not isinstance(other, Shape):
             return NotImplemented

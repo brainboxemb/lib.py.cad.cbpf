@@ -276,3 +276,21 @@ Step0075 candidate: `Edges.between` also accepts an earlier named modifier and a
 ## Tube family (S77 candidate)
 
 `Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence.
+
+## Reusable drilling compositions (#333)
+
+Compose placed native holes using `+`, then copy, rotate and position the
+complete intent before adding it to a receiver. The first entry is the pivot.
+Each native hole retains its type, symbolic dimensions and authored order.
+
+```python
+from forge import Box, Hole, Vector
+
+seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
+    d=6, direction=Vector(0, 0, -1)
+).at(10, 0, 0)
+model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
+```
+
+A group is not an independent body or a single named feature-pattern source.
+Exact face-bound groups and symbolic rotation angles remain outside this slice.

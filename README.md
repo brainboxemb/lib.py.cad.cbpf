@@ -1,3 +1,3 @@
-# Step0077 — Tube family production parity
+# Step0078 — Reusable native Hole compositions (#333)
 
-Approved change 0096 / plan PR #306. Compose Tube, RectTube and OvalTube from existing primitives, extrusion and native Shell. No new IR/backend primitive. Dependent candidate on S76; final qualification and merge require the accepted predecessor.
+Consumer-first candidate, based on accepted S77. Approved change 0102. No new IR or backend commands. Requires full qualification, roadmap reconciliation and independent CornerBracket acceptance before release.

@@ -77,6 +77,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.logging",
         },
         "frontend/primitives3d/hole.py": {
+            "forge.frontend.transformations.rotation",
+            "forge.ir.scalar",
+            "forge.shared.geometry.rotation",
             "forge.ir.coordinates",
             "forge.ir.primitives3d.hole",
             "__future__",

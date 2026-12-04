@@ -605,6 +605,37 @@ operations:
     evidence: forge.Hole
     evidence_case: hole_face
 
+  primitives3d.hole-compose:
+    symbols: [forge.PlacedHole.__add__]
+    owner: forge.PlacedHole
+    return_type: forge.PlacedHole
+    evidence: forge.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-copy:
+    symbols: [forge.PlacedHole.copy]
+    owner: forge.PlacedHole
+    return_type: forge.PlacedHole
+    evidence: forge.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-move:
+    symbols: [forge.PlacedHole.move]
+    owner: forge.PlacedHole
+    return_type: forge.PlacedHole
+    evidence: forge.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-placed-at:
+    symbols: [forge.PlacedHole.at]
+    owner: forge.PlacedHole
+    return_type: forge.PlacedHole
+    evidence: forge.PlacedHole
+    evidence_case: hole_composition
+  primitives3d.hole-rotate:
+    symbols: [forge.PlacedHole.rotate]
+    owner: forge.PlacedHole
+    return_type: forge.PlacedHole
+    evidence: forge.PlacedHole
+    evidence_case: hole_composition
+
   primitives2d.rounded-rectangle:
     symbols: [forge.RoundedRectangle2D.__init__]
     return_type: forge.RoundedRectangle2D

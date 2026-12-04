@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from forge.frontend.parameters import Scalar, dimension_value, round_dimension
-from forge.ir.coordinates import ScalarValue, ScalarXYZ
+from forge.frontend.transformations.rotation import rotation_arguments
+from forge.ir.coordinates import ScalarValue, ScalarXYZ, coordinate
 from forge.ir.dimensions import positive_scalar_dimension
 from forge.ir.primitives3d.hole import (
     CounterboreIR,
@@ -15,10 +16,12 @@ from forge.ir.primitives3d.hole import (
     HoleIR,
     HoleThreadIR,
 )
+from forge.ir.scalar import add_scalar, scalar_value, scale_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Axis, Faces, Vector
 from forge.shared.geometry.frame import XYZ
+from forge.shared.geometry.rotation import Matrix3, rotation_matrix
 
 
 @dataclass(frozen=True, init=False)
@@ -201,7 +204,7 @@ class ThreadedHole(Hole):
 
 @dataclass(frozen=True)
 class PlacedHole:
-    """A hole entry, still independent of any receiver until application."""
+    """A placed drilling intent or ordered composition, not a material body."""
 
     hole: Hole
     entry: ScalarXYZ
@@ -209,8 +212,86 @@ class PlacedHole:
     face: Face | None = None
     _identity: object = field(default_factory=object, compare=False, repr=False)
 
+    _following: tuple[PlacedHole, ...] = field(default=(), repr=False)
+
+    def __add__(self, other: PlacedHole) -> PlacedHole:
+        """Compose ordered drilling intents without creating a body."""
+        if not isinstance(other, PlacedHole):
+            raise _invalid("Compose placed holes only; apply them to a Shape using +.")
+        members = self._members() + other._members()
+        for member in members:
+            member._require_free(direction=True)
+        return _compose(members)
+
+    def copy(self) -> PlacedHole:
+        """Copy the authored intent, preserving dimensions and dependencies."""
+        self._require_free()
+        return _compose(
+            tuple(replace(member, _identity=object()) for member in self._members())
+        )
+
+    def at(self, x: Scalar, y: Scalar, z: Scalar) -> PlacedHole:
+        """Set the first entry absolutely, preserving all relative entries."""
+        self._require_free()
+        return self._reposition(
+            (dimension_value(x), dimension_value(y), dimension_value(z))
+        )
+
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> PlacedHole:
+        """Translate all entries relatively in owner coordinates."""
+        self._require_free()
+        return self._reposition(
+            _add(
+                self.entry, (dimension_value(x), dimension_value(y), dimension_value(z))
+            )
+        )
+
+    def rotate(
+        self,
+        axis: Axis | None = None,
+        angle: float | None = None,
+        *,
+        x: float | None = None,
+        y: float | None = None,
+        z: float | None = None,
+    ) -> PlacedHole:
+        """Rotate entries and drill directions about the first entry, in XYZ order."""
+        self._require_free(direction=True)
+        a, b, c = rotation_arguments(axis, angle, x=x, y=y, z=z)
+        try:
+            angles = (coordinate(a, "x"), coordinate(b, "y"), coordinate(c, "z"))
+        except ForgeError as error:
+            raise ForgeError(
+                "INVALID_ROTATION",
+                "Hole rotation requires fixed numeric degrees.",
+                "model_definition",
+            ) from error
+        matrix = rotation_matrix(angles)
+        members = []
+        for member in self._members():
+            assert member.direction is not None
+            direction = _transform(matrix, member.direction)
+            members.append(
+                replace(
+                    member,
+                    entry=_add(
+                        self.entry,
+                        _transform(matrix, _relative(member.entry, self.entry)),
+                    ),
+                    direction=(
+                        scalar_value(direction[0]),
+                        scalar_value(direction[1]),
+                        scalar_value(direction[2]),
+                    ),
+                    _identity=object(),
+                )
+            )
+        return _compose(tuple(members))
+
     def to_ir(self, source: ShapeIR) -> HoleIR:
-        """Bind the operation to the exact authored receiver."""
+        """Bind one operation to the exact authored receiver."""
+        if self._following:
+            raise _invalid("Apply a composition to a Shape, not one HoleIR.")
         return HoleIR(
             source,
             self.hole.diameter,
@@ -221,6 +302,79 @@ class PlacedHole:
             self.face,
             self._identity,
         )
+
+    def _members(self) -> tuple[PlacedHole, ...]:
+        if not self._following:
+            return (self,)
+        return (replace(self, _following=()), *self._following)
+
+    def _application_members(self) -> tuple[PlacedHole, ...]:
+        if not self._following:
+            return (self,)
+        # Every group application has independent authored operation identities.
+        return tuple(replace(member, _identity=object()) for member in self._members())
+
+    def _require_free(self, *, direction: bool = False) -> None:
+        for member in self._members():
+            if member.face is not None:
+                raise _invalid(
+                    "Exact face-attached holes cannot be transformed or composed."
+                )
+            if direction and member.direction is None:
+                raise _invalid(
+                    "Composition and rotation require explicit drilling directions."
+                )
+
+    def _reposition(self, target: ScalarXYZ) -> PlacedHole:
+        return _compose(
+            tuple(
+                replace(
+                    member,
+                    entry=_add(target, _relative(member.entry, self.entry)),
+                    _identity=object(),
+                )
+                for member in self._members()
+            )
+        )
+
+
+def _compose(members: tuple[PlacedHole, ...]) -> PlacedHole:
+    return replace(members[0], _following=members[1:])
+
+
+def _add(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
+    return (
+        add_scalar(a[0], b[0]),
+        add_scalar(a[1], b[1]),
+        add_scalar(a[2], b[2]),
+    )
+
+
+def _relative(point: ScalarXYZ, pivot: ScalarXYZ) -> ScalarXYZ:
+    def difference(a: ScalarValue, b: ScalarValue) -> ScalarValue:
+        return 0 if a == b else add_scalar(a, scale_scalar(b, -1))
+
+    return (
+        difference(point[0], pivot[0]),
+        difference(point[1], pivot[1]),
+        difference(point[2], pivot[2]),
+    )
+
+
+def _transform(matrix: Matrix3, vector: ScalarXYZ) -> ScalarXYZ:
+    def project(row: tuple[float, ...]) -> ScalarValue:
+        return add_scalar(
+            add_scalar(
+                scale_scalar(vector[0], row[0]), scale_scalar(vector[1], row[1])
+            ),
+            scale_scalar(vector[2], row[2]),
+        )
+
+    return project(matrix[0]), project(matrix[1]), project(matrix[2])
+
+
+def _invalid(message: str) -> ForgeError:
+    return ForgeError("INVALID_HOLE", message, "model_definition")
 
 
 def _initialize(
