@@ -16,7 +16,7 @@ from typing import Any
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
 from forge_dev_tools.layout import step_name, step_path
 from forge_dev_tools.model_collections import plan_models
-from forge_dev_tools.modeling_api import load_contract
+from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
 from forge_dev_tools.specifications import load_specifications
@@ -134,7 +134,7 @@ def run_step(
     (output / "tests").mkdir(parents=True)
     verification = None
     if (step / "docs/specifications").is_dir():
-        api_ids = {op["id"] for op in load_contract(step)}
+        api_ids = specification_api_ids(step, load_contract(step))
         verification = load_specifications(step, api_ids)
     logical_tests = (
         declarations(step, {item["id"] for item in verification["verifications"]})
