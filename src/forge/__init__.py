@@ -25,6 +25,7 @@ from forge.frontend import (
     Up,
 )
 from forge.frontend.component import ChildReference, Occurrence, component
+from forge.frontend.feature import Feature, feature
 from forge.frontend.parameters import Parameter, half, midpoint, num
 from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
@@ -53,6 +54,7 @@ __all__ = [
     "Face",
     "Faces",
     "ForgeError",
+    "Feature",
     "Parameter",
     "Occurrence",
     "Plane",
@@ -66,6 +68,7 @@ __all__ = [
     "Vector",
     "cadmath",
     "component",
+    "feature",
     "half",
     "midpoint",
     "num",

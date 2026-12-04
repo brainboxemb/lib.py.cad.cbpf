@@ -144,3 +144,7 @@ For a single-circle rectangular grid, `grid.select([(0, 0)])` and
 Use `profiles=None` to retain the original default. These selections are
 not dynamic suppression: newly generated curves are not selected, and
 deleting selected identities can invalidate native history.
+
+## S35 candidate
+
+Body patterns are terminal multi-body results; feature patterns reference one named cut. Path uses an existing closed unrounded contour sketch; open path authoring and instance suppression remain deferred. See change 0058/0059.

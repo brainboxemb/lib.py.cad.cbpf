@@ -5,7 +5,7 @@ from dataclasses import fields, is_dataclass
 
 from forge.ir.parameter import ParameterIR, unit_role
 from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
-from forge.ir.shape import BodyRotateIR
+from forge.ir.shape import BodyPatternIR, BodyRotateIR
 from forge.ir.sketch_pattern import CircularPatternIR, RectangularPatternIR
 from forge.shared.diagnostics import ForgeError
 
@@ -130,6 +130,11 @@ def _geometry_scalars(
                 )
                 if isinstance(value, (RectangularPatternIR, CircularPatternIR)):
                     if field.name in ("count", "count2"):
+                        role = ""
+                    elif field.name == "angle":
+                        role = "deg"
+                if isinstance(value, BodyPatternIR):
+                    if field.name == "counts":
                         role = ""
                     elif field.name == "angle":
                         role = "deg"

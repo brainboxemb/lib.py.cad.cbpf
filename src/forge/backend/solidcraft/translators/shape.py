@@ -1,11 +1,13 @@
 """Plan ordered solid Booleans and body moves without executing CAD."""
 
+import math
 from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.parameters import native_scalar
@@ -20,11 +22,12 @@ from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTrans
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
-from forge.ir.scalar import ScalarIR
+from forge.ir.scalar import ScalarIR, scalar_value
 from forge.ir.shape import (
     BodyCopyIR,
     BodyMirrorIR,
     BodyMoveIR,
+    BodyPatternIR,
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
@@ -45,6 +48,8 @@ class PlannedCommand:
     tool: int | None = None
     extrusion: ExtrudePlan | None = None
     expected_name: str | None = None
+    named_feature: str | None = None
+    pattern_path: SketchIR | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -113,6 +118,18 @@ class ShapeTranslator:
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
+        for step in commands:
+            for dependency in (step.target, step.tool):
+                if dependency is None:
+                    continue
+                command = commands[dependency].command
+                if (
+                    isinstance(command, PatternCommand)
+                    and command.feature_source is None
+                ):
+                    raise _copy_error(
+                        "Body pattern results are terminal; multi-body operations are deferred."
+                    )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
         return commands, tuple(roots)
@@ -167,6 +184,11 @@ class ShapeTranslator:
             self._realize(shape.geometry.source, (0, 0, 0), commands, copies)
             return copies.results[key]
         index = self._realize_geometry(shape, parent, commands, copies)
+        if shape.feature_name is not None:
+            if shape.feature_name in copies.named_features:
+                raise _copy_error("Duplicate named feature in owner.")
+            copies.named_features[shape.feature_name] = index
+            commands[index] = replace(commands[index], named_feature=shape.feature_name)
         if tracked:
             copies.results[key] = index
             self._emit_copies(shape, index, commands, copies)
@@ -203,6 +225,58 @@ class ShapeTranslator:
         """
         position = _position(shape, parent)
         geometry = shape.geometry
+        if isinstance(geometry, BodyPatternIR):
+            if parent != (0, 0, 0) or shape.position != (0, 0, 0):
+                raise _copy_error("Pattern requires an unshifted owner-local source.")
+            source = self._realize(geometry.source, parent, commands, copies)
+            feature_index = None
+            if geometry.feature is not None:
+                feature_index = copies.named_features.get(geometry.feature)
+                if feature_index is None:
+                    raise _copy_error("Missing named feature in source history.")
+            params: dict[str, object] = {
+                "alignment": geometry.alignment[0],
+                "reversed": geometry.reversed[0],
+            }
+            if geometry.kind == "path":
+                params = {
+                    "count": native_scalar(geometry.counts[0], ""),
+                    "spacing": native_scalar(geometry.spacing[0]),
+                    "orientation": "identical",
+                }
+                kind = "path"
+            elif geometry.kind == "circular":
+                params.update(
+                    count=native_scalar(geometry.counts[0], ""),
+                    angle=native_scalar(geometry.angle, "deg"),
+                    axis={"dir": list(geometry.direction)},
+                )
+                kind = "circular"
+            else:
+                params.update(
+                    count1=native_scalar(geometry.counts[0], ""),
+                    spacing1=native_scalar(geometry.spacing[0]),
+                    dir1=list(geometry.direction),
+                )
+                kind = "rectangular"
+                if geometry.kind == "rectangular":
+                    assert geometry.direction2 is not None
+                    params.update(
+                        count2=native_scalar(geometry.counts[1], ""),
+                        spacing2=native_scalar(geometry.spacing[1]),
+                        dir2=list(geometry.direction2),
+                        alignment2=geometry.alignment[1],
+                        reversed2=geometry.reversed[1],
+                    )
+            count = math.prod(int(scalar_value(v)) for v in geometry.counts)
+            commands.append(
+                PlannedCommand(
+                    PatternCommand(kind, params, count, feature_index),
+                    source,
+                    pattern_path=geometry.path,
+                )
+            )
+            return len(commands) - 1
         if isinstance(geometry, BodyRotateIR):
             source = self._realize(geometry.source, (0, 0, 0), commands, copies)
             pivot = geometry.source.origin_position()
@@ -380,6 +454,7 @@ class ShapeTranslator:
                 BodyMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
+                BodyPatternIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -417,6 +492,7 @@ class _CopyPlan:
     results: dict[int, int] = field(default_factory=dict)
     seen: set[int] = field(default_factory=set)
     names: set[str] = field(default_factory=set)
+    named_features: dict[str, int] = field(default_factory=dict)
 
     def collect(self, shape: ShapeIR) -> None:
         if id(shape) in self.seen:
@@ -428,7 +504,15 @@ class _CopyPlan:
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         if isinstance(
-            geometry, (BodyCopyIR, BodyRenameIR, BodyMoveIR, BodyMirrorIR, BodyRotateIR)
+            geometry,
+            (
+                BodyCopyIR,
+                BodyRenameIR,
+                BodyMoveIR,
+                BodyMirrorIR,
+                BodyRotateIR,
+                BodyPatternIR,
+            ),
         ):
             self.collect(geometry.source)
         elif isinstance(geometry, BooleanIR):

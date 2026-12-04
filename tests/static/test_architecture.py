@@ -6,6 +6,18 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/feature.py": {
+            "__future__",
+            "contextvars",
+            "dataclasses",
+            "types",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+        },
+        "backend/solidcraft/commands/pattern.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
         "ir/parameter_units.py": {
             "forge.ir.sketch_pattern",
             "forge.ir.shape",
@@ -106,6 +118,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
+            "forge.frontend.feature",
             "forge",
             "forge.frontend",
             "forge.frontend.component",
@@ -340,6 +353,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.sketch",
+            "forge.frontend.feature",
             "forge.frontend.parameters",
             "forge.frontend.rotation",
             "typing",
@@ -511,6 +526,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.pattern",
             "forge.ir.profile_selection",
             "forge.backend.solidcraft.commands.sketch_pattern",
             "forge.backend.solidcraft.translators.parameters",
@@ -582,6 +598,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "math",
+            "forge.backend.solidcraft.commands.pattern",
             "forge.ir.dimensions",
             "forge.ir.scalar",
             "forge.backend.solidcraft.translators.parameters",

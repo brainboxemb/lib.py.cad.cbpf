@@ -11,7 +11,7 @@ from forge.ir.cylinder import CylinderIR
 from forge.ir.dimensions import dimension_dict, literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
-from forge.ir.sketch import SketchIR
+from forge.ir.sketch import ContourIR, SketchIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
@@ -35,6 +35,7 @@ class ShapeIR:
         | BodyMirrorIR
         | BodyCopyIR
         | BodyRenameIR
+        | BodyPatternIR
         | BodyRotateIR
         | AttachmentIR
         | AlignmentIR
@@ -42,6 +43,7 @@ class ShapeIR:
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
     name: str | None = None
+    feature_name: str | None = None
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
@@ -57,6 +59,7 @@ class ShapeIR:
                 BodyMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
+                BodyPatternIR,
                 BodyRotateIR,
                 AttachmentIR,
                 AlignmentIR,
@@ -66,6 +69,15 @@ class ShapeIR:
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
         object.__setattr__(self, "name", body_label(self.name))
+        if self.feature_name is not None:
+            if (
+                not isinstance(self.geometry, BooleanIR)
+                or self.geometry.operation != "cut"
+            ):
+                raise ForgeError(
+                    "INVALID_FEATURE", "Expected one cut.", "model_definition"
+                )
+            body_label(self.feature_name)
         anchor = _anchor(self.anchor)
         if (
             isinstance(
@@ -76,6 +88,7 @@ class ShapeIR:
                     BodyMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
+                    BodyPatternIR,
                     BodyRotateIR,
                     AttachmentIR,
                     AlignmentIR,
@@ -112,6 +125,7 @@ class ShapeIR:
                 BodyMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
+                BodyPatternIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -171,6 +185,7 @@ class ShapeIR:
                 BodyMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
+                BodyPatternIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -214,7 +229,9 @@ class ShapeIR:
         if isinstance(geometry, BooleanIR):
             ox, oy, oz = geometry.left.origin_position()
             return (x + ox, y + oy, z + oz)
-        if isinstance(geometry, (BodyCopyIR, BodyRenameIR, BodyRotateIR)):
+        if isinstance(
+            geometry, (BodyCopyIR, BodyRenameIR, BodyRotateIR, BodyPatternIR)
+        ):
             return add(geometry.source.origin_position(), self.position)
         if isinstance(geometry, BodyMirrorIR):
             return add(geometry.origin_position(), self.position)
@@ -241,6 +258,7 @@ class ShapeIR:
                     BodyMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
+                    BodyPatternIR,
                     BodyRotateIR,
                     ExtrudeIR,
                 ),
@@ -265,6 +283,7 @@ class ShapeIR:
                 BodyMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
+                BodyPatternIR,
                 BodyRotateIR,
                 ExtrudeIR,
             ),
@@ -302,6 +321,8 @@ class ShapeIR:
             result["anchor"] = _anchor(self.anchor).value
         if self.name is not None:
             result["name"] = self.name
+        if self.feature_name is not None:
+            result["feature"] = self.feature_name
         return result
 
 
@@ -377,6 +398,7 @@ class BodyMoveIR:
                     BodyMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
+                    BodyPatternIR,
                     BodyRotateIR,
                     ExtrudeIR,
                 ),
@@ -510,6 +532,123 @@ class BodyRotateIR:
             "source": self.source.to_dict(),
             "angles": [dimension_dict(value) for value in self.angles],
         }
+
+
+@dataclass(frozen=True)
+class BodyPatternIR:
+    """Repeat one body or one explicitly named operation in its history."""
+
+    source: ShapeIR
+    kind: Literal["linear", "rectangular", "circular", "path"]
+    counts: tuple[ScalarValue, ...]
+    spacing: tuple[ScalarValue, ...]
+    direction: XYZ
+    direction2: XYZ | None = None
+    angle: ScalarValue = 360
+    alignment: tuple[str, ...] = ("right",)
+    reversed: tuple[bool, ...] = (False,)
+    feature: str | None = None
+    path: SketchIR | None = None
+
+    def __post_init__(self) -> None:
+        """Validate original-inclusive quantities and one source history."""
+        axes = 2 if self.kind == "rectangular" else 1
+        if (
+            self.kind not in ("linear", "rectangular", "circular", "path")
+            or len(self.counts) != axes
+            or len(self.spacing) != (0 if self.kind == "circular" else axes)
+            or len(self.alignment) != axes
+            or len(self.reversed) != axes
+            or any(a not in ("left", "center", "right") for a in self.alignment)
+            or any(type(v) is not bool for v in self.reversed)
+        ):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Invalid pattern arguments.",
+                "model_definition",
+            )
+        if any(isinstance(v, bool) for v in (*self.counts, *self.spacing, self.angle)):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Expected numeric quantities.",
+                "model_definition",
+            )
+        counts = [float(scalar_value(v)) for v in self.counts]
+        if (
+            any(not math.isfinite(v) or not v.is_integer() or v < 1 for v in counts)
+            or not 2 <= math.prod(counts) <= 500
+            or any(
+                not math.isfinite(scalar_value(v)) or scalar_value(v) <= 0
+                for v in self.spacing
+            )
+            or not 0 < abs(scalar_value(self.angle)) <= 360
+        ):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Invalid count, pitch or angle.",
+                "model_definition",
+            )
+        if self.kind == "path":
+            path = self.path
+            if (
+                not isinstance(path, SketchIR)
+                or not isinstance(path.plane, Plane)
+                or len(path.entities) != 1
+                or not isinstance(path.entities[0], ContourIR)
+                or path.patterns
+                or any(
+                    vertex.radius is not None for vertex in path.entities[0].vertices
+                )
+            ):
+                raise ForgeError(
+                    "INVALID_SHAPE_PATTERN",
+                    "Path requires one unrounded closed contour on a principal sketch plane.",
+                    "model_definition",
+                )
+        elif self.path is not None:
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition"
+            )
+        if self.feature is not None:
+            self.feature_source()
+
+    def feature_source(self) -> ShapeIR:
+        """Resolve the unique named cut on the left-hand history."""
+        source = self.source
+        matches = []
+        while True:
+            if source.feature_name == self.feature:
+                matches.append(source)
+            if isinstance(source.geometry, BooleanIR):
+                source = source.geometry.left
+            else:
+                break
+        if self.feature is None or len(matches) != 1:
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Expected one named cut in the source history.",
+                "model_definition",
+            )
+        return matches[0]
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize authored pattern quantities, never native IDs."""
+        result: dict[str, object] = {
+            "type": "body_pattern",
+            "source": self.source.to_dict(),
+            "kind": self.kind,
+            "counts": [dimension_dict(v) for v in self.counts],
+            "spacing": [dimension_dict(v) for v in self.spacing],
+            "direction": list(self.direction),
+            "direction2": None if self.direction2 is None else list(self.direction2),
+            "angle": dimension_dict(self.angle),
+            "alignment": list(self.alignment),
+            "reversed": list(self.reversed),
+            "feature": self.feature,
+        }
+        if self.path is not None:
+            result["path"] = self.path.to_dict()
+        return result
 
 
 @dataclass(frozen=True)

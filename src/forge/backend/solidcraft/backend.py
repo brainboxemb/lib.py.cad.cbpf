@@ -27,6 +27,7 @@ from forge.backend.solidcraft.commands.component import (
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.sketch import (
     SketchEntityCommand,
@@ -460,7 +461,8 @@ class SolidCraftBackend(Backend):
         live: set[str] = set()
         sketches: list[int] = []
         features: list[int] = []
-        for step in plan:
+        named: dict[int, str] = {}
+        for index, step in enumerate(plan):
             target = self._single_result(results, step.target, live)
             tool = self._single_result(results, step.tool, live)
             command = step.command.bind(target, tool)
@@ -483,8 +485,40 @@ class SolidCraftBackend(Backend):
                     sketch_id,
                     selected or tuple(curves[i] for i in step.extrusion.selected),
                 )
+            if (
+                isinstance(command, PatternCommand)
+                and command.feature_source is not None
+            ):
+                command = command.bind_feature(named[command.feature_source])
+            if step.pattern_path is not None:
+                if not isinstance(command, PatternCommand):
+                    raise self._invalid("Expected path pattern command.")
+                path_id, boundaries, _, _ = self._create_sketch(step.pattern_path)
+                if len(boundaries) != 1:
+                    raise self._invalid("Expected one native path contour.")
+                sketches.append(path_id)
+                command = command.bind_path(path_id, boundaries[0])
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
+            if step.named_feature is not None:
+                identity = response.get("feature")
+                if type(identity) is not int:
+                    raise self._invalid("Missing named native feature identity.")
+                observed = self._payload(
+                    session.call(
+                        "execute",
+                        {
+                            "command": "timeline.inspect",
+                            "params": {"feature": identity},
+                        },
+                    )
+                )
+                name = observed.get("name")
+                if not isinstance(name, str) or not name:
+                    raise self._invalid("Missing observed feature name.")
+                named[index] = name
+                if step.extrusion is None:
+                    features.append(identity)
             if step.extrusion is not None:
                 feature = response.get("feature")
                 if type(feature) is not int or feature < 0:
@@ -513,6 +547,19 @@ class SolidCraftBackend(Backend):
                     live,
                     isinstance(command, (MoveCommand, RotateCommand)),
                 )
+            if isinstance(command, PatternCommand):
+                if (
+                    len(identities)
+                    != (1 if command.feature_source is not None else command.count)
+                    or target not in identities
+                ):
+                    raise self._invalid(
+                        "Native pattern cardinality or identity mismatch."
+                    )
+                identity = response.get("feature")
+                if type(identity) is not int:
+                    raise self._invalid("Missing native pattern feature identity.")
+                features.append(identity)
             if (
                 isinstance(command, ExtrudeCommand)
                 and command.operation != "new"

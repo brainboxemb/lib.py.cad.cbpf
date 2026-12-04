@@ -376,3 +376,22 @@ unit and native tests migrated. Requalification of both snapshots required.
 Combined run 46830503979: all functional gates passed (48 static/tool, 436 unit, 51 integration, 140 native, 1 docs; 676 total).
 Only two Ruff formatting lines in sketch.py failed; applied exact formatter
 output without semantic changes. Final requalification required.
+
+## S35 candidate
+
+Approved named feature context and linear/grid/circular patterns. No speculative history framework; only one named cut in the left history. Native binding uses observed timeline identity. Path authoring remains open. Production comparison 538faa7e: use named feature handles instead of passing an entire Shape as feature. Multi-body patterns terminal. Qualification pending.
+
+First S35 run 46835121169: all 441 unit, 51 integration and 144 native
+backend tests passed, including named cylinder-cut feature count 4→6,
+linear/circular/rectangular body edits and save/reopen. Static tooling
+failed one public export registration check, two mypy errors and lint/
+format. Apply exact formatter diff, register Feature result type and
+correct narrowing. Final qualification pending. Path authoring remains open.
+
+Path candidate uses one completed principal-plane unrounded closed contour,
+ordered observed curves, native identical orientation and associative pitch.
+No open-path authoring change. Proof and review #171; not accepted yet.
+
+Second S35 run 46835699675 passed static/types and all functional tests;
+API generation failed missing concept mappings for forge.feature and
+BodyPatternIR. Corrected actual export inventory and path fixture names.

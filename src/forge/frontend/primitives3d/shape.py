@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from typing import overload
+from typing import TYPE_CHECKING, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
+from forge.frontend.feature import Feature, capture_feature
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.rotation import rotation_arguments
 from forge.ir.shape import (
@@ -12,6 +13,7 @@ from forge.ir.shape import (
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
+    BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
     Face,
@@ -20,7 +22,11 @@ from forge.ir.shape import (
     body_label,
 )
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Faces, Plane
+from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
+
+if TYPE_CHECKING:
+    from forge.frontend.sketch import Sketch
+
 
 __all__ = ["Shape"]
 
@@ -30,8 +36,8 @@ class Shape:
 
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
-        self._intent = intent
-        register(self, intent=intent)
+        self._intent = capture_feature(intent)
+        register(self, intent=self._intent)
 
     def __add__(self, other: Shape) -> Shape:
         """Create a composite Shape by Boolean union."""
@@ -338,6 +344,141 @@ class Shape:
         """The local +Y datum."""
         return Reference(self._intent, "back")
 
+    def linear_pattern(
+        self,
+        *,
+        count: Scalar,
+        spacing: Scalar,
+        direction: Axis | Vector = Axis.X,
+        alignment: str = "right",
+        reversed: bool = False,
+        feature: Feature | None = None,
+    ) -> Shape:
+        """Repeat the body or a named cut along one owner-local direction."""
+        return self._pattern(
+            BodyPatternIR(
+                self._intent,
+                "linear",
+                (dimension_value(count),),
+                (dimension_value(spacing),),
+                direction.unit_vector(),
+                alignment=(alignment,),
+                reversed=(reversed,),
+                feature=None if feature is None else feature._reference(self._intent),
+            )
+        )
+
+    def rectangular_pattern(
+        self,
+        *,
+        count: tuple[Scalar, Scalar],
+        spacing: Scalar | tuple[Scalar, Scalar],
+        plane: Plane = Plane.XY,
+        alignment: str | tuple[str, str] = "right",
+        reversed: bool | tuple[bool, bool] = False,
+        feature: Feature | None = None,
+    ) -> Shape:
+        """Repeat the body or a named cut on two axes of an owner-local plane."""
+        if (
+            not isinstance(count, tuple)
+            or len(count) != 2
+            or not isinstance(plane, Plane)
+        ):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Expected count pair and Plane.",
+                "model_definition",
+            )
+        pitch = spacing if isinstance(spacing, tuple) else (spacing, spacing)
+        align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
+        reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
+        axes = {
+            Plane.XY: (Axis.X, Axis.Y),
+            Plane.XZ: (Axis.X, Axis.Z),
+            Plane.YZ: (Axis.Y, Axis.Z),
+        }
+        first, second = axes[plane]
+        return self._pattern(
+            BodyPatternIR(
+                self._intent,
+                "rectangular",
+                tuple(dimension_value(v) for v in count),
+                tuple(dimension_value(v) for v in pitch),
+                first.unit_vector(),
+                second.unit_vector(),
+                alignment=align,
+                reversed=reverse,
+                feature=None if feature is None else feature._reference(self._intent),
+            )
+        )
+
+    def circular_pattern(
+        self,
+        *,
+        count: Scalar,
+        angle: Scalar = 360,
+        axis: Axis | Vector = Axis.Z,
+        alignment: str = "right",
+        reversed: bool = False,
+        feature: Feature | None = None,
+    ) -> Shape:
+        """Repeat the body or a named cut around an axis through the owner origin."""
+        return self._pattern(
+            BodyPatternIR(
+                self._intent,
+                "circular",
+                (dimension_value(count),),
+                (),
+                axis.unit_vector(),
+                angle=dimension_value(angle),
+                alignment=(alignment,),
+                reversed=(reversed,),
+                feature=None if feature is None else feature._reference(self._intent),
+            )
+        )
+
+    def path_pattern(
+        self,
+        *,
+        path: Sketch,
+        count: Scalar,
+        spacing: Scalar,
+        feature: Feature | None = None,
+    ) -> Shape:
+        """Repeat a body or named cut along one completed contour sketch.
+
+        The original is included. Spacing is measured along the path.
+        The initial contract retains identical orientation and uses a
+        principal-plane, unrounded, closed Polygon2D/Path2D contour.
+        """
+        from forge.frontend.sketch import Sketch
+
+        if not isinstance(path, Sketch):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Expected a completed Sketch path.",
+                "model_definition",
+            )
+        require_owned(self, path)
+        intent = BodyPatternIR(
+            self._intent,
+            "path",
+            (dimension_value(count),),
+            (dimension_value(spacing),),
+            (1, 0, 0),
+            feature=None if feature is None else feature._reference(self._intent),
+            path=path.to_ir(),
+        )
+        result = Shape(ShapeIR(intent))
+        register(result, self, path)
+        return result
+
     def to_ir(self) -> ShapeIR:
         """Return the immutable intent; no second tree is built."""
         return self._intent
+
+    def _pattern(self, intent: BodyPatternIR) -> Shape:
+        require_owned(self)
+        result = Shape(ShapeIR(intent))
+        register(result, self)
+        return result
