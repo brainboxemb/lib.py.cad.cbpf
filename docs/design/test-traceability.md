@@ -66,13 +66,13 @@ behaviors:
   - id: order
     statement: Composed hole operations preserve authored order.
     required_evidence: [unit.frontend, integration.forge]
-  - id: rotation
-    statement: Rotating a composed hole transforms each entry and direction.
-    required_evidence: [unit.frontend, integration.forge]
 ~~~
 
-The canonical behavior keys are primitives3d.hole-compose#order and
-primitives3d.hole-compose#rotation. Required evidence layers are deliberately
+A separate `primitives3d.hole-rotate` operation owns the `pose` behavior
+(rotating each entry and direction around the first entry in XYZ order).
+The canonical behavior keys are `primitives3d.hole-compose#order` and
+`primitives3d.hole-rotate#pose`; do not duplicate a behavior simply because
+multiple API descriptions share wording. Required evidence layers are
 per-behavior rather than a blanket rule for all APIs. Negative cases and
 explicit unsupported dispositions have their own behavior or gap records.
 
@@ -81,7 +81,7 @@ One function-level marker is the semantic declaration:
 ~~~python
 @pytest.mark.verifies(
     "primitives3d.hole-compose#order",
-    "primitives3d.hole-compose#rotation",
+    "primitives3d.hole-rotate#pose",
     id="TEST-HOLE-COMPOSITION-POSE",
 )
 def test_composed_seat_order_rotation_and_copy():
@@ -162,3 +162,66 @@ No coverage context may turn an unmapped test into a verified contract.
 - After the pilot is accepted, ratchet against specific legacy exceptions
   and require metadata only for new/migrated tests. Full legacy migration is
   independent of new feature delivery.
+
+## Reviewed S85 pilot evidence and limits
+
+Read actual source and assertions at dev
+`84b660a9d8fe6f9395efd8960895653f5ddeac47` (S85 modeling source accepted
+at f3fcb496). These are candidate semantic links, not generated verification
+claims or approval to add new contracts. Preserve legacy nodes and assertions
+until ownership changes are qualified. The table uses abbreviated test paths
+for human review; the actual generated index must use full collected IDs.
+
+| Candidate behavior | Existing proof to review/map | What this proof does not establish |
+| --- | --- | --- |
+| `primitives3d.box#dimensions` | `unit/test_box.py::test_box_intent` checks all three dimensions and normalized float types | Centered native geometry or symbolic behavior |
+| `primitives3d.box#invalid-dimensions` | Same module, `test_invalid_dimensions` checks INVALID_DIMENSION for 2 owners × 3 axes × 8 inputs | A homogeneous frontend owner: Box and BoxIR cases are mixed |
+| `primitives3d.box#centered-geometry` | `integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry` proves one closed body, independent 24000 mm³ and exact centered bounds | The public constructor path; test uses neutral IR |
+| `primitives3d.box#symbolic-anchor` | `unit/test_parametric_placement.py::test_symbolic_center_retains_correct_initial_extent` and `native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box` | All native anchor combinations; latter verifies one bottom anchor across three independent saved edits |
+| `primitives3d.hole-compose#order` | `unit/test_hole_composition.py::test_composed_seat_order_rotation_and_copy`, and `native_legacy/test_hole_composition_native.py::test_native_composed_seat_on_orthogonal_arms` | Direct standalone copy identity or arbitrary Boolean cutter patternability (#372 is separate) |
+| `primitives3d.hole-rotate#pose` | `test_nonzero_pivot_and_mixed_axis_rotation` checks numerical entries, two directions and original pivot; orthogonal-arm native proof checks ordered native directions | Symbolic angles are explicitly unsupported by the current API, not an unimplemented mandatory coverage gap |
+| `primitives3d.hole-copy#independent-identity` | Current composition test calls copy, rotate, at and repeated apply; compares six authored identities | Direct copy behavior: rotate/reposition and group application each independently generate fresh identities, so deleting identity renewal in copy could escape this assertion |
+| `features.shell#symbolic-thickness` | `unit/frontend/test_shell.py::test_shell_preserves_source_and_symbolic_thickness`; `unit/backend/test_shell_binding.py::test_shell_binds_symbolic_thickness` | Exact serialized body/face IDs are not asserted by the backend unit despite its docstring |
+| `features.shell#invalid-opening` / `#invalid-thickness` | Four invalid opening and three invalid thickness nodes in frontend shell module | Diagnostic code specificity; these tests currently assert only ForgeError |
+| `features.shell#inward-wall` | `integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[rect/round]` verifies independent annular volume, closed/name, save/reopen and edits | Exact inner/outer face provenance or separate per-face wall offset; those are not proven by a volume assertion |
+| `features.shell#public-tray` | `integration/forge/test_public_shell.py::test_documented_shell_box` verifies example IR, closed/name, 22112 mm³ and saved/rendered evidence | Future Shell inner/outer face API (#327/S87) |
+| `features.shell#impossible-wall` | `test_adapter_shell_impossible_thickness` rejects a 40 mm inward wall on an 80 × 50 × 30 mm box | A specific diagnostic or all geometric failure modes |
+
+Concrete owner paths: public Box binds `frontend/primitives3d/box.py::Box.__init__`,
+its independent validation belongs to `ir/primitives3d/box.py::BoxIR.__post_init__`.
+Hole composition/copy/pose bind distinct members of
+`frontend/primitives3d/hole.py::PlacedHole`; application also depends on
+`frontend/primitives3d/shape.py::Shape.__add__` and HoleIR.
+Shell binds `frontend/primitives3d/shape.py::Shape.shell` and lowers through
+`ir/shape.py::ShellIR`, the shape translator and
+`backend/solidcraft/commands/shell.py::ShellCommand`. Resolve public symbols
+via existing bindings/Griffe; internal module references in this review are
+candidates for explicit owner links, not a second registry.
+
+**Parametrization rule:** a function-level marker applies to every collected
+case. Do not mark a mixed Box/BoxIR or box/sphere/cylinder matrix as if every
+case verified Box frontend behavior. For the pilot, split mixed-responsibility
+tests into homogeneous logical tests with an explicit old-node to new-node
+mapping and identical input/assertion coverage; use existing pytest case IDs.
+Avoid introducing per-case marker complexity until a real need remains.
+The unsupported-hole-intent loop also groups eleven distinct rejection
+scenarios into one pytest node; a future bounded refactor should expose
+individual case IDs and exact diagnostics where established.
+
+**Loader and evidence integration:** current `modeling_api.load_contract`
+retains optional operation fields and normalizes category/examples, while
+`validate_bindings` checks the same set of operation IDs. Validate the new
+metadata in a small opt-in extension, preserving old YAML/JSON contract
+reading and published API signatures. Reuse the JUnit identity normalization
+already present in `native_parallel.verify_junit` (path/class/function plus
+parameter ID); do not use the display-only concatenated name from
+`pages/test_reports.py` as a stable logical ID. Separate explicit assertion
+intent from observed execution and actual review. For T06, a missing copy or
+face-binding assertion should become an honest gap or a small reviewed test
+improvement, not a misleading metadata link.
+
+The design decision requested is approval of the optional semantic marker
+plus behavior metadata in the existing operation YAML, with the above
+ownership/parameter rules. Sphinx-Needs remains an optional downstream
+export experiment; do not make a Sphinx runtime dependency or redesign the
+runner before the three-family pilot is usable.
