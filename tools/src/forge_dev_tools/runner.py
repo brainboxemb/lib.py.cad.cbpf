@@ -473,7 +473,11 @@ def _checks(
                     "pytest",
                     *stop,
                     str(step / "tests/integration"),
-                    *(f"--ignore={path}" for path in native_roots(step) if layered(step)),
+                    *(
+                        f"--ignore={path}"
+                        for path in native_roots(step)
+                        if layered(step)
+                    ),
                     f"--ignore={step / 'tests/integration/test_docs.py'}",
                     f"--ignore={step / 'tests/integration/test_docs_contract.py'}",
                     f"--junitxml={tests / 'integration.xml'}",

@@ -43,7 +43,8 @@ def native_modules(step: Path) -> dict[str, Path]:
             raise ValueError("Missing native integration test root")
     modules: dict[str, Path] = {}
     for root in roots:
-        for path in sorted(root.rglob("test_*.py")):
+        files = root.rglob("test_*.py") if layered(step) else root.glob("test_*.py")
+        for path in sorted(files):
             if path.name in modules or path.parent != root:
                 raise ValueError(f"Ambiguous or nested native test module: {path}")
             modules[path.name] = path

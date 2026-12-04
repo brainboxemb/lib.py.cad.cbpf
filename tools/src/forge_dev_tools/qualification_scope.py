@@ -43,12 +43,19 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     if layered(step):
         expected = {
             name: (
-                "extended" if path.parent.name == "extended" else
-                "retired" if path.parent.name == "retired" else "primary"
+                "extended"
+                if path.parent.name == "extended"
+                else "retired"
+                if path.parent.name == "retired"
+                else "primary"
             )
             for name, path in modules.items()
         }
-        if any(expected[name] != group for group, files in groups.items() for name in files):
+        if any(
+            expected[name] != group
+            for group, files in groups.items()
+            for name in files
+        ):
             raise ValueError("Native directory and qualification scope disagree")
     return groups
 
