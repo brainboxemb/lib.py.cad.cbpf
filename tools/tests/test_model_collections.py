@@ -166,3 +166,52 @@ def test_explicit_draft_feedback_retains_targeted_scope_for_broad_change(
     limited = plan_models(tmp_path, after, ("edges",), "shared", feedback_only=True)
     assert limited.effective == ("core", "edges", "primary-smoke")
     assert not plan_models(tmp_path, after, (), "").effective
+
+
+@pytest.mark.parametrize(
+    ("relative", "mutation"),
+    [
+        ("tests/conftest.py", "changed"),
+        ("tests/integration/conftest.py", "added"),
+        ("tests/tube_geometry.py", "deleted"),
+        ("tests/fixtures/geometry.json", "changed"),
+    ],
+)
+def test_layered_shared_support_changes_escalate(
+    tmp_path, owners, monkeypatch, relative, mutation
+):
+    """Treat shared helpers outside native roots as selection dependencies."""
+    before, after = owners
+    for owner in (before, after):
+        target = owner / "tests/integration/forge"
+        target.parent.mkdir(parents=True)
+        (owner / "tests/backend").rename(target)
+        for folder in ("backend/solidcraft", "extended", "retired"):
+            (owner / "tests/integration" / folder).mkdir(parents=True)
+        (owner / "qualification.yml").write_text("schema: 2\n")
+        support = owner / relative
+        support.parent.mkdir(parents=True, exist_ok=True)
+        support.write_text("unchanged")
+    monkeypatch.setattr(
+        "forge_dev_tools.model_collections._isolated_pr", lambda *_: True
+    )
+    (after / "src/forge/frontend/local.py").write_text("x = 2\n")
+
+    assert plan_models(tmp_path, after, ("edges",), "local").effective
+    if mutation == "added":
+        (before / relative).unlink()
+    elif mutation == "deleted":
+        (after / relative).unlink()
+    else:
+        (after / relative).write_text("changed")
+
+    result = plan_models(tmp_path, after, ("edges",), "support changed")
+
+    assert not result.effective
+    assert relative in result.escalation
+    feedback = plan_models(
+        tmp_path, after, ("edges",), "support changed", feedback_only=True
+    )
+    assert feedback.effective
+    assert relative in feedback.escalation
+    assert feedback.escalation.startswith("Full primary qualification required:")
