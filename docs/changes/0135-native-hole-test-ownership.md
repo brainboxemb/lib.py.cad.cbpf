@@ -38,3 +38,13 @@ silently make their change selection unknown.
 
 No new public API or production source, runtime, gate, selection algorithm,
 or historical snapshot changes. The #400 bundle remains independent.
+
+## Composition proof reference reconciliation
+
+Initial focused run 47380567202 passed lint/format but the composition
+contract gate rejected the relocated inferred-direction proof path. Six
+existing composition entries reference the two modules. Update only their
+exact dotted test paths in composition.yml; keep the six case IDs, scenarios,
+API IDs, proof functions and parameter IDs unchanged. Reconcile those six
+path substitutions when staging with the current modeling branch. No proof
+removal or gate waiver. Re-run focused then full primary qualification.
