@@ -484,6 +484,8 @@ def test_layer_dependencies() -> None:
         "frontend/primitives3d/__init__.py": {
             "forge.frontend.primitives3d.box",
             "forge.frontend.primitives3d.cylinder",
+            "forge.frontend.primitives3d.cone",
+            "forge.frontend.primitives3d.torus",
             "forge.frontend.primitives3d.sphere",
             "forge.frontend.primitives3d.shape",
         },
@@ -510,6 +512,18 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
             "forge.shared.diagnostics",
         },
+        "frontend/primitives3d/cone.py": {
+            "forge.frontend.parameters",
+            "forge.frontend.primitives3d.shape",
+            "forge.ir",
+            "forge.shared.geometry",
+        },
+        "frontend/primitives3d/torus.py": {
+            "forge.frontend.parameters",
+            "forge.frontend.primitives3d.shape",
+            "forge.ir",
+            "forge.shared.geometry",
+        },
         "frontend/primitives3d/cylinder.py": {
             "forge.frontend.parameters",
             "forge.frontend.primitives3d.shape",
@@ -517,6 +531,7 @@ def test_layer_dependencies() -> None:
             "forge.ir",
         },
         "frontend/primitives3d/sphere.py": {
+            "forge.shared.diagnostics",
             "forge.frontend.parameters",
             "forge.frontend.primitives3d.shape",
             "forge.ir",
@@ -586,9 +601,25 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.ir.shape",
             "forge.ir.cylinder",
+            "forge.ir.cone",
+            "forge.ir.torus",
             "forge.ir.sphere",
         },
         "ir/dimensions.py": {"math", "forge.shared.diagnostics", "forge.ir.scalar"},
+        "ir/cone.py": {
+            "math",
+            "dataclasses",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+        },
+        "ir/torus.py": {
+            "dataclasses",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
+        },
         "ir/cylinder.py": {
             "forge.ir.scalar",
             "dataclasses",
@@ -620,6 +651,8 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
         },
         "ir/shape.py": {
+            "forge.ir.cone",
+            "forge.ir.torus",
             "enum",
             "forge.ir.scalar",
             "forge.ir.dimensions",
@@ -749,6 +782,14 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
         },
+        "backend/solidcraft/commands/cone.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/commands/torus.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
         "backend/solidcraft/commands/cylinder.py": {
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
@@ -786,6 +827,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands",
             "forge.backend.solidcraft.translators.primitives3d.box",
             "forge.backend.solidcraft.translators.primitives3d.cylinder",
+            "forge.backend.solidcraft.translators.primitives3d.cone",
+            "forge.backend.solidcraft.translators.primitives3d.torus",
             "forge.backend.solidcraft.translators.primitives3d.primitive",
             "forge.backend.solidcraft.translators.primitives3d.sphere",
             "forge.shared.diagnostics",
@@ -843,7 +886,7 @@ def test_layer_dependencies() -> None:
                 "forge.shared.geometry",
                 f"forge.ir.{name}",
             }
-            for name in ("box", "cylinder", "sphere")
+            for name in ("box", "cone", "cylinder", "sphere", "torus")
         },
         **{
             f"backend/solidcraft/translators/primitives2d/{name}.py": {
@@ -899,6 +942,12 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
                 "CylinderIR",
                 "Sphere",
                 "SphereIR",
+                "Cone",
+                "ConeIR",
+                "ConeCommand",
+                "Torus",
+                "TorusIR",
+                "TorusCommand",
                 "CylinderCommand",
                 "SphereCommand",
             }

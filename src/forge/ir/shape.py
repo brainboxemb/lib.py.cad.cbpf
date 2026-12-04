@@ -8,6 +8,7 @@ from enum import Enum
 from typing import Literal
 
 from forge.ir.box import BoxIR
+from forge.ir.cone import ConeIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.dimensions import (
     dimension_dict,
@@ -18,12 +19,14 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.ir.sphere import SphereIR
+from forge.ir.torus import TorusIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 
 ScalarValue = float | ScalarIR
 ScalarXYZ = tuple[ScalarValue, ScalarValue, ScalarValue]
+PrimitiveIR = BoxIR | ConeIR | CylinderIR | SphereIR | TorusIR
 
 
 @dataclass(frozen=True)
@@ -31,9 +34,7 @@ class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
 
     geometry: (
-        BoxIR
-        | CylinderIR
-        | SphereIR
+        PrimitiveIR
         | ExtrudeIR
         | BooleanIR
         | BodyMoveIR
@@ -57,9 +58,7 @@ class ShapeIR:
         if not isinstance(
             self.geometry,
             (
-                BoxIR,
-                CylinderIR,
-                SphereIR,
+                PrimitiveIR,
                 ExtrudeIR,
                 BooleanIR,
                 BodyMoveIR,
@@ -175,7 +174,7 @@ class ShapeIR:
         primitive = self
         while isinstance(primitive.geometry, BodyMoveIR):
             primitive = primitive.geometry.source
-        if isinstance(primitive.geometry, (BoxIR, CylinderIR, SphereIR)):
+        if isinstance(primitive.geometry, PrimitiveIR):
             selected = primitive.anchor if anchor is None else _anchor(anchor)
             wanted = authored
             if selected is not primitive.anchor:
@@ -282,7 +281,7 @@ class ShapeIR:
     def primitive_center_coordinates(self) -> ScalarXYZ:
         """Resolve primitive center coordinates while retaining symbolic dimensions."""
         geometry = self.geometry
-        if not isinstance(geometry, (BoxIR, CylinderIR, SphereIR)):
+        if not isinstance(geometry, PrimitiveIR):
             return self.center_position()
         dx, dy, dz = _primitive_anchor_offset(geometry, _anchor(self.anchor))
         x, y, z = self.position
@@ -324,19 +323,19 @@ class ShapeIR:
                 "Composite references are deferred.",
                 "model_definition",
             )
-        if isinstance(geometry, CylinderIR):
+        if isinstance(geometry, (ConeIR, CylinderIR)):
             axis = geometry.axis
             if isinstance(axis, str):
                 axis = Axis(axis)
             return Frame.from_axis((0, 0, 0), axis.unit_vector())
         return Frame()
 
-    def primitive_geometry(self) -> BoxIR | CylinderIR | SphereIR:
+    def primitive_geometry(self) -> PrimitiveIR:
         """Resolve the primitive dimensions and orientation for lowering."""
         geometry = self.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.effective_geometry()
-        if isinstance(geometry, (BoxIR, CylinderIR, SphereIR)):
+        if isinstance(geometry, PrimitiveIR):
             return geometry
         raise ForgeError(
             "INVALID_GEOMETRY", "Expected a primitive.", "model_definition"
@@ -873,10 +872,16 @@ class AttachmentIR:
             self.child.orientation_frame(), self.target.orientation_frame().mated()
         )
 
-    def effective_geometry(self) -> BoxIR | CylinderIR | SphereIR:
+    def effective_geometry(self) -> PrimitiveIR:
         """Return the transformed primitive supported by the current proof."""
         geometry = self.child.owner.primitive_geometry()
         frame = self.orientation_frame()
+        if isinstance(geometry, (ConeIR, TorusIR)):
+            raise ForgeError(
+                "UNSUPPORTED_ATTACHMENT",
+                "Relative attachment of cone and torus datums is not qualified.",
+                "model_definition",
+            )
         if isinstance(geometry, CylinderIR):
             return CylinderIR(geometry.diameter, geometry.height, Vector(*frame.z))
         if isinstance(geometry, SphereIR):
@@ -965,7 +970,7 @@ class AlignmentIR:
         """Preserve the authored origin relative to the child."""
         return add(self.child.owner.origin_position(), self.displacement())
 
-    def effective_geometry(self) -> BoxIR | CylinderIR | SphereIR:
+    def effective_geometry(self) -> PrimitiveIR:
         """Retain the original primitive geometry and orientation."""
         return self.child.owner.primitive_geometry()
 
@@ -1280,15 +1285,13 @@ def _anchor(value: Anchor | str) -> Anchor:
         ) from error
 
 
-def _anchor_offset(geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor) -> XYZ:
+def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
     """Resolve a numeric-only frame offset, not a native placement expression."""
     x, y, z = _primitive_anchor_offset(geometry, anchor)
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
 
 
-def _primitive_anchor_offset(
-    geometry: BoxIR | CylinderIR | SphereIR, anchor: Anchor
-) -> ScalarXYZ:
+def _primitive_anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> ScalarXYZ:
     """Calculate the oriented bounds offset as backend-neutral scalar values."""
     extents: ScalarXYZ
     if isinstance(geometry, BoxIR):
@@ -1299,6 +1302,16 @@ def _primitive_anchor_offset(
         )
     elif isinstance(geometry, SphereIR):
         extents = (geometry.radius,) * 3
+    elif isinstance(geometry, TorusIR):
+        outer = add_scalar(geometry.major, geometry.minor)
+        extents = (outer, outer, geometry.minor)
+    elif isinstance(geometry, ConeIR):
+        x, y, z = geometry.support_intervals()
+        extents = (
+            scale_scalar(add_scalar(x[1], scale_scalar(x[0], -1)), 0.5),
+            scale_scalar(add_scalar(y[1], scale_scalar(y[0], -1)), 0.5),
+            scale_scalar(add_scalar(z[1], scale_scalar(z[0], -1)), 0.5),
+        )
     else:
         axis = geometry.axis
         if isinstance(axis, str):

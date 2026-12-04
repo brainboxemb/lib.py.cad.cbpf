@@ -6,6 +6,8 @@ decorators: [forge.component]
 function_modules: [forge.cadmath]
 functions: [forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
+  - forge.Cone
+  - forge.Torus
   - forge.RegularPolygon2D
   - forge.Ellipse2D
   - forge.RoundedRectangle2D
@@ -46,6 +48,14 @@ operations:
   primitives3d.box:
     symbols: [forge.Box.__init__]
     evidence: forge.Box
+  primitives3d.cone:
+    symbols: [forge.Cone.__init__]
+    evidence: forge.Cone
+    stub: not verified
+  primitives3d.torus:
+    symbols: [forge.Torus.__init__]
+    evidence: forge.Torus
+    stub: not verified
   primitives3d.cylinder:
     symbols: [forge.Cylinder.__init__]
     evidence: forge.Cylinder

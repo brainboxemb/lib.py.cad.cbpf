@@ -74,6 +74,20 @@ symbols:
     execution_evidence: ../examples/move/execution.json
     verification_evidence: ../examples/move/verification.json
     stub_evidence: ../examples/stub_move/execution.json
+  forge.Cone:
+    concept: primitives3d.cone
+    group: Primitives 3D
+    example: examples/cone/model.py
+    ir_evidence: ../examples/cone/ir.json
+    execution_evidence: ../examples/cone/execution.json
+    verification_evidence: ../examples/cone/verification.json
+  forge.Torus:
+    concept: primitives3d.torus
+    group: Primitives 3D
+    example: examples/torus/model.py
+    ir_evidence: ../examples/torus/ir.json
+    execution_evidence: ../examples/torus/execution.json
+    verification_evidence: ../examples/torus/verification.json
   forge.Cylinder:
     concept: primitives3d.cylinder
     group: Primitives 3D
@@ -90,6 +104,12 @@ symbols:
     execution_evidence: ../examples/sphere/execution.json
     verification_evidence: ../examples/sphere/verification.json
     stub_evidence: ../examples/stub_sphere/execution.json
+  forge.ir.ConeIR:
+    concept: inspection.cone-ir
+    group: IR inspection
+  forge.ir.TorusIR:
+    concept: inspection.torus-ir
+    group: IR inspection
   forge.ir.CylinderIR:
     concept: inspection.cylinder-ir
     group: IR inspection

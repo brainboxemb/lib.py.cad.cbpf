@@ -22,7 +22,7 @@ def test_load_user_dimensions(tmp_path: Path) -> None:
         ("other = 1", "MODEL_MISSING"),
         ("model = 1", "MODEL_INVALID_TYPE"),
         ("model = (", "MODEL_SYNTAX_ERROR"),
-        ("from forge import Cone", "API_SYMBOL_UNAVAILABLE"),
+        ("from forge import Shell", "API_SYMBOL_UNAVAILABLE"),
         ("from forge import Model", "API_SYMBOL_UNAVAILABLE"),
         ("raise NameError('custom')", "MODEL_EXECUTION_ERROR"),
         ("import nonexistent_forge_test_dependency", "MODEL_EXECUTION_ERROR"),

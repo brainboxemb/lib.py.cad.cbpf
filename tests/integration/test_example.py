@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0045'); "
+        "assert not requires('forge-dev-step0046'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -59,9 +59,9 @@ def test_frontend_import_is_independent() -> None:
     subprocess.run([python, "-I", "-c", code], check=True)
 
 
-def test_unsupported_cone() -> None:
+def test_unsupported_shell() -> None:
     python = os.environ["FORGE_CLEAN_PYTHON"]
-    example = STEP / "examples/unsupported_cone/model.py"
+    example = STEP / "examples/unsupported_shell/model.py"
     result = subprocess.run(
         [python, "-I", "-m", "forge", str(example), "--error-format", "json"],
         capture_output=True,
@@ -71,9 +71,9 @@ def test_unsupported_cone() -> None:
     assert not result.stdout
     diagnostic = json.loads(result.stderr)
     assert diagnostic["code"] == "API_SYMBOL_UNAVAILABLE"
-    assert diagnostic["details"]["symbol"] == "Cone"
+    assert diagnostic["details"]["symbol"] == "Shell"
     assert diagnostic["location"]["line"] == 1
-    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/unsupported_cone"
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/unsupported_shell"
     output.mkdir(parents=True, exist_ok=True)
     (output / "diagnostic.json").write_text(result.stderr, encoding="utf-8")
     (output / "exit_status.json").write_text(
@@ -84,7 +84,7 @@ def test_unsupported_cone() -> None:
     )
     assert human.returncode == 1
     assert "API_SYMBOL_UNAVAILABLE" in human.stderr
-    assert "Cone" in human.stderr
+    assert "Shell" in human.stderr
     assert "Traceback" not in human.stderr
 
 
@@ -122,7 +122,7 @@ def test_cli_logging_on_load_failure(tmp_path):
             "-I",
             "-m",
             "forge",
-            str(STEP / "examples/unsupported_cone/model.py"),
+            str(STEP / "examples/unsupported_shell/model.py"),
             "--error-format",
             "json",
             "--log-dir",

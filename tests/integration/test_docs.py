@@ -27,8 +27,10 @@ def test_public_api_and_qualified_evidence() -> None:
         "shape2d.named-geometry.segments",
         "shape2d.named-geometry.vertices",
         "primitives3d.box",
+        "primitives3d.cone",
         "primitives3d.cylinder",
         "primitives3d.sphere",
+        "primitives3d.torus",
         "sketch.circular-pattern",
         "sketch.exclude",
         "sketch.linear-pattern",
@@ -113,10 +115,19 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)" in cheatsheet
     assert "Box(length, width, height, *, anchor=Anchor.CENTER, name=None)" in reference
     assert (
-        "Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)" in reference
+        "Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)"
+        in reference
     )
     assert "Vector(1, 1, 0)" in reference
-    assert "Sphere(radius, *, anchor=Anchor.CENTER, name=None)" in reference
+    assert (
+        "Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)"
+        in reference
+    )
+    assert "Circle2D(*, d=None, r=None)" in reference
+    assert (
+        "Cone(*, d=None, r=None, h, top_d=None, top_r=None, "
+        "axis=Axis.Z, anchor=Anchor.CENTER, name=None)" in reference
+    )
     assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in reference
     assert "shape.attach(target, child)" in reference
     assert "shape.align(target, child)" in reference
@@ -186,6 +197,8 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "Ellipse2D(length, width)" in reference
     for item in data["operations"]:
         if item["id"] in {
+            "primitives3d.cone",
+            "primitives3d.torus",
             "primitives2d.rounded-rectangle",
             "primitives2d.ellipse",
             "primitives2d.regular-polygon",
