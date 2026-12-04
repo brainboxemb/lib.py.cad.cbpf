@@ -52,9 +52,7 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
             for name, path in modules.items()
         }
         if any(
-            expected[name] != group
-            for group, files in groups.items()
-            for name in files
+            expected[name] != group for group, files in groups.items() for name in files
         ):
             raise ValueError("Native directory and qualification scope disagree")
     return groups

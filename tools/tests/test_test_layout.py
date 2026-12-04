@@ -139,7 +139,9 @@ def test_real_pytest_collection_retains_exact_layout_inventory(
     assert len(report["selected"]) == count
     assert len(report["retired"]) == 1
     assert all("test_source" not in node for node in report["collected"])
-    verify_junit(ET.parse(output / "tests/backend.xml").getroot(), set(report["selected"]))
+    verify_junit(
+        ET.parse(output / "tests/backend.xml").getroot(), set(report["selected"])
+    )
 
 
 def test_runner_separates_source_and_native_and_requires_review(snapshot, tmp_path):
