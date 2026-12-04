@@ -45,33 +45,6 @@ _INITIAL = (95, 66, 24, 2, 5)
 _EDITED = (100, 70, 28, 3, 6)
 
 
-def test_shell_exact_face_attachment(native_case, native_session, native_query):
-    """Given: A rounded native shell with editable dimensions.
-    When: Attach exact exterior port, inner engraving and exterior floor vent.
-    Then: Persist the native links, one-sided cuts and independent volume.
-    """
-    output, command = native_case("shell_face_references")
-    forge = Forge()
-    model = forge.load_model(_BASE + _CUTS, filename="shell_face_references.py")
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
-        try:
-            result = forge.execute(model)
-            assert result.created_bodies == ("Tray",)
-            _verify_cuts(backend, native_query, *_INITIAL)
-            _verify_selectors(backend, model.objects[0], *_INITIAL[:-1])
-            forge.save(output / "model.sc")
-        finally:
-            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    with native_session(output, command, "reopen-session.json") as backend:
-        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
-        _verify_cuts(backend, native_query, *_INITIAL)
-        _edit(backend, native_query)
-        _verify_cuts(backend, native_query, *_EDITED)
-        backend.save(output / "edited.sc")
-
-
 def test_shell_outer_rim_edge(native_case, native_session, native_query):
     """Given: The rounded shell's exterior and interior rear rim edges.
     When: Select the exact outer rear edge and apply native R1 fillet.
@@ -111,6 +84,33 @@ def test_shell_outer_rim_edge(native_case, native_session, native_query):
         backend.save(output / "edited.sc")
 
 
+def test_shell_exact_face_attachment(native_case, native_session, native_query):
+    """Given: A rounded native shell with editable dimensions.
+    When: Attach exact exterior port, inner engraving and exterior floor vent.
+    Then: Persist the native links, one-sided cuts and independent volume.
+    """
+    output, command = native_case("shell_face_references")
+    forge = Forge()
+    model = forge.load_model(_BASE + _CUTS, filename="shell_face_references.py")
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        try:
+            result = forge.execute(model)
+            assert result.created_bodies == ("Tray",)
+            _verify_cuts(backend, native_query, *_INITIAL)
+            _verify_selectors(backend, model.objects[0], *_INITIAL[:-1])
+            forge.save(output / "model.sc")
+        finally:
+            (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        _verify_cuts(backend, native_query, *_INITIAL)
+        _edit(backend, native_query)
+        _verify_cuts(backend, native_query, *_EDITED)
+        backend.save(output / "edited.sc")
+
+
 def _verify_selectors(backend, owner, width, depth, height, wall):
     expected = {
         Faces.OUTER_BOTTOM: (2, 0),
@@ -126,11 +126,22 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
         Faces.RIM_TOP: (2, height),
     }
     names = set()
+    failures = {}
     for selector, (axis, coordinate) in expected.items():
-        face = backend._resolve_face(Face(owner, selector), "Tray")
+        try:
+            face = backend._resolve_face(Face(owner, selector), "Tray")
+        except ForgeError as error:
+            failures[selector.name] = str(error)
+            continue
         assert face.exact and face.name
         assert face.point[axis] == pytest.approx(coordinate)
         names.add(face.name)
+    planes = [
+        (f["name"], f["exact"], f["plane_normal"], f["point"])
+        for f in _responses(backend, "model.faces")[-1]["faces"]
+        if f.get("plane_normal")
+    ]
+    assert not failures, (failures, backend._shell_faces, planes)
     assert len(names) == len(expected)
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
