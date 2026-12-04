@@ -27,9 +27,10 @@ def test_forge_session_closes_and_reopens_fresh(controlled_forge_session, tmp_pa
     assert backend.trace == ["open", "close"]
     assert json.loads((tmp_path / "session.json").read_text()) == backend.trace
 
-    with controlled_forge_session(
-        tmp_path, ("unused",), "reopen-session.json"
-    ) as (fresh, reopened):
+    with controlled_forge_session(tmp_path, ("unused",), "reopen-session.json") as (
+        fresh,
+        reopened,
+    ):
         assert fresh is not forge
         assert reopened is not backend
         assert reopened.trace == ["open"]
