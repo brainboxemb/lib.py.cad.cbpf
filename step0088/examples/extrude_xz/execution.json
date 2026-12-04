@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "simulated": false,
+  "execution_id": "911a5642-20d1-49b6-897d-1e27ce470401",
+  "translated_commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Side",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          30.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 40
+      }
+    }
+  ],
+  "command_types": [
+    "SketchCreateCommand",
+    "SketchRectangleCommand",
+    "SketchFinishCommand",
+    "ExtrudeCommand"
+  ]
+}
