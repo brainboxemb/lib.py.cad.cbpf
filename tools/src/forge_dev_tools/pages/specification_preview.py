@@ -32,7 +32,7 @@ def render_preview(
             data = _read(folder / "modeling.json")
             specs = _read(folder / "specifications.json")
         tests = declarations(step, {item["id"] for item in specs["verifications"]})
-        report = {
+        report: dict[str, Any] = {
             "exploratory": True,
             "source_clean": False,
             "tests": [{**test, "cases": []} for test in tests],
