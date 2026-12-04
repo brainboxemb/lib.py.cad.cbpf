@@ -530,7 +530,13 @@ class SolidCraftBackend(Backend):
                     "Standalone parameterized face sketches need a later proof.",
                     "backend_translation",
                 )
-            self._sketch_translator.translate(sketch)
+            datum = (
+                plan_extrusion_datum(sketch.plane)
+                if isinstance(sketch.plane, Reference)
+                and sketch.plane.is_extrusion_datum
+                else None
+            )
+            self._sketch_translator.translate(sketch, datum=datum)
         else:
             self._shape_translator.plan_model(model)
         commands = translate_parameters(model.parameters)
