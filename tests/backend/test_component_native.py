@@ -12,10 +12,11 @@ from forge.forge import Forge
 STEP = Path(__file__).resolve().parents[2]
 
 
-def test_native_component_ownership():
+@pytest.mark.parametrize("case", ["component_context", "component_decorator"])
+def test_native_component_ownership(case):
     evidence = Path(os.environ["FORGE_EVIDENCE"])
     runtime = json.loads((evidence / "runtime.json").read_text())
-    output = evidence / "examples/component_context"
+    output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)
     command = (
         "docker",
@@ -35,7 +36,7 @@ def test_native_component_ownership():
     )
     forge = Forge()
     forge.configure_logging(output / "logs")
-    ir = forge.load_model(STEP / "examples/component_context/model.py")
+    ir = forge.load_model(STEP / "examples" / case / "model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     try:
@@ -98,7 +99,11 @@ def test_native_component_ownership():
     )
     (output / "verification.json").write_text(
         json.dumps(
-            {"result": "passed", "observed": [asdict(body) for body in bodies]},
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+            },
             indent=2,
         )
     )
@@ -162,7 +167,11 @@ def test_native_sibling_components():
     )
     (output / "verification.json").write_text(
         json.dumps(
-            {"result": "passed", "observed": [asdict(body) for body in bodies]},
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "observed": [asdict(body) for body in bodies],
+            },
             indent=2,
         )
     )

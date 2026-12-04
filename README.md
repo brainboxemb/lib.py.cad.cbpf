@@ -1,17 +1,16 @@
-# Step0015 — Component context
-
-Author independent solid bodies in a named component:
+# Step0016 — Component decorator
 
 ~~~python
-from forge import Box, Component, Cylinder
+from forge import Box, component
 
-with Component("Bracket"):
-    Box(60, 40, 10)
-    Cylinder(d=10, h=20).move(x=45)
+@component
+class Plate:
+    def build(self):
+        return Box(60, 40, 10)
 
-Box(10, 10, 10).move(x=-50)
+Plate()
 ~~~
 
-See [change 0037](../docs/changes/0037-component-context.md) and [design log](design-log.md).
-The first occurrence is at identity placement; reuse, placement, grounding and nesting are deferred.
-Install independently with `python -m pip install ./step0015`.
+Calling the factory creates a fresh component; declaring it does not.
+See [change 0039](../docs/changes/0039-component-decorator.md).
+Install independently with `python -m pip install ./step0016`.

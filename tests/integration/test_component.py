@@ -12,12 +12,15 @@ from forge.forge import Forge
 STEP = Path(__file__).resolve().parents[2]
 
 
-def test_component_example():
-    folder = STEP / "examples/component_context"
+@pytest.mark.parametrize("case", ["component_context", "component_decorator"])
+def test_component_example(case):
+    folder = STEP / "examples" / case
     forge = Forge()
     ir = forge.load_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
-    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    fixture = json.loads(
+        (STEP / "examples/component_context/connector-fixture.json").read_text()
+    )
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
     with forge:
@@ -31,14 +34,23 @@ def test_component_example():
         item["request"] for item in fixture
     ]
     evidence = Path(os.environ["FORGE_EVIDENCE"]) / "examples"
-    output = evidence / "component_context"
+    output = evidence / case
     output.mkdir(parents=True, exist_ok=True)
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
-    stub = evidence / "stub_component_context"
+    stub = evidence / ("stub_" + case)
     stub.mkdir(parents=True, exist_ok=True)
     (stub / "execution.json").write_text(
         json.dumps(
-            {**asdict(result), "status": "passed", "trace": backend.trace}, indent=2
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [
+                    command.to_dict() for command in backend.last_commands
+                ],
+            },
+            indent=2,
         )
     )
 

@@ -1,6 +1,7 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
 method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch]
+decorators: [forge.component]
 constructors:
   - forge.Component
   - forge.Sketch
@@ -111,3 +112,8 @@ operations:
     return_type: forge.Component
     evidence: forge.Component
     evidence_case: component_context
+  components.decorator:
+    symbols: [forge.component]
+    return_type: forge.Component
+    evidence: forge.component
+    evidence_case: component_decorator

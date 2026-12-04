@@ -9,6 +9,7 @@ from forge.frontend import (
     Sketch,
     Sphere,
 )
+from forge.frontend.component import component
 from forge.ir.shape import Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Plane, Vector
@@ -28,4 +29,5 @@ __all__ = [
     "Sketch",
     "Sphere",
     "Vector",
+    "component",
 ]
