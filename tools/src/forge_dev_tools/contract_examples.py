@@ -18,11 +18,14 @@ def main() -> None:
         for op in load_contract(step)
         for index, example in enumerate(op["examples"], start=1)
     ]
-    # Each example still executes in its own directory and fresh isolated process.
-    # Publish results in contract order, not worker completion order.
+    # Exact source aliases share one isolated execution, never a fixture verdict.
+    # Retain independent comparisons and evidence in original contract order.
+    sources = dict.fromkeys(example["code"] for _, _, example in cases)
+    print(f"API examples: {len(cases)} references, {len(sources)} unique sources")
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = pool.map(lambda case: _execute(python, case[2]["code"]), cases)
-        for (operation, index, example), stdout in zip(cases, results, strict=True):
+        results = {code: pool.submit(_execute, python, code) for code in sources}
+        for operation, index, example in cases:
+            stdout = results[example["code"]].result()
             actual = json.loads(stdout)
             if actual != example["expected"]:
                 raise ValueError(
