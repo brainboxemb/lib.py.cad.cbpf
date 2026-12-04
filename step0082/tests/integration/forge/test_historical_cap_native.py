@@ -337,3 +337,48 @@ def _verify_union(forge, backend, query, sketches, a, b):
         assert plane["origin"] == pytest.approx((0, 0, height))
         assert plane["x_dir"] == pytest.approx((1, 0, 0))
         assert plane["y_dir"] == pytest.approx((0, 1, 0))
+
+
+def test_standalone_extrusion_datum_remains_associative(native_case, native_query):
+    """Do not freeze an extrusion datum when creating a standalone sketch.
+
+    Given: An authored XZ base of symbolic depth and a sketch on its front.
+    When: Execute only the standalone sketch, save, reopen and edit depth.
+    Then: The plane follows the parameter without creating the base solid.
+    """
+    output, command = native_case("standalone_extrusion_datum")
+    depth = Parameter("depth_mm", 10)
+    with Sketch("Base", plane=Plane.XZ) as base_sketch:
+        Rectangle2D(60, 40)
+    base = base_sketch.extrude(depth)
+    with Sketch("Standalone", plane=base.front) as sketch:
+        Circle2D(d=4)
+
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ModelIR((sketch.to_ir(),)))
+        assert result.created_bodies == ()
+        (identity,) = result.created_sketches
+        plane = native_query(backend, "sketch.inspect", {"sketch": identity})["plane"]
+        assert plane["origin"] == pytest.approx((0, -10, 0))
+        forge.save(output / "model.sc")
+
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        for value in (14, 10):
+            changed = native_query(
+                reopened, "parameters.change", {"name": "depth_mm", "expression": value}
+            )
+            assert changed["errors"] == []
+            plane = native_query(reopened, "sketch.inspect", {"sketch": identity})[
+                "plane"
+            ]
+            assert plane["origin"] == pytest.approx((0, -value, 0))
+            assert plane["x_dir"] == pytest.approx((1, 0, 0))
+            assert plane["y_dir"] == pytest.approx((0, 0, 1))
+        assert fresh.measure() == ()

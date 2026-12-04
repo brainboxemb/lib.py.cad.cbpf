@@ -74,14 +74,17 @@ from forge.backend.solidcraft.presentation import (
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.text import observe_text, text_regions
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
-from forge.backend.solidcraft.translators.datum import CardinalDatumPlan
+from forge.backend.solidcraft.translators.datum import (
+    CardinalDatumPlan,
+    plan_extrusion_datum,
+)
 from forge.backend.solidcraft.translators.parameters import translate_parameters
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
 from forge.ir.pose import Matrix4, Pose
 from forge.ir.presentation import MaterialIR
 from forge.ir.profile_selection import PatternProfileSelectionIR
-from forge.ir.shape import Face, ShapeIR
+from forge.ir.shape import Face, Reference, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.frame import cross, dot, sub
@@ -1087,6 +1090,12 @@ class SolidCraftBackend(Backend):
         require_single_profile: bool = False,
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         session = self._require_session()
+        if (
+            datum is None
+            and isinstance(sketch.plane, Reference)
+            and sketch.plane.is_extrusion_datum
+        ):
+            datum = plan_extrusion_datum(sketch.plane)
         commands = self._sketch_translator.translate(sketch, face, datum)
         create, finish = commands[0], commands[-1]
         self._last_commands += (create,)

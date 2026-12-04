@@ -70,7 +70,12 @@ def test_translated_cap_keeps_symbolic_offset():
 
 
 def test_side_datum_is_not_frozen_from_initial_profile():
-    """Reject multiple-region side extrema without inventing a numeric support."""
+    """Reject multiple-region side extrema without inventing a numeric support.
+
+    Given: An extrusion of two authored closed regions.
+    When: A profile-side datum is requested.
+    Then: Unsupported material extrema are rejected without numeric fallback.
+    """
     sketch = SketchIR("Base", Plane.XZ, (Rectangle2DIR(40, 30), Circle2DIR(10)))
     owner = ShapeIR(ExtrudeIR(sketch, 12))
 
@@ -96,7 +101,12 @@ def test_side_datum_is_not_frozen_from_initial_profile():
     ],
 )
 def test_symbolic_rectangle_side_datums(plane, name, point, normal):
-    """Retain the actual side extent of a displaced symbolic rectangle."""
+    """Retain the actual side extent of a displaced symbolic rectangle.
+
+    Given: A rectangle with symbolic width, height and position on a standard plane.
+    When: Each of its four in-plane cardinal supports is resolved.
+    Then: The expected plane location, normal and scalar dependency are retained.
+    """
     width = ParameterIR("width_mm", LiteralIR(40), "mm")
     height = ParameterIR("height_mm", LiteralIR(30), "mm")
     position = ParameterIR("position_mm", LiteralIR(4), "mm")
@@ -114,13 +124,23 @@ def test_symbolic_rectangle_side_datums(plane, name, point, normal):
 
 @pytest.mark.parametrize("profile", [Circle2DIR(40), RoundedRectangle2DIR(40, 30, 2)])
 def test_other_exact_side_profiles(profile):
-    """A circular tangent or rounded-rectangle side has an exact support plane."""
+    """A circular tangent or rounded-rectangle side has an exact support plane.
+
+    Given: A finite extrusion of one circle or rounded rectangle.
+    When: The right datum is resolved.
+    Then: The plane is exactly 20 mm from the profile origin.
+    """
     owner = ShapeIR(ExtrudeIR(profile, 12))
     assert Reference(owner, "right").frame().point == (20, 0, 0)
 
 
 def test_literal_rotation_preserves_symbolic_datum_origin():
-    """Apply the same rigid rotation as the backend around the authored pivot."""
+    """Apply the same rigid rotation as the backend around the authored pivot.
+
+    Given: An extrusion with symbolic depth and translation.
+    When: Rotate it about its authored pivot and resolve the local top.
+    Then: The transformed origin retains its dependencies and the complete basis.
+    """
     depth = ParameterIR("depth_mm", LiteralIR(12), "mm")
     shift = ParameterIR("shift_mm", LiteralIR(5), "mm")
     owner = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), depth))
@@ -136,7 +156,12 @@ def test_literal_rotation_preserves_symbolic_datum_origin():
 
 
 def test_symbolic_rotation_is_explicitly_unsupported():
-    """Do not freeze a parameterized angular basis at the initial value."""
+    """Do not freeze a parameterized angular basis at the initial value.
+
+    Given: An extrusion rotated by a named angle.
+    When: Its top frame is requested.
+    Then: The unqualified symbolic orientation is rejected explicitly.
+    """
     angle = ParameterIR("angle_deg", LiteralIR(90), "deg")
     owner = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 12)).rotated(0, angle, 0)
     with pytest.raises(ForgeError, match="Symbolic angular datum orientation"):
@@ -158,7 +183,12 @@ def test_literal_interval_caps():
 
 
 def test_joined_datum_is_current_not_historical():
-    """Retain the maximum authored support of both union operands."""
+    """Retain the maximum authored support of both union operands.
+
+    Given: An XZ base joined to an attached guide with symbolic depth.
+    When: Resolve current and historical cap datums.
+    Then: The current back includes the guide and the original back does not.
+    """
     depth = ParameterIR("depth_mm", LiteralIR(10), "mm")
     extension = ParameterIR("extension_mm", LiteralIR(3), "mm")
     base = ShapeIR(
@@ -182,7 +212,12 @@ def test_joined_datum_is_current_not_historical():
 
 
 def test_current_cut_datum_does_not_inherit_the_left_bound():
-    """A cut might remove all material at an outer plane; reject unsupported intent."""
+    """A cut might remove all material at an outer plane; reject unsupported intent.
+
+    Given: A cut capable of removing an original outer support.
+    When: The current body top frame is requested.
+    Then: No left-operand bound is silently substituted.
+    """
     base = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 12))
     tool = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 4))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
