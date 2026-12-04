@@ -7,7 +7,7 @@ from threading import Event, Thread
 import pytest
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.runner import _checks, _contract_scope, run
+from forge_dev_tools.runner import _checks, run
 from forge_dev_tools.selection import RunSelection
 
 
@@ -243,67 +243,7 @@ def test_docs_preflight_blocks_native_and_preserves_full_evidence_gate(
     assert result["unit"].status == "passed"
 
 
-def test_contract_scope_is_active_for_new_snapshot_and_full_for_tooling(
-    tmp_path, monkeypatch
-):
-    selected = RunSelection(
-        {"step0080": ["static"]}, "fail-fast", "explicit", "qualification"
-    )
-
-    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
-    base = "a" * 40
-
-    def changed(paths):
-        def git(args, **kwargs):
-            if args[1] == "rev-list":
-                return f"head {base} branch"
-            assert args == ["git", "diff", "--name-only", base, "HEAD"]
-            return paths
-
-        monkeypatch.setattr("forge_dev_tools.runner.subprocess.check_output", git)
-
-    changed("step0080/src/forge/example.py\nbuild.yml\nci.yml\n")
-    assert _contract_scope(tmp_path, selected) == "active"
-    changed("tools/src/forge_dev_tools/runner.py\n")
-    assert _contract_scope(tmp_path, selected) == "all"
-    changed("step0079/src/forge/example.py\n")
-    assert _contract_scope(tmp_path, selected) == "all"
-    regression = RunSelection(
-        {"step0079": ["static"], "step0080": ["static"]},
-        "continue-on-error",
-        "explicit",
-        "all-steps",
-    )
-    assert _contract_scope(tmp_path, regression) == "active"
-
-
-def test_contract_scope_requires_proven_comparison_base(tmp_path, monkeypatch):
-    selected = RunSelection(
-        {"step0080": ["static"]}, "fail-fast", "explicit", "qualification"
-    )
-    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
-    assert _contract_scope(tmp_path, selected) == "all"
-    base, head = "a" * 40, "b" * 40
-    event = tmp_path / "event.json"
-    event.write_text(json.dumps({"before": base, "after": head}))
-    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
-    monkeypatch.setenv("GITHUB_REF_NAME", "dev")
-    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
-
-    def git(args, **kwargs):
-        if args[1] == "rev-parse":
-            return head
-        assert args == ["git", "diff", "--name-only", base, "HEAD"]
-        return "step0080/src/forge/example.py\n"
-
-    monkeypatch.setattr("forge_dev_tools.runner.subprocess.check_output", git)
-    assert _contract_scope(tmp_path, selected) == "active"
-    event.write_text(json.dumps({"before": base, "after": "wrong"}))
-    assert _contract_scope(tmp_path, selected) == "all"
-
-
-@pytest.mark.parametrize("scope", ["active", "all"])
-def test_static_inventory_separates_api_and_tooling_without_overlap(tmp_path, scope):
+def test_static_inventory_validates_only_selected_api_owner(tmp_path):
     for name in ("step0079", "step0080"):
         (tmp_path / name / "api/modeling").mkdir(parents=True)
     (tmp_path / "step0000").mkdir()
@@ -317,7 +257,6 @@ def test_static_inventory_separates_api_and_tooling_without_overlap(tmp_path, sc
         tmp_path / "clean",
         "continue-on-error",
         tmp_path / "runtime",
-        contract_scope=scope,
     )
     by_name = {check.name: check for check in checks}
     assert str(step / "tests/static") in by_name["architecture"].command
@@ -331,21 +270,10 @@ def test_static_inventory_separates_api_and_tooling_without_overlap(tmp_path, sc
     assert {"active_api_contract", "architecture", "tooling_tests"} <= set(
         by_name["runtime_health"].needs
     )
-    if scope == "all":
-        historical = by_name["historical_api_contracts"]
-        assert historical.overlap
-        assert historical.layer == "static"
-        assert (
-            f"{module}::test_real_contracts_and_bindings[step0079]"
-            in historical.command
-        )
-        assert not any("[step0080]" in arg for arg in historical.command)
-        assert "historical_api_contracts" not in by_name["runtime_health"].needs
-    else:
-        assert "historical_api_contracts" not in by_name
+    assert "historical_api_contracts" not in by_name
 
 
-def test_historical_api_check_retains_owners_when_active_has_no_contract(tmp_path):
+def test_no_contract_does_not_validate_unselected_owners(tmp_path):
     (tmp_path / "step0001/api/modeling").mkdir(parents=True)
     step = tmp_path / "step0002"
     step.mkdir()
@@ -358,10 +286,7 @@ def test_historical_api_check_retains_owners_when_active_has_no_contract(tmp_pat
         tmp_path / "clean",
         "fail-fast",
         tmp_path / "runtime",
-        contract_scope="all",
     )
     by_name = {check.name: check for check in checks}
     assert "active_api_contract" not in by_name
-    assert any(
-        "[step0001]" in arg for arg in by_name["historical_api_contracts"].command
-    )
+    assert "historical_api_contracts" not in by_name
