@@ -131,9 +131,7 @@ def _remote_refs(repo: Path, refs: tuple[str, str]) -> dict[str, str]:
 
 
 def _git(repo: Path, *args: str, env: dict[str, str] | None = None) -> str:
-    return subprocess.check_output(
-        ["git", *args], cwd=repo, env=env, text=True
-    ).strip()
+    return subprocess.check_output(["git", *args], cwd=repo, env=env, text=True).strip()
 
 
 if __name__ == "__main__":
