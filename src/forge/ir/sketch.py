@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from forge.ir.coordinates import ScalarValue, scalar_coordinates
+from forge.ir.coordinates import ScalarValue, ScalarXYZ, coordinate, scalar_coordinates
 from forge.ir.dimensions import dimension_dict
 from forge.ir.operations.profile import Boolean2DIR, ProfileMoveIR
 from forge.ir.primitives2d.circle import Circle2DIR
@@ -22,6 +22,7 @@ from forge.ir.primitives2d.regular_polygon import RegularPolygon2DIR
 from forge.ir.primitives2d.rounded_rectangle import RoundedRectangle2DIR
 from forge.ir.primitives2d.slot import CurvedSlot2DIR, StraightSlot2DIR
 from forge.ir.primitives2d.text import Text2DIR
+from forge.ir.scalar import scale_scalar
 from forge.ir.sketch_pattern import (
     CircularPatternIR,
     RectangularPatternIR,
@@ -29,7 +30,9 @@ from forge.ir.sketch_pattern import (
     SketchOperationIR,
 )
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry.plane import Plane
+from forge.shared.geometry.frame import XYZ, Frame
+from forge.shared.geometry.plane import Plane, standard_frame
+from forge.shared.geometry.rotation import rotation_matrix
 
 if TYPE_CHECKING:
     from forge.ir.shape import Face, Reference
@@ -80,6 +83,8 @@ class SketchIR:
     entities: tuple[SketchEntityIR, ...]
     patterns: tuple[SketchOperationIR, ...] = ()
     offset: ScalarValue = 0
+    origin: ScalarXYZ | None = None
+    rotation: XYZ | None = None
 
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
@@ -103,6 +108,28 @@ class SketchIR:
                 "model_definition",
             )
         object.__setattr__(self, "offset", offset)
+        if self.origin is not None or self.rotation is not None:
+            if not isinstance(self.plane, Plane) or offset != 0:
+                raise ForgeError(
+                    "INVALID_SKETCH",
+                    "Origin and rotation require a standard Plane without offset.",
+                    "model_definition",
+                )
+        if self.origin is not None:
+            if not isinstance(self.origin, tuple) or len(self.origin) != 3:
+                raise ForgeError(
+                    "INVALID_SKETCH", "Expected an XYZ origin.", "model_definition"
+                )
+            object.__setattr__(self, "origin", scalar_coordinates(*self.origin))
+        if self.rotation is not None:
+            if not isinstance(self.rotation, tuple) or len(self.rotation) != 3:
+                raise ForgeError(
+                    "INVALID_SKETCH", "Expected XYZ rotation.", "model_definition"
+                )
+            x, y, z = self.rotation
+            object.__setattr__(
+                self, "rotation", (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z"))
+            )
         if not isinstance(self.entities, tuple) or not all(
             isinstance(entity, SketchEntityIR) for entity in self.entities
         ):
@@ -150,6 +177,37 @@ class SketchIR:
                         "model_definition",
                     )
 
+    def standard_basis(self) -> Frame:
+        """Return the authored standard-plane basis in owner coordinates."""
+        if not isinstance(self.plane, Plane):
+            raise ForgeError(
+                "INVALID_SKETCH", "Expected a standard Plane.", "model_definition"
+            )
+        basis = standard_frame(self.plane)
+        if self.rotation is None:
+            return basis
+        matrix = rotation_matrix(self.rotation)
+
+        def rotated(vector: XYZ) -> XYZ:
+            return (
+                sum(a * b for a, b in zip(matrix[0], vector, strict=True)),
+                sum(a * b for a, b in zip(matrix[1], vector, strict=True)),
+                sum(a * b for a, b in zip(matrix[2], vector, strict=True)),
+            )
+
+        return Frame(x=rotated(basis.x), y=rotated(basis.y), z=rotated(basis.z))
+
+    def standard_origin(self) -> ScalarXYZ:
+        """Return the owner-local origin without evaluating length expressions."""
+        if self.origin is not None:
+            return self.origin
+        x, y, z = self.standard_basis().z
+        return (
+            scale_scalar(self.offset, x),
+            scale_scalar(self.offset, y),
+            scale_scalar(self.offset, z),
+        )
+
     def to_dict(self) -> dict[str, object]:
         """Serialize independently of any solid or extrusion."""
         from forge.ir.shape import Face
@@ -175,6 +233,10 @@ class SketchIR:
         }
         if self.offset != 0:
             result["offset"] = dimension_dict(self.offset)
+        if self.origin is not None:
+            result["origin"] = [dimension_dict(value) for value in self.origin]
+        if self.rotation is not None:
+            result["rotation"] = list(self.rotation)
         if self.patterns:
             result["patterns"] = [pattern.to_dict() for pattern in self.patterns]
         return result
