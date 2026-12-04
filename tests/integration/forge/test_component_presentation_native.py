@@ -100,13 +100,13 @@ def test_component_copy_default_override(native_case, forge_session, native_quer
     output, command = native_case("component_presentation_copy")
     source = """
 from forge import Box, Component, Material
-petg = Material("PETG", density_g_cm3=1.27, color="#30343B")
+petg = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
 with Component("Part", material=petg, appearance="#202020"):
     seed = Box(10, 10, 5, name="Seed").with_material(
-        "Aluminum", density_g_cm3=2.7
+        "Aluminum prototype", density_g_cm3=2.7
     ).with_appearance("#112233")
     seed.copy(name="Copied").move(x=20).with_material(
-        "PETG", density_g_cm3=1.27, color="#30343B"
+        "PETG prototype", density_g_cm3=1.27, color="#30343B"
     )
 """
     with forge_session(output, command) as (forge, backend):
@@ -122,8 +122,8 @@ with Component("Part", material=petg, appearance="#202020"):
         }
         assert set(bodies) == {"Seed", "Copied"}
         for name, material, density in (
-            ("Seed", "Aluminum", 2.7),
-            ("Copied", "PETG", 1.27),
+            ("Seed", "Aluminum prototype", 2.7),
+            ("Copied", "PETG prototype", 1.27),
         ):
             body = bodies[name]
             assert body["volume_mm3"] == pytest.approx(500)
@@ -150,17 +150,32 @@ def _verify(backend, query, height):
             name, density, color, _ = expected[volume]
             assert body["volume_mm3"] == pytest.approx(volume)
             assert body["material"] == name
+            assert body["density_g_cm3"] == pytest.approx(density)
             assert body["mass_kg"] == pytest.approx(volume * density / 1e6)
             look = query(backend, "appearance.list", {"body": body["name"]})
             assert look["body"]["appearance"]["color"].upper() == color
             observed[volume] += 1
     assert observed == Counter({v: item[3] for v, item in expected.items()})
     measured = backend.measure()
-    assert measured and all(body.closed for body in measured)
+    positions = {
+        100 * height: (0, 100),
+        600: (20, 120),
+        700: (40, 140),
+        800: (30, 130),
+        900: (200,),
+    }
+    assert len(measured) == 9
+    observed_positions = Counter()
     for body in measured:
+        assert body.closed
         volume = round(body.volume_mm3)
         assert volume in expected
         assert body.volume_mm3 == pytest.approx(volume)
-        spans = tuple(b - a for a, b in zip(body.minimum, body.maximum, strict=True))
-        assert spans == pytest.approx((10, 10, volume / 100))
+        x = round((body.minimum[0] + body.maximum[0]) / 2)
+        assert body.minimum == pytest.approx((x - 5, -5, -volume / 200))
+        assert body.maximum == pytest.approx((x + 5, 5, volume / 200))
+        observed_positions[(volume, x)] += 1
+    assert observed_positions == Counter(
+        (volume, x) for volume, values in positions.items() for x in values
+    )
     return measured

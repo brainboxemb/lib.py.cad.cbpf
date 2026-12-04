@@ -30,7 +30,7 @@ class Bracket:
         return Box(20, 10, 4)
 
 bracket = Bracket().with_material(PETG).with_appearance("#202020")
-other = Bracket().with_material(Material("Aluminum", density_g_cm3=2.7))
+other = Bracket().with_material(Material("Aluminum prototype", density_g_cm3=2.7))
 linked = bracket.copy(name="Linked")
 ```
 
@@ -176,3 +176,5 @@ advance step.txt.
 ## Implementation decision
 
 Use the existing immutable MaterialIR as the value; expose `Material(name, *, density_g_cm3, color=None)` as its public construction function (no duplicate class or validation). Keep the existing Shape.with_material signature. Component context accepts typed defaults; decorated factory arguments are unchanged. Resolve explicit inherited body-copy annotations before component defaults and keep authored material-name conflict checks even when a default is shadowed. No native material is created for unused defaults. Seal the completed component on first to_ir() exposure, including placement, copy, child/feature references, configuration and parent freeze. Multi-body pattern defaults are deferred if the plan cannot guarantee a single observed body per root. No changes to production or catalog.
+
+Design-owned materials retain the existing S69 native conflict policy: a built-in material name (for example Aluminum) is not a custom material definition. The first native copy test correctly rejected that collision before geometry; use a distinct authored name. Do not weaken existing validation to pass the test.
