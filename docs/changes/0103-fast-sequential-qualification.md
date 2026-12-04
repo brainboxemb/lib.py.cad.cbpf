@@ -228,3 +228,38 @@ actual failures. GitHub schedules only execute from the default branch (main);
 the dev candidate's schedule is not active until separately promoted or installed
 on main. No unapproved main promotion. This deliberately changes the old
 historical acceptance policy; active contract checks and all native gates remain.
+
+## Follow-up — eliminate redundant active API example invocations
+
+#351 accepted at 24d5b525a100c0ec933fcb379c6c8835db3d4c6c. Its final
+ready qualification 47287844889 passed with three workers and all 392
+primary native nodes. Draft 47287597157 took 35.2 s, compared with 58.7 s
+in the #350 shared-tooling draft; no historical gate was executed. Full
+ready run took 206.3 s (141.4 s backend), demonstrating considerable
+host variance, not a controlled comparison with the previous 127.7 s
+permanent qualification. Daily historical maintenance is not yet scheduled
+on the default branch.
+
+The published active S80 modeling.json contains 112 operations, 179 example
+references and only 126 distinct exact source strings (22 repeated groups,
+53 duplicate invocations, no conflicting expected IR in the repeated groups).
+Execute each distinct exact source once per qualification in a fresh isolated
+clean-install process and temporary directory. Reuse its observed stdout only
+within that invocation of contract_examples. Compare independently against
+every original expected IR, including aliases with differing expectations;
+any mismatch still fails. Retain all per-operation evidence paths and PASS
+lines in original contract order. Log reference and process counts. No persistent
+cache, fixture changes, snapshot changes, native test changes or worker changes.
+Test duplicate references, conflicting expectations and exact-text distinction.
+Measure full qualification and API example elapsed time; do not infer a 29.6%
+wall-time improvement merely from the eliminated process count.
+
+Native inventory audit: accepted #350 manifest 127.731 s total, backend
+82.861 s, 392 nodes / 73 modules / 236.202 s aggregate test durations.
+Tube family (32.184 s), Shell (20.079 s) and Hole composition (13.415 s)
+account for 65.678 s aggregate, around 28%. Direct probe modules cost little
+and some supply public composition proofs. Next prioritize actual expensive
+overlap, retaining direct kernel geometry, unique helper placement, signed
+extrusion, native edit and evidence contracts. Do not edit frozen S80 to
+change its test scope; apply reviewed native test rationalization in a new
+snapshot, not a silent shared override. #349 remains parked.
