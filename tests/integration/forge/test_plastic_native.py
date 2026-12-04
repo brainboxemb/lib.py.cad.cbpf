@@ -60,6 +60,10 @@ def _verify(backend, kind, size, base):
 
 @pytest.mark.parametrize("kind", list(_CASES))
 def test_native_plastic_saved_edit(kind, native_case, native_session, native_query):
+    """Given: A production plastic feature on a receiving body.
+    When: Apply it natively, save, reopen and edit its dimension.
+    Then: The receiver remains closed and matches the expected solid geometry.
+    """
     receiver, feature, initial, edited, base = _CASES[kind]
     source = (
         "from forge import BOTTOM, Box, Boss, Faces, Lip, Rest, SnapFit\n"
