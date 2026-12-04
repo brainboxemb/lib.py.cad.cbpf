@@ -62,7 +62,10 @@ collections:
   curved-slots:
     - test_curved_slots_native.py
     - test_slot_family_native.py
+  mounting-rail:
+    - test_mounting_rail_native.py
 dependencies:
+  tests/backend/test_mounting_rail_native.py: [mounting-rail]
   tests/backend/test_curved_slots_native.py: [curved-slots]
   tests/backend/test_slot_family_native.py: [curved-slots, straight-slots]
   tests/backend/test_parameter_publication_native.py: [parameter-publication]

@@ -1,3 +1,3 @@
-# Step0050 — Curved slot family
+# Step0051 — Flat parametric M8 mounting rail
 
-Approved change 0073. Both production signatures; native geometry and expanded symbolic feasibility pending qualification. Slot examples demonstrate material removal. See [model authoring](model-authoring.md).
+Approved consumer #175. Real strip with three native sketch patterns and one editable length. No folded sheet-metal geometry in this step. Full qualification pending.

@@ -1,3 +1,3 @@
-# Step0050 design log
+# Step0051 design log
 
-Maintainer approved curved slots and native symbolic feasibility 2026-12-02. Preserve production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 signatures. Probe dimensioned native radius and sweep with fixed center and positive X start. Unsupported symbolic point expressions must diagnose. Public examples cut actual material; positive extrusion remains valid and is independently tested. No historical snapshot changes. Reconcile against accepted S49 before acceptance.
+Use catalog dimensions and fixed Y=0 datum. Real SlotOverall2D profiles, associative count expressions and fixed dimensioned pitch constants. Test native length changes 250 → 350 → 150 → 1000 mm without recompiling. Prior probe #179 exposed construction identity and count=1 edge cases; diagnose without weakening volume or location checks. Stacked on S50 pending acceptance.

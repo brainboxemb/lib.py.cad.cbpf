@@ -81,3 +81,7 @@ Forge loads trusted Python source, parses and preprocesses eligible declarations
 ## Profiles versus material operations
 
 A slot is a closed planar profile, not an automatic subtractive feature. To make a physical slot, use a sketch on an existing body and subtract the extrusion. A standalone positive extrusion is valid for a matching key or an independent Boolean tool, so it is not an error or warning. Through-all requires a target. Public slot examples use real cutouts; standalone extrusions are retained as analytic verification fixtures.
+
+## Parametric mounting rail (S51)
+
+The mounting rail uses a fixed start anchor, a single length_mm input and three native sketch patterns. Count expressions derive from the last complete opening, not from the number of complete repeat units. See the mounting_rail_m8 example. No Python loop creates hole copies.
