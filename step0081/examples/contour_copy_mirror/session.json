@@ -1,0 +1,507 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.54.1"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Independent contours",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Independent contours\",\n  \"projected\": null,\n  \"sketch\": 1,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                10,
+                15
+              ],
+              [
+                22,
+                15
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                10,
+                23
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\",\n      \"l2.end\",\n      \"l3.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\"\n  ],\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.fillet",
+          "params": {
+            "a": "l4",
+            "b": "l1",
+            "radius": 2.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\",\n    \"k2\",\n    \"k3\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\",\n      \"k2\"\n    ],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [\n      \"k3\"\n    ],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"a1.center\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"moved_to_virtual_corner\": [],\n  \"param\": \"d1\",\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  },\n  \"virtual_corners\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                40,
+                5
+              ],
+              [
+                52,
+                5
+              ],
+              [
+                52,
+                13
+              ],
+              [
+                40,
+                13
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l5\",\n      \"l6\",\n      \"l7\",\n      \"l8\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l5.start\",\n      \"l5.end\",\n      \"l6.end\",\n      \"l7.end\"\n    ]\n  },\n  \"curves\": [\n    \"l5\",\n    \"l6\",\n    \"l7\",\n    \"l8\"\n  ],\n  \"sketch\": {\n    \"dof\": 16,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.fillet",
+          "params": {
+            "a": "l8",
+            "b": "l5",
+            "radius": 2.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k4\",\n    \"k5\",\n    \"k6\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k4\",\n      \"k5\"\n    ],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [\n      \"k6\"\n    ],\n    \"points\": [\n      \"p3\",\n      \"p4\",\n      \"a2.center\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"moved_to_virtual_corner\": [],\n  \"param\": \"d2\",\n  \"sketch\": {\n    \"dof\": 16,\n    \"solved\": true\n  },\n  \"virtual_corners\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                -10,
+                5
+              ],
+              [
+                -22,
+                5
+              ],
+              [
+                -22,
+                13
+              ],
+              [
+                -10,
+                13
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l9\",\n      \"l10\",\n      \"l11\",\n      \"l12\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l9.start\",\n      \"l9.end\",\n      \"l10.end\",\n      \"l11.end\"\n    ]\n  },\n  \"curves\": [\n    \"l9\",\n    \"l10\",\n    \"l11\",\n    \"l12\"\n  ],\n  \"sketch\": {\n    \"dof\": 24,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.fillet",
+          "params": {
+            "a": "l12",
+            "b": "l9",
+            "radius": 2.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k7\",\n    \"k8\",\n    \"k9\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k7\",\n      \"k8\"\n    ],\n    \"curves\": [\n      \"a3\"\n    ],\n    \"dimensions\": [\n      \"k9\"\n    ],\n    \"points\": [\n      \"p5\",\n      \"p6\",\n      \"a3.center\"\n    ]\n  },\n  \"curves\": [\n    \"a3\"\n  ],\n  \"moved_to_virtual_corner\": [],\n  \"param\": \"d3\",\n  \"sketch\": {\n    \"dof\": 24,\n    \"solved\": true\n  },\n  \"virtual_corners\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 3,\n  \"sketch\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"a\": 3,\n      \"b\": 4,\n      \"id\": \"k1\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 4,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"2\",\n      \"id\": \"k3\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d1\",\n      \"type\": \"radius\",\n      \"value\": 2.0\n    },\n    {\n      \"a\": 8,\n      \"b\": 9,\n      \"id\": \"k4\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 9,\n      \"id\": \"k5\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 9,\n      \"expression\": \"2\",\n      \"id\": \"k6\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d2\",\n      \"type\": \"radius\",\n      \"value\": 2.0\n    },\n    {\n      \"a\": 13,\n      \"b\": 14,\n      \"id\": \"k7\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 10,\n      \"b\": 14,\n      \"id\": \"k8\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 14,\n      \"expression\": \"2\",\n      \"id\": \"k9\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d3\",\n      \"type\": \"radius\",\n      \"value\": 2.0\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        22.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        12.0,\n        15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        22.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        22.0,\n        15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        10.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        22.0,\n        23.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p1\",\n      \"end_at\": [\n        10.0,\n        17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        10.0,\n        23.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        12.0,\n        17.0\n      ],\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        12.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 2.0,\n      \"start\": \"p1\",\n      \"start_at\": [\n        10.0,\n        17.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l5.end\",\n      \"end_at\": [\n        52.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        42.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l6.end\",\n      \"end_at\": [\n        52.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6\",\n      \"start\": \"l5.end\",\n      \"start_at\": [\n        52.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l7.end\",\n      \"end_at\": [\n        40.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7\",\n      \"start\": \"l6.end\",\n      \"start_at\": [\n        52.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p3\",\n      \"end_at\": [\n        40.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8\",\n      \"start\": \"l7.end\",\n      \"start_at\": [\n        40.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        42.0,\n        7.0\n      ],\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        42.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 2.0,\n      \"start\": \"p3\",\n      \"start_at\": [\n        40.0,\n        7.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l9.end\",\n      \"end_at\": [\n        -22.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l9\",\n      \"start\": \"p6\",\n      \"start_at\": [\n        -12.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l10.end\",\n      \"end_at\": [\n        -22.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l10\",\n      \"start\": \"l9.end\",\n      \"start_at\": [\n        -22.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l11.end\",\n      \"end_at\": [\n        -10.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l11\",\n      \"start\": \"l10.end\",\n      \"start_at\": [\n        -22.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        -10.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l12\",\n      \"start\": \"l11.end\",\n      \"start_at\": [\n        -10.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        -12.0,\n        7.0\n      ],\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        -10.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 2.0,\n      \"start\": \"p6\",\n      \"start_at\": [\n        -12.0,\n        5.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 24,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 1,\n  \"links\": [],\n  \"name\": \"Independent contours\",\n  \"planar_dof\": 24,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        22.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        22.0,\n        15.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        22.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        22.0,\n        23.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        23.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        17.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        12.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        12.0,\n        15.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        12.0,\n        17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        12.0,\n        17.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        52.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5.end\",\n      \"link\": null,\n      \"world\": [\n        52.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        52.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6.end\",\n      \"link\": null,\n      \"world\": [\n        52.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        40.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7.end\",\n      \"link\": null,\n      \"world\": [\n        40.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        40.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        40.0,\n        7.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        42.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        42.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        42.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        42.0,\n        7.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -22.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l9.end\",\n      \"link\": null,\n      \"world\": [\n        -22.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -22.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l10.end\",\n      \"link\": null,\n      \"world\": [\n        -22.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l11.end\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        7.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        7.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 95.1415926535898,\n      \"centroid_sketch\": [\n        16.050219510841536,\n        19.03213083497937\n      ],\n      \"curves\": [\n        \"l1\",\n        \"l2\",\n        \"l3\",\n        \"l4\",\n        \"a1\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    },\n    {\n      \"area_mm2\": 95.1415926535898,\n      \"centroid_sketch\": [\n        46.050219510841536,\n        9.032130834979363\n      ],\n      \"curves\": [\n        \"l5\",\n        \"l6\",\n        \"l7\",\n        \"l8\",\n        \"a2\"\n      ],\n      \"holes\": [],\n      \"index\": 1\n    },\n    {\n      \"area_mm2\": 95.1415926535898,\n      \"centroid_sketch\": [\n        -16.05021951084153,\n        9.03213083497936\n      ],\n      \"curves\": [\n        \"l9\",\n        \"a3\",\n        \"l12\",\n        \"l11\",\n        \"l10\"\n      ],\n      \"holes\": [],\n      \"index\": 2\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"a\": 3,\n      \"b\": 4,\n      \"id\": \"k1\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 4,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"2\",\n      \"id\": \"k3\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d1\",\n      \"type\": \"radius\",\n      \"value\": 2.0\n    },\n    {\n      \"a\": 8,\n      \"b\": 9,\n      \"id\": \"k4\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 9,\n      \"id\": \"k5\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 9,\n      \"expression\": \"2\",\n      \"id\": \"k6\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d2\",\n      \"type\": \"radius\",\n      \"value\": 2.0\n    },\n    {\n      \"a\": 13,\n      \"b\": 14,\n      \"id\": \"k7\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 10,\n      \"b\": 14,\n      \"id\": \"k8\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 14,\n      \"expression\": \"2\",\n      \"id\": \"k9\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d3\",\n      \"type\": \"radius\",\n      \"value\": 2.0\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        22.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        12.0,\n        15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        22.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        22.0,\n        15.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        10.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        22.0,\n        23.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p1\",\n      \"end_at\": [\n        10.0,\n        17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        10.0,\n        23.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        12.0,\n        17.0\n      ],\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        12.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 2.0,\n      \"start\": \"p1\",\n      \"start_at\": [\n        10.0,\n        17.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l5.end\",\n      \"end_at\": [\n        52.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        42.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l6.end\",\n      \"end_at\": [\n        52.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6\",\n      \"start\": \"l5.end\",\n      \"start_at\": [\n        52.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l7.end\",\n      \"end_at\": [\n        40.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7\",\n      \"start\": \"l6.end\",\n      \"start_at\": [\n        52.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p3\",\n      \"end_at\": [\n        40.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8\",\n      \"start\": \"l7.end\",\n      \"start_at\": [\n        40.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        42.0,\n        7.0\n      ],\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        42.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 2.0,\n      \"start\": \"p3\",\n      \"start_at\": [\n        40.0,\n        7.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l9.end\",\n      \"end_at\": [\n        -22.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l9\",\n      \"start\": \"p6\",\n      \"start_at\": [\n        -12.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l10.end\",\n      \"end_at\": [\n        -22.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l10\",\n      \"start\": \"l9.end\",\n      \"start_at\": [\n        -22.0,\n        5.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l11.end\",\n      \"end_at\": [\n        -10.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l11\",\n      \"start\": \"l10.end\",\n      \"start_at\": [\n        -22.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        -10.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l12\",\n      \"start\": \"l11.end\",\n      \"start_at\": [\n        -10.0,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        -12.0,\n        7.0\n      ],\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        -10.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 2.0,\n      \"start\": \"p6\",\n      \"start_at\": [\n        -12.0,\n        5.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 24,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 1,\n  \"links\": [],\n  \"name\": \"Independent contours\",\n  \"planar_dof\": 24,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        22.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        22.0,\n        15.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        22.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        22.0,\n        23.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        23.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        23.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        10.0,\n        17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        10.0,\n        17.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        12.0,\n        15.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        12.0,\n        15.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        12.0,\n        17.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        12.0,\n        17.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        52.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5.end\",\n      \"link\": null,\n      \"world\": [\n        52.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        52.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6.end\",\n      \"link\": null,\n      \"world\": [\n        52.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        40.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7.end\",\n      \"link\": null,\n      \"world\": [\n        40.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        40.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        40.0,\n        7.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        42.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        42.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        42.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        42.0,\n        7.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -22.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l9.end\",\n      \"link\": null,\n      \"world\": [\n        -22.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -22.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l10.end\",\n      \"link\": null,\n      \"world\": [\n        -22.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l11.end\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        -10.0,\n        7.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        5.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        7.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        7.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 95.1415926535898,\n      \"centroid_sketch\": [\n        16.050219510841536,\n        19.03213083497937\n      ],\n      \"curves\": [\n        \"l1\",\n        \"l2\",\n        \"l3\",\n        \"l4\",\n        \"a1\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    },\n    {\n      \"area_mm2\": 95.1415926535898,\n      \"centroid_sketch\": [\n        46.050219510841536,\n        9.032130834979363\n      ],\n      \"curves\": [\n        \"l5\",\n        \"l6\",\n        \"l7\",\n        \"l8\",\n        \"a2\"\n      ],\n      \"holes\": [],\n      \"index\": 1\n    },\n    {\n      \"area_mm2\": 95.1415926535898,\n      \"centroid_sketch\": [\n        -16.05021951084153,\n        9.03213083497936\n      ],\n      \"curves\": [\n        \"l9\",\n        \"a3\",\n        \"l12\",\n        \"l11\",\n        \"l10\"\n      ],\n      \"holes\": [],\n      \"index\": 2\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0081/native-workers/worker-1/examples/contour_copy_mirror/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 15248,\n  \"cache_not_saved\": \"Model cache not saved: there are no evaluated bodies to cache; opening this design will rebuild its model.\",\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.forge.DEV/lib.py.cad.forge.DEV/build/step0081/native-workers/worker-1/examples/contour_copy_mirror/model.sc\",\n  \"warnings\": [\n    \"Model cache not saved: there are no evaluated bodies to cache; opening this design will rebuild its model.\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "screenshot",
+        "arguments": {
+          "view": "top",
+          "width": 800,
+          "height": 600,
+          "grid": false,
+          "axes": false
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYAAACadoJwAAAz0UlEQVR4Ae3AA6AkWZbG8f937o3IzKdyS2Oubdu2bdu2bdu2bWmMnpZKr54yMyLu+Xa3anqmhztr1a/u7i/NVVddddVVV1111VVXXXXVfz6Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0EFc9VVV1111VVXXXXVVVdd9V+A4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlRz1VVXXXXVVVddddVVV131X4Lgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0q5qqrrrrqqquuuuqqq6666r8CwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfgwrmqquuuuqqq6666qqrrrrqvwDBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoGKuuuqqq6666qqrrrrqqqv+KxBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+Daq666qqrrrrqqquuuuqqq/5LUMFcddVVV1111VVXXXXVVVf9FyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUzFVXXXXVVVddddVVV1111X8Fgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/Daq56qqrrrrqqquuuuqqq676L0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/deggrnqqquuuuqqq6666qqrrvovQMVcddVVV1111VVXXXXVVVf9VyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQwVx11VVXXXXVVVddddVVV/0XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BxVx11VVXXXXVVVddddVVV/1XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BtVcddVVV1111VVXXXXVVVf9lyC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw0qmKuuuuqqq6666qqrrrrqqv8CBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlTMVVddddVVV1111VVXXXXVfwWCq6666qqrrrrqqquuuuqq/xpUc9VVV1111VVXXXXVVVdd9V+C4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlQwV1111VVXXXXVVVddddVV/wUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BNVddddVVV1111VVXXXXVVf8lqJirrrrqqquuuuqqq6666qr/CgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8G1Vx11VVXXXXVVVddddVVV/2XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg4rNVVddddVVV1111VVXXXXVfwGCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XoJqrrrrqqquuuuqqq6666qr/EgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0HFXHXVVVddddVVV1111VVX/VcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKpirrrrqqquuuuqqq6666qr/AgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbVXHXVVVddddVVV1111VVX/ZcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVMxVV1111VVXXXXVVVddddV/BYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xpUY6666qqrrrrqqquuuuqqq/4LEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NaiYq6666qqrrrrqqquuuuqq/woEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Nqrnqqquuuuqqq6666qqrrvovQXDVVVddddVVV1111VVXXfVfg8pVV1111VX/a3z/93wny+USxAtmrhD/5YT4l5gXlRHi38M8f3bymMe+OK/xmq/NVVddddVV/6XQM+46b6666qqrrvof79LuLq/7mq/EVf8xrrnmWn7p13+Xq6666qqr/ktRueqqq6666n+F2nUAvOVbvx3v8V7vy4vCGMyzGIN5LgbAAOYBzP1sXgBj8y8wD2SDBDYvIgMCzHMSYJ6TAPOcBBgQV5gPeN/3YL5YcNVVV1111X85KlddddVVV/2vcuz4cR76sIdz1b9dieCqq6666qr/FlSuuuqqq676X8JcZq76DyCuuuqqq676b0AFc9VVV1111f8mBsxV/3YGDIC56qqrrrrqvxSVq6666qqr/pcwV/3HEFddddVVV/03oXLVVVddddVV/8+Yq6666qqr/ptQMVddddVVV/1vYJ7NXPUfwVx11VVXXfVfi8pVV1111VVX/T8jrrrqqquu+m9C5aqrrrrqqv8dzFX/QcxVV1111VX/TQiuuuqqq6666qqrrrrqqqv+a1C56qqrrrrqfwdx1VVXXXXVVf/bEVx11VVXXXXVVVddddVVV/3XoJqrrrrqqqv+NzBXGDBX/UcwV1111VVX/RejctVVV1111f8q4qqrrrrqqqv+1yK46qqrrrrqqquuuuqqq676r0Hlqquuuuqqq/4/srnqqquuuuq/HJWrrrrqqqv+lxBX/QcxIHHVVVddddV/OSpXXXXVVVdd9f+NAJurrrrqqqv+y1G56qqrrrrqfwVxP3HVfwRx1VVXXXXVfzkqV1111VVX/e8irvr3MiBz1VVXXXXVfzkqV1111VVX/e8grvqPZK666qqrrvqvR+Wqq6666qr/JQSAuOrfTYDEVVddddVV/+WoXHXVVVddddX/RzZXXXXVVVf9l6Ny1VVXXXXV/wrimSSu+ncygLjqqquuuuq/HJWrrrrqqqv+dxBX/UeSueqqq6666r8cFXPVVVddddX/BhYAAjBX/XsZMFddddVVV/3XooK56qqrrrrqfwPzbOaq/wjmqquuuuqq/1JUrrrqqquu+l9GXHXVVVddddX/UlSuuuqqq676X8IASFz17yWuuuqqq67670E1V1111VVX/W9grrDBXPXvYjBgrrrqqquu+i9G5aqrrrrqqv8dzFVXXXXVVVf9b0flqquuuuqqq/4fElddddVVV/03oHLVVVddddX/Cuaq/zACc9VVV1111X8DKlddddVVV/0vY6769xNXXXXVVVf9N6By1VVXXXXVVf/fmKuuuuqqq/57ULnqqquuuuqq/4/EVVddddVV//Wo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1VVXXXXVVVddddVV/zWo5qqrrrrqqquuuuqqq6666r8EwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg4q56qqrrrrqqquuuuqqq676r0Bw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/degGnPVVVddddVVV1111VVXXfVfgOCqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Pgqquuuuqqq6666qqrrrrqvwYVc9VVV1111VVXXXXVVVdd9V+B4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rUM1VV1111VVXXXXVVVddddV/CYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4MK5qqrrrrqqquuuuqqq6666r8AwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rUDFXXXXVVVddddVVV1111VX/FQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Nqrrrqqquuuuqqq6666qqr/ksQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BhWbq6666qqrrrrqqquuuuqq/wIEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQzVVXXXXVVVddddVVV1111X8Jgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4OKueqqq6666qqrrrrqqquu+q9ANVddddVVV1111VVXXXXVVf8lCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQQVz1VVXXXXVVVddddVVV131X4Dgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVHPVVVddddVVV1111VVXXfVfguCqq6666qqrrrrqqquuuuq/BhVz1VVXXXXVVVddddVVV131X4Hgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+DCuaqq6666qqrrrrqqquuuuq/AMFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1DNVVddddVVV1111VVXXXXVfwmCq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/mtQMVddddVVV1111VVXXXXVVf8VCK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf91yC46qqrrrrqqquuuuqqq676r0Fw1VVXXXXVVVddddVVV131X4Nqrrrqqquuuuqqq6666qqr/ktQwVx11VVXXXXVVVddddVVV/0XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BhVz1VVXXXXVVVddddVVV131X4Hgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Nqrnqqquuuuqqq6666qqrrvovQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1AxV1111VVXXXXVVVddddVV/xWoYK666qqrrrrqqquuuuqqq/4LEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/Najmqquuuuqqq6666qqrrrrqvwTBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GFXPVVVddddVVV1111VVXXfVfgeCqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+a1DBXHXVVVddddVVV1111VVX/Regmquuuuqqq6666qqrrrrqqv8SBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GgRXXXXVVVddddVVV1111VX/NQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916Birrrqqquuuuqqq6666qqr/isQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+Daq666qqrrrrqqquuuuqqq/5LEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/BsFVV1111VVXXXXVVVddddV/DSqYq6666qqrrrrqqquuuuqq/wIEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8NKuaqq6666qqrrrrqqquuuuq/AsFVV1111VVXXXXVVVddddV/DYKrrrrqqquuuuqqq6666qr/GlRz1VVXXXXVVVddddVVV131X4Lgqquuuuqqq6666qqrrrrqvwbBVVddddVVV1111VVXXXXVfw2Cq6666qqrrrrqqquuuuqq/xoEV1111VVXXXXVVVddddVV/zUIrrrqqquuuuqqq6666qqr/msQXHXVVVddddVVV1111VVX/dcguOqqq6666qqrrrrqqquu+q9BcNVVV1111VVXXXXVVVdd9V+D4Kqrrrrqqquuuuqqq6666r8GwVVXXXXVVVddddVVV1111X8Ngquuuuqqq6666qqrrrrqqv8aVDBXXXXVVVddddVVV1111VX/BQiuuuqqq6666qqrrrrqqqv+axBcddVVV1111VVXXXXVVVf916Birrrqqquuuuqqq6666qqr/itQzVVXXXXVVVddddVVV1111X8Jgquuuuqqq6666qqrrrrqqv8aBFddddVVV1111VVXXXXVVf81CK666qqrrrrqqquuuuqqq/5rEFx11VVXXXXVVVddddVVV/3XILjqqquuuuqqq6666qqrrvqvQXDVVVddddVVV1111VVXXfVfg+Cqq6666qqrrrrqqquuuuq/Bv8IFsySvgJZw9wAAAAASUVORK5CYII=",
+            "mimeType": "image/png",
+            "type": "image"
+          },
+          {
+            "text": "{\"bytes\":13322,\"height\":600,\"path\":null,\"renderer\":\"cpu\",\"source\":\"model\",\"warning\":\"drawn by the CPU rasterizer (no GPU adapter qualified, or SOLIDCRAFT_GPU=cpu): surface analysis colours, highlights and legends are not drawn; `solidcraft-cli gpu` lists the adapters\",\"width\":800}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
