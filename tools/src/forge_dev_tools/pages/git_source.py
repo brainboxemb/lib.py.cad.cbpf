@@ -85,6 +85,8 @@ class GitSource:
                 "tests",
                 "examples",
                 "api",
+                "docs/specifications",
+                "docs/verification",
                 "api-bindings.yml",
                 "api-concepts.yml",
                 "composition.yml",
