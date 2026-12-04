@@ -33,8 +33,9 @@ from forge.ir.model import ModelIR
 @pytest.mark.parametrize("kind", ["vertex", "profile"])
 def test_named_edges(plane, kind):
     output, command = _runtime(f"named_{plane.value}_{kind}")
+    v = -40 if plane is Plane.XZ else 40
     with Sketch(plane=plane) as sketch:
-        Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))])
+        Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, v)), ("d", (0, v))])
     body = sketch.extrude(15, dir=Direction.BOTH)
     if kind == "vertex":
         model = body.fillet(2, edges=Edges.from_vertices(body.vertices["b"]))
@@ -60,10 +61,10 @@ def test_consumer_corner_bracket_named_chain():
             [
                 ("inside", (0, 0)),
                 ("tip", (60, 0)),
-                ("o_tip", (60, -12)),
-                ("o_top", (-12, -12)),
-                ("o_back", (-12, 60)),
-                ("v_tip", (0, 60)),
+                ("o_tip", (60, 12)),
+                ("o_top", (-12, 12)),
+                ("o_back", (-12, -60)),
+                ("v_tip", (0, -60)),
             ]
         )
     body = sketch.extrude(24, dir=Direction.BOTH)
@@ -217,7 +218,7 @@ def _wall_hook_derived_edge_history(mode):
         ("back_upper_outer", (0, 57)),
     )
     with Sketch("Wall hook outline", plane=Plane.XZ) as outline:
-        Polygon2D([(name, (x, -z)) for name, (x, z) in world])
+        Polygon2D([(name, (x, z)) for name, (x, z) in world])
     body = outline.extrude(15, dir=Direction.BOTH)
     selection = (
         Edges.from_vertices(*body.vertices.names)
@@ -228,7 +229,7 @@ def _wall_hook_derived_edge_history(mode):
     diagonal = 6 * math.sqrt(2)
     window = ((6, diagonal), (26 - (diagonal - 6), 26), (6, 26))
     with Sketch("Wall hook window", plane=Plane.XZ) as sketch:
-        Polygon2D([(x, -z) for x, z in window])
+        Polygon2D([(x, z) for x, z in window])
     body = body - sketch.extrude(15, dir=Direction.BOTH)
     body = body.fillet(2, edges=[(x, 0, z) for x, z in window])
     model = body.chamfer(1.5, edges=Edges.from_faces(Faces.FRONT, Faces.BACK))

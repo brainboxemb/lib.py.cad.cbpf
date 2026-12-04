@@ -44,19 +44,19 @@ window_top_z_mm = crossbar_z_mm - rib_mm
 window_left_bottom_z_mm = diagonal_offset_mm
 window_right_top_x_mm = window_top_z_mm - diagonal_offset_mm + rib_mm
 
-# Sketch XZ coordinates are (X, -Z).
+# Sketch XZ coordinates are (X, Z).
 with Sketch("Outline", plane=Plane.XZ) as sketch:
     Polygon2D(
         [
             (0, 0),
             (rib_mm, 0),
-            (right_outer_x_mm, -right_outer_bottom_z_mm),
-            (right_outer_x_mm, -right_top_z_mm),
-            (right_inner_x_mm, -right_top_z_mm),
-            (right_inner_x_mm, -crossbar_z_mm),
-            (rib_mm, -crossbar_z_mm),
-            (rib_mm, -overall_height_mm),
-            (0, -overall_height_mm),
+            (right_outer_x_mm, right_outer_bottom_z_mm),
+            (right_outer_x_mm, right_top_z_mm),
+            (right_inner_x_mm, right_top_z_mm),
+            (right_inner_x_mm, crossbar_z_mm),
+            (rib_mm, crossbar_z_mm),
+            (rib_mm, overall_height_mm),
+            (0, overall_height_mm),
         ]
     )
 
@@ -66,9 +66,9 @@ body = body.fillet(profile_fillet_mm, edges=Edges.parallel(Axis.Y))
 with Sketch("Window", plane=Plane.XZ) as sketch:
     Polygon2D(
         [
-            (rib_mm, -window_left_bottom_z_mm),
-            (window_right_top_x_mm, -window_top_z_mm),
-            (rib_mm, -window_top_z_mm),
+            (rib_mm, window_left_bottom_z_mm),
+            (window_right_top_x_mm, window_top_z_mm),
+            (rib_mm, window_top_z_mm),
         ]
     )
 

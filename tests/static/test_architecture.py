@@ -682,7 +682,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.extrude",
             "forge.ir.sketch",
         },
-        "shared/geometry/plane.py": {"enum"},
+        "shared/geometry/plane.py": {"enum", "forge.shared.geometry.frame"},
         "shared/geometry/frame.py": {"__future__", "math", "dataclasses"},
         "shared/geometry/vector.py": {
             "math",
@@ -1065,6 +1065,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "forge.shared.geometry.plane",
             "forge.backend.solidcraft.translators.primitives2d.slot",
             "forge.backend.solidcraft.translators.primitives2d.rounded_rectangle",
             "forge.backend.solidcraft.translators.primitives2d.ellipse",

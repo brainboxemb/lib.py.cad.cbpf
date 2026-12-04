@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0065'); "
+        "assert not requires('forge-dev-step0066'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -327,7 +327,7 @@ def test_sketch_ir_and_scripted_connector() -> None:
         ("extrude_negative", "Profile1", "XY", 40, "negative", None, ()),
         ("extrude_symmetric", "Profile1", "XY", 40, "symmetric", None, ()),
         ("extrude_interval", "Profile1", "XY", 30, "positive", 10, ()),
-        ("extrude_xz", "Side", "XZ", 40, "positive", None, ()),
+        ("extrude_xz", "Side", "XZ", 40, "negative", None, ()),
         ("extrude_tube", "Tube", "XY", 40, "positive", None, ()),
         ("extrude_cut", "Profile1", "XY", 40, "positive", None, (RECTANGLE,)),
         (
@@ -428,10 +428,21 @@ def _fixture(case, name, plane, distance, direction, distance2, selection):
     fixture = json.loads(
         (STEP / "examples/sketch_plate/connector-fixture.json").read_text()
     )[:2]
+    sketch_params = {"name": name, "plane": plane}
+    if plane == "XZ":
+        sketch_params = {
+            "name": name,
+            "plane": {
+                "origin": [0, 0, 0],
+                "x_dir": [1, 0, 0],
+                "y_dir": [0, 0, 1],
+            },
+            "frame": "component",
+        }
     _exchange(
         fixture,
         "sketch.create",
-        {"name": name, "plane": plane},
+        sketch_params,
         {
             "sketch": 71,
             "name": name,

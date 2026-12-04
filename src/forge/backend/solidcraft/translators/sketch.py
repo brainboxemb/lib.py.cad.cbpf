@@ -31,6 +31,7 @@ from forge.backend.solidcraft.translators.sketch_pattern import translate_patter
 from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.plane import Plane, standard_frame
 
 
 class SketchTranslator:
@@ -79,6 +80,18 @@ class SketchTranslator:
             )
         elif isinstance(sketch.plane, Reference):
             frame = sketch.plane.frame()
+            create = SketchCreateCommand(
+                sketch.name,
+                {
+                    "origin": list(frame.point),
+                    "x_dir": list(frame.x),
+                    "y_dir": list(frame.y),
+                },
+                frame="component",
+            )
+        elif sketch.plane is Plane.XZ:
+            # Native XZ has the opposite vertical axis; use the neutral frame.
+            frame = standard_frame(sketch.plane)
             create = SketchCreateCommand(
                 sketch.name,
                 {

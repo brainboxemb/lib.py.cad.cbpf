@@ -1,3 +1,3 @@
-# Step0065 — Composed semantic edges and segment endpoints
+# Step0066 — Intuitive standard sketch plane orientation
 
-Changes 0087–0088, #260/#265. Candidate only, based on unqualified S64.
+Change 0089, #268. Candidate: deliberate XZ convention correction. Use the same local directional authoring on every sketch; preserve right-handed frames and independent geometry regressions. Qualification pending.

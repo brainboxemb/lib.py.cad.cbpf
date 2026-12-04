@@ -16,10 +16,9 @@ from forge.ir.model import ModelIR
 def test_named_contour_native_probe(plane):
     output, command = _runtime("named_contour_probe_" + plane.value)
     width = Parameter("width_mm", 60)
+    v = -40 if plane is Plane.XZ else 40
     with Sketch("Named contour", plane=plane) as sketch:
-        Polygon2D(
-            [("a", (0, 0)), ("b", (width, 0)), ("c", (width, 40)), ("d", (0, 40))]
-        )
+        Polygon2D([("a", (0, 0)), ("b", (width, 0)), ("c", (width, v)), ("d", (0, v))])
     model = sketch.extrude(15, dir=Direction.BOTH)
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
