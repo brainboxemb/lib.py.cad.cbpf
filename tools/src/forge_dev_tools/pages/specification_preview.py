@@ -40,7 +40,9 @@ def render_preview(
         status = "Source-only candidate preview; no executed test evidence."
     else:
         data, specs, report, manifest = observed
-        status = f"Candidate qualification: {manifest['result']}; not an accepted release."
+        status = (
+            f"Candidate qualification: {manifest['result']}; not an accepted release."
+        )
     data["source_sha"] = source_sha
     data["qualification"] = status
     data["specifications"] = specs
