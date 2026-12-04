@@ -3,6 +3,8 @@ name: circular_pattern
 form: method
 summary: Create a native circular body or feature pattern.
 description: |
+  Alignment is start, center or end; the original stays fixed. Reversal
+  flips placement and the extra side of an even centered count.
   Counts include the original. Without feature=, copies are distinct bodies
   and the result is terminal. With feature=, repeat one named cut in the
   source history. No per-instance suppression is qualified.
@@ -20,7 +22,7 @@ parameters:
   - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
   - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Angular extent in degrees.}
   - {name: axis, type: "Axis | Vector", kind: keyword-only, default: Axis.Z, default_kind: symbol, description: Axis through owner origin.}
-  - {name: alignment, type: "str", kind: keyword-only, default: right, description: Position of the original.}
+  - {name: alignment, type: "str", kind: keyword-only, default: start, description: Start (default), center or end position of the original.}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Repeat the named cut instead of copying the body.}
 returns: Shape

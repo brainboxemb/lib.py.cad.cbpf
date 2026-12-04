@@ -11,6 +11,7 @@ from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBody
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.named_edges import NamedPick, plan_named_edges
+from forge.backend.solidcraft.pattern_alignment import native_alignment
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
@@ -241,7 +242,7 @@ class ShapeTranslator:
                 if feature_index is None:
                     raise _copy_error("Missing named feature in source history.")
             params: dict[str, object] = {
-                "alignment": geometry.alignment[0],
+                "alignment": native_alignment(geometry.alignment[0]),
                 "reversed": geometry.reversed[0],
             }
             if geometry.kind == "path":
@@ -271,7 +272,7 @@ class ShapeTranslator:
                         count2=native_scalar(geometry.counts[1], ""),
                         spacing2=native_scalar(geometry.spacing[1]),
                         dir2=list(geometry.direction2),
-                        alignment2=geometry.alignment[1],
+                        alignment2=native_alignment(geometry.alignment[1]),
                         reversed2=geometry.reversed[1],
                     )
             count = math.prod(int(scalar_value(v)) for v in geometry.counts)

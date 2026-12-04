@@ -163,7 +163,7 @@ class Sketch:
         count: Scalar,
         spacing: Scalar,
         direction: Axis | Vector = Axis.X,
-        alignment: str = "right",
+        alignment: str = "start",
         reversed: bool = False,
     ) -> SketchPattern:
         """Repeat sketch geometry along one local in-plane direction.
@@ -173,7 +173,7 @@ class Sketch:
             count: Original-inclusive number of instances.
             spacing: Distance between adjacent instances in mm.
             direction: Local Axis.X, Axis.Y or nonzero planar Vector.
-            alignment: Left, center or right position of the original.
+            alignment: Start, center or end position of the original.
             reversed: Reverse the direction.
 
         Returns:
@@ -188,7 +188,7 @@ class Sketch:
             _pattern_direction(direction),
             None,
             alignment,
-            "right",
+            "start",
             reversed,
             False,
         )
@@ -200,7 +200,7 @@ class Sketch:
         *,
         count: tuple[Scalar, Scalar],
         spacing: Scalar | tuple[Scalar, Scalar],
-        alignment: str | tuple[str, str] = "right",
+        alignment: str | tuple[str, str] = "start",
         reversed: bool | tuple[bool, bool] = False,
         suppress: list[tuple[int, int]] | None = None,
     ) -> SketchPattern:
@@ -252,7 +252,7 @@ class Sketch:
         count: Scalar,
         center: tuple[float, float] | None = None,
         angle: Scalar = 360,
-        alignment: str = "right",
+        alignment: str = "start",
         reversed: bool = False,
     ) -> SketchPattern:
         """Repeat sketch geometry around a fixed local center."""

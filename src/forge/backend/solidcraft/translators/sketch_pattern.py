@@ -1,6 +1,7 @@
 """Translate typed sketch copy operations without predicting native IDs."""
 
 from forge.backend.solidcraft.commands.sketch_pattern import SketchPatternCommand
+from forge.backend.solidcraft.pattern_alignment import native_alignment
 from forge.backend.solidcraft.sketch_grid import GridBinding
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.scalar import scalar_value
@@ -19,8 +20,8 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             "spacing": native_scalar(pattern.spacing),
             "count2": native_scalar(pattern.count2, ""),
             "dir": list(pattern.direction),
-            "alignment": pattern.alignment,
-            "alignment2": pattern.alignment2,
+            "alignment": native_alignment(pattern.alignment),
+            "alignment2": native_alignment(pattern.alignment2),
             "reversed": pattern.reversed,
             "reversed2": pattern.reversed2,
         }
@@ -56,7 +57,7 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
                 "count": native_scalar(pattern.count, ""),
                 "center": list(pattern.center),
                 "angle": native_scalar(pattern.angle, "deg"),
-                "alignment": pattern.alignment,
+                "alignment": native_alignment(pattern.alignment),
                 "reversed": pattern.reversed,
             },
             int(scalar_value(pattern.count)) - 1,

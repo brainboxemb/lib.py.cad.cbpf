@@ -558,7 +558,7 @@ class BodyPatternIR:
     direction: XYZ
     direction2: XYZ | None = None
     angle: ScalarValue = 360
-    alignment: tuple[str, ...] = ("right",)
+    alignment: tuple[str, ...] = ("start",)
     reversed: tuple[bool, ...] = (False,)
     feature: str | None = None
     path: SketchIR | None = None
@@ -572,7 +572,7 @@ class BodyPatternIR:
             or len(self.spacing) != (0 if self.kind == "circular" else axes)
             or len(self.alignment) != axes
             or len(self.reversed) != axes
-            or any(a not in ("left", "center", "right") for a in self.alignment)
+            or any(a not in ("start", "center", "end") for a in self.alignment)
             or any(type(v) is not bool for v in self.reversed)
         ):
             raise ForgeError(

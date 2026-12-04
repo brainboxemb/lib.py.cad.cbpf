@@ -1,3 +1,3 @@
-# Step0041 — Named edge selection
+# Step0042 — Patterns and mirrors
 
-Successor snapshot of S40. Read-only named contour collections and named native selectors using actual sketch curve IDs and exact observed native geometry. Direct straight, curved and rounded extrusion selection, modifier chains, native parameter edit/reopen, literal move/rotate/rename and surviving original contour edges after a cut passed focused native qualification. Wall Hook-derived model qualification pending. New cutter contour provenance, pattern, mirror, copy, symbolic body transforms and general multi-contour history remain unsupported. See #196 and change 0065.
+Draft successor candidate of S41, not accepted or published. Approved start/center/end pattern alignment is stored in neutral intent and translated only at the native backend. Native placement/source identity and mixed chained sketch mirror qualification pending. No feature mirror or multi-feature grouping. See #173, #179 and change 0065.

@@ -210,9 +210,9 @@ def _direction(value: tuple[float, float]) -> None:
 
 
 def _alignment(value: str, reverse: bool) -> None:
-    if value not in ("left", "center", "right") or type(reverse) is not bool:
+    if value not in ("start", "center", "end") or type(reverse) is not bool:
         raise _invalid(
-            "Expected left, center or right alignment and a boolean reversal."
+            "Expected start, center or end alignment and a boolean reversal."
         )
 
 

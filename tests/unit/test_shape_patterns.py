@@ -22,7 +22,7 @@ def test_named_cut_is_distinct_from_body():
     cutter = Cylinder(d=8, h=20).move(x=-60)
     with feature("hole") as hole:
         plate = plate - cutter
-    result = plate.linear_pattern(feature=hole, count=4, spacing=30)
+    result = plate.linear_pattern(feature=hole, count=4, spacing=30, direction=Axis.X)
     plan = ShapeTranslator().translate_shape(result.to_ir())
     assert plan[1].named_feature == "hole"
     assert plan[-1].command.feature_source == 1
@@ -50,3 +50,27 @@ def test_terminal_body_pattern():
     model = Box(10, 6, 4).linear_pattern(count=4, spacing=30, direction=Axis.Y)
     with pytest.raises(ForgeError):
         ShapeTranslator().translate_shape(model.move(x=2).to_ir())
+
+
+@pytest.mark.parametrize(
+    "public,native", [("start", "right"), ("center", "center"), ("end", "left")]
+)
+def test_solid_alignment_is_neutral_until_native_lowering(public, native):
+    body = Box(10, 6, 4)
+    for model in (
+        body.linear_pattern(count=4, spacing=30, alignment=public),
+        body.rectangular_pattern(count=(4, 3), spacing=30, alignment=(public, "end")),
+        body.circular_pattern(count=4, angle=120, alignment=public),
+    ):
+        ir = model.to_ir()
+        assert ir.geometry.alignment[0] == public
+        command = ShapeTranslator().translate_shape(ir)[-1].command
+        assert command.params["alignment"] == native
+        if ir.geometry.kind == "rectangular":
+            assert command.params["alignment2"] == "left"
+
+
+@pytest.mark.parametrize("old", ["left", "right", "invalid"])
+def test_old_solid_alignment_is_rejected(old):
+    with pytest.raises(ForgeError):
+        Box(10, 6, 4).linear_pattern(count=4, spacing=30, alignment=old)

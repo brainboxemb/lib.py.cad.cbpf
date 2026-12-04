@@ -371,7 +371,7 @@ class Shape:
         count: Scalar,
         spacing: Scalar,
         direction: Axis | Vector = Axis.X,
-        alignment: str = "right",
+        alignment: str = "start",
         reversed: bool = False,
         feature: Feature | None = None,
     ) -> Shape:
@@ -395,7 +395,7 @@ class Shape:
         count: tuple[Scalar, Scalar],
         spacing: Scalar | tuple[Scalar, Scalar],
         plane: Plane = Plane.XY,
-        alignment: str | tuple[str, str] = "right",
+        alignment: str | tuple[str, str] = "start",
         reversed: bool | tuple[bool, bool] = False,
         feature: Feature | None = None,
     ) -> Shape:
@@ -439,7 +439,7 @@ class Shape:
         count: Scalar,
         angle: Scalar = 360,
         axis: Axis | Vector = Axis.Z,
-        alignment: str = "right",
+        alignment: str = "start",
         reversed: bool = False,
         feature: Feature | None = None,
     ) -> Shape:

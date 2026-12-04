@@ -164,7 +164,9 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
             "forge.ir.sketch_pattern",
         },
+        "backend/solidcraft/pattern_alignment.py": set(),
         "backend/solidcraft/translators/sketch_pattern.py": {
+            "forge.backend.solidcraft.pattern_alignment",
             "forge.backend.solidcraft.sketch_grid",
             "forge.backend.solidcraft.commands.sketch_pattern",
             "forge.backend.solidcraft.translators.parameters",
@@ -703,6 +705,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.pattern_alignment",
             "forge.backend.solidcraft.named_edges",
             "forge.backend.solidcraft.commands.edge_modifier",
             "math",
