@@ -35,6 +35,9 @@ def test_public_api_and_qualified_evidence() -> None:
         "transformations.mirror",
         "transformations.move",
         "transformations.on",
+        "body.copy",
+        "body.name",
+        "body.rename",
         "booleans.cut",
         "booleans.cut2d",
         "booleans.intersect",
@@ -50,10 +53,12 @@ def test_public_api_and_qualified_evidence() -> None:
             assert (docs / path).is_file()
     reference = (docs / "modeling.md").read_text(encoding="utf-8")
     assert "shape.move(x=0, y=0, z=0)" in reference
-    assert "Box(length, width, height, *, anchor=Anchor.CENTER)" in reference
-    assert "Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER)" in reference
+    assert "Box(length, width, height, *, anchor=Anchor.CENTER, name=None)" in reference
+    assert (
+        "Cylinder(*, d, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)" in reference
+    )
     assert "Vector(1, 1, 0)" in reference
-    assert "Sphere(radius, *, anchor=Anchor.CENTER)" in reference
+    assert "Sphere(radius, *, anchor=Anchor.CENTER, name=None)" in reference
     assert "shape.at(x=0, y=0, z=0, *, anchor=None)" in reference
     assert "shape.attach(target, child)" in reference
     assert "shape.align(target, child)" in reference
@@ -66,9 +71,13 @@ def test_public_api_and_qualified_evidence() -> None:
         "Reference",
         "Vector",
     }
-    assert "profile.extrude(distance, *, dir=None)" in reference
-    assert "sketch.extrude(distance, *, dir=None)" in reference
+    assert "profile.extrude(distance, *, dir=None, name=None)" in reference
+    assert "sketch.extrude(distance, *, dir=None, name=None)" in reference
     assert "entity.move(x=0, y=0)" in reference
+    assert "shape.copy(*, name=None)" in reference
+    assert "shape.rename(name)" in reference
+    assert "shape.name" in reference
+    assert "shape.name()" not in reference
     assert "BooleanIR" not in reference
     assert "component(cls=None, *, name=None)" in reference
     assert "component.copy(*, name=None)" in reference

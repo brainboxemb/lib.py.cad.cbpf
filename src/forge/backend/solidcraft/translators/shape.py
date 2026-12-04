@@ -1,10 +1,11 @@
 """Plan ordered solid Booleans and body moves without executing CAD."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
@@ -16,7 +17,14 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
-from forge.ir.shape import BodyMirrorIR, BodyMoveIR, BooleanIR, ShapeIR
+from forge.ir.shape import (
+    BodyCopyIR,
+    BodyMirrorIR,
+    BodyMoveIR,
+    BodyRenameIR,
+    BooleanIR,
+    ShapeIR,
+)
 from forge.shared.diagnostics import ForgeError
 
 
@@ -28,6 +36,7 @@ class PlannedCommand:
     target: int | None = None
     tool: int | None = None
     extrusion: ExtrudePlan | None = None
+    expected_name: str | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -66,6 +75,19 @@ class ShapeTranslator:
         """Return ordered commands and the final result index of each root."""
         commands: list[PlannedCommand] = []
         roots: list[int] = []
+        copies = _CopyPlan()
+        names = set()
+        for obj in model.objects:
+            if isinstance(obj, ShapeIR):
+                if obj.name is not None:
+                    if obj.name in names:
+                        raise ForgeError(
+                            "DUPLICATE_BODY_NAME",
+                            f"Duplicate final body name: {obj.name}.",
+                            "model_definition",
+                        )
+                    names.add(obj.name)
+                copies.collect(obj)
         if not model.objects:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
@@ -79,20 +101,92 @@ class ShapeTranslator:
                     "Mixed or multiple planar roots are not supported.",
                     "backend_translation",
                 )
-            roots.append(self._realize(obj, (0, 0, 0), commands))
+            roots.append(self._realize(obj, (0, 0, 0), commands, copies))
+        for index in dict.fromkeys(copies.results.values()):
+            if index not in roots and _available(index, commands):
+                commands.append(PlannedCommand(RemoveCommand(), index))
+        if any(not _available(index, commands) for index in roots):
+            raise _copy_error("A final body was consumed by a later operation.")
         return commands, tuple(roots)
+
+    def validate_copy_groups(self, groups: list[ModelIR]) -> None:
+        """Reject shared copy dependencies across separately executed groups."""
+        seen: set[int] = set()
+        tracked: set[int] = set()
+        for group in groups:
+            copies = _CopyPlan()
+            for obj in group.objects:
+                if isinstance(obj, ShapeIR):
+                    copies.collect(obj)
+            current = set(copies.dependencies)
+            current.update(
+                id(copy)
+                for dependents in copies.dependencies.values()
+                for copy in dependents
+            )
+            if current.intersection(seen) or tracked.intersection(copies.seen):
+                raise _copy_error(
+                    "Copy dependencies across component or placement boundaries "
+                    "are not supported."
+                )
+            seen.update(copies.seen)
+            tracked.update(current)
 
     def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
         """Plan one root, including any source cleanup operations."""
-        commands: list[PlannedCommand] = []
-        self._realize(shape, (0, 0, 0), commands)
-        return commands
+        return self.translate(ModelIR((shape,)))
 
     def _realize(
         self,
         shape: ShapeIR,
         parent: tuple[float, float, float],
         commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> int:
+        """Schedule native copies immediately after their exact source exists."""
+        key = id(shape)
+        tracked = key in copies.dependencies or isinstance(shape.geometry, BodyCopyIR)
+        if tracked and parent != (0, 0, 0):
+            raise _copy_error(
+                "Copy dependencies require unshifted owner-local sources."
+            )
+        if key in copies.results:
+            index = copies.results[key]
+            if not _available(index, commands):
+                raise _copy_error("A copied source handle has already been consumed.")
+            return index
+        if isinstance(shape.geometry, BodyCopyIR):
+            self._realize(shape.geometry.source, (0, 0, 0), commands, copies)
+            return copies.results[key]
+        index = self._realize_geometry(shape, parent, commands, copies)
+        if tracked:
+            copies.results[key] = index
+            self._emit_copies(shape, index, commands, copies)
+        return index
+
+    def _emit_copies(
+        self,
+        source: ShapeIR,
+        index: int,
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+    ) -> None:
+        for copy in copies.dependencies.get(id(source), []):
+            if copy.position != (0, 0, 0):
+                raise _copy_error(
+                    "Move a copied body using an explicit move operation."
+                )
+            commands.append(PlannedCommand(CopyBodyCommand(copy.name), index))
+            result = len(commands) - 1
+            copies.results[id(copy)] = result
+            self._emit_copies(copy, result, commands, copies)
+
+    def _realize_geometry(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
     ) -> int:
         """Append a subtree's commands and return its final result index.
 
@@ -101,9 +195,28 @@ class ShapeTranslator:
         """
         position = _position(shape, parent)
         geometry = shape.geometry
+        if isinstance(geometry, BodyRenameIR):
+            source = self._realize(geometry.source, position, commands, copies)
+            if geometry.source.name == geometry.name:
+                return source
+            commands.append(PlannedCommand(RenameBodyCommand(geometry.name), source))
+            return len(commands) - 1
         if isinstance(geometry, BodyMirrorIR):
-            source = self._realize(geometry.source, (0, 0, 0), commands)
-            commands.append(PlannedCommand(MirrorCommand(geometry.plane), source))
+            source = self._realize(geometry.source, (0, 0, 0), commands, copies)
+            if shape.name is not None:
+                # A removed body's name remains reserved by its history.
+                # Rename the source before reflecting it, then create the
+                # native mirror directly under the released authored name.
+                temporary = copies.mirror_source_name(shape.name, len(commands))
+                commands.append(PlannedCommand(RenameBodyCommand(temporary), source))
+                source = len(commands) - 1
+            commands.append(
+                PlannedCommand(
+                    MirrorCommand(geometry.plane, result_name=shape.name),
+                    source,
+                    expected_name=shape.name,
+                )
+            )
             mirrored = len(commands) - 1
             commands.append(PlannedCommand(RemoveCommand(), source))
             if position != (0, 0, 0):
@@ -111,12 +224,15 @@ class ShapeTranslator:
                 return len(commands) - 1
             return mirrored
         if isinstance(geometry, BodyMoveIR):
-            source = self._realize(geometry.source, position, commands)
+            source = self._realize(geometry.source, position, commands, copies)
             commands.append(PlannedCommand(MoveCommand(geometry.offset, None), source))
             return len(commands) - 1
         if isinstance(geometry, ExtrudeIR):
             extrusion = self._extrude.translate(geometry, f"Profile{len(commands) + 1}")
-            commands.append(PlannedCommand(extrusion.command, extrusion=extrusion))
+            command = replace(extrusion.command, body_name=shape.name)
+            commands.append(
+                PlannedCommand(command, extrusion=extrusion, expected_name=shape.name)
+            )
             if position != (0, 0, 0):
                 commands.append(
                     PlannedCommand(MoveCommand(position, None), len(commands) - 1)
@@ -126,25 +242,42 @@ class ShapeTranslator:
             geometry = shape.primitive_geometry()
             translator = self._primitive_translator(geometry)
             name = translator.name
-            if commands:
+            if shape.name is not None:
+                name = shape.name
+            elif commands:
                 name += str(len(commands) + 1)
             commands.append(
-                PlannedCommand(translator.translate(geometry, position, "new", name))
+                PlannedCommand(
+                    translator.translate(geometry, position, "new", name),
+                    expected_name=shape.name,
+                )
             )
             return len(commands) - 1
         # A union can use its completed right subtree as the native target.
         # This preserves the authored grouping without a temporary primitive body.
         if (
             geometry.operation == "join"
+            and shape.name is None
+            and id(geometry.left) not in copies.dependencies
             and not isinstance(
-                geometry.left.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)
+                geometry.left.geometry,
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    BodyCopyIR,
+                    BodyRenameIR,
+                    ExtrudeIR,
+                ),
             )
             and isinstance(geometry.right.geometry, BooleanIR)
         ):
-            right = self._realize(geometry.right, position, commands)
-            return self._apply(geometry.left, position, "join", right, commands)
-        left = self._realize(geometry.left, position, commands)
-        return self._apply(geometry.right, position, geometry.operation, left, commands)
+            right = self._realize(geometry.right, position, commands, copies)
+            return self._apply(geometry.left, position, "join", right, commands, copies)
+        left = self._realize(geometry.left, position, commands, copies)
+        return self._apply(
+            geometry.right, position, geometry.operation, left, commands, copies
+        )
 
     def _apply(
         self,
@@ -153,6 +286,7 @@ class ShapeTranslator:
         operation: str,
         target: int,
         commands: list[PlannedCommand],
+        copies: "_CopyPlan",
     ) -> int:
         """Apply a primitive directly or realize a composite tool then combine.
 
@@ -160,7 +294,10 @@ class ShapeTranslator:
         """
         position = _position(shape, parent)
         geometry = shape.geometry
-        if not isinstance(geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
+        if id(shape) not in copies.dependencies and not isinstance(
+            geometry,
+            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+        ):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             commands.append(
@@ -170,7 +307,7 @@ class ShapeTranslator:
                 )
             )
         else:
-            tool = self._realize(shape, parent, commands)
+            tool = self._realize(shape, parent, commands, copies)
             commands.append(PlannedCommand(CombineCommand(operation), target, tool))
         return len(commands) - 1
 
@@ -184,6 +321,55 @@ class ShapeTranslator:
                 "backend_translation",
             )
         return translator
+
+
+@dataclass
+class _CopyPlan:
+    """Track only explicit copy dependencies by authored object identity."""
+
+    dependencies: dict[int, list[ShapeIR]] = field(default_factory=dict)
+    results: dict[int, int] = field(default_factory=dict)
+    seen: set[int] = field(default_factory=set)
+    names: set[str] = field(default_factory=set)
+
+    def collect(self, shape: ShapeIR) -> None:
+        if id(shape) in self.seen:
+            return
+        self.seen.add(id(shape))
+        if shape.name is not None:
+            self.names.add(shape.name)
+        geometry = shape.geometry
+        if isinstance(geometry, BodyCopyIR):
+            self.dependencies.setdefault(id(geometry.source), []).append(shape)
+        if isinstance(geometry, (BodyCopyIR, BodyRenameIR, BodyMoveIR, BodyMirrorIR)):
+            self.collect(geometry.source)
+        elif isinstance(geometry, BooleanIR):
+            self.collect(geometry.left)
+            self.collect(geometry.right)
+
+    def mirror_source_name(self, name: str, index: int) -> str:
+        """Reserve a deterministic temporary historical source label."""
+        while True:
+            candidate = f"__forge_mirror_{index}_{name[:80]}"
+            if candidate not in self.names:
+                self.names.add(candidate)
+                return candidate
+            index += 1
+
+
+def _available(index: int, commands: list[PlannedCommand]) -> bool:
+    return not any(
+        step.tool == index
+        or (
+            step.target == index
+            and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
+        )
+        for step in commands[index + 1 :]
+    )
+
+
+def _copy_error(message: str) -> ForgeError:
+    return ForgeError("INVALID_BODY_COPY", message, "backend_translation")
 
 
 def _position(

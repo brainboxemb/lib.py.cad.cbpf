@@ -18,6 +18,7 @@ class Box(Shape):
         height: float,
         *,
         anchor: Anchor | str = Anchor.CENTER,
+        name: str | None = None,
     ) -> None:
         """Create a box intent.
 
@@ -26,8 +27,11 @@ class Box(Shape):
             width: Positive dimension along Y.
             height: Positive dimension along Z.
             anchor: Bounds datum placed at the local origin.
+            name: Optional authored body name.
 
         Raises:
             ForgeError: A dimension is not a finite positive number.
         """
-        super().__init__(ShapeIR(BoxIR(length, width, height), anchor=anchor))
+        super().__init__(
+            ShapeIR(BoxIR(length, width, height), anchor=anchor, name=name)
+        )

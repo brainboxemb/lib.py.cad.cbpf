@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
-from forge.frontend.authoring import register, require_owned
+from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
+    BodyCopyIR,
     BodyMirrorIR,
+    BodyRenameIR,
     BooleanIR,
     Reference,
     ShapeIR,
+    body_label,
 )
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Plane
@@ -30,7 +33,7 @@ class Shape:
         if not isinstance(other, Shape):
             return NotImplemented
         require_owned(self, other)
-        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir())))
+        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir()), name=self.name))
         register(result, self, other)
         return result
 
@@ -43,7 +46,9 @@ class Shape:
         if not isinstance(other, Shape):
             return NotImplemented
         require_owned(self, other)
-        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut")))
+        result = Shape(
+            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut"), name=self.name)
+        )
         register(result, self, other)
         return result
 
@@ -52,7 +57,9 @@ class Shape:
         if not isinstance(other, Shape):
             return NotImplemented
         require_owned(self, other)
-        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect")))
+        result = Shape(
+            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect"), name=self.name)
+        )
         register(result, self, other)
         return result
 
@@ -85,9 +92,45 @@ class Shape:
             A new reflected shape replacing the source among authored roots.
         """
         require_owned(self)
-        result = Shape(ShapeIR(BodyMirrorIR(self._intent, plane)))
+        result = Shape(ShapeIR(BodyMirrorIR(self._intent, plane), name=self.name))
         register(result, self)
         return result
+
+    @property
+    def name(self) -> str | None:
+        """Return the authored body name, or None before an explicit name."""
+        return self._intent.name
+
+    def rename(self, name: str) -> Shape:
+        """Return an immutable handle with a new authored body name.
+
+        Args:
+            name: Nonempty new body name.
+
+        Returns:
+            A renamed shape replacing the source among authored roots.
+        """
+        require_owned(self)
+        label = body_label(name)
+        if label is None:
+            raise ForgeError(
+                "INVALID_BODY_NAME", "Expected a body name.", "model_definition"
+            )
+        result = Shape(ShapeIR(BodyRenameIR(self._intent, label), name=label))
+        register(result, self)
+        return result
+
+    def copy(self, *, name: str | None = None) -> Shape:
+        """Return an independent copy without consuming the source body.
+
+        Args:
+            name: Optional authored name for the independent copy.
+
+        Returns:
+            A new shape retaining an explicit source dependency.
+        """
+        require_body_copy_source(self)
+        return Shape(ShapeIR(BodyCopyIR(self._intent), name=name))
 
     def at(
         self,
@@ -138,7 +181,7 @@ class Shape:
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape(ShapeIR(AttachmentIR(target, child)))
+        result = Shape(ShapeIR(AttachmentIR(target, child), name=self.name))
         register(result, self)
         return result
 
@@ -156,7 +199,9 @@ class Shape:
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape(ShapeIR(AttachmentIR(target, self.bottom, (x, y))))
+        result = Shape(
+            ShapeIR(AttachmentIR(target, self.bottom, (x, y)), name=self.name)
+        )
         register(result, self)
         return result
 
@@ -182,7 +227,7 @@ class Shape:
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape(ShapeIR(AlignmentIR(target, child)))
+        result = Shape(ShapeIR(AlignmentIR(target, child), name=self.name))
         register(result, self)
         return result
 

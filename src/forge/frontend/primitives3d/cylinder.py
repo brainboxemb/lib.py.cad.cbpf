@@ -15,6 +15,7 @@ class Cylinder(Shape):
         h: float,
         axis: Axis | Vector | str = Axis.Z,
         anchor: Anchor | str = Anchor.CENTER,
+        name: str | None = None,
     ) -> None:
         """Create a cylinder without executing geometry.
 
@@ -23,5 +24,6 @@ class Cylinder(Shape):
             h: Positive axial height in millimeters.
             axis: Principal Axis, uppercase axis token or nonzero Cartesian Vector.
             anchor: Bounds datum selected after orientation.
+            name: Optional authored body name.
         """
-        super().__init__(ShapeIR(CylinderIR(d, h, axis), anchor=anchor))
+        super().__init__(ShapeIR(CylinderIR(d, h, axis), anchor=anchor, name=name))

@@ -27,11 +27,14 @@ class ShapeIR:
         | BooleanIR
         | BodyMoveIR
         | BodyMirrorIR
+        | BodyCopyIR
+        | BodyRenameIR
         | AttachmentIR
         | AlignmentIR
     )
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
+    name: str | None = None
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
@@ -45,6 +48,8 @@ class ShapeIR:
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
+                BodyCopyIR,
+                BodyRenameIR,
                 AttachmentIR,
                 AlignmentIR,
             ),
@@ -52,6 +57,7 @@ class ShapeIR:
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
+        object.__setattr__(self, "name", body_label(self.name))
         anchor = _anchor(self.anchor)
         if (
             isinstance(
@@ -60,6 +66,8 @@ class ShapeIR:
                     BooleanIR,
                     BodyMoveIR,
                     BodyMirrorIR,
+                    BodyCopyIR,
+                    BodyRenameIR,
                     AttachmentIR,
                     AlignmentIR,
                     ExtrudeIR,
@@ -85,10 +93,13 @@ class ShapeIR:
     def translated(self, x: float, y: float, z: float) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
         offset = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
-        if isinstance(self.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
+        if isinstance(
+            self.geometry,
+            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+        ):
             if offset == (0, 0, 0):
                 return self
-            return ShapeIR(BodyMoveIR(self, offset))
+            return ShapeIR(BodyMoveIR(self, offset), name=self.name)
         px, py, pz = self.position
         return replace(
             self,
@@ -104,7 +115,10 @@ class ShapeIR:
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
         point = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
-        if isinstance(self.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
+        if isinstance(
+            self.geometry,
+            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+        ):
             if anchor is not None:
                 raise ForgeError(
                     "UNSUPPORTED_PLACEMENT",
@@ -144,6 +158,8 @@ class ShapeIR:
         if isinstance(geometry, BooleanIR):
             ox, oy, oz = geometry.left.origin_position()
             return (x + ox, y + oy, z + oz)
+        if isinstance(geometry, (BodyCopyIR, BodyRenameIR)):
+            return add(geometry.source.origin_position(), self.position)
         if isinstance(geometry, BodyMirrorIR):
             return add(geometry.origin_position(), self.position)
         if isinstance(geometry, BodyMoveIR):
@@ -157,7 +173,17 @@ class ShapeIR:
         if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
             return self.local_frame().point
         if (
-            isinstance(self.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR))
+            isinstance(
+                self.geometry,
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    BodyCopyIR,
+                    BodyRenameIR,
+                    ExtrudeIR,
+                ),
+            )
             or self.anchor is Anchor.CENTER
         ):
             return self.position
@@ -170,7 +196,10 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.center_frame().translated(self.position)
-        if isinstance(geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)):
+        if isinstance(
+            geometry,
+            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
+        ):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
                 "Composite references are deferred.",
@@ -202,6 +231,8 @@ class ShapeIR:
         }
         if self.anchor is not Anchor.CENTER:
             result["anchor"] = _anchor(self.anchor).value
+        if self.name is not None:
+            result["name"] = self.name
         return result
 
 
@@ -246,7 +277,8 @@ class BodyMoveIR:
     def __post_init__(self) -> None:
         """Validate one composite source and nonzero finite displacement."""
         if not isinstance(self.source, ShapeIR) or not isinstance(
-            self.source.geometry, (BooleanIR, BodyMoveIR, BodyMirrorIR, ExtrudeIR)
+            self.source.geometry,
+            (BooleanIR, BodyMoveIR, BodyMirrorIR, BodyCopyIR, BodyRenameIR, ExtrudeIR),
         ):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
@@ -303,6 +335,48 @@ class BodyMirrorIR:
             "type": "body_mirror",
             "source": self.source.to_dict(),
             "plane": self.plane.value,
+        }
+
+
+@dataclass(frozen=True)
+class BodyCopyIR:
+    """An independent native copy of an authored source body."""
+
+    source: ShapeIR
+
+    def __post_init__(self) -> None:
+        """Validate the source reference."""
+        if not isinstance(self.source, ShapeIR):
+            raise ForgeError(
+                "INVALID_BODY_COPY", "Expected a source shape.", "model_definition"
+            )
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the source dependency for inspection."""
+        return {"type": "body_copy", "source": self.source.to_dict()}
+
+
+@dataclass(frozen=True)
+class BodyRenameIR:
+    """A native body rename retaining its source geometry."""
+
+    source: ShapeIR
+    name: str
+
+    def __post_init__(self) -> None:
+        """Require one source and an explicit nonempty label."""
+        if not isinstance(self.source, ShapeIR) or body_label(self.name) is None:
+            raise ForgeError(
+                "INVALID_BODY_NAME", "Expected a source and name.", "model_definition"
+            )
+        object.__setattr__(self, "name", body_label(self.name))
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the source dependency and requested label."""
+        return {
+            "type": "body_rename",
+            "source": self.source.to_dict(),
+            "name": self.name,
         }
 
 
@@ -546,6 +620,19 @@ class AlignmentIR:
             "target": self.target.to_dict(),
             "child": self.child.to_dict(),
         }
+
+
+def body_label(name: str | None) -> str | None:
+    """Normalize an authored body label, independently of native identity."""
+    if name is None:
+        return None
+    if not isinstance(name, str) or not 1 <= len(name.strip()) <= 128:
+        raise ForgeError(
+            "INVALID_BODY_NAME",
+            "Expected a body name of 1 to 128 characters.",
+            "model_definition",
+        )
+    return name.strip()
 
 
 def _anchor(value: Anchor | str) -> Anchor:

@@ -1,5 +1,4 @@
-# Step0020 — Native Shape mirroring
+# Step0021 — Independent body copy and naming
 
-See approved change 0043 (#105). A Shape mirrors across an owner-local
-named plane. The result replaces the source among authored roots.
-Native mirror and source removal preserve history. Native acceptance pending.
+Change 0045 (#114). Authored names, immutable rename and native independent
+copy intent and lowering. Qualification pending.

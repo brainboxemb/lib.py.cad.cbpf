@@ -92,6 +92,10 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
             "forge.shared.diagnostics",
         },
+        "backend/solidcraft/commands/naming.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
         "backend/solidcraft/commands/mirror.py": {
             "dataclasses",
             "forge.backend.solidcraft.commands.command",
@@ -294,6 +298,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/backend.py": {
             "forge.backend.solidcraft.commands.mirror",
+            "forge.backend.solidcraft.commands.naming",
             "forge.ir.pose",
             "forge.ir.component",
             "forge.ir.shape",
@@ -357,6 +362,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/translators/shape.py": {
             "forge.backend.solidcraft.commands.mirror",
+            "forge.backend.solidcraft.commands.naming",
             "forge.backend.solidcraft.translators.extrude",
             "forge.ir.extrude",
             "dataclasses",

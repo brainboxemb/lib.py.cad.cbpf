@@ -60,6 +60,18 @@ def require_owned(*objects: object) -> None:
             )
 
 
+def require_body_copy_source(source: object) -> None:
+    """Require a current authored source when copying inside an owner."""
+    require_owned(source)
+    scope = _SCOPE.get()
+    if scope is not None and scope.roots.get(id(source)) is not source:
+        raise ForgeError(
+            "INVALID_BODY_COPY",
+            "Copy requires a current body root in the active owner.",
+            "model_definition",
+        )
+
+
 def require_copy_source(source: object) -> None:
     """Allow copies only of an earlier root in the active design scope."""
     scope = _SCOPE.get()

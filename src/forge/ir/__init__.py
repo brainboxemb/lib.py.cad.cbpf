@@ -8,8 +8,10 @@ from forge.ir.model import ModelIR
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
+    BodyCopyIR,
     BodyMirrorIR,
     BodyMoveIR,
+    BodyRenameIR,
     BooleanIR,
     ShapeIR,
 )
@@ -19,8 +21,10 @@ from forge.ir.sphere import SphereIR
 __all__ = [
     "AlignmentIR",
     "AttachmentIR",
+    "BodyCopyIR",
     "BodyMirrorIR",
     "BodyMoveIR",
+    "BodyRenameIR",
     "BooleanIR",
     "BoxIR",
     "Circle2DIR",

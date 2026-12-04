@@ -25,6 +25,7 @@ from forge.backend.solidcraft.commands.component import (
 )
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -352,17 +353,21 @@ class SolidCraftBackend(Backend):
     def _validate_owner_plans(self, model: ModelIR) -> None:
         """Validate every solid/planar group before native edits."""
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
+        groups: list[ModelIR] = []
         for obj in model.objects:
             if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
                 if roots:
-                    self._shape_translator.plan_model(ModelIR(tuple(roots)))
+                    groups.append(ModelIR(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
                     self._validate_owner_plans(ModelIR(obj.objects))
             else:
                 roots.append(obj)
         if roots:
-            self._shape_translator.plan_model(ModelIR(tuple(roots)))
+            groups.append(ModelIR(tuple(roots)))
+        self._shape_translator.validate_copy_groups(groups)
+        for group in groups:
+            self._shape_translator.plan_model(group)
 
     def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
         """Capture a rigid pose and validate the native column-major response."""
@@ -427,22 +432,39 @@ class SolidCraftBackend(Backend):
                 if type(feature) is not int or feature < 0:
                     raise self._invalid("Invalid extrusion feature identity.")
                 features.append(feature)
-            if isinstance(command, MirrorCommand):
+            identities: tuple[str, ...]
+            if isinstance(command, RenameBodyCommand):
+                if (
+                    response.get("body") != target
+                    or response.get("name") != command.name
+                    or (command.name in live and command.name != target)
+                ):
+                    raise self._invalid("Invalid body rename identity.")
+                identities = (command.name,)
+            elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
                 identities = self._result_bodies(response, None, None, live, False)
+                if isinstance(command, CopyBodyCommand) and (
+                    command.name is not None and identities != (command.name,)
+                ):
+                    raise self._invalid("Native copy did not preserve requested name.")
             else:
                 identities = self._result_bodies(
                     response, target, tool, live, isinstance(command, MoveCommand)
                 )
+            if step.expected_name is not None and identities != (step.expected_name,):
+                raise self._invalid("Native body did not preserve requested name.")
             if isinstance(command, RemoveCommand) and (
                 identities or response["removed_bodies"] != [target]
             ):
                 raise self._invalid("Remove must consume exactly the mirrored source.")
-            if isinstance(command, (MirrorCommand, RemoveCommand)):
+            if isinstance(command, (MirrorCommand, RemoveCommand, CopyBodyCommand)):
                 feature = response.get("feature")
                 if type(feature) is not int or feature < 0:
-                    raise self._invalid("Invalid mirror history feature identity.")
+                    raise self._invalid("Invalid native history feature identity.")
                 features.append(feature)
-            if target is not None and not isinstance(command, MirrorCommand):
+            if target is not None and not isinstance(
+                command, (MirrorCommand, CopyBodyCommand)
+            ):
                 live.remove(target)
             if tool is not None:
                 live.remove(tool)

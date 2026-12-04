@@ -1,19 +1,24 @@
-# Step0020 — Native Shape mirroring
+# Step0021 — Independent body copy and naming
 
-Change 0043 (#105), approved for implementation 2026-12-01. S19 permanent
-dev qualification 46653880157 passed. Body reflection is distinct from
-rigid occurrence placement. Shape.mirror(Plane) returns a single new
-immutable intent, replacing the source among implicit roots. Native
-mirror followed by remove retains source history. No geometry emulation.
+Approved public direction in change 0045 (#114). Based on accepted S20, dev 2c347a7e, permanent qualification run
+46663310194.
+Keep authored labels separate from native observed body identities.
+A copy is a distinct body, not a component occurrence or a synthetic rebuild.
+The initial frontend retains the exact source IR object as a dependency.
+Native command schema confirms solid.move(copy=true, body_name=...)
+and body.rename(body=..., name=...). Rename returns body/name rather
+than the normal feature result lists; handle separately. SolidCraft
+requires the new name to be unused by any other body, so do not assume
+owner-local uniqueness is sufficient. Native collision policy and
+copy-before-consumption scheduling still need qualification.
 
-Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 has no
-Shape.mirror; this is an extension, not a breaking change to existing
-Shape transforms. Production sketch mirroring is not implemented here.
-MitCAD 0.77.0 has native body mirror, not qualified here. Nested ownership
-and semantic occurrence labels carry forward unchanged. Explicit retained
-source/copy, feature mirror, custom planes and topology are deferred.
-Native qualification, including local plane semantics and handedness,
-remains pending.
+Production revision 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 is the
+comparison baseline. Production frontend Shape and primitive implementations
+lack the independent body copy/rename/name contract introduced here. S21
+extends the new DEV API without changing existing unnamed calls or linked
+occurrence behavior. Existing production-only operations and compatibility
+work remain deferred; no production API is changed. This branch is
+not an accepted snapshot. No production Forge modifications.
 
 ## Carried limitations
 
@@ -35,8 +40,26 @@ remains pending.
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
 
-First candidate run 46660234557: 61 native tests passed, including
-asymmetric hole reflection and downstream no-op hole probe. Static format,
-empty owner in cross-component test and missing concept mapping failed;
-corrected in the next candidate. Additional native owner, XY/XZ and
-move/save/reopen coverage added; qualification pending.
+Native copy plan schedules copies once at the exact source identity before
+later consuming operations. No structural-equality caching. Selected copy
+without retained source uses native removal. Nonzero inherited parent
+translation on tracked copy sources is rejected until separately proven.
+Native identity and command-count tests are part of the acceptance gate.
+
+Candidate run 46663924860 passed 253 unit, 43 integration, 66 native and
+documentation tests; static failed only formatting and tuple type inference.
+Run 46672602375 passed all five layers after correction. Native edge-case
+coverage extended for unnamed copy, named extrude, mirror, same-name rename,
+nested union and later source mutation. New qualification required.
+
+Run 46673575110 exposed a native naming constraint: a removed source
+body's old name remains reserved by its Remove feature. Named reflection
+now renames the source before mirroring and requests the authored name
+on the native result. Unnamed mirror commands remain unchanged. The
+new native mirror test must pass before acceptance.
+
+S21-L01 (#122): copy dependencies spanning separate solid groups around
+component/placement actions are rejected in preflight, rather than silently
+rebuilding a source. Ordinary copies in one component's contiguous solid
+group are supported. Resolve ordered owner execution before expanding this
+boundary; do not reorder native history as a shortcut.

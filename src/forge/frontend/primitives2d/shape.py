@@ -77,19 +77,24 @@ class Shape2D:
         return self._boolean("intersect", other)
 
     def extrude(
-        self, distance: float | tuple[float, float], *, dir: Direction | None = None
+        self,
+        distance: float | tuple[float, float],
+        *,
+        dir: Direction | None = None,
+        name: str | None = None,
     ) -> Shape:
         """Extrude this completed planar source into a solid.
 
         Args:
             distance: Signed length or independent signed extent bounds in mm.
             dir: Optional explicit direction; BOTH means total thickness.
+            name: Optional authored body name.
 
         Returns:
             A new solid preserving the authored extrusion intent.
         """
         require_owned(self)
-        result = Shape(ShapeIR(ExtrudeIR(self.to_ir(), distance, dir)))
+        result = Shape(ShapeIR(ExtrudeIR(self.to_ir(), distance, dir), name=name))
         register(result, self)
         return result
 

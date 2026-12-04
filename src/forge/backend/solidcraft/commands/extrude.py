@@ -14,6 +14,7 @@ class ExtrudeCommand(Command):
     distance2: float | None = None
     sketch: int | None = None
     profiles: tuple[tuple[str, ...], ...] = ()
+    body_name: str | None = None
 
     def bind_sketch(
         self, identity: int, profiles: tuple[tuple[str, ...], ...]
@@ -31,6 +32,8 @@ class ExtrudeCommand(Command):
             "direction": self.direction,
             "operation": "new",
         }
+        if self.body_name is not None:
+            params["body_name"] = self.body_name
         if self.distance2 is not None:
             params["distance2"] = self.distance2
         if self.profiles:
