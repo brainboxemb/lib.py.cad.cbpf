@@ -13,5 +13,8 @@ pin = model.child("Right").feature("panel_pin")
 assert pin is not None
 assert left.feature("panel_pin") is not None
 assert right.feature("panel_pin") is not None
-model.configure(active="Medium", columns=(size_mm, pin),
-    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)})
+model.configure(
+    active="Medium",
+    columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)},
+)

@@ -46,7 +46,9 @@ def apply_configuration(
                 raise _invalid("Repeated native feature name.")
             observed = send(ConfigurationCommand("timeline.inspect", {"feature": name}))
             if observed.get("id") != identity:
-                raise _invalid("Native feature name did not resolve to the authored identity.")
+                raise _invalid(
+                    "Native feature name did not resolve to the authored identity."
+                )
             features.append(name)
             keys.append(f"suppress:{name}")
     options: dict[str, object] = {}

@@ -81,7 +81,8 @@ model.configure(active="Medium", columns=(size_mm, pin),
     model = compile_model_source(source, "component.py")
     assert model.configuration is not None
     assert model.to_dict()["configuration"]["columns"] == [
-        "parameter:size_mm", "feature:0/0:panel_pin"
+        "parameter:size_mm",
+        "feature:0/0:panel_pin",
     ]
     duplicate = source.replace(
         "columns=(size_mm, pin)",

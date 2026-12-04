@@ -220,7 +220,9 @@ class SolidCraftBackend(Backend):
                 result = self._execute_components(
                     model,
                     execution_id,
-                    configuration_names=names if model.configuration is not None else None,
+                    configuration_names=names
+                    if model.configuration is not None
+                    else None,
                 )
                 if model.configuration is not None:
                     apply_configuration(
@@ -231,7 +233,8 @@ class SolidCraftBackend(Backend):
                     )
                 return result
             bodies, sketches, features = self._execute_solids(
-                model, configuration_names=names if model.configuration is not None else None
+                model,
+                configuration_names=names if model.configuration is not None else None,
             )
             if model.configuration is not None:
                 apply_configuration(
@@ -600,7 +603,10 @@ class SolidCraftBackend(Backend):
         return self._payload(self._require_session().call("execute", command.to_dict()))
 
     def _execute_solids(
-        self, model: ModelIR, *, configuration_names: dict[int, tuple[int, str]] | None = None
+        self,
+        model: ModelIR,
+        *,
+        configuration_names: dict[int, tuple[int, str]] | None = None,
     ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
