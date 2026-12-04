@@ -4,13 +4,14 @@ import math
 
 import pytest
 
-from forge import Box, Circle2D, Direction, Parameter, Plane, Rectangle2D, Sketch
+from forge import Axis, Box, Circle2D, Direction, Parameter, Plane, Rectangle2D, Sketch
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir import ModelIR
 
 
-def test_historical_xz_caps_join_cut_and_saved_edit(native_case, native_query):
+@pytest.mark.parametrize("patterned", [False, True])
+def test_historical_xz_caps_join_cut_and_saved_edit(native_case, native_query, patterned):
     """Keep the original base front even when a later feature protrudes.
 
     Given: A 60 x 40 XZ base, named depth 10, and historical cap references.
@@ -19,17 +20,26 @@ def test_historical_xz_caps_join_cut_and_saved_edit(native_case, native_query):
     Then: One closed body retains both historical sketch frames and the
           independently calculated material volume at every depth.
     """
-    output, command = native_case("historical_xz_caps")
+    output, command = native_case(f"historical_xz_caps_{patterned}")
     depth = Parameter("depth_mm", 10)
     with Sketch("Base", plane=Plane.XZ) as base_sketch:
         Rectangle2D(60, 40)
     base = base_sketch.extrude(depth, name="Center")
     with Sketch("Guide", plane=base.back) as guide:
-        Rectangle2D(20, 10)
+        if patterned:
+            seed = Rectangle2D(10, 10).move(x=10)
+            guide.mirror(seed, Axis.Y)
+        else:
+            Rectangle2D(20, 10)
     body = base + guide.extrude(3)
     body = body + Box(10, 4, 10).move(x=-20, y=-depth - 2)
+    mark_count = 2 if patterned else 1
     with Sketch("Marks", plane=base.front) as marks:
-        Circle2D(d=4).move(x=15)
+        if patterned:
+            seed = Circle2D(d=4).move(x=10)
+            marks.linear_pattern(seed, count=2, spacing=8, direction=Axis.X)
+        else:
+            Circle2D(d=4).move(x=15)
     body = body - marks.extrude(2, dir=Direction.NEGATIVE)
 
     forge = Forge()
@@ -50,7 +60,9 @@ def test_historical_xz_caps_join_cut_and_saved_edit(native_case, native_query):
     assert frames[1]["origin"] == pytest.approx((0, -10, 0))
     assert frames[0]["y_dir"] == pytest.approx((0, 0, -1))
     assert frames[1]["y_dir"] == pytest.approx((0, 0, 1))
-    assert initial.volume_mm3 == pytest.approx(60 * 40 * 10 + 600 + 400 - 8 * math.pi)
+    assert initial.volume_mm3 == pytest.approx(
+        60 * 40 * 10 + 600 + 400 - mark_count * 8 * math.pi
+    )
 
     fresh = Forge()
     reopened = SolidCraftBackend(command, workspace=output)
@@ -65,7 +77,7 @@ def test_historical_xz_caps_join_cut_and_saved_edit(native_case, native_query):
             (observed,) = fresh.measure()
             assert observed.closed
             assert observed.volume_mm3 == pytest.approx(
-                60 * 40 * value + 600 + 400 - 8 * math.pi
+                60 * 40 * value + 600 + 400 - mark_count * 8 * math.pi
             )
             plane = native_query(
                 reopened, "sketch.inspect", {"sketch": result.created_sketches[-1]}
@@ -168,3 +180,137 @@ def _verify_signed_caps(
         assert plane["y_dir"] == pytest.approx(
             y_dir if index else tuple(-value for value in y_dir)
         )
+
+
+def test_rotated_cap_and_side_datum_saved_edit(native_case, native_query):
+    """Prove the literal rotated body-local cap and side frames.
+
+    Given: A symmetric XY extrusion with symbolic width and thickness.
+    When: Rotate around Y by 90 degrees, add on its local top and cut on
+          its local right; save, reopen, edit both dimensions and restore.
+    Then: The complete frames follow the authored rotation and dimensions,
+          with one closed body and independent material volume.
+    """
+    output, command = native_case("rotated_extrusion_datums")
+    width = Parameter("width_mm", 60)
+    depth = Parameter("depth_mm", 10)
+    with Sketch("Base", plane=Plane.XY) as base_sketch:
+        Rectangle2D(width, 40)
+    base = base_sketch.extrude(depth, dir=Direction.BOTH).rotate(y=90)
+    with Sketch("Guide", plane=base.top) as guide:
+        Rectangle2D(10, 10)
+    body = base + guide.extrude(3)
+    with Sketch("Side mark", plane=base.right) as marks:
+        Circle2D(d=4)
+    body = body - marks.extrude(2, dir=Direction.NEGATIVE)
+
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ModelIR((body.to_ir(),)))
+        assert len(result.created_bodies) == 1
+        assert len(result.created_sketches) == 3
+        _verify_rotated(
+            forge, backend, native_query, result.created_sketches[1:], 60, 10
+        )
+        forge.save(output / "model.sc")
+
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        for width_value, depth_value in ((68, 14), (60, 10)):
+            for name, value in (("width_mm", width_value), ("depth_mm", depth_value)):
+                changed = native_query(
+                    reopened, "parameters.change", {"name": name, "expression": value}
+                )
+                assert changed["errors"] == []
+            _verify_rotated(
+                fresh,
+                reopened,
+                native_query,
+                result.created_sketches[1:],
+                width_value,
+                depth_value,
+            )
+
+
+def _verify_rotated(forge, backend, query, sketches, width, depth):
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx(width * 40 * depth + 300 - 8 * math.pi)
+    expected = (
+        ((depth / 2, 0, 0), (0, 0, -1), (0, 1, 0)),
+        ((0, 0, -width / 2), (0, 1, 0), (1, 0, 0)),
+    )
+    for identity, (origin, x_dir, y_dir) in zip(sketches, expected, strict=True):
+        plane = query(backend, "sketch.inspect", {"sketch": identity})["plane"]
+        assert plane["origin"] == pytest.approx(origin)
+        assert plane["x_dir"] == pytest.approx(x_dir)
+        assert plane["y_dir"] == pytest.approx(y_dir)
+
+
+def test_current_union_datum_switches_support_after_saved_edit(native_case, native_query):
+    """Distinguish a current union support from either historical operand.
+
+    Given: Two partly overlapping XY extrusions with independently editable
+           heights and an exact symbolic maximum for their union support.
+    When: Cut at the current top and the historical left top, then edit
+          the heights so the taller operand changes, and restore.
+    Then: Both cuts stay on their intended planes, and one closed body
+          retains the independently calculated volume.
+    """
+    output, command = native_case("current_union_datum")
+    left_depth = Parameter("left_depth_mm", 10)
+    right_depth = Parameter("right_depth_mm", 14)
+    with Sketch("Left") as left_sketch:
+        Rectangle2D(40, 40).move(x=-10)
+    left = left_sketch.extrude(left_depth)
+    with Sketch("Right") as right_sketch:
+        Rectangle2D(40, 40).move(x=10)
+    right = right_sketch.extrude(right_depth)
+    joined = left + right
+    with Sketch("Current top", plane=joined.top) as current:
+        Circle2D(d=4)
+    body = joined - current.extrude(2, dir=Direction.NEGATIVE)
+    with Sketch("Historical top", plane=left.top) as historical:
+        Circle2D(d=4).move(x=-20)
+    body = body - historical.extrude(2, dir=Direction.NEGATIVE)
+
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ModelIR((body.to_ir(),)))
+        assert len(result.created_bodies) == 1
+        assert len(result.created_sketches) == 4
+        _verify_union(forge, backend, native_query, result.created_sketches[2:], 10, 14)
+        forge.save(output / "model.sc")
+
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        for a, b in ((16, 12), (10, 14)):
+            for name, value in (("left_depth_mm", a), ("right_depth_mm", b)):
+                changed = native_query(
+                    reopened, "parameters.change", {"name": name, "expression": value}
+                )
+                assert changed["errors"] == []
+            _verify_union(fresh, reopened, native_query, result.created_sketches[2:], a, b)
+
+
+def _verify_union(forge, backend, query, sketches, a, b):
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx(
+        1600 * (a + b) - 800 * min(a, b) - 16 * math.pi
+    )
+    for identity, height in zip(sketches, (max(a, b), a), strict=True):
+        plane = query(backend, "sketch.inspect", {"sketch": identity})["plane"]
+        assert plane["origin"] == pytest.approx((0, 0, height))
+        assert plane["x_dir"] == pytest.approx((1, 0, 0))
+        assert plane["y_dir"] == pytest.approx((0, 1, 0))

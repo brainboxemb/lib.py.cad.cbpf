@@ -41,9 +41,12 @@ arbitrary contours, selected regions or patterned profiles from initial
 coordinates. For a literal rigid rotation of a supported extrusion datum,
 rotate its complete frame about the existing authored body pivot; preserve
 scalar origins and reject symbolic angular orientation until native associative
-basis expressions are proven. General current-body Boolean support still
-requires exact material extrema; do not treat a cut as preserving an extremum
-without proof. No new public syntax.
+basis expressions are proven. For an extrusion-derived union of operands with exact matching support normals,
+use the symbolic maximum of both projected material extrema, keeping the left
+authored tangent coordinates. A finite guide on an authored extrusion datum
+may supply a cap even when its contour is patterned. A join with a Box uses
+its exact authored support. General cut/intersection extrema still require
+proof; do not inherit an extremum from the left operand. No new public syntax.
 
 ## Temporary test hold
 
@@ -74,7 +77,7 @@ CI pauses. Continue independent work while GitHub checks run.
 | C | Neutral standard-plane cap derivation | Signed/interval/translated symbolic extent and unsupported-side unit tests | Focused run 47314200053 passed |
 | D | Backend datum lowering and historical receiver binding | Direct IR translation tests; no arbitrary face selection or recreated history | Focused run 47314200053 passed |
 | E | Native public integration | Actual cap frames, finite joins/cuts, save/edit/restore, measured volume | XZ passed 47314200053; XY/YZ candidate added |
-| F | Remaining #349 requirements | Review composite current-body support, side extrema and transformed owners against actual consumer needs; implement and prove required cases | Pending |
+| F | Remaining #349 requirements | Exact side, rotation and current-union support; no fabricated material extrema | Bounded candidate; native qualification pending; general cuts/contours open |
 | G | Final qualification and publication | Current-head full required gates, explicit performance exclusions, permanent accepted evidence | Pending |
 | H | Consumer handoff | Exact accepted revision and remaining blockers; consumer qualification required before closing #349 | Pending |
 

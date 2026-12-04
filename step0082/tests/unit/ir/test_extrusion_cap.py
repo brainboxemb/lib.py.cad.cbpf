@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge.ir import Circle2DIR, ExtrudeIR, Rectangle2DIR, ShapeIR, SketchIR
+from forge.ir import BooleanIR, Circle2DIR, ExtrudeIR, Rectangle2DIR, ShapeIR, SketchIR
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR, ScalarIR, scalar_value
 from forge.ir.shape import Reference
@@ -112,9 +112,7 @@ def test_symbolic_rectangle_side_datums(plane, name, point, normal):
     assert any(isinstance(v, ScalarIR) for v in origin)
 
 
-@pytest.mark.parametrize(
-    "profile", [Circle2DIR(40), RoundedRectangle2DIR(40, 30, 2)]
-)
+@pytest.mark.parametrize("profile", [Circle2DIR(40), RoundedRectangle2DIR(40, 30, 2)])
 def test_other_exact_side_profiles(profile):
     """A circular tangent or rounded-rectangle side has an exact support plane."""
     owner = ShapeIR(ExtrudeIR(profile, 12))
@@ -157,3 +155,37 @@ def test_literal_interval_caps():
 
     assert Reference(owner, "left").frame().point == (-2, 0, 0)
     assert Reference(owner, "right").frame().point == (7, 0, 0)
+
+
+def test_joined_datum_is_current_not_historical():
+    """Retain the maximum authored support of both union operands."""
+    depth = ParameterIR("depth_mm", LiteralIR(10), "mm")
+    extension = ParameterIR("extension_mm", LiteralIR(3), "mm")
+    base = ShapeIR(
+        ExtrudeIR(SketchIR("Base", Plane.XZ, (Rectangle2DIR(60, 40),)), depth)
+    )
+    guide = ShapeIR(
+        ExtrudeIR(
+            SketchIR("Guide", Reference(base, "back"), (Rectangle2DIR(20, 10),)),
+            extension,
+        )
+    )
+    joined = ShapeIR(BooleanIR(base, guide))
+
+    origin, basis = Reference(joined, "back").extrusion_datum()
+
+    assert tuple(scalar_value(v) for v in origin) == (0, 3, 0)
+    assert isinstance(origin[1], ScalarIR)
+    assert basis.z == (0, 1, 0)
+    assert Reference(base, "back").frame().point == (0, 0, 0)
+    assert Reference(joined, "front").frame().point == (0, -10, 0)
+
+
+def test_current_cut_datum_does_not_inherit_the_left_bound():
+    """A cut might remove all material at an outer plane; reject unsupported intent."""
+    base = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 12))
+    tool = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 4))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+
+    with pytest.raises(ForgeError, match="Composite references"):
+        Reference(cut, "top").frame()
