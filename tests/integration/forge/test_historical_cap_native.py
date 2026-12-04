@@ -196,7 +196,9 @@ def _verify_signed_caps(
         )
 
 
-def test_rotated_cap_and_side_datum_saved_edit(native_case, native_query, forge_session):
+def test_rotated_cap_and_side_datum_saved_edit(
+    native_case, native_query, forge_session
+):
     """Prove the literal rotated body-local cap and side frames.
 
     Given: A symmetric XY extrusion with symbolic width and thickness.
