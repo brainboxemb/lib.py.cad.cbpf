@@ -1,4 +1,4 @@
-# Change 0114 — Basic2D shared fixture consumption (T04)
+# Change 0116 — Basic2D shared fixture consumption (T04)
 
 Tracking: #374. Approved program direction 2026-12-04; independent
 test-only maintenance slice. Baseline dev S85 84b660a9d8fe6f9395efd8960895653f5ddeac47.
@@ -36,3 +36,19 @@ candidate is independent and not required for this slice.
    Modeling continues independently; this optional slice must not block S86.
 
 No reduction of existing tests or unique assertions. No default CI change.
+
+## Observed candidate evidence
+
+Renumbered from 0114 after the parallel S86 modeling PR #383 allocated
+that number. The software change is unchanged.
+
+- First focused run 47345377498: static gates passed; native collection
+  failed closed before executing tests because S85's imported-constants
+  module was missing from model-collections.yml (independent #384).
+- Full primary exploratory run [47345707992](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47345707992)
+  at f4055602d2e56d57c41c5c012cac3794f1624854: static passed, all 392
+  primary native nodes passed (17 deselected by existing scope), including
+  all eleven Basic2D cases; composition evidence passed. Backend 140.6 s,
+  qualify-read-only job 188 s. All 25 assertion-leading lines preserved.
+- The final documentation-only rename does not change the qualified test
+  blob. Combined new-milestone qualification is still mandatory.
