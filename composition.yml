@@ -231,7 +231,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.native_legacy.test_hole_inferred_direction_native::test_symbolic_absolute_entry_keeps_native_expression_after_reopen"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_symbolic_absolute_entry_keeps_native_expression_after_reopen"
           ],
           "checks": [
             "native through-all",
@@ -257,7 +257,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.native_legacy.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]"
           ],
           "checks": [
             "backend execution refusal at edge; not later native edits"
@@ -280,7 +280,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.native_legacy.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]"
           ],
           "checks": [
             "backend execution refusal at corner"
@@ -450,7 +450,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.native_legacy.test_shape_patterns_native::test_shape_pattern[feature]"
+            "tests.integration.forge.test_shape_patterns_native::test_shape_pattern[feature]"
           ],
           "checks": [
             "native pattern count",
@@ -569,7 +569,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.native_legacy.test_direct_vent_pattern_native::test_direct_vent_pattern_native"
+            "tests.integration.forge.test_direct_vent_pattern_native::test_direct_vent_pattern_native"
           ],
           "checks": [
             "actual native corner frame",
@@ -598,7 +598,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.native_legacy.test_direct_hole_pattern_native::test_direct_hole_pattern_native[linear]"
+            "tests.integration.forge.test_direct_hole_pattern_native::test_direct_hole_pattern_native[linear]"
           ],
           "checks": [
             "closed solid and exact volume",
@@ -625,7 +625,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.native_legacy.test_direct_hole_pattern_native::test_direct_hole_pattern_native[circular]"
+            "tests.integration.forge.test_direct_hole_pattern_native::test_direct_hole_pattern_native[circular]"
           ],
           "checks": [
             "closed solid and exact volume",
@@ -654,7 +654,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.native_legacy.test_direct_hole_pattern_native::test_direct_hole_pattern_native[path]"
+            "tests.integration.forge.test_direct_hole_pattern_native::test_direct_hole_pattern_native[path]"
           ],
           "checks": [
             "closed solid and exact volume",

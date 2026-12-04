@@ -74,3 +74,23 @@ Cheap qualification 47396817680 passed after registering the new native
 module and exact neutral frame dependencies. Initial runs failed before
 CAD (unmapped native module and restricted import inventory respectively).
 Next gate batches native signed extrusion and construction-plane cases.
+
+Focused native qualification 47397224004 at 39baade6 passed all requested
+layers: 1122 unit, 68 integration, 98 selected native (340 deselected),
+131 observed CLI launches in one batch container. Both new native tests
+passed, including changed elevation/depth after reopening and the actual
+diagonal mirror saved/reopened body bounds. Artifact 15877045986.
+The explicit-frame production parity slice is complete at the focused
+level. Reusable Plane.rotate and its public Shape.mirror extension are
+new API and remain tracked in #297 for specific contract review; do not
+infer component-local or consumer parity from the root-only native probe.
+Actual catalog exp 95f80faa8 still uses two post-extrusion moves for MFT
+Corner Insert, replaceable by the already-supported symbolic offset.
+Handoff #291; consumer qualification independent.
+
+Compatible test-track delivery: exact qualified source blobs from #407
+01c522ea, #408 1392e077, #410 3540f981 and #415 093bc13f. Exclude all
+candidate build.yml files; reconcile only four moved module dependency
+paths, six legacy ownership removals (all primary identities retained)
+and the existing sketch plane description quoting. #417 independent.
+No final or permanent acceptance claimed before its exact full gates.
