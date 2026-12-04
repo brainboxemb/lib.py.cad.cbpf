@@ -14,6 +14,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives3d.cylinder",
         "primitives3d.sphere",
         "sketch.sketch",
+        "components.component",
         "features.extrude",
         "features.extrude-sketch",
         "transformations.align",

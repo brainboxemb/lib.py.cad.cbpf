@@ -20,6 +20,17 @@ class BodyMeasurement:
 
 
 @dataclass(frozen=True)
+class ComponentResult:
+    """Observed native definition and occurrence identity with owned bodies."""
+
+    component: int
+    occurrence: int
+    name: str
+    bodies: tuple[str, ...]
+    grounded: bool
+
+
+@dataclass(frozen=True)
 class ExecutionResult:
     """Execution identity and body references from the named backend."""
 
@@ -29,6 +40,7 @@ class ExecutionResult:
     simulated: bool = False
     created_sketches: tuple[int, ...] = ()
     created_features: tuple[int, ...] = ()
+    created_components: tuple[ComponentResult, ...] = ()
 
 
 class Backend(ABC):

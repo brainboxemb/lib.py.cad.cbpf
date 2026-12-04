@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from forge.frontend.authoring import register
+from forge.frontend.authoring import register, require_owned
 from forge.ir.shape import AlignmentIR, AttachmentIR, BooleanIR, Reference, ShapeIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor
@@ -16,12 +16,13 @@ class Shape:
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
         self._intent = intent
-        register(self)
+        register(self, intent=intent)
 
     def __add__(self, other: Shape) -> Shape:
         """Create a composite Shape by Boolean union."""
         if not isinstance(other, Shape):
             return NotImplemented
+        require_owned(self, other)
         result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir())))
         register(result, self, other)
         return result
@@ -34,6 +35,7 @@ class Shape:
         """Subtract the right shape from the left shape."""
         if not isinstance(other, Shape):
             return NotImplemented
+        require_owned(self, other)
         result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut")))
         register(result, self, other)
         return result
@@ -42,6 +44,7 @@ class Shape:
         """Keep the geometry shared by both shapes."""
         if not isinstance(other, Shape):
             return NotImplemented
+        require_owned(self, other)
         result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect")))
         register(result, self, other)
         return result
@@ -60,6 +63,7 @@ class Shape:
         Returns:
             A translated shape without modifying the original.
         """
+        require_owned(self)
         result = Shape(self._intent.translated(x, y, z))
         register(result, self)
         return result
@@ -86,6 +90,7 @@ class Shape:
         Raises:
             ForgeError: Invalid coordinates or an explicit composite anchor.
         """
+        require_owned(self)
         result = Shape(self._intent.positioned(x, y, z, anchor))
         register(result, self)
         return result
@@ -109,6 +114,9 @@ class Shape:
                 "Child reference must belong to this shape.",
                 "model_definition",
             )
+        require_owned(self)
+        if isinstance(target, Reference):
+            require_owned(target.owner)
         result = Shape(ShapeIR(AttachmentIR(target, child)))
         register(result, self)
         return result
@@ -124,6 +132,9 @@ class Shape:
         Returns:
             A new oriented child, without an implicit Boolean.
         """
+        require_owned(self)
+        if isinstance(target, Reference):
+            require_owned(target.owner)
         result = Shape(ShapeIR(AttachmentIR(target, self.bottom, (x, y))))
         register(result, self)
         return result
@@ -147,6 +158,9 @@ class Shape:
                 "Child reference must belong to this shape.",
                 "model_definition",
             )
+        require_owned(self)
+        if isinstance(target, Reference):
+            require_owned(target.owner)
         result = Shape(ShapeIR(AlignmentIR(target, child)))
         register(result, self)
         return result

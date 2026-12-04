@@ -6,7 +6,7 @@ from contextvars import ContextVar, Token
 from dataclasses import replace
 from types import TracebackType
 
-from forge.frontend.authoring import register
+from forge.frontend.authoring import register, require_owned
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.shape import ShapeIR
@@ -82,6 +82,7 @@ class Sketch:
         Returns:
             A new solid preserving the authored extrusion intent.
         """
+        require_owned(self)
         result = Shape(ShapeIR(ExtrudeIR(self.to_ir(), distance, dir)))
         register(result, self)
         return result
@@ -107,6 +108,11 @@ class Sketch:
         entity = self._entities[index]
         px, py = entity.position
         self._entities[index] = replace(entity, position=(px + x, py + y))
+
+
+def active_sketch() -> Sketch | None:
+    """Return the current sketch scope, if any."""
+    return _ACTIVE.get()
 
 
 def _scope_error(message: str) -> ForgeError:

@@ -1,30 +1,13 @@
-# Step0014 design log — Diagnostics and logging
+# Step0015 design log — Component context
 
-Status: candidate; approved change 0034, #76. S13 base 95874cda; candidate run 46616315919 passed.
-
-## Decisions
-
-- Kernel-owned geometric validation; no new geometry calculations.
-- Standard logging with explicit base directory and timestamped sessions.
-- Human-readable logs and structured diagnostics are separate from raw native evidence.
-- Runtime errors propagate; failed execution cannot be continued in the same native session.
-- Existing modeling API and neutral IR unchanged.
-
-
-- Context-local authoring roots replace a mandatory model variable.
-- Boolean operands and transformed children are consumed by identity.
-- Existing explicit model selection remains a compatibility override.
-- ModelIR is unchanged; native execution plans track final root results.
-- Empty and multiple native result identities are represented without guessing.
-- A downstream operation still requires one live body per operand.
-- No components or copy semantics introduced.
-- Shared geometry values, frame math and diagnostics now live in
-  `forge/shared/`; top-level public exports remain unchanged. Internal
-  module paths change; shared modules never import other layers.
-
-- Frontend primitive families mirror the backend categories: `primitives2d`
-  and `primitives3d`. Sketch retains its own context; the primitive classes
-  depend on the sketch scope, never the reverse.
+Status: candidate, approved change 0037 (#84). S14 remains frozen.
+The public context owns independent solid roots; ComponentIR represents a
+definition with one implicit initial occurrence. Backend validates observed
+native identities, restores root scope, and uses the existing solid planner.
+Production comparison: pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Component context extends the experiment; production decorator parity, copy,
+placement, grounding, nesting and cross-owner references remain deferred.
+Candidate 173e4a3d passed all five gates in run 46634658132 (40 static/tool,\n194 unit, 26 integration, 54 native, 1 docs). Observed one component with\ntwo independent bodies plus a separate root solid, identity occurrence,\nand save/reopen. The native document root name follows the saved filename;\nall child ownership, identity and geometry survived unchanged. The final\nacceptance adds sibling component/local cut and extrusion proof and\nmalformed native component identity tests. No kernel changes.
 
 ## Carried limitations
 
@@ -45,30 +28,3 @@ Status: candidate; approved change 0034, #76. S13 base 95874cda; candidate run 4
 | S11-L03 | No user constraints, profile chains or associative patterns | Dedicated proof |
 | S11-L04 | Curve IDs checked during execution, not yet exposed as reusable feature bindings | Profile/feature pattern proof |
 
-## Production comparison
-
-Pinned production Forge main: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
-This step adds implicit script-root collection to the experiment; no
-claim of production loader compatibility. Existing explicit selection
-and Shape operations remain supported. Component/Occurrence.copy()
-remains deferred. All S12 extrusion and earlier deferred gaps remain.
-
-## Native cardinality evidence
-
-Run 46615310221: independent disjoint and overlapping bodies survived
-save/reopen; split cut produced two closed 10000 mm³ bodies with the
-expected bounds and survived save/reopen. Empty intersection was explicitly
-rejected by SolidCraft (`the intersection is empty`), not represented as a
-successful zero-body result. Preserve the observed rejection and trace as
-an expected native limitation; any other error still fails qualification.
-Issue #44 stays open. No geometry emulation or implicit deletion.
-
-## S14 qualification evidence
-
-Initial candidate run 46620491967 passed all five gates: 32 static/tool,
-181 unit, 25 integration, 52 native passed and one expected native
-limitation, one documentation test. Final acceptance extends the same
-native independent-body and empty-intersection cases with library-owned
-log assertions, plus deterministic collision, repeated sessions, CLI
-failure and malformed-response/cleanup coverage. The empty intersection
-is a passed diagnostic test only, never successful geometry (#44).

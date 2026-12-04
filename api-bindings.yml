@@ -2,6 +2,7 @@ explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
 method_owners: [forge.frontend.primitives2d.shape.Shape2D, forge.Sketch]
 constructors:
+  - forge.Component
   - forge.Sketch
   - forge.Circle2D
   - forge.Rectangle2D
@@ -105,3 +106,8 @@ operations:
     owner: forge.Sketch
     evidence: forge.Sketch
     evidence_case: extrude_tube
+  components.component:
+    symbols: [forge.Component.__init__]
+    return_type: forge.Component
+    evidence: forge.Component
+    evidence_case: component_context

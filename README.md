@@ -1,28 +1,17 @@
-# Step0014 — Diagnostics and logging
+# Step0015 — Component context
 
-See [change 0034](../docs/changes/0034-diagnostics-logging.md) and [design log](design-log.md).
-
-The modeling API and kernel responsibilities are unchanged. Opt in before
-loading a model:
+Author independent solid bodies in a named component:
 
 ~~~python
-from pathlib import Path
-from forge.forge import Forge
+from forge import Box, Component, Cylinder
 
-forge = Forge()
-forge.configure_logging("build/logs", level="INFO")
-with forge:
-    ir = forge.load_model(Path("examples/model.py"))
-    # Configure the backend before entering the context if executing.
-print(forge.session_directory)
+with Component("Bracket"):
+    Box(60, 40, 10)
+    Cylinder(d=10, h=20).move(x=45)
+
+Box(10, 10, 10).move(x=-50)
 ~~~
 
-CLI: `python -m forge examples/model.py --log-dir build/logs --log-level INFO`.
-
-Each logging session receives a local timestamp directory, with -01, -02
-only on collision. The readable forge.log and diagnostics.json are
-separate from native solidcraft/session.json and stderr.log. Close Forge
-(or use its context manager) to finish the session. No automatic geometry
-output, no new geometry checks, and no suppressed native failures.
-
-Install independently with `python -m pip install ./step0014`.
+See [change 0037](../docs/changes/0037-component-context.md) and [design log](design-log.md).
+The first occurrence is at identity placement; reuse, placement, grounding and nesting are deferred.
+Install independently with `python -m pip install ./step0015`.
