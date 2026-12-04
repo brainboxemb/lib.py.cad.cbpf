@@ -52,7 +52,6 @@ from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.faces import CARDINAL_FACES
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
-from forge.shared.geometry.plane import standard_frame
 from forge.shared.geometry.rotation import Matrix3, rotation_matrix
 
 __all__ = [
@@ -822,6 +821,8 @@ class BodyPatternIR(SourceOperationIR):
             if (
                 not isinstance(path, SketchIR)
                 or not isinstance(path.plane, Plane)
+                or path.origin is not None
+                or path.rotation is not None
                 or len(path.entities) != 1
                 or not isinstance(path.entities[0], ContourIR)
                 or path.patterns
@@ -1477,10 +1478,8 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
     origin = owner.position
     if isinstance(source, SketchIR):
         if isinstance(source.plane, Plane):
-            sketch_frame = standard_frame(source.plane)
-            origin = _sum_coordinates(
-                origin, _scale_vector(source.offset, sketch_frame.z)
-            )
+            sketch_frame = source.standard_basis()
+            origin = _sum_coordinates(origin, source.standard_origin())
         elif isinstance(source.plane, Reference) and source.plane.is_extrusion_datum:
             support_origin, sketch_frame = source.plane.extrusion_datum()
             origin = _sum_coordinates(origin, support_origin)
