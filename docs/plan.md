@@ -1,37 +1,42 @@
 # Forge DEV plan
 
-This canonical plan on main contains only unfinished work. Completed
-qualification history belongs in log.md; live status belongs in GitHub.
+This is the authoritative current development plan on dev. For an explicitly
+selected experimental track, consult that track's plan and handoff instead.
+Main is a stable release snapshot, not an independently maintained live plan.
+Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current work
+## Current execution order (maintainer decision 2026-12-04)
 
-### Step0002 infrastructure closeout (#16)
+| Step | Scope | State / dependency |
+| --- | --- | --- |
+| S81 | Test architecture adoption | Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated |
+| S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Active #361, Change 0104; do not resurrect #344 |
+| S83 | Documentation and test review | After S82 acceptance; improve readability and ownership, explicitly report remaining migration gaps |
+| Later | Remaining modeling and consumer requirements | Reconcile with actual open issues, not old step reservations |
 
-The S2 library is qualified on dev. Complete the shared PR evidence lane
-(build/pr, Pages /pr/), including live ownership, candidate qualification
-publication, release/conflict behavior and synchronization to dev.
-Keep the stable library lane unchanged until a reviewed grouped promotion.
+CI Change 0103 continues with shared support dependency selection (#360,
+accepted d5736c18). Ordinary Markdown-only edits do not need software
+qualification. Keep build.yml branch-local, final qualification in ci.yml,
+and work through independent packages during CI. Consumer #380 is separate
+and retains high priority. #344 is superseded, not a future step.
 
-### Step0003 — selectable stub backend (#17)
+## Backlog and open requirements
 
-Prepare the change proposal for a separately installable snapshot based on
-the accepted S2 source. Preserve Forge().configure_backend(backend) and
-the explicit session lifecycle. Select a stub or SolidCraft through the
-same library contract and thin CLI. Prove deterministic stub operations
-without any CAD runtime, and clearly distinguish simulated results from
-observed CAD geometry. Review the proposal before implementation.
+Keep actual open issues authoritative for details. S83 includes the outstanding
+documentation/readability work and continued test-ownership review, not a new
+modeling feature. After it, review priorities with the maintainer; these are
+not allocated step numbers.
 
-### Step0004 — multiple independent objects
+| Area | Open tracking |
+| --- | --- |
+| CAD consumer parity and associative placement | #180, #349, #210, #249, #302 |
+| Edge / feature parity and generated topology | #261, #184, #294, #327, #326 |
+| Sketch transformations and profile selection | #103, #303, #304, #297, #291 |
+| Parameter and component dependencies | #145, #122, #288, #314 |
+| Runtime and test architecture | #201, #347, #246 |
+| Forge-owned knowledge / authoring | #339 |
+| Licensing | #359 |
 
-After S3 acceptance, propose two independent boxes in one neutral model.
-Prove frontend-only operation without CAD runtime or implicit union.
-
-### Step0005 — multiple objects on a backend
-
-After S4 acceptance, propose actual multi-object execution and identity
-handling. Later feature ordering remains governed by requirements.md.
-
-## Ordering
-
-S2 infrastructure closeout -> S3 acceptance -> S4 acceptance -> S5.
-Promote dev to main only at an explicitly reviewed meaningful boundary.
+The [former main roadmap](plan-history-20261204.md) retains all prior
+reservations and detailed qualification history. Those reservations are
+historical; use the current execution order above and current issues.
