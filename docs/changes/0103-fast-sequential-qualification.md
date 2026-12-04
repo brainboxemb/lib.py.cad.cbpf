@@ -334,3 +334,41 @@ Exercise bootstrap, updates, deleted artifacts, unchanged publication,
 stale source/target, validation failures and a shallow source checkout
 against a local bare remote before accepting. A live timing is required
 before claiming publication speedup. No native test or snapshot changes.
+
+## Follow-up — test architecture by responsibility, with reviewable contracts
+
+Maintainer approved on 2026-12-04: implement the responsibility-based test
+architecture first, and define how individual tests are documented in code.
+REQ-004/006/022/023/024 apply. Native describes execution, not ownership.
+Backend integration calls the backend directly with typed IR or native
+commands; no public frontend constructors or Forge engine. Forge integration
+exercises the complete public modeling chain. Extended integration retains
+complex consumer scenarios and exhaustive regression matrices. Unit tests
+should prove one responsibility at the cheapest reliable layer.
+
+First implement opt-in qualification schema 2 in shared tooling. Native roots
+are tests/integration/backend/solidcraft, tests/integration/forge,
+tests/integration/extended and tests/integration/retired. Separate source-only
+integration collection from all native roots. Keep module names globally
+unique, exact complete/disjoint inventories, composition proof IDs and three
+workers. The legacy backend gate and backend.xml remain compatibility names
+for evidence consumers; the actual scope is native integration. Frozen
+snapshots continue using their existing schema/layout without changes. Do not
+allocate a new step number on this infrastructure PR: #344 already owns a
+pending S81 modeling proposal. Migrate tests in a separately reviewed new
+snapshot, preserving all original nodes until their unique coverage is mapped.
+
+Test code is the review source: module docstring explains responsibility;
+each native test has a short contract docstring with Given/When/Then (setup,
+action, independently observable expected outcome), not a restatement of
+implementation. Optional Regression: references issue/feature; numeric
+expectations must explain their independent derivation where nonobvious.
+Use meaningful names and visibly separated arrange/act/assert. Parametrized
+cases must have meaningful IDs when a raw value is insufficient. Shared
+helpers must not hide assertions or duplicate modeling; backend helpers must
+not cross frontend/engine boundaries. AST validation in the new layout checks
+required native docstrings and direct forbidden imports, not semantic truth
+or transitive dependencies. Generate a review inventory with owner, scope,
+source location and contract text. Existing tests are not retrospectively
+claimed to meet this standard. No test exclusion, worker count, runtime pin,
+consumer or frozen snapshot changes in this infrastructure slice.
