@@ -289,3 +289,22 @@ legacy path, process count, output inventory, conflicting expectations and
 failure propagation. Validate all 179 S80 references in actual CI before
 acceptance. Retain three native workers. Do not copy the old architecture
 or change frozen snapshots.
+
+## Follow-up — overlap independent clean-package preparation
+
+#352 accepted d37d990b, ready 47290417122 and permanent 47290861453
+passed with all 179 API references, 126 unique sources, one clean interpreter
+(0.5 / 0.4 s) and 392 native nodes with three workers. Permanent runner
+155.9 s, native 108.0 s; publication and independent dispatch succeeded.
+
+The full runner still serializes two venv creations and two package installs.
+Use the existing single overlap lane (idle since #351) to prepare the clean
+venv alongside dev installation and install the clean package alongside
+source tests. The clean install explicitly waits for dev installation: both
+pip builds can write setuptools metadata in the same source tree. No two
+installs against that tree run concurrently. Preserve independent clean and
+development environments, dependency and CLI checks, fail-fast behavior,
+all native prerequisites and publication gates. Only select clean preparation
+when integration is selected. Report eligibility, dependency edges and elapsed
+wall time; host variability precludes asserting a controlled overall gain.
+No native worker count change or snapshot/test scope change in this slice.
