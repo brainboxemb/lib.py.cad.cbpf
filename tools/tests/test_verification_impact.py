@@ -80,14 +80,18 @@ def test_missing_and_stale_evidence_are_not_inferred(tmp_path: Path) -> None:
         analyze_impact(tmp_path, ["primitives3d.box"], [])
 
 
-@pytest.mark.parametrize("filename", ["../box.py", "/box.py", "src//box.py", "src\\box.py"])
+@pytest.mark.parametrize(
+    "filename", ["../box.py", "/box.py", "src//box.py", "src\\box.py"]
+)
 def test_query_requires_exact_repository_paths(tmp_path: Path, filename: str) -> None:
     _fixture(tmp_path)
     with pytest.raises(ValueError, match="repository-relative"):
         analyze_impact(tmp_path, [], [filename])
 
 
-def test_geometry_implementation_and_unknown_backend_are_not_confused(tmp_path: Path) -> None:
+def test_geometry_implementation_and_unknown_backend_are_not_confused(
+    tmp_path: Path,
+) -> None:
     _fixture(tmp_path)
     data = json.loads((tmp_path / "docs/modeling.json").read_text())
     data["geometry_types"] = [{"concept": "geometry.faces", "source": "src/faces.py"}]
@@ -157,7 +161,9 @@ def _fixture(root: Path) -> None:
                     "id": "TEST-API",
                     "source": "tests/test_box.py",
                     "verifies": ["VER-API"],
-                    "cases": [{"nodeid": "tests/test_box.py::test_box", "status": "passed"}],
+                    "cases": [
+                        {"nodeid": "tests/test_box.py::test_box", "status": "passed"}
+                    ],
                 },
                 {
                     "id": "TEST-NATIVE",
