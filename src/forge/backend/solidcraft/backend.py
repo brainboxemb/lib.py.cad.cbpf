@@ -191,7 +191,13 @@ class SolidCraftBackend(Backend):
             raise self._invalid("Invalid PNG response.")
         return png
 
-    def _execute_components(self, model: ModelIR, execution_id: str) -> ExecutionResult:
+    def _execute_components(
+        self,
+        model: ModelIR,
+        execution_id: str,
+        parent: int = 0,
+        direct_bodies: list[str] | None = None,
+    ) -> ExecutionResult:
         """Realize root scopes separately and bind observed native component IDs."""
         session = self._require_session()
         bodies: list[str] = []
@@ -222,9 +228,8 @@ class SolidCraftBackend(Backend):
                 root_objects.append(obj)
         if root_objects:
             groups.append((None, ModelIR(tuple(root_objects))))
-        for _, group in groups:
-            if group is not None:
-                self._shape_translator.plan_model(group)
+        if parent == 0:
+            self._validate_owner_plans(model)
         for component, group in groups:
             if isinstance(component, PlacementIR):
                 key = id(component.target)
@@ -252,12 +257,18 @@ class SolidCraftBackend(Backend):
                 placed[id(component)] = (source_component, new_id)
                 poses[id(component)] = poses[id(component.source)]
                 occurrences.append(
-                    OccurrenceResult(source_component, new_id, source_occurrence)
+                    OccurrenceResult(
+                        source_component,
+                        new_id,
+                        source_occurrence,
+                        parent,
+                        component.name,
+                    )
                 )
                 continue
             assert group is not None
             if component is not None:
-                create = CreateComponentCommand(component.name)
+                create = CreateComponentCommand(component.name, parent)
                 self._last_commands += (create,)
                 observed = self._payload(session.call("execute", create.to_dict()))
                 component_id = observed.get("component")
@@ -269,7 +280,7 @@ class SolidCraftBackend(Backend):
                     or component_id <= 0
                     or type(occurrence_id) is not int
                     or occurrence_id <= 0
-                    or observed.get("parent") != 0
+                    or observed.get("parent") != parent
                     or not isinstance(name, str)
                     or not name
                     or type(grounded) is not bool
@@ -281,7 +292,24 @@ class SolidCraftBackend(Backend):
                     raise self._invalid(
                         "Invalid native component or occurrence identity."
                     )
-            local, local_sketches, local_features = self._execute_solids(group)
+            if component is not None:
+                assert isinstance(component_id, int)
+                child_bodies: list[str] = []
+                nested = self._execute_components(
+                    group, execution_id, component_id, child_bodies
+                )
+                local = nested.created_bodies
+                owned = tuple(child_bodies)
+                local_sketches = nested.created_sketches
+                local_features = nested.created_features
+                components.extend(nested.created_components)
+                occurrences.extend(nested.created_occurrences)
+                placements.extend(nested.placements)
+            else:
+                local, local_sketches, local_features = self._execute_solids(group)
+                owned = local
+                if direct_bodies is not None:
+                    direct_bodies.extend(local)
             bodies.extend(local)
             sketches.extend(local_sketches)
             features.extend(local_features)
@@ -291,15 +319,23 @@ class SolidCraftBackend(Backend):
                 assert isinstance(name, str)
                 assert isinstance(grounded, bool)
                 components.append(
-                    ComponentResult(component_id, occurrence_id, name, local, grounded)
+                    ComponentResult(
+                        component_id,
+                        occurrence_id,
+                        name,
+                        owned,
+                        grounded,
+                        parent,
+                        component.occurrence_name,
+                    )
                 )
                 placed[id(component)] = (component_id, occurrence_id)
                 poses[id(component)] = Pose()
-                activate = ActivateComponentCommand(0)
+                activate = ActivateComponentCommand(parent)
                 self._last_commands += (activate,)
                 active = self._payload(session.call("execute", activate.to_dict()))
-                if type(active.get("active")) is not int or active["active"] != 0:
-                    raise self._invalid("Native root activation failed.")
+                if type(active.get("active")) is not int or active["active"] != parent:
+                    raise self._invalid("Native parent activation failed.")
         return ExecutionResult(
             execution_id,
             "solidcraft",
@@ -311,6 +347,21 @@ class SolidCraftBackend(Backend):
             tuple(occurrences),
             tuple(placements),
         )
+
+    def _validate_owner_plans(self, model: ModelIR) -> None:
+        """Validate every solid/planar group before native edits."""
+        roots: list[ShapeIR | SketchIR | ProfileIR] = []
+        for obj in model.objects:
+            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
+                if roots:
+                    self._shape_translator.plan_model(ModelIR(tuple(roots)))
+                    roots = []
+                if isinstance(obj, ComponentIR):
+                    self._validate_owner_plans(ModelIR(obj.objects))
+            else:
+                roots.append(obj)
+        if roots:
+            self._shape_translator.plan_model(ModelIR(tuple(roots)))
 
     def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
         """Capture a rigid pose and validate the native column-major response."""

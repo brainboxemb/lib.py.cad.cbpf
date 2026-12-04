@@ -247,6 +247,12 @@ class Forge:
                     "model_load",
                     details={"actual_type": type(model).__name__},
                 )
+            if isinstance(model, Component) and roots.get(id(model)) is not model:
+                raise ForgeError(
+                    "INVALID_COMPONENT_CONTEXT",
+                    "Select a component in the design root, not an escaped child.",
+                    "model_load",
+                )
             intent = model.to_ir()
             actions = tuple(
                 obj

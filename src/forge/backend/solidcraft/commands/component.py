@@ -11,12 +11,13 @@ class CreateComponentCommand(Command):
     """Create one named component at root and activate it."""
 
     name: str
+    parent: int = 0
 
     def to_dict(self) -> dict[str, object]:
         """Return the native creation request."""
         return {
             "command": "component.create",
-            "params": {"name": self.name, "parent": 0, "activate": True},
+            "params": {"name": self.name, "parent": self.parent, "activate": True},
         }
 
 

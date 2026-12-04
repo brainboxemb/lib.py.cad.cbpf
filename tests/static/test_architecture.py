@@ -68,6 +68,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "frontend/component.py": {
+            "dataclasses",
+            "inspect",
+            "typing",
             "forge.shared.geometry.vector",
             "__future__",
             "collections.abc",
@@ -82,6 +85,7 @@ def test_layer_dependencies() -> None:
         },
         "ir/pose.py": {"math", "dataclasses", "forge.ir.component"},
         "ir/component.py": {
+            "forge.ir.sketch",
             "forge.shared.geometry.vector",
             "__future__",
             "dataclasses",

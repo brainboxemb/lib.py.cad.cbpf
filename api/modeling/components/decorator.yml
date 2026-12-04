@@ -6,6 +6,7 @@ description: |
   Decorate a class with build(). Calling the decorated class authors a fresh Component.
   Return None for independent roots or the single locally authored final Shape.
   Ordinary Python constructor arguments are not native CAD parameters.
+  Optional decorator name sets the definition name; invocation name sets the occurrence label.
 usage:
   - description: Declare and author a bracket.
     code: |
@@ -18,7 +19,8 @@ usage:
 
       Bracket()
 parameters:
-  - {name: cls, type: type, description: Model class with build().}
+  - {name: cls, type: "type | None", default: null, description: Model class with build().}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional definition name.}
 returns: Component
 return_description: The decorator returns a factory; calling it returns a completed Component.
 examples:

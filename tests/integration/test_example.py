@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0018'); "
+        "assert not requires('forge-dev-step0019'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -709,6 +709,80 @@ def test_invalid_placement_response(field, value):
     forge = Forge()
     ir = forge.load_model(folder / "model.py")
     fixture = json.loads((folder / "connector-fixture.json").read_text())[:7]
+    message = fixture[-1]["response"]["result"]["content"][0]
+    payload = json.loads(message["text"])
+    payload[field] = value
+    message["text"] = json.dumps(payload)
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
+    with forge:
+        with pytest.raises(ForgeError) as error:
+            forge.execute(ir)
+    assert error.value.code == "BACKEND_INVALID_RESPONSE"
+
+
+def test_nested_component_connector():
+    folder = STEP / "examples/nested_components"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ir)
+    definitions = {part.name: part for part in result.created_components}
+    frame, bracket = definitions["Frame"], definitions["Bracket"]
+    assert (frame.parent, frame.component, frame.occurrence) == (0, 17, 31)
+    assert (bracket.parent, bracket.component, bracket.occurrence) == (17, 29, 43)
+    assert frame.occurrence_name == "First"
+    assert bracket.occurrence_name == "Left"
+    assert frame.bodies == ("FrameBox",)
+    assert bracket.bodies == ("BracketBox",)
+    right, second = result.created_occurrences
+    assert (right.parent, right.component, right.source, right.name) == (
+        17,
+        29,
+        43,
+        "Right",
+    )
+    assert (second.parent, second.component, second.source, second.name) == (
+        0,
+        17,
+        31,
+        "Second",
+    )
+    assert result.created_bodies == ("FrameBox", "BracketBox")
+    assert [item["request"] for item in backend.trace if "request" in item] == [
+        item["request"] for item in fixture
+    ]
+    evidence = Path(os.environ["FORGE_EVIDENCE"]) / "examples"
+    output = evidence / "nested_components"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
+    simulated = evidence / "stub_nested_components"
+    simulated.mkdir(parents=True, exist_ok=True)
+    (simulated / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [
+                    command.to_dict() for command in backend.last_commands
+                ],
+            },
+            indent=2,
+        )
+    )
+
+
+@pytest.mark.parametrize("index, field, value", [(4, "parent", 0), (6, "active", 0)])
+def test_wrong_nested_owner(index, field, value):
+    folder = STEP / "examples/nested_components"
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    fixture = json.loads((folder / "connector-fixture.json").read_text())[: index + 1]
     message = fixture[-1]["response"]["result"]["content"][0]
     payload = json.loads(message["text"])
     payload[field] = value

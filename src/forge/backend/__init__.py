@@ -29,6 +29,8 @@ class ComponentResult:
     name: str
     bodies: tuple[str, ...]
     grounded: bool
+    parent: int = 0
+    occurrence_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,8 @@ class OccurrenceResult:
     component: int
     occurrence: int
     source: int
+    parent: int = 0
+    name: str | None = None
 
 
 @dataclass(frozen=True)
