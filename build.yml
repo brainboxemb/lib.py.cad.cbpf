@@ -1,7 +1,7 @@
 schema: 1
-branch: step/0089-parametric-corner-radius-mirror
+branch: issue/374-t09-native-body-pattern-ownership
 steps: [step0089]
-layers: [static, unit, integration, docs, backend]
-run_strategy: continue-on-error
-model_collections: [mirrored-corner-radius]
-risk_reason: "Qualify valid native radius edits and explicit rejection of invalid tangent order; no production change."
+layers: [static, backend]
+run_strategy: fail-fast
+model_collections: [patterns]
+risk_reason: Reviewed direct vent and body pattern ownership migration
