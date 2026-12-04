@@ -33,6 +33,7 @@ from forge.backend.solidcraft.commands.loft import LoftCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
@@ -913,7 +914,7 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Missing native hole feature identity.")
                 if step.named_feature is None:
                     features.append(identity)
-            if isinstance(command, (EdgeModifierCommand, ShellCommand)):
+            if isinstance(command, (EdgeModifierCommand, PlasticCommand, ShellCommand)):
                 if identities != (target,) or response.get("changed_bodies") != [
                     target
                 ]:

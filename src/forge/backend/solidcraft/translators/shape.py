@@ -20,6 +20,7 @@ from forge.backend.solidcraft.presentation import presentation_shapes
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.loft import LoftPlan, translate_loft
 from forge.backend.solidcraft.translators.parameters import native_scalar
+from forge.backend.solidcraft.translators.plastic import translate_plastic
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
@@ -56,6 +57,7 @@ from forge.ir.shape import (
     Face,
     HoleIR,
     HoleThreadIR,
+    PlasticIR,
     Reference,
     ScalarXYZ,
     ShapeIR,
@@ -567,6 +569,18 @@ class ShapeTranslator:
                 commands.append(PlannedCommand(MoveCommand(position, None), mirrored))
                 return len(commands) - 1
             return mirrored
+        if isinstance(geometry, PlasticIR):
+            if position != (0, 0, 0):
+                raise _copy_error("Plastic features require an unshifted receiver.")
+            source = self._realize(geometry.source, position, commands, copies)
+            commands.append(
+                PlannedCommand(
+                    translate_plastic(geometry, geometry.position),
+                    source,
+                    expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
         if isinstance(geometry, HoleIR):
             if geometry.face is not None and position != (0, 0, 0):
                 raise _copy_error("Attached holes require an unshifted receiver.")
@@ -887,6 +901,7 @@ class ShapeTranslator:
                     EdgeModifierIR,
                     ShellIR,
                     HoleIR,
+                    PlasticIR,
                     BodyRotateIR,
                     ExtrudeIR,
                     RevolveIR,
@@ -930,6 +945,7 @@ class ShapeTranslator:
                 EdgeModifierIR,
                 ShellIR,
                 HoleIR,
+                PlasticIR,
                 BodyRotateIR,
                 ExtrudeIR,
                 RevolveIR,
@@ -998,6 +1014,7 @@ class _CopyPlan:
                 EdgeModifierIR,
                 ShellIR,
                 HoleIR,
+                PlasticIR,
             ),
         ):
             self.collect(geometry.source)
@@ -1231,7 +1248,7 @@ def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
         if isinstance(geometry, BooleanIR) and geometry.operation in {"join", "cut"}:
             current = geometry.left
         elif isinstance(
-            geometry, (HoleIR, ShellIR, EdgeModifierIR, BodyPatternIR, BodyRenameIR)
+            geometry, (HoleIR, PlasticIR, ShellIR, EdgeModifierIR, BodyPatternIR, BodyRenameIR)
         ):
             current = geometry.source
         else:

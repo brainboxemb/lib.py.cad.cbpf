@@ -50,6 +50,14 @@ from forge.frontend.primitives3d import (
     PlacedHole,
     ThreadedHole,
 )
+from forge.frontend.primitives3d.plastic import (
+    Boss,
+    Lip,
+    PlacedPlasticFeature,
+    PlasticFeature,
+    Rest,
+    SnapFit,
+)
 from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
@@ -103,6 +111,12 @@ __all__ = [
     "Cylinder",
     "Direction",
     "Hole",
+    "Boss",
+    "Lip",
+    "Rest",
+    "SnapFit",
+    "PlasticFeature",
+    "PlacedPlasticFeature",
     "PlacedHole",
     "CounterboreHole",
     "CountersinkHole",

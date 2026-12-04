@@ -1,0 +1,43 @@
+{
+  "id": "features.boss",
+  "name": "Boss",
+  "form": "function",
+  "summary": "Create a native screw boss.",
+  "description": "Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.",
+  "parameters": [
+    {
+      "name": "d",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "d."
+    },
+    {
+      "name": "h",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "h."
+    },
+    {
+      "name": "hole_d",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "hole d.",
+      "default": null
+    },
+    {
+      "name": "direction",
+      "type": "XYZ | None",
+      "kind": "keyword-only",
+      "description": "direction.",
+      "default": null
+    }
+  ],
+  "returns": "PlasticFeature",
+  "return_description": "Feature awaiting placement.",
+  "usage": [
+    {
+      "description": "Create a native screw boss.",
+      "code": "from forge import BOTTOM, Box, Boss\n\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)\n"
+    }
+  ]
+}

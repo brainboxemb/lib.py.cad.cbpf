@@ -1,0 +1,36 @@
+{
+  "id": "features.plastic-at",
+  "name": "at",
+  "form": "method",
+  "receiver": "plasticfeature",
+  "summary": "Place a plastic feature on its receiver.",
+  "description": "Literal XYZ point on the actual receiver surface; dimensions remain editable. This does not yet claim saved face-relative positioning.",
+  "parameters": [
+    {
+      "name": "x",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Support X coordinate in mm."
+    },
+    {
+      "name": "y",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Support Y coordinate in mm."
+    },
+    {
+      "name": "z",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Support Z coordinate in mm."
+    }
+  ],
+  "returns": "PlacedPlasticFeature",
+  "return_description": "Placed feature to apply with +.",
+  "usage": [
+    {
+      "description": "Add a boss.",
+      "code": "from forge import BOTTOM, Boss, Box\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)\n"
+    }
+  ]
+}

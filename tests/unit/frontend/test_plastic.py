@@ -1,0 +1,44 @@
+"""The four plastic constructors retain a typed receiver operation."""
+
+import pytest
+
+from forge import Boss, Box, ForgeError, Lip, Parameter, Rest, SnapFit
+from forge.ir.primitives3d.plastic import BossIR, PlasticIR
+
+
+@pytest.mark.parametrize(
+    "feature",
+    [
+        Boss(d=6, h=4, hole_d=2.5),
+        Lip(width=1, height=2),
+        Rest(width=8, height=3, length=10, along=(1, 0, 0)),
+        SnapFit(
+            length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3,
+            hook=(1, 0, 0),
+        ),
+    ],
+)
+def test_placed_plastic_retains_receiver(feature):
+    plate = Box(50, 40, 8, name="Plate")
+    result = plate + feature.at(0, 0, 4)
+    intent = result.to_ir()
+    assert isinstance(intent.geometry, PlasticIR)
+    assert intent.geometry.source is plate.to_ir()
+    assert intent.geometry.position == (0, 0, 4)
+    assert intent.name == "Plate"
+
+
+def test_symbolic_boss_dimension_and_literal_position():
+    height = Parameter("boss_height_mm", 4)
+    plate = Box(50, 40, 8)
+    boss = Boss(d=6, h=height, hole_d=2.5)
+    intent = (plate + boss.at(0, 0, 4)).to_ir().geometry
+    assert isinstance(intent, PlasticIR)
+    assert isinstance(intent.feature, BossIR)
+    assert intent.feature.height is height.ir
+    with pytest.raises(ForgeError):
+        boss.at(0, 0, height)
+    with pytest.raises(ForgeError):
+        plate + boss
+    with pytest.raises(ForgeError):
+        Boss(d=6, h=4, hole_d=6)
