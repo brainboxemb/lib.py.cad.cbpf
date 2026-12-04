@@ -28,3 +28,27 @@ No separate public feature API, Python loop of repeated instances or
 approximation. If direct primitive patterns are rejected by the backend,
 record the exact response and investigate native supported alternatives before
 changing public semantics. No broad claim for mixed Boolean tools.
+
+## Native feasibility checkpoint
+
+Run [47346190505](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47346190505)
+passed 76 selected native cases, including the direct cylinder/frustum
+multi-feature rectangular pattern probe and reopening/count/pitch/depth edits.
+SolidCraft 0.54.1 supports this exact native strategy. Production reference
+`cadlib/src/scpf/backends/solidcraft/features.py` already emits an ordered
+list of native feature names and explicitly maps solid.cylinder and solid.cone
+to their feature names. DEV will instead reuse its observed feature identities.
+Retain existing neutral applied-cut identity; extend only the private native
+pattern command from one feature to an ordered tuple.
+
+Restrict initial composition to a selected rectangular cut of an unnamed
+union of cylinder/cone leaves with relative placements, including symbolic
+moves. Distribute subtraction only for this exact pattern target. No global
+Boolean rewrite, no named/copied/presented tool ownership changes, no change to
+terminal body patterns. Reject unsupported group kinds before executing CAD.
+Replace the probe with a public regression of the same persisted geometry
+after implementation, rather than count it as a second permanent native model.
+
+Earlier focused runs 47345723500 and 47345878376 failed respectively at
+formatting and inherited collection inventory (S85 imported constants case
+missing from model-collections.yml). Corrected both without disabling guards.
