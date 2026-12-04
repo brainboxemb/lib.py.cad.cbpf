@@ -4,8 +4,11 @@ form: constructor
 summary: Declare an explicit named scalar.
 description: |
   Direct public numeric assignments in a model script loaded by Forge become
-  named parameters. Use Parameter explicitly for programmatic construction
-  or to control the name and unit. Expressions remain symbolic.
+  named input parameters. A symbolic right-hand side remains an unnamed
+  expression; assigning an existing Parameter does not create an alias in
+  the native table. Use Parameter explicitly to publish a named dependent
+  expression, or for programmatic construction. Leading underscores suppress
+  automatic publication, not symbolic dependencies.
   A lowercase name is public; uppercase constants and leading underscores
   are not automatically published. Only geometry-reachable declarations
   become native parameters. Direct uppercase numeric module assignments with a
@@ -21,7 +24,9 @@ description: |
   canonical value. Unitless scaling factors use an empty unit.
   A local plain function explicitly selected by model = function(...) has
   its public numeric arguments bound once, including defaults and overrides.
-  Ordinary helper calls, local assignments and bare calls stay Python.
+  Symbolic arguments retain their existing identity or expression rather than
+  creating named dependent declarations. Ordinary helper calls, local
+  assignments and bare calls stay Python.
   An explicitly selected local @component class also exposes its public
   numeric constructor inputs or class fields. Ordinary child calls retain
   literal defaults and passed symbolic inputs; use an explicit named

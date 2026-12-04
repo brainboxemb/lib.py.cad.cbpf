@@ -12,10 +12,10 @@ from forge.ir.model import ModelIR
 def test_reachable_parameters_and_native_expressions(tmp_path: Path):
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Box\n"
+        "from forge import Box, Parameter\n"
         "width_mm = 60\n"
         "wall_mm = 3\n"
-        "inner_mm = width_mm - 2 * wall_mm\n"
+        'inner_mm = Parameter("inner_mm", width_mm - 2 * wall_mm)\n'
         "unused_mm = 10\n"
         "Box(inner_mm, 40, wall_mm)\n",
         encoding="utf-8",

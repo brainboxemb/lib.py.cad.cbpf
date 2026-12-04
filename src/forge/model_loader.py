@@ -76,6 +76,9 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
     def bind(name: str, value: object) -> object:
         result = bind_parameter(name, value)
         if isinstance(result, Parameter):
+            register_declaration(declarations, result)
+            if declarations.get(name) is not result:
+                return result
             if len(writes.get(name, [])) > 1:
                 error = ForgeError(
                     "PARAMETER_REASSIGNMENT",
@@ -84,7 +87,6 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
                 )
                 error.locate(filename, writes[name][1])
                 raise error
-            register_declaration(declarations, result)
             module_declarations[name] = result
         return result
 

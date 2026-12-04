@@ -1,3 +1,3 @@
-# Step0048 — Native straight slot family
+# Step0049 — Input parameters and derived expressions
 
-Approved change 0071 (#177). Three production-compatible constructors with native curves. Contract and native feasibility probes precede implementation; reconciled on current candidate S47 bfc27088 and not accepted.
+Approved change 0072 (#216). Preserve symbolic arithmetic without publishing derived names. See [model authoring](model-authoring.md) before the API reference. Candidate pending qualification.

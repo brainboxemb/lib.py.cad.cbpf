@@ -67,6 +67,9 @@ result = helper(inner_mm)
     assert len(parameter_candidates(tree)) == 6
     context = {BINDING_NAME: bind_parameter, "half": half}
     exec(compile(preprocess_model(tree), "model.py", "exec"), context)
+    assert isinstance(context["inner_mm"], Expression)
+    assert not isinstance(context["inner_mm"], Parameter)
+    assert not isinstance(context["result"], Parameter)
     assert num(context["inner_mm"]) == 54
     assert num(context["result"]) == 64
     assert type(context["CLEARANCE"]) is int
@@ -81,6 +84,9 @@ result = helper(inner_mm)
 def test_explicit_parameter_not_rewrapped():
     value = Parameter("width_mm", 60)
     assert bind_parameter("width_mm", value) is value
+    assert bind_parameter("alias_mm", value) is value
+    derived = value / 2
+    assert bind_parameter("derived_mm", derived) is derived
 
 
 def test_preprocessor_evaluates_rhs_once():

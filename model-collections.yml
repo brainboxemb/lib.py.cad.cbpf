@@ -57,7 +57,10 @@ collections:
     - test_dimensioned_constants_native.py
   straight-slots:
     - test_straight_slots_native.py
+  parameter-publication:
+    - test_parameter_publication_native.py
 dependencies:
+  tests/backend/test_parameter_publication_native.py: [parameter-publication]
   tests/backend/test_straight_slots_native.py: [straight-slots]
   tests/backend/test_dimensioned_constants_native.py: [dimensioned-constants]
   tests/backend/test_round_dimensions_native.py: [basic-3d]

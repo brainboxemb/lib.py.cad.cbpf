@@ -35,8 +35,8 @@ def test_existing_parameter_identity(tmp_path: Path):
     )
     assert {p.name: p.evaluate() for p in model.parameters} == {
         "outer_mm": 60,
-        "height_mm": 30,
     }
+    assert model.objects[0].geometry.height.evaluate() == 30
 
 
 def test_ordinary_bare_call_and_private_arguments(tmp_path: Path):

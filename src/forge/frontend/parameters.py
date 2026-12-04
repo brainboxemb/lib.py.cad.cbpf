@@ -193,7 +193,7 @@ def round_dimension(
 
 
 def bind_parameter(name: str, value: object) -> object:
-    """Bind a parameter or a non-editable dimensioned module constant."""
+    """Publish numeric inputs; preserve symbolic values and fixed constants."""
     if name.isupper():
         unit = unit_from_name(name)
         if (
@@ -204,10 +204,7 @@ def bind_parameter(name: str, value: object) -> object:
             assert unit is not None
             return Expression(DimensionedLiteralIR(value, unit))
         return value
-    if isinstance(value, Parameter) and isinstance(value.ir, ParameterIR):
-        if value.ir.name == name:
-            return value
-    if isinstance(value, (int, float, Expression)) and not isinstance(value, bool):
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
         return Parameter(name, value)
     return value
 

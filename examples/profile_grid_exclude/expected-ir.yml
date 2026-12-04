@@ -83,65 +83,60 @@
                     "index": 0
                   },
                   "count": {
-                    "type": "parameter",
-                    "name": "nx_count",
-                    "unit": "",
-                    "expression": {
-                      "type": "binary",
-                      "operator": "+",
-                      "left": {
-                        "type": "function",
-                        "name": "floor",
-                        "arguments": [
-                          {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "function",
+                      "name": "floor",
+                      "arguments": [
+                        {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
                             "type": "binary",
-                            "operator": "/",
+                            "operator": "-",
                             "left": {
-                              "type": "binary",
-                              "operator": "-",
-                              "left": {
-                                "type": "parameter",
-                                "name": "width_cm",
-                                "unit": "cm",
-                                "expression": {
-                                  "type": "literal",
-                                  "value": 70
-                                }
-                              },
-                              "right": {
-                                "type": "binary",
-                                "operator": "*",
-                                "left": {
-                                  "type": "literal",
-                                  "value": 2
-                                },
-                                "right": {
-                                  "type": "parameter",
-                                  "name": "margin_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 40
-                                  }
-                                }
+                              "type": "parameter",
+                              "name": "width_cm",
+                              "unit": "cm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 70
                               }
                             },
                             "right": {
-                              "type": "parameter",
-                              "name": "pitch_mm",
-                              "unit": "mm",
-                              "expression": {
+                              "type": "binary",
+                              "operator": "*",
+                              "left": {
                                 "type": "literal",
-                                "value": 76
+                                "value": 2
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "margin_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 40
+                                }
                               }
                             }
+                          },
+                          "right": {
+                            "type": "parameter",
+                            "name": "pitch_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 76
+                            }
                           }
-                        ]
-                      },
-                      "right": {
-                        "type": "literal",
-                        "value": 1
-                      }
+                        }
+                      ]
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 1
                     }
                   },
                   "spacing": {
@@ -243,68 +238,6 @@
       "expression": {
         "type": "literal",
         "value": 76
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "nx_count",
-      "unit": "",
-      "expression": {
-        "type": "binary",
-        "operator": "+",
-        "left": {
-          "type": "function",
-          "name": "floor",
-          "arguments": [
-            {
-              "type": "binary",
-              "operator": "/",
-              "left": {
-                "type": "binary",
-                "operator": "-",
-                "left": {
-                  "type": "parameter",
-                  "name": "width_cm",
-                  "unit": "cm",
-                  "expression": {
-                    "type": "literal",
-                    "value": 70
-                  }
-                },
-                "right": {
-                  "type": "binary",
-                  "operator": "*",
-                  "left": {
-                    "type": "literal",
-                    "value": 2
-                  },
-                  "right": {
-                    "type": "parameter",
-                    "name": "margin_mm",
-                    "unit": "mm",
-                    "expression": {
-                      "type": "literal",
-                      "value": 40
-                    }
-                  }
-                }
-              },
-              "right": {
-                "type": "parameter",
-                "name": "pitch_mm",
-                "unit": "mm",
-                "expression": {
-                  "type": "literal",
-                  "value": 76
-                }
-              }
-            }
-          ]
-        },
-        "right": {
-          "type": "literal",
-          "value": 1
-        }
       }
     },
     {
