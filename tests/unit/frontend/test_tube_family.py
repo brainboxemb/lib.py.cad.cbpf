@@ -16,6 +16,12 @@ from forge.ir.model import ModelIR
     ],
 )
 def test_round_tube_axis_and_parameter_dependencies(axis, faces):
+    """Lower public Tube authoring to a neutral shell history.
+
+    Given: Three principal axes, named diameter/wall/height and bottom anchor.
+    When: Tube creates a model without engine or backend.
+    Then: The axial openings, anchor and parameter names are retained.
+    """
     model = ModelIR(
         (
             Tube(
@@ -48,13 +54,33 @@ def test_round_tube_axis_and_parameter_dependencies(axis, faces):
         lambda: OvalTube(40, 40, 2, 30),
         lambda: Tube(d=40, wall=2, h=0),
     ],
+    ids=[
+        "round-wall-limit",
+        "rect-wall-limit",
+        "oval-curvature-limit",
+        "swapped-ellipse-axes",
+        "circular-ellipse",
+        "zero-height",
+    ],
 )
 def test_invalid_tube_dimensions(construct):
+    """Reject invalid hollow-section inputs before execution.
+
+    Given: A wall at the limit, invalid ellipse axes or zero height.
+    When: The public tube constructor is called.
+    Then: ForgeError is raised without invoking a backend.
+    """
     with pytest.raises(ForgeError):
         construct()
 
 
 def test_oval_keeps_own_origin_and_symbolic_anchor():
+    """Preserve the authored oval origin and symbolic position.
+
+    Given: Parametric OvalTube with FRONT_TOP_RIGHT anchor.
+    When: Its neutral IR is inspected.
+    Then: Origin stays zero; extrusion is negative and XY offsets are -30/+20.
+    """
     shape = OvalTube(
         Parameter("width_mm", 60),
         Parameter("depth_mm", 40),

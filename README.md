@@ -1,3 +1,8 @@
-# Step0080 — Native Loft
+# Step0081 — Responsibility-based test architecture
 
-Dependent candidate on S79, not an accepted snapshot. Exact ordered two-section native loft, new body or direct receiver join/cut. Requires full predecessor synchronization and qualification before merge.
+Test-only successor to accepted Step0080. Library source, modeling API, runtime
+pins and executable examples are unchanged. Reviewed frontend/IR/backend/engine
+unit tests and direct adapter / public Forge integration tests now use the
+new owner boundaries. Remaining native tests retain full execution in an
+explicit transitional legacy inventory; no scope reduction is implied.
+See `test-migration.md` and the generated review inventory.

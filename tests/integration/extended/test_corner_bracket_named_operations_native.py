@@ -6,15 +6,21 @@ from pathlib import Path
 from shutil import copyfile
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.forge import Forge
 
 
-def test_corner_bracket_named_operations_production_parity():
-    output, command = _runtime("corner_bracket_named_operations")
+def test_corner_bracket_named_operations_production_parity(native_case, native_query):
+    """Compare the exact public CornerBracket to pinned production geometry.
+
+    Given: A public model and byte-verified independent production STEP.
+    When: Forge builds it, compares the STEP, reopens and edits inside radius.
+    Then: Bounds, modifier references, sixteen holes and deviation <= 0.05 mm
+          agree; the persisted radius edit increases closed-body volume.
+    """
+    output, command = native_case("corner_bracket_named_operations")
     source = Path(__file__).parent / "fixtures" / "corner_bracket.py"
     reference = source.with_name("corner_bracket_reference.step")
     data = reference.read_bytes()
@@ -48,14 +54,14 @@ def test_corner_bracket_named_operations_production_parity():
             forge.screenshot(output / "preview.png")
             target = output / reference.name
             copyfile(reference, target)
-            imported = _query(
+            imported = native_query(
                 backend,
                 "file.insert_step",
                 {"path": str(target.resolve()), "name": "Reference", "link": False},
             )
             assert imported["content_sha256"] == hashlib.sha256(data).hexdigest()
             (ref,) = [body for body in forge.measure() if body.name != candidate.name]
-            comparison = _query(
+            comparison = native_query(
                 backend,
                 "inspect.compare",
                 {
@@ -79,8 +85,8 @@ def test_corner_bracket_named_operations_production_parity():
     fresh.configure_backend(reopened)
     with fresh:
         try:
-            _query(reopened, "doc.open", {"path": str(design.resolve())})
-            changed = _query(
+            native_query(reopened, "doc.open", {"path": str(design.resolve())})
+            changed = native_query(
                 reopened,
                 "parameters.change",
                 {"name": "inside_radius_mm", "expression": 5},

@@ -1,9 +1,10 @@
+"""Backend translation contracts with direct neutral IR inputs."""
+
 import pytest
 
-from forge import Box
 from forge.backend.solidcraft.commands import BoxCommand
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
-from forge.ir import BoxIR, ModelIR, ShapeIR
+from forge.ir import BodyMoveIR, BooleanIR, BoxIR, ModelIR, ShapeIR
 
 
 @pytest.mark.parametrize(
@@ -11,7 +12,13 @@ from forge.ir import BoxIR, ModelIR, ShapeIR
     [((60, 40, 10), (-30, -20, -5)), ((7, 3, 5), (-3.5, -1.5, -2.5))],
 )
 def test_box_translation(dimensions, corner) -> None:
-    ir = Box(*dimensions).to_ir()
+    """Translate a centered primitive independently of public authoring.
+
+    Given: Neutral BoxIR dimensions and their independently calculated corner.
+    When: The SolidCraft shape translator creates a command plan.
+    Then: Both root and shape translation yield the exact expected BoxCommand.
+    """
+    ir = ShapeIR(BoxIR(*dimensions))
     translator = ShapeTranslator()
     commands = translator.translate(ModelIR((ir,)))
     assert [step.command for step in commands] == [
@@ -21,12 +28,21 @@ def test_box_translation(dimensions, corner) -> None:
 
 
 def test_nested_placement() -> None:
-    a = Box(30, 30, 5)
-    b = Box(20, 20, 8).move(z=6.5)
-    c = Box(10, 10, 5).move(z=13)
+    """Keep left- and right-associated union histories distinct.
+
+    Given: Three positioned box intents, two association orders and an X move.
+    When: Each explicit IR tree is translated.
+    Then: The ordered new/join targets, corners and final bound move are exact.
+    """
+    a = ShapeIR(BoxIR(30, 30, 5))
+    b = ShapeIR(BoxIR(20, 20, 8), position=(0, 0, 6.5))
+    c = ShapeIR(BoxIR(10, 10, 5), position=(0, 0, 13))
+    left_join = ShapeIR(BooleanIR(ShapeIR(BooleanIR(a, b)), c))
+    right_join = ShapeIR(BooleanIR(a, ShapeIR(BooleanIR(b, c))))
+
     translator = ShapeTranslator()
-    left = translator.translate_shape((a + b + c).move(x=2).to_ir())
-    right = translator.translate_shape((a + (b + c)).move(x=2).to_ir())
+    left = translator.translate_shape(ShapeIR(BodyMoveIR(left_join, (2, 0, 0))))
+    right = translator.translate_shape(ShapeIR(BodyMoveIR(right_join, (2, 0, 0))))
     for commands in (left, right):
         assert [step.command.operation for step in commands[:3]] == [
             "new",
@@ -50,8 +66,18 @@ def test_nested_placement() -> None:
 
 
 def test_repeated_body_moves_preserve_history() -> None:
-    a, b = Box(30, 30, 5), Box(20, 20, 5)
-    plan = ShapeTranslator().translate_shape((a + b).move(x=2).move(y=3).to_ir())
+    """Retain two sequential feature transformations.
+
+    Given: A union followed by X=2 and Y=3 relative moves.
+    When: The adapter translates the typed history.
+    Then: Two separately bound native moves preserve order and offsets.
+    """
+    a, b = ShapeIR(BoxIR(30, 30, 5)), ShapeIR(BoxIR(20, 20, 5))
+    joined = ShapeIR(BooleanIR(a, b))
+    moved_x = ShapeIR(BodyMoveIR(joined, (2, 0, 0)))
+    moved_y = ShapeIR(BodyMoveIR(moved_x, (0, 3, 0)))
+
+    plan = ShapeTranslator().translate_shape(moved_y)
     assert [step.target for step in plan] == [None, 0, 1, 2]
     assert plan[2].bind(["Actual", "Actual"]).to_dict()["params"] == {
         "bodies": ["Actual"],
@@ -64,8 +90,17 @@ def test_repeated_body_moves_preserve_history() -> None:
 
 
 def test_two_composite_unions_are_not_flattened() -> None:
-    a, b, c, d = (Box(n, n, n) for n in (30, 20, 10, 5))
-    plan = ShapeTranslator().translate_shape(((a + b) + (c + d)).to_ir())
+    """Preserve two independent material histories before joining them.
+
+    Given: Two nested unions of different box pairs.
+    When: The backend translates their final union.
+    Then: Two new roots and three joins bind the correct target/tool indices.
+    """
+    a, b, c, d = (ShapeIR(BoxIR(n, n, n)) for n in (30, 20, 10, 5))
+    left, right = ShapeIR(BooleanIR(a, b)), ShapeIR(BooleanIR(c, d))
+    intent = ShapeIR(BooleanIR(left, right))
+
+    plan = ShapeTranslator().translate_shape(intent)
     assert [step.command.operation for step in plan] == [
         "new",
         "join",
@@ -83,6 +118,12 @@ def test_two_composite_unions_are_not_flattened() -> None:
 
 
 def test_plan_multiple_objects() -> None:
+    """Avoid implicit union between independent roots.
+
+    Given: Two equal box intents in one neutral model.
+    When: The translator plans the model.
+    Then: Two distinct named roots exist without target relationships.
+    """
     box = ShapeIR(BoxIR(1, 2, 3))
     plan, roots = ShapeTranslator().plan_model(ModelIR((box, box)))
     assert roots == (0, 1)
@@ -91,10 +132,19 @@ def test_plan_multiple_objects() -> None:
 
 
 def test_composite_tool_is_not_flattened() -> None:
-    a = Box(60, 40, 10)
-    b = Box(20, 20, 20).move(x=-5)
-    c = Box(20, 20, 20).move(x=5)
-    plan = ShapeTranslator().translate_shape((a & (b + c)).to_ir())
+    """Intersect with the composite tool, not its individual operands.
+
+    Given: A target box and a union of two displaced tool boxes.
+    When: The adapter translates the intersection.
+    Then: The final combine intersects A with the observed joined tool B.
+    """
+    a = ShapeIR(BoxIR(60, 40, 10))
+    b = ShapeIR(BoxIR(20, 20, 20), position=(-5, 0, 0))
+    c = ShapeIR(BoxIR(20, 20, 20), position=(5, 0, 0))
+    tool = ShapeIR(BooleanIR(b, c))
+    intent = ShapeIR(BooleanIR(a, tool, "intersect"))
+
+    plan = ShapeTranslator().translate_shape(intent)
     assert [step.command.operation for step in plan] == [
         "new",
         "new",

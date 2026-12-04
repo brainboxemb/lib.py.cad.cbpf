@@ -4,7 +4,6 @@ import json
 import math
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from forge.backend.mitcad import MitcadBackend
 from forge.backend.solidcraft import SolidCraftBackend
@@ -22,8 +21,8 @@ model = body + Hole(d=bore, through_all=True).on(body.top)
 """
 
 
-def test_same_authored_model_two_native_backends():
-    output, solidcraft_command = _runtime("native_two_backend_plate")
+def test_same_authored_model_two_native_backends(native_case, native_query):
+    output, solidcraft_command = native_case("native_two_backend_plate")
     mitcad_output = output / "mitcad"
     mitcad_output.mkdir(exist_ok=True)
     mitcad_command = native_command(mitcad_output, role="mitcad")
@@ -85,7 +84,7 @@ def test_same_authored_model_two_native_backends():
                 if isinstance(backend, MitcadBackend):
                     backend.reopen(path)
                 else:
-                    _query(backend, "doc.open", {"path": str(path.resolve())})
+                    native_query(backend, "doc.open", {"path": str(path.resolve())})
                 _verify(fresh, 10, 6)
                 for name, value, height, bore in (
                     ("height_mm", 14, 14, 6),
@@ -106,7 +105,7 @@ def test_same_authored_model_two_native_backends():
                         assert len(holes) == 1
                         assert holes[0]["origin"][:2] == pytest.approx([0, 0])
                     else:
-                        changed = _query(
+                        changed = native_query(
                             backend,
                             "parameters.change",
                             {"name": name, "expression": value},

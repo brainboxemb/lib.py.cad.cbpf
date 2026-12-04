@@ -26,7 +26,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_consumer_plate_native::test_consumer_plate_native"
+            "tests.native_legacy.test_consumer_plate_native::test_consumer_plate_native"
           ],
           "checks": [
             "bounds",
@@ -59,7 +59,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_consumer_bracket_native::test_consumer_bracket_native"
+            "tests.native_legacy.test_consumer_bracket_native::test_consumer_bracket_native"
           ],
           "checks": [
             "XZ contour",
@@ -87,7 +87,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_embedded_plate_native::test_native_plate_through_embedded_callback"
+            "tests.native_legacy.test_embedded_plate_native::test_native_plate_through_embedded_callback"
           ],
           "checks": [
             "native CLI callback",
@@ -112,7 +112,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_native_placement_probe::test_public_native_attachment_preserves_symbolic_dependencies"
+            "tests.native_legacy.test_native_placement_probe::test_public_native_attachment_preserves_symbolic_dependencies"
           ],
           "checks": [
             "native named frames",
@@ -137,7 +137,7 @@
         "solidcraft": {
           "kind": "native_reference",
           "tests": [
-            "tests.backend.test_faces_native::test_native_faces[cut]"
+            "tests.native_legacy.test_faces_native::test_native_faces[cut]"
           ],
           "checks": [
             "actual TOP coordinate",
@@ -161,7 +161,7 @@
         "solidcraft": {
           "kind": "native_reference",
           "tests": [
-            "tests.backend.test_faces_native::test_native_faces[rotated]"
+            "tests.native_legacy.test_faces_native::test_native_faces[rotated]"
           ],
           "checks": [
             "actual TOP coordinate",
@@ -184,7 +184,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.backend.test_faces_native::test_native_faces[sphere]"
+            "tests.native_legacy.test_faces_native::test_native_faces[sphere]"
           ],
           "checks": [
             "FACE_NOT_FOUND"
@@ -208,7 +208,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.backend.test_faces_native::test_native_faces[step]"
+            "tests.native_legacy.test_faces_native::test_native_faces[step]"
           ],
           "checks": [
             "AMBIGUOUS_FACE"
@@ -231,7 +231,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_hole_inferred_direction_native::test_symbolic_absolute_entry_keeps_native_expression_after_reopen"
+            "tests.native_legacy.test_hole_inferred_direction_native::test_symbolic_absolute_entry_keeps_native_expression_after_reopen"
           ],
           "checks": [
             "native through-all",
@@ -257,7 +257,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.backend.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]"
+            "tests.native_legacy.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]"
           ],
           "checks": [
             "backend execution refusal at edge; not later native edits"
@@ -280,7 +280,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.backend.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]"
+            "tests.native_legacy.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]"
           ],
           "checks": [
             "backend execution refusal at corner"
@@ -302,7 +302,7 @@
         "solidcraft": {
           "kind": "geometry_reopen",
           "tests": [
-            "tests.backend.test_independent_bodies::test_native_boolean_cardinality[split_cut]"
+            "tests.native_legacy.test_independent_bodies::test_native_boolean_cardinality[split_cut]"
           ],
           "checks": [
             "two closed solids",
@@ -327,7 +327,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.backend.test_independent_bodies::test_native_boolean_cardinality[empty_intersection]"
+            "tests.native_legacy.test_independent_bodies::test_native_boolean_cardinality[empty_intersection]"
           ],
           "checks": [
             "native empty intersection diagnostic"
@@ -349,7 +349,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.backend.test_body_copy_native::test_native_copy_retains_one_source_history_and_independent_geometry"
+            "tests.native_legacy.test_body_copy_native::test_native_copy_retains_one_source_history_and_independent_geometry"
           ],
           "checks": [
             "native source retained",
@@ -375,7 +375,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.backend.test_named_contour_native::test_named_material_history[cut]"
+            "tests.native_legacy.test_named_contour_native::test_named_material_history[cut]"
           ],
           "checks": [
             "exact surviving native extrusion edge"
@@ -400,7 +400,7 @@
         "solidcraft": {
           "kind": "expected_rejection",
           "tests": [
-            "tests.backend.test_named_contour_native::test_removed_vertex_fails_closed"
+            "tests.native_legacy.test_named_contour_native::test_removed_vertex_fails_closed"
           ],
           "checks": [
             "removed vertex fails closed"
@@ -424,7 +424,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_named_contour_native::test_public_named_edge_reopens_and_follows_width"
+            "tests.native_legacy.test_named_contour_native::test_public_named_edge_reopens_and_follows_width"
           ],
           "checks": [
             "exact native edge",
@@ -450,7 +450,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_shape_patterns_native::test_shape_pattern[feature]"
+            "tests.native_legacy.test_shape_patterns_native::test_shape_pattern[feature]"
           ],
           "checks": [
             "native pattern count",
@@ -480,7 +480,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_mounting_rail_native::test_mounting_rail_length_drives_all_openings"
+            "tests.native_legacy.test_mounting_rail_native::test_mounting_rail_length_drives_all_openings"
           ],
           "checks": [
             "length-driven opening counts",
@@ -509,7 +509,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_face_extrusion_native::test_native_supported_sketch[upstream_edit-23497.345175425635]"
+            "tests.native_legacy.test_face_extrusion_native::test_native_supported_sketch[upstream_edit-23497.345175425635]"
           ],
           "checks": [
             "native upstream extrusion edit",
@@ -536,7 +536,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_solidcraft_plate_composition_native::test_solidcraft_parametric_fillet_hole_plate"
+            "tests.native_legacy.test_solidcraft_plate_composition_native::test_solidcraft_parametric_fillet_hole_plate"
           ],
           "checks": [
             "public authored IR",
@@ -569,7 +569,7 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_direct_vent_pattern_native::test_direct_vent_pattern_native"
+            "tests.native_legacy.test_direct_vent_pattern_native::test_direct_vent_pattern_native"
           ],
           "checks": [
             "actual native corner frame",
@@ -598,7 +598,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[linear]"
+            "tests.native_legacy.test_direct_hole_pattern_native::test_direct_hole_pattern_native[linear]"
           ],
           "checks": [
             "closed solid and exact volume",
@@ -625,7 +625,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[circular]"
+            "tests.native_legacy.test_direct_hole_pattern_native::test_direct_hole_pattern_native[circular]"
           ],
           "checks": [
             "closed solid and exact volume",
@@ -654,7 +654,7 @@
         "solidcraft": {
           "kind": "native_geometry",
           "tests": [
-            "tests.backend.test_direct_hole_pattern_native::test_direct_hole_pattern_native[path]"
+            "tests.native_legacy.test_direct_hole_pattern_native::test_direct_hole_pattern_native[path]"
           ],
           "checks": [
             "closed solid and exact volume",
@@ -683,9 +683,9 @@
         "solidcraft": {
           "kind": "geometry_saved_edits",
           "tests": [
-            "tests.backend.test_composite_reference_native::test_consumer_bolted_flange",
-            "tests.backend.test_composite_reference_native::test_composite_top_generic_stepped_box",
-            "tests.backend.test_composite_reference_native::test_composite_top_symbolic_offset_after_join"
+            "tests.native_legacy.test_composite_reference_native::test_consumer_bolted_flange",
+            "tests.native_legacy.test_composite_reference_native::test_composite_top_generic_stepped_box",
+            "tests.native_legacy.test_composite_reference_native::test_composite_top_symbolic_offset_after_join"
           ],
           "checks": [
             "exact native support identity, align and join",
