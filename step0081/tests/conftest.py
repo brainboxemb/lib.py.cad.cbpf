@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-from forge.backend.solidcraft import SolidCraftBackend
 from forge_dev_tools.native_batch import native_batch, native_command
 
 
@@ -34,6 +33,8 @@ def native_workspace(runtime_batch, request):
 @pytest.fixture
 def native_backend(native_workspace):
     """Expose the real backend without a public Forge instance."""
+    from forge.backend.solidcraft import SolidCraftBackend
+
     output, command = native_workspace
     backend = SolidCraftBackend(command, workspace=output)
     backend.open()
@@ -59,6 +60,7 @@ def native_case(runtime_batch):
 @pytest.fixture
 def native_session():
     """Open and close only the adapter; preserve each phase's wire trace."""
+    from forge.backend.solidcraft import SolidCraftBackend
 
     @contextmanager
     def open_session(output, command, trace="session.json"):
