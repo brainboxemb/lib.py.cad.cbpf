@@ -1,6 +1,7 @@
 """Direct SolidCraft table, suppression and independent parameter-drive proof."""
 
 import json
+import math
 
 import pytest
 
@@ -148,3 +149,87 @@ def _measure(backend, size, installed, suppressed):
     assert body.maximum == pytest.approx((size / 2, 10, height))
     area = size * 20 - (0 if suppressed else 16)
     assert body.volume_mm3 == pytest.approx(area * height, abs=1e-5, rel=0)
+
+
+def test_native_installed_drive_on_actual_clamp_ring(
+    native_case, native_session, native_query
+):
+    """Given: The production four-arc clamp with native trigonometric expressions.
+    When: Toggle the independent drive and reactivate the saved normal row.
+    Then: The actual bore and opening change while one native body persists.
+    """
+    output, command = native_case("native_installed_clamp")
+    with native_session(output, command) as backend:
+        query = native_query
+        for name, expression, unit in (
+            ("installed", "0", ""),
+            ("bore", "9.6 mm + installed * 0.4 mm", "mm"),
+            ("opening", "90 deg + installed * 9 deg", "deg"),
+            ("half_open", "opening / 2", "deg"),
+            ("inner_r", "bore / 2", "mm"),
+            ("outer_r", "inner_r + 2 mm", "mm"),
+            ("mid_r", "(inner_r + outer_r) / 2", "mm"),
+            ("outer_x", "outer_r * cos(half_open)", "mm"),
+            ("outer_y", "outer_r * sin(half_open)", "mm"),
+            ("inner_x", "inner_r * cos(half_open)", "mm"),
+            ("inner_y", "inner_r * sin(half_open)", "mm"),
+            ("lip_x", "mid_r * cos(half_open)", "mm"),
+            ("lip_y", "mid_r * sin(half_open)", "mm"),
+        ):
+            query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": expression, "unit": unit},
+            )
+        sketch = query(
+            backend, "sketch.create", {"plane": "XY", "name": "ClampProfile"}
+        )["sketch"]
+        for center, start, end, clockwise in (
+            ([0, 0], ["outer_x", "outer_y"], ["outer_x", "-outer_y"], False),
+            (["lip_x", "-lip_y"], ["outer_x", "-outer_y"], ["inner_x", "-inner_y"], False),
+            ([0, 0], ["inner_x", "-inner_y"], ["inner_x", "inner_y"], True),
+            (["lip_x", "lip_y"], ["inner_x", "inner_y"], ["outer_x", "outer_y"], False),
+        ):
+            query(
+                backend,
+                "sketch.arc.center_point",
+                {"center": center, "start": start, "end": end, "clockwise": clockwise},
+            )
+        query(backend, "sketch.finish", {})
+        query(
+            backend,
+            "solid.extrude",
+            {"sketch": sketch, "distance": 12, "operation": "new", "body_name": "Clamp"},
+        )
+        query(backend, "config.configure", {"params": ["installed"]})
+        query(backend, "config.row", {"name": "Default", "rename": "Normal"})
+        query(backend, "config.row", {"name": "Normal", "values": {"param:installed": "0"}})
+        _drive(backend, query, False)
+        result = query(backend, "config.activate", {"row": "Normal"})
+        assert result["errors"] == [] and result["matches"]
+        _verify_clamp(backend, 0)
+        backend.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        for enabled in (True, False, True, False):
+            _drive(backend, query, enabled)
+            before = query(backend, "config.table", {})
+            result = query(backend, "config.activate", {"row": "Normal"})
+            assert result["errors"] == [] and result["matches"]
+            _verify_clamp(backend, int(enabled))
+            (output / f"rule-{enabled}.json").write_text(json.dumps(before, indent=2))
+        backend.save(output / "restored.sc")
+
+
+def _verify_clamp(backend, installed):
+    (body,) = backend.measure()
+    radius = (9.6 + installed * 0.4) / 2
+    outer = radius + 2
+    opening = math.radians(90 + installed * 9)
+    area = (2 * math.pi - opening) * (outer**2 - radius**2) / 2 + math.pi
+    assert body.closed and body.name == "Clamp"
+    assert body.volume_mm3 == pytest.approx(area * 12, abs=1e-4, rel=0)
+    assert body.minimum == pytest.approx((-outer, -outer, 0), abs=1e-5)
+    assert body.maximum == pytest.approx(
+        ((radius + 1) * math.cos(opening / 2) + 1, outer, 12), abs=1e-5
+    )

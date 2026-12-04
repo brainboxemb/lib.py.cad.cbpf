@@ -157,3 +157,92 @@ def _measure_children(backend, size, suppressed):
         assert body.maximum == pytest.approx((x + size / 2, 10, 4))
         cut_area = math.pi * 2.5**2 if name == "RightPlate" and not suppressed else 0
         assert body.volume_mm3 == pytest.approx((size * 20 - cut_area) * 4)
+
+
+def test_public_free_installed_clamp_ring(
+    native_case, forge_session, native_session, native_query
+):
+    """Given: The exact Free/Installed endpoints of the production four-arc ring.
+    When: Configure the unitless binary drive and change it in the saved document.
+    Then: Both supported states match independent analytic radius and opening geometry.
+    """
+    output, command = native_case("public_installed_clamp")
+    source = """
+from math import cos, radians, sin
+from forge import ArcTo, Close, Parameter, Path2D, Start
+
+installed = Parameter("installed", 0, unit="")
+bore_mm = Parameter("bore_mm", 9.6 + installed * 0.4)
+opening_deg = Parameter("opening_deg", 90 + installed * 9)
+opening_ratio = Parameter("opening_ratio", (opening_deg - 90) / 9, unit="")
+# Exact direction vectors at the two binary states; not a general trig API.
+C_FREE = cos(radians(45))
+C_INSTALLED = cos(radians(49.5))
+S_FREE = sin(radians(45))
+S_INSTALLED = sin(radians(49.5))
+c = C_FREE + opening_ratio * (C_INSTALLED - C_FREE)
+s = S_FREE + opening_ratio * (S_INSTALLED - S_FREE)
+LIP_RADIUS_MM = 1
+inner = bore_mm / 2
+outer = inner + 2
+mid = inner + 1
+outer_x = outer * c
+outer_y = outer * s
+inner_x = inner * c
+inner_y = inner * s
+lip_x = mid * c
+lip_y = mid * s
+path = Path2D([
+    Start(outer_x, outer_y),
+    ArcTo(through=(-outer, 0), end=(outer_x, -outer_y)),
+    ArcTo(through=(lip_x + LIP_RADIUS_MM * s, -lip_y + LIP_RADIUS_MM * c),
+          end=(inner_x, -inner_y)),
+    ArcTo(through=(-inner, 0), end=(inner_x, inner_y)),
+    ArcTo(through=(lip_x + LIP_RADIUS_MM * s, lip_y - LIP_RADIUS_MM * c),
+          end=(outer_x, outer_y)),
+    Close(),
+])
+model = path.extrude(12, name="Clamp")
+model.configure(active="Normal", columns=(installed,), rows={"Normal": (0,)},
+    drives={"Installed": (installed, 1)})
+"""
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="public_installed_clamp.py")
+        result = forge.execute(model)
+        assert result.created_bodies == ("Clamp",)
+        (sketch,) = result.created_sketches
+        _verify_ring(backend, native_query, sketch, 0)
+        forge.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        query = native_query
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        table = query(backend, "config.table", {})
+        (rule,) = table["rules"]
+        assert not rule["enabled"]
+        for enabled in (True, False, True, False):
+            query(backend, "config.rule", {"rule": {**rule, "enabled": enabled}})
+            result = query(backend, "config.activate", {"row": "Normal"})
+            assert result["errors"] == [] and result["matches"]
+            _verify_ring(backend, query, sketch, int(enabled))
+        backend.save(output / "restored.sc")
+
+
+def _verify_ring(backend, query, sketch, installed):
+    (body,) = backend.measure()
+    inner = (9.6 + installed * 0.4) / 2
+    outer = inner + 2
+    opening = math.radians(90 + installed * 9)
+    area = (2 * math.pi - opening) * (outer**2 - inner**2) / 2 + math.pi
+    assert body.closed and body.name == "Clamp"
+    assert body.volume_mm3 == pytest.approx(area * 12, abs=1e-4, rel=0)
+    assert body.minimum == pytest.approx((-outer, -outer, 0), abs=1e-5)
+    assert body.maximum == pytest.approx(
+        ((inner + 1) * math.cos(opening / 2) + 1, outer, 12), abs=1e-5
+    )
+    inspected = query(backend, "sketch.inspect", {"sketch": sketch})
+    arcs = [
+        curve["radius"]
+        for curve in inspected["curves"]
+        if curve["type"] == "arc" and not curve.get("construction")
+    ]
+    assert sorted(arcs) == pytest.approx([1, 1, inner, outer], abs=1e-5)

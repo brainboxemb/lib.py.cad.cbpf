@@ -134,3 +134,12 @@ resolve the same definition and duplicate columns are rejected. Adapter binds
 exact authored target to observed feature ID/name, verifies name lookup returns
 that ID, and configures after returning to root. Separate independent child
 definitions can use the same semantic feature name. Native proof pending.
+
+Free/Installed consumer-shaped ring proof: retain production native trig
+command sequence as direct backend test; the public Path2D uses exact
+three-point arcs and exact direction vectors at installed=0/1 only. Current
+production and DEV cadmath lack symbolic sin/cos. Do not invent a public trig
+extension during S90 or claim continuous interpolation. Native angle and bore
+are independently measured via analytic ring volume, bounds and radii at both
+supported binary states. The real clamp's additional slot/dovetail features
+remain CAD consumer acceptance.

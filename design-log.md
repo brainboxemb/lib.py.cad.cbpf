@@ -209,3 +209,9 @@ keeps the existing semantic child path and native definition identity;
 independent authored definitions may share semantic names without collision,
 linked occurrences cannot be independently suppressed. No copied public
 feature-name registry or global backend names in IR.
+
+Actual clamp ring tests use the production native trigonometric replay and
+public Path2D three-point arcs with exact direction vectors at binary states.
+No symbolic sin/cos extension is silently introduced; general continuous
+angle evaluation is not claimed. The independent physical clamp model remains
+in the CAD catalog.
