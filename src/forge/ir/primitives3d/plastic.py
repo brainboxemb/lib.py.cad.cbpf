@@ -102,7 +102,7 @@ class PlasticIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
-        from forge.ir.shape import ShapeIR
+        from forge.ir.shape import Face, ShapeIR
 
         if not isinstance(self.source, ShapeIR) or not isinstance(
             self.feature, (BossIR, LipIR, RestIR, SnapFitIR)
