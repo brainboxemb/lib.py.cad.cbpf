@@ -127,3 +127,11 @@ public authoring. Linked occurrences share definition history; independent
 suppression requires independent definitions. REQ-015 remains unproven for
 this feature outside SolidCraft. See Change 0134 for planned proofs and
 compatibility boundaries.
+
+## S92 construction sketch frames (Change 0143)
+
+REQ-002/008/010/013: explicit owner-local origin and fixed Euler basis are
+retained in SketchIR and lowered to the existing native sketch.create frame.
+No separate construction manager or post-extrusion body move. Historical
+cardinal datums use the authored frame; oblique supports remain rejected.
+Other plane consumers are deferred until separately qualified.
