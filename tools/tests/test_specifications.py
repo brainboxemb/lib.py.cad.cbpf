@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.documentation import generate
-from forge_dev_tools.modeling_api import load_contract
+from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.modeling_render import render_reference
 from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
 from forge_dev_tools.pages.git_source import GitSource
@@ -19,13 +19,14 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
     operations = load_contract(ROOT)
-    generate_specifications(ROOT, tmp_path, operations)
+    generate_specifications(ROOT, tmp_path, specification_api_ids(ROOT, operations))
     spec_path = tmp_path / "specifications.json"
     specs = json.loads(spec_path.read_text(encoding="utf-8"))
-    box = next(op for op in operations if op["id"] == "primitives3d.box")
-    box["support"] = {"Frontend": "available"}
-    box["evidence"] = {}
-    data = {"step": specs["step"], "operations": [box], "specifications": specs}
+    docs = tmp_path / "docs"
+    generate(ROOT, docs)
+    data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
+    data["specifications"] = specs
+    box = next(op for op in data["operations"] if op["id"] == "primitives3d.box")
     family = tmp_path / "specifications/primitives3d/box/index.md"
     _modeling_pages(tmp_path, data)
     page = family.read_text(encoding="utf-8")
@@ -57,7 +58,7 @@ def test_no_specification_is_valid_for_old_snapshots(tmp_path: Path) -> None:
     assert load_specifications(tmp_path, {"primitives3d.box"}) is None
     target = tmp_path / "specifications.json"
     target.write_text("stale", encoding="utf-8")
-    generate_specifications(tmp_path, tmp_path, [{"id": "primitives3d.box"}])
+    generate_specifications(tmp_path, tmp_path, {"primitives3d.box"})
     assert not target.exists()
 
 
@@ -182,3 +183,69 @@ def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
     assert "| passed |" not in rendered
     assert "no executed test evidence" in rendered
     assert "actions/runs/123" not in (stale / "_index.md").read_text(encoding="utf-8")
+
+
+def test_shell_and_hole_pages_use_existing_api_and_geometry(tmp_path: Path) -> None:
+    docs = tmp_path / "docs"
+    generate(ROOT, docs)
+    data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
+    data["specifications"] = json.loads(
+        (docs / "specifications.json").read_text(encoding="utf-8")
+    )
+    _modeling_pages(tmp_path, data)
+    shell = tmp_path / "specifications/features/shell/index.md"
+    hole = tmp_path / "specifications/primitives3d/hole-composition/index.md"
+    shell_text = shell.read_text(encoding="utf-8")
+    hole_text = hole.read_text(encoding="utf-8")
+    assert "SPEC-SHELL-FACE-LINEAGE" in shell_text
+    assert "Faces.INNER_BOTTOM" in shell_text
+    assert "Faces.RIM_TOP" in shell_text
+    assert "#### Faces {#geometry-faces}" in shell_text
+    assert "#### Edges {#geometry-edges}" in shell_text
+    assert "geometry-anchor" not in shell_text
+    assert "SPEC-HOLE-COPY-IDENTITY" in hole_text
+    assert "VER-SC-HOLE-NATIVE-SEATS" in hole_text
+    assert "primitives3d-hole-copy" in hole_text
+    assert "SPEC-SHELL" not in (tmp_path / "api/_index.md").read_text()
+    faces = next(item for item in data["geometry_types"] if item["name"] == "Faces")
+    faces["description"] = "Updated face contract text."
+    _modeling_pages(tmp_path, data)
+    assert faces["description"] in shell.read_text(encoding="utf-8")
+    assert faces["description"] in (
+        tmp_path / "api/geometry/faces/index.md"
+    ).read_text(encoding="utf-8")
+
+
+def test_matrix_distinguishes_unmapped_not_collected_and_observed(tmp_path: Path) -> None:
+    docs = tmp_path / "docs"
+    generate(ROOT, docs)
+    data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
+    specs = json.loads((docs / "specifications.json").read_text(encoding="utf-8"))
+    data["specifications"] = specs
+    data["verification"] = {
+        "exploratory": True,
+        "source_clean": True,
+        "tests": [
+            {
+                "id": "TEST-HOLE-COPY-IDENTITY",
+                "verifies": ["VER-HOLE-COPY-IDENTITY"],
+                "cases": [
+                    {"nodeid": "a", "status": "passed"},
+                    {"nodeid": "b", "status": "skipped"},
+                ],
+            },
+            {
+                "id": "TEST-SHELL-NATIVE-RIM",
+                "verifies": ["VER-SHELL-NATIVE-RIM"],
+                "cases": [],
+            },
+        ],
+    }
+    _modeling_pages(tmp_path, data)
+    matrix = (
+        tmp_path / "specifications/verification-matrix/index.md"
+    ).read_text(encoding="utf-8")
+    assert "Diagnostic evidence only" in matrix
+    assert "VER-HOLE-COPY-IDENTITY | [Hole composition](../primitives3d/hole-composition/) | 1 | passed: 1, skipped: 1" in matrix
+    assert "VER-SHELL-NATIVE-RIM | [Shell](../features/shell/) | 1 | not collected (logical test): 1" in matrix
+    assert "VER-SC-BOX-ANCHOR-EDIT | [Box](../primitives3d/box/) | Unmapped | —" in matrix
