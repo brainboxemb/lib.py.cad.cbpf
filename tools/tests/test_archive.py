@@ -13,7 +13,10 @@ from forge_dev_tools.archive import archive_accepted, maintenance_entries, verif
 @pytest.mark.parametrize("targeted_checkout", [False, True])
 @pytest.mark.parametrize("parked", [False, True])
 def test_archive_exact_source_and_evidence(
-    tmp_path: Path, targeted_checkout: bool, parked: bool, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path,
+    targeted_checkout: bool,
+    parked: bool,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     step_name = "step0003" if parked else "step0002"
     repo = tmp_path / "source"
