@@ -18,9 +18,7 @@ def test_composed_cut_binds_ordered_observed_features():
     ).move(y=1.5)
     bore = hole.move(x=-30, y=-5, z=-10)
     body = body - bore
-    model = body.rectangular_pattern(
-        bore, count=(3, 2), spacing=20, plane=Plane.XZ
-    )
+    model = body.rectangular_pattern(bore, count=(3, 2), spacing=20, plane=Plane.XZ)
     plan = ShapeTranslator().translate_shape(model.to_ir())
     assert len(plan) == 4
     assert plan[1].target == 0 and plan[2].target == 1
@@ -87,8 +85,8 @@ def test_composed_cut_scope_does_not_change_other_booleans():
     group = cylinder + cone
     cut = plate - group
     plan = ShapeTranslator().translate_shape(cut.to_ir())
-    assert plan[-1].command.to_dict if plan[-1].command else False
-    assert plan[-1].command.bind("Plate", "Tool").to_dict()["command"] == "solid.combine"
+    command = plan[-1].command.bind("Plate", "Tool").to_dict()
+    assert command["command"] == "solid.combine"
     with pytest.raises(ForgeError, match="require a rectangular pattern"):
         ShapeTranslator().translate_shape(
             cut.circular_pattern(group, count=3).to_ir()
@@ -96,7 +94,5 @@ def test_composed_cut_scope_does_not_change_other_booleans():
     mixed = cylinder - cone
     with pytest.raises(ForgeError, match="unnamed union"):
         ShapeTranslator().translate_shape(
-            (plate - mixed).rectangular_pattern(
-                mixed, count=(2, 2), spacing=20
-            ).to_ir()
+            (plate - mixed).rectangular_pattern(mixed, count=(2, 2), spacing=20).to_ir()
         )
