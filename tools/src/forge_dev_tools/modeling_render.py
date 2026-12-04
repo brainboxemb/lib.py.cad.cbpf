@@ -84,7 +84,9 @@ def render_reference(
             lines.append(f"- [{_text(label.replace('_', ' ').title())}]({path})")
         lines.append("")
     geometry = (
-        data.get("geometry_types", []) if selected_geometry is None else selected_geometry
+        data.get("geometry_types", [])
+        if selected_geometry is None
+        else selected_geometry
     )
     if include_geometry and geometry:
         lines.extend([f"{heading}# Geometry", ""])
