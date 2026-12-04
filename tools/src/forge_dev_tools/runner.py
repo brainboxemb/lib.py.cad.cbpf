@@ -258,11 +258,14 @@ def run_step(
                 output,
                 logical_tests,
                 source_sha=source,
-                source_clean=source_clean,
+                source_clean=source_clean and _source_clean(root, source),
                 exploratory=selection.mode != "qualification",
                 native_scope=native_scope,
             )
             _write_json(output / "tests/verification.json", evidence)
+            for test in evidence["tests"]:
+                outcomes = ", ".join(case["status"] for case in test["cases"])
+                print(f"Verification {test['id']}: {outcomes or 'not collected'}")
         manifest = {
             "step": name,
             "source_sha": source,
@@ -581,6 +584,8 @@ def _checks(
                         "-v",
                         "-p",
                         "forge_dev_tools.model_collections",
+                        "-p",
+                        "forge_dev_tools.verification_collection",
                         *map(str, native_roots(step)),
                         f"--junitxml={tests / 'backend.xml'}",
                     ),
