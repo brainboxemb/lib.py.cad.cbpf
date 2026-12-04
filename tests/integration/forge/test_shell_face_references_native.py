@@ -57,7 +57,10 @@ def test_shell_outer_rim_edge(native_case, native_session, native_query):
     forge.configure_backend(backend)
     with forge:
         try:
-            forge.execute(model)
+            try:
+                forge.execute(model)
+            except ForgeError as error:
+                pytest.fail(f"{error}: {_topology_diagnostic(backend)}")
             commands = [
                 c.to_dict()["params"]
                 for c in backend.last_commands
@@ -136,12 +139,7 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
         assert face.exact and face.name
         assert face.point[axis] == pytest.approx(coordinate)
         names.add(face.name)
-    planes = [
-        (f["name"], f["exact"], f["plane_normal"], f["point"])
-        for f in _responses(backend, "model.faces")[-1]["faces"]
-        if f.get("plane_normal")
-    ]
-    assert not failures, (failures, backend._shell_faces, planes)
+    assert not failures, (failures, _topology_diagnostic(backend))
     assert len(names) == len(expected)
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
@@ -220,3 +218,16 @@ def _responses(backend, command):
         if response.get("id") in requests and "result" in response:
             responses.append(backend._payload(response["result"]))
     return responses
+
+
+def _topology_diagnostic(backend):
+    observations = _responses(backend, "model.faces")
+    planes = [
+        [
+            (f["name"], f["exact"], f["plane_normal"], f["point"])
+            for f in response["faces"]
+            if f.get("plane_normal")
+        ]
+        for response in observations[:3] + observations[-1:]
+    ]
+    return backend._shell_faces, planes
