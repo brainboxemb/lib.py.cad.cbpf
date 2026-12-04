@@ -7,6 +7,12 @@ description: |
   A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP)
   supplies an actual native support. Face sketch coordinates use the native
   attachment frame. No implicit modification or Boolean.
+  For finite standard-plane extrusions, the normal-axis cap datums retain the
+  authored scalar extent: XY top/bottom, XZ front/back, YZ right/left.
+  A historical cap remains owned by the original extrusion when a later
+  finite join or cut modifies the exact same material history. It does not
+  select a current outer face. General composite, rotated and contour-side
+  datum frames remain unsupported in this route.
   Entities can be changed only inside their active owner; the sketch freezes on exit.
   No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y).
 usage:
