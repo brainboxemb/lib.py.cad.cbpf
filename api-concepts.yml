@@ -1,5 +1,26 @@
 modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
 symbols:
+  forge.OvalTube:
+    concept: primitives3d.oval-tube
+    group: Primitives 3D
+    example: examples/tube_oval/model.py
+    ir_evidence: ../examples/tube_oval/ir.json
+    execution_evidence: ../examples/tube_oval/execution.json
+    verification_evidence: ../examples/tube_oval/verification.json
+  forge.RectTube:
+    concept: primitives3d.rect-tube
+    group: Primitives 3D
+    example: examples/tube_rect/model.py
+    ir_evidence: ../examples/tube_rect/ir.json
+    execution_evidence: ../examples/tube_rect/execution.json
+    verification_evidence: ../examples/tube_rect/verification.json
+  forge.Tube:
+    concept: primitives3d.tube
+    group: Primitives 3D
+    example: examples/tube_round/model.py
+    ir_evidence: ../examples/tube_round/ir.json
+    execution_evidence: ../examples/tube_round/execution.json
+    verification_evidence: ../examples/tube_round/verification.json
   forge.ir.ShellIR:
     concept: inspection.shell-ir
     group: IR inspection

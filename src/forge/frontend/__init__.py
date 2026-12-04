@@ -33,9 +33,12 @@ from forge.frontend.primitives3d import (
     CountersinkHole,
     Cylinder,
     Hole,
+    OvalTube,
+    RectTube,
     Sphere,
     ThreadedHole,
     Torus,
+    Tube,
 )
 from forge.frontend.sketch import Sketch, SketchPattern, SketchProfileSelection
 
@@ -76,4 +79,7 @@ __all__ = [
     "SketchProfileSelection",
     "Sphere",
     "Torus",
+    "Tube",
+    "RectTube",
+    "OvalTube",
 ]

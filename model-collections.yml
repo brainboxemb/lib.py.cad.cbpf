@@ -1,5 +1,9 @@
 schema: 1
 collections:
+  tube-family:
+    - test_tube_family_native.py
+    - test_shell_native.py
+    - test_basic_3d_native.py
   sketch-transformations:
     - test_closed_hub75_guide_native.py
     - test_contour_transformations_native.py
@@ -175,3 +179,6 @@ dependencies:
   tests/backend/fixtures/hub75_closed_guide.json: [sketch-transformations, sketch, patterns]
 
   tests/backend/test_contour_transformations_native.py: [sketch-transformations, sketch]
+
+  tests/backend/test_tube_family_native.py: [tube-family, shell, primitives]
+  src/forge/frontend/primitives3d/tube.py: [tube-family, shell, primitives]

@@ -4,7 +4,7 @@ method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.pr
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.PlacedHole]
 decorators: [forge.component]
 function_modules: [forge.cadmath]
-functions: [forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
+functions: [forge.Tube, forge.RectTube, forge.OvalTube, forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
   - forge.Text2D
   - forge.SlotArcCenter2D
@@ -51,6 +51,24 @@ value_aliases:
   forge.BACK: forge.Anchor.BACK
 properties: [forge.frontend.primitives3d.shape.Shape.name, forge.frontend.primitives2d.contour.Contour2D.vertices, forge.frontend.primitives2d.contour.Contour2D.segments, forge.frontend.primitives3d.shape.Shape.vertices, forge.frontend.primitives3d.shape.Shape.segments]
 operations:
+  primitives3d.tube:
+    symbols: [forge.Tube]
+    value_return: Shape
+    evidence: forge.Tube
+    evidence_case: tube_round
+    stub: not verified
+  primitives3d.rect-tube:
+    symbols: [forge.RectTube]
+    value_return: Shape
+    evidence: forge.RectTube
+    evidence_case: tube_rect
+    stub: not verified
+  primitives3d.oval-tube:
+    symbols: [forge.OvalTube]
+    value_return: Shape
+    evidence: forge.OvalTube
+    evidence_case: tube_oval
+    stub: not verified
   primitives3d.box:
     symbols: [forge.Box.__init__]
     evidence: forge.Box

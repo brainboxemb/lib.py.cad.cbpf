@@ -1,3 +1,3 @@
-# Step0076 — Sketch Transformations (#303)
+# Step0077 — Tube family production parity
 
-Initial consumer-driven proof of the existing exact closed contour and native mirror-of-mirror. Independent contour transformations are the subsequent bounded slice; no new API contract is assumed by this probe.
+Approved change 0096 / plan PR #306. Compose Tube, RectTube and OvalTube from existing primitives, extrusion and native Shell. No new IR/backend primitive. Dependent candidate on S76; final qualification and merge require the accepted predecessor.

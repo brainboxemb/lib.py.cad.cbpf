@@ -13,6 +13,7 @@ from forge.frontend.primitives3d.hole import (
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.primitives3d.sphere import Sphere
 from forge.frontend.primitives3d.torus import Torus
+from forge.frontend.primitives3d.tube import OvalTube, RectTube, Tube
 
 __all__ = [
     "Box",
@@ -26,4 +27,7 @@ __all__ = [
     "Sphere",
     "ThreadedHole",
     "Torus",
+    "Tube",
+    "RectTube",
+    "OvalTube",
 ]
