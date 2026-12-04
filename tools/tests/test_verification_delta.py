@@ -162,9 +162,7 @@ def _pair(root: Path) -> tuple[Path, Path]:
     return baseline, candidate
 
 
-def _test(
-    identifier: str, targets: list[str], status: str | None = "passed"
-) -> dict:
+def _test(identifier: str, targets: list[str], status: str | None = "passed") -> dict:
     key = "TEST-" + identifier
     return {
         "id": key,
