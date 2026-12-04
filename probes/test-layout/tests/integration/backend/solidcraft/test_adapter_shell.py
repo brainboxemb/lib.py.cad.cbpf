@@ -29,7 +29,9 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
     wall = ParameterIR("wall_mm", LiteralIR(2), "mm")
     primitive = CylinderIR(40, height) if kind == "round" else BoxIR(80, 50, height)
     source = ShapeIR(primitive, name="Tube")
-    model = ModelIR((ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tube"),))
+    model = ModelIR(
+        (ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tube"),)
+    )
 
     with native_session(output, command) as backend:
         backend.execute(model)
@@ -72,7 +74,9 @@ def test_adapter_ellipse_shell_true_offset_and_saved_edits(
     height = ParameterIR("height_mm", LiteralIR(30), "mm")
     wall = ParameterIR("wall_mm", LiteralIR(2), "mm")
     source = ShapeIR(ExtrudeIR(Ellipse2DIR(major, 40), height), name="Oval")
-    model = ModelIR((ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Oval"),))
+    model = ModelIR(
+        (ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Oval"),)
+    )
 
     # Capture independent observations from the three required lifecycle phases.
     observations = []
@@ -81,7 +85,9 @@ def test_adapter_ellipse_shell_true_offset_and_saved_edits(
         observations.append(_observe_ellipse(backend, native_query, 30, 20, 30, 2))
         backend.save(output / "model.sc")
         (output / "preview.png").write_bytes(
-            backend.screenshot(view="iso", width=640, height=480, grid=False, axes=False)
+            backend.screenshot(
+                view="iso", width=640, height=480, grid=False, axes=False
+            )
         )
 
     with native_session(output, command, "reopen-session.json") as backend:
@@ -155,7 +161,9 @@ def _ellipse_expectations(a, b, height, wall):
         for i in range(count + 1)
     ]
     perimeter = (
-        4 * step / 3
+        4
+        * step
+        / 3
         * (values[0] + values[-1] + 4 * sum(values[1:-1:2]) + 2 * sum(values[2:-1:2]))
     )
     expected = (perimeter * wall - math.pi * wall**2) * height

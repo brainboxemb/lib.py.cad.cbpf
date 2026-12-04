@@ -5,7 +5,7 @@ from forge.backend.solidcraft.commands import BoxCommand
 
 def test_native_box_command() -> None:
     """Serialize a centered box command.
-    
+
     Given: A 60 x 40 x 10 mm BoxCommand and explicit corner/name.
     When: It is converted to the native wire dictionary.
     Then: The command name, dimensions, corner, mode and identity are exact.

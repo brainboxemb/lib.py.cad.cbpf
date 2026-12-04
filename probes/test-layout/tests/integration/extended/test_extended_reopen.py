@@ -27,10 +27,19 @@ def test_saved_parameter_edit(native_workspace):
     backend.open()
     try:
         session = backend._require_session()
-        session.call("execute", {"command": "doc.open", "params": {"path": str(output / "model.sc")}})
-        result = backend._payload(session.call("execute", {
-            "command": "parameters.change", "params": {"name": "width_mm", "expression": 50}
-        }))
+        session.call(
+            "execute",
+            {"command": "doc.open", "params": {"path": str(output / "model.sc")}},
+        )
+        result = backend._payload(
+            session.call(
+                "execute",
+                {
+                    "command": "parameters.change",
+                    "params": {"name": "width_mm", "expression": 50},
+                },
+            )
+        )
         assert result["errors"] == []
         (body,) = backend.measure()
         assert body.volume_mm3 == pytest.approx(60 * 50 * 10)

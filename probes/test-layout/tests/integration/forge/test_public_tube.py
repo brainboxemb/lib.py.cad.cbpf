@@ -12,7 +12,9 @@ from forge.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("case", ["tube_round", "tube_rect", "tube_oval"])
-def test_documented_tube_family(case, native_case, snapshot_examples, write_model_evidence):
+def test_documented_tube_family(
+    case, native_case, snapshot_examples, write_model_evidence
+):
     """Execute every published hollow-section example through Forge.
 
     Given: Round, rectangular and oval tube example source and expected IR.
@@ -93,7 +95,7 @@ def test_native_round_tube_axis_anchor_and_saved_edits(axis, native_case, native
         assert body.minimum == pytest.approx((-sizes[0], 0, -sizes[2]))
         assert body.maximum == pytest.approx((0, sizes[1], 0))
         assert body.volume_mm3 == pytest.approx(
-            math.pi * ((diameter / 2)**2 - (diameter / 2 - wall)**2) * height
+            math.pi * ((diameter / 2) ** 2 - (diameter / 2 - wall) ** 2) * height
         )
 
 
@@ -146,7 +148,9 @@ def test_native_tube_noncentral_anchor_and_saved_edits(case, native_case, native
         assert body.closed
         assert body.minimum == pytest.approx((-width, 0, -height), abs=1e-4)
         assert body.maximum == pytest.approx((0, depth, 0), abs=1e-4)
-        assert body.volume_mm3 == pytest.approx(_volume(case, width, depth, wall, height))
+        assert body.volume_mm3 == pytest.approx(
+            _volume(case, width, depth, wall, height)
+        )
 
 
 def _volume(case, width, depth, wall, height):

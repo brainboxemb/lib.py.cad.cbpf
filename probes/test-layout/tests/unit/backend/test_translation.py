@@ -13,7 +13,7 @@ from forge.ir import BodyMoveIR, BooleanIR, BoxIR, ModelIR, ShapeIR
 )
 def test_box_translation(dimensions, corner) -> None:
     """Translate a centered primitive independently of public authoring.
-    
+
     Given: Neutral BoxIR dimensions and their independently calculated corner.
     When: The SolidCraft shape translator creates a command plan.
     Then: Both root and shape translation yield the exact expected BoxCommand.
@@ -29,7 +29,7 @@ def test_box_translation(dimensions, corner) -> None:
 
 def test_nested_placement() -> None:
     """Keep left- and right-associated union histories distinct.
-    
+
     Given: Three positioned box intents, two association orders and an X move.
     When: Each explicit IR tree is translated.
     Then: The ordered new/join targets, corners and final bound move are exact.
@@ -67,7 +67,7 @@ def test_nested_placement() -> None:
 
 def test_repeated_body_moves_preserve_history() -> None:
     """Retain two sequential feature transformations.
-    
+
     Given: A union followed by X=2 and Y=3 relative moves.
     When: The adapter translates the typed history.
     Then: Two separately bound native moves preserve order and offsets.
@@ -91,7 +91,7 @@ def test_repeated_body_moves_preserve_history() -> None:
 
 def test_two_composite_unions_are_not_flattened() -> None:
     """Preserve two independent material histories before joining them.
-    
+
     Given: Two nested unions of different box pairs.
     When: The backend translates their final union.
     Then: Two new roots and three joins bind the correct target/tool indices.
@@ -119,7 +119,7 @@ def test_two_composite_unions_are_not_flattened() -> None:
 
 def test_plan_multiple_objects() -> None:
     """Avoid implicit union between independent roots.
-    
+
     Given: Two equal box intents in one neutral model.
     When: The translator plans the model.
     Then: Two distinct named roots exist without target relationships.
@@ -133,7 +133,7 @@ def test_plan_multiple_objects() -> None:
 
 def test_composite_tool_is_not_flattened() -> None:
     """Intersect with the composite tool, not its individual operands.
-    
+
     Given: A target box and a union of two displaced tool boxes.
     When: The adapter translates the intersection.
     Then: The final combine intersects A with the observed joined tool B.
