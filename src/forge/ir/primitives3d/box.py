@@ -3,11 +3,12 @@
 from dataclasses import dataclass
 
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
-from forge.ir.scalar import ScalarIR
+from forge.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
+from forge.ir.scalar import ScalarIR, scale_scalar
 
 
 @dataclass(frozen=True)
-class BoxIR:
+class BoxIR(PrimitiveGeometryIR):
     """Immutable box centered on the XYZ origin, in millimeters.
 
     Attributes:
@@ -26,6 +27,14 @@ class BoxIR:
             object.__setattr__(
                 self, name, positive_scalar_dimension(getattr(self, name), name)
             )
+
+    def half_extents(self) -> ScalarXYZ:
+        """Return exact authored box half dimensions."""
+        return (
+            scale_scalar(self.length, 0.5),
+            scale_scalar(self.width, 0.5),
+            scale_scalar(self.height, 0.5),
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Return the box inspection representation."""

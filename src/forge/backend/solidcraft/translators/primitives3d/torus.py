@@ -5,8 +5,8 @@ from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
+from forge.ir.primitives3d.torus import TorusIR
 from forge.ir.shape import ScalarXYZ
-from forge.ir.torus import TorusIR
 
 
 class TorusTranslator(PrimitiveTranslator[TorusIR]):

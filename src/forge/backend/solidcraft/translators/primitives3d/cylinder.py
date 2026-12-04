@@ -5,7 +5,7 @@ from forge.backend.solidcraft.translators.parameters import cylinder_base, nativ
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
-from forge.ir.cylinder import CylinderIR
+from forge.ir.primitives3d.cylinder import CylinderIR
 from forge.ir.shape import ScalarXYZ
 from forge.shared.geometry import Axis
 

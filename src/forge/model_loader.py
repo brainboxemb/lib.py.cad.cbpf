@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
-from forge.frontend.component_parameters import select_component_root
+from forge.frontend.components.parameters import select_component_root
 from forge.frontend.parameters import Parameter, bind_parameter, track_num_reads
 from forge.ir.model import ModelIR
 from forge.model_parser import (

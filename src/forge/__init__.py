@@ -34,8 +34,8 @@ from forge.frontend import (
     Torus,
     Up,
 )
-from forge.frontend.component import ChildReference, Occurrence, component
-from forge.frontend.feature import Feature, feature
+from forge.frontend.components.component import ChildReference, Occurrence, component
+from forge.frontend.features.feature import Feature, feature
 from forge.frontend.parameters import Parameter, half, midpoint, num
 from forge.frontend.primitives3d import (
     CounterboreHole,

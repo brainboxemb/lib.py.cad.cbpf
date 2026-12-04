@@ -5,7 +5,7 @@ from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
-from forge.ir.cone import ConeIR
+from forge.ir.primitives3d.cone import ConeIR
 from forge.ir.scalar import add_scalar, scale_scalar
 from forge.ir.shape import ScalarXYZ
 from forge.shared.geometry import Axis

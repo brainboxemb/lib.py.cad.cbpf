@@ -7,7 +7,7 @@ from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
-from forge.frontend.feature import Feature, capture_feature
+from forge.frontend.features.feature import Feature, capture_feature
 from forge.frontend.named_references import (
     NamedReferences,
     SegmentReference,
@@ -18,7 +18,7 @@ from forge.frontend.named_references import (
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.hole import Hole, PlacedHole
 from forge.frontend.provenance import contours
-from forge.frontend.rotation import rotation_arguments
+from forge.frontend.transformations.rotation import rotation_arguments
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,

@@ -5,7 +5,7 @@ from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
-from forge.ir.box import BoxIR
+from forge.ir.primitives3d.box import BoxIR
 from forge.ir.scalar import ScalarIR
 from forge.ir.shape import ScalarXYZ
 

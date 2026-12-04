@@ -4,6 +4,7 @@ import math
 from dataclasses import dataclass
 
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
+from forge.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from forge.ir.scalar import (
     FunctionIR,
     LiteralIR,
@@ -14,12 +15,13 @@ from forge.ir.scalar import (
 )
 from forge.shared.diagnostics import ForgeError, invalid_dimension
 from forge.shared.geometry import Axis, Vector
+from forge.shared.geometry.frame import Frame
 
 Scalar = float | ScalarIR
 
 
 @dataclass(frozen=True)
-class ConeIR:
+class ConeIR(PrimitiveGeometryIR):
     """An axial cone or frustum with a positive base and nonnegative top."""
 
     diameter: Scalar
@@ -73,6 +75,20 @@ class ConeIR:
             scale_scalar(add_scalar(*y), 0.5),
             scale_scalar(add_scalar(*z), 0.5),
         )
+
+    def half_extents(self) -> ScalarXYZ:
+        """Return half the exact oriented support intervals."""
+        x, y, z = self.support_intervals()
+        return (
+            scale_scalar(add_scalar(x[1], scale_scalar(x[0], -1)), 0.5),
+            scale_scalar(add_scalar(y[1], scale_scalar(y[0], -1)), 0.5),
+            scale_scalar(add_scalar(z[1], scale_scalar(z[0], -1)), 0.5),
+        )
+
+    def orientation_frame(self) -> Frame:
+        """Return the authored axial orientation."""
+        axis = Axis(self.axis) if isinstance(self.axis, str) else self.axis
+        return Frame.from_axis((0, 0, 0), axis.unit_vector())
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the authored geometry without numeric substitution."""

@@ -4,28 +4,61 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
-from enum import Enum
 from typing import Literal
 
-from forge.ir.box import BoxIR
-from forge.ir.cone import ConeIR
-from forge.ir.cylinder import CylinderIR
+from forge.ir.coordinates import (
+    ScalarValue,
+    ScalarXYZ,
+    coordinate,
+    scalar_coordinates,
+    scalar_rotation_angles,
+)
 from forge.ir.dimensions import (
     dimension_dict,
     literal_dimension,
     positive_scalar_dimension,
 )
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
+from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
+from forge.ir.primitives3d.hole import (
+    CounterboreIR,
+    CountersinkIR,
+    Depth,
+    HoleIR,
+    HoleThreadIR,
+)
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
-from forge.ir.sphere import SphereIR
-from forge.ir.torus import TorusIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
+from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
 
-ScalarValue = float | ScalarIR
-ScalarXYZ = tuple[ScalarValue, ScalarValue, ScalarValue]
+__all__ = [
+    "AlignmentIR",
+    "AttachmentIR",
+    "BodyCopyIR",
+    "BodyMirrorIR",
+    "BodyMoveIR",
+    "BodyPatternIR",
+    "BodyRenameIR",
+    "BodyRotateIR",
+    "BooleanIR",
+    "CounterboreIR",
+    "CountersinkIR",
+    "Depth",
+    "EdgeModifierIR",
+    "Face",
+    "HoleIR",
+    "HoleThreadIR",
+    "PrimitiveIR",
+    "Reference",
+    "ScalarValue",
+    "ScalarXYZ",
+    "ShapeIR",
+    "body_label",
+]
+
 PrimitiveIR = BoxIR | ConeIR | CylinderIR | SphereIR | TorusIR
 
 
@@ -119,12 +152,12 @@ class ShapeIR:
         object.__setattr__(
             self,
             "position",
-            (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z")),
+            (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
-        offset = _scalar_coordinates(x, y, z)
+        offset = scalar_coordinates(x, y, z)
         if any(isinstance(value, ScalarIR) for value in offset):
             return ShapeIR(BodyMoveIR(self, offset), name=self.name)
         if isinstance(
@@ -157,7 +190,7 @@ class ShapeIR:
 
     def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
-        angles = _scalar_rotation_angles(x, y, z)
+        angles = scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             return self
         return ShapeIR(BodyRotateIR(self, angles), name=self.name)
@@ -170,7 +203,7 @@ class ShapeIR:
         anchor: Anchor | str | None = None,
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
-        authored = _scalar_coordinates(x, y, z)
+        authored = scalar_coordinates(x, y, z)
         primitive = self
         while isinstance(primitive.geometry, BodyMoveIR):
             primitive = primitive.geometry.source
@@ -178,10 +211,8 @@ class ShapeIR:
             selected = primitive.anchor if anchor is None else _anchor(anchor)
             wanted = authored
             if selected is not primitive.anchor:
-                own = _primitive_anchor_offset(
-                    primitive.geometry, _anchor(primitive.anchor)
-                )
-                chosen = _primitive_anchor_offset(primitive.geometry, _anchor(selected))
+                own = primitive.geometry.anchor_offset(_anchor(primitive.anchor))
+                chosen = primitive.geometry.anchor_offset(_anchor(selected))
                 wanted = _sum_coordinates(
                     _sum_coordinates(authored, own), _negative_coordinates(chosen)
                 )
@@ -228,27 +259,8 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return add(geometry.origin_position(), self.position)
-        if isinstance(geometry, BooleanIR):
-            return _sum_coordinates(geometry.left.origin_coordinates(), self.position)
-        if isinstance(
-            geometry,
-            (
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyRotateIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                HoleIR,
-            ),
-        ):
-            return _sum_coordinates(geometry.source.origin_coordinates(), self.position)
-        if isinstance(geometry, BodyMirrorIR):
+        if isinstance(geometry, AuthoredOriginIR):
             return _sum_coordinates(geometry.origin_coordinates(), self.position)
-        if isinstance(geometry, BodyMoveIR):
-            return _sum_coordinates(
-                _sum_coordinates(geometry.source.origin_coordinates(), geometry.offset),
-                self.position,
-            )
         return self.position
 
     def center_position(self) -> tuple[float, float, float]:
@@ -283,7 +295,7 @@ class ShapeIR:
         geometry = self.geometry
         if not isinstance(geometry, PrimitiveIR):
             return self.center_position()
-        dx, dy, dz = _primitive_anchor_offset(geometry, _anchor(self.anchor))
+        dx, dy, dz = geometry.anchor_offset(_anchor(self.anchor))
         x, y, z = self.position
         return (
             add_scalar(x, scale_scalar(dx, -1)),
@@ -323,12 +335,7 @@ class ShapeIR:
                 "Composite references are deferred.",
                 "model_definition",
             )
-        if isinstance(geometry, (ConeIR, CylinderIR)):
-            axis = geometry.axis
-            if isinstance(axis, str):
-                axis = Axis(axis)
-            return Frame.from_axis((0, 0, 0), axis.unit_vector())
-        return Frame()
+        return geometry.orientation_frame()
 
     def primitive_geometry(self) -> PrimitiveIR:
         """Resolve the primitive dimensions and orientation for lowering."""
@@ -357,7 +364,7 @@ class ShapeIR:
 
 
 @dataclass(frozen=True)
-class BooleanIR:
+class BooleanIR(AuthoredOriginIR):
     """Composite geometry with an ordered target and tool Shape."""
 
     left: ShapeIR
@@ -395,6 +402,10 @@ class BooleanIR:
                 "model_definition",
             )
 
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Keep the authored origin of the Boolean's left operand."""
+        return self.left.origin_coordinates()
+
     def to_dict(self) -> dict[str, object]:
         """Preserve the authored dependency tree."""
         return {
@@ -406,7 +417,7 @@ class BooleanIR:
 
 
 @dataclass(frozen=True)
-class BodyMoveIR:
+class BodyMoveIR(SourceOperationIR):
     """An ordered relative translation of a previously constructed body."""
 
     source: ShapeIR
@@ -440,12 +451,16 @@ class BodyMoveIR:
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
         x, y, z = self.offset
-        offset = _scalar_coordinates(x, y, z)
+        offset = scalar_coordinates(x, y, z)
         if offset == (0, 0, 0):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected nonzero offset.", "model_definition"
             )
         object.__setattr__(self, "offset", offset)
+
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Translate the authored source datum without evaluating expressions."""
+        return _sum_coordinates(self.source.origin_coordinates(), self.offset)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the source history and relative displacement."""
@@ -457,7 +472,7 @@ class BodyMoveIR:
 
 
 @dataclass(frozen=True)
-class BodyMirrorIR:
+class BodyMirrorIR(SourceOperationIR):
     """An ordered reflection of one previously constructed body."""
 
     source: ShapeIR
@@ -496,7 +511,7 @@ class BodyMirrorIR:
 
 
 @dataclass(frozen=True)
-class BodyCopyIR:
+class BodyCopyIR(SourceOperationIR):
     """An independent native copy of an authored source body."""
 
     source: ShapeIR
@@ -514,7 +529,7 @@ class BodyCopyIR:
 
 
 @dataclass(frozen=True)
-class BodyRenameIR:
+class BodyRenameIR(SourceOperationIR):
     """A native body rename retaining its source geometry."""
 
     source: ShapeIR
@@ -538,7 +553,7 @@ class BodyRenameIR:
 
 
 @dataclass(frozen=True)
-class BodyRotateIR:
+class BodyRotateIR(SourceOperationIR):
     """Ordered rigid body rotation about the source's authored origin."""
 
     source: ShapeIR
@@ -555,7 +570,7 @@ class BodyRotateIR:
                 "model_definition",
             )
         x, y, z = self.angles
-        angles = _scalar_rotation_angles(x, y, z)
+        angles = scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             raise ForgeError(
                 "INVALID_ROTATION", "Expected nonzero rotation.", "model_definition"
@@ -572,7 +587,7 @@ class BodyRotateIR:
 
 
 @dataclass(frozen=True)
-class BodyPatternIR:
+class BodyPatternIR(SourceOperationIR):
     """Repeat one body or one explicitly named operation in its history."""
 
     source: ShapeIR
@@ -855,7 +870,7 @@ class AttachmentIR:
                 )
             x, y = self.surface_offset
             object.__setattr__(
-                self, "surface_offset", (_coordinate(x, "x"), _coordinate(y, "y"))
+                self, "surface_offset", (coordinate(x, "x"), coordinate(y, "y"))
             )
         self.effective_geometry()
 
@@ -997,7 +1012,7 @@ class AlignmentIR:
 
 
 @dataclass(frozen=True)
-class EdgeModifierIR:
+class EdgeModifierIR(SourceOperationIR):
     """One native edge modification and its authored selection."""
 
     source: ShapeIR
@@ -1048,227 +1063,6 @@ class EdgeModifierIR:
         return result
 
 
-class Depth(Enum):
-    """Extent of a target-dependent hole."""
-
-    THROUGH_ALL = "through_all"
-
-
-@dataclass(frozen=True)
-class CounterboreIR:
-    """Cylindrical recess dimensions for a drilled hole."""
-
-    diameter: ScalarValue
-    depth: ScalarValue
-
-    def __post_init__(self) -> None:
-        """Validate positive recess dimensions."""
-        object.__setattr__(
-            self, "diameter", positive_scalar_dimension(self.diameter, "counterbore_d")
-        )
-        object.__setattr__(
-            self, "depth", positive_scalar_dimension(self.depth, "counterbore_depth")
-        )
-
-    def to_dict(self) -> dict[str, object]:
-        """Retain the recess dimensions."""
-        return {
-            "type": "counterbore",
-            "diameter": dimension_dict(self.diameter),
-            "depth": dimension_dict(self.depth),
-        }
-
-
-@dataclass(frozen=True)
-class CountersinkIR:
-    """Conical recess diameter and included angle in degrees."""
-
-    diameter: ScalarValue
-    angle: ScalarValue
-
-    def __post_init__(self) -> None:
-        """Validate the initial diameter and included angle."""
-        object.__setattr__(
-            self, "diameter", positive_scalar_dimension(self.diameter, "countersink_d")
-        )
-        angle = positive_scalar_dimension(self.angle, "countersink_angle")
-        if scalar_value(angle) >= 180:
-            raise ForgeError(
-                "INVALID_HOLE",
-                "Expected an angle below 180 degrees.",
-                "model_definition",
-            )
-        object.__setattr__(self, "angle", angle)
-
-    def to_dict(self) -> dict[str, object]:
-        """Retain the recess diameter and included angle."""
-        return {
-            "type": "countersink",
-            "diameter": dimension_dict(self.diameter),
-            "angle": dimension_dict(self.angle),
-        }
-
-
-@dataclass(frozen=True)
-class HoleThreadIR:
-    """Native tapped-hole designation and optional modeled groove."""
-
-    thread: str
-    hand: Literal["right", "left"] = "right"
-    depth: ScalarValue | None = None
-    modeled: bool = False
-    ease_out: ScalarValue | Literal["standard", "short"] | None = None
-
-    def __post_init__(self) -> None:
-        """Validate thread options independent of the native standard table."""
-        if (
-            not isinstance(self.thread, str)
-            or not self.thread.strip()
-            or self.hand not in ("right", "left")
-            or type(self.modeled) is not bool
-        ):
-            raise ForgeError(
-                "INVALID_HOLE", "Invalid tapped-hole options.", "model_definition"
-            )
-        if self.depth is not None:
-            object.__setattr__(
-                self, "depth", positive_scalar_dimension(self.depth, "thread_depth")
-            )
-        if self.ease_out is not None:
-            if not self.modeled:
-                raise ForgeError(
-                    "INVALID_HOLE",
-                    "Ease-out requires modeled thread.",
-                    "model_definition",
-                )
-            if isinstance(self.ease_out, str):
-                if self.ease_out not in ("standard", "short"):
-                    raise ForgeError(
-                        "INVALID_HOLE", "Unknown thread ease-out.", "model_definition"
-                    )
-            else:
-                object.__setattr__(
-                    self,
-                    "ease_out",
-                    positive_scalar_dimension(self.ease_out, "ease_out"),
-                )
-
-    def to_dict(self) -> dict[str, object]:
-        """Retain the authored thread and groove options."""
-        return {
-            "type": "threaded",
-            "thread": self.thread,
-            "hand": self.hand,
-            "depth": None if self.depth is None else dimension_dict(self.depth),
-            "modeled": self.modeled,
-            "ease_out": (
-                self.ease_out
-                if isinstance(self.ease_out, str) or self.ease_out is None
-                else dimension_dict(self.ease_out)
-            ),
-        }
-
-
-@dataclass(frozen=True)
-class HoleIR:
-    """Ordered drilling operation on exactly one source body."""
-
-    source: ShapeIR
-    diameter: ScalarValue | None
-    depth: ScalarValue | Depth
-    entry: ScalarXYZ
-    direction: XYZ | None
-    options: CounterboreIR | CountersinkIR | HoleThreadIR | None = None
-    face: Face | None = None
-
-    def __post_init__(self) -> None:
-        """Validate initial dimensions and retain symbolic entry coordinates."""
-        if not isinstance(self.source, ShapeIR):
-            raise ForgeError(
-                "INVALID_HOLE", "Expected one receiver body.", "model_definition"
-            )
-        if self.diameter is not None:
-            object.__setattr__(
-                self, "diameter", positive_scalar_dimension(self.diameter, "diameter")
-            )
-        elif not isinstance(self.options, HoleThreadIR):
-            raise ForgeError(
-                "INVALID_HOLE", "Expected a drill diameter.", "model_definition"
-            )
-        if not isinstance(self.depth, Depth):
-            object.__setattr__(
-                self, "depth", positive_scalar_dimension(self.depth, "depth")
-            )
-        object.__setattr__(self, "entry", _scalar_coordinates(*self.entry))
-        if self.face is not None and (
-            not isinstance(self.face, Face) or self.face.owner is not self.source
-        ):
-            raise ForgeError(
-                "INVALID_HOLE", "Expected the exact receiver face.", "model_definition"
-            )
-        if self.direction is not None:
-            object.__setattr__(self, "direction", Vector(*self.direction).unit_vector())
-        elif self.face is None:
-            raise ForgeError(
-                "INVALID_HOLE",
-                "Absolute placement needs a direction.",
-                "model_definition",
-            )
-        options = self.options
-        if isinstance(options, (CounterboreIR, CountersinkIR)):
-            if self.diameter is None or scalar_value(options.diameter) <= scalar_value(
-                self.diameter
-            ):
-                raise ForgeError(
-                    "INVALID_HOLE",
-                    "Recess diameter must exceed drill diameter.",
-                    "model_definition",
-                )
-        if isinstance(options, CounterboreIR) and not isinstance(self.depth, Depth):
-            if scalar_value(options.depth) >= scalar_value(self.depth):
-                raise ForgeError(
-                    "INVALID_HOLE",
-                    "Counterbore depth must be less than drill depth.",
-                    "model_definition",
-                )
-        if isinstance(options, HoleThreadIR) and options.depth is not None:
-            if not isinstance(self.depth, Depth) and scalar_value(
-                options.depth
-            ) > scalar_value(self.depth):
-                raise ForgeError(
-                    "INVALID_HOLE", "Thread exceeds drill depth.", "model_definition"
-                )
-        if options is not None and not isinstance(
-            options, (CounterboreIR, CountersinkIR, HoleThreadIR)
-        ):
-            raise ForgeError(
-                "INVALID_HOLE", "Expected typed hole options.", "model_definition"
-            )
-
-    def to_dict(self) -> dict[str, object]:
-        """Retain the receiver, entry and dimensions, not backend identifiers."""
-        result: dict[str, object] = {
-            "type": "hole",
-            "source": self.source.to_dict(),
-            "diameter": (
-                None if self.diameter is None else dimension_dict(self.diameter)
-            ),
-            "depth": (
-                self.depth.value
-                if isinstance(self.depth, Depth)
-                else dimension_dict(self.depth)
-            ),
-            "entry": [dimension_dict(value) for value in self.entry],
-            "direction": None if self.direction is None else list(self.direction),
-            "options": None if self.options is None else self.options.to_dict(),
-        }
-        if self.face is not None:
-            result["face"] = self.face.selector.value
-            if self.face.local:
-                result["face_frame"] = "local"
-        return result
-
-
 def body_label(name: str | None) -> str | None:
     """Normalize an authored body label, independently of native identity."""
     if name is None:
@@ -1293,56 +1087,8 @@ def _anchor(value: Anchor | str) -> Anchor:
 
 def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
     """Resolve a numeric-only frame offset, not a native placement expression."""
-    x, y, z = _primitive_anchor_offset(geometry, anchor)
+    x, y, z = geometry.anchor_offset(anchor)
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
-
-
-def _primitive_anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> ScalarXYZ:
-    """Calculate the oriented bounds offset as backend-neutral scalar values."""
-    extents: ScalarXYZ
-    if isinstance(geometry, BoxIR):
-        extents = (
-            scale_scalar(geometry.length, 0.5),
-            scale_scalar(geometry.width, 0.5),
-            scale_scalar(geometry.height, 0.5),
-        )
-    elif isinstance(geometry, SphereIR):
-        extents = (geometry.radius,) * 3
-    elif isinstance(geometry, TorusIR):
-        outer = add_scalar(geometry.major, geometry.minor)
-        extents = (outer, outer, geometry.minor)
-    elif isinstance(geometry, ConeIR):
-        x, y, z = geometry.support_intervals()
-        extents = (
-            scale_scalar(add_scalar(x[1], scale_scalar(x[0], -1)), 0.5),
-            scale_scalar(add_scalar(y[1], scale_scalar(y[0], -1)), 0.5),
-            scale_scalar(add_scalar(z[1], scale_scalar(z[0], -1)), 0.5),
-        )
-    else:
-        axis = geometry.axis
-        if isinstance(axis, str):
-            axis = Axis(axis)
-        ux, uy, uz = axis.unit_vector()
-        extents = (
-            add_scalar(
-                scale_scalar(geometry.height, abs(ux) / 2),
-                scale_scalar(geometry.diameter, math.hypot(uy, uz) / 2),
-            ),
-            add_scalar(
-                scale_scalar(geometry.height, abs(uy) / 2),
-                scale_scalar(geometry.diameter, math.hypot(ux, uz) / 2),
-            ),
-            add_scalar(
-                scale_scalar(geometry.height, abs(uz) / 2),
-                scale_scalar(geometry.diameter, math.hypot(ux, uy) / 2),
-            ),
-        )
-    sx, sy, sz = anchor.vector
-    return (
-        scale_scalar(extents[0], sx),
-        scale_scalar(extents[1], sy),
-        scale_scalar(extents[2], sz),
-    )
 
 
 def _sum_coordinates(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
@@ -1359,44 +1105,3 @@ def _negative_coordinates(a: ScalarXYZ) -> ScalarXYZ:
         scale_scalar(a[1], -1),
         scale_scalar(a[2], -1),
     )
-
-
-def _coordinate(value: float, name: str) -> float:
-    if not isinstance(value, (int, float)) or isinstance(value, bool):
-        offset = math.nan
-    else:
-        try:
-            offset = float(value)
-        except OverflowError:
-            offset = math.nan
-    if not math.isfinite(offset):
-        raise ForgeError(
-            "INVALID_TRANSLATION",
-            f"Translation offset {name} must be a finite int or float (not bool).",
-            "model_definition",
-            details={"coordinate": name},
-        )
-    return offset
-
-
-def _scalar_coordinates(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ScalarXYZ:
-    def checked(value: ScalarValue, name: str) -> ScalarValue:
-        if isinstance(value, ScalarIR):
-            _coordinate(scalar_value(value), name)
-            return value
-        return _coordinate(value, name)
-
-    return checked(x, "x"), checked(y, "y"), checked(z, "z")
-
-
-def _scalar_rotation_angles(
-    x: ScalarValue, y: ScalarValue, z: ScalarValue
-) -> ScalarXYZ:
-    try:
-        return _scalar_coordinates(x, y, z)
-    except ForgeError as error:
-        raise ForgeError(
-            "INVALID_ROTATION",
-            "Rotation angles must be finite numeric degrees (not bool).",
-            "model_definition",
-        ) from error
