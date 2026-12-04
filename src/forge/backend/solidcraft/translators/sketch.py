@@ -23,6 +23,9 @@ from forge.backend.solidcraft.translators.primitives2d.regular_polygon import (
 from forge.backend.solidcraft.translators.primitives2d.rounded_rectangle import (
     RoundedRectangleTranslator,
 )
+from forge.backend.solidcraft.translators.primitives2d.slot import (
+    StraightSlotTranslator,
+)
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR
@@ -41,6 +44,7 @@ class SketchTranslator:
             RoundedRectangleTranslator(),
             EllipseTranslator(),
             RegularPolygonTranslator(),
+            StraightSlotTranslator(),
         ]
         self._translators = {item.geometry_type: item for item in translators}
 

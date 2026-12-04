@@ -958,7 +958,7 @@ class SolidCraftBackend(Backend):
                 }
                 if not constrained_curves <= fully_constrained:
                     raise self._invalid(
-                        "Native rounded rectangle is not fully constrained."
+                        "Native authored sketch boundary is not fully constrained."
                     )
                 observed = {
                     curve["id"]

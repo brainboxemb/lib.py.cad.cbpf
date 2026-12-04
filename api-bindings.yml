@@ -6,6 +6,9 @@ decorators: [forge.component]
 function_modules: [forge.cadmath]
 functions: [forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
+  - forge.SlotCenterToCenter2D
+  - forge.SlotOverall2D
+  - forge.SlotCenterPoint2D
   - forge.Cone
   - forge.Torus
   - forge.RegularPolygon2D
@@ -97,6 +100,21 @@ operations:
     symbols: [forge.frontend.primitives3d.shape.Shape.__and__]
     evidence: forge.ir.BooleanIR
     evidence_case: intersect
+  primitives2d.slot-center-to-center:
+    symbols: [forge.SlotCenterToCenter2D.__init__]
+    return_type: forge.SlotCenterToCenter2D
+    evidence: forge.SlotCenterToCenter2D
+    stub: not verified
+  primitives2d.slot-overall:
+    symbols: [forge.SlotOverall2D.__init__]
+    return_type: forge.SlotOverall2D
+    evidence: forge.SlotOverall2D
+    stub: not verified
+  primitives2d.slot-center-point:
+    symbols: [forge.SlotCenterPoint2D.__init__]
+    return_type: forge.SlotCenterPoint2D
+    evidence: forge.SlotCenterPoint2D
+    stub: not verified
   primitives2d.circle:
     symbols: [forge.Circle2D.__init__]
     return_type: forge.Circle2D

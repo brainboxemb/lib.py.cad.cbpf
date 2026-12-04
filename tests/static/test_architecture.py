@@ -381,6 +381,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "frontend/primitives2d/__init__.py": {
+            "forge.frontend.primitives2d.slot",
             "forge.frontend.primitives2d.rounded_rectangle",
             "forge.frontend.primitives2d.ellipse",
             "forge.frontend.primitives2d.regular_polygon",
@@ -390,6 +391,11 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives2d.path_elements",
             "forge.frontend.primitives2d.rectangle",
             "forge.frontend.primitives2d.shape",
+        },
+        "frontend/primitives2d/slot.py": {
+            "forge.frontend.parameters",
+            "forge.frontend.primitives2d.shape",
+            "forge.ir.sketch",
         },
         "frontend/primitives2d/shape.py": {
             "forge.frontend.parameters",
@@ -838,6 +844,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "forge.backend.solidcraft.translators.primitives2d.slot",
             "forge.backend.solidcraft.translators.primitives2d.rounded_rectangle",
             "forge.backend.solidcraft.translators.primitives2d.ellipse",
             "forge.backend.solidcraft.translators.primitives2d.regular_polygon",
@@ -870,6 +877,15 @@ def test_layer_dependencies() -> None:
             "typing",
             "forge.backend.solidcraft.commands.command",
             "forge.shared.geometry.frame",
+        },
+        "backend/solidcraft/translators/primitives2d/slot.py": {
+            "math",
+            "forge.backend.solidcraft.commands.sketch",
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.backend.solidcraft.translators.primitives2d.primitive",
+            "forge.ir.scalar",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
         },
         "backend/solidcraft/translators/primitives2d/primitive.py": {
             "abc",
