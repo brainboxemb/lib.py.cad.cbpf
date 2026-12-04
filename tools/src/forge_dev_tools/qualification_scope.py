@@ -17,10 +17,12 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     names = ("primary", "extended", "retired")
     if (
         not isinstance(data, dict)
-        or set(data) != {"schema", *names}
+        or set(data) not in ({"schema", *names}, {"schema", *names, "legacy"})
         or data["schema"] not in {1, 2}
     ):
         raise ValueError("Invalid native qualification inventory")
+    if "legacy" in data and data["schema"] != 2:
+        raise ValueError("Legacy migration inventory requires schema 2")
     groups: dict[str, frozenset[str]] = {}
     seen: set[str] = set()
     for name in names:
@@ -41,6 +43,17 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     if not groups["primary"] or not groups["extended"]:
         raise ValueError("Primary and extended native scopes must be nonempty")
     if layered(step):
+        legacy = data.get("legacy", [])
+        actual_legacy = {
+            name for name, path in modules.items() if path.parent.name == "native_legacy"
+        }
+        if (
+            not isinstance(legacy, list)
+            or any(not isinstance(name, str) for name in legacy)
+            or len(legacy) != len(set(legacy))
+            or set(legacy) != actual_legacy
+        ):
+            raise ValueError("Legacy migration inventory differs from native modules")
         expected = {
             name: (
                 "extended"
@@ -50,9 +63,13 @@ def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
                 else "primary"
             )
             for name, path in modules.items()
+            if name not in actual_legacy
         }
         if any(
-            expected[name] != group for group, files in groups.items() for name in files
+            expected[name] != group
+            for group, files in groups.items()
+            for name in files
+            if name in expected
         ):
             raise ValueError("Native directory and qualification scope disagree")
     return groups

@@ -253,3 +253,21 @@ def test_unowned_source_directories_cannot_escape_inventory(snapshot, folder):
     target.write_text(_BODY)
     with pytest.raises(ValueError, match="Unknown .* test owner"):
         review_inventory(step)
+
+
+def test_legacy_native_inventory_is_explicit_and_never_waives_execution(snapshot):
+    step, inventory = snapshot
+    legacy = step / "tests/native_legacy"
+    legacy.mkdir()
+    path = legacy / "test_old_primary.py"
+    path.write_text("def test_existing():\n    assert True\n")
+    inventory["primary"].append(path.name)
+    (step / "qualification.yml").write_text(json.dumps(inventory))
+    with pytest.raises(ValueError, match="Legacy migration inventory"):
+        load_scope(step)
+    inventory["legacy"] = [path.name]
+    (step / "qualification.yml").write_text(json.dumps(inventory))
+    assert path.name in load_scope(step)["primary"]
+    row = next(row for row in review_inventory(step) if row["owner"] == "native.legacy")
+    assert row["documentation_status"] == "legacy-pending"
+    assert row["scope"] == "primary"

@@ -30,7 +30,9 @@ def native_roots(step: Path) -> tuple[Path, ...]:
     """Return all native test roots, including explicitly retired modules."""
     if not layered(step):
         return (step / "tests/backend",)
-    return tuple(step / folder for folder in _LAYOUT.values())
+    roots = tuple(step / folder for folder in _LAYOUT.values())
+    legacy = step / "tests/native_legacy"
+    return (*roots, legacy) if legacy.is_dir() else roots
 
 
 def native_modules(step: Path) -> dict[str, Path]:
@@ -56,7 +58,16 @@ def review_inventory(step: Path) -> list[dict[str, Any]]:
     if not layered(step):
         raise ValueError("Review inventory requires layered test layout")
     rows = []
+    inventory = yaml.safe_load((step / "qualification.yml").read_text(encoding="utf-8"))
     for path in native_modules(step).values():
+        if path.parent == step / "tests/native_legacy":
+            if path.name in inventory["retired"]:
+                continue
+            scope = "extended" if path.name in inventory["extended"] else "primary"
+            rows.extend(
+                _review_module(step, path, "native.legacy", scope, required=False)
+            )
+            continue
         owner = next(
             name for name, folder in _LAYOUT.items() if path.parent == step / folder
         )
