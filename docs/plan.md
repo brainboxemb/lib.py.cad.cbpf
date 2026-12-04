@@ -18,8 +18,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 CI Change 0103 continues with shared support dependency selection (#360,
 accepted d5736c18). Ordinary Markdown-only edits do not need software
 qualification. Keep build.yml branch-local, final qualification in ci.yml,
-and work through independent packages during CI. Consumer #380 is separate
-and retains high priority. #344 is superseded, not a future step.
+and work through independent packages during CI. Consumer #380 merged on exp with the S82 pin and qualified S/M/L edits;
+#349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
 
 ## Backlog and open requirements
 

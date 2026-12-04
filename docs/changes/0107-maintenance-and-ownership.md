@@ -21,3 +21,24 @@ must verify the actual remote archive; qualify a representative historical
 step before claiming that route works. Preserve all native holds and scope.
 Broader modeling requirements, assistant API knowledge and unresolved consumer
 feature contracts remain separately scoped.
+
+## Consumer evidence reviewed
+
+CAD #380 merged into exp at 963bcb5a, pinned to accepted S82 source.
+Focused native gate 47322436190 and catalog regression 47322885957
+(11 owners, 13 variants, 90 saved edits) passed. Independent patterned
+Medium STEP comparison 47324050799: 0.011754595750344207 mm maximum
+deviation against 0.05 mm tolerance, volume difference below 1e-9 mm³.
+Small/Large have independent volume and bounds checks, not full surface
+comparisons. The exact Center Coupler blocker in #349 is resolved; generic
+contour-side, cut/intersection support and symbolic angular bases remain
+open. Native configuration tables remain deferred. No consumer pin is
+changed in this maintenance PR.
+
+## Test review slice
+
+Move translation intent and round sizing to frontend ownership, split
+standard plane frames into shared geometry and frontend path intent,
+and move function-root authoring to source integration. Preserve all
+original assertions and parameterization; adjust only the relative fixture
+path and import ownership. Native inventories are untouched.

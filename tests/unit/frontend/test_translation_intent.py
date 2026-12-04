@@ -1,3 +1,5 @@
+"""Frontend translation intent, immutable composition and diagnostics."""
+
 import pytest
 
 from forge import Box, ForgeError
@@ -7,6 +9,12 @@ from forge.ir import BodyMoveIR, BooleanIR, BoxIR, ShapeIR
 
 @pytest.mark.parametrize("offsets", [(0, 0, 0), (1, -2, 3.5), (-1, 0, -5)])
 def test_relative_move_is_immutable(offsets) -> None:
+    """Keep primitive placement independent of its original.
+
+    Given: A centered box and a finite offset.
+    When: Create a relative move through the public API.
+    Then: The new position is retained without mutating primitive geometry.
+    """
     box = Box(10, 10, 5)
     moved = box.move(*offsets)
     assert type(moved) is Shape
@@ -16,6 +24,12 @@ def test_relative_move_is_immutable(offsets) -> None:
 
 
 def test_move_preserves_composition_order() -> None:
+    """Preserve transformation order across Boolean history.
+
+    Given: Two positioned boxes composed into an ordered union.
+    When: Move the composite and move a primitive repeatedly.
+    Then: IR retains composition order and combines primitive offsets correctly.
+    """
     lower = Box(10, 10, 5)
     upper = Box(20, 20, 8)
     stacked = lower | upper.move(z=6.5)
@@ -30,6 +44,12 @@ def test_move_preserves_composition_order() -> None:
 
 @pytest.mark.parametrize("value", [float("inf"), float("nan"), True, "2", 10**400])
 def test_invalid_move(value) -> None:
+    """Reject invalid literal translations.
+
+    Given: A non-finite or nonnumeric Z coordinate.
+    When: Request a relative Box move.
+    Then: The diagnostic identifies INVALID_TRANSLATION and coordinate z.
+    """
     with pytest.raises(ForgeError, match="finite int or float") as caught:
         Box(10, 10, 5).move(z=value)
     assert caught.value.code == "INVALID_TRANSLATION"
