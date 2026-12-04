@@ -210,3 +210,21 @@ layer remains the aggregate status of these checks; old manifests still render.
 The report records each check's declared prerequisites and overlap eligibility,
 not a claim that every eligible operation actually ran concurrently. The
 underlying scheduler is unchanged. No new GitHub runner jobs or workers yet.
+
+## Follow-up — historical contracts are maintenance, not a development gate
+
+Maintainer direction 2026-12-04: development speed takes precedence over
+revalidating frozen history. Keep three native workers. Replace the previous
+change-path escalation policy: regular draft, ready PR, permanent qualification
+and explicit focused work validate only the selected snapshot's API contract,
+even when shared tooling changes. Explicit all-step regression retains each
+selected owner's contract. Do not remove historical source or artifacts.
+
+Retain the complete corpus test as an independent source-only maintenance
+workflow, at most daily and manually callable, with its own JUnit evidence.
+It must not gate development, publish build evidence, trigger Pages or start
+SolidCraft. Reassess whether this maintenance is worth keeping after observing
+actual failures. GitHub schedules only execute from the default branch (main);
+the dev candidate's schedule is not active until separately promoted or installed
+on main. No unapproved main promotion. This deliberately changes the old
+historical acceptance policy; active contract checks and all native gates remain.

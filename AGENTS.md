@@ -48,10 +48,20 @@ not necessary to ask again for routine implementation choices.
 - Escalate only material public API decisions, compatibility breaks, architecture
   changes, scope changes, or blockers requiring maintainer input. Do not treat
   design preparation as approval for implementing an unapproved public contract.
-- Report meaningful milestones, verified results, remaining risks and decisions
-  rather than every micro-step. Use the available execution session to complete
-  as much useful work as possible. Never imply unattended background progress
-  when the environment does not support it.
+- For an approved continuation request, aim for a substantial uninterrupted work
+  batch of approximately 30 minutes when the execution environment permits it,
+  or the longer duration explicitly requested by the maintainer. This is a
+  work-batch target, not a reason to idle, a minimum duration, or a promise of
+  runtime beyond the available session.
+- Do not end a work batch merely to issue an intermediate status report. Avoid
+  routine progress commentary after each commit, PR, test or CI result. Continue
+  with the next useful approved task, diagnosis, repair, qualification or
+  evidence review instead. Consolidate results into one meaningful report at
+  the end of the batch.
+- Interrupt only for a material decision requiring approval, a genuinely
+  blocking condition, a requested scope change, or an execution limit. Report
+  verified milestones, remaining risks and decisions accurately. Never imply
+  unattended background progress or claim a duration that was not achieved.
 
 No automatic merge service or change to branch protection is authorized by
 this guidance. All merges remain explicit, evidence-based repository actions.

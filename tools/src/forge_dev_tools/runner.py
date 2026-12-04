@@ -3,7 +3,6 @@
 import argparse
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -155,7 +154,7 @@ def run_step(
         if "docs" in layers
         else "not_applicable"
     )
-    contract_scope = _contract_scope(root, selection)
+    contract_scope = "active"
     print(
         f"{name}: mode={selection.mode}; layers={layers}; "
         f"docs={docs_scope}; historical contracts={contract_scope}; "
@@ -195,7 +194,6 @@ def run_step(
             selection.strategy,
             runtime_cache,
             complete_docs=complete_docs,
-            contract_scope=contract_scope,
         )
         # Full SolidCraft primary runs may use independent native workers.
         # Focused work retains sequential fail-fast and collection ordering.
@@ -290,7 +288,6 @@ def _checks(
     runtime_cache: Path,
     *,
     complete_docs: bool = True,
-    contract_scope: str = "active",
 ) -> list[Check]:
     host = sys.executable
     python = _python(dev)
@@ -397,7 +394,7 @@ def _checks(
                 ),
             ]
         )
-        checks.extend(_api_checks(root, step, tests, stop, contract_scope))
+        checks.extend(_api_checks(root, step, tests, stop))
     if "static" in layers and (step / "composition.yml").is_file():
         checks.append(
             Check(
@@ -588,11 +585,8 @@ def _api_checks(
     step: Path,
     tests: Path,
     stop: tuple[str, ...],
-    contract_scope: str,
 ) -> list[Check]:
-    """Partition API contract owners without changing selected snapshots."""
-    if contract_scope not in {"active", "all"}:
-        raise ValueError(f"Unknown contract scope: {contract_scope}")
+    """Validate only the selected snapshot; history is separate maintenance."""
     module = root / "tools/tests/test_api_contracts.py"
     command = (sys.executable, "-m", "pytest", *stop)
     checks = []
@@ -612,73 +606,7 @@ def _api_checks(
                 ),
             )
         )
-    historical = [
-        node(owner)
-        for owner in sorted(root.glob("step[0-9][0-9][0-9][0-9]"))
-        if owner != step and (owner / "api/modeling").is_dir()
-    ]
-    if contract_scope == "all" and historical:
-        checks.append(
-            Check(
-                "historical_api_contracts",
-                "static",
-                (
-                    *command,
-                    *historical,
-                    f"--junitxml={tests / 'api-historical.xml'}",
-                ),
-                overlap=True,
-            )
-        )
     return checks
-
-
-def _contract_scope(root: Path, selection: RunSelection) -> str:
-    """Check history when shared tooling or historical source has changed."""
-    if selection.mode == "all-steps":
-        # Each snapshot is selected once; do not validate the corpus N times.
-        return "active"
-    # A local branch's last commit is not evidence of its entire change set.
-    # PR merge checkout and permanent push events supply a trusted base.
-    event = os.environ.get("GITHUB_EVENT_NAME")
-    try:
-        if event == "pull_request":
-            parents = subprocess.check_output(
-                ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
-            ).split()
-            if len(parents) != 3:
-                return "all"
-            base = parents[1]
-        elif event == "push" and os.environ.get("GITHUB_REF_NAME") in {"main", "dev"}:
-            payload = json.loads(
-                Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")
-            )
-            base = payload["before"]
-            head = subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=root, text=True
-            ).strip()
-            if payload["after"] != head:
-                return "all"
-        else:
-            return "all"
-        if not isinstance(base, str) or not re.fullmatch(r"[0-9a-f]{40}", base):
-            return "all"
-        paths = subprocess.check_output(
-            ["git", "diff", "--name-only", base, "HEAD"], cwd=root, text=True
-        ).splitlines()
-    except (OSError, subprocess.CalledProcessError, KeyError, TypeError, ValueError):
-        return "all"
-    if any(
-        path.startswith(("tools/", ".github/"))
-        or (
-            len(Path(path).parts) > 1
-            and Path(path).parts[0].startswith("step")
-            and Path(path).parts[0] not in selection.steps
-        )
-        for path in paths
-    ):
-        return "all"
-    return "active"
 
 
 def _status(results: list[CheckResult]) -> str:
