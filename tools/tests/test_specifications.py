@@ -1,0 +1,136 @@
+"""Specification sources, combined reading view and provenance boundaries."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from forge_dev_tools.modeling_api import load_contract
+from forge_dev_tools.modeling_render import render_reference
+from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
+from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.specifications import generate_specifications, load_specifications
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
+    operations = load_contract(ROOT)
+    generate_specifications(ROOT, tmp_path, operations)
+    spec_path = tmp_path / "specifications.json"
+    specs = json.loads(spec_path.read_text(encoding="utf-8"))
+    box = next(op for op in operations if op["id"] == "primitives3d.box")
+    box["support"] = {"Frontend": "available"}
+    box["evidence"] = {}
+    data = {"step": specs["step"], "operations": [box], "specifications": specs}
+    family = tmp_path / "specifications/primitives3d/box/index.md"
+    _modeling_pages(tmp_path, data)
+    page = family.read_text(encoding="utf-8")
+    assert page.index("Functional specification") < page.index("API definition")
+    assert page.index("API definition") < page.index("Backend specification")
+    assert page.index("Backend specification") < page.index(
+        "Verification specification"
+    )
+    assert box["syntax"] in page
+    assert "SPEC-BOX-GEOMETRY" in page
+    assert "BKS-SC-BOX-PLACEMENT" in page
+    assert "VER-SC-BOX-ANCHOR-EDIT" in page
+    assert "Evidence: **Unmapped**." in page
+    assert "../../../api/" in page
+    assert "[Box](box/)" in (
+        tmp_path / "specifications/primitives3d/_index.md"
+    ).read_text(encoding="utf-8")
+    api = tmp_path / "api/_index.md"
+    assert "SPEC-BOX-GEOMETRY" not in api.read_text(encoding="utf-8")
+    assert "VER-BOX" not in render_reference(data)
+    assert "operations" not in specs
+    box["syntax"] = "Box(length, width, height, *, anchor=Anchor.BOTTOM)"
+    _modeling_pages(tmp_path, data)
+    assert box["syntax"] in family.read_text(encoding="utf-8")
+    assert box["syntax"] in api.read_text(encoding="utf-8")
+
+
+def test_no_specification_is_valid_for_old_snapshots(tmp_path: Path) -> None:
+    assert load_specifications(tmp_path, {"primitives3d.box"}) is None
+    target = tmp_path / "specifications.json"
+    target.write_text("stale", encoding="utf-8")
+    generate_specifications(tmp_path, tmp_path, [{"id": "primitives3d.box"}])
+    assert not target.exists()
+
+
+@pytest.mark.parametrize(
+    ("source", "message"),
+    [
+        ("api: [unknown.api]\n", "Unknown api targets"),
+        ("api: [primitives3d.box]\n", "Duplicate ID"),
+        ("api: [primitives3d.box]\n", "Invalid SPEC ID"),
+        ("api: [primitives3d.box]\n", "Unknown refines targets"),
+    ],
+)
+def test_invalid_functional_metadata(tmp_path: Path, source: str, message: str) -> None:
+    root = tmp_path / "docs/specifications/primitives3d"
+    root.mkdir(parents=True)
+    records = "  - id: SPEC-BOX\n    statement: Box.\n"
+    if message == "Duplicate ID":
+        records += records
+    elif message == "Invalid SPEC ID":
+        records = records.replace("SPEC-BOX", "box")
+    elif message == "Unknown refines targets":
+        records += "    refines: [REQ-999]\n"
+    (root / "box.yml").write_text(
+        "title: Box\n" + source + "specifications:\n" + records, encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match=message):
+        load_specifications(tmp_path, {"primitives3d.box"})
+
+
+def test_dangling_verification_is_rejected(tmp_path: Path) -> None:
+    root = tmp_path / "docs/specifications"
+    root.mkdir(parents=True)
+    (root / "box.yml").write_text(
+        "title: Box\napi: [primitives3d.box]\n"
+        "specifications:\n  - id: SPEC-BOX\n    statement: Box.\n",
+        encoding="utf-8",
+    )
+    verification = tmp_path / "docs/verification"
+    verification.mkdir()
+    (verification / "box.yml").write_text(
+        "verifications:\n  - id: VER-BOX\n    verifies: [SPEC-MISSING]\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Unknown verifies targets"):
+        load_specifications(tmp_path, {"primitives3d.box"})
+
+
+def test_pages_never_substitute_other_step_specifications(
+    tmp_path, monkeypatch
+) -> None:
+    step = "step0086"
+    build = "b" * 40
+    source = "a" * 40
+    prefix = f"{step}/docs/"
+    artifacts = {
+        f"{prefix}modeling.json": json.dumps(
+            {"schema": 1, "step": step, "operations": []}
+        ),
+        f"{step}/manifest.json": json.dumps({"source_sha": source, "result": "passed"}),
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=None, candidate=True
+    )
+    assert data is not None
+    assert "specifications" not in data
+    path = f"{prefix}specifications.json"
+    artifacts[path] = json.dumps({"schema": 1, "step": "step0085", "families": []})
+    with pytest.raises(ValueError, match="Invalid specification evidence metadata"):
+        generator._modeling_data(build, step, set(artifacts), head=None, candidate=True)
+    artifacts[path] = json.dumps({"schema": 1, "step": step, "families": []})
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=None, candidate=True
+    )
+    assert data is not None
+    assert data["source_sha"] == source
+    assert data["specifications"]["step"] == step
