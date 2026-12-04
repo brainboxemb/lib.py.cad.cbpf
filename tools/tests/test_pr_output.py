@@ -126,7 +126,9 @@ def test_publish_from_shallow_trusted_checkout(monkeypatch, tmp_path: Path) -> N
     _git(source, "commit", "-am", "second")
     _git(source, "remote", "add", "origin", str(origin))
     _git(source, "push", "origin", "HEAD:main", "HEAD:build/dev")
-    _git(tmp_path, "clone", "--depth", "1", "-b", "main", origin.as_uri(), str(checkout))
+    _git(
+        tmp_path, "clone", "--depth", "1", "-b", "main", origin.as_uri(), str(checkout)
+    )
     assert _git(checkout, "rev-parse", "--is-shallow-repository") == "true"
 
     publisher = PROutput(REPO, checkout)
