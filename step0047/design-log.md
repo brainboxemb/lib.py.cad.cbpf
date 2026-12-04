@@ -1,9 +1,0 @@
-# S47 — Dimensioned constants
-
-Maintainer approved 2026-12-02. Preserve module-level literal suffixes through neutral IR and native expressions, no new public API or user parameter. Only direct numeric module assignments with recognized length/angle suffixes are wrapped; ordinary unitless uppercase constants and local/class assignment behavior remain unchanged. Global constants work in function and class model roots. Native count and pattern spacing tested after reopen. Pattern-count=1 geometry behavior is a distinct pattern limitation if native rejects it; do not hide failure in the rail. Candidate is stacked on S46 and must be reconciled before acceptance.
-
-Implementation: unit suffix parsing shared through neutral parameter unit helpers; direct module uppercase dimensional assignments are selected separately from editable parameter declarations. Fixed DimensionedLiteralIR evaluates canonically and lowers as an authored-unit native literal. Unit inference checks its role and length/length division; no parameter declaration or num-read warning for constants. Nonliteral expressions assigned to uppercase names retain their existing semantics (no freeze or alias declaration). Native qualification pending.
-
-Delayed preliminary run 46932185021: 245 native passed, 800 unit passed (three inherited S46 fixture failures), 51 integration and 52 tooling passed. S47-specific mypy narrowing and formatting fixed; inherited failures and concept inventory will be reconciled from accepted S46. This is not a qualification of S47's final head.
-
-S46 accepted at 697bfd578ddf5025fde10724b57f8a020264b936 (run 46949231404, 1177 tests). Rebase snapshot by applying only S47-specific changes onto the exact accepted S46 subtree, including round-size normalization and documentation tests. Preserve the frozen S46 subtree in repository root. Full S47 qualification required.

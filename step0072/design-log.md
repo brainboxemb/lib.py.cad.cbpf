@@ -1,5 +1,0 @@
-# Step0072 design log
-
-Production parity pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5, change 0095. Same shell signature with list/tuple selectors, duplicate and invalid opening rejection. No alternate direction or sealed voids. Typed source operation, native observed exact face names and one retained target. Existing native proof #240 and #295; new public tests and docs. Dependent S71 candidate 51b85304ceec9ce8559ac23109c993c6805e3a74; rebase after S71 acceptance, full qualification required. Ellipse and complex composition public coverage still needed.
-
-Accepted S71 predecessor 4a53aaecc6ac3505c878469f350372a1987f03f7; full exact-head run 47132864853 passed 1477 tests and 26 composition cases. S72 focused run 47130173539 passed 1490 tests (1005 unit, 51 integration, 75 static, 358 native, 1 docs), all lint/format/types and 26 composition cases, including public true ellipse and impossible thickness. S72 inherits the S71 final import-order correction; transplant only S72 snapshot onto accepted dev and repeat exact-head full qualification. Permanent gates remain required.
