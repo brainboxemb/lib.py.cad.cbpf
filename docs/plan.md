@@ -13,7 +13,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open |
 | S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified |
 | S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 |
-| S85 | Imported Python model libraries and fixed dimensional constants (#176) | Approved ordinary Python authoring; implementation PR #373, Change 0108 |
+| S85 | Imported Python model libraries and fixed dimensional constants (#176) | Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified |
 | S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Next; review native capability and public composition |
 | S87 | Shell inner/outer face references (#327) | Planned |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Planned after S87; use production parity |
@@ -39,7 +39,7 @@ The maintainer prioritized S85–S88 on 2026-12-04. Qualification and concrete c
 Current consumer reconciliation (2026-12-04): CAD #385 also merged after
 full catalog regression 47331711559. Exact-arc control remains editable;
 new native radius/mirror gap #369 and imported fixed-dimension constants
-#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. Address #176 first, then #372, #327 and the complete production plastic geometry family #326. #369 is deferred. Wall Hook #253 requires a current-revision actual consumer rerun
+#176 are distinct from the accepted Center Coupler baseline. CAD #386 exposes the public-only boundary and composed cutter pattern gap #372. #176 is resolved in Forge S85 for ordinary canonical fixed numbers; actual CAD consumer migration remains independent. Next #372, then #327 and the complete production plastic geometry family #326. #369 is deferred. Wall Hook #253 requires a current-revision actual consumer rerun
 before a new implementation, since the original numbered-edge parser case
 is covered in Forge. Specific new public contracts remain subject to design approval.
 
@@ -48,7 +48,7 @@ is covered in Forge. Specific new public contracts remain subject to design appr
 | CAD consumer parity and associative placement | #349, #210, #249, #302; #180 consumer baseline accepted |
 | Edge / feature parity and generated topology | #261, #184, #294, #327, #326, #372, #371 |
 | Sketch transformations and profile selection | #369, #103, #303, #304, #297, #291 |
-| Parameter and component dependencies | #176, #145, #122, #288, #314 |
+| Parameter and component dependencies | #145, #122, #288, #314; #176 accepted in S85 |
 | Runtime and test architecture | #374, #201, #347, #246 |
 | Forge-owned knowledge / authoring | #339 |
 | Licensing | #359 |

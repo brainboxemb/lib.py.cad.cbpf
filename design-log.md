@@ -80,4 +80,7 @@ operand supplies the dimension. Explicit conflicting units and ambiguous
 products remain rejected. No new IR/backend dependency or public export.
 Ordinary imported constants use canonical mm/degrees, not name-derived
 noncanonical conversions. Exact production parity of every new symbolic
-function combination is not claimed. Qualification pending.
+function combination is not claimed. Qualified in PR #373 and permanent run
+47340636279, with 392 primary native tests and three saved edits of an imported
+constant pattern; extended run 47341182057 passed. Immutable S85 snapshot
+c3458f1360f5f3eaba64eef70535c8489f975e6c matches the accepted source tree.
