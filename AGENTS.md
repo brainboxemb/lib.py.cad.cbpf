@@ -96,3 +96,14 @@ not necessary to ask again for routine implementation choices.
 
 No automatic merge service or change to branch protection is authorized by
 this guidance. All merges remain explicit, evidence-based repository actions.
+
+## Step completion retrospective
+
+Maintainer requirement 2026-12-04: report each accepted step's actual scope,
+public/architecture changes, reuse, exact revision and snapshot, verified
+qualification and remaining blockers. Separately report execution efficiency:
+measured elapsed and CI times where available, failed/repeated runs and causes,
+work performed during CI, necessary dependency waits versus avoidable idle or
+polling, unnecessary design/test complexity, independent decisions and next-step
+improvements. Distinguish unavailable measurements from observed facts. This
+is normal step completion reporting, not a separate milestone or CI gate.

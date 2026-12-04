@@ -25,7 +25,7 @@ class ScalarIR(ABC):
 
 @dataclass(frozen=True)
 class LiteralIR(ScalarIR):
-    """A finite, dimensionless numeric literal."""
+    """A finite numeric literal whose role is resolved at its use site."""
 
     value: float
 
