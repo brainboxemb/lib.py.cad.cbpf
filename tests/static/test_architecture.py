@@ -385,6 +385,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
+            "forge.frontend.presentation",
             "forge.frontend.primitives3d.plastic",
             "forge.frontend.loft",
             "forge.frontend.axis_line",
@@ -478,6 +479,7 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "forge.ir.presentation",
             "forge.frontend.configuration",
             "forge.frontend.features.feature",
             "forge.frontend.parameters",
@@ -541,6 +543,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "forge.ir.presentation",
             "forge.ir.sketch",
             "forge.shared.geometry.vector",
             "__future__",
@@ -1080,8 +1083,10 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.frame",
             "forge.ir.shape",
         },
+        "frontend/presentation.py": {"forge.ir.presentation"},
         "ir/presentation.py": {"math", "re", "dataclasses", "forge.shared.diagnostics"},
         "backend/solidcraft/presentation.py": {
+            "forge.ir.component",
             "collections.abc",
             "dataclasses",
             "typing",
@@ -1285,6 +1290,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.ir.component",
             "forge.backend.solidcraft.translators.plastic",
             "forge.backend.solidcraft.translators.loft",
             "forge.ir.loft",
