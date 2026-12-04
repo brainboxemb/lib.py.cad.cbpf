@@ -1,0 +1,47 @@
+name: Archive checkout proof
+
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - ".github/workflows/archive.yml"
+      - ".github/workflows/archive-fetch-proof.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      SOURCE: f3fcb496ff881cf2185fbb9c4841eda9e0feca28
+      EVIDENCE: dbf60613f0931ad05d41e52fb78fc1f47410340a
+      EXPECTED: c3458f1360f5f3eaba64eef70535c8489f975e6c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f3fcb496ff881cf2185fbb9c4841eda9e0feca28
+          fetch-depth: 1
+          fetch-tags: false
+          filter: blob:none
+      - name: Fetch required archive ancestry only
+        run: |
+          git fetch --unshallow --no-tags --filter=blob:none origin \
+            +refs/heads/dev:refs/remotes/origin/dev \
+            +refs/heads/build/dev:refs/remotes/origin/build/dev \
+            +refs/heads/archive/steps:refs/remotes/origin/archive/steps
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git count-objects -vH
+          git for-each-ref --format='%(refname)' refs/remotes refs/tags
+          test -z "$(git for-each-ref --format='%(refname)' refs/tags)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify accepted archive without write permissions
+        env:
+          PYTHONPATH: tools/src
+        run: |
+          actual="$(python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE")"
+          test "$actual" = "$EXPECTED"
+          python -m forge_dev_tools.archive verify --step all
+          git count-objects -vH
