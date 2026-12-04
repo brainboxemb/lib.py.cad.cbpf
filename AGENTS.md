@@ -29,6 +29,8 @@ not necessary to ask again for routine implementation choices.
   qualification, diagnosis and repair, review of evidence, and merge to dev.
   Merge only when the required current-head checks pass and acceptance criteria
   are met. Preserve the existing review requirement for promotion to main.
+- Every change document must contain an ordered implementation plan with concrete work packages, dependencies, expected evidence and acceptance criteria. Update its checkpoints as work progresses. Configure build.yml when creating the branch to select the relevant development checks; ci.yml remains the final acceptance contract.
+- Treat CI as asynchronous feedback within the current work batch. After submitting a build, continue the next independent approved work package (tests, implementation, review, documentation or diagnosis). Do not repeatedly poll or wait between commits. Only a genuinely dependent acceptance decision requires a completed result. Ordinary Markdown-only changes must not execute software qualification; a triggered workflow may legitimately do no build. Do not invent a separate build-control mechanism.
 - Use substantial coherent work batches. Do not stop merely because a commit
   was created, a PR was opened, or CI is running. Correct ordinary bugs,
   formatting, typing, tests and documentation independently. Internal refactoring

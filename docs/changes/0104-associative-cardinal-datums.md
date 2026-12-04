@@ -45,3 +45,25 @@ and re-enable only after the performance cause is understood. Preserve S81.
 S82 consumer blocker and temporary test hold first; S83 documentation/test
 review next, after S82 acceptance. Keep consumer #380 independent and provide
 an exact accepted revision only when qualified. No production Forge changes.
+
+## Implementation plan and checkpoints
+
+Use the existing branch build.yml (static, unit, integration); final ci.yml
+qualification is separate. Work packages are dependencies, not mandatory
+CI pauses. Continue independent work while GitHub checks run.
+
+| Package | Work | Evidence / completion criterion | Status |
+| --- | --- | --- | --- |
+| A | Inspect #349 and CAD #380; establish S82 scope | Approved contract and consumer scenarios identified | Design recorded |
+| B | Create successor and temporary performance hold | Exact excluded inventory; source tests retained; honest documentation evidence | Implemented, not qualified |
+| C | Neutral standard-plane cap derivation | Signed/interval/translated symbolic extent and unsupported-side unit tests | Implementation started |
+| D | Backend datum lowering and historical receiver binding | Direct IR translation tests; no arbitrary face selection or recreated history | Implementation started |
+| E | Native public integration | Actual cap frames, finite joins/cuts, save/edit/restore, measured volume | Pending |
+| F | Remaining #349 requirements | Review composite current-body support, side extrema and transformed owners against actual consumer needs; implement and prove required cases | Pending |
+| G | Final qualification and publication | Current-head full required gates, explicit performance exclusions, permanent accepted evidence | Pending |
+| H | Consumer handoff | Exact accepted revision and remaining blockers; consumer qualification required before closing #349 | Pending |
+
+While source checks for C/D run, implement their independent test contracts,
+review E/F against the consumer and check documentation evidence handling.
+Do not treat a green draft as acceptance or wait for it before writing tests.
+S83 documentation improvement remains a separate successor after S82.
