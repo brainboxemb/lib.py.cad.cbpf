@@ -1,26 +1,23 @@
 """Top-level Forge application."""
 
-import logging
-import re
-import traceback
+from __future__ import annotations
+
+import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
-from pathlib import Path
 from types import TracebackType
+from typing import TYPE_CHECKING
 
-from forge.backend import Backend, BodyMeasurement, ExecutionResult
-from forge.frontend.authoring import collect_roots
-from forge.frontend.component import Component, Occurrence
-from forge.frontend.primitives2d.shape import Shape2D
-from forge.frontend.primitives3d.shape import Shape
-from forge.frontend.sketch import Sketch
-from forge.ir.component import PlacementIR
 from forge.ir.model import ModelIR
-from forge.model_loader import load_source
-from forge.run_log import RunLog
+from forge.model_compiler import compile_model_source
 from forge.shared.diagnostics import ForgeError
 
-logging.getLogger("forge").addHandler(logging.NullHandler())
+if TYPE_CHECKING:
+    import logging
+    from pathlib import Path
+
+    from forge.backend import Backend, BodyMeasurement, ExecutionResult
+    from forge.run_log import RunLog
 
 
 class Forge:
@@ -32,7 +29,7 @@ class Forge:
         self._active = False
         self._failed = False
         self._log_base: Path | None = None
-        self._log_level = logging.INFO
+        self._log_level = 20
         self._run_log: RunLog | None = None
         self._session_directory: Path | None = None
 
@@ -66,6 +63,9 @@ class Forge:
             raise ForgeError(
                 "BACKEND_ALREADY_OPEN", "Close Forge before reconfiguring.", "logging"
             )
+        import logging
+        from pathlib import Path
+
         levels = {
             "DEBUG": logging.DEBUG,
             "INFO": logging.INFO,
@@ -128,26 +128,42 @@ class Forge:
         else:
             self._finish_log()
 
-    def load_model(self, path: Path) -> ModelIR:
-        """Execute a trusted Python file and collect independent geometry roots.
-
-        Args:
-            path: Path to the Python model script.
-
-        Returns:
-            The backend-independent model representation.
-
-        Raises:
-            ForgeError: The script cannot be loaded or has no valid model.
-        """
+    def load_model(
+        self, source: str | bytes, *, filename: str | None = None
+    ) -> ModelIR:
+        """Compile trusted Python source without accessing the filesystem."""
+        name = "<model>" if filename is None else filename
+        if not isinstance(source, (str, bytes)):
+            raise ForgeError(
+                "MODEL_INVALID_SOURCE",
+                "Expected Python source text or bytes; use load_file_model for paths.",
+                "model_load",
+            )
         self._start_log()
         try:
-            with self._operation(f"Load model {path}"):
-                return self._load_model(path)
+            with self._operation(f"Load model {name}"):
+                return compile_model_source(source, name, logger=self._logger)
         except Exception as error:
             if not self._active:
                 self._finish_after_error(error)
             raise
+
+    def load_file_model(self, path: Path | str) -> ModelIR:
+        """Read a Python model file and delegate to the source-first API."""
+        from pathlib import Path
+
+        path = Path(path)
+        self._start_log()
+        try:
+            source = self._read_model_file(path)
+        except ForgeError as error:
+            try:
+                with self._operation(f"Load model {path}"):
+                    raise error
+            finally:
+                if not self._active:
+                    self._finish_after_error(error)
+        return self.load_model(source, filename=str(path))
 
     def execute(self, model: ModelIR) -> ExecutionResult:
         """Execute model intent without implicit output or measurement."""
@@ -168,6 +184,8 @@ class Forge:
 
     def save(self, path: Path | str) -> None:
         """Save the active native design to an explicitly chosen path."""
+        from pathlib import Path
+
         with self._operation(f"Save {path}"):
             self._require_backend().save(Path(path))
 
@@ -182,6 +200,8 @@ class Forge:
         axes: bool = False,
     ) -> None:
         """Capture an image with caller-selected settings and destination."""
+        from pathlib import Path
+
         with self._operation(f"Screenshot {path}"):
             png = self._require_backend().screenshot(
                 view=view, width=width, height=height, grid=grid, axes=axes
@@ -193,7 +213,7 @@ class Forge:
                     "OUTPUT_WRITE_ERROR", str(error), "screenshot"
                 ) from error
 
-    def _load_model(self, path: Path) -> ModelIR:
+    def _read_model_file(self, path: Path) -> bytes:
         try:
             path.stat()
         except OSError as error:
@@ -207,78 +227,32 @@ class Forge:
             raise diagnostic from error
 
         try:
-            with collect_roots() as roots:
-                loaded = load_source(path)
-                namespace = loaded.namespace
-            if "model" not in namespace and roots:
-                result = ModelIR(
-                    tuple(
-                        obj if isinstance(obj, PlacementIR) else obj.to_ir()
-                        for obj in roots.values()
-                        if isinstance(
-                            obj,
-                            (
-                                Shape,
-                                Shape2D,
-                                Sketch,
-                                Component,
-                                Occurrence,
-                                PlacementIR,
-                            ),
-                        )
-                    )
-                )
-                loaded.report_parameters(result, self._logger)
-                return result
-            if "model" not in namespace:
-                raise ForgeError(
-                    "MODEL_MISSING",
-                    "Create a Shape, Shape2D or Sketch object in the model script.",
-                    "model_load",
-                )
-            model = namespace["model"]
-            if isinstance(model, Occurrence):
-                raise ForgeError(
-                    "INVALID_OCCURRENCE_SOURCE",
-                    "Select the component or use implicit roots for linked copies.",
-                    "model_load",
-                )
-            if not isinstance(model, (Shape, Shape2D, Sketch, Component)):
-                raise ForgeError(
-                    "MODEL_INVALID_TYPE",
-                    "The variable model must contain a Shape, Shape2D or Sketch object.",
-                    "model_load",
-                    details={"actual_type": type(model).__name__},
-                )
-            if isinstance(model, Component) and roots.get(id(model)) is not model:
-                raise ForgeError(
-                    "INVALID_COMPONENT_CONTEXT",
-                    "Select a component in the design root, not an escaped child.",
-                    "model_load",
-                )
-            intent = model.to_ir()
-            actions = tuple(
-                obj
-                for obj in roots.values()
-                if isinstance(obj, PlacementIR) and obj.target is intent
+            data = path.read_bytes()
+        except OSError as error:
+            diagnostic = ForgeError(
+                "MODEL_FILE_READ_ERROR",
+                f"{type(error).__name__}: {error}",
+                "model_load",
+                details={"exception_type": type(error).__name__},
             )
-            result = ModelIR((intent, *actions))
-            loaded.report_parameters(result, self._logger)
-            return result
-        except ForgeError as error:
-            error.locate(path, self._source_line(path, error))
-            raise
-        except Exception as error:
-            diagnostic = self._diagnostic(path, error)
+            diagnostic.locate(path)
             raise diagnostic from error
+        return data
 
     @property
-    def _logger(self) -> logging.Logger:
-        return self._run_log.logger if self._run_log else logging.getLogger(__name__)
+    def _logger(self) -> logging.Logger | _SilentLogger:
+        if self._run_log is not None:
+            return self._run_log.logger
+        logging_module = sys.modules.get("logging")
+        if logging_module is not None:
+            return logging_module.getLogger(__name__)
+        return _SilentLogger()
 
     def _start_log(self) -> None:
         if self._log_base is None or self._run_log is not None:
             return
+        from forge.run_log import RunLog
+
         try:
             self._run_log = RunLog(self._log_base, self._log_level)
             self._session_directory = self._run_log.directory
@@ -295,6 +269,8 @@ class Forge:
                 run.close()
             finally:
                 if self._backend is not None:
+                    import logging
+
                     self._backend.configure_logging(logging.getLogger(__name__))
 
     def _finish_after_error(self, error: Exception) -> None:
@@ -354,36 +330,18 @@ class Forge:
             )
         return self._backend
 
-    def _diagnostic(self, path: Path, error: Exception) -> ForgeError:
-        line = self._source_line(path, error)
-        column = None
-        code = "MODEL_EXECUTION_ERROR"
-        message = f"{type(error).__name__}: {error}"
-        details: dict[str, object] = {"exception_type": type(error).__name__}
-        if isinstance(error, SyntaxError):
-            code = "MODEL_SYNTAX_ERROR"
-            if error.filename and Path(error.filename).resolve() == path.resolve():
-                line = error.lineno
-                column = error.offset
-        elif isinstance(error, ImportError) and error.name == "forge":
-            match = re.match(r"cannot import name '([^']+)' from 'forge'", str(error))
-            if match and line is not None:
-                symbol = match.group(1)
-                code = "API_SYMBOL_UNAVAILABLE"
-                message = f"{symbol} is not available in the current Forge API."
-                details["symbol"] = symbol
-        elif isinstance(error, OSError) and line is None:
-            code = "MODEL_FILE_READ_ERROR"
-        diagnostic = ForgeError(code, message, "model_load", details=details)
-        diagnostic.locate(path, line, column)
-        return diagnostic
 
-    @staticmethod
-    def _source_line(path: Path, error: Exception) -> int | None:
-        for frame in reversed(traceback.extract_tb(error.__traceback__)):
-            if Path(frame.filename).resolve() == path.resolve():
-                return frame.lineno
-        return None
+class _SilentLogger:
+    """No-op logging adapter when the embedding host has no logging module."""
+
+    def info(self, message: object, *args: object) -> None:
+        """Discard informational messages."""
+
+    def warning(self, message: object, *args: object) -> None:
+        """Discard warnings in the absence of a configured logger."""
+
+    def error(self, message: object, *args: object) -> None:
+        """Discard log messages; exceptions still reach the caller."""
 
 
 __all__ = ["Forge"]

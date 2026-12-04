@@ -166,6 +166,6 @@ def test_composite_tool_consumes_only_observed_tool() -> None:
     )
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(exchanges)))
-    ir = forge.load_model(STEP / "examples/composite_intersect/model.py")
+    ir = forge.load_file_model(STEP / "examples/composite_intersect/model.py")
     with forge, pytest.raises(ForgeError, match="consume only its tool"):
         forge.execute(ir)

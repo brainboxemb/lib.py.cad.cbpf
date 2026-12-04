@@ -417,18 +417,24 @@ without a pitch parameter (#176). Follow-up #169 compares point and index
 picks on an identical saved source and inspects the native definition.
 Do not declare flip qualified merely from an unchanged volume.
 
-S37 initial registered qualification 46858443310 passed 455 unit,
-51 integration, 178 native and one docs test; lint/format and static
-dependency registration failed. Correct exact formatter output and
-register the typed command's typing import. Native flip orientation
-remains separately blocked by #184 despite the successful volume tests.
+## S38 — memory-based model compiler (candidate)
 
-S37 current-head qualification 46859223690 passed 48 static, 455 unit,
-51 integration, 178 native and one docs test. The native flip assertion
-in independent #169 remains red. To keep the approved plugin/0.53
-sequence independent of this unqualified option, bound S37's native
-contract to equal and asymmetric distances without flip. Preserve the
-public parameter and neutral IR intent, explicitly reject flip=True at
-SolidCraft 0.50.0 translation; do not silently produce the wrong bevel
-or substitute geometry. Requalify the bounded candidate. #184 remains
-open for direct orientation proof on 0.53; revisit the gate then.
+Approved change 0062, #174, #183. All four modified existing source files
+from the isolated plugin candidate 2224be8 were checked against this S37
+predecessor and are byte-identical to the candidate's original parent
+before transplant. Add shared logical-name error normalization using
+traceback frame attributes without importing the traceback module; keep
+file access handling in Forge. Use a minimal warning sink rather than
+mandatory logging. Verify independent checked-in IR, file/memory parity
+including new chamfer cases, logical source diagnostics and no application
+I/O during self-contained model compilation. Actual plugin host re-pin
+and qualification still required. S37 remains pending; do not merge
+this candidate before the accepted predecessor is reconciled.
+
+Maintainer approved source-first application API: Forge.load_model(source,
+filename=None) accepts str/bytes; Forge.load_file_model(path) reads bytes
+and calls the public source API. No path auto-detection or legacy alias.
+Standalone file/logging adapters imported lazily; default logical filename
+<model>. Migrate all S38 file test callers and CLI, preserve old snapshots.
+Real host proof still required. Upgrade to SolidCraft 0.53 is separately
+scheduled in #187 after embedded Forge is qualified on the current host.

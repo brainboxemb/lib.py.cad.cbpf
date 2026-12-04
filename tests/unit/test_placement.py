@@ -33,7 +33,7 @@ def test_explicit_component_selection(tmp_path: Path):
         "with Component('Part') as model:\n    Box(1, 2, 3)\n"
         "copy = model.copy()\ncopy.move(x=20)\nmodel.move(x=10)\n"
     )
-    model = Forge().load_model(path)
+    model = Forge().load_file_model(path)
     assert len(model.objects) == 2
     assert model.to_dict()["objects"][-1] == {
         "type": "placement",
@@ -62,7 +62,7 @@ def test_invalid_placement(tmp_path: Path, tail: str):
         + "\n"
     )
     with pytest.raises(ForgeError):
-        Forge().load_model(path)
+        Forge().load_file_model(path)
 
 
 def test_outside_scope_and_forward_target():
@@ -91,7 +91,7 @@ def test_equivalent_placement_rotation_forms(tmp_path: Path, target, axis):
         f"{target}.rotate({axis.lower()}=45)",
     ):
         path.write_text(prefix + f"assert {call} is {target}\n")
-        intents.append(Forge().load_model(path).to_dict())
+        intents.append(Forge().load_file_model(path).to_dict())
     assert intents[0] == intents[1] == intents[2]
     action = intents[0]["objects"][-1]
     assert action["operation"] == "rotate"
@@ -121,4 +121,4 @@ def test_invalid_placement_rotation_forms(tmp_path: Path, target, arguments):
         f"{target}.rotate({arguments})\n"
     )
     with pytest.raises(ForgeError):
-        Forge().load_model(path)
+        Forge().load_file_model(path)

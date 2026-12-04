@@ -44,7 +44,7 @@ def test_native_faces(case):
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     if case == "face_selection":
-        ir = forge.load_model(STEP / "examples/face_selection/model.py")
+        ir = forge.load_file_model(STEP / "examples/face_selection/model.py")
     else:
         body = Box(60, 40, 10)
         if case == "cut":

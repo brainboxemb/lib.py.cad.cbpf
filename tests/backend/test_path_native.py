@@ -64,7 +64,7 @@ def test_mixed_path_native(case):
         ir = ModelIR((model.to_ir(),))
         volume = 160 * 120 * 10 - area * 10
     else:
-        ir = forge.load_model(STEP / "examples" / case / "model.py")
+        ir = forge.load_file_model(STEP / "examples" / case / "model.py")
         volume = area * 10
     design = output / "model.sc"
     with forge:

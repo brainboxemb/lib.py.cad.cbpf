@@ -174,7 +174,7 @@ def test_parametric_corner_radius(kind, symbolic_width):
 
 def _load_example(forge, case):
     folder = Path(__file__).resolve().parents[2] / "examples" / case
-    model = forge.load_model(folder / "model.py")
+    model = forge.load_file_model(folder / "model.py")
     assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     return model
 

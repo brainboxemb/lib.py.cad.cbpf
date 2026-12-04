@@ -51,4 +51,4 @@ def test_invalid_entity_does_not_register() -> None:
 
 def test_loader_accepts_sketch() -> None:
     path = Path(__file__).resolve().parents[2] / "examples/sketch_plate/model.py"
-    assert isinstance(Forge().load_model(path).objects[0], SketchIR)
+    assert isinstance(Forge().load_file_model(path).objects[0], SketchIR)

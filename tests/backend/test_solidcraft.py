@@ -410,7 +410,7 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         "solidcraft-cli",
     )
     forge = Forge()
-    ir = forge.load_model(STEP / "examples" / example)
+    ir = forge.load_file_model(STEP / "examples" / example)
     (output / "ir.json").write_text(
         json.dumps(ir.to_dict(), indent=2), encoding="utf-8"
     )

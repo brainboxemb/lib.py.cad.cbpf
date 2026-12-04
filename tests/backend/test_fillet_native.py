@@ -26,7 +26,7 @@ def test_fillet(kind, initial, edited):
     output, command = _runtime(name)
     folder = STEP / "examples" / name
     forge = Forge()
-    model = forge.load_model(folder / "model.py")
+    model = forge.load_file_model(folder / "model.py")
     assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

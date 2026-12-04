@@ -31,7 +31,7 @@ def test_opt_in_and_collision(tmp_path, monkeypatch):
         "20261201-100000-01",
     }
     assert a.session_directory.is_dir() and b.session_directory.is_dir()
-    a.load_model(STEP / "examples/model.py")
+    a.load_file_model(STEP / "examples/model.py")
     a.close()
     b.close()
     assert "Load model" in (a.session_directory / "forge.log").read_text()
@@ -43,7 +43,7 @@ def test_load_failure_keeps_diagnostic(tmp_path):
     forge = Forge()
     forge.configure_logging(tmp_path, level="WARNING")
     with pytest.raises(ForgeError) as caught:
-        forge.load_model(STEP / "examples/unsupported_cone/model.py")
+        forge.load_file_model(STEP / "examples/unsupported_cone/model.py")
     directory = forge.session_directory
     records = json.loads((directory / "diagnostics.json").read_text())
     assert records == [{**caught.value.to_dict(), "severity": "ERROR"}]
@@ -95,7 +95,7 @@ def test_repeated_sessions_and_invalid_level(tmp_path):
     forge.close()
     with forge:
         assert forge.session_directory != first
-        forge.load_model(STEP / "examples/model.py")
+        forge.load_file_model(STEP / "examples/model.py")
     assert (first / "forge.log").read_text().count("Session closed") == 1
     log = (forge.session_directory / "forge.log").read_text()
     assert log.count("Session closed") == 1

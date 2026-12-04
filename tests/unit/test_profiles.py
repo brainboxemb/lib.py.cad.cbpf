@@ -51,7 +51,7 @@ def test_load_profile_expression(tmp_path: Path) -> None:
         "from forge import Rectangle2D, Circle2D\n"
         "model = Rectangle2D(60, 40) - Circle2D(d=20)\n"
     )
-    assert Forge().load_model(path).to_dict() == {
+    assert Forge().load_file_model(path).to_dict() == {
         "type": "model",
         "objects": [
             {

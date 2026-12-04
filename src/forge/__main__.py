@@ -34,6 +34,7 @@ def main() -> None:
         parser.error("Backend options require --backend")
     if args.connector_fixture and (args.save or args.screenshot):
         parser.error("Scripted connector cannot produce native artifacts")
+    logging.getLogger("forge").addHandler(logging.NullHandler())
     if args.error_format == "text":
         logger = logging.getLogger("forge")
         logger.setLevel(args.log_level)
@@ -46,7 +47,7 @@ def main() -> None:
         with redirect_stdout(sys.stderr):
             if args.log_dir is not None:
                 forge.configure_logging(args.log_dir, level=args.log_level)
-            ir = forge.load_model(args.model)
+            ir = forge.load_file_model(args.model)
             if args.backend == "solidcraft":
                 from forge.backend.solidcraft import SolidCraftBackend
 

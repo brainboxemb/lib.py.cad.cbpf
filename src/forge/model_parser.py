@@ -1,14 +1,24 @@
 """Parse trusted Python model source without executing it."""
 
+from __future__ import annotations
+
 import ast
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from forge.shared.diagnostics import ForgeError
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def parse_model(path: Path) -> ast.Module:
     """Parse the original source with its filename for Python diagnostics."""
-    return ast.parse(path.read_bytes(), filename=str(path))
+    return parse_model_bytes(path.read_bytes(), str(path))
+
+
+def parse_model_bytes(data: str | bytes, filename: str) -> ast.Module:
+    """Parse trusted source bytes without accessing the physical filesystem."""
+    return ast.parse(data, filename=filename)
 
 
 def parameter_candidates(
@@ -33,7 +43,7 @@ def parameter_candidates(
     return tuple(candidates)
 
 
-def root_function_call(tree: ast.Module, path: Path) -> ast.Call | None:
+def root_function_call(tree: ast.Module, path: Path | str) -> ast.Call | None:
     """Select an explicit model assignment to one local plain function."""
     functions = {
         node.name: node.lineno
@@ -43,7 +53,7 @@ def root_function_call(tree: ast.Module, path: Path) -> ast.Call | None:
     return _root_call(tree, path, functions)
 
 
-def root_component_call(tree: ast.Module, path: Path) -> ast.Call | None:
+def root_component_call(tree: ast.Module, path: Path | str) -> ast.Call | None:
     """Select a local @component class explicitly assigned to model."""
     classes = {
         node.name: node.lineno
@@ -81,7 +91,7 @@ def module_writes(tree: ast.Module) -> dict[str, list[int]]:
 
 
 def _root_call(
-    tree: ast.Module, path: Path, definitions: dict[str, int]
+    tree: ast.Module, path: Path | str, definitions: dict[str, int]
 ) -> ast.Call | None:
     writes = module_writes(tree)
     for node in parameter_candidates(tree):

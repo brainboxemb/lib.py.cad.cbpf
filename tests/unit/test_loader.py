@@ -13,7 +13,7 @@ def test_load_user_dimensions(tmp_path: Path) -> None:
         "from forge import Box\nmodel = Box(7 * 2, 4, 3)\n",
         encoding="utf-8",
     )
-    assert Forge().load_model(script) == ModelIR((ShapeIR(BoxIR(14, 4, 3)),))
+    assert Forge().load_file_model(script) == ModelIR((ShapeIR(BoxIR(14, 4, 3)),))
 
 
 @pytest.mark.parametrize(
@@ -33,7 +33,7 @@ def test_invalid_result(tmp_path: Path, source: str, code: str) -> None:
     script = tmp_path / "model.py"
     script.write_text(source, encoding="utf-8")
     with pytest.raises(ForgeError) as caught:
-        Forge().load_model(script)
+        Forge().load_file_model(script)
     assert caught.value.code == code
     assert caught.value.location is not None
     assert caught.value.location["path"] == str(script)
@@ -41,7 +41,7 @@ def test_invalid_result(tmp_path: Path, source: str, code: str) -> None:
 
 def test_missing_file(tmp_path: Path) -> None:
     with pytest.raises(ForgeError) as caught:
-        Forge().load_model(tmp_path / "missing.py")
+        Forge().load_file_model(tmp_path / "missing.py")
     assert caught.value.code == "MODEL_FILE_NOT_FOUND"
     assert isinstance(caught.value.__cause__, FileNotFoundError)
 
@@ -57,7 +57,7 @@ def test_shape_substitution(tmp_path: Path) -> None:
         "model = Other(ShapeIR(BoxIR(2, 3, 4)))\n",
         encoding="utf-8",
     )
-    assert Forge().load_model(script).to_dict() == {
+    assert Forge().load_file_model(script).to_dict() == {
         "type": "model",
         "objects": [
             {
@@ -82,7 +82,7 @@ def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
         "model = Box(num(helper(width_mm)), 4, 3)\n",
         encoding="utf-8",
     )
-    assert Forge().load_model(script) == ModelIR((ShapeIR(BoxIR(62, 4, 3)),))
+    assert Forge().load_file_model(script) == ModelIR((ShapeIR(BoxIR(62, 4, 3)),))
 
 
 @pytest.mark.parametrize(
@@ -96,7 +96,7 @@ def test_loader_rejects_parameter_reassignment(tmp_path: Path, change: str):
         encoding="utf-8",
     )
     with pytest.raises(ForgeError) as caught:
-        Forge().load_model(script)
+        Forge().load_file_model(script)
     assert caught.value.code == "PARAMETER_REASSIGNMENT"
     assert caught.value.location["line"] == 3
 
@@ -113,7 +113,7 @@ def test_num_diagnostics_and_dependency(
         "Box(width_mm, num(depth_mm), 10)\n",
         encoding="utf-8",
     )
-    model = Forge().load_model(script)
+    model = Forge().load_file_model(script)
     assert [item.name for item in model.parameters] == ["width_mm"]
     assert "width_mm also read via num(); partial dependency" in caplog.text
     assert "depth_mm read via num(); no native dependency" in caplog.text

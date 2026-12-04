@@ -28,7 +28,7 @@ def test_native_component_parameter_scope():
         encoding="utf-8",
     )
     forge = Forge()
-    model = forge.load_model(script)
+    model = forge.load_file_model(script)
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     evidence = {"ir": model.to_dict()}
@@ -104,7 +104,7 @@ def test_native_component_class_root(case):
     output, command = _runtime(case)
     folder = Path(__file__).resolve().parents[2] / "examples" / case
     forge = Forge()
-    model = forge.load_model(folder / "model.py")
+    model = forge.load_file_model(folder / "model.py")
     assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

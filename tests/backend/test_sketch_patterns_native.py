@@ -28,7 +28,7 @@ def test_native_pattern(case, count, diameter, volume, height):
     folder = STEP / "examples" / name
     output, command = _runtime(name)
     forge = Forge()
-    model = forge.load_model(folder / "model.py")
+    model = forge.load_file_model(folder / "model.py")
     assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -134,7 +134,7 @@ def test_native_rectangular_suppression():
         )
     )
     forge = Forge()
-    model = forge.load_model(script)
+    model = forge.load_file_model(script)
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
@@ -193,7 +193,7 @@ def test_native_rectangular_unequal_pitches():
         source.read_text().replace("spacing=pitch_mm,", "spacing=(pitch_mm, 70),")
     )
     forge = Forge()
-    model = forge.load_model(script)
+    model = forge.load_file_model(script)
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:

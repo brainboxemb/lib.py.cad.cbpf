@@ -1,16 +1,17 @@
 """Execute one trusted model script with scoped automatic parameter binding."""
 
-import logging
+from __future__ import annotations
+
 from collections.abc import Callable
 from dataclasses import dataclass
-from pathlib import Path
+from typing import TYPE_CHECKING, Protocol
 
 from forge.frontend.component_parameters import select_component_root
 from forge.frontend.parameters import Parameter, bind_parameter, track_num_reads
 from forge.ir.model import ModelIR
 from forge.model_parser import (
     module_writes,
-    parse_model,
+    parse_model_bytes,
     root_component_call,
     root_function_call,
 )
@@ -23,6 +24,16 @@ from forge.model_preprocessor import (
 from forge.root_parameter_binding import bind_root_arguments, register_declaration
 from forge.shared.diagnostics import ForgeError
 
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+class WarningSink(Protocol):
+    """Minimal warning interface shared by standalone and embedded adapters."""
+
+    def warning(self, message: object, *args: object) -> None:
+        """Receive a diagnostic without requiring Python logging."""
+
 
 @dataclass(frozen=True)
 class LoadedSource:
@@ -32,7 +43,7 @@ class LoadedSource:
     declarations: dict[str, Parameter]
     num_reads: set[str]
 
-    def report_parameters(self, model: ModelIR, logger: logging.Logger) -> None:
+    def report_parameters(self, model: ModelIR, logger: WarningSink) -> None:
         """Report declarations that have no or only partial native dependencies."""
         native = {item.name for item in model.parameters}
         for name in sorted(self.declarations.keys() - native - self.num_reads):
@@ -50,12 +61,17 @@ class LoadedSource:
 
 def load_source(path: Path) -> LoadedSource:
     """Parse, preprocess and execute trusted Python with original line numbers."""
-    tree = parse_model(path)
+    return load_source_bytes(path.read_bytes(), str(path))
+
+
+def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
+    """Execute trusted in-memory source using the shared parameter preprocessor."""
+    tree = parse_model_bytes(data, filename)
     writes = module_writes(tree)
     declarations: dict[str, Parameter] = {}
     module_declarations: dict[str, Parameter] = {}
-    root = root_function_call(tree, path)
-    component_root = root_component_call(tree, path)
+    root = root_function_call(tree, filename)
+    component_root = root_component_call(tree, filename)
 
     def bind(name: str, value: object) -> object:
         result = bind_parameter(name, value)
@@ -66,7 +82,7 @@ def load_source(path: Path) -> LoadedSource:
                     f"Parameter {name!r} must have one module declaration.",
                     "model_load",
                 )
-                error.locate(path, writes[name][1])
+                error.locate(filename, writes[name][1])
                 raise error
             register_declaration(declarations, result)
             module_declarations[name] = result
@@ -87,13 +103,13 @@ def load_source(path: Path) -> LoadedSource:
 
     namespace: dict[str, object] = {
         "__name__": "<run_path>",
-        "__file__": str(path),
+        "__file__": filename,
         "__package__": "",
         BINDING_NAME: bind,
         ROOT_BINDING_NAME: bind_root,
         COMPONENT_ROOT_BINDING_NAME: bind_component_root,
     }
-    code = compile(preprocess_model(tree, root, component_root), str(path), "exec")
+    code = compile(preprocess_model(tree, root, component_root), filename, "exec")
     with track_num_reads() as reads:
         exec(code, namespace)
     for name, declaration in module_declarations.items():

@@ -20,7 +20,7 @@ def test_reachable_parameters_and_native_expressions(tmp_path: Path):
         "Box(inner_mm, 40, wall_mm)\n",
         encoding="utf-8",
     )
-    model = Forge().load_model(script)
+    model = Forge().load_file_model(script)
     assert [p.name for p in model.parameters] == ["width_mm", "wall_mm", "inner_mm"]
     assert [p.evaluate() for p in model.parameters] == [60, 3, 54]
     assert [p.unit for p in model.parameters] == ["mm", "mm", "mm"]

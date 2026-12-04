@@ -32,7 +32,7 @@ def test_standalone_sketch_native_history() -> None:
         "solidcraft-cli",
     )
     forge = Forge()
-    ir = forge.load_model(STEP / "examples/sketch_plate/model.py")
+    ir = forge.load_file_model(STEP / "examples/sketch_plate/model.py")
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

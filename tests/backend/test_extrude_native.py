@@ -51,7 +51,7 @@ def test_native_extrusion(case, volume, minimum, maximum):
         "solidcraft-cli",
     )
     forge = Forge()
-    ir = forge.load_model(STEP / "examples" / case / "model.py")
+    ir = forge.load_file_model(STEP / "examples" / case / "model.py")
     _write(output / "ir.json", ir.to_dict())
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

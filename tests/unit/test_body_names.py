@@ -135,7 +135,7 @@ def test_invalid_native_copy_or_rename_response(index, changes):
     content = fixture[index]["response"]["result"]["content"][0]
     content["text"] = json.dumps({**json.loads(content["text"]), **changes})
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
     with pytest.raises(ForgeError), forge:
         forge.execute(ir)
@@ -151,7 +151,7 @@ def test_cross_group_copy_is_not_rebuilt(tmp_path: Path):
         "copy = source.copy().move(x=50)\n"
     )
     forge = Forge()
-    ir = forge.load_model(script)
+    ir = forge.load_file_model(script)
     folder = Path(__file__).resolve().parents[2] / "examples/body_copy"
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture[:2]))

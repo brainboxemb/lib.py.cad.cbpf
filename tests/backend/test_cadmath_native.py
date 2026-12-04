@@ -16,7 +16,7 @@ def test_native_math_parameter_edit():
     output, command = _runtime("parameter_math")
     folder = Path(__file__).resolve().parents[2] / "examples/parameter_math"
     forge = Forge()
-    model = forge.load_model(folder / "model.py")
+    model = forge.load_file_model(folder / "model.py")
     assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)

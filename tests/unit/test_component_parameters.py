@@ -162,4 +162,4 @@ def _load(tmp_path: Path, source: str):
         "from forge import Box, Parameter, component, num\n" + source,
         encoding="utf-8",
     )
-    return Forge().load_model(path)
+    return Forge().load_file_model(path)

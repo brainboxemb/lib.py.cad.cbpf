@@ -81,7 +81,7 @@ def test_invalid_native_rotation_response(changes):
     content = fixture[4]["response"]["result"]["content"][0]
     content["text"] = json.dumps({**json.loads(content["text"]), **changes})
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
     with pytest.raises(ForgeError), forge:
         forge.execute(ir)

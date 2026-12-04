@@ -63,6 +63,6 @@ def test_invalid_mirror_results(index, changes) -> None:
     content["text"] = json.dumps({**json.loads(content["text"]), **changes})
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     with pytest.raises(ForgeError), forge:
         forge.execute(ir)

@@ -37,7 +37,7 @@ def test_native_copy_retains_one_source_history_and_independent_geometry():
     )
     forge = Forge()
     forge.configure_logging(output / "logs")
-    ir = forge.load_model(STEP / "examples/body_copy/model.py")
+    ir = forge.load_file_model(STEP / "examples/body_copy/model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))

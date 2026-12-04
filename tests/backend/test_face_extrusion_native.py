@@ -53,7 +53,7 @@ def test_native_supported_sketch(case, volume):
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     if case == "face_through":
-        ir = forge.load_model(STEP / "examples/face_through/model.py")
+        ir = forge.load_file_model(STEP / "examples/face_through/model.py")
     elif case == "moved_component":
         with Component("Part") as part:
             Box(60, 40, 10, name="Neighbor").move(x=20, y=5, z=-10)

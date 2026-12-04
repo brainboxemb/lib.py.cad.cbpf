@@ -38,7 +38,7 @@ def test_script_retains_planar_dimensions_and_extrusion(tmp_path: Path):
         "    Circle2D(d=hole_mm)\n"
         "sketch.extrude(height_mm)\n"
     )
-    model = Forge().load_model(script)
+    model = Forge().load_file_model(script)
     assert [p.name for p in model.parameters] == [
         "width_mm",
         "depth_mm",

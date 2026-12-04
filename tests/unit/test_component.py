@@ -32,7 +32,7 @@ def test_invalid_component_context(tmp_path: Path, source: str):
     model = tmp_path / "model.py"
     model.write_text("from forge import Box, Component, Rectangle2D\n" + source)
     with pytest.raises(ForgeError):
-        Forge().load_model(model)
+        Forge().load_file_model(model)
 
 
 def test_failed_scope_restores_root(tmp_path: Path):
@@ -42,7 +42,7 @@ def test_failed_scope_restores_root(tmp_path: Path):
         "        Box(1, 2, 3)\n        raise ValueError()\n"
         "except ValueError:\n    pass\nBox(4, 5, 6)\n"
     )
-    assert len(Forge().load_model(model).objects) == 1
+    assert len(Forge().load_file_model(model).objects) == 1
 
 
 def test_explicit_component_selection(tmp_path: Path):
@@ -51,5 +51,5 @@ def test_explicit_component_selection(tmp_path: Path):
         "from forge import Box, Component\nBox(1, 1, 1)\n"
         'with Component("Part") as model:\n    Box(1, 2, 3)\n'
     )
-    (part,) = Forge().load_model(model).objects
+    (part,) = Forge().load_file_model(model).objects
     assert isinstance(part, ComponentIR)

@@ -57,7 +57,7 @@ def test_contour_native(case):
     count = 6
     volume = 0
     if case == "polygon":
-        ir = forge.load_model(STEP / "examples/polygon/model.py")
+        ir = forge.load_file_model(STEP / "examples/polygon/model.py")
     elif case == "polygon_moved":
         model = Polygon2D(POINTS).move(x=5, y=8).extrude(10)
         ir = ModelIR((model.to_ir(),))

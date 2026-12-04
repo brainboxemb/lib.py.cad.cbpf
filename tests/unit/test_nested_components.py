@@ -79,4 +79,4 @@ def test_escaped_child(tmp_path: Path, tail: str):
         "        Box(1, 2, 3)\n" + tail + "\n"
     )
     with pytest.raises(ForgeError):
-        Forge().load_model(path)
+        Forge().load_file_model(path)

@@ -1,6 +1,11 @@
 """Structured diagnostics for Python, CLI and future MCP consumers."""
 
-from pathlib import Path
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class ForgeError(Exception):
@@ -29,7 +34,7 @@ class ForgeError(Exception):
         self.location: dict[str, object] | None = None
 
     def locate(
-        self, path: Path, line: int | None = None, column: int | None = None
+        self, path: Path | str, line: int | None = None, column: int | None = None
     ) -> None:
         """Attach a known source location without overwriting existing context."""
         if self.location is not None:

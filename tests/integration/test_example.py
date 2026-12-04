@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0037'); "
+        "assert not requires('forge-dev-step0038'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -217,7 +217,7 @@ def test_scripted_connector_evidence() -> None:
         forge = Forge()
         backend = SolidCraftBackend(connector=StubConnector(fixture))
         forge.configure_backend(backend)
-        ir = forge.load_model(folder / "model.py")
+        ir = forge.load_file_model(folder / "model.py")
         expected_ir = folder / "expected-ir.yml"
         if expected_ir.is_file() and case in {
             "moved_join",
@@ -290,7 +290,7 @@ def test_sketch_ir_and_scripted_connector() -> None:
     folder = STEP / "examples/sketch_plate"
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
@@ -349,7 +349,7 @@ def test_extrusion_connector(
     fixture = _fixture(case, name, plane, distance, direction, distance2, selection)
     folder = STEP / "examples" / case
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
@@ -403,7 +403,7 @@ def test_missing_or_ambiguous_native_identity(exchange, payload, message):
     fixture[exchange]["response"]["result"]["content"][0]["text"] = json.dumps(payload)
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
-    ir = forge.load_model(STEP / "examples/extrude_positive/model.py")
+    ir = forge.load_file_model(STEP / "examples/extrude_positive/model.py")
     with pytest.raises(ForgeError, match=message), forge:
         forge.execute(ir)
 
@@ -533,7 +533,7 @@ def test_independent_roots_connector() -> None:
     forge = Forge()
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     with forge:
         result = forge.execute(ir)
@@ -550,7 +550,7 @@ def test_independent_roots_connector() -> None:
 def test_component_example(case):
     folder = STEP / "examples" / case
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     fixture = json.loads(
         (STEP / "examples/component_context/connector-fixture.json").read_text()
@@ -596,7 +596,7 @@ def test_component_example(case):
 def test_invalid_component_identity(field, value):
     folder = STEP / "examples/component_context"
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     fixture = json.loads((folder / "connector-fixture.json").read_text())[:3]
     payload = fixture[2]["response"]["result"]["content"][0]
     observed = json.loads(payload["text"])
@@ -613,7 +613,7 @@ def test_invalid_component_identity(field, value):
 def test_linked_copy():
     folder = STEP / "examples/linked_copy"
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
@@ -658,7 +658,7 @@ def test_linked_copy():
 def test_bad_copy_identity(payload):
     folder = STEP / "examples/linked_copy"
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     fixture = json.loads((folder / "connector-fixture.json").read_text())[:6]
     fixture[-1]["response"]["result"]["content"][0]["text"] = json.dumps(payload)
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
@@ -671,7 +671,7 @@ def test_bad_copy_identity(payload):
 def test_occurrence_placement_connector():
     folder = STEP / "examples/occurrence_placement"
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
@@ -716,7 +716,7 @@ def test_occurrence_placement_connector():
 def test_invalid_placement_response(field, value):
     folder = STEP / "examples/occurrence_placement"
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     fixture = json.loads((folder / "connector-fixture.json").read_text())[:7]
     message = fixture[-1]["response"]["result"]["content"][0]
     payload = json.loads(message["text"])
@@ -732,7 +732,7 @@ def test_invalid_placement_response(field, value):
 def test_nested_component_connector():
     folder = STEP / "examples/nested_components"
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
@@ -790,7 +790,7 @@ def test_nested_component_connector():
 def test_wrong_nested_owner(index, field, value):
     folder = STEP / "examples/nested_components"
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     fixture = json.loads((folder / "connector-fixture.json").read_text())[: index + 1]
     message = fixture[-1]["response"]["result"]["content"][0]
     payload = json.loads(message["text"])
@@ -807,7 +807,7 @@ def test_polygon_script_and_observed_identities():
     folder = STEP / "examples/polygon"
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
@@ -840,7 +840,7 @@ def test_mixed_path_independent_connector_fixture():
     folder = STEP / "examples/path_mixed"
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
@@ -876,7 +876,7 @@ def test_parameter_script_and_observed_commands():
     forge = Forge()
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     with forge:
         result = forge.execute(ir)

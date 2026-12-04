@@ -30,7 +30,7 @@ def test_declaration_does_not_author_geometry(tmp_path: Path):
         "@component\nclass Part:\n    def build(self):\n        Box(1, 2, 3)\n"
         "Box(2, 3, 4)\n"
     )
-    assert len(Forge().load_model(path).objects) == 1
+    assert len(Forge().load_file_model(path).objects) == 1
 
 
 @pytest.mark.parametrize(
@@ -52,7 +52,7 @@ def test_invalid_build_restores_root(tmp_path: Path, body: str):
         "try:\n    Part()\nexcept ForgeError:\n    pass\n"
         "Box(2, 3, 4)\n"
     )
-    assert len(Forge().load_model(path).objects) == 2
+    assert len(Forge().load_file_model(path).objects) == 2
 
 
 def test_failed_build_restores_root(tmp_path: Path):
@@ -64,7 +64,7 @@ def test_failed_build_restores_root(tmp_path: Path):
         "try:\n    Part()\nexcept ValueError:\n    pass\n"
         "Box(2, 3, 4)\n"
     )
-    assert len(Forge().load_model(path).objects) == 1
+    assert len(Forge().load_file_model(path).objects) == 1
 
 
 def test_invalid_class():

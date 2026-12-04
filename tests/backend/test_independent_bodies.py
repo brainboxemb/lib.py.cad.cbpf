@@ -40,7 +40,7 @@ def test_independent_native_bodies(case, x) -> None:
     )
     forge = Forge()
     forge.configure_logging(output / "logs")
-    ir = forge.load_model(STEP / "examples" / case / "model.py")
+    ir = forge.load_file_model(STEP / "examples" / case / "model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     (output / "ir.json").write_text(json.dumps(ir.to_dict(), indent=2))

@@ -13,7 +13,7 @@ def test_native_copy_wire_contract():
     folder = STEP / "examples/body_copy"
     fixture = json.loads((folder / "connector-fixture.json").read_text())
     forge = Forge()
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)

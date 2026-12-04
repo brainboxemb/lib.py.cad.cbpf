@@ -133,4 +133,4 @@ def test_decorated_functions_are_not_rewritten(tmp_path: Path):
 def _load(tmp_path: Path, source: str):
     path = tmp_path / "model.py"
     path.write_text("from forge import Box, num\n" + source, encoding="utf-8")
-    return Forge().load_model(path)
+    return Forge().load_file_model(path)

@@ -29,7 +29,7 @@ def test_face_cut_observed_identity(mode):
     forge = Forge()
     backend = SolidCraftBackend(connector=StubConnector(fixture))
     forge.configure_backend(backend)
-    ir = forge.load_model(folder / "model.py")
+    ir = forge.load_file_model(folder / "model.py")
     assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
     if mode == "legacy":
         with forge, pytest.raises(ForgeError, match="exact face history"):

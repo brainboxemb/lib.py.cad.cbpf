@@ -58,7 +58,7 @@ def test_rounded_native(case):
     ir = ModelIR((model.to_ir(),))
     forge = Forge()
     if case == "rounded_rectangle":
-        ir = forge.load_model(
+        ir = forge.load_file_model(
             Path(__file__).resolve().parents[2] / "examples/rounded_rectangle/model.py"
         )
     backend = SolidCraftBackend(command, workspace=output)

@@ -19,7 +19,7 @@ STEP = Path(__file__).resolve().parents[2]
 def test_parameter_box_native_edit():
     output, command = _runtime("parameter_box")
     forge = Forge()
-    ir = forge.load_model(STEP / "examples/parameter_box/model.py")
+    ir = forge.load_file_model(STEP / "examples/parameter_box/model.py")
     assert ir.to_dict() == json.loads(
         (STEP / "examples/parameter_box/expected-ir.yml").read_text()
     )
