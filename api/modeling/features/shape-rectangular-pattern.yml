@@ -8,8 +8,12 @@ description: |
   Counts include the original. Omit the source to copy the whole body (distinct terminal bodies).
   Pass the exact previously applied Hole or cut tool as the first argument to repeat
   that native operation. A named feature context is not required.
+  A selected unnamed union of Cylinder and Cone cutters with relative moves
+  is lowered as ordered direct cuts and patterned together, preserving symbolic
+  placement, dimensions, count and pitch. Other composed tools are not qualified.
   The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
-  or multiple-source histories and per-instance suppression are not qualified.
+  or independently selected multiple-source histories and per-instance suppression
+  are not qualified.
 usage:
   - description: Repeat an applied native hole directly, without a feature context.
     code: |
