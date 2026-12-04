@@ -13,7 +13,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open |
 | S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified |
 | S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 |
-| S85 | Imported Python model libraries and fixed dimensional constants (#176) | Maintainer prioritized; public contract under review, Change 0108 |
+| S85 | Imported Python model libraries and fixed dimensional constants (#176) | Approved ordinary Python authoring; implementation PR #373, Change 0108 |
 | S86 | Composed geometry and Boolean patterns (#372; #371 dependent) | Next; review native capability and public composition |
 | S87 | Shell inner/outer face references (#327) | Planned |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Planned after S87; use production parity |

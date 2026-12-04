@@ -1,7 +1,7 @@
 # Change 0108 — Step0085: fixed dimensions in ordinary imported Python modules
 
-Status: revised design review; maintainer requests production-equivalent
-ordinary Python authoring, not a mandatory new constant helper. Issue #176.
+Status: approved 2026-12-04; maintain production-equivalent ordinary Python
+authoring, not a mandatory new constant helper. Issue #176.
 Baseline: dev 0a903aebfc278ea7d0694b17f7fb84e3b5feebf2 (S84). Production comparison:
 `538faa7e999b5b40c111d1a7c105bbceb15c7ce5` (v0.30.1).
 
@@ -72,8 +72,9 @@ Existing automatic suffix binding in directly loaded model source stays.
 ## Architecture and implementation plan
 
 REQ-001/002/013/018/021/024/026. No new module or IR/backend type.
-1. Confirm production parity on the exact imported consumer expressions;
-   establish expected use-site roles and genuinely ambiguous cases.
+1. Preserve production authoring syntax; exact DEV consumer expressions are
+   the regression authority. Use the existing unitless output context to
+   disambiguate a plain literal divisor against a known dimensional operand.
 2. Repair existing neutral unit-role inference and native rendering if
    sufficient; preserve the current public API and import machinery.
 3. Add source integration with two ordinary imported component entry
@@ -81,8 +82,8 @@ REQ-001/002/013/018/021/024/026. No new module or IR/backend type.
    dimensionless count/ratio. Check ordinary Python constants and no extra
    parameter; test plain scaling, nested ratios, explicit unit mismatch
    and existing canonical conversions.
-4. Reuse an existing native editable-pattern scenario with imported
-   fixed dimensional values. Verify save/reopen and length edits changing
+4. Extend the existing native editable-pattern scenario with imported
+   fixed dimensional values in an owned Forge integration test. Verify save/reopen and length edits changing
    count, exact native units and no new editable names. Reuse existing
    native proof; no separate native feasibility PR.
 5. Update authoring guide, API inventory and design log; advance step.txt
