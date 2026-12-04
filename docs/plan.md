@@ -12,7 +12,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S81 | Test architecture adoption | Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated |
 | S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open |
 | S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified |
-| S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Active #366 / Change 0107 |
+| S84 | P0–P2 maintenance, consumer reconciliation, documentation and test ownership | Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 |
 | Later | Remaining modeling and consumer requirements | Reconcile with actual open issues, not old step reservations |
 
 CI Change 0103 continues with shared support dependency selection (#360,
@@ -29,12 +29,22 @@ S84 addresses the bounded documentation/readability and test-ownership review.
 After S84, review modeling priorities with the maintainer; the remaining
 backlog items are not allocated step numbers.
 
+Current consumer reconciliation (2026-12-04): CAD #385 also merged after
+full catalog regression 47331711559. Exact-arc control remains editable;
+new native radius/mirror gap #369 and imported fixed-dimension constants
+#176 are distinct from the accepted Center Coupler baseline. Proposed next
+review: #369 exact native replay and #176 explicit fixed scalar; then #327
+Shell inner/outer face provenance and dependent #326 native Boss for Pi
+Enclosure. Wall Hook #253 requires a current-revision actual consumer rerun
+before a new implementation, since the original numbered-edge parser case
+is covered in Forge. No new modeling scope or step number is approved here.
+
 | Area | Open tracking |
 | --- | --- |
 | CAD consumer parity and associative placement | #349, #210, #249, #302; #180 consumer baseline accepted |
 | Edge / feature parity and generated topology | #261, #184, #294, #327, #326 |
-| Sketch transformations and profile selection | #103, #303, #304, #297, #291 |
-| Parameter and component dependencies | #145, #122, #288, #314 |
+| Sketch transformations and profile selection | #369, #103, #303, #304, #297, #291 |
+| Parameter and component dependencies | #176, #145, #122, #288, #314 |
 | Runtime and test architecture | #201, #347, #246 |
 | Forge-owned knowledge / authoring | #339 |
 | Licensing | #359 |
