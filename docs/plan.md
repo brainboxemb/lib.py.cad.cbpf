@@ -18,8 +18,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S87 | Shell inner/outer face references (#327) | Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified |
 | S88 | Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) | Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified |
 | S89 | Investigate corner radius and native mirror report (#369) | Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction |
-| S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Focused qualification 47385445041 green; combine staged #400 and full acceptance pending |
-| S91 | Valid asymmetric Edge native mirror/fillet saved round trip (#403) | Maintainer-approved next investigation; no assumed library defect |
+| S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Accepted #401, 7be749cb; full 47388131348 and permanent 47389010005 passed; snapshot/step0090 verified |
+| S91 | Valid asymmetric Edge native mirror/fillet saved round trip (#403) | In progress, Change 0141; native isolation and positive-gap controls |
 | S92 | Positioned and rotated construction planes (#291, #297) | Design and native qualification |
 | S93 | Component material and appearance (#314) | Geometry-independent assignment |
 | S94 | Generated face and edge references (#317, #294, #302, #349) | Semantic provenance, scoped by consumer evidence |

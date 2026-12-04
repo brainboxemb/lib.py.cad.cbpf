@@ -225,3 +225,11 @@ Full combined 47386966832 passed. Final evidence-link refinement binds
 public configure and component feature reference examples to actual observed
 native execution and geometry, rather than leaving their support status
 unverified. Requalify exact head before merging.
+
+## Step0091 — asymmetric Edge stock saved mirror round trip
+
+Change 0141 / #403. Unlike S89 invalid input, all intended tangent gaps
+positive. Reproduce pinned CAD expressions with exact half, mirrored half,
+direct full and path-dependent saved parameter sequences. Independent
+analytic geometry and raw native replay; no production fix presumed.
+S90 accepted archive verified. See Change 0141.

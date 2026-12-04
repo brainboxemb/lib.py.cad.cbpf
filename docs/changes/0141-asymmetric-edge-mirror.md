@@ -1,0 +1,53 @@
+# Change 0141 — Step0091 valid asymmetric Edge stock mirror investigation
+
+Maintainer approved S91–S98 sequence 2026-12-04. S90 accepted at
+7be749cb1d16df7d64dafe5da102d907637fec0c, permanent 47389010005,
+snapshot/step0090 76dea82f399cd53cc9b9e7fcc55a1f636ffd7fcd, identical tree.
+Issue #403 is a different case from S89 #369 (invalid tangent geometry).
+
+## Actual source and independent geometry
+
+CAD brainboxemb/2026-011-02.cad.solidcraft #411 / PR #412. Pinned
+01073e4d51db7a4b5b043e7e50ad9fb2f2c0a6bb uses half stock and native
+mirror; ac93d37062ecc71789eafcf481a9a3a2c9efd168 uses full direct contour.
+File models/components/hub75_frame_coupler_edge_plain/forge/model.py.
+Runs 47380224393 and 47380398839 reject Small→Large in Rounded stock:
+k28,k29,k3,k4 would change orientation. Direct full 47380618238 passes.
+Both Corner variants passed in the same failed catalog run.
+
+Isolate stock without clip, loft, holes or guide-tip mirrors, retain
+XZ offset=base_depth and negative extrusion=base+guide.
+h=size/2; a=12.6265625+fit+wall; t=fit-1.395+wall;
+b=-10.8852578125-fit-wall. Full stock analytic area
+4*h*a+2*(h-a)*(t-b)+(1-pi/4)*(4*ri²-8*ro²).
+Fit 0.25. Full volume and minimum straight tangent gap:
+
+| Size/wall/base/guide | Volume mm³ | Gap mm | Inner radius mm |
+| --- | ---: | ---: | ---: |
+| 80/4/3/6 | 32006.50748974752 | 5.9902578125 | 10 |
+| 60/2/2/4 | 13284.797617079941 | 0.25 | 8.8734375 |
+| 100/6/4/10 | 72354.41828960725 | 9.9902578125 | 10 |
+
+Bounds (-h,-base,-h) to (h,guide,h). Independent sampled boundary check
+of tangent arcs found no self-intersections in each row, area error
+<0.000009 mm² at 2048 samples per arc; diagnostic only, no native claim.
+
+## Ordered investigation
+
+1. Six public cases: half without mirror, native mirrored half, direct
+   full; direct Medium→Large without Small; fresh Large→Small→Large;
+   fresh Small→Large→Medium→Small. Actual Medium→Small→Large→Medium
+   rows use identical parameter expressions. Assert all intended native
+   fillets, mirrors, analytic geometry, saved reopen, radii and positivity.
+   Preserve failure evidence, no xfail or weakened tolerance.
+2. Raw replay of actual native stream without Forge engine, inspect
+   constraints at each stage and before failing edit; distinguish mapping,
+   solver path dependence, mirror/seam coupling and valid input.
+3. Derive corrective change only from evidence. If native limitation,
+   retain exact passing direct control and bounded regression of observed
+   failure, document scope and consumer workaround, do not misclassify
+   valid geometry as invalid or silently bypass solver guards.
+4. Full acceptance/archive before S92. Actual catalog and reference
+   qualification remains separate. No production Forge/CAD edits.
+
+Test-track changes 0135–0140 independent; no parallel PR merged here.
