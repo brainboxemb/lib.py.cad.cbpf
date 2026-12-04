@@ -1,0 +1,995 @@
+{
+  "schema": 1,
+  "step": "step0092",
+  "families": [
+    {
+      "key": "features/configuration",
+      "title": "Model configurations and feature suppression",
+      "source": "docs/specifications/features/configuration.yml",
+      "api": [
+        "body.configure",
+        "components.configure",
+        "components.feature-component",
+        "components.feature-occurrence",
+        "components.feature-reference",
+        "features.feature"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-CONFIG-FINAL-OWNER",
+          "refines": [
+            "REQ-014",
+            "REQ-017"
+          ],
+          "statement": "Attach one configuration to a completed final body or component. Refer to actual editable model parameters and exact completed history features. Reject unrelated or duplicate targets and subsequent geometry that would silently discard the configuration.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-ROWS",
+          "refines": [
+            "REQ-013",
+            "REQ-017"
+          ],
+          "statement": "Define ordered named rows with a declared active row and one cell per column. Parameter cells accept finite numbers in declared display units or nonempty native expression text; suppression cells are boolean. Selecting a row applies its parameter and suppression values.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-DRIVE",
+          "refines": [
+            "REQ-013",
+            "REQ-017"
+          ],
+          "statement": "An independent checkbox overrides one configured parameter when enabled. Disabling the drive and activating a row restores that row's base value. The drive is independent of the named row and does not create alternate bodies.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-SUPPRESSION",
+          "refines": [
+            "REQ-014",
+            "REQ-017"
+          ],
+          "statement": "Name one supported authored history cut; True means suppressed. An initially suppressed cut retains its history and can be restored. This contract does not cover arbitrary feature groups.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-DEFINITION",
+          "refines": [
+            "REQ-016",
+            "REQ-017"
+          ],
+          "statement": "Resolve named features against their exact component definition. Linked occurrences share definition history; independent definitions may have the same local feature name without sharing suppression state.\n"
+        }
+      ]
+    },
+    {
+      "key": "features/plastic",
+      "title": "Native plastic features",
+      "source": "docs/specifications/features/plastic.yml",
+      "api": [
+        "features.boss",
+        "features.lip",
+        "features.rest",
+        "features.snap-fit",
+        "features.plastic-at",
+        "features.plastic-on"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-PLASTIC-RECEIVER",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with + to one exact receiving body and preserve its authored identity.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-PLACEMENT",
+          "refines": [
+            "REQ-012"
+          ],
+          "statement": "Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-DIMENSIONS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-GEOMETRY",
+          "statement": "Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-INNER-FLOOR",
+          "refines": [
+            "REQ-012",
+            "REQ-013",
+            "REQ-014"
+          ],
+          "statement": "Boss.on accepts the exact current receiver's nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract.\n"
+        }
+      ]
+    },
+    {
+      "key": "features/shell",
+      "title": "Shell",
+      "source": "docs/specifications/features/shell.yml",
+      "api": [
+        "features.shell",
+        "body.face",
+        "geometry.faces",
+        "geometry.edges"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-SHELL-INWARD-WALL",
+          "statement": "Produce one closed material body with constant inward wall thickness and requested distinct cardinal planar openings."
+        },
+        {
+          "id": "SPEC-SHELL-EDITABLE-THICKNESS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Preserve editable source dimensions and wall thickness across save and reopen."
+        },
+        {
+          "id": "SPEC-SHELL-OPENING-VALIDATION",
+          "statement": "Reject invalid, empty, duplicate or non-cardinal opening selectors and invalid wall thickness at the appropriate boundary."
+        },
+        {
+          "id": "SPEC-SHELL-FACE-LINEAGE",
+          "refines": [
+            "REQ-012",
+            "REQ-014"
+          ],
+          "statement": "INNER identifies the offset of the exact source face, OUTER its surviving exterior and RIM the opening rim. Missing or ambiguous lineage fails rather than selecting another parallel face."
+        },
+        {
+          "id": "SPEC-SHELL-FACE-ATTACHMENT",
+          "refines": [
+            "REQ-012",
+            "REQ-013"
+          ],
+          "statement": "Attach operations to the exact selected surface and preserve the native attachment and one-sided cut geometry after supported saved edits."
+        },
+        {
+          "id": "SPEC-SHELL-RIM-EDGE",
+          "refines": [
+            "REQ-012",
+            "REQ-013"
+          ],
+          "statement": "Select the common edge of an exact pair of shell-relative faces; supported downstream features persist after saved edits."
+        }
+      ]
+    },
+    {
+      "key": "primitives3d/box",
+      "title": "Box",
+      "source": "docs/specifications/primitives3d/box.yml",
+      "api": [
+        "primitives3d.box"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-BOX-GEOMETRY",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "Create one closed rectangular solid with length along local X, width along local Y and height along local Z; default origin is center.\n"
+        },
+        {
+          "id": "SPEC-BOX-DIMENSIONS",
+          "statement": "Dimensions must be finite and strictly positive."
+        },
+        {
+          "id": "SPEC-BOX-ANCHOR",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "The selected bounds datum remains invariant when editable symbolic dimensions change.\n"
+        }
+      ]
+    },
+    {
+      "key": "primitives3d/hole-composition",
+      "title": "Hole composition",
+      "source": "docs/specifications/primitives3d/hole-composition.yml",
+      "api": [
+        "primitives3d.hole-compose",
+        "primitives3d.hole-copy",
+        "primitives3d.hole-rotate",
+        "primitives3d.hole-placed-at",
+        "primitives3d.hole-move"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-HOLE-COMPOSITION-ORDER",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "Preserve the authored order and original operands; apply the drilling intent only when added to a material receiver."
+        },
+        {
+          "id": "SPEC-HOLE-COPY-IDENTITY",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "A copied placed intent has fresh independent identities for every operation while retaining order, dimensions and options."
+        },
+        {
+          "id": "SPEC-HOLE-ROTATION",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original."
+        },
+        {
+          "id": "SPEC-HOLE-PARAMETERS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values."
+        },
+        {
+          "id": "SPEC-HOLE-UNSUPPORTED",
+          "statement": "Reject unsupported exact-face-attached transformations and composition, inferred-direction composition and rotation, invalid angles and subtraction of a composition. Composed drilling intent is not a native feature-pattern source."
+        }
+      ]
+    }
+  ],
+  "backends": [
+    {
+      "id": "BKS-SC-BOX-PLACEMENT",
+      "realizes": [
+        "SPEC-BOX-GEOMETRY",
+        "SPEC-BOX-ANCHOR"
+      ],
+      "statement": "Map the Forge bounds datum to native corner-based placement. Preserve dimension dependencies in the native coordinate expressions.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/box.yml"
+    },
+    {
+      "id": "BKS-SC-CONFIG-BINDING",
+      "realizes": [
+        "SPEC-CONFIG-FINAL-OWNER",
+        "SPEC-CONFIG-DEFINITION",
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "statement": "Bind authored feature identity to observed native history before table creation. Validate column targets, row values, rule payloads and active state against native observations. Report BACKEND_CONFIGURATION_FAILED on an invalid observation, without claiming transaction rollback.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/configuration.yml"
+    },
+    {
+      "id": "BKS-SC-CONFIG-TABLE",
+      "realizes": [
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "statement": "Build a native table with parameter and suppression columns, initially disabled independent drive rules, and the declared active row. Saved documents retain rows and rule state and permit later activation without re-executing the authoring script.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/configuration.yml"
+    },
+    {
+      "id": "BKS-SC-CONFIG-SUPPRESSION",
+      "realizes": [
+        "SPEC-CONFIG-SUPPRESSION",
+        "SPEC-CONFIG-DEFINITION"
+      ],
+      "statement": "Preserve the native timeline cut and observed feature identity. Apply suppression to the exact definition history and allow restoring or suppressing that feature in the saved document.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/configuration.yml"
+    },
+    {
+      "id": "BKS-SC-HOLE-ORDERED-NATIVE",
+      "realizes": [
+        "SPEC-HOLE-COMPOSITION-ORDER",
+        "SPEC-HOLE-ROTATION",
+        "SPEC-HOLE-PARAMETERS"
+      ],
+      "statement": "Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/hole-composition.yml"
+    },
+    {
+      "id": "BKS-SC-PLASTIC-NATIVE",
+      "realizes": [
+        "SPEC-PLASTIC-RECEIVER",
+        "SPEC-PLASTIC-DIMENSIONS",
+        "SPEC-PLASTIC-GEOMETRY",
+        "SPEC-PLASTIC-PLACEMENT"
+      ],
+      "statement": "Execute the corresponding native plastic command against one live receiver, preserving dimension expressions and native feature history without creating an independent tool solid. Native lip uses the rim pick as its face argument.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/plastic.yml"
+    },
+    {
+      "id": "BKS-SC-PLASTIC-FLOOR",
+      "realizes": [
+        "SPEC-PLASTIC-INNER-FLOOR"
+      ],
+      "statement": "Resolve exact shell-floor lineage and point membership before issuing the native Boss request. Fail for missing or invalid lineage and do not weaken ambiguity detection for an unqualified standalone face.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/plastic.yml"
+    },
+    {
+      "id": "BKS-SC-SHELL-PARAMETERS",
+      "realizes": [
+        "SPEC-SHELL-INWARD-WALL",
+        "SPEC-SHELL-EDITABLE-THICKNESS"
+      ],
+      "statement": "Execute a native inward shell command retaining the symbolic wall expression and resolved body and opening identities.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/shell.yml"
+    },
+    {
+      "id": "BKS-SC-SHELL-LINEAGE",
+      "realizes": [
+        "SPEC-SHELL-FACE-LINEAGE",
+        "SPEC-SHELL-FACE-ATTACHMENT",
+        "SPEC-SHELL-RIM-EDGE"
+      ],
+      "statement": "Observe exact source planes before shell and generated feature planes afterward. Bind exact names and reject missing or ambiguous descendant names.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/shell.yml"
+    }
+  ],
+  "verifications": [
+    {
+      "id": "VER-CONFIG-FRONTEND-IDENTITY",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER",
+        "body.configure"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct a final body with a parameter and named cut directly.",
+      "criteria": [
+        "Configuration returns the same body.",
+        "Neutral columns retain the exact parameter and history object identities.",
+        "ModelIR retains the attached configuration."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-UNRELATED-PARAMETER",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER"
+      ],
+      "owner": "unit.frontend",
+      "method": "Use a distinct same-named parameter declaration in the configuration.",
+      "criteria": [
+        "ModelIR construction raises INVALID_CONFIGURATION before backend execution."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-FRONTEND-SUPPRESSION",
+      "verifies": [
+        "SPEC-CONFIG-SUPPRESSION",
+        "features.feature"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct one initially suppressed named cut.",
+      "criteria": [
+        "The exact cut remains the feature target.",
+        "The neutral history retains and serializes the suppression flag."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-INTENT",
+      "verifies": [
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE",
+        "body.configure"
+      ],
+      "owner": "integration.source",
+      "method": "Compile the public table and drive example without a CAD runtime.",
+      "criteria": [
+        "The neutral configuration serializes exact typed rows, ordered column identities, active row and independent drive."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER",
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "owner": "integration.source",
+      "method": "Compile six invalid row, column and drive variations.",
+      "criteria": [
+        "Missing active row, wrong suppression type, wrong cell count, scalar row, duplicate column and unrelated drive target each raise INVALID_CONFIGURATION."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-DEFINITION",
+      "verifies": [
+        "SPEC-CONFIG-DEFINITION",
+        "components.configure",
+        "components.feature-reference"
+      ],
+      "owner": "integration.source",
+      "method": "Resolve a linked occurrence's feature in compiled model intent.",
+      "criteria": [
+        "The column serializes the exact owner-local definition path, not a native ID.",
+        "The same feature through a second reference is rejected as a duplicate column."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-FINAL-OWNER",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER"
+      ],
+      "owner": "integration.source",
+      "method": "Compile a configured body followed by a consuming geometry operation.",
+      "criteria": [
+        "The compiler rejects the operation with INVALID_CONFIGURATION instead of discarding the table."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SC-NATIVE-TABLE",
+      "verifies": [
+        "BKS-SC-CONFIG-TABLE",
+        "BKS-SC-CONFIG-SUPPRESSION"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Execute direct native configuration commands and saved reopen phases.",
+      "criteria": [
+        "The table contains the exact parameter and suppression column names and the three ordered rows.",
+        "Active row and drive rule state persist across reopen.",
+        "Independent bounds and volume agree for every tested row and drive state.",
+        "The same native named cut remains inspectable after restore."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SC-NATIVE-CLAMP",
+      "verifies": [
+        "BKS-SC-CONFIG-TABLE",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Drive the native four-arc clamp control between two binary endpoints.",
+      "criteria": [
+        "Repeated activation matches without errors.",
+        "Independent analytic closed-body volume and bounds agree at both endpoints."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-ROWS-DRIVE",
+      "verifies": [
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE",
+        "BKS-SC-CONFIG-TABLE"
+      ],
+      "owner": "integration.forge",
+      "method": "Build the configured body once and switch saved rows and drive state.",
+      "criteria": [
+        "Initial active row is Medium with the drive disabled.",
+        "Activation matches without errors and the independent closed-body bounds and cut volume agree.",
+        "Disabling the drive restores row geometry."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-INITIAL-SUPPRESSION",
+      "verifies": [
+        "SPEC-CONFIG-SUPPRESSION",
+        "BKS-SC-CONFIG-SUPPRESSION"
+      ],
+      "owner": "integration.forge",
+      "method": "Save an initially suppressed face-relative Hole and restore then suppress it again.",
+      "criteria": [
+        "The same native feature ID is returned on each suppression request.",
+        "The response reports the requested state and no failing feature.",
+        "Independent through-hole volume returns and disappears as requested."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-INDEPENDENT-CHILD",
+      "verifies": [
+        "SPEC-CONFIG-DEFINITION",
+        "BKS-SC-CONFIG-BINDING"
+      ],
+      "owner": "integration.forge",
+      "method": "Configure one of two independent children sharing a local feature label.",
+      "criteria": [
+        "The two named closed bodies retain independent bounds.",
+        "Only the selected RightPlate cut changes volume across saved row activations."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-BINARY-CLAMP",
+      "verifies": [
+        "SPEC-CONFIG-DRIVE",
+        "BKS-SC-CONFIG-TABLE"
+      ],
+      "owner": "integration.forge",
+      "method": "Activate the public four-arc clamp at its supported Free and Installed endpoints.",
+      "criteria": [
+        "Exactly one named clamp body is created.",
+        "Independent analytic volume and bounds agree in both binary states.",
+        "All four measured arc radii match the two lip radii and expected inner and outer radii.",
+        "Repeated toggling restores the expected geometry without claiming continuous interpolation."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-LINKED-DEFINITION",
+      "verifies": [
+        "SPEC-CONFIG-DEFINITION",
+        "BKS-SC-CONFIG-SUPPRESSION"
+      ],
+      "owner": "integration.forge",
+      "method": "Activate saved rows through the linked component feature reference.",
+      "criteria": [
+        "Both exact occurrence IDs belong to one definition and one created feature.",
+        "The observed definition bodies and occurrence records remain unchanged across activation.",
+        "The shared feature suppression and all returned body volumes match the row.",
+        "The measurement may report one definition body or two occurrence bodies; no separate placement proof is claimed."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-SIZE-EXAMPLE",
+      "verifies": [
+        "body.configure",
+        "SPEC-CONFIG-ROWS",
+        "BKS-SC-CONFIG-TABLE"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute the canonical configured body example and activate Small then restore Medium.",
+      "criteria": [
+        "One closed body has independent bounds and volume at both sizes.",
+        "The saved row activation succeeds and matching execution/geometry evidence is retained."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SC-OBSERVED-BINDING",
+      "verifies": [
+        "BKS-SC-CONFIG-BINDING"
+      ],
+      "owner": "unit.backend",
+      "method": "Apply neutral configuration to an exact scripted response sequence with one valid and seven altered observations.",
+      "criteria": [
+        "The valid sequence matches independent literal native command payloads including typed row expressions, rule and target IDs.",
+        "Missing binding, wrong feature ID, wrong columns, activation errors, wrong row value, wrong rule expression and wrong target ID raise BACKEND_CONFIGURATION_FAILED in backend_execution.",
+        "The adapter issues no further commands after detecting the mismatch; no rollback is asserted."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-PLASTIC-RECEIVER",
+      "verifies": [
+        "SPEC-PLASTIC-RECEIVER",
+        "features.plastic-at"
+      ],
+      "owner": "unit.frontend",
+      "method": "Apply each of the four typed features to a named receiving plate.",
+      "criteria": [
+        "Exact receiver object, literal position and authored body name are retained in neutral IR."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-PLASTIC-SYMBOLIC",
+      "verifies": [
+        "SPEC-PLASTIC-DIMENSIONS",
+        "SPEC-PLASTIC-PLACEMENT",
+        "features.boss"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct a symbolic-height Boss and exercise invalid applications.",
+      "criteria": [
+        "The exact height parameter IR survives.",
+        "Symbolic support Z, unplaced application and a bore equal to the boss diameter each raise ForgeError."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-PLASTIC-INNER-FLOOR",
+      "verifies": [
+        "SPEC-PLASTIC-INNER-FLOOR",
+        "features.plastic-on"
+      ],
+      "owner": "unit.frontend",
+      "method": "Apply a Boss on the exact shell inner-bottom Face.",
+      "criteria": [
+        "The exact face object, literal owner XY and serialized inner-bottom selector survive.",
+        "A different receiver, Lip on the face and Boss on rim-top each raise ForgeError."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-PLASTIC-DIMENSIONS",
+      "verifies": [
+        "SPEC-PLASTIC-DIMENSIONS"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct each feature with one invalid dimension and exercise two SnapFit cross-field violations.",
+      "criteria": [
+        "Four nonpositive, nonfinite or boolean dimension inputs raise INVALID_DIMENSION.",
+        "An equal catch and arm length or nonperpendicular hook raises INVALID_PLASTIC_FEATURE.",
+        "All six errors are reported in model_definition before native execution."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-POINT-LINEAGE",
+      "verifies": [
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "unit.backend",
+      "method": "Resolve two exact floor descendants and an unrelated coplanar face using controlled native observations.",
+      "criteria": [
+        "Only the two exact descendants are candidates.",
+        "Standalone selection is ambiguous, while a point with observed face identity selects its exact descendant."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-INVALID-LINEAGE",
+      "verifies": [
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply absent or duplicated exact floor identities.",
+      "criteria": [
+        "Missing lineage raises FACE_NOT_FOUND and duplicate identity raises BACKEND_INVALID_RESPONSE."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-SAVED-EDIT",
+      "verifies": [
+        "SPEC-PLASTIC-GEOMETRY",
+        "SPEC-PLASTIC-DIMENSIONS",
+        "BKS-SC-PLASTIC-NATIVE"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute four representative plastic feature models and edit one saved dimension after reopening.",
+      "criteria": [
+        "Exactly one named receiver is created and the corresponding native plastic command targets it.",
+        "The body remains closed with independent expected maximum Z and volume before and after the saved edit.",
+        "The native edit reports no errors."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-SHELL-SUPPORT",
+      "verifies": [
+        "SPEC-PLASTIC-INNER-FLOOR",
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "integration.forge",
+      "method": "Apply four bosses to a rounded shell using both literal and face-relative placement, then save, reopen and edit.",
+      "criteria": [
+        "Exactly four native Boss requests target the one named tray with the expected initial floor points.",
+        "Independent outer bounds and analytic material volume agree.",
+        "Eight rays measure each blind bore floor and annular top at the expected heights through wall and height edits and restoration."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SHELL-FRONTEND-INTENT",
+      "verifies": [
+        "features.shell",
+        "SPEC-SHELL-EDITABLE-THICKNESS"
+      ],
+      "owner": "unit.frontend",
+      "method": "Inspect neutral shell intent.",
+      "criteria": [
+        "Source identity and named wall parameter are retained."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-INVALID-OPENING",
+      "verifies": [
+        "SPEC-SHELL-OPENING-VALIDATION"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct shell with invalid opening selectors.",
+      "criteria": [
+        "Each of five invalid selectors raises ForgeError."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-INVALID-THICKNESS",
+      "verifies": [
+        "SPEC-SHELL-OPENING-VALIDATION"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct shell with invalid wall dimensions.",
+      "criteria": [
+        "Zero, negative and boolean wall values raise ForgeError."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-WIRE-BINDING",
+      "verifies": [
+        "BKS-SC-SHELL-PARAMETERS"
+      ],
+      "owner": "unit.backend",
+      "method": "Serialize the bound shell command.",
+      "criteria": [
+        "Exact native command, body and two face names match independently specified values.",
+        "Thickness is the named parameter, direction is inside and tangent chain is false."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-INVALID-BINDINGS",
+      "verifies": [
+        "BKS-SC-SHELL-PARAMETERS"
+      ],
+      "owner": "unit.backend",
+      "method": "Bind incomplete or duplicate identities and attempt serialization without a required binding.",
+      "criteria": [
+        "All invalid bindings raise ValueError before execution."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-LINEAGE",
+      "verifies": [
+        "BKS-SC-SHELL-LINEAGE",
+        "SPEC-SHELL-FACE-LINEAGE"
+      ],
+      "owner": "unit.backend",
+      "method": "Resolve exact source and generated faces in controlled native responses.",
+      "criteria": [
+        "Inner floor, exterior and rim names match independent expected identities.",
+        "Missing, stale, split or ambiguous lineage is rejected and an unrelated plane is not selected."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-NATIVE-WALL-EDIT",
+      "verifies": [
+        "SPEC-SHELL-INWARD-WALL",
+        "SPEC-SHELL-EDITABLE-THICKNESS"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Measure rectangular and round annular shells before and after reopening and saved edits.",
+      "criteria": [
+        "Closed material volume equals independent annular geometry.",
+        "Height and wall edits retain correct geometry."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-IMPOSSIBLE",
+      "verifies": [
+        "SPEC-SHELL-OPENING-VALIDATION"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Request a 40 mm inward wall on an 80 by 50 by 30 mm box.",
+      "criteria": [
+        "ForgeError is raised without an earlier successful native shell command."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-NATIVE-FACE-SELECT",
+      "verifies": [
+        "SPEC-SHELL-FACE-LINEAGE",
+        "BKS-SC-SHELL-LINEAGE"
+      ],
+      "owner": "integration.forge",
+      "method": "Resolve shell-relative selectors on the actual rounded tray.",
+      "criteria": [
+        "Ten distinct exact face names have expected plane coordinates.",
+        "An ambiguous engraved floor and removed or absent faces produce the expected diagnostics."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-NATIVE-ATTACHED-CUTS",
+      "verifies": [
+        "SPEC-SHELL-FACE-ATTACHMENT"
+      ],
+      "owner": "integration.forge",
+      "method": "Inspect cut geometry and sketch origins before save, after reopen and after five saved edits.",
+      "criteria": [
+        "Closed body bounds and independent volume match expected material.",
+        "Three sketch origins and the native text link remain correct."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-NATIVE-RIM",
+      "verifies": [
+        "SPEC-SHELL-RIM-EDGE"
+      ],
+      "owner": "integration.forge",
+      "method": "Inspect the native rear rim edge and independent pick rays across saved edits.",
+      "criteria": [
+        "The selected edge endpoints and outer-only rounding match expected geometry.",
+        "Reopened and edited bodies retain the intended rounded outer edge."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-PAIR-INTENT",
+      "verifies": [
+        "geometry.edges",
+        "SPEC-SHELL-RIM-EDGE"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct the neutral shell-relative edge pair.",
+      "criteria": [
+        "Exact pair is retained and invalid cardinal-only usage raises ForgeError."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-BOX-NATIVE-GEOMETRY",
+      "verifies": [
+        "SPEC-BOX-GEOMETRY"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Execute neutral BoxIR and independently measure the native body.",
+      "criteria": [
+        "Exactly one closed body.",
+        "Volume equals length * width * height.",
+        "Bounds equal half extents around the default origin."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-BOX-API-DIMENSIONS",
+      "verifies": [
+        "primitives3d.box",
+        "SPEC-BOX-DIMENSIONS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Exercise both public Box construction and direct neutral BoxIR construction.",
+      "criteria": [
+        "INVALID_DIMENSION for each unsupported dimension input in each axis at both boundaries."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-SC-BOX-ANCHOR-EDIT",
+      "verifies": [
+        "BKS-SC-BOX-PLACEMENT"
+      ],
+      "owner": "native.legacy",
+      "method": "Inspect the native bottom-anchored Box command and measure after independent saved dimension edits.",
+      "criteria": [
+        "The selected datum remains fixed under independently varied dimensions.",
+        "The three native dimensions retain their parameter names and the center Z expression depends on height."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-BOX-API-INTENT",
+      "verifies": [
+        "primitives3d.box"
+      ],
+      "owner": "unit.legacy",
+      "method": "Construct a literal Box and inspect its neutral geometry intent.",
+      "criteria": [
+        "The three dimensions are represented as normalized floats.",
+        "The resulting BoxIR is immutable."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-HOLE-ORDER-POSE",
+      "verifies": [
+        "SPEC-HOLE-COMPOSITION-ORDER",
+        "SPEC-HOLE-ROTATION",
+        "SPEC-HOLE-PARAMETERS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect composed and repeatedly applied neutral hole history.",
+      "criteria": [
+        "Ordered positions and directions match the explicit orthogonal rotation and translation.",
+        "Repeated application creates six distinct authored operation identities.",
+        "The original first entry and direction are unchanged and both named parameters remain present."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-MIXED-ROTATION",
+      "verifies": [
+        "SPEC-HOLE-ROTATION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Rotate a two-entry intent around a nonzero pivot.",
+      "criteria": [
+        "Both resulting entries and directions match independent expected coordinates.",
+        "The original first entry remains unchanged."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-OPTIONS-APPLICATION",
+      "verifies": [
+        "SPEC-HOLE-COMPOSITION-ORDER",
+        "SPEC-HOLE-PARAMETERS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Apply all four hole option kinds twice.",
+      "criteria": [
+        "Eight authored identities are distinct.",
+        "The ordered options equal the original four options repeated twice."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-COPY-IDENTITY",
+      "verifies": [
+        "SPEC-HOLE-COPY-IDENTITY"
+      ],
+      "owner": "unit.frontend",
+      "method": "Inspect the original and two immediate copies before applying or transforming intent.",
+      "criteria": [
+        "Equivalent single and composed neutral IR retains the same receiver and values.",
+        "Every copied authored identity is distinct from the original and the other copy.",
+        "Original identities remain unchanged."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-INVALID-INTENT",
+      "verifies": [
+        "SPEC-HOLE-UNSUPPORTED"
+      ],
+      "owner": "unit.legacy",
+      "method": "Exercise unsupported placed-hole operations.",
+      "criteria": [
+        "Each of the eleven currently enumerated operations raises ForgeError."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-UNSUPPORTED-PATTERN",
+      "verifies": [
+        "SPEC-HOLE-UNSUPPORTED"
+      ],
+      "owner": "unit.frontend",
+      "method": "Attempt to use a composed drilling intent as a native feature-pattern source.",
+      "criteria": [
+        "The unsupported pattern request is rejected explicitly."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-SC-HOLE-NATIVE-SEATS",
+      "verifies": [
+        "BKS-SC-HOLE-ORDERED-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute four reusable seats on perpendicular arms and reopen the saved model.",
+      "criteria": [
+        "Sixteen native hole commands target one receiver with ordered directions and no solid.combine.",
+        "Closed body bounds, independent analytic volume and four cylinder locations match expectations.",
+        "Geometry remains correct after eight sequential saved parameter changes."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-SC-HOLE-PUBLIC-EXAMPLE",
+      "verifies": [
+        "BKS-SC-HOLE-ORDERED-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the documented reusable pair example.",
+      "criteria": [
+        "IR equals the committed expected IR.",
+        "One closed named body has the expected analytic volume and two exact drilling positions."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    }
+  ]
+}
