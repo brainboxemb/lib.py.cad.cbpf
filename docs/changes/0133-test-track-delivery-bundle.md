@@ -42,3 +42,15 @@ changes. The approved stable-lane review for #393 remains independent.
    because this bundle passed.
 
 No enforcement of new VER obligations or backend binding schema is enabled.
+
+## S89 reconciliation
+
+S89 was accepted separately at 4409c8983e6b1bad37a023ee259f9c058f02033a; permanent run 47378905829
+passed. Original combined S88 candidate 996f1e66/full 47375889950 passed
+24/24 VER, 85 linked passing cases, 402 native. Reconcile onto accepted
+S89 in the existing test-only PR: retain all seven non-overlap S89 files
+including its radius-domain regression and ci.yml, carry only the two
+legacy removals in qualification.yml, and select S89 in branch-local
+build.yml. Full read-only S89 qualification; stage only for S90 or later.
+No accepted source or tag is modified. Review new native nodes against
+S89's accepted inventory rather than the older 402-case S88 baseline.

@@ -163,3 +163,18 @@ bore floors and analytic volume. The existing generic Face ambiguity
 contract remains unchanged; a point can select one exact coplanar descendant.
 Stage separately qualified test infrastructure #388/#389/#390 and design
 #381 before full exact-head qualification; exclude their build.yml files.
+
+## Step0089 — corner radius report disposition
+
+Change 0129 / #369. No production parity delta or library implementation
+change. Native 47374598481 reproduced the same orientation failure without
+mirror, in a direct whole cross and by raw native replay. The affected
+constraints are tangencies. Small h-a-ro-ri = -0.8765625 mm; all three
+valid positive-gap paths passed in 47375326392. The original OpenSCAD
+profile uses the same insufficient independent clamps. Its prior Small
+guide-wall disappearance fix concerns a different morphological opening.
+Maintainer approved rejecting the report as a Forge bug. Keep focused
+positive and explicit negative regressions, and hand off model correction
+and Small reference/fit acceptance to CAD #408. No automatic radius clamp,
+no geometry approximation, no solver guard bypass. Full S89 qualification
+and archival still pending.

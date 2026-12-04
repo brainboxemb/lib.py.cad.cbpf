@@ -1,5 +1,7 @@
 schema: 1
 collections:
+  mirrored-corner-radius:
+    - test_mirrored_corner_radius_native.py
   plastic:
     - test_plastic_native.py
   composed-cut-pattern:
@@ -145,6 +147,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_mirrored_corner_radius_native.py: [mirrored-corner-radius, sketch, patterns]
   tests/integration/forge/test_plastic_native.py: [plastic]
   src/forge/backend/solidcraft/commands/plastic.py: [plastic]
   src/forge/backend/solidcraft/translators/plastic.py: [plastic]
