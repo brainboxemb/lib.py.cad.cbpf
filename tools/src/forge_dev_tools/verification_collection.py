@@ -32,11 +32,9 @@ def pytest_collection_finish(session: pytest.Session) -> None:
             raise pytest.UsageError(f"{item.nodeid}: {error}") from error
         path = item.path.resolve().relative_to(step).as_posix()
         _, member = item.nodeid.split("::", 1)
-        nodes.append({
-            "nodeid": f"{path}::{member}",
-            "id": identifier,
-            "verifies": refs,
-        })
+        nodes.append(
+            {"nodeid": f"{path}::{member}", "id": identifier, "verifies": refs}
+        )
     output = Path(xmlpath).with_suffix(".verification-collection.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     data = {
