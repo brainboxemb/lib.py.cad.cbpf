@@ -39,7 +39,7 @@ def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
     assert "SPEC-BOX-GEOMETRY" in page
     assert "BKS-SC-BOX-PLACEMENT" in page
     assert "VER-SC-BOX-ANCHOR-EDIT" in page
-    assert "Evidence: **Unmapped**." in page
+    assert "Evidence: **Mapping unavailable**." in page
     assert "../../../api/" in page
     assert "[Box](box/)" in (
         tmp_path / "specifications/primitives3d/_index.md"
@@ -248,14 +248,20 @@ def test_matrix_distinguishes_unmapped_not_collected_and_observed(
         encoding="utf-8"
     )
     assert "Diagnostic evidence only" in matrix
-    assert (
-        "VER-HOLE-COPY-IDENTITY | [Hole composition](../primitives3d/hole-composition/) | 1 | passed: 1, skipped: 1"
-        in matrix
+    rows = {
+        row.split("|")[1].strip(): row
+        for row in matrix.splitlines()
+        if row.startswith("| VER-")
+    }
+    assert "SPEC-HOLE-COPY-IDENTITY" in rows["VER-HOLE-COPY-IDENTITY"]
+    assert "#ver-hole-copy-identity" in rows["VER-HOLE-COPY-IDENTITY"]
+    assert "| 1 | passed: 1, skipped: 1 |" in rows["VER-HOLE-COPY-IDENTITY"]
+    assert "| 1 | not collected (logical test): 1 |" in rows["VER-SHELL-NATIVE-RIM"]
+    assert "| Unmapped | — |" in rows["VER-SC-BOX-ANCHOR-EDIT"]
+    del data["verification"]
+    _modeling_pages(tmp_path, data)
+    unavailable = (tmp_path / "specifications/verification-matrix/index.md").read_text(
+        encoding="utf-8"
     )
-    assert (
-        "VER-SHELL-NATIVE-RIM | [Shell](../features/shell/) | 1 | not collected (logical test): 1"
-        in matrix
-    )
-    assert (
-        "VER-SC-BOX-ANCHOR-EDIT | [Box](../primitives3d/box/) | Unmapped | —" in matrix
-    )
+    assert "| Unavailable | — |" in unavailable
+    assert "| Unmapped |" not in unavailable
