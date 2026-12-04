@@ -78,7 +78,7 @@ def collection_inventory(session: pytest.Session) -> dict[str, Any]:
 def _imports(path: Path) -> list[str]:
     """List syntactic imports, not resolved call or verification relationships."""
     tree = ast.parse(path.read_bytes(), filename=str(path))
-    names = set()
+    names: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             names.update(alias.name for alias in node.names)
