@@ -23,7 +23,7 @@ from forge.frontend import (
     Up,
 )
 from forge.frontend.component import ChildReference, Occurrence, component
-from forge.frontend.parameters import Parameter, half, midpoint, pv
+from forge.frontend.parameters import Parameter, half, midpoint, num
 from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Faces, Plane, Vector
@@ -64,5 +64,5 @@ __all__ = [
     "component",
     "half",
     "midpoint",
-    "pv",
+    "num",
 ]

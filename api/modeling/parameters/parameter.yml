@@ -11,8 +11,11 @@ description: |
   become native parameters. Geometry uses canonical mm and degrees; an explicit display unit or suffix
   (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table.
   A numeric declaration uses its declared unit, whereas arithmetic literals
-  in dimensional expressions are canonical mm or degrees. pv() returns the
+  in dimensional expressions are canonical mm or degrees. num() returns the
   canonical value. Unitless scaling factors use an empty unit.
+  A local plain function explicitly selected by model = function(...) has
+  its public numeric arguments bound once, including defaults and overrides.
+  Ordinary helper calls, local assignments and bare calls stay Python.
 usage:
   - description: Declare an editable length explicitly.
     code: |
@@ -38,3 +41,6 @@ examples:
   - name: Editable centered box
     file: examples/parameter_box/model.py
     expected_file: examples/parameter_box/expected-ir.yml
+  - name: Function-based editable plate
+    file: examples/parameter_plate_function/model.py
+    expected_file: examples/parameter_plate_function/expected-ir.yml

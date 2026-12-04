@@ -27,6 +27,8 @@ def test_layer_dependencies() -> None:
         },
         "model_loader.py": {
             "logging",
+            "collections.abc",
+            "forge.root_parameter_binding",
             "dataclasses",
             "pathlib",
             "forge.frontend.parameters",
@@ -35,7 +37,14 @@ def test_layer_dependencies() -> None:
             "forge.model_preprocessor",
             "forge.shared.diagnostics",
         },
-        "model_parser.py": {"ast", "pathlib"},
+        "model_parser.py": {"ast", "pathlib", "forge.shared.diagnostics"},
+        "root_parameter_binding.py": {
+            "inspect",
+            "collections.abc",
+            "forge.frontend.parameters",
+            "forge.ir.parameter",
+            "forge.shared.diagnostics",
+        },
         "model_preprocessor.py": {"ast", "forge.model_parser"},
         "frontend/parameters.py": {
             "__future__",

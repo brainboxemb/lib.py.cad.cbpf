@@ -62,8 +62,8 @@ def test_public_api_and_qualified_evidence() -> None:
         "booleans.union2d",
         "parameters.half",
         "parameters.midpoint",
+        "parameters.num",
         "parameters.parameter",
-        "parameters.pv",
         "cadmath.abs",
         "cadmath.atan",
         "cadmath.floor",
@@ -118,7 +118,8 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "Parameter(name, value, *, unit=None)" in reference
     assert "half(value)" in reference
     assert "midpoint(a, b)" in reference
-    assert "pv(value)" in reference
+    assert "num(value)" in reference
+    assert "pv(value)" not in reference
     assert "cadmath.min(*values)" in reference
     assert "cadmath.round(value)" in reference
     for item in data["operations"]:

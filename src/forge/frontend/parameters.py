@@ -63,7 +63,7 @@ class Expression:
         """Reject implicit comparison of a symbolic expression."""
         raise ForgeError(
             "SYMBOLIC_PYTHON_VALUE",
-            "Use pv() for Python comparisons.",
+            "Use num() for Python comparisons.",
             "model_definition",
         )
 
@@ -75,7 +75,7 @@ class Expression:
         """Reject implicit evaluation in Python control flow."""
         raise ForgeError(
             "SYMBOLIC_PYTHON_VALUE",
-            "Use pv() for Python control flow.",
+            "Use num() for Python control flow.",
             "model_definition",
         )
 
@@ -113,24 +113,24 @@ class Parameter(Expression):
         )
 
 
-_PV_READS: ContextVar[set[str] | None] = ContextVar("pv_reads", default=None)
+_NUM_READS: ContextVar[set[str] | None] = ContextVar("num_reads", default=None)
 
 
 @contextmanager
-def track_pv_reads() -> Iterator[set[str]]:
+def track_num_reads() -> Iterator[set[str]]:
     """Collect explicit numeric snapshots within one model-load context."""
     reads: set[str] = set()
-    token = _PV_READS.set(reads)
+    token = _NUM_READS.set(reads)
     try:
         yield reads
     finally:
-        _PV_READS.reset(token)
+        _NUM_READS.reset(token)
 
 
-def pv(value: Scalar) -> int | float:
-    """Read the present numeric value, intentionally breaking this dependency."""
+def num(value: Scalar) -> int | float:
+    """Return a concrete number without changing the original expression."""
     expression = _scalar_ir(value)
-    reads = _PV_READS.get()
+    reads = _NUM_READS.get()
     if reads is not None:
         reads.update(_parameter_names(expression))
     number = expression.evaluate()

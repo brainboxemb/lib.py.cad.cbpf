@@ -71,15 +71,15 @@ def test_shape_substitution(tmp_path: Path) -> None:
 def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge import Box, pv\n"
+        "from forge import Box, num\n"
         "width_mm = 60\n"
         "hole_count = 3\n"
         "def helper(value):\n"
         "    local = 2\n"
         "    return value + local\n"
-        "for i in range(pv(hole_count)):\n"
+        "for i in range(num(hole_count)):\n"
         "    pass\n"
-        "model = Box(pv(helper(width_mm)), 4, 3)\n",
+        "model = Box(num(helper(width_mm)), 4, 3)\n",
         encoding="utf-8",
     )
     assert Forge().load_model(script) == ModelIR((ShapeIR(BoxIR(62, 4, 3)),))
@@ -99,3 +99,21 @@ def test_loader_rejects_parameter_reassignment(tmp_path: Path, change: str):
         Forge().load_model(script)
     assert caught.value.code == "PARAMETER_REASSIGNMENT"
     assert caught.value.location["line"] == 3
+
+
+def test_num_diagnostics_and_dependency(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+):
+    script = tmp_path / "model.py"
+    script.write_text(
+        "from forge import Box, num\n"
+        "width_mm = 60\n"
+        "depth_mm = 40\n"
+        "_snapshot = num(width_mm)\n"
+        "Box(width_mm, num(depth_mm), 10)\n",
+        encoding="utf-8",
+    )
+    model = Forge().load_model(script)
+    assert [item.name for item in model.parameters] == ["width_mm"]
+    assert "width_mm also read via num(); partial dependency" in caplog.text
+    assert "depth_mm read via num(); no native dependency" in caplog.text

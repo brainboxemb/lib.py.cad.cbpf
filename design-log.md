@@ -267,3 +267,34 @@ integration 50, native backend 124, docs 1. Separate native arc probe
 whose radius edits from 10 to 15 mm. Closed-body status, exact bounds
 and analytic volume are independently asserted. Retain the successful
 arc test in S30. Restore normal qualification for acceptance.
+
+## S31 — Numeric snapshot naming (candidate)
+
+Maintainer approved change 0054 on 2026-12-01: `num()` is the sole public
+numeric snapshot helper, replacing `pv()` without an alias. Same canonical
+mm/degree evaluation and diagnostic tracking; no mutation, no new IR or
+native operations. Production baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5
+uses `pv()`; this is an intentional public compatibility break. Historical
+S29/S30 remain unchanged. Function-root binding (change 0053) is not yet
+approved; no implementation of that contract in this batch.
+
+Focused run 46733257506 passed 48 architecture/tool tests, 387 unit,
+50 integration, 125 native and 1 documentation test. Type checks passed.
+The static gate failed on one import grouping and one formatting line;
+corrected both without changing functional assertions. Requalification
+required. Document that a public assignment of a concrete result can
+still create a new independent automatic parameter.
+
+## S31 — Function root implementation
+
+Maintainer authorized S31 implementation on 2026-12-01. Change 0053 selects
+explicit model = local_function(...) only; bare calls and ordinary helpers
+retain existing semantics. Parser selects the call; preprocessor wraps only
+that call; loader delegates one inspect.signature binding and checks named
+declarations. Existing Parameter identity retained; variadic roots deferred.
+Flat and function plate fixtures share independent expected IR and native
+save/reopen/edit verification. No class scope or native protocol changes.
+
+Focused run 46736125005: 48 static/tool tests, 398 unit, 51 integration,
+126 native and 1 documentation test passed; lint/types passed. Only two
+formatting differences failed the overall gate; applied exact Ruff diff.

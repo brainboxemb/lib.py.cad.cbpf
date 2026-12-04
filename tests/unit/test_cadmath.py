@@ -1,6 +1,6 @@
 import pytest
 
-from forge import Box, ForgeError, Parameter, cadmath, pv
+from forge import Box, ForgeError, Parameter, cadmath, num
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.model import ModelIR
 
@@ -21,7 +21,7 @@ def test_literal_and_symbolic_math(function, values, expected):
     assert function(*values) == pytest.approx(expected)
     parameter = Parameter("value", values[0])
     expression = function(parameter, *values[1:])
-    assert pv(expression) == pytest.approx(expected)
+    assert num(expression) == pytest.approx(expected)
     assert expression.ir.to_dict()["type"] == "function"
 
 
@@ -49,4 +49,4 @@ def test_sqrt_requires_unitless_input():
 @pytest.mark.parametrize(("value", "expected"), [(2.5, 3), (-2.5, -3), (2.49, 2)])
 def test_round_matches_cad_tie_convention(value, expected):
     assert cadmath.round(value) == expected
-    assert pv(cadmath.round(Parameter("value", value))) == expected
+    assert num(cadmath.round(Parameter("value", value))) == expected

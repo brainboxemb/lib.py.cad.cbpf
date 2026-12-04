@@ -1,13 +1,15 @@
 """Execute one trusted model script with scoped automatic parameter binding."""
 
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from forge.frontend.parameters import Parameter, bind_parameter, track_pv_reads
+from forge.frontend.parameters import Parameter, bind_parameter, track_num_reads
 from forge.ir.model import ModelIR
-from forge.model_parser import module_writes, parse_model
-from forge.model_preprocessor import BINDING_NAME, preprocess_model
+from forge.model_parser import module_writes, parse_model, root_function_call
+from forge.model_preprocessor import BINDING_NAME, ROOT_BINDING_NAME, preprocess_model
+from forge.root_parameter_binding import bind_root_arguments, register_declaration
 from forge.shared.diagnostics import ForgeError
 
 
@@ -17,21 +19,21 @@ class LoadedSource:
 
     namespace: dict[str, object]
     declarations: dict[str, Parameter]
-    pv_reads: set[str]
+    num_reads: set[str]
 
     def report_parameters(self, model: ModelIR, logger: logging.Logger) -> None:
         """Report declarations that have no or only partial native dependencies."""
         native = {item.name for item in model.parameters}
-        for name in sorted(self.declarations.keys() - native - self.pv_reads):
+        for name in sorted(self.declarations.keys() - native - self.num_reads):
             logger.warning("Unused parameter %s; not published.", name)
-        for name in sorted(self.pv_reads):
+        for name in sorted(self.num_reads):
             if name in native:
                 logger.warning(
-                    "Parameter %s also read via pv(); partial dependency.", name
+                    "Parameter %s also read via num(); partial dependency.", name
                 )
             else:
                 logger.warning(
-                    "Parameter %s read via pv(); no native dependency.", name
+                    "Parameter %s read via num(); no native dependency.", name
                 )
 
 
@@ -40,6 +42,8 @@ def load_source(path: Path) -> LoadedSource:
     tree = parse_model(path)
     writes = module_writes(tree)
     declarations: dict[str, Parameter] = {}
+    module_declarations: dict[str, Parameter] = {}
+    root = root_function_call(tree, path)
 
     def bind(name: str, value: object) -> object:
         result = bind_parameter(name, value)
@@ -52,19 +56,26 @@ def load_source(path: Path) -> LoadedSource:
                 )
                 error.locate(path, writes[name][1])
                 raise error
-            declarations[name] = result
+            register_declaration(declarations, result)
+            module_declarations[name] = result
         return result
+
+    def bind_root(
+        function: Callable[..., object], /, *args: object, **kwargs: object
+    ) -> object:
+        return bind_root_arguments(function, args, kwargs, declarations)
 
     namespace: dict[str, object] = {
         "__name__": "<run_path>",
         "__file__": str(path),
         "__package__": "",
         BINDING_NAME: bind,
+        ROOT_BINDING_NAME: bind_root,
     }
-    code = compile(preprocess_model(tree), str(path), "exec")
-    with track_pv_reads() as reads:
+    code = compile(preprocess_model(tree, root), str(path), "exec")
+    with track_num_reads() as reads:
         exec(code, namespace)
-    for name, declaration in declarations.items():
+    for name, declaration in module_declarations.items():
         if namespace.get(name) is not declaration:
             raise ForgeError(
                 "PARAMETER_REASSIGNMENT",
@@ -72,4 +83,5 @@ def load_source(path: Path) -> LoadedSource:
                 "model_load",
             )
     namespace.pop(BINDING_NAME, None)
+    namespace.pop(ROOT_BINDING_NAME, None)
     return LoadedSource(namespace, declarations, reads)

@@ -4,7 +4,7 @@ method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.pr
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face]
 decorators: [forge.component]
 function_modules: [forge.cadmath]
-functions: [forge.half, forge.midpoint, forge.pv, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
+functions: [forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
   - forge.Parameter
   - forge.ArcBy
@@ -323,10 +323,10 @@ operations:
     value_return: Scalar
     evidence: forge.midpoint
     evidence_case: parameter_box
-  parameters.pv:
-    symbols: [forge.pv]
+  parameters.num:
+    symbols: [forge.num]
     value_return: int | float
-    evidence: forge.pv
+    evidence: forge.num
     evidence_case: parameter_box
   cadmath.min:
     symbols: [forge.cadmath.min]
