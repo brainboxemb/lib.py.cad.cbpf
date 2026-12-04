@@ -4,6 +4,17 @@ method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.pr
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face]
 decorators: [forge.component]
 constructors:
+  - forge.ArcBy
+  - forge.ArcTo
+  - forge.Close
+  - forge.Down
+  - forge.Left
+  - forge.LineBy
+  - forge.LineTo
+  - forge.Path2D
+  - forge.Right
+  - forge.Start
+  - forge.Up
   - forge.Component
   - forge.Sketch
   - forge.Circle2D
@@ -239,3 +250,58 @@ operations:
     evidence_case: polygon
     native: not verified
     stub: not verified
+  primitives2d.arc-by:
+    symbols: [forge.ArcBy.__init__]
+    return_type: forge.ArcBy
+    evidence: forge.ArcBy
+    evidence_case: path_mixed
+  primitives2d.arc-to:
+    symbols: [forge.ArcTo.__init__]
+    return_type: forge.ArcTo
+    evidence: forge.ArcTo
+    evidence_case: path_absolute
+  primitives2d.close:
+    symbols: [forge.Close.__init__]
+    return_type: forge.Close
+    evidence: forge.Close
+    evidence_case: path_mixed
+  primitives2d.down:
+    symbols: [forge.Down.__init__]
+    return_type: forge.Down
+    evidence: forge.Down
+    evidence_case: path_absolute
+  primitives2d.left:
+    symbols: [forge.Left.__init__]
+    return_type: forge.Left
+    evidence: forge.Left
+    evidence_case: path_mixed
+  primitives2d.line-by:
+    symbols: [forge.LineBy.__init__]
+    return_type: forge.LineBy
+    evidence: forge.LineBy
+    evidence_case: path_absolute
+  primitives2d.line-to:
+    symbols: [forge.LineTo.__init__]
+    return_type: forge.LineTo
+    evidence: forge.LineTo
+    evidence_case: path_absolute
+  primitives2d.path:
+    symbols: [forge.Path2D.__init__]
+    return_type: forge.Path2D
+    evidence: forge.Path2D
+    evidence_case: path_mixed
+  primitives2d.right:
+    symbols: [forge.Right.__init__]
+    return_type: forge.Right
+    evidence: forge.Right
+    evidence_case: path_mixed
+  primitives2d.start:
+    symbols: [forge.Start.__init__]
+    return_type: forge.Start
+    evidence: forge.Start
+    evidence_case: path_mixed
+  primitives2d.up:
+    symbols: [forge.Up.__init__]
+    return_type: forge.Up
+    evidence: forge.Up
+    evidence_case: path_mixed

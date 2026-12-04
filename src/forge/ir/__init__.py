@@ -17,6 +17,7 @@ from forge.ir.shape import (
     ShapeIR,
 )
 from forge.ir.sketch import (
+    ArcThroughSegmentIR,
     Circle2DIR,
     ContourIR,
     ContourVertexIR,
@@ -28,6 +29,7 @@ from forge.ir.sphere import SphereIR
 
 __all__ = [
     "AlignmentIR",
+    "ArcThroughSegmentIR",
     "AttachmentIR",
     "BodyCopyIR",
     "BodyMirrorIR",

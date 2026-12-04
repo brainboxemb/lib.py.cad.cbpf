@@ -1,33 +1,65 @@
-"""Native closed polyline translation."""
+"""Native contour translation: batched lines, exact arcs and fillets."""
 
 from forge.backend.solidcraft.commands.sketch import (
+    SketchArcCommand,
     SketchEntityCommand,
     SketchFilletCommand,
     SketchPolylineCommand,
 )
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
-from forge.ir.sketch import ContourIR
+from forge.ir.sketch import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from forge.shared.diagnostics import ForgeError
 
 
 class ContourTranslator(EntityTranslator[ContourIR]):
-    """Translate a closed contour in one native draw command."""
+    """Translate a closed contour without approximating its geometry."""
 
     geometry_type = ContourIR
 
     def translate(self, entity: ContourIR) -> tuple[SketchEntityCommand, ...]:
-        """Preserve ordered edges and semantic names."""
+        """Batch straight runs, emit exact arcs, then bind native fillets."""
         if len(entity.vertices) > 10000:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "SolidCraft polyline supports at most 10000 points.",
+                "SolidCraft contour supports at most 10000 vertices.",
                 "backend_translation",
             )
         dx, dy = entity.position
-        draw = SketchPolylineCommand(
-            tuple((v.point[0] + dx, v.point[1] + dy) for v in entity.vertices),
-            tuple(s.name for s in entity.segments),
-        )
+        points = tuple((v.point[0] + dx, v.point[1] + dy) for v in entity.vertices)
+        draws: list[SketchEntityCommand] = []
+        if all(isinstance(s, LineSegmentIR) for s in entity.segments):
+            draws.append(
+                SketchPolylineCommand(points, tuple(s.name for s in entity.segments))
+            )
+        else:
+            i = 0
+            count = len(points)
+            while i < count:
+                segment = entity.segments[i]
+                if isinstance(segment, ArcThroughSegmentIR):
+                    tx, ty = segment.through
+                    draws.append(
+                        SketchArcCommand(
+                            points[i],
+                            points[(i + 1) % count],
+                            (tx + dx, ty + dy),
+                            segment.name,
+                            continuation=bool(draws),
+                        )
+                    )
+                    i += 1
+                else:
+                    first = i
+                    while i < count and isinstance(entity.segments[i], LineSegmentIR):
+                        i += 1
+                    draws.append(
+                        SketchPolylineCommand(
+                            tuple(points[j % count] for j in range(first, i + 1)),
+                            tuple(s.name for s in entity.segments[first:i]),
+                            closed=False,
+                            continuation=bool(draws),
+                        )
+                    )
         fillets = tuple(
             SketchFilletCommand(
                 entity.segments[i - 1].name,
@@ -38,4 +70,4 @@ class ContourTranslator(EntityTranslator[ContourIR]):
             for i, vertex in enumerate(entity.vertices)
             if vertex.radius is not None
         )
-        return (draw, *fillets)
+        return (*draws, *fillets)

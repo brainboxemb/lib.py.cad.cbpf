@@ -7,11 +7,22 @@ def test_public_api_and_qualified_evidence() -> None:
     docs = Path(os.environ["FORGE_EVIDENCE"]) / "docs"
     data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
     assert [item["id"] for item in data["operations"]] == [
+        "primitives2d.arc-by",
+        "primitives2d.arc-to",
         "primitives2d.circle",
+        "primitives2d.close",
+        "primitives2d.down",
+        "primitives2d.left",
+        "primitives2d.line-by",
+        "primitives2d.line-to",
         "primitives2d.move",
+        "primitives2d.path",
         "primitives2d.polygon",
         "primitives2d.rectangle",
+        "primitives2d.right",
         "primitives2d.segment-names",
+        "primitives2d.start",
+        "primitives2d.up",
         "primitives2d.vertex-names",
         "primitives3d.box",
         "primitives3d.cylinder",

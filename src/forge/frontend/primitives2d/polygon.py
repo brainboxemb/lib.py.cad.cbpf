@@ -2,7 +2,7 @@
 
 from collections.abc import Sequence
 
-from forge.frontend.primitives2d.contour import Contour2D
+from forge.frontend.primitives2d.contour import Contour2D, allocate_names
 from forge.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR
 from forge.shared.diagnostics import ForgeError
 
@@ -37,8 +37,8 @@ class Polygon2D(Contour2D):
             else:
                 vertex_labels.append(None)
                 coordinates.append(_point(row))
-        vertices = allocate_names("vertex", vertex_labels)
-        segments = allocate_names("line", vertex_labels)
+        vertices = allocate_names(("vertex",) * len(rows), vertex_labels)
+        segments = allocate_names(("line",) * len(rows), vertex_labels)
         super().__init__(
             ContourIR(
                 tuple(
@@ -50,27 +50,6 @@ class Polygon2D(Contour2D):
                 tuple(LineSegmentIR(label) for label in segments),
             )
         )
-
-
-def allocate_names(prefix: str, explicit: Sequence[str | None]) -> tuple[str, ...]:
-    """Allocate deterministic names, reserving explicit names in advance."""
-    supplied = [name for name in explicit if name is not None]
-    if any(not isinstance(name, str) or not name.strip() for name in supplied):
-        raise _invalid("Expected nonempty names.")
-    if len(set(supplied)) != len(supplied):
-        raise _invalid("Duplicate contour name.")
-    used = set(supplied)
-    result: list[str] = []
-    for index, name in enumerate(explicit, 1):
-        if name is None:
-            candidate = f"{prefix}{index}"
-            while candidate in used:
-                index += 1
-                candidate = f"{prefix}{index}"
-            name = candidate
-            used.add(name)
-        result.append(name)
-    return tuple(result)
 
 
 def _point(value: object) -> tuple[tuple[float, float], float | None]:

@@ -92,22 +92,63 @@ class SketchPolylineCommand(SketchEntityCommand):
 
     points: tuple[tuple[float, float], ...]
     names: tuple[str, ...]
+    closed: bool = True
+    continuation: bool = False
 
     @property
     def curve_count(self) -> int:
         """Return the number of expected native boundary curves."""
-        return len(self.points)
+        return len(self.points) if self.closed else len(self.points) - 1
 
     @property
     def semantic_names(self) -> tuple[str, ...]:
         """Return ordered authored names."""
         return self.names
 
+    @property
+    def continues_boundary(self) -> bool:
+        """Whether this is another straight run in the current contour."""
+        return self.continuation
+
     def to_dict(self) -> dict[str, object]:
         """Return a single native polyline request."""
         return {
             "command": "sketch.line",
-            "params": {"points": [list(p) for p in self.points], "closed": True},
+            "params": {"points": [list(p) for p in self.points], "closed": self.closed},
+        }
+
+
+@dataclass(frozen=True)
+class SketchArcCommand(SketchEntityCommand):
+    """Draw one exact native circular three-point arc."""
+
+    curve_count = 1
+    start: tuple[float, float]
+    end: tuple[float, float]
+    through: tuple[float, float]
+    name: str
+    continuation: bool = False
+
+    @property
+    def semantic_names(self) -> tuple[str, ...]:
+        """Return the authored arc name."""
+        return (self.name,)
+
+    @property
+    def continues_boundary(self) -> bool:
+        """Whether the arc follows an existing contour run."""
+        return self.continuation
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the exact native arc request."""
+        return {
+            "command": "sketch.arc.three_point",
+            "params": {
+                "start": list(self.start),
+                "end": list(self.end),
+                "through": list(self.through),
+                "connect": True,
+            },
         }
 
 

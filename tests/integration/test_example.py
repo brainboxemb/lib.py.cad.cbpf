@@ -51,7 +51,7 @@ def test_frontend_import_is_independent() -> None:
         "from importlib.metadata import requires; "
         "import sys; "
         "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0027'); "
+        "assert not requires('forge-dev-step0028'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -819,6 +819,40 @@ def test_polygon_script_and_observed_identities():
         item["request"] for item in fixture
     ]
     output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/stub_polygon"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "execution.json").write_text(
+        json.dumps(
+            {
+                **asdict(result),
+                "status": "passed",
+                "connector": "stub",
+                "trace": backend.trace,
+                "translated_commands": [
+                    command.to_dict() for command in backend.last_commands
+                ],
+            },
+            indent=2,
+        )
+    )
+
+
+def test_mixed_path_independent_connector_fixture():
+    folder = STEP / "examples/path_mixed"
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    forge = Forge()
+    ir = forge.load_model(folder / "model.py")
+    assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    backend = SolidCraftBackend(connector=StubConnector(fixture))
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ir)
+    assert result.simulated and result.created_bodies == ("ObservedBody",)
+    assert result.created_sketches == (71,)
+    assert result.created_features == (93,)
+    assert [item["request"] for item in backend.trace if "request" in item] == [
+        item["request"] for item in fixture
+    ]
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/stub_path_mixed"
     output.mkdir(parents=True, exist_ok=True)
     (output / "execution.json").write_text(
         json.dumps(

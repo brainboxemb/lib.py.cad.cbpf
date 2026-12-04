@@ -149,6 +149,8 @@ def test_layer_dependencies() -> None:
         "frontend/primitives2d/__init__.py": {
             "forge.frontend.primitives2d.circle",
             "forge.frontend.primitives2d.polygon",
+            "forge.frontend.primitives2d.path",
+            "forge.frontend.primitives2d.path_elements",
             "forge.frontend.primitives2d.rectangle",
             "forge.frontend.primitives2d.shape",
         },
@@ -166,9 +168,20 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.direction",
         },
         "frontend/primitives2d/contour.py": {
+            "collections.abc",
+            "forge.shared.diagnostics",
             "forge.frontend.primitives2d.shape",
             "forge.ir.sketch",
         },
+        "frontend/primitives2d/path.py": {
+            "math",
+            "collections.abc",
+            "forge.frontend.primitives2d.contour",
+            "forge.frontend.primitives2d.path_elements",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+        },
+        "frontend/primitives2d/path_elements.py": {"forge.ir.dimensions"},
         "frontend/primitives2d/polygon.py": {
             "collections.abc",
             "forge.frontend.primitives2d.contour",

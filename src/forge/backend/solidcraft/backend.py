@@ -559,6 +559,8 @@ class SolidCraftBackend(Backend):
                 boundaries.append([])
             elif not boundaries:
                 raise self._invalid("Missing preceding sketch boundary.")
+            else:
+                verify_curves = True
             try:
                 command = command.bind_curves(bindings)
             except KeyError as error:
@@ -619,7 +621,7 @@ class SolidCraftBackend(Backend):
                 }
                 if observed != curves or not profiles:
                     raise self._invalid(
-                        "Rounded contour did not preserve native curve identities."
+                        "Connected contour did not preserve native curve identities."
                     )
         if face is not None:
             try:

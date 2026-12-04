@@ -1,3 +1,27 @@
+# Step0028 — Declarative Path2D
+
+Approved change 0051 (#138). Declarative Start, absolute/relative lines,
+direction helpers, three-point absolute/relative arcs and explicit Close.
+All normalize into the same ContourIR as Polygon2D. Independent type
+counters, semantic labels and fillet names are preserved. Radius rounds
+the theoretical transition into a line; line-line corners only. Start
+radius denotes final-to-first transition. Already-closed paths add no
+zero-length closing segment; named/radius no-op Close is rejected.
+One shared native contour translator batches consecutive straight runs
+and creates exact arcs, then applies independently bound native fillets.
+
+Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+old sketch.profile() builder and separate chain() supported connected
+absolute segments and center/tangent forms. DEV intentionally replaces
+the closed builder with declarative Path2D, adds relative directions,
+semantic names and radius intent; not signature compatible. Open chains,
+center/tangent arcs, general constraints and downstream selection are
+deferred. No polyline approximation of arcs and no new kernel.
+
+S28-L01: closed contours, line-line radius only, no open chains or
+center/tangent arc API. S26 polygon/general planar Boolean limitation
+also applies to Path2D. MitCAD remains unqualified.
+
 # Step0027 — Native corner radii
 
 Approved change 0050 and naming design. The common contour IR retains the
@@ -33,7 +57,8 @@ No general planar kernel; native profile validation owns topology.
 
 Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
 production Polygon2D already batches sketch.line and accepts named points
-and ids=. DEV preserves named tuples and efficient drawing, uses inline names only and sketch-owned plane instead of plane/world, and adds automatic ordinal
+and ids=. DEV preserves named tuples and efficient drawing, chooses names=
+and sketch-owned plane instead of plane/world, and adds automatic ordinal
 names plus segment_names()/vertex_names(). No claim of old signature
 compatibility or downstream named-edge selectors.
 

@@ -110,22 +110,52 @@ class LineSegmentIR:
 
 
 @dataclass(frozen=True)
+class ArcThroughSegmentIR:
+    """An exact three-point arc, from its vertex to the next vertex."""
+
+    name: str
+    through: tuple[float, float]
+
+    def __post_init__(self) -> None:
+        """Validate authored identity and local through point."""
+        _validate_label(self.name)
+        _validate_position(self.through)
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize exact arc intent, not a polyline approximation."""
+        return {
+            "type": "arc_three_point",
+            "name": self.name,
+            "through": list(self.through),
+        }
+
+
+@dataclass(frozen=True)
 class ContourIR(ProfileIR):
     """One closed ordered contour, with names local to this owner."""
 
     vertices: tuple[ContourVertexIR, ...]
-    segments: tuple[LineSegmentIR, ...]
+    segments: tuple[LineSegmentIR | ArcThroughSegmentIR, ...]
     position: tuple[float, float] = (0, 0)
 
     def __post_init__(self) -> None:
         """Validate structure without implementing a planar kernel."""
         if (
-            len(self.vertices) < 3
+            len(self.vertices) < 2
+            or (
+                len(self.vertices) == 2
+                and all(isinstance(s, LineSegmentIR) for s in self.segments)
+            )
             or len(self.vertices) != len(self.segments)
             or not all(isinstance(v, ContourVertexIR) for v in self.vertices)
-            or not all(isinstance(s, LineSegmentIR) for s in self.segments)
+            or not all(
+                isinstance(s, (LineSegmentIR, ArcThroughSegmentIR))
+                for s in self.segments
+            )
         ):
-            raise _invalid_contour("Expected at least three ordered vertices.")
+            raise _invalid_contour(
+                "Expected a closed contour with sufficient ordered vertices."
+            )
         for names in (
             tuple(v.name for v in self.vertices),
             tuple(s.name for s in self.segments),
@@ -137,6 +167,27 @@ class ContourIR(ProfileIR):
             for i, vertex in enumerate(self.vertices)
         ):
             raise _invalid_contour("Zero-length contour edge.")
+        for i, (vertex, segment) in enumerate(
+            zip(self.vertices, self.segments, strict=True)
+        ):
+            if vertex.radius is not None and not (
+                isinstance(self.segments[i - 1], LineSegmentIR)
+                and isinstance(segment, LineSegmentIR)
+            ):
+                raise _invalid_contour(
+                    "Corner radius currently requires two straight segments."
+                )
+            if isinstance(segment, ArcThroughSegmentIR):
+                end = self.vertices[(i + 1) % len(self.vertices)].point
+                if segment.through in (vertex.point, end):
+                    raise _invalid_contour(
+                        "Arc through point must differ from its endpoints."
+                    )
+                x, y = vertex.point
+                ex, ey = end
+                tx, ty = segment.through
+                if (ex - x) * (ty - y) == (ey - y) * (tx - x):
+                    raise _invalid_contour("Arc points must not be collinear.")
         all_names = self.segment_names()
         if len(set(all_names)) != len(all_names):
             raise _invalid_contour("Generated fillet name collides with a segment.")

@@ -1,3 +1,3 @@
-# Step0027 — Native corner rounding
+# Step0028 — Declarative Path2D
 
-Approved change 0050. Polygon2D supports individual corner radii, native tangent arcs, and semantic identity preservation.
+Approved change 0051. Absolute/relative line and arc elements, labels and native corner radii share Polygon2D's contour representation.
