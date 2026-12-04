@@ -5,6 +5,7 @@ from dataclasses import dataclass, fields, is_dataclass
 from typing import Any
 
 from forge.backend.solidcraft.commands.command import Command
+from forge.ir.component import ComponentIR
 from forge.ir.presentation import MaterialIR
 from forge.ir.shape import ShapeIR
 from forge.shared.diagnostics import ForgeError
@@ -22,25 +23,25 @@ class PresentationCommand(Command):
         return {"command": self.operation, "params": self.params}
 
 
-def presentation_shapes(
+def presentation_owners(
     value: object, seen: set[int] | None = None
-) -> Iterator[ShapeIR]:
-    """Find exact annotated shape identities throughout an authored model."""
+) -> Iterator[ShapeIR | ComponentIR]:
+    """Find exact annotated body and component identities throughout a model."""
     if seen is None:
         seen = set()
     if id(value) in seen:
         return
     seen.add(id(value))
-    if isinstance(value, ShapeIR) and (
+    if isinstance(value, (ShapeIR, ComponentIR)) and (
         value.material is not None or value.appearance is not None
     ):
         yield value
     if isinstance(value, tuple):
         for item in value:
-            yield from presentation_shapes(item, seen)
+            yield from presentation_owners(item, seen)
     elif is_dataclass(value) and not isinstance(value, type):
         for field in fields(value):
-            yield from presentation_shapes(getattr(value, field.name), seen)
+            yield from presentation_owners(getattr(value, field.name), seen)
 
 
 def validate_existing_material(

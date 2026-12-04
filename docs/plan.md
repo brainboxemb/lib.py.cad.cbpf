@@ -21,7 +21,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Accepted #401, 7be749cb; full 47388131348, permanent 47389010005 and extended 47389622166 passed; snapshot/step0090 verified |
 | S91 | Valid asymmetric Edge native mirror/fillet saved round trip (#403) | Parked #403 / closed unmerged diagnostic PR #409; no accepted S91 snapshot, not a consumer blocker |
 | S92 | Positioned and rotated sketch frames (#291, #297) | Accepted #416 + archive repair #422, 6430d952; full 47400418399 and permanent 47400891665 passed; snapshot/step0092 exact tree verified. Public reusable plane/mirror contract remains #297 for review. |
-| S93 | Component material and appearance (#314) | Geometry-independent assignment; design-only proposal #420 awaiting specific public contract review |
+| S93 | Component material and appearance (#314) | Geometry-independent assignment; approved fluent contract, candidate implementation on step/0093-component-presentation (#420 design superseded by implementation PR) |
 | S94 | Generated face and edge references (#317, #294, #302, #349) | Semantic provenance, scoped by consumer evidence |
 | S95 | Production API parity audit (#423) | Identify remaining actual migration blockers; pinned export comparison started |
 | S96 | Forge-owned modeling skills and API knowledge bundle (#339) | Versioned validated knowledge |
@@ -58,7 +58,7 @@ gap. #422 corrected only archive policy and tests. Accepted repaired source
 5f39012dae5a2a3b0c40363d2e37064dd5903906. Verified exact source tree and
 S90 archive/source parent links; no S91 snapshot. 223 tooling, 1136 unit,
 68 integration, 421 native passed. Independent catalog/Extended/Pages
-remain separate. S93 specific new API review #420 is next.
+remain separate. S93 approved fluent implementation is next.
 
 DEV S90 already supports nested Component/@component, linked occurrences,
 explicit placement/move/rotate, child feature references and configuration.

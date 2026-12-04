@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -17,6 +18,8 @@ class ComponentIR:
     name: str
     objects: tuple[ShapeIR | ComponentIR | OccurrenceIR | PlacementIR, ...]
     occurrence_name: str | None = None
+    material: MaterialIR | None = None
+    appearance: str | None = None
 
     def __post_init__(self) -> None:
         """Validate the limited first component contract."""
@@ -39,6 +42,12 @@ class ComponentIR:
                 "model_definition",
             )
 
+        if self.material is not None and not isinstance(self.material, MaterialIR):
+            raise ForgeError(
+                "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
+            )
+        if self.appearance is not None:
+            object.__setattr__(self, "appearance", rgb_color(self.appearance))
         validate_owner(self.objects)
 
     def to_dict(self) -> dict[str, object]:
@@ -50,6 +59,10 @@ class ComponentIR:
         }
         if self.occurrence_name is not None:
             result["occurrence_name"] = self.occurrence_name
+        if self.material is not None:
+            result["material"] = self.material.to_dict()
+        if self.appearance is not None:
+            result["appearance"] = self.appearance
         return result
 
 

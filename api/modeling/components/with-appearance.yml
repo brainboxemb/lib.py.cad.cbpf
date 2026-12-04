@@ -1,0 +1,24 @@
+id: components.with-appearance
+name: with_appearance
+form: method
+receiver: component
+summary: Assign an explicit display color default independently of material.
+description: |
+  Set before exposing the definition. Explicit body appearance overrides
+  the default color. Density and mass remain unchanged.
+usage:
+  - description: Give a completed component a default display color.
+    code: |
+      from forge import Box, Component
+
+      with Component("Bracket") as bracket:
+          Box(10, 10, 5)
+      bracket.with_appearance("#FF8000")
+parameters:
+  - {name: color, type: str, description: Opaque hex RGB display color.}
+returns: Component
+return_description: The same component handle.
+examples:
+  - name: Component material and appearance
+    file: examples/component_presentation/model.py
+    expected_file: examples/component_presentation/expected-ir.yml
