@@ -17,6 +17,7 @@ from forge_dev_tools.checks import Check, CheckResult, CheckRunner
 from forge_dev_tools.model_collections import plan_models
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.selection import LAYERS, STRATEGIES, RunSelection, select
+from forge_dev_tools.test_layout import layered, native_roots
 
 
 def main() -> None:
@@ -445,6 +446,20 @@ def _checks(
                 ("dev_install",),
             )
         )
+    if "static" in layers and layered(step):
+        checks.append(
+            Check(
+                "test_contracts",
+                "static",
+                (
+                    host,
+                    "-m",
+                    "forge_dev_tools.test_layout",
+                    str(step),
+                    str(tests / "review-inventory.json"),
+                ),
+            )
+        )
     if "integration" in layers:
         if not overlap_clean:
             checks.extend([clean_env, clean_install])
@@ -458,6 +473,11 @@ def _checks(
                     "pytest",
                     *stop,
                     str(step / "tests/integration"),
+                    *(
+                        f"--ignore={path}"
+                        for path in native_roots(step)
+                        if layered(step)
+                    ),
                     f"--ignore={step / 'tests/integration/test_docs.py'}",
                     f"--ignore={step / 'tests/integration/test_docs_contract.py'}",
                     f"--junitxml={tests / 'integration.xml'}",
@@ -500,6 +520,7 @@ def _checks(
                 "integration",
                 "api_examples",
                 "composition_contract",
+                "test_contracts",
                 "dev_install",
             }
         )
@@ -530,7 +551,7 @@ def _checks(
                         "-v",
                         "-p",
                         "forge_dev_tools.model_collections",
-                        str(step / "tests/backend"),
+                        *map(str, native_roots(step)),
                         f"--junitxml={tests / 'backend.xml'}",
                     ),
                     ("dev_install", "runtime_health"),

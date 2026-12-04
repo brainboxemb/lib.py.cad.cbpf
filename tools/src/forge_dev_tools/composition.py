@@ -12,6 +12,7 @@ from typing import Any
 import yaml
 
 from forge_dev_tools.qualification_scope import load_scope, proof_scope
+from forge_dev_tools.test_layout import native_roots
 
 _KINDS = {
     "geometry_saved_edits",
@@ -236,12 +237,14 @@ def _operation_exists(step: Path, identifier: str) -> bool:
 
 
 def _validate_test(step: Path, node: str) -> None:
-    match = re.fullmatch(r"(tests\.backend\.[\w.]+)::(test_\w+)(?:\[.+\])?", node)
+    match = re.fullmatch(r"(tests\.[\w.]+)::(test_\w+)(?:\[.+\])?", node)
     if match is None:
         raise ValueError(f"Invalid native test node: {node}")
     module, function = match.groups()
     path = step / Path(*module.split(".")).with_suffix(".py")
-    if not path.is_file():
+    if not path.is_file() or not any(
+        path.is_relative_to(root) for root in native_roots(step)
+    ):
         raise ValueError(f"Missing native test file: {node}")
     tree = ast.parse(path.read_text(encoding="utf-8"))
     if not any(
