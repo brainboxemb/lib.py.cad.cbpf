@@ -162,7 +162,7 @@ def _review_module(
 
 def _validate_imports(tree: ast.AST, path: Path, owner: str) -> None:
     """Check direct imports only; indirect dependency review remains manual."""
-    names = []
+    names: list[str] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             names.extend(alias.name for alias in node.names)
