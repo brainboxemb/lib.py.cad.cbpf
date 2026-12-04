@@ -90,7 +90,7 @@ def archive_accepted(repo: Path, source: str, evidence: str) -> str:
     parent = refs[ARCHIVE]
     legacy = verify_legacy(repo)
     _git(repo, "merge-base", "--is-ancestor", legacy[max(legacy)]["commit"], parent)
-    pushes = []
+    pushes: list[str] = []
     for step, row in sorted(legacy.items()):
         _add_tag(pushes, refs, step, row["commit"])
     tree = _git(repo, "rev-parse", f"{source}^{{tree}}")
