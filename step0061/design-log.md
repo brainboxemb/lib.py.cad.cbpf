@@ -1,3 +1,0 @@
-# Step0061 design log
-
-Change 0081 (#210). Reconciled the earlier 25-case draft onto accepted S60 26f8e3c144872c92e1144ca3ce02035609798ec3, preserving S59 runtime batching, check overlap and S60 SolidCraft 0.54.1 migration. Public modeling source/API/examples unchanged; comparison against production Forge 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 remains as S60. The gate derives proof from exact current JUnit nodes and observed runtime provenance, not handwritten green flags. No new public contract or claim of exhaustive coverage. General composite datums, full production sample plate chain, downstream multi-body, real WIT/remote host and broad Mitcad parity remain explicit gaps. Full qualification pending.

@@ -1,3 +1,0 @@
-# Step0054 design log
-
-Change 0076; production v0.30.1 pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Preserve public Forge API, exact native geometry, existing connectors and inspection evidence. BodyExecution owns opaque ordered body results and live membership per owner; it does not interpret native responses. ObservedFace and common planar selection consume actual adapter observations. SolidCraft retains command-specific response validation, actual pick coordinates, native history and protocol. This candidate does not qualify arbitrary local frames, attachment, new geometry, Mitcad or public ExecutionResult changes. S53 is the required predecessor, and this candidate must be rebuilt from its accepted tree before acceptance.
