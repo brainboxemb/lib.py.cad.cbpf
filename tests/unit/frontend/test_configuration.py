@@ -43,3 +43,17 @@ def test_configuration_rejects_unrelated_parameter():
     with pytest.raises(ForgeError) as caught:
         ModelIR((body.to_ir(),), configuration=body._configuration)
     assert caught.value.code == "INVALID_CONFIGURATION"
+
+
+def test_initial_suppression_preserves_named_cut():
+    """Given: A named cut authored with initial suppression.
+    When: Construct the final neutral body intent.
+    Then: Retain the native cut operation and its explicit initial state.
+    """
+    body = Box(80, 20, 4)
+    cutter = Cylinder(d=5, h=20)
+    with feature("panel_pin", suppressed=True) as pin:
+        body = body - cutter
+    assert pin._configuration_target() is body.to_ir()
+    assert body.to_ir().feature_suppressed
+    assert body.to_ir().to_dict()["feature_suppressed"] is True

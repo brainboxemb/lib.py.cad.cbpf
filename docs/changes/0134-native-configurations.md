@@ -117,3 +117,10 @@ row numbers in declared display units or nonempty expression text (production
 parity, native validation). Correct the draft Hole example: DEV applies native
 Hole with +, not -. Component configuration and standalone suppression remain
 next work packages; do not claim those from this slice.
+
+Standalone initial suppression uses production feature(name, suppressed=True)
+for a single cut only; keep the full history, collect the observed native ID,
+apply timeline.suppress at the end of its owner history and reject failing
+dependencies. Native revolve joins remain nameable but suppression is not
+claimed in this slice. Native face-relative Hole regression restores and
+re-suppresses the saved feature without rerunning Python.

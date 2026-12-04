@@ -5,8 +5,9 @@ summary: Explicitly name one authored cut in the body history.
 description: |
   A Feature is an optional semantic history label, not a body or a requirement for patterns.
   Prefer direct applied Hole/cutter references for patterns. This context retains
-  explicit naming for configuration columns. Standalone initial suppression and
-  component exports are not yet implemented. Exactly one cut is permitted.
+  explicit naming for configuration columns. A cut may start suppressed via
+  suppressed=True; native history remains available to restore it. Component
+  exports are not yet implemented. Exactly one cut is permitted.
 usage:
   - description: Give one applied cut a stable authored history label.
     code: |
@@ -18,6 +19,7 @@ usage:
           body = body - cutter
 parameters:
   - {name: name, type: str, description: Owner-local feature label.}
+  - {name: suppressed, type: bool, kind: keyword-only, default: false, description: Initial native suppression state for cuts.}
 returns: Feature
 return_description: Named history context.
 examples:

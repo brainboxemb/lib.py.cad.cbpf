@@ -115,6 +115,7 @@ class ShapeIR:
     operation_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
+    feature_suppressed: bool = False
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
@@ -164,6 +165,24 @@ class ShapeIR:
                     "model_definition",
                 )
             body_label(self.feature_name)
+        if type(self.feature_suppressed) is not bool or (
+            self.feature_suppressed
+            and (
+                self.feature_name is None
+                or not (
+                    isinstance(self.geometry, HoleIR)
+                    or (
+                        isinstance(self.geometry, BooleanIR)
+                        and self.geometry.operation == "cut"
+                    )
+                )
+            )
+        ):
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Initial suppression requires a named cut.",
+                "model_definition",
+            )
         if self.operation_name is not None:
             if (
                 not isinstance(self.geometry, EdgeModifierIR)
@@ -496,6 +515,8 @@ class ShapeIR:
             result["name"] = self.name
         if self.feature_name is not None:
             result["feature"] = self.feature_name
+        if self.feature_suppressed:
+            result["feature_suppressed"] = True
         if self.operation_name is not None:
             result["operation_name"] = self.operation_name
         if self.material is not None:

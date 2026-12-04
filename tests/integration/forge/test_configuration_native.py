@@ -62,3 +62,40 @@ def _measure(backend, size, installed, suppressed):
     assert body.maximum == pytest.approx((size / 2, 10, height))
     area = size * 20 - (0 if suppressed else math.pi * 2.5**2)
     assert body.volume_mm3 == pytest.approx(area * height, abs=1e-5, rel=0)
+
+
+def test_public_initial_suppression_of_native_hole(
+    native_case, forge_session, native_session, native_query
+):
+    """Given: A face-relative native Hole with an initially suppressed feature.
+    When: Build once, save/reopen, restore the hole and suppress it again.
+    Then: The native history persists and the exact through-hole volume returns.
+    """
+    output, command = native_case("public_initial_suppression")
+    source = """
+from forge import BOTTOM, Box, Hole, feature
+body = Box(80, 20, 4, anchor=BOTTOM, name="Plate")
+with feature("panel_pin", suppressed=True):
+    body = body + Hole(d=5, through_all=True).on(body.top)
+"""
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="public_initial_suppression.py")
+        result = forge.execute(model)
+        _measure(backend, 80, 0, True)
+        (identity,) = result.created_features
+        forge.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json") as backend:
+        query = native_query
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        _measure(backend, 80, 0, True)
+        for suppressed in (False, True):
+            response = query(
+                backend,
+                "timeline.suppress",
+                {"feature": identity, "suppressed": suppressed},
+            )
+            assert response["feature"] == identity
+            assert response["suppressed"] is suppressed
+            assert not response.get("failing")
+            _measure(backend, 80, 0, suppressed)
+        backend.save(output / "restored.sc")

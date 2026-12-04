@@ -590,6 +590,7 @@ class SolidCraftBackend(Backend):
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         features: list[int] = []
+        suppressed_features: list[int] = []
         required: dict[int, tuple[NamedPick, ...]] = {}
         named_observed: dict[int, dict[NamedPick, ObservedPick]] = {}
         operation_required = {
@@ -876,6 +877,8 @@ class SolidCraftBackend(Backend):
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
                 execution.record_feature(index, name)
+                if step.feature_suppressed:
+                    suppressed_features.append(identity)
                 if configuration_names is not None and step.named_feature is not None:
                     configuration_names[step.named_feature] = name
                 if (
@@ -1030,7 +1033,25 @@ class SolidCraftBackend(Backend):
                     edge_data["edges"],
                     face_data["faces"],
                 )
-        return execution.final(tuple(roots)), tuple(sketches), tuple(features)
+        bodies = execution.final(tuple(roots))
+        for identity in suppressed_features:
+            suppressed = self._configuration_call(
+                ConfigurationCommand(
+                    "timeline.suppress", {"feature": identity, "suppressed": True}
+                )
+            )
+            if (
+                suppressed.get("feature") != identity
+                or suppressed.get("suppressed") is not True
+                or suppressed.get("failing")
+            ):
+                raise ForgeError(
+                    "BACKEND_CONFIGURATION_FAILED",
+                    "Initial feature suppression failed or broke a dependency.",
+                    "backend_execution",
+                    details={"response": suppressed},
+                )
+        return bodies, tuple(sketches), tuple(features)
 
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
         bodies: tuple[str, ...] = ()

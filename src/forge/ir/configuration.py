@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR
-from forge.ir.shape import BooleanIR, ShapeIR
+from forge.ir.shape import BooleanIR, HoleIR, ShapeIR
 from forge.shared.diagnostics import ForgeError
 
 Cell = int | float | str | bool
@@ -126,7 +126,17 @@ def column_key(column: Column) -> str:
     """Return a stable semantic column key."""
     if isinstance(column, ParameterIR):
         return f"parameter:{column.name}"
-    if isinstance(column, ShapeIR) and column.feature_name is not None:
+    if (
+        isinstance(column, ShapeIR)
+        and column.feature_name is not None
+        and (
+            isinstance(column.geometry, HoleIR)
+            or (
+                isinstance(column.geometry, BooleanIR)
+                and column.geometry.operation == "cut"
+            )
+        )
+    ):
         return f"feature:{column.feature_name}"
     raise invalid_configuration("Expected a parameter or named history feature.")
 
