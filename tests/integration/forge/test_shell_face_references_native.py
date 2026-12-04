@@ -28,13 +28,13 @@ with Sketch("Front port", plane=body.face(Faces.OUTER_FRONT)) as port:
     Circle2D(d=4).move(y=12)
 body = body - port.extrude(-wall_mm)
 
-with Sketch("Inner floor", plane=body.face(Faces.INNER_BOTTOM)) as label:
-    Text2D("IO", height=6).move(x=-10, y=-3)
-body = body - label.extrude(-0.6)
-
 with Sketch("Outer floor vent", plane=body.face(Faces.OUTER_BOTTOM)) as vent:
     Circle2D(d=4).move(x=20)
 body = body - vent.extrude(-wall_mm)
+
+with Sketch("Inner floor", plane=body.face(Faces.INNER_BOTTOM)) as label:
+    Text2D("IO", height=6).move(x=-10, y=-3)
+body = body - label.extrude(-0.6)
 """
 
 _RIM = """
@@ -117,7 +117,6 @@ def test_shell_exact_face_attachment(native_case, native_session, native_query):
 def _verify_selectors(backend, owner, width, depth, height, wall):
     expected = {
         Faces.OUTER_BOTTOM: (2, 0),
-        Faces.INNER_BOTTOM: (2, wall),
         Faces.OUTER_FRONT: (1, -depth / 2),
         Faces.INNER_FRONT: (1, -depth / 2 + wall),
         Faces.OUTER_BACK: (1, depth / 2),
@@ -149,6 +148,11 @@ def _verify_selectors(backend, owner, width, depth, height, wall):
             )
         )
     assert len(names) == len(expected)
+    # The O counter creates a second disconnected face on the original floor.
+    # Both carry exact source lineage; a unique face cannot be chosen silently.
+    with pytest.raises(ForgeError) as caught:
+        backend._resolve_face(Face(owner, Faces.INNER_BOTTOM), "Tray")
+    assert caught.value.code == "AMBIGUOUS_FACE"
     for selector in (Faces.INNER_TOP, Faces.OUTER_TOP, Faces.RIM_BOTTOM):
         with pytest.raises(ForgeError) as caught:
             backend._resolve_face(Face(owner, selector), "Tray")

@@ -75,12 +75,12 @@ def select_face(
         matches = [
             item
             for item in observations
-            if entries[item.handle].get("name") == exact_name
+            if _same_lineage(entries[item.handle].get("name"), exact_name)
         ]
         if len(matches) > 1:
             raise ForgeError(
                 "AMBIGUOUS_FACE",
-                f"Repeated native shell face identity {exact_name}.",
+                f"Multiple surviving native faces of shell lineage {exact_name}.",
                 "backend_execution",
             )
         observations = [
@@ -103,6 +103,15 @@ def select_face(
     if name is not None and (not isinstance(name, str) or not name):
         raise _invalid("Invalid native face name.")
     return NativeFace(body, index, _xyz(entry["point"]), actual, exact, name)
+
+
+def _same_lineage(name: object, source: str) -> bool:
+    """Recognize an exact original name or a native split discriminator."""
+    if not isinstance(name, str):
+        return False
+    return name == source or (
+        name.startswith(source + "#[") and name.endswith("]")
+    )
 
 
 def _xyz(value: object) -> XYZ:

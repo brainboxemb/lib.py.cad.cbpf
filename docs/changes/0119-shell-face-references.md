@@ -50,3 +50,15 @@ cardinal selection behavior remains unchanged. Scope is receiver-preserving
 history; copy, mirror and rotation are not claimed. Missing or ambiguous
 lineage fails explicitly. Public regression and exact rim-edge binding
 remain required before acceptance.
+
+## Native identity correction
+
+Run 47355033233 established that the opening rim retains the exact original
+opening face name (F1:+z), not a newly generated shell feature name. Run
+47356356340 proved the public exact rear outer rim edge, R1 fillet and saved
+edits. The same run observed two exact descendants of the inner floor after
+engraving the letter O: both names start with the original F3:inner(F1:-z)
+and end in a native #[adjacency] discriminator. This is a real split, not a
+missing face. Resolve a unique exact descendant only; report AMBIGUOUS_FACE
+if more than one exists. No largest-area selection. Consumer ordering puts
+engraving last, after floor vents and ports, so the floor is unique at use.
