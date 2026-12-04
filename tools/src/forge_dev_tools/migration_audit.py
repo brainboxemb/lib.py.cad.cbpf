@@ -12,8 +12,13 @@ from forge_dev_tools.native_parallel import verify_junit
 _GATES = {"static", "unit", "integration", "docs", "backend"}
 _SELECTION = ("collected", "selected", "omitted", "retired")
 _REQUIRED_REPORTS = {
-    "api-active.xml", "backend.xml", "docs.xml", "integration.xml",
-    "static.xml", "tooling.xml", "unit.xml",
+    "api-active.xml",
+    "backend.xml",
+    "docs.xml",
+    "integration.xml",
+    "static.xml",
+    "tooling.xml",
+    "unit.xml",
 }
 
 
@@ -252,9 +257,7 @@ def _suites(root: Path, moves: dict[str, str]) -> dict[str, dict[str, str]]:
     return result
 
 
-def _composition(
-    root: Path, sha: str, moves: dict[str, str]
-) -> dict[str, Any]:
+def _composition(root: Path, sha: str, moves: dict[str, str]) -> dict[str, Any]:
     data = _read(root / "composition.json")
     if (
         data.get("schema") != 1
