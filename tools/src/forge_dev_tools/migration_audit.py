@@ -93,8 +93,7 @@ def audit_migration(
             for key in ("observed_cli_launches", "batch_container_starts")
         },
         "inventory_equal": all(
-            not delta["added"] and not delta["removed"]
-            for delta in selection.values()
+            not delta["added"] and not delta["removed"] for delta in selection.values()
         )
         and all(
             not delta["added"]
@@ -183,9 +182,7 @@ def _selection(root: Path) -> dict[str, set[str]]:
     return result
 
 
-def _validate_moves(
-    moves: dict[str, str], before: set[str], after: set[str]
-) -> None:
+def _validate_moves(moves: dict[str, str], before: set[str], after: set[str]) -> None:
     old_paths = {node.split("::", 1)[0] for node in before}
     new_paths = {node.split("::", 1)[0] for node in after}
     if not moves or len(set(moves.values())) != len(moves):
