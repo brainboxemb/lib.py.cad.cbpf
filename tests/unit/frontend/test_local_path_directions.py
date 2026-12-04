@@ -2,6 +2,7 @@
 
 from forge import Close, Down, Left, Path2D, Right, Start, Up
 
+
 def test_direction_helpers_remain_local():
     """Keep directional path helpers in local coordinates.
 
