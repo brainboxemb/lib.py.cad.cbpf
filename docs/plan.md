@@ -20,10 +20,10 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S89 | Investigate corner radius and native mirror report (#369) | Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction |
 | S90 | Native configuration tables, independent parameter drives, feature suppression (#399) | Accepted #401, 7be749cb; full 47388131348, permanent 47389010005 and extended 47389622166 passed; snapshot/step0090 verified |
 | S91 | Valid asymmetric Edge native mirror/fillet saved round trip (#403) | Parked #403 / closed unmerged diagnostic PR #409; no accepted S91 snapshot, not a consumer blocker |
-| S92 | Positioned and rotated sketch frames (#291, #297) | Candidate #416; production explicit origin/rotation and native diagonal mirror capability focused-qualified 47397224004; full acceptance pending. Public reusable plane/mirror contract remains #297 for review. |
-| S93 | Component material and appearance (#314) | Geometry-independent assignment |
+| S92 | Positioned and rotated sketch frames (#291, #297) | Accepted #416 + archive repair #422, 6430d952; full 47400418399 and permanent 47400891665 passed; snapshot/step0092 exact tree verified. Public reusable plane/mirror contract remains #297 for review. |
+| S93 | Component material and appearance (#314) | Geometry-independent assignment; approved fluent contract, candidate implementation on step/0093-component-presentation (#420 design superseded by implementation PR) |
 | S94 | Generated face and edge references (#317, #294, #302, #349) | Semantic provenance, scoped by consumer evidence |
-| S95 | Production API parity audit | Identify remaining actual migration blockers |
+| S95 | Production API parity audit (#423) | Identify remaining actual migration blockers; pinned export comparison started |
 | S96 | Forge-owned modeling skills and API knowledge bundle (#339) | Versioned validated knowledge |
 | S97 | Assembly ownership, semantic attachments and native joints (#412) | Restore production parity incrementally; existing Component/Occurrence is the foundation |
 | S98 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
@@ -44,10 +44,21 @@ datum coverage, not the Center Coupler blocker. #344 is superseded, not a future
 Maintainer direction 2026-12-04: do not let an unresolved investigation
 block unrelated modeling if a verified consumer workaround exists. Park
 #403 with exact diagnostic evidence in [Change 0141](changes/0141-asymmetric-edge-mirror.md).
-No S91 implementation was accepted; dev and snapshot/step0090 remain the
-qualified source baseline for S92. Leave #403 open for a future solver update
+No S91 implementation was accepted; S92 was based on snapshot/step0090.
+Archive policy explicitly recognizes parked S91 (Change 0147 / #421);
+S92 is now archived without a fabricated S91 tag. Leave #403 open for a future solver update
 or a concrete consumer blocker. Do not silently relax native checks or change
 consumer geometry. Preserve numbering, not an invented accepted snapshot.
+
+S92 closeout: #416 modeling merged cde3dd9 with full 47398011579 and
+permanent software/evidence passed; archive initially rejected the parked
+gap. #422 corrected only archive policy and tests. Accepted repaired source
+6430d952e3912258f5fd3f598ea6f858137ab837, permanent 47400891665, evidence
+350f31225b95708f43b4a7b3b905b11ea1a85664, archive
+5f39012dae5a2a3b0c40363d2e37064dd5903906. Verified exact source tree and
+S90 archive/source parent links; no S91 snapshot. 223 tooling, 1136 unit,
+68 integration, 421 native passed. Independent catalog/Extended/Pages
+remain separate. S93 approved fluent implementation is next.
 
 DEV S90 already supports nested Component/@component, linked occurrences,
 explicit placement/move/rotate, child feature references and configuration.

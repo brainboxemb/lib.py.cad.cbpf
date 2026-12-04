@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from contextlib import AbstractContextManager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import wraps
 from inspect import signature
 from types import TracebackType
@@ -36,6 +36,7 @@ from forge.ir.component import (
     occurrence_label,
 )
 from forge.ir.configuration import Cell, ConfigurationIR, invalid_configuration
+from forge.ir.presentation import MaterialIR, rgb_color
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Axis
 from forge.shared.geometry.vector import Vector
@@ -44,12 +45,21 @@ from forge.shared.geometry.vector import Vector
 class Component:
     """Own independently authored solid shapes, not a Boolean shape."""
 
-    def __init__(self, name: str, *, occurrence_name: str | None = None) -> None:
+    def __init__(
+        self,
+        name: str,
+        *,
+        occurrence_name: str | None = None,
+        material: MaterialIR | None = None,
+        appearance: str | None = None,
+    ) -> None:
         """Create a named, single-use component context.
 
         Args:
             name: User-facing component definition name.
             occurrence_name: Optional semantic label of its first occurrence.
+            material: Default physical material for directly owned final bodies.
+            appearance: Default explicit RGB display color for those bodies.
         """
         if not isinstance(name, str) or not name.strip():
             raise ForgeError(
@@ -59,6 +69,13 @@ class Component:
             )
         self._name = name
         self._occurrence_name = occurrence_label(occurrence_name)
+        if material is not None and not isinstance(material, MaterialIR):
+            raise ForgeError(
+                "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
+            )
+        self._material = material
+        self._appearance = rgb_color(appearance) if appearance is not None else None
+        self._sealed = False
         self._scope: AbstractContextManager[dict[int, object]] | None = None
         self._roots: dict[int, object] = {}
         self._intent: ComponentIR | None = None
@@ -107,12 +124,44 @@ class Component:
                         if isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
                     ),
                     self._occurrence_name,
+                    self._material,
+                    self._appearance,
                 )
         finally:
             self._scope.__exit__(exc_type, exc, traceback)
             self._scope = None
         if exc_type is None:
             register(self)
+
+    def with_material(self, material: MaterialIR) -> Component:
+        """Assign a default physical material before exposing this definition.
+
+        Args:
+            material: Immutable Material value; body assignments take precedence.
+
+        Returns:
+            The same completed component handle.
+        """
+        intent = self._mutable_intent()
+        if not isinstance(material, MaterialIR):
+            raise ForgeError(
+                "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
+            )
+        self._intent = replace(intent, material=material)
+        return self
+
+    def with_appearance(self, color: str) -> Component:
+        """Assign a default RGB color independently of physical material.
+
+        Args:
+            color: Opaque hex RGB color; explicit body appearance wins.
+
+        Returns:
+            The same completed component handle.
+        """
+        intent = self._mutable_intent()
+        self._intent = replace(intent, appearance=rgb_color(color))
+        return self
 
     def configure(
         self,
@@ -209,6 +258,16 @@ class Component:
             raise ForgeError(
                 "INVALID_COMPONENT_CONTEXT",
                 "Complete the Component context first.",
+                "model_definition",
+            )
+        self._sealed = True
+        return self._intent
+
+    def _mutable_intent(self) -> ComponentIR:
+        if self._intent is None or self._sealed:
+            raise ForgeError(
+                "INVALID_COMPONENT_PRESENTATION",
+                "Assign defaults after build and before exposing the definition.",
                 "model_definition",
             )
         return self._intent

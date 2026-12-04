@@ -253,3 +253,7 @@ implemented as a hidden extension to production parity. Integrate
 qualified independent test packages #407/#408/#410/#415 for the next
 full acceptance boundary, preserving their source blobs and original
 native inventory plus S92's two new cases. Final exact gate pending.
+
+## Step0093 — Component presentation
+
+Change 0146 / #314. Approved fluent defaults after build; no interception of decorated constructor fields. Production pin 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 already has body presentation; keep that API and native commands unchanged. New Material construction function returns the existing immutable neutral MaterialIR. Component defaults apply to direct single-body roots only; nested definitions remain independent, linked copies share the definition. Exact body and inherited copy annotations win per category; material before explicit RGB. Seal IR before references escape. No per-occurrence material, pattern multi-body defaults or material library in this slice. Qualification pending.

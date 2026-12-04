@@ -1,5 +1,12 @@
 modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
 symbols:
+  forge.Material:
+    concept: components.material
+    group: Components
+    example: examples/component_presentation/model.py
+    ir_evidence: ../examples/component_presentation/ir.json
+    execution_evidence: ../examples/component_presentation/execution.json
+    verification_evidence: ../examples/component_presentation/verification.json
   forge.Loft:
     concept: features.loft
     group: Features
