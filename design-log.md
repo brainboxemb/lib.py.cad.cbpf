@@ -1,3 +1,9 @@
-# S42 — Patterns and mirrors
+# S43 — Hole family
 
-Approved public alignment replacement in #173 and change 0065: start (default), center, end; no left/right compatibility aliases, original fixed, native legacy vocabulary internal. Existing path pattern has no alignment argument. Retain native sketch mirror and pattern chaining. Candidate from S41 PR #200, synchronized to 7b03f8b0; must reconcile with accepted predecessor before final qualification; never merge out of order. Added grouped native test matrices to limit session startup cost, actual named-cut hole center checks, guide-like mixed sketch patterns, double mirror and first module collection classification. New IR change requires full backend regression (focused model selection should escalate). Mixed-pattern construction identity issue #179 and all new native test results pending. No unsupported feature mirror or multi-feature group implementation.
+Change 0066 and #197: native target-dependent hole operations; no independent cylinder cutter. First slice implements explicit absolute entry and direction, simple blind/through-all depth, and named feature intent. Native qualification pending. Added typed native counterbore, countersink and thread options; tests cover initial analytic geometry and command binding. Face placement and native qualification remain pending. Carry forward unresolved S42 items, including #179 and deferred feature mirror/groups. Preserve historical snapshots.
+
+Run 46909278929 qualified all four absolute-entry constructors. Added face-relative YAML contract, native attached sketch point implementation and parameter-following regression; qualification pending. Explicit native direction behavior and modeled threads require further proof.
+
+Run 46910796877: 528 unit, 51 integration and all 209 native tests passed, including attached hole and upstream height edit. Remaining gate failures were formatter, two mypy variable annotations and YAML `on` parsed as a boolean; corrected in this revision. Native modeled thread and named-feature pattern evidence still required.
+
+Run 46911540152 passed the full active S43 gate after the static/docs repairs. Before merge, added actual feature-pattern and rotated independent-target cases, plus isolated modeled left-hand thread with runout; final evidence pending.

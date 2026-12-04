@@ -1,11 +1,15 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
-method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature]
-result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature]
+method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.Hole, forge.PlacedHole]
+result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.PlacedHole]
 decorators: [forge.component]
 function_modules: [forge.cadmath]
 functions: [forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
+  - forge.Hole
+  - forge.CounterboreHole
+  - forge.CountersinkHole
+  - forge.ThreadedHole
   - forge.Parameter
   - forge.ArcBy
   - forge.ArcTo
@@ -26,7 +30,7 @@ constructors:
   - forge.Box
   - forge.Cylinder
   - forge.Sphere
-auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction, forge.Faces, forge.Edges]
+auxiliary_types: [forge.Anchor, forge.Axis, forge.Vector, forge.Reference, forge.Plane, forge.Direction, forge.Faces, forge.Edges, forge.Depth]
 value_aliases:
   forge.TOP: forge.Anchor.TOP
   forge.BOTTOM: forge.Anchor.BOTTOM
@@ -488,3 +492,36 @@ operations:
     evidence_case: polygon
     native: not verified
     stub: not verified
+
+  features.hole:
+    symbols: [forge.Hole.__init__]
+    return_type: forge.Hole
+    evidence: forge.Hole
+    evidence_case: hole_simple
+  features.counterbore-hole:
+    symbols: [forge.CounterboreHole.__init__]
+    return_type: forge.Hole
+    evidence: forge.CounterboreHole
+    evidence_case: hole_counterbore
+  features.countersink-hole:
+    symbols: [forge.CountersinkHole.__init__]
+    return_type: forge.Hole
+    evidence: forge.CountersinkHole
+    evidence_case: hole_countersink
+  features.threaded-hole:
+    symbols: [forge.ThreadedHole.__init__]
+    return_type: forge.Hole
+    evidence: forge.ThreadedHole
+    evidence_case: hole_threaded
+  features.hole-at:
+    symbols: [forge.Hole.at]
+    owner: forge.Hole
+    return_type: forge.PlacedHole
+    evidence: forge.Hole
+    evidence_case: hole_simple
+  features.hole-on:
+    symbols: [forge.Hole.on]
+    owner: forge.Hole
+    return_type: forge.PlacedHole
+    evidence: forge.Hole
+    evidence_case: hole_face

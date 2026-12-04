@@ -9,6 +9,7 @@ from forge.ir.shape import (
     BodyRotateIR,
     BooleanIR,
     EdgeModifierIR,
+    HoleIR,
     ShapeIR,
 )
 from forge.ir.sketch import ContourIR, ProfileMoveIR, SketchIR
@@ -29,6 +30,7 @@ def contours(shape: ShapeIR) -> tuple[ContourIR, ...]:
                 BodyRenameIR,
                 BodyRotateIR,
                 EdgeModifierIR,
+                HoleIR,
             ),
         ):
             geometry = geometry.source.geometry

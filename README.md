@@ -1,3 +1,3 @@
-# Step0042 — Patterns and mirrors
+# Step0043 — Hole family
 
-Draft successor candidate of S41, not accepted or published. Approved start/center/end pattern alignment is stored in neutral intent and translated only at the native backend. Native placement/source identity and mixed chained sketch mirror qualification pending. No feature mirror or multi-feature grouping. See #173, #179 and change 0065.
+Draft successor to accepted S42. First slice: native absolute-entry simple blind and through-all holes, counterbore, countersink and threaded variants with receiver identity and symbolic dimensions. Face placement and qualification remain pending. See #197 and change 0066.

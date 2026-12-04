@@ -6,7 +6,7 @@ from contextvars import ContextVar, Token
 from dataclasses import replace
 from types import TracebackType
 
-from forge.ir.shape import BooleanIR, ShapeIR, body_label
+from forge.ir.shape import BooleanIR, HoleIR, ShapeIR, body_label
 from forge.shared.diagnostics import ForgeError
 
 
@@ -49,9 +49,12 @@ class Feature:
             while True:
                 if current is self._intent:
                     return self._name
-                if not isinstance(current.geometry, BooleanIR):
+                if isinstance(current.geometry, HoleIR):
+                    current = current.geometry.source
+                elif isinstance(current.geometry, BooleanIR):
+                    current = current.geometry.left
+                else:
                     break
-                current = current.geometry.left
         raise _invalid("Feature must be a completed operation in this body history.")
 
 
@@ -68,10 +71,12 @@ def capture_feature(intent: ShapeIR) -> ShapeIR:
     scope = _ACTIVE.get()
     if scope is None:
         return intent
-    if (
-        scope._intent is not None
-        or not isinstance(intent.geometry, BooleanIR)
-        or intent.geometry.operation != "cut"
+    if scope._intent is not None or (
+        not isinstance(intent.geometry, HoleIR)
+        and (
+            not isinstance(intent.geometry, BooleanIR)
+            or intent.geometry.operation != "cut"
+        )
     ):
         raise _invalid(
             "Feature context must contain exactly one cut; author helpers outside."

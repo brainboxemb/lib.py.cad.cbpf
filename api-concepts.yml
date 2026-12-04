@@ -433,3 +433,38 @@ symbols:
     ir_evidence: ../examples/fillet_vertical/ir.json
     execution_evidence: ../examples/fillet_vertical/execution.json
     verification_evidence: ../examples/fillet_vertical/verification.json
+
+  forge.Hole:
+    concept: features.hole
+    group: Features
+    example: examples/hole_simple/model.py
+    ir_evidence: ../examples/hole_simple/ir.json
+    execution_evidence: ../examples/hole_simple/execution.json
+    verification_evidence: ../examples/hole_simple/verification.json
+  forge.CounterboreHole:
+    concept: features.counterbore-hole
+    group: Features
+    example: examples/hole_counterbore/model.py
+    ir_evidence: ../examples/hole_counterbore/ir.json
+    execution_evidence: ../examples/hole_counterbore/execution.json
+    verification_evidence: ../examples/hole_counterbore/verification.json
+  forge.CountersinkHole:
+    concept: features.countersink-hole
+    group: Features
+    example: examples/hole_countersink/model.py
+    ir_evidence: ../examples/hole_countersink/ir.json
+    execution_evidence: ../examples/hole_countersink/execution.json
+    verification_evidence: ../examples/hole_countersink/verification.json
+  forge.ThreadedHole:
+    concept: features.threaded-hole
+    group: Features
+    example: examples/hole_threaded/model.py
+    ir_evidence: ../examples/hole_threaded/ir.json
+    execution_evidence: ../examples/hole_threaded/execution.json
+    verification_evidence: ../examples/hole_threaded/verification.json
+  forge.PlacedHole:
+    concept: features.hole-at
+    group: Features
+  forge.ir.HoleIR:
+    concept: inspection.hole-ir
+    group: IR inspection

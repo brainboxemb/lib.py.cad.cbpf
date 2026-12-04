@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import register, require_body_copy_source, require_owned
 from forge.frontend.feature import Feature, capture_feature
+from forge.frontend.hole import Hole, PlacedHole
 from forge.frontend.named_references import (
     NamedReferences,
     SegmentReference,
@@ -73,8 +74,17 @@ class Shape:
         """Alias for Boolean union (+)."""
         return self + other
 
-    def __sub__(self, other: Shape) -> Shape:
-        """Subtract the right shape from the left shape."""
+    def __sub__(self, other: Shape | Hole | PlacedHole) -> Shape:
+        """Subtract a shape or apply a placed native hole."""
+        if isinstance(other, Hole):
+            raise ForgeError(
+                "INVALID_HOLE", "Place the hole first.", "model_definition"
+            )
+        if isinstance(other, PlacedHole):
+            require_owned(self)
+            result = Shape(ShapeIR(other.to_ir(self.to_ir()), name=self.name))
+            register(result, self)
+            return result
         if not isinstance(other, Shape):
             return NotImplemented
         require_owned(self, other)

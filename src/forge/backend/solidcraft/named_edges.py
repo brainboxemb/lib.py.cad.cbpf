@@ -15,6 +15,7 @@ from forge.ir.shape import (
     BodyRotateIR,
     BooleanIR,
     EdgeModifierIR,
+    HoleIR,
     ShapeIR,
 )
 from forge.ir.sketch import ContourIR
@@ -68,7 +69,7 @@ def plan_named_edges(
         if isinstance(current, BooleanIR) and current.operation == "cut":
             source = current.left
         elif isinstance(
-            current, (EdgeModifierIR, BodyMoveIR, BodyRotateIR, BodyRenameIR)
+            current, (EdgeModifierIR, BodyMoveIR, BodyRotateIR, BodyRenameIR, HoleIR)
         ):
             source = current.source
         else:

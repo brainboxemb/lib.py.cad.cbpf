@@ -16,6 +16,7 @@ from forge.ir.shape import (
     BodyRotateIR,
     BooleanIR,
     EdgeModifierIR,
+    HoleIR,
     ShapeIR,
 )
 from forge.ir.sketch import (
@@ -41,6 +42,7 @@ __all__ = [
     "BodyRotateIR",
     "BooleanIR",
     "EdgeModifierIR",
+    "HoleIR",
     "BoxIR",
     "Circle2DIR",
     "ComponentIR",

@@ -25,12 +25,15 @@ from forge.backend.solidcraft.commands.component import (
 )
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.sketch import (
+    SketchCreateCommand,
     SketchEntityCommand,
+    SketchFinishCommand,
     SketchFixPointsCommand,
 )
 from forge.backend.solidcraft.commands.sketch_pattern import (
@@ -503,6 +506,15 @@ class SolidCraftBackend(Backend):
             target = self._single_result(results, step.target, live)
             tool = self._single_result(results, step.tool, live)
             command = step.command.bind(target, tool)
+            if step.hole_face is not None:
+                if not isinstance(command, HoleCommand) or target is None:
+                    raise self._invalid("Expected one attached native hole.")
+                hole_support = self._resolve_face(step.hole_face, target)
+                sketch_id, point = self._create_hole_point(
+                    hole_support, command, f"HolePoint{index + 1}"
+                )
+                sketches.append(sketch_id)
+                command = command.bind_point(sketch_id, point)
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")
@@ -615,6 +627,16 @@ class SolidCraftBackend(Backend):
                     live,
                     isinstance(command, (MoveCommand, RotateCommand)),
                 )
+            if isinstance(command, HoleCommand):
+                if identities != (target,) or response.get("changed_bodies") != [
+                    target
+                ]:
+                    raise self._invalid("Hole must retain exactly one target body.")
+                identity = response.get("feature")
+                if type(identity) is not int or identity < 0:
+                    raise self._invalid("Missing native hole feature identity.")
+                if step.named_feature is None:
+                    features.append(identity)
             if isinstance(command, EdgeModifierCommand):
                 if identities != (target,) or response.get("changed_bodies") != [
                     target
@@ -733,6 +755,45 @@ class SolidCraftBackend(Backend):
             )
         )
         return select_face(reference, body, response)
+
+    def _create_hole_point(
+        self, face: NativeFace, hole: HoleCommand, name: str
+    ) -> tuple[int, str]:
+        session = self._require_session()
+        create = SketchCreateCommand(
+            name,
+            {"face": list(face.point), "body": face.body, "index": face.index},
+            project_edges=False,
+        )
+        self._last_commands += (create,)
+        created = self._payload(session.call("execute", create.to_dict()))
+        identity = created.get("sketch")
+        if (
+            type(identity) is not int
+            or identity < 0
+            or created.get("name") != name
+            or created.get("attachment") != "exact_face"
+        ):
+            raise self._invalid("Expected exact native hole support.")
+        x, y, _ = hole.position
+        point_command = HolePointCommand((x, y))
+        self._last_commands += (point_command,)
+        response = self._payload(session.call("execute", point_command.to_dict()))
+        point = response.get("point")
+        if not isinstance(point, str) or not point or not response["sketch"]["solved"]:
+            raise self._invalid("Missing solved native hole point.")
+        if isinstance(x, (int, float)) and isinstance(y, (int, float)):
+            fixed = SketchFixPointsCommand((point,))
+            self._last_commands += (fixed,)
+            constrained = self._payload(session.call("execute", fixed.to_dict()))
+            if constrained.get("sketch", {}).get("solved") is not True:
+                raise self._invalid("Hole point constraint did not solve.")
+        finish = SketchFinishCommand()
+        self._last_commands += (finish,)
+        finished = self._payload(session.call("execute", finish.to_dict()))
+        if finished.get("sketch") != identity or finished.get("profiles") != 0:
+            raise self._invalid("Expected a finished point-only sketch.")
+        return identity, point
 
     def _create_sketch(
         self,

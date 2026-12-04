@@ -6,6 +6,22 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/hole.py": {
+            "__future__",
+            "dataclasses",
+            "typing",
+            "forge.frontend.parameters",
+            "forge.ir.dimensions",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry",
+            "forge.shared.geometry.frame",
+        },
+        "backend/solidcraft/commands/hole.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+            "forge.shared.geometry.frame",
+        },
         "shared/geometry/edges.py": {
             "forge.shared.geometry.contour_reference",
             "__future__",
@@ -194,6 +210,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
+            "forge.frontend.hole",
             "forge.frontend.feature",
             "forge",
             "forge.frontend",
@@ -436,6 +453,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.hole",
             "forge.frontend.named_references",
             "forge.frontend.provenance",
             "dataclasses",
@@ -561,6 +579,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
         },
         "ir/shape.py": {
+            "enum",
             "forge.ir.scalar",
             "forge.ir.dimensions",
             "forge.ir.extrude",
@@ -627,6 +646,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.connector",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.commands.hole",
             "forge.backend.solidcraft.named_edges",
             "__future__",
             "forge.shared.logging",
@@ -705,6 +725,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.commands.hole",
             "forge.backend.solidcraft.pattern_alignment",
             "forge.backend.solidcraft.named_edges",
             "forge.backend.solidcraft.commands.edge_modifier",
