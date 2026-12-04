@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from forge.ir.dimensions import positive_dimension
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.plane import Plane
+
+if TYPE_CHECKING:
+    from forge.ir.shape import Face, Reference
 
 
 class ProfileIR:
@@ -120,7 +124,7 @@ class SketchIR:
     """
 
     name: str
-    plane: Plane
+    plane: Plane | Reference | Face
     entities: tuple[Rectangle2DIR | Circle2DIR, ...]
 
     def __post_init__(self) -> None:
@@ -129,8 +133,14 @@ class SketchIR:
             raise ForgeError(
                 "INVALID_SKETCH", "Expected a sketch name.", "model_definition"
             )
-        if not isinstance(self.plane, Plane):
-            raise ForgeError("INVALID_SKETCH", "Expected a Plane.", "model_definition")
+        from forge.ir.shape import Face, Reference
+
+        if not isinstance(self.plane, (Plane, Reference, Face)):
+            raise ForgeError(
+                "INVALID_SKETCH",
+                "Expected a Plane, object datum or Face.",
+                "model_definition",
+            )
         if not isinstance(self.entities, tuple) or not all(
             isinstance(entity, (Rectangle2DIR, Circle2DIR)) for entity in self.entities
         ):
@@ -140,10 +150,23 @@ class SketchIR:
 
     def to_dict(self) -> dict[str, object]:
         """Serialize independently of any solid or extrusion."""
+        from forge.ir.shape import Face
+
+        plane: str | dict[str, object]
+        if isinstance(self.plane, Plane):
+            plane = self.plane.value
+        elif isinstance(self.plane, Face):
+            plane = {
+                "type": "face",
+                "owner": self.plane.owner.to_dict(),
+                "selector": self.plane.selector.value,
+            }
+        else:
+            plane = {"type": "datum", **self.plane.to_dict()}
         return {
             "type": "sketch",
             "name": self.name,
-            "plane": self.plane.value,
+            "plane": plane,
             "entities": [entity.to_dict() for entity in self.entities],
         }
 

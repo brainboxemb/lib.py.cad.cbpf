@@ -43,6 +43,10 @@ class ExtrudeTranslator:
             sketch = SketchIR(name, Plane.XY, entities)
         if not sketch.entities:
             raise _unsupported()
+        if intent.through_all:
+            return ExtrudePlan(
+                sketch, ExtrudeCommand(None, "negative", through_all=True)
+            )
         lower, upper = intent.bounds()
         if intent.direction is Direction.BOTH:
             command = ExtrudeCommand(upper - lower, "symmetric")

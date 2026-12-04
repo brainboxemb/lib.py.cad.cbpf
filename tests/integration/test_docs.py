@@ -80,7 +80,10 @@ def test_public_api_and_qualified_evidence() -> None:
         "Vector",
     }
     assert "profile.extrude(distance, *, dir=None, name=None)" in reference
-    assert "sketch.extrude(distance, *, dir=None, name=None)" in reference
+    assert (
+        "sketch.extrude(distance=None, *, through_all=False, dir=None, name=None)"
+        in reference
+    )
     assert "entity.move(x=0, y=0)" in reference
     assert "shape.face(selector)" in reference
     assert "shape.copy(*, name=None)" in reference

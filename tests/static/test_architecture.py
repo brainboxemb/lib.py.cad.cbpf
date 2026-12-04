@@ -219,6 +219,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry.direction",
             "forge.ir.sketch",
+            "forge.ir.shape",
         },
         "backend/solidcraft/commands/extrude.py": {
             "dataclasses",
@@ -274,6 +275,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry.plane",
             "forge.ir.dimensions",
+            "typing",
+            "forge.ir.shape",
         },
         "ir/shape.py": {
             "forge.ir.extrude",
@@ -287,6 +290,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.box",
             "forge.ir.cylinder",
             "forge.ir.sphere",
+            "forge.ir.sketch",
         },
         "backend/__init__.py": {
             "forge.ir.pose",
@@ -352,6 +356,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.backend.solidcraft.translators",
             "forge.ir.model",
+            "forge.shared.geometry.frame",
         },
         "backend/solidcraft/commands/__init__.py": {
             "forge.backend.solidcraft.commands.box",
@@ -408,6 +413,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.ir.model",
             "forge.ir.shape",
+            "forge.ir.sketch",
         },
         "backend/solidcraft/translators/sketch.py": {
             "typing",
@@ -418,6 +424,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.primitives2d.rectangle",
             "forge.shared.diagnostics",
             "forge.ir.sketch",
+            "forge.backend.solidcraft.faces",
+            "forge.ir.shape",
         },
         "backend/solidcraft/translators/primitives3d/__init__.py": set(),
         "backend/solidcraft/translators/primitives2d/__init__.py": set(),

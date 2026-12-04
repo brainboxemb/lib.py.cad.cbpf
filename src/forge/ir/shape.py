@@ -9,6 +9,7 @@ from typing import Literal
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.sketch import SketchIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
@@ -289,6 +290,24 @@ class BooleanIR:
             raise ForgeError(
                 "INVALID_BOOLEAN",
                 "Expected two ShapeIR operands and join, cut or intersect.",
+                "model_definition",
+            )
+
+        right = self.right.geometry
+        if (
+            isinstance(right, ExtrudeIR)
+            and right.through_all
+            and (
+                self.operation != "cut"
+                or not isinstance(right.source, SketchIR)
+                or not isinstance(right.source.plane, Face)
+                or right.source.plane.owner is not self.left
+                or self.right.position != (0, 0, 0)
+            )
+        ):
+            raise ForgeError(
+                "INVALID_EXTRUDE",
+                "Through-all requires subtraction from its exact support body.",
                 "model_definition",
             )
 

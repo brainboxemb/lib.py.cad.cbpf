@@ -7,11 +7,13 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
     SketchFinishCommand,
 )
+from forge.backend.solidcraft.faces import NativeFace
 from forge.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from forge.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
 )
+from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 
@@ -27,11 +29,14 @@ class SketchTranslator:
         ]
         self._translators = {item.geometry_type: item for item in translators}
 
-    def translate(self, sketch: SketchIR) -> list[Command]:
+    def translate(
+        self, sketch: SketchIR, face: NativeFace | None = None
+    ) -> list[Command]:
         """Create, populate and finish a sketch without executing CAD.
 
         Args:
             sketch: The immutable sketch owner and its local entities.
+            face: Observed native support for an attached face sketch.
 
         Returns:
             Ordered native commands, with one create and one finish.
@@ -39,7 +44,32 @@ class SketchTranslator:
         Raises:
             ForgeError: An entity has no supported native translator.
         """
-        commands: list[Command] = [SketchCreateCommand(sketch.name, sketch.plane.value)]
+        if isinstance(sketch.plane, Face):
+            if face is None:
+                raise ForgeError(
+                    "UNBOUND_FACE",
+                    "Resolve the native support first.",
+                    "backend_translation",
+                )
+            create = SketchCreateCommand(
+                sketch.name,
+                {"face": list(face.point), "body": face.body, "index": face.index},
+                project_edges=False,
+            )
+        elif isinstance(sketch.plane, Reference):
+            frame = sketch.plane.frame()
+            create = SketchCreateCommand(
+                sketch.name,
+                {
+                    "origin": list(frame.point),
+                    "x_dir": list(frame.x),
+                    "y_dir": list(frame.y),
+                },
+                frame="component",
+            )
+        else:
+            create = SketchCreateCommand(sketch.name, sketch.plane.value)
+        commands: list[Command] = [create]
         for entity in sketch.entities:
             translator = self._translators.get(type(entity))
             if translator is None:

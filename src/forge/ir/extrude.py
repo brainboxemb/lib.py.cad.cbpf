@@ -13,8 +13,9 @@ class ExtrudeIR:
     """One solid extrusion from an immutable sketch or planar expression."""
 
     source: SketchIR | ProfileIR
-    distance: float | tuple[float, float]
+    distance: float | tuple[float, float] | None
     direction: Direction | None = None
+    through_all: bool = False
 
     def __post_init__(self) -> None:
         """Validate source and preserve scalar, symmetric or interval intent."""
@@ -22,6 +23,23 @@ class ExtrudeIR:
             raise ForgeError(
                 "INVALID_EXTRUDE", "Expected planar source.", "model_definition"
             )
+        if type(self.through_all) is not bool:
+            raise _invalid()
+        if self.through_all:
+            from forge.ir.shape import Face
+
+            if (
+                self.distance is not None
+                or self.direction is not None
+                or not isinstance(self.source, SketchIR)
+                or not isinstance(self.source.plane, Face)
+            ):
+                raise ForgeError(
+                    "INVALID_EXTRUDE",
+                    "Through-all requires a Face sketch without distance or dir.",
+                    "model_definition",
+                )
+            return
         if self.direction is not None and not isinstance(self.direction, Direction):
             raise _invalid()
         if isinstance(self.distance, tuple):
@@ -35,7 +53,8 @@ class ExtrudeIR:
             if not lower <= 0 <= upper or lower >= upper:
                 raise _invalid()
         elif (
-            not _finite(self.distance)
+            self.distance is None
+            or not _finite(self.distance)
             or self.distance == 0
             or (self.direction is not None and self.distance < 0)
         ):
@@ -43,6 +62,8 @@ class ExtrudeIR:
 
     def bounds(self) -> tuple[float, float]:
         """Resolve signed extent along the sketch normal."""
+        if self.through_all or self.distance is None:
+            raise _invalid()
         if isinstance(self.distance, tuple):
             return self.distance
         if self.direction is Direction.BOTH:
@@ -53,7 +74,7 @@ class ExtrudeIR:
 
     def to_dict(self) -> dict[str, object]:
         """Retain authored distance convention and source dependency."""
-        return {
+        result: dict[str, object] = {
             "type": "extrude",
             "source": self.source.to_dict(),
             "distance": (
@@ -63,6 +84,9 @@ class ExtrudeIR:
             ),
             "direction": self.direction.value if self.direction is not None else None,
         }
+        if self.through_all:
+            result["through_all"] = True
+        return result
 
 
 def _finite(value: object) -> bool:

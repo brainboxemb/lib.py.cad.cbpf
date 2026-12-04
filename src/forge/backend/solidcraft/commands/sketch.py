@@ -11,14 +11,18 @@ class SketchCreateCommand(Command):
     """Start an explicitly named sketch."""
 
     name: str
-    plane: str
+    plane: str | dict[str, object]
+    frame: str | None = None
+    project_edges: bool | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Return the native sketch creation request."""
-        return {
-            "command": "sketch.create",
-            "params": {"name": self.name, "plane": self.plane},
-        }
+        params: dict[str, object] = {"name": self.name, "plane": self.plane}
+        if self.frame is not None:
+            params["frame"] = self.frame
+        if self.project_edges is not None:
+            params["project_edges"] = self.project_edges
+        return {"command": "sketch.create", "params": params}
 
 
 class SketchEntityCommand(Command):

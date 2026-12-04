@@ -112,7 +112,7 @@ operations:
     symbols: [forge.Sketch.extrude]
     owner: forge.Sketch
     evidence: forge.Sketch
-    evidence_case: extrude_tube
+    evidence_case: face_through
   components.component:
     symbols: [forge.Component.__init__]
     return_type: forge.Component
@@ -216,5 +216,4 @@ operations:
     symbols: [forge.frontend.primitives3d.shape.Shape.face]
     return_type: forge.Face
     evidence: forge.Face
-    evidence_case: face_selection
-    stub: not verified
+    evidence_case: face_through

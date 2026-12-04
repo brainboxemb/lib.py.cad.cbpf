@@ -9,7 +9,7 @@ from types import TracebackType
 from forge.frontend.authoring import register, require_owned
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
-from forge.ir.shape import ShapeIR
+from forge.ir.shape import Face, Reference, ShapeIR
 from forge.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
@@ -21,14 +21,18 @@ _ACTIVE: ContextVar[Sketch | None] = ContextVar("active_sketch", default=None)
 class Sketch:
     """Collect ordered 2D entities in a single authoring context."""
 
-    def __init__(self, name: str = "Sketch", plane: Plane = Plane.XY) -> None:
-        """Create a named sketch on a standard plane.
+    def __init__(
+        self, name: str = "Sketch", plane: Plane | Reference | Face = Plane.XY
+    ) -> None:
+        """Create a named sketch on a plane, object datum or native face.
 
         Args:
             name: User-facing sketch name.
             plane: Local coordinate plane.
         """
         SketchIR(name, plane, ())
+        if isinstance(plane, (Reference, Face)):
+            require_owned(plane.owner)
         self._name = name
         self._plane = plane
         self._entities: list[Rectangle2DIR | Circle2DIR] = []
@@ -40,6 +44,8 @@ class Sketch:
         """Start the single authoring scope."""
         if self._used or _ACTIVE.get() is not None:
             raise _scope_error("Nested or reused Sketch context.")
+        if isinstance(self._plane, (Reference, Face)):
+            require_owned(self._plane.owner)
         self._used = True
         self._token = _ACTIVE.set(self)
         return self
@@ -72,8 +78,9 @@ class Sketch:
 
     def extrude(
         self,
-        distance: float | tuple[float, float],
+        distance: float | tuple[float, float] | None = None,
         *,
+        through_all: bool = False,
         dir: Direction | None = None,
         name: str | None = None,
     ) -> Shape:
@@ -81,14 +88,23 @@ class Sketch:
 
         Args:
             distance: Signed length or independent signed extent bounds in mm.
+            through_all: Deferred through extent for a same-source subtraction.
             dir: Optional explicit direction; BOTH means total thickness.
             name: Optional authored body name.
 
         Returns:
-            A new solid preserving the authored extrusion intent.
+            An extrusion Shape, or a deferred through-all tool for subtraction.
         """
         require_owned(self)
-        result = Shape(ShapeIR(ExtrudeIR(self.to_ir(), distance, dir), name=name))
+        if through_all and name is not None:
+            raise ForgeError(
+                "INVALID_EXTRUDE",
+                "A through-all tool cannot have a name.",
+                "model_definition",
+            )
+        result = Shape(
+            ShapeIR(ExtrudeIR(self.to_ir(), distance, dir, through_all), name=name)
+        )
         register(result, self)
         return result
 

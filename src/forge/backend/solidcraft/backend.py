@@ -4,6 +4,7 @@ import base64
 import json
 import logging
 import math
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -38,6 +39,7 @@ from forge.ir.pose import Matrix4, Pose
 from forge.ir.shape import Face, ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.frame import cross, dot, sub
 
 
 class SolidCraftBackend(Backend):
@@ -422,7 +424,15 @@ class SolidCraftBackend(Backend):
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")
-                sketch_id, curves = self._create_sketch(step.extrusion.sketch)
+                sketch = step.extrusion.sketch
+                face = None
+                if isinstance(sketch.plane, Face):
+                    if target is None:
+                        raise self._invalid("Missing observed face support body.")
+                    face = self._resolve_face(sketch.plane, target)
+                sketch_id, curves, normal_sign = self._create_sketch(sketch, face)
+                if command.through_all and normal_sign < 0:
+                    command = replace(command, direction="positive")
                 sketches.append(sketch_id)
                 command = command.bind_sketch(
                     sketch_id, tuple(curves[i] for i in step.extrusion.selected)
@@ -457,6 +467,12 @@ class SolidCraftBackend(Backend):
                     live,
                     isinstance(command, (MoveCommand, RotateCommand)),
                 )
+            if (
+                isinstance(command, ExtrudeCommand)
+                and command.operation != "new"
+                and identities != (target,)
+            ):
+                raise self._invalid("Attached extrusion must preserve its source body.")
             if step.expected_name is not None and identities != (step.expected_name,):
                 raise self._invalid("Native body did not preserve requested name.")
             if isinstance(command, RemoveCommand) and (
@@ -484,9 +500,25 @@ class SolidCraftBackend(Backend):
         return final, tuple(sketches), tuple(features)
 
     def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
-        identity, _ = self._create_sketch(sketch)
+        bodies: tuple[str, ...] = ()
+        features: tuple[int, ...] = ()
+        sketches: tuple[int, ...] = ()
+        face = None
+        if isinstance(sketch.plane, Face):
+            bodies, sketches, features = self._execute_solids(
+                ModelIR((sketch.plane.owner,))
+            )
+            if len(bodies) != 1:
+                raise self._invalid("Expected one native support body.")
+            face = self._resolve_face(sketch.plane, bodies[0])
+        identity, _, _ = self._create_sketch(sketch, face)
         return ExecutionResult(
-            execution_id, "solidcraft", (), self._connector.simulated, (identity,)
+            execution_id,
+            "solidcraft",
+            bodies,
+            self._connector.simulated,
+            (*sketches, identity),
+            features,
         )
 
     def _resolve_face(self, reference: Face, body: str) -> NativeFace:
@@ -499,10 +531,10 @@ class SolidCraftBackend(Backend):
         return select_face(reference, body, response)
 
     def _create_sketch(
-        self, sketch: SketchIR
-    ) -> tuple[int, tuple[tuple[str, ...], ...]]:
+        self, sketch: SketchIR, face: NativeFace | None = None
+    ) -> tuple[int, tuple[tuple[str, ...], ...], float]:
         session = self._require_session()
-        commands = self._sketch_translator.translate(sketch)
+        commands = self._sketch_translator.translate(sketch, face)
         create, finish = commands[0], commands[-1]
         self._last_commands += (create,)
         created = self._payload(session.call("execute", create.to_dict()))
@@ -513,6 +545,8 @@ class SolidCraftBackend(Backend):
             or created.get("name") != sketch.name
         ):
             raise self._invalid("Invalid sketch identity or name.")
+        if face is not None and created.get("attachment") != "exact_face":
+            raise self._invalid("Native sketch did not attach to exact face history.")
         curves: set[str] = set()
         boundaries: list[tuple[str, ...]] = []
         for command in commands[1:-1]:
@@ -541,7 +575,41 @@ class SolidCraftBackend(Backend):
             or profiles < 0
         ):
             raise self._invalid("Invalid finished sketch identity or profiles.")
-        return identity, tuple(boundaries)
+        normal_sign = 1.0
+        if face is not None:
+            inspected = self._payload(
+                session.call(
+                    "execute",
+                    {"command": "sketch.inspect", "params": {"sketch": identity}},
+                )
+            )
+            try:
+                plane = inspected["plane"]
+                origin = tuple(float(v) for v in plane["origin"])
+                x = tuple(float(v) for v in plane["x_dir"])
+                y = tuple(float(v) for v in plane["y_dir"])
+                if not all(
+                    len(v) == 3 and all(math.isfinite(a) for a in v)
+                    for v in (origin, x, y)
+                ):
+                    raise ValueError("Invalid native sketch frame.")
+                ox, oy, oz = origin
+                xx, xy, xz = x
+                yx, yy, yz = y
+                normal = cross((xx, xy, xz), (yx, yy, yz))
+                normal_sign = dot(normal, face.normal)
+                if (
+                    not math.isclose(abs(normal_sign), 1, abs_tol=1e-7)
+                    or not math.isclose(math.hypot(*x), 1, abs_tol=1e-7)
+                    or not math.isclose(math.hypot(*y), 1, abs_tol=1e-7)
+                    or abs(dot(sub((ox, oy, oz), face.point), face.normal)) > 1e-6
+                    or inspected["id"] != identity
+                    or len(inspected["curves"]) != len(curves)
+                ):
+                    raise ValueError("Native sketch frame or authored curves differ.")
+            except (KeyError, TypeError, ValueError) as error:
+                raise self._invalid(str(error)) from error
+        return identity, tuple(boundaries), normal_sign
 
     @staticmethod
     def _single_result(

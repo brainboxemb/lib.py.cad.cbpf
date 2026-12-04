@@ -9,12 +9,21 @@ from forge.backend.solidcraft.commands.command import Command
 class ExtrudeCommand(Command):
     """Extrude selected authored profiles in one native feature."""
 
-    distance: float
+    distance: float | None
     direction: str
     distance2: float | None = None
     sketch: int | None = None
     profiles: tuple[tuple[str, ...], ...] = ()
     body_name: str | None = None
+    operation: str = "new"
+    target: str | None = None
+    through_all: bool = False
+
+    def bind(self, target: str | None, tool: str | None) -> "ExtrudeCommand":
+        """Bind an explicit observed target for an attached Boolean."""
+        if tool is not None or (self.operation == "new") != (target is None):
+            raise ValueError("Invalid native extrusion target.")
+        return replace(self, target=target)
 
     def bind_sketch(
         self, identity: int, profiles: tuple[tuple[str, ...], ...]
@@ -28,10 +37,15 @@ class ExtrudeCommand(Command):
             raise ValueError("Native sketch has not been bound.")
         params: dict[str, object] = {
             "sketch": self.sketch,
-            "distance": self.distance,
             "direction": self.direction,
-            "operation": "new",
+            "operation": self.operation,
         }
+        if self.distance is not None:
+            params["distance"] = self.distance
+        if self.through_all:
+            params["through_all"] = True
+        if self.target is not None:
+            params["targets"] = [self.target]
         if self.body_name is not None:
             params["body_name"] = self.body_name
         if self.distance2 is not None:

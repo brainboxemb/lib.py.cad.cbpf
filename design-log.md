@@ -1,31 +1,38 @@
-# Step0024 — Native planar face selection
+# Step0025 — Sketch support and explicit extrusion Boolean
 
-Approved [change 0048](../docs/changes/0048-shape-face-selection.md)
-(#121), based on S23 dev 68b55f9b. The six old Forge Faces values are
-unchanged; actual unique planar owner-local normal matching replaces
-the production largest-face policy. Face carries an exact authored
-ShapeIR snapshot and selector; native index/point/history are session
-evidence. Neither authoring nor selection consumes source roots.
-No Component/Occurrence face API. No new public runtime query engine.
-
-Native model.faces response validates body identity, unique index,
-unit planar normal and real pick point. Sphere/no-match, stepped box
-ambiguity, moved/rotated/Boolean geometry have separate native proofs.
-S25 will consume this binding in a sketch; no claims about attachment
-persistence or cross-owner placement yet.
+Approved change 0049 (#121), based on S24 dev 69cfbee7. Existing
+child-first attach/on/align and Shape Boolean operators remain unchanged.
+Sketch accepts Plane, Reference or Face. Datum frames are authored
+construction references; native face support is bound from actual
+model.faces evidence and must report exact_face. Native sketch axes
+are verified against observed face plane, not guessed pick position.
+For same-source join/cut, one native extrusion with explicit target
+replaces an unnecessary cutter body. Through-all uses a deferred
+ExtrudeIR with no finite distance; only subtraction from its exact
+source is valid. Native direction into material is derived from the
+actual sketch normal and outward face normal. No height(), Depth,
+cut() or automatic modification.
 
 Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
-old frontend/selectors.py exports the same six Faces values and native
-lowering chooses largest matching planar face. DEV deliberately rejects
-ambiguity and exposes a separate Shape-owned neutral reference.
+old Sketch(on=shape,parent=Anchor.TOP) and Depth.THROUGH_ALL imply
+a cut on the attached shape. DEV uses explicit - and through_all=True
+with an actual Face or independent datum. This is a deliberate new
+public contract, not production signature compatibility.
 
-S24-L01: no curved/noncardinal or explicit point/area selectors, no
-cross-occurrence binding; revisit with topology feature use cases.
-S24-L02: native selection tested independently, not yet consumed by
-model execution. S25 adds attachment and explicit Boolean extrusion.
-S22-L01: construction datums on composite/rotated bodies remain deferred.
+S25-L01: Native face finite extrusion is currently qualified only
+as a same-source join/cut; independent new body from a native support,
+cross-body, cross-group and shifted tool dependencies remain deferred.
+Explicit standalone face sketch retains its support body.
+S25-L02: Datum sketches have no claimed persistent native topology
+link; general mixed planar/solid roots and composite datums deferred.
+S25-L03: No profile selection/patterns, parameter/property queries
+or arbitrary normals. #103 and later parameter review.
+S24-L01: no curved/noncardinal or explicit point/area selectors.
 S21-L01 (#122): copy across execution groups or nonzero inherited parent
 offsets remains unsupported. No synthetic source rebuild.
+
+Qualification pending: independent IR, scripted observed body/face/sketch
+identities, native geometry, exact support, save/reopen and upstream edit.
 
 ## Carried limitations
 

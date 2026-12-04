@@ -25,8 +25,10 @@ from forge.ir.shape import (
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
+    Face,
     ShapeIR,
 )
+from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.rotation import about_point
 
@@ -240,6 +242,15 @@ class ShapeTranslator:
             commands.append(PlannedCommand(MoveCommand(geometry.offset, None), source))
             return len(commands) - 1
         if isinstance(geometry, ExtrudeIR):
+            if geometry.through_all or (
+                isinstance(geometry.source, SketchIR)
+                and isinstance(geometry.source.plane, Face)
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Use a native face extrusion on its exact Boolean source.",
+                    "backend_translation",
+                )
             extrusion = self._extrude.translate(geometry, f"Profile{len(commands) + 1}")
             command = replace(extrusion.command, body_name=shape.name)
             commands.append(
@@ -262,6 +273,34 @@ class ShapeTranslator:
                 PlannedCommand(
                     translator.translate(geometry, position, "new", name),
                     expected_name=shape.name,
+                )
+            )
+            return len(commands) - 1
+        right_geometry = geometry.right.geometry
+        if (
+            isinstance(right_geometry, ExtrudeIR)
+            and isinstance(right_geometry.source, SketchIR)
+            and isinstance(right_geometry.source.plane, Face)
+        ):
+            if (
+                right_geometry.source.plane.owner is not geometry.left
+                or geometry.operation not in {"join", "cut"}
+                or position != (0, 0, 0)
+                or geometry.right.position != (0, 0, 0)
+                or geometry.right.name is not None
+                or id(geometry.right) in copies.dependencies
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Face extrusion requires the exact unshifted Boolean source.",
+                    "backend_translation",
+                )
+            left = self._realize(geometry.left, position, commands, copies)
+            extrusion = self._extrude.translate(right_geometry)
+            command = replace(extrusion.command, operation=geometry.operation)
+            commands.append(
+                PlannedCommand(
+                    command, left, extrusion=extrusion, expected_name=shape.name
                 )
             )
             return len(commands) - 1
