@@ -1,21 +1,27 @@
 """Public cylinder primitive."""
 
 from forge.frontend.shapes.shape import Shape
-from forge.geometry import Axis, Vector
+from forge.geometry import Anchor, Axis, Vector
 from forge.ir import CylinderIR, ShapeIR
 
 
 class Cylinder(Shape):
-    """A cylinder centered on its local XYZ origin in millimeters."""
+    """A cylinder centered by default, with an oriented bounds anchor."""
 
     def __init__(
-        self, *, d: float, h: float, axis: Axis | Vector | str = Axis.Z
+        self,
+        *,
+        d: float,
+        h: float,
+        axis: Axis | Vector | str = Axis.Z,
+        anchor: Anchor | str = Anchor.CENTER,
     ) -> None:
-        """Create a centered cylinder without executing geometry.
+        """Create a cylinder without executing geometry.
 
         Args:
             d: Positive diameter in millimeters.
             h: Positive axial height in millimeters.
             axis: Principal Axis, uppercase axis token or nonzero Cartesian Vector.
+            anchor: Bounds datum selected after orientation.
         """
-        super().__init__(ShapeIR(CylinderIR(d, h, axis)))
+        super().__init__(ShapeIR(CylinderIR(d, h, axis), anchor=anchor))

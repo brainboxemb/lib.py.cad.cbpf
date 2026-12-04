@@ -41,7 +41,7 @@
             "width": 20,
             "height": 8,
             "corner": [
-              -8,
+              -10,
               -10,
               2.5
             ],
@@ -78,7 +78,7 @@
             "width": 10,
             "height": 5,
             "corner": [
-              -3,
+              -5,
               -5,
               10.5
             ],
@@ -117,7 +117,7 @@
             "width": 30,
             "height": 5,
             "corner": [
-              -13,
+              -15,
               -15,
               -2.5
             ],
@@ -132,6 +132,41 @@
     "response": {
       "jsonrpc": "2.0",
       "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"created_bodies\":[],\"changed_bodies\":[\"FixtureBody\"],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "FixtureBody"
+            ],
+            "translate": [
+              2,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
       "result": {
         "content": [
           {

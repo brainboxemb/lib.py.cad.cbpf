@@ -44,8 +44,8 @@ def test_frontend_import_is_independent() -> None:
     code = (
         "from importlib.metadata import requires; "
         "import sys; "
-        "from forge import Axis, Box, Cylinder, Sphere, Vector; "
-        "assert not requires('forge-dev-step0007'); "
+        "from forge import Anchor, Axis, Box, Cylinder, Sphere, Vector; "
+        "assert not requires('forge-dev-step0008'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
         "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
@@ -82,6 +82,33 @@ def test_unsupported_cone() -> None:
     assert "Traceback" not in human.stderr
 
 
+def test_conflicting_anchor_is_compile_error() -> None:
+    result = subprocess.run(
+        [
+            os.environ["FORGE_CLEAN_PYTHON"],
+            "-I",
+            "-m",
+            "forge",
+            str(STEP / "examples/invalid_anchor/model.py"),
+            "--error-format",
+            "json",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 1
+    assert not result.stdout
+    diagnostic = json.loads(result.stderr)
+    assert diagnostic["code"] == "INVALID_ANCHOR"
+    assert diagnostic["phase"] == "model_definition"
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/invalid_anchor"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "diagnostic.json").write_text(result.stderr, encoding="utf-8")
+    (output / "exit_status.json").write_text(
+        json.dumps({"exit_status": result.returncode}) + "\n", encoding="utf-8"
+    )
+
+
 def test_connector_cli_uses_same_backend() -> None:
     result = subprocess.run(
         [
@@ -114,6 +141,9 @@ def test_scripted_connector_evidence() -> None:
         "overlapping_join",
         "triple_join",
         "moved_join",
+        "absolute_composite",
+        "move_cut_move",
+        "moved_composite_tool",
         "cut",
         "intersect",
         "moved_cut",
@@ -133,6 +163,10 @@ def test_scripted_connector_evidence() -> None:
         "round_through_hole",
         "round_boss",
         "curved_intersect",
+        "anchor_corner",
+        "anchored_cylinder",
+        "absolute_box",
+        "absolute_sphere",
     ):
         folder = STEP / "examples"
         if case != "single_box":
@@ -147,6 +181,9 @@ def test_scripted_connector_evidence() -> None:
         expected_ir = folder / "expected-ir.yml"
         if expected_ir.is_file() and case in {
             "moved_join",
+            "absolute_composite",
+            "move_cut_move",
+            "moved_composite_tool",
             "cylinder_z",
             "cylinder_x",
             "cylinder_y",
@@ -159,6 +196,10 @@ def test_scripted_connector_evidence() -> None:
             "round_through_hole",
             "round_boss",
             "curved_intersect",
+            "anchor_corner",
+            "anchored_cylinder",
+            "absolute_box",
+            "absolute_sphere",
         }:
             assert ir.to_dict() == json.loads(expected_ir.read_text(encoding="utf-8"))
         with forge:

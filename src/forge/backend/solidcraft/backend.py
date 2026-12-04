@@ -181,7 +181,7 @@ class SolidCraftBackend(Backend):
             or (tool is not None and tool in bodies)
         ):
             raise SolidCraftBackend._invalid(
-                "Boolean did not preserve the target and consume only its tool."
+                "Operation did not preserve the target and consume only its tool."
             )
         return target
 

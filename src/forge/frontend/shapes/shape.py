@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from forge.geometry import Anchor
 from forge.ir.shape import BooleanIR, ShapeIR
 
 __all__ = ["Shape"]
@@ -39,6 +40,9 @@ class Shape:
     def move(self, x: float = 0, y: float = 0, z: float = 0) -> Shape:
         """Return a new Shape at a relative XYZ displacement in mm.
 
+        Primitive moves set initial placement; composite moves preserve
+        an ordered body operation in history.
+
         Args:
             x: Relative displacement along X.
             y: Relative displacement along Y.
@@ -48,6 +52,30 @@ class Shape:
             A translated shape without modifying the original.
         """
         return Shape(self._intent.translated(x, y, z))
+
+    def at(
+        self,
+        x: float = 0,
+        y: float = 0,
+        z: float = 0,
+        *,
+        anchor: Anchor | str | None = None,
+    ) -> Shape:
+        """Return a shape positioned at absolute XYZ coordinates in mm.
+
+        Args:
+            x: Absolute X coordinate.
+            y: Absolute Y coordinate.
+            z: Absolute Z coordinate.
+            anchor: Primitive bounds datum; None uses the inherited local origin.
+
+        Returns:
+            A new positioned shape, preserving its original local datum.
+
+        Raises:
+            ForgeError: Invalid coordinates or an explicit composite anchor.
+        """
+        return Shape(self._intent.positioned(x, y, z, anchor))
 
     def to_ir(self) -> ShapeIR:
         """Return the immutable intent; no second tree is built."""

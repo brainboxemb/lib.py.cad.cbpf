@@ -22,9 +22,10 @@ def test_composite_binds_observed_target() -> None:
     assert result.simulated and result.backend == "solidcraft"
     assert result.created_bodies == ("FixtureBody",)
     params = [command.to_dict()["params"] for command in backend.last_commands]
-    assert [p["operation"] for p in params] == ["new", "join", "join"]
+    assert [p["operation"] for p in params[:3]] == ["new", "join", "join"]
     assert params[1]["targets"] == params[2]["targets"] == ["FixtureBody"]
-    assert [p["length"] for p in params] == [20, 10, 30]
+    assert [p["length"] for p in params[:3]] == [20, 10, 30]
+    assert params[-1] == {"bodies": ["FixtureBody"], "translate": [2, 0, 0]}
 
 
 def test_invalid_join_result() -> None:
@@ -148,7 +149,7 @@ def test_reject_unexpected_boolean_body_changes() -> None:
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(exchanges)))
     model = Box(60, 40, 10) - Box(20, 10, 20)
-    with forge, pytest.raises(ForgeError, match="Boolean did not preserve"):
+    with forge, pytest.raises(ForgeError, match="Operation did not preserve"):
         forge.execute(ModelIR((model.to_ir(),)))
 
 
