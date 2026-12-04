@@ -34,7 +34,10 @@ def test_real_contracts_and_bindings(step: Path, capsys) -> None:
         # A comma in unquoted flow YAML can parse prose as a null mapping key.
         # Apply the regression only to the current source, not historical YAML.
         for operation in operations:
-            for parameters in [operation["parameters"], *operation.get("overloads", [])]:
+            for parameters in [
+                operation["parameters"],
+                *operation.get("overloads", []),
+            ]:
                 for parameter in parameters:
                     invalid = [
                         key
