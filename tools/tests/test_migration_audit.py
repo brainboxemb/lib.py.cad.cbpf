@@ -155,9 +155,7 @@ def test_reports_lost_node_and_changed_outcome(pair: tuple[Path, Path]) -> None:
     report = audit_migration(*pair, SHA, OTHER, {OLD: NEW})
     assert not report["inventory_equal"]
     assert report["selection_deltas"]["selected"]["removed"] == [COMMON]
-    assert report["suite_deltas"]["backend.xml"]["removed"] == [
-        junit_identity(COMMON)
-    ]
+    assert report["suite_deltas"]["backend.xml"]["removed"] == [junit_identity(COMMON)]
     assert report["suite_deltas"]["tooling.xml"]["changed_outcomes"] == [
         {
             "id": "tests.test_common::test_common",
@@ -191,9 +189,7 @@ def test_stale_composition_reference_is_not_normalized_in_candidate(
         {OLD: NEW, "tests/other.py": NEW},
     ],
 )
-def test_reject_invalid_move(
-    pair: tuple[Path, Path], moves: dict[str, str]
-) -> None:
+def test_reject_invalid_move(pair: tuple[Path, Path], moves: dict[str, str]) -> None:
     with pytest.raises(ValueError):
         audit_migration(*pair, SHA, OTHER, moves)
 
