@@ -49,7 +49,7 @@ def test_missing_file(tmp_path: Path) -> None:
 def test_shape_substitution(tmp_path: Path) -> None:
     script = tmp_path / "model.py"
     script.write_text(
-        "from forge.frontend.shapes.shape import Shape\n"
+        "from forge.frontend.primitives3d.shape import Shape\n"
         "from forge.ir.shape import ShapeIR\n"
         "from forge.ir import BoxIR\n"
         "class Other(Shape):\n"

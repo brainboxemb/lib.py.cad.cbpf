@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from forge.backend.solidcraft.commands.command import BodyCommand
-from forge.geometry.frame import XYZ
+from forge.shared.geometry.frame import XYZ
 
 T = TypeVar("T")
 

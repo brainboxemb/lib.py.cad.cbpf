@@ -4,7 +4,7 @@ import json
 from typing import Any
 
 from forge.backend.solidcraft.connector import Connector
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 
 
 class SolidCraftSession:

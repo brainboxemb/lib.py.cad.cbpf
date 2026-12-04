@@ -4,8 +4,8 @@ from forge.backend.solidcraft.commands.box import BoxCommand
 from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
-from forge.geometry.frame import XYZ
 from forge.ir.box import BoxIR
+from forge.shared.geometry.frame import XYZ
 
 
 class BoxTranslator(PrimitiveTranslator[BoxIR]):

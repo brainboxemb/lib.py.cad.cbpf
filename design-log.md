@@ -1,24 +1,30 @@
-# Step0012 design log — Extrude
+# Step0013 design log — Independent bodies
 
-Status: implementation candidate; change 0031, #67.
-Base: S11 dev 41687293, full qualification 46519650317 passed.
+Status: candidate; change 0033, #73. S12 base a835a5f46bc252dbaaae012c966e5afe0f692512.
+S12 candidate run 46603042365 passed.
 
 ## Decisions
 
-- Extrusion is a solid Shape geometry node with the original planar source.
-- Signed scalar, explicit symmetric direction and independent bounds are
-  distinct authoring intent. No public point-pick selector.
-- First native slice targets standalone extrusion, explicit Sketch and
-  strictly contained planar difference. Further planar material selection
-  and ordered solid composition require separate native proof in this step.
-- Direction enum is documented and validated like other geometry types.
-- No changes to historical steps or production Forge.
+- Context-local authoring roots replace a mandatory model variable.
+- Boolean operands and transformed children are consumed by identity.
+- Existing explicit model selection remains a compatibility override.
+- ModelIR is unchanged; native execution plans track final root results.
+- Empty and multiple native result identities are represented without guessing.
+- A downstream operation still requires one live body per operand.
+- No components or copy semantics introduced.
+- Shared geometry values, frame math and diagnostics now live in
+  `forge/shared/`; top-level public exports remain unchanged. Internal
+  module paths change; shared modules never import other layers.
+
+- Frontend primitive families mirror the backend categories: `primitives2d`
+  and `primitives3d`. Sketch retains its own context; the primitive classes
+  depend on the sketch scope, never the reverse.
 
 ## Carried limitations
 
 | ID | Limitation | Trigger |
 | --- | --- | --- |
-| S6-L01 | Single surviving native body for solid roots | #44 before independent objects and Components |
+| S6-L01 | Native empty intersection rejected by SolidCraft; downstream multi-body/empty operations unsupported | #44 before broader Boolean support |
 | S6-L03 | Primitive placement resolved before native history | Feature reference proof |
 | S7-L01 | No general rotate or AxisLine | Transform/pattern use case |
 | S8-L01 | Composite bounds anchors deferred | Result bounds/topology |
@@ -35,8 +41,18 @@ Base: S11 dev 41687293, full qualification 46519650317 passed.
 
 ## Production comparison
 
-The with Sketch syntax is familiar, but the standalone result is a
-first-class model root. Scoped mutable entity handles differ from
-immutable 3D Shape transformations. No production API compatibility
-claim. Production issues #61, #267, #282, #561, #678 and #698 guide
-future region/feature identity, constraints and pattern proofs.
+Pinned production Forge main: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+This step adds implicit script-root collection to the experiment; no
+claim of production loader compatibility. Existing explicit selection
+and Shape operations remain supported. Component/Occurrence.copy()
+remains deferred. All S12 extrusion and earlier deferred gaps remain.
+
+## Native cardinality evidence
+
+Run 46615310221: independent disjoint and overlapping bodies survived
+save/reopen; split cut produced two closed 10000 mm³ bodies with the
+expected bounds and survived save/reopen. Empty intersection was explicitly
+rejected by SolidCraft (`the intersection is empty`), not represented as a
+successful zero-body result. Preserve the observed rejection and trace as
+an expected native limitation; any other error still fails qualification.
+Issue #44 stays open. No geometry emulation or implicit deletion.

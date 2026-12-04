@@ -8,15 +8,15 @@ from typing import Any
 from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
-from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.commands import Command, MoveCommand
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
-from forge.diagnostics import ForgeError
 from forge.ir.model import ModelIR
 from forge.ir.sketch import ProfileIR, SketchIR
+from forge.shared.diagnostics import ForgeError
 
 
 class SolidCraftBackend(Backend):
@@ -86,15 +86,15 @@ class SolidCraftBackend(Backend):
                     "Extrude an independent planar profile or use a named Sketch.",
                     "backend_translation",
                 )
-            plan = self._shape_translator.translate(model)
-            results: list[str] = []
+            plan, roots = self._shape_translator.plan_model(model)
+            results: list[tuple[str, ...]] = []
             live: set[str] = set()
             sketches: list[int] = []
             features: list[int] = []
             for step in plan:
-                command = step.bind(results)
-                target = results[step.target] if step.target is not None else None
-                tool = results[step.tool] if step.tool is not None else None
+                target = self._single_result(results, step.target, live)
+                tool = self._single_result(results, step.tool, live)
+                command = step.command.bind(target, tool)
                 if step.extrusion is not None:
                     if not isinstance(command, ExtrudeCommand):
                         raise self._invalid("Expected an extrusion command.")
@@ -110,21 +110,22 @@ class SolidCraftBackend(Backend):
                     if type(feature) is not int or feature < 0:
                         raise self._invalid("Invalid extrusion feature identity.")
                     features.append(feature)
-                identity = self._result_body(response, target, tool)
-                if target is None and identity in live:
-                    raise self._invalid("New body reused a live identity.")
+                identities = self._result_bodies(
+                    response, target, tool, live, isinstance(command, MoveCommand)
+                )
+                if target is not None:
+                    live.remove(target)
                 if tool is not None:
                     live.remove(tool)
-                live.add(identity)
-                if not live.issubset(response["bodies"]):
-                    raise self._invalid("A live result body disappeared.")
-                results.append(identity)
-            if not results or live != {results[-1]}:
-                raise self._invalid("Expected exactly one surviving model result.")
+                live.update(identities)
+                results.append(identities)
+            final = tuple(name for root in roots for name in results[root])
+            if len(final) != len(set(final)) or live != set(final):
+                raise self._invalid("Unexpected surviving model results.")
             return ExecutionResult(
                 execution_id,
                 "solidcraft",
-                (results[-1],),
+                final,
                 self._connector.simulated,
                 tuple(sketches),
                 tuple(features),
@@ -233,9 +234,28 @@ class SolidCraftBackend(Backend):
         return identity, tuple(boundaries)
 
     @staticmethod
-    def _result_body(
-        response: dict[str, Any], target: str | None, tool: str | None
-    ) -> str:
+    def _single_result(
+        results: list[tuple[str, ...]], index: int | None, live: set[str]
+    ) -> str | None:
+        if index is None:
+            return None
+        identities = results[index]
+        if len(identities) != 1 or identities[0] not in live:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Operation requires exactly one live operand body.",
+                "backend_execution",
+            )
+        return identities[0]
+
+    @staticmethod
+    def _result_bodies(
+        response: dict[str, Any],
+        target: str | None,
+        tool: str | None,
+        live: set[str],
+        move: bool,
+    ) -> tuple[str, ...]:
         created = response.get("created_bodies")
         changed = response.get("changed_bodies")
         removed = response.get("removed_bodies")
@@ -246,27 +266,39 @@ class SolidCraftBackend(Backend):
             or not isinstance(removed, list)
             or not isinstance(bodies, list)
             or not all(
-                isinstance(name, str) and name
+                all(isinstance(name, str) and name for name in names)
+                and len(set(names)) == len(names)
                 for names in (created, changed, removed, bodies)
-                for name in names
             )
         ):
             raise SolidCraftBackend._invalid("Missing body identity lists.")
         if target is None:
-            if len(created) != 1 or changed or removed or created[0] not in bodies:
+            if len(created) != 1 or changed or removed:
                 raise SolidCraftBackend._invalid("Expected exactly one new body.")
-            return created[0]
+            result = tuple(created)
+        else:
+            allowed = {target} if tool is None else {target, tool}
+            if (
+                not set(changed) <= {target}
+                or not set(removed) <= allowed
+                or (tool is not None and tool not in removed)
+                or set(changed).intersection(removed)
+            ):
+                raise SolidCraftBackend._invalid(
+                    "Operation did not consume only its tool and update its target."
+                )
+            retained = () if target in removed else (target,)
+            result = (*retained, *created)
+            if move and (created or target in removed):
+                raise SolidCraftBackend._invalid("Move must preserve body identity.")
         if (
-            created
-            or changed not in ([], [target])
-            or removed != ([tool] if tool is not None else [])
-            or target not in bodies
-            or (tool is not None and tool in bodies)
+            set(created).intersection(live)
+            or not set(result) <= set(bodies)
+            or set(removed).intersection(bodies)
+            or not (live - set(removed)) <= set(bodies)
         ):
-            raise SolidCraftBackend._invalid(
-                "Operation did not preserve the target and consume only its tool."
-            )
-        return target
+            raise SolidCraftBackend._invalid("Inconsistent observed body identities.")
+        return result
 
     def _require_session(self) -> SolidCraftSession:
         if not self._active or self._session is None:

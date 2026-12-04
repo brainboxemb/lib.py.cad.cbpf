@@ -3,7 +3,7 @@
 import math
 from dataclasses import dataclass
 
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)

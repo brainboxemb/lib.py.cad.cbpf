@@ -1,16 +1,15 @@
-# Step0012 — Extrude
+# Step0013 — Independent bodies
 
-See [change 0031](../docs/changes/0031-extrude.md) and [design log](design-log.md).
+See [change 0033](../docs/changes/0033-independent-bodies.md) and [design log](design-log.md).
 
 ~~~python
-from forge import Circle2D, Direction, Rectangle2D
+from forge import Box, Cylinder
 
-profile = Rectangle2D(60, 40) - Circle2D(d=20)
-model = profile.extrude(40, dir=Direction.BOTH)
+base = Box(60, 40, 10)
+pin = Cylinder(d=10, h=30).move(x=40)
 ~~~
 
-Explicit named sketches also support extrude. Signed distance, symmetric
-total thickness, and independent signed bounds preserve distinct intent.
-S12 is a candidate until native geometry, history and reopen checks pass.
+No required model variable. Existing explicit model scripts remain valid.
+Independent bodies are not implicitly joined.
 
-Install independently with `python -m pip install ./step0012`.
+Install independently with `python -m pip install ./step0013`.

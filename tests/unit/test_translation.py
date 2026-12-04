@@ -1,6 +1,6 @@
 import pytest
 
-from forge import Box, ForgeError
+from forge import Box
 from forge.backend.solidcraft.commands import BoxCommand
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import BoxIR, ModelIR, ShapeIR
@@ -82,11 +82,12 @@ def test_two_composite_unions_are_not_flattened() -> None:
     ]
 
 
-def test_reject_multiple_objects() -> None:
+def test_plan_multiple_objects() -> None:
     box = ShapeIR(BoxIR(1, 2, 3))
-    with pytest.raises(ForgeError) as caught:
-        ShapeTranslator().translate(ModelIR((box, box)))
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    plan, roots = ShapeTranslator().plan_model(ModelIR((box, box)))
+    assert roots == (0, 1)
+    assert [step.command.body_name for step in plan] == ["Box", "Box2"]
+    assert all(step.target is None for step in plan)
 
 
 def test_composite_tool_is_not_flattened() -> None:

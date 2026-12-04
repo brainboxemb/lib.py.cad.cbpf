@@ -7,10 +7,12 @@ from pathlib import Path
 from types import TracebackType
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
-from forge.diagnostics import ForgeError
-from forge.frontend.shapes.shape import Shape
-from forge.frontend.sketch import Shape2D, Sketch
+from forge.frontend.authoring import collect_roots
+from forge.frontend.primitives2d.shape import Shape2D
+from forge.frontend.primitives3d.shape import Shape
+from forge.frontend.sketch import Sketch
 from forge.ir.model import ModelIR
+from forge.shared.diagnostics import ForgeError
 
 
 class Forge:
@@ -72,7 +74,7 @@ class Forge:
                 self._active = False
 
     def load_model(self, path: Path) -> ModelIR:
-        """Execute a trusted Python file defining a Shape, Shape2D or Sketch named model.
+        """Execute a trusted Python file and collect independent geometry roots.
 
         Args:
             path: Path to the Python model script.
@@ -96,11 +98,20 @@ class Forge:
             raise diagnostic from error
 
         try:
-            namespace = runpy.run_path(str(path))
+            with collect_roots() as roots:
+                namespace = runpy.run_path(str(path))
+            if "model" not in namespace and roots:
+                return ModelIR(
+                    tuple(
+                        obj.to_ir()
+                        for obj in roots.values()
+                        if isinstance(obj, (Shape, Shape2D, Sketch))
+                    )
+                )
             if "model" not in namespace:
                 raise ForgeError(
                     "MODEL_MISSING",
-                    "Define a variable named model containing a Shape, Shape2D or Sketch object.",
+                    "Create a Shape, Shape2D or Sketch object in the model script.",
                     "model_load",
                 )
             model = namespace["model"]

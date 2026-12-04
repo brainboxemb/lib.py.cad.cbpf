@@ -136,7 +136,7 @@ def _fixture(case: str) -> list:
     return json.loads((folder / "connector-fixture.json").read_text(encoding="utf-8"))
 
 
-def test_reject_unexpected_boolean_body_changes() -> None:
+def test_split_boolean_body_changes() -> None:
     exchanges = _fixture("cut")
     exchanges[-1]["response"]["result"]["content"][0]["text"] = json.dumps(
         {
@@ -149,8 +149,9 @@ def test_reject_unexpected_boolean_body_changes() -> None:
     forge = Forge()
     forge.configure_backend(SolidCraftBackend(connector=StubConnector(exchanges)))
     model = Box(60, 40, 10) - Box(20, 10, 20)
-    with forge, pytest.raises(ForgeError, match="Operation did not preserve"):
-        forge.execute(ModelIR((model.to_ir(),)))
+    with forge:
+        result = forge.execute(ModelIR((model.to_ir(),)))
+    assert result.created_bodies == ("FixtureBody", "Split")
 
 
 def test_composite_tool_consumes_only_observed_tool() -> None:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import Enum
 
-from forge.diagnostics import ForgeError
+from forge.shared.diagnostics import ForgeError
 
 
 class Anchor(str, Enum):

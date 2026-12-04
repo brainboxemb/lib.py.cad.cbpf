@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from forge.diagnostics import ForgeError
-from forge.geometry import Anchor
+from forge.frontend.authoring import register
 from forge.ir.shape import AlignmentIR, AttachmentIR, BooleanIR, Reference, ShapeIR
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Anchor
 
 __all__ = ["Shape"]
 
@@ -15,12 +16,15 @@ class Shape:
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
         self._intent = intent
+        register(self)
 
     def __add__(self, other: Shape) -> Shape:
         """Create a composite Shape by Boolean union."""
         if not isinstance(other, Shape):
             return NotImplemented
-        return Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir())))
+        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir())))
+        register(result, self, other)
+        return result
 
     def __or__(self, other: Shape) -> Shape:
         """Alias for Boolean union (+)."""
@@ -30,13 +34,17 @@ class Shape:
         """Subtract the right shape from the left shape."""
         if not isinstance(other, Shape):
             return NotImplemented
-        return Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut")))
+        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut")))
+        register(result, self, other)
+        return result
 
     def __and__(self, other: Shape) -> Shape:
         """Keep the geometry shared by both shapes."""
         if not isinstance(other, Shape):
             return NotImplemented
-        return Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect")))
+        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect")))
+        register(result, self, other)
+        return result
 
     def move(self, x: float = 0, y: float = 0, z: float = 0) -> Shape:
         """Return a new Shape at a relative XYZ displacement in mm.
@@ -52,7 +60,9 @@ class Shape:
         Returns:
             A translated shape without modifying the original.
         """
-        return Shape(self._intent.translated(x, y, z))
+        result = Shape(self._intent.translated(x, y, z))
+        register(result, self)
+        return result
 
     def at(
         self,
@@ -76,7 +86,9 @@ class Shape:
         Raises:
             ForgeError: Invalid coordinates or an explicit composite anchor.
         """
-        return Shape(self._intent.positioned(x, y, z, anchor))
+        result = Shape(self._intent.positioned(x, y, z, anchor))
+        register(result, self)
+        return result
 
     def attach(self, target: Reference, child: Reference) -> Shape:
         """Mate two object-owned datums, returning a new positioned child.
@@ -97,7 +109,9 @@ class Shape:
                 "Child reference must belong to this shape.",
                 "model_definition",
             )
-        return Shape(ShapeIR(AttachmentIR(target, child)))
+        result = Shape(ShapeIR(AttachmentIR(target, child)))
+        register(result, self)
+        return result
 
     def on(self, target: Reference, *, x: float = 0, y: float = 0) -> Shape:
         """Place the local bottom on a target datum with local XY offsets.
@@ -110,7 +124,9 @@ class Shape:
         Returns:
             A new oriented child, without an implicit Boolean.
         """
-        return Shape(ShapeIR(AttachmentIR(target, self.bottom, (x, y))))
+        result = Shape(ShapeIR(AttachmentIR(target, self.bottom, (x, y))))
+        register(result, self)
+        return result
 
     def align(self, target: Reference, child: Reference) -> Shape:
         """Align parallel datum planes while retaining child orientation.
@@ -131,7 +147,9 @@ class Shape:
                 "Child reference must belong to this shape.",
                 "model_definition",
             )
-        return Shape(ShapeIR(AlignmentIR(target, child)))
+        result = Shape(ShapeIR(AlignmentIR(target, child)))
+        register(result, self)
+        return result
 
     @property
     def origin(self) -> Reference:

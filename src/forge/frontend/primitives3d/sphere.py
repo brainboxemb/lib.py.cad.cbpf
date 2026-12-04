@@ -1,8 +1,8 @@
 """Public sphere primitive."""
 
-from forge.frontend.shapes.shape import Shape
-from forge.geometry import Anchor
+from forge.frontend.primitives3d.shape import Shape
 from forge.ir import ShapeIR, SphereIR
+from forge.shared.geometry import Anchor
 
 
 class Sphere(Shape):

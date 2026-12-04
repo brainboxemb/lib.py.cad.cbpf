@@ -1,8 +1,8 @@
 """Public cylinder primitive."""
 
-from forge.frontend.shapes.shape import Shape
-from forge.geometry import Anchor, Axis, Vector
+from forge.frontend.primitives3d.shape import Shape
 from forge.ir import CylinderIR, ShapeIR
+from forge.shared.geometry import Anchor, Axis, Vector
 
 
 class Cylinder(Shape):

@@ -13,10 +13,10 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
-from forge.diagnostics import ForgeError
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
+from forge.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
@@ -56,14 +56,30 @@ class ShapeTranslator:
         self._translators = {item.geometry_type: item for item in translators}
 
     def translate(self, model: ModelIR) -> list[PlannedCommand]:
-        """Plan the single solid root; reject sketches and multiple roots."""
-        if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
+        """Plan independent solid roots in declaration order."""
+        return self.plan_model(model)[0]
+
+    def plan_model(
+        self, model: ModelIR
+    ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
+        """Return ordered commands and the final result index of each root."""
+        commands: list[PlannedCommand] = []
+        roots: list[int] = []
+        if not model.objects:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0012 supports exactly one geometry root.",
+                "Expected at least one solid root.",
                 "backend_translation",
             )
-        return self.translate_shape(model.objects[0])
+        for obj in model.objects:
+            if not isinstance(obj, ShapeIR):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Mixed or multiple planar roots are not supported.",
+                    "backend_translation",
+                )
+            roots.append(self._realize(obj, (0, 0, 0), commands))
+        return commands, tuple(roots)
 
     def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
         """Plan the root; the final command produces the root result."""

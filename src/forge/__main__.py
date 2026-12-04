@@ -7,8 +7,8 @@ from contextlib import redirect_stdout
 from dataclasses import asdict
 from pathlib import Path
 
-from forge.diagnostics import ForgeError
 from forge.forge import Forge
+from forge.shared.diagnostics import ForgeError
 
 
 def main() -> None:
