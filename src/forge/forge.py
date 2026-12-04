@@ -31,8 +31,13 @@ class Forge:
         exc: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Release the backend when leaving the context."""
-        self.close()
+        """Release the backend without masking an original execution error."""
+        try:
+            self.close()
+        except ForgeError as cleanup_error:
+            if exc is None:
+                raise
+            exc.add_note(str(cleanup_error))
 
     def configure_backend(self, backend: Backend) -> None:
         """Select a backend without opening its runtime.

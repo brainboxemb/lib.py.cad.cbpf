@@ -1,15 +1,15 @@
-# Step0004 design log — Typed Boolean and placement intent
+# Step0005 design log — Common Shape and composite execution
 
 Retrospective record based on this snapshot's README and repository design decisions. Added during S6; no historical implementation change.
 
 ## Accepted decisions
 
-Ordered BooleanIR and TranslationIR preserve the authored tree. + and | mean union. Relative move records intent only.
+One immutable ShapeIR stores geometry and local placement. BooleanIR retains operands. Forge coordinates execution; the real backend and session run with a native or scripted connector.
 
 ## Limitations at this step
 
-Both inherited backends reject new join and move intent. Parallel frontend and IR classes are historical.
+Connected primitive unions must succeed in traversal order with one native body. Geometric moves are not separate native history features. Components, anchors and faces are not yet modeled.
 
 ## Follow-up / supersession
 
-Execution and common immutable ShapeIR are introduced in S5 (change 0016, #33); cut/intersect follow in S6.
+Mixed ordered operations in S6; multi-body and empty results are reviewed under #44. Anchor/face/component and history proofs remain deferred. See changes 0016–0018 and 0021.

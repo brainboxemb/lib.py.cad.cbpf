@@ -3,12 +3,14 @@
 import base64
 import json
 import math
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
 from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.translation import SolidCraftTranslator
 from forge.diagnostics import ForgeError
@@ -23,10 +25,14 @@ class SolidCraftBackend(Backend):
         command: tuple[str, ...] = ("solidcraft-cli",),
         *,
         workspace: Path | None = None,
+        connector: Connector | None = None,
     ) -> None:
         """Configure the executable and native filesystem permission boundary."""
-        self._command = command
-        self._workspace = (workspace or Path.cwd()).resolve()
+        self._connector = (
+            connector
+            if connector is not None
+            else SolidCraftConnector(command, (workspace or Path.cwd()).resolve())
+        )
         self._translator = SolidCraftTranslator()
         self._session: SolidCraftSession | None = None
         self._active = False
@@ -50,7 +56,7 @@ class SolidCraftBackend(Backend):
     def open(self) -> None:
         """Start a new native design session if not already active."""
         if not self._active:
-            self._session = SolidCraftSession(self._command, self._workspace)
+            self._session = SolidCraftSession(self._connector)
             self._last_commands = ()
             self._session.open()
             self._active = True
@@ -69,17 +75,21 @@ class SolidCraftBackend(Backend):
         execution_id = str(uuid4())
         self._last_commands = ()
         try:
-            self._last_commands = tuple(self._translator.translate(model))
-            names: list[str] = []
-            for command in self._last_commands:
-                created = self._payload(session.call("execute", command.to_dict()))
-                identities = created.get("created_bodies")
-                if not isinstance(identities, list) or not all(
-                    isinstance(name, str) for name in identities
-                ):
-                    raise self._invalid("Missing created body identities.")
-                names.extend(identities)
-            return ExecutionResult(execution_id, "solidcraft", tuple(names))
+            plan = self._translator.translate(model)
+            target: str | None = None
+            for command in plan:
+                if command.operation == "join":
+                    if target is None:
+                        raise self._invalid("Join requires an observed target.")
+                    command = replace(command, body_name=target)
+                self._last_commands += (command,)
+                response = self._payload(session.call("execute", command.to_dict()))
+                target = self._result_body(response, target)
+            if target is None:
+                raise self._invalid("No model result.")
+            return ExecutionResult(
+                execution_id, "solidcraft", (target,), self._connector.simulated
+            )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
             raise
@@ -131,6 +141,32 @@ class SolidCraftBackend(Backend):
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise self._invalid("Invalid PNG response.")
         return png
+
+    @staticmethod
+    def _result_body(response: dict[str, Any], target: str | None) -> str:
+        created = response.get("created_bodies")
+        if not isinstance(created, list) or not all(
+            isinstance(name, str) and name for name in created
+        ):
+            raise SolidCraftBackend._invalid("Missing created body identities.")
+        if target is None:
+            if len(created) != 1:
+                raise SolidCraftBackend._invalid("Expected exactly one new body.")
+            return created[0]
+        changed = response.get("changed_bodies")
+        removed = response.get("removed_bodies")
+        bodies = response.get("bodies")
+        if (
+            created
+            or changed != [target]
+            or removed != []
+            or not isinstance(bodies, list)
+            or target not in bodies
+        ):
+            raise SolidCraftBackend._invalid(
+                "Join did not report the same modified target without new bodies."
+            )
+        return target
 
     def _require_session(self) -> SolidCraftSession:
         if not self._active or self._session is None:

@@ -4,11 +4,10 @@ import math
 from dataclasses import dataclass
 
 from forge.diagnostics import invalid_dimension
-from forge.ir.shape import ShapeIR
 
 
 @dataclass(frozen=True)
-class BoxIR(ShapeIR):
+class BoxIR:
     """Immutable box centered on the XYZ origin, in millimeters.
 
     Attributes:

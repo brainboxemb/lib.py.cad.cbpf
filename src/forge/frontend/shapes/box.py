@@ -1,7 +1,7 @@
 """Public CAD primitives."""
 
 from forge.frontend.shapes.shape import Shape
-from forge.ir import BoxIR
+from forge.ir import BoxIR, ShapeIR
 
 
 class Box(Shape):
@@ -21,8 +21,4 @@ class Box(Shape):
         Raises:
             ForgeError: A dimension is not a finite positive number.
         """
-        self._ir = BoxIR(length, width, height)
-
-    def to_ir(self) -> BoxIR:
-        """Return the immutable backend-independent box definition."""
-        return self._ir
+        super().__init__(ShapeIR(BoxIR(length, width, height)))

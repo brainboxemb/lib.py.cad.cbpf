@@ -7,7 +7,7 @@ from forge.ir import BoxIR
 
 
 def test_box_intent() -> None:
-    ir = Box(60, 40, 10).to_ir()
+    ir = Box(60, 40, 10).to_ir().geometry
     assert ir == BoxIR(60.0, 40.0, 10.0)
     assert all(type(value) is float for value in (ir.length, ir.width, ir.height))
     with pytest.raises(FrozenInstanceError):
