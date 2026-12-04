@@ -44,6 +44,7 @@ def test_configuration_preserves_exact_model_intent():
         ('active="Medium"', 'active="Missing"'),
         ("(60, 0, True)", "(60, 0, 1)"),
         ("(60, 0, True)", "(60, 0)"),
+        ("(60, 0, True)", "60"),
         ("(size_mm, installed, pin)", "(size_mm, size_mm, pin)"),
         ("(installed, 1)", "(Parameter('installed', 0, unit=''), 1)"),
     ],
@@ -90,4 +91,14 @@ model.configure(active="Medium", columns=(size_mm, pin),
     )
     with pytest.raises(ForgeError) as caught:
         compile_model_source(duplicate, "duplicate.py")
+    assert caught.value.code == "INVALID_CONFIGURATION"
+
+
+def test_configuration_cannot_be_silently_discarded_by_later_geometry():
+    """Given: A completed configured final body.
+    When: Author additional geometry consuming that configured body.
+    Then: Reject the operation rather than dropping the configuration.
+    """
+    with pytest.raises(ForgeError) as caught:
+        compile_model_source(_SOURCE + "\nbody = body.move(x=20)\n", "late.py")
     assert caught.value.code == "INVALID_CONFIGURATION"

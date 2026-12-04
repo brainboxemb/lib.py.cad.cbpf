@@ -186,9 +186,19 @@ def test_native_installed_drive_on_actual_clamp_ring(
         )["sketch"]
         for center, start, end, clockwise in (
             ([0, 0], ["outer_x", "outer_y"], ["outer_x", "-outer_y"], False),
-            (["lip_x", "-lip_y"], ["outer_x", "-outer_y"], ["inner_x", "-inner_y"], False),
+            (
+                ["lip_x", "-lip_y"],
+                ["outer_x", "-outer_y"],
+                ["inner_x", "-inner_y"],
+                False,
+            ),
             ([0, 0], ["inner_x", "-inner_y"], ["inner_x", "inner_y"], True),
-            (["lip_x", "lip_y"], ["inner_x", "inner_y"], ["outer_x", "outer_y"], False),
+            (
+                ["lip_x", "lip_y"],
+                ["inner_x", "inner_y"],
+                ["outer_x", "outer_y"],
+                False,
+            ),
         ):
             query(
                 backend,
@@ -203,7 +213,9 @@ def test_native_installed_drive_on_actual_clamp_ring(
         )
         query(backend, "config.configure", {"params": ["installed"]})
         query(backend, "config.row", {"name": "Default", "rename": "Normal"})
-        query(backend, "config.row", {"name": "Normal", "values": {"param:installed": "0"}})
+        query(
+            backend, "config.row", {"name": "Normal", "values": {"param:installed": "0"}}
+        )
         _drive(backend, query, False)
         result = query(backend, "config.activate", {"row": "Normal"})
         assert result["errors"] == [] and result["matches"]

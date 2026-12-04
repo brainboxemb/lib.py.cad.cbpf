@@ -19,6 +19,8 @@ def configuration(
     drives: dict[str, tuple[Parameter, Cell]] | None,
 ) -> ConfigurationIR:
     """Convert exact authored handles; do not resolve native names here."""
+    if not isinstance(columns, (tuple, list)):
+        raise invalid_configuration("Expected ordered configuration columns.")
     normalized: list[Column] = []
     for column in columns:
         if isinstance(column, Parameter) and isinstance(column.ir, ParameterIR):
@@ -29,6 +31,8 @@ def configuration(
             raise invalid_configuration("Expected Parameter or completed Feature.")
     if not isinstance(rows, dict) or not isinstance(drives, (dict, type(None))):
         raise invalid_configuration("Expected mappings for rows and drives.")
+    if any(not isinstance(cells, (tuple, list)) for cells in rows.values()):
+        raise invalid_configuration("Expected ordered row cells.")
     rules = []
     for name, pair in (drives or {}).items():
         if not isinstance(pair, (tuple, list)) or len(pair) != 2:

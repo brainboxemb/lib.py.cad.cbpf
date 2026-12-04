@@ -63,6 +63,7 @@ def apply_configuration(
     first = config.rows[0][0]
     if first != "Default":
         send(ConfigurationCommand("config.row", {"name": "Default", "rename": first}))
+    expected_rows = {}
     for row, cells in config.rows:
         values = {
             key: _expression(cell, units[column.name])
@@ -70,28 +71,23 @@ def apply_configuration(
             else ("true" if cell else "false")
             for column, key, cell in zip(config.columns, keys, cells, strict=True)
         }
+        expected_rows[row] = values
         send(ConfigurationCommand("config.row", {"name": row, "values": values}))
+    expected_rules = []
     for index, drive in enumerate(config.drives):
-        send(
-            ConfigurationCommand(
-                "config.rule",
-                {
-                    "rule": {
-                        "id": f"drive_{index}",
-                        "name": drive.name,
-                        "enabled": False,
-                        "condition": {"type": "always"},
-                        "effect": {
-                            "type": "drive_parameter",
-                            "parameter": drive.parameter.name,
-                            "expression": _expression(
-                                drive.value, units[drive.parameter.name]
-                            ),
-                        },
-                    }
-                },
-            )
-        )
+        rule = {
+            "id": f"drive_{index}",
+            "name": drive.name,
+            "enabled": False,
+            "condition": {"type": "always"},
+            "effect": {
+                "type": "drive_parameter",
+                "parameter": drive.parameter.name,
+                "expression": _expression(drive.value, units[drive.parameter.name]),
+            },
+        }
+        expected_rules.append(rule)
+        send(ConfigurationCommand("config.rule", {"rule": rule}))
     active = send(ConfigurationCommand("config.activate", {"row": config.active}))
     if (
         active.get("errors") != []
@@ -107,7 +103,9 @@ def apply_configuration(
         != [row for row, _ in config.rows]
         or [rule["name"] for rule in table.get("rules", [])]
         != [drive.name for drive in config.drives]
-        or any(rule["enabled"] for rule in table.get("rules", []))
+        or {row["name"]: row["values"] for row in table.get("rows", [])}
+        != expected_rows
+        or table.get("rules") != expected_rules
     ):
         raise _invalid("Native configuration state differs from authored intent.")
 

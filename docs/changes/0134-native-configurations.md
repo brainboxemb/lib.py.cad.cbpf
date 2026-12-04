@@ -143,3 +143,10 @@ extension during S90 or claim continuous interpolation. Native angle and bore
 are independently measured via analytic ring volume, bounds and radii at both
 supported binary states. The real clamp's additional slot/dovetail features
 remain CAD consumer acceptance.
+
+Component independent-child native proof 47383522341 green (79 selected
+native); source examples for Component.configure and three feature lookup
+forms passed. Initial native Hole suppression also passed 47382515904.
+Strengthen table observation to compare stored cell expressions and rule
+payloads, not only names; invalid row shape and discarded configuration tests
+are additive. Clamp ring proofs pending.
