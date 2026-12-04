@@ -57,46 +57,6 @@ STEP = Path(__file__).resolve().parents[2]
             (65, 5, 10),
             4,
         ),
-        (
-            "mirror_xy",
-            "mirror_xy/model.py",
-            6000,
-            (7, 8, -35),
-            (17, 28, -5),
-            3,
-        ),
-        (
-            "mirror_xz",
-            "mirror_xz/model.py",
-            6000,
-            (7, -28, 5),
-            (17, -8, 35),
-            3,
-        ),
-        (
-            "mirror_move",
-            "mirror_move/model.py",
-            6000,
-            (-12, 8, 5),
-            (-2, 28, 35),
-            4,
-        ),
-        (
-            "mirror_shape",
-            "mirror_shape/model.py",
-            24000 - 160 * math.pi,
-            (-30, -20, -5),
-            (30, 20, 5),
-            4,
-        ),
-        (
-            "mirror_hole_probe",
-            "mirror_hole_probe/model.py",
-            24000 - 160 * math.pi,
-            (-30, -20, -5),
-            (30, 20, 5),
-            5,
-        ),
         ("move", "move/model.py", 500, (-2, -7, 4), (8, 3, 9), 1),
         ("join", "join/model.py", 3700, (-10, -10, -2.5), (10, 10, 10.5), 2),
         (
@@ -390,6 +350,63 @@ STEP = Path(__file__).resolve().parents[2]
     ],
 )
 def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -> None:
+    _verify_shape_example(case, example, volume, minimum, maximum, count)
+
+
+@pytest.mark.parametrize(
+    ("case", "example", "volume", "minimum", "maximum", "count"),
+    [
+        (
+            "mirror_xy",
+            "mirror_xy/model.py",
+            6000,
+            (7, 8, -35),
+            (17, 28, -5),
+            3,
+        ),
+        (
+            "mirror_xz",
+            "mirror_xz/model.py",
+            6000,
+            (7, -28, 5),
+            (17, -8, 35),
+            3,
+        ),
+        (
+            "mirror_move",
+            "mirror_move/model.py",
+            6000,
+            (-12, 8, 5),
+            (-2, 28, 35),
+            4,
+        ),
+        (
+            "mirror_shape",
+            "mirror_shape/model.py",
+            24000 - 160 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 5),
+            4,
+        ),
+        (
+            "mirror_hole_probe",
+            "mirror_hole_probe/model.py",
+            24000 - 160 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 5),
+            5,
+        ),
+    ],
+)
+@pytest.mark.verifies(
+    "VER-SC-BMIRROR-NATIVE-EXAMPLES", id="TEST-SC-BMIRROR-NATIVE-EXAMPLES"
+)
+def test_real_solidcraft_mirror(case, example, volume, minimum, maximum, count) -> None:
+    """Run only the existing five body mirror examples with unchanged proofs."""
+    _verify_shape_example(case, example, volume, minimum, maximum, count)
+
+
+def _verify_shape_example(case, example, volume, minimum, maximum, count) -> None:
     evidence = Path(os.environ["FORGE_EVIDENCE"])
     output = evidence / "examples" / case
     output.mkdir(parents=True, exist_ok=True)

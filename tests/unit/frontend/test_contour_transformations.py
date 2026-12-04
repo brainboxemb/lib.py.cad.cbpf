@@ -17,6 +17,7 @@ from forge.ir.scalar import scalar_value
 from forge.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR
 
 
+@pytest.mark.verifies("VER-CMIRROR-OWNED-COPY", id="TEST-CMIRROR-OWNED-COPY")
 def test_independent_owned_copy_and_mirror():
     """Keep copied sketch contours independent.
 
@@ -47,6 +48,7 @@ def test_independent_owned_copy_and_mirror():
     assert third.vertices[0].point == (-2, 3)
 
 
+@pytest.mark.verifies("VER-CMIRROR-STANDALONE", id="TEST-CMIRROR-STANDALONE")
 def test_standalone_moved_arc_mirror_preserves_source_and_offset():
     """Reflect a moved standalone arc contour.
 
@@ -70,6 +72,7 @@ def test_standalone_moved_arc_mirror_preserves_source_and_offset():
     assert seed.to_ir().to_dict()["position"] == [0, 0]
 
 
+@pytest.mark.verifies("VER-CMIRROR-INVALID-OWNER", id="TEST-CMIRROR-INVALID-OWNER")
 def test_contour_transform_scope_is_explicit():
     """Reject transformations outside the contour owner.
 
