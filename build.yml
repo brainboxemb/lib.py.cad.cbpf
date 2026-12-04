@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/421-archive-parked-milestone
+branch: probe/294-boolean-edge-lineage
 steps: [step0092]
-layers: [static]
+layers: [static, unit, integration, backend]
 run_strategy: fail-fast
+model_collections: [edge-lineage]
+risk_reason: "Isolated diagnostic only; observe native Boolean adjacency before public API design."
