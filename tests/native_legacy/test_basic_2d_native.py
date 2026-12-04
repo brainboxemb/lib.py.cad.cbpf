@@ -125,9 +125,9 @@ def test_direct_native_basic_profile_contract(kind, native_case, native_query):
             "parameters.add",
             {"name": "size_mm", "expression": 10, "unit": "mm"},
         )
-        sketch = native_query(backend, "sketch.create", {"name": "Probe", "plane": "XY"})[
-            "sketch"
-        ]
+        sketch = native_query(
+            backend, "sketch.create", {"name": "Probe", "plane": "XY"}
+        )["sketch"]
         if kind == "polygon":
             result = native_query(
                 backend,
