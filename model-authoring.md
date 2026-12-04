@@ -124,7 +124,7 @@ resolve to exactly one applied cut of the receiver's current Hole/Boolean histor
 References across other modifiers or copied bodies and multiple source groups
 are not qualified by this step. The native backend owns the
 actual feature identity. The optional feature() context is for explicit named
-history; future suppression/configuration and component export are separate
+history; suppression/configuration and component export are separate
 capabilities, not prerequisites for a pattern.
 
 
@@ -354,6 +354,49 @@ tray = tray + Boss(d=6, h=boss_height_mm, hole_d=2.5).on(
 
 Each successive Boss binds the current receiver. Other face-relative plastic
 operations and symbolic placement coordinates are not supported by this slice.
+
+## Native configurations and feature suppression (S90 candidate)
+
+Configure the final authored root, after its geometry has been defined:
+
+```python
+from forge import BOTTOM, Box, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+installed = Parameter("installed", 0, unit="")
+body = Box(size_mm, 20, 4 + installed * 2, anchor=BOTTOM, name="Plate")
+cutter = Cylinder(d=5, h=20)
+with feature("panel_pin") as pin:
+    body = body - cutter
+body.configure(
+    active="Medium",
+    columns=(size_mm, installed, pin),
+    rows={
+        "Small": (60, 0, True),
+        "Medium": (80, 0, True),
+        "Large": (100, 0, False),
+    },
+    drives={"Installed": (installed, 1)},
+)
+```
+
+Columns refer to the exact editable parameter or named history feature.
+Numeric cells use the parameter's declared display unit; native expression
+strings are also accepted subject to native validation. True in a feature
+column means suppressed; False means enabled. A drive starts disabled and
+overrides one parameter when enabled; activation applies the selected row
+and the current drive state, without rerunning the Python model.
+Use `with feature("panel_pin", suppressed=True):` for one initially
+suppressed cut without a table.
+
+For reusable components configure the completed document root, not the
+component build() method. A completed component or occurrence supports
+`feature("panel_pin")`; use `model.child("Right").feature("panel_pin")`
+for a selected child. Linked occurrences share their definition's feature
+history; independent suppression requires independent definitions.
+Native timeline joins, multi-operation feature groups, MitCAD configuration,
+and GUI automation are outside this scope. Check the matching qualification
+before consuming this candidate.
 
 ## Check the selected revision
 

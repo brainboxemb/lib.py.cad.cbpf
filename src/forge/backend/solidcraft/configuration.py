@@ -33,10 +33,12 @@ def apply_configuration(
     params = []
     features = []
     keys = []
+    targets: dict[str, dict[str, object]] = {}
     for column in config.columns:
         if isinstance(column, ParameterIR):
             params.append(column.name)
             keys.append(f"param:{column.name}")
+            targets[keys[-1]] = {"param": column.name}
         else:
             binding = names.get(id(column))
             if binding is None:
@@ -51,6 +53,7 @@ def apply_configuration(
                 )
             features.append(name)
             keys.append(f"suppress:{name}")
+            targets[keys[-1]] = {"suppress": identity}
     options: dict[str, object] = {}
     if params:
         options["params"] = params
@@ -105,7 +108,13 @@ def apply_configuration(
         != [drive.name for drive in config.drives]
         or {row["name"]: row["values"] for row in table.get("rows", [])}
         != expected_rows
-        or table.get("rules") != expected_rules
+        or [
+            {key: value for key, value in rule.items() if key != "length_unit"}
+            for rule in table.get("rules", [])
+        ]
+        != expected_rules
+        or {target["key"]: target["target"] for target in table.get("targets", [])}
+        != targets
     ):
         raise _invalid(
             f"Native configuration state differs from authored intent: "
