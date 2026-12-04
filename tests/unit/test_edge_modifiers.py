@@ -165,3 +165,26 @@ def test_group_selects_union_without_dropping_invalid_member():
     assert select_edges(right + top + right, edges, faces) == (1, 2)
     with pytest.raises(ForgeError):
         select_edges(top + Edges.from_faces(Faces.BOTTOM), edges, faces)
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+@pytest.mark.parametrize("chain", [False, True])
+def test_tangent_chain_intent_and_native_command(kind, chain):
+    from forge.backend.solidcraft.translators import ShapeTranslator
+    from forge.ir.model import ModelIR
+
+    body = Box(80, 50, 15)
+    shape = getattr(body, kind)(1, tangent_chain=chain)
+    ir = shape.to_ir()
+    assert ir.geometry.tangent_chain is chain
+    assert ir.to_dict()["geometry"].get("tangent_chain", False) is chain
+    command = ShapeTranslator().translate(ModelIR((ir,)))[-1].command
+    bound = command.bind("Body", None).bind_edges((1,))
+    assert bound.to_dict()["params"]["tangent_chain"] is chain
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+@pytest.mark.parametrize("value", [1, None, "true"])
+def test_tangent_chain_requires_boolean(kind, value):
+    with pytest.raises(ForgeError):
+        getattr(Box(80, 50, 15), kind)(1, tangent_chain=value)

@@ -52,6 +52,7 @@ class Plan:
             modifier = shape.geometry
             if (
                 modifier.kind != "fillet"
+                or modifier.tangent_chain
                 or modifier.edges.kind != "vertical"
                 or shape.position != (0, 0, 0)
                 or shape.name != modifier.source.name

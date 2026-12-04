@@ -1,3 +1,3 @@
-# Step0066 — Intuitive standard sketch plane orientation
+# Step0067 — Explicit native tangent-chain propagation
 
-Change 0089, #268. Candidate: deliberate XZ convention correction. Use the same local directional authoring on every sketch; preserve right-handed frames and independent geometry regressions. Qualification pending.
+Change 0090, #272. Candidate pending qualification. Exact selection remains the default; native propagation is explicit.

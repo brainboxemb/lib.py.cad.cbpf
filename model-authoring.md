@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Version:** S66 (change 0089). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Version:** S67 (change 0090). Use this guide with the matching qualified snapshot. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -258,3 +258,7 @@ Left and Down reverse the local directions. They never mean global 3D translatio
 ```
 
 Migration from S65 or earlier: for a geometry-preserving XZ conversion, negate local v (including arc through/end and profile-pick v coordinates), swap Up/Down, and negate signed extrusion or swap explicit positive/negative direction. For a signed interval (lo, hi), use (-hi, -lo). Direction.BOTH is unchanged. Do not negate world coordinates, or remap attached or reference sketch frames. XY/YZ remain unchanged. Review geometry and native saved-edit behavior; do not silently repin old models.
+
+## Native tangent propagation (S67)
+
+By default fillet and chamfer modify exactly the selected edges. Add `tangent_chain=True` to request native propagation along smooth continuations, e.g. around a pre-existing inside-corner fillet. This is separate from composing explicit selections with +. Sharp joins stop the tangent chain. Native feasibility depends on geometry; Mitcad does not yet support the opt-in. Production Forge relied on the native default true, so opt in when migrating that behavior.

@@ -1064,6 +1064,7 @@ class EdgeModifierIR(SourceOperationIR):
     kind: Literal["fillet", "chamfer"] = "fillet"
     distance2: ScalarValue | None = None
     flip: bool = False
+    tangent_chain: bool = False
 
     def __post_init__(self) -> None:
         """Validate the source, dimensions and asymmetric chamfer intent."""
@@ -1072,6 +1073,7 @@ class EdgeModifierIR(SourceOperationIR):
             or not isinstance(self.edges, Edges)
             or self.kind not in ("fillet", "chamfer")
             or type(self.flip) is not bool
+            or type(self.tangent_chain) is not bool
             or (self.kind == "fillet" and self.distance2 is not None)
             or (self.flip and self.distance2 is None)
         ):
@@ -1103,6 +1105,8 @@ class EdgeModifierIR(SourceOperationIR):
         if self.distance2 is not None:
             result["distance2"] = dimension_dict(self.distance2)
             result["flip"] = self.flip
+        if self.tangent_chain:
+            result["tangent_chain"] = True
         return result
 
 

@@ -591,6 +591,7 @@ class ShapeTranslator:
                             else native_scalar(geometry.distance2)
                         ),
                         flip=geometry.flip,
+                        tangent_chain=geometry.tangent_chain,
                     ),
                     source,
                     expected_name=shape.name,

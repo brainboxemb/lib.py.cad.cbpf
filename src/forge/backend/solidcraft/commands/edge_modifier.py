@@ -18,6 +18,7 @@ class EdgeModifierCommand(Command):
     kind: Literal["fillet", "chamfer"] = "fillet"
     distance2: float | str | None = None
     flip: bool = False
+    tangent_chain: bool = False
 
     def bind(self, target: str | None, tool: str | None) -> "EdgeModifierCommand":
         """Bind exactly one live body."""
@@ -45,7 +46,7 @@ class EdgeModifierCommand(Command):
         params: dict[str, object] = {
             "body": self.body,
             "edges": picks,
-            "tangent_chain": False,
+            "tangent_chain": self.tangent_chain,
         }
         if self.kind == "fillet":
             params.update(radius=self.size, fit="exact")
