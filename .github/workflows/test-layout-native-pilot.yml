@@ -37,6 +37,10 @@ jobs:
           export FORGE_EVIDENCE="$RUNNER_TEMP/layout-primary"
           mkdir -p "$FORGE_EVIDENCE/tests"
           python -m forge_dev_tools.test_layout "$owner" "$FORGE_EVIDENCE/tests/review-inventory.json"
+          jq -e 'all(.[]; .documentation_status == "documented")' "$FORGE_EVIDENCE/tests/review-inventory.json"
+          jq -e '([.[] | select(.owner == "unit.ir")] | length) == 3' "$FORGE_EVIDENCE/tests/review-inventory.json"
+          python -m ruff check "$owner/tests"
+          python -m ruff format --diff "$owner/tests"
           cd "$owner"
           python -m pytest tests/unit --junitxml="$FORGE_EVIDENCE/tests/unit.xml" -q
           test ! -f "$FORGE_EVIDENCE/runtime-batch.json"
