@@ -1,29 +1,32 @@
-# Step0010 — On and Align
+# Step0011 — Sketch
 
-See [change 0029](../docs/changes/0029-on-and-align.md) and
+See [change 0030](../docs/changes/0030-first-class-sketch.md) and
 [design log](design-log.md).
 
 ~~~python
-from forge import Box, Cylinder
+from forge import Circle2D, Plane, Rectangle2D, Sketch
 
-plate = Box(60, 40, 10)
-pin = Cylinder(d=8, h=20)
-model = plate + pin.on(plate.top, x=10, y=5)
+with Sketch(name="Plate", plane=Plane.XY) as sketch:
+    Rectangle2D(60, 40)
+    Circle2D(d=8).move(x=-20)
+    Circle2D(d=8).move(x=20)
+
+model = sketch
 ~~~
 
-On mates the local bottom and applies XY offsets in the target datum frame.
-Align translates along the common plane normal without rotation.
+One standalone named Sketch owns three authored 2D entities. They
+are not solid shapes. The context freezes immutable SketchIR on exit.
+No extrusion, implicit Boolean or native topology selection.
+Install independently with `python -m pip install ./step0011`.
+
+Independent planar authoring (IR inspection in S11):
 
 ~~~python
-from forge import Box
+from forge import Rectangle2D, Circle2D
 
-a = Box(60, 40, 10)
-b = Box(20, 40, 20).move(x=40, y=5)
-model = b.align(a.top, b.top)
+rectangle = Rectangle2D(60, 40)
+circle = Circle2D(d=20)
+model = rectangle - circle
 ~~~
 
-The second example realizes only the aligned child. The target is an
-immutable construction reference, not an implicit body. Both methods
-remain independent of Boolean operations and actual native face queries.
-
-Install independently with `python -m pip install ./step0010`.
+Native material realization and extrusion are deferred to S12.

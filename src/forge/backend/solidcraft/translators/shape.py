@@ -1,56 +1,62 @@
-"""Lower ordered Boolean geometry to native commands and result references."""
+"""Plan ordered solid Booleans and body moves without executing CAD."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
+from typing import Any
 
-from forge.backend.solidcraft.commands import (
-    BoxCommand,
-    CombineCommand,
-    CylinderCommand,
-    MoveCommand,
-    SphereCommand,
+from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
+from forge.backend.solidcraft.translators.primitives3d.cylinder import (
+    CylinderTranslator,
 )
+from forge.backend.solidcraft.translators.primitives3d.primitive import (
+    PrimitiveTranslator,
+)
+from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.diagnostics import ForgeError
-from forge.geometry import Axis
-from forge.ir.box import BoxIR
-from forge.ir.cylinder import CylinderIR
 from forge.ir.model import ModelIR
 from forge.ir.shape import BodyMoveIR, BooleanIR, ShapeIR
-from forge.ir.sphere import SphereIR
-
-NativeCommand = (
-    BoxCommand | CylinderCommand | SphereCommand | CombineCommand | MoveCommand
-)
 
 
 @dataclass(frozen=True)
 class PlannedCommand:
     """One native command with indices of prior observed body results."""
 
-    command: NativeCommand
+    command: Command
     target: int | None = None
     tool: int | None = None
 
-    def bind(self, results: list[str]) -> NativeCommand:
-        """Bind native identities without predicting body names."""
-        if isinstance(self.command, CombineCommand):
-            assert self.target is not None and self.tool is not None
-            return replace(
-                self.command, target=results[self.target], tool=results[self.tool]
-            )
-        if self.target is not None:
-            return replace(self.command, body_name=results[self.target])
-        return self.command
+    def bind(self, results: list[str]) -> Command:
+        """Resolve dependency indices against preceding observed body results.
+
+        Args:
+            results: Actual native body identities in command order.
+
+        Returns:
+            The command with its required native inputs bound.
+        """
+        target = results[self.target] if self.target is not None else None
+        tool = results[self.tool] if self.tool is not None else None
+        return self.command.bind(target, tool)
 
 
-class SolidCraftTranslator:
+class ShapeTranslator:
     """Preserve dependencies and local placements in a pure command plan."""
 
+    def __init__(self) -> None:
+        """Install supported 3D primitive translators for this instance."""
+        translators: list[PrimitiveTranslator[Any]] = [
+            BoxTranslator(),
+            CylinderTranslator(),
+            SphereTranslator(),
+        ]
+        self._translators = {item.geometry_type: item for item in translators}
+
     def translate(self, model: ModelIR) -> list[PlannedCommand]:
-        """Translate exactly one geometry root."""
-        if len(model.objects) != 1:
+        """Plan the single solid root; reject sketches and multiple roots."""
+        if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0010 supports exactly one geometry root.",
+                "Step0011 supports exactly one geometry root.",
                 "backend_translation",
             )
         return self.translate_shape(model.objects[0])
@@ -67,6 +73,11 @@ class SolidCraftTranslator:
         parent: tuple[float, float, float],
         commands: list[PlannedCommand],
     ) -> int:
+        """Append a subtree's commands and return its final result index.
+
+        The parent offset is accumulated once. Composite moves are native
+        operations on an already realized body, not flattened transforms.
+        """
         position = _position(shape, parent)
         geometry = shape.geometry
         if isinstance(geometry, BodyMoveIR):
@@ -75,16 +86,13 @@ class SolidCraftTranslator:
             return len(commands) - 1
         if not isinstance(geometry, BooleanIR):
             geometry = shape.primitive_geometry()
-            name = (
-                "Box"
-                if isinstance(geometry, BoxIR)
-                else "Cylinder"
-                if isinstance(geometry, CylinderIR)
-                else "Sphere"
-            )
+            translator = self._primitive_translator(geometry)
+            name = translator.name
             if commands:
                 name += str(len(commands) + 1)
-            commands.append(PlannedCommand(_primitive(geometry, position, "new", name)))
+            commands.append(
+                PlannedCommand(translator.translate(geometry, position, "new", name))
+            )
             return len(commands) - 1
         # A union can use its completed right subtree as the native target.
         # This preserves the authored grouping without a temporary primitive body.
@@ -106,12 +114,18 @@ class SolidCraftTranslator:
         target: int,
         commands: list[PlannedCommand],
     ) -> int:
+        """Apply a primitive directly or realize a composite tool then combine.
+
+        The returned index identifies the operation's observed result.
+        """
         position = _position(shape, parent)
         geometry = shape.geometry
         if not isinstance(geometry, (BooleanIR, BodyMoveIR)):
+            primitive = shape.primitive_geometry()
+            translator = self._primitive_translator(primitive)
             commands.append(
                 PlannedCommand(
-                    _primitive(shape.primitive_geometry(), position, operation, None),
+                    translator.translate(primitive, position, operation, None),
                     target,
                 )
             )
@@ -119,6 +133,17 @@ class SolidCraftTranslator:
             tool = self._realize(shape, parent, commands)
             commands.append(PlannedCommand(CombineCommand(operation), target, tool))
         return len(commands) - 1
+
+    def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:
+        """Select a registered translator or fail before executing commands."""
+        translator = self._translators.get(type(geometry))
+        if translator is None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No solid translator for {type(geometry).__name__}.",
+                "backend_translation",
+            )
+        return translator
 
 
 def _position(
@@ -133,40 +158,3 @@ def _position(
     x, y, z = parent
     px, py, pz = shape.center_position()
     return (x + px, y + py, z + pz)
-
-
-def _primitive(
-    geometry: BoxIR | CylinderIR | SphereIR,
-    position: tuple[float, float, float],
-    operation: str,
-    name: str | None,
-) -> BoxCommand | CylinderCommand | SphereCommand:
-    x, y, z = position
-    if isinstance(geometry, SphereIR):
-        return SphereCommand(geometry.radius, position, name, operation)
-    if isinstance(geometry, CylinderIR):
-        axis = geometry.axis
-        if isinstance(axis, str):
-            axis = Axis(axis)
-        ux, uy, uz = axis.unit_vector()
-        half = geometry.height / 2
-        return CylinderCommand(
-            geometry.diameter,
-            geometry.height,
-            (x - half * ux, y - half * uy, z - half * uz),
-            axis.value if isinstance(axis, Axis) else (ux, uy, uz),
-            name,
-            operation,
-        )
-    return BoxCommand(
-        geometry.length,
-        geometry.width,
-        geometry.height,
-        (
-            x - geometry.length / 2,
-            y - geometry.width / 2,
-            z - geometry.height / 2,
-        ),
-        name,
-        operation,
-    )

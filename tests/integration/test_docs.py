@@ -7,17 +7,24 @@ def test_public_api_and_qualified_evidence() -> None:
     docs = Path(os.environ["FORGE_EVIDENCE"]) / "docs"
     data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
     assert [item["id"] for item in data["operations"]] == [
-        "primitives.box",
-        "primitives.cylinder",
-        "primitives.sphere",
+        "primitives2d.circle",
+        "primitives2d.move",
+        "primitives2d.rectangle",
+        "primitives3d.box",
+        "primitives3d.cylinder",
+        "primitives3d.sphere",
+        "sketch.sketch",
         "transformations.align",
         "transformations.at",
         "transformations.attach",
         "transformations.move",
         "transformations.on",
         "booleans.cut",
+        "booleans.cut2d",
         "booleans.intersect",
+        "booleans.intersect2d",
         "booleans.union",
+        "booleans.union2d",
     ]
     for item in data["operations"]:
         assert item["support"]["Frontend"] == "available"
@@ -38,7 +45,17 @@ def test_public_api_and_qualified_evidence() -> None:
     assert {item["name"] for item in data["geometry_types"]} == {
         "Anchor",
         "Axis",
+        "Plane",
         "Reference",
         "Vector",
     }
+    assert "entity.move(x=0, y=0)" in reference
     assert "BooleanIR" not in reference
+
+    geometry = {item["name"]: item for item in data["geometry_types"]}
+    assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
+    anchor = {item["name"]: item for item in geometry["Anchor"]["values"]}
+    assert len(anchor) == 29
+    assert anchor["UP"]["alias_of"] == "TOP"
+    assert anchor["DOWN"]["value"] == anchor["BOTTOM"]["value"]
+    assert all(item["description"] for item in anchor.values())

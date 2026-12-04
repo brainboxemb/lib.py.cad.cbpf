@@ -1,8 +1,8 @@
 modules: [backend.solidcraft, frontend.shapes.shape]
 symbols:
   forge.Box:
-    concept: primitives.box
-    group: Primitives
+    concept: primitives3d.box
+    group: Primitives 3D
     example: examples/model.py
     ir_evidence: ../examples/single_box/ir.json
     execution_evidence: ../examples/single_box/execution.json
@@ -72,16 +72,16 @@ symbols:
     verification_evidence: ../examples/move/verification.json
     stub_evidence: ../examples/stub_move/execution.json
   forge.Cylinder:
-    concept: primitives.cylinder
-    group: Primitives
+    concept: primitives3d.cylinder
+    group: Primitives 3D
     example: examples/cylinder_diagonal/model.py
     ir_evidence: ../examples/cylinder_diagonal/ir.json
     execution_evidence: ../examples/cylinder_diagonal/execution.json
     verification_evidence: ../examples/cylinder_diagonal/verification.json
     stub_evidence: ../examples/stub_cylinder_diagonal/execution.json
   forge.Sphere:
-    concept: primitives.sphere
-    group: Primitives
+    concept: primitives3d.sphere
+    group: Primitives 3D
     example: examples/sphere/model.py
     ir_evidence: ../examples/sphere/ir.json
     execution_evidence: ../examples/sphere/execution.json
@@ -92,4 +92,27 @@ symbols:
     group: IR inspection
   forge.ir.SphereIR:
     concept: inspection.sphere-ir
+    group: IR inspection
+  forge.Sketch:
+    concept: sketch.sketch
+    group: Sketch
+    example: examples/sketch_plate/model.py
+    ir_evidence: ../examples/sketch_plate/ir.json
+    execution_evidence: ../examples/sketch_plate/execution.json
+    verification_evidence: ../examples/sketch_plate/verification.json
+    stub_evidence: ../examples/stub_sketch_plate/execution.json
+  forge.Rectangle2D:
+    concept: primitives2d.rectangle
+    group: Primitives 2D
+  forge.Circle2D:
+    concept: primitives2d.circle
+    group: Primitives 2D
+  forge.ir.SketchIR:
+    concept: inspection.sketch-ir
+    group: IR inspection
+  forge.ir.Rectangle2DIR:
+    concept: inspection.rectangle2d-ir
+    group: IR inspection
+  forge.ir.Circle2DIR:
+    concept: inspection.circle2d-ir
     group: IR inspection

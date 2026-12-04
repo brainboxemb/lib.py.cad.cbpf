@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from forge.ir.shape import ShapeIR
+from forge.ir.sketch import ProfileIR, SketchIR
 
 
 @dataclass(frozen=True)
@@ -13,7 +14,7 @@ class ModelIR:
         objects: Geometry definitions in declaration order.
     """
 
-    objects: tuple[ShapeIR, ...]
+    objects: tuple[ShapeIR | SketchIR | ProfileIR, ...]
 
     def to_dict(self) -> dict[str, object]:
         """Return inspection data without concrete geometry dispatch."""

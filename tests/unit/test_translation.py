@@ -2,7 +2,7 @@ import pytest
 
 from forge import Box, ForgeError
 from forge.backend.solidcraft.commands import BoxCommand
-from forge.backend.solidcraft.translation import SolidCraftTranslator
+from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import BoxIR, ModelIR, ShapeIR
 
 
@@ -12,7 +12,7 @@ from forge.ir import BoxIR, ModelIR, ShapeIR
 )
 def test_box_translation(dimensions, corner) -> None:
     ir = Box(*dimensions).to_ir()
-    translator = SolidCraftTranslator()
+    translator = ShapeTranslator()
     commands = translator.translate(ModelIR((ir,)))
     assert [step.command for step in commands] == [
         BoxCommand(*dimensions, corner, "Box")
@@ -24,7 +24,7 @@ def test_nested_placement() -> None:
     a = Box(30, 30, 5)
     b = Box(20, 20, 8).move(z=6.5)
     c = Box(10, 10, 5).move(z=13)
-    translator = SolidCraftTranslator()
+    translator = ShapeTranslator()
     left = translator.translate_shape((a + b + c).move(x=2).to_ir())
     right = translator.translate_shape((a + (b + c)).move(x=2).to_ir())
     for commands in (left, right):
@@ -51,7 +51,7 @@ def test_nested_placement() -> None:
 
 def test_repeated_body_moves_preserve_history() -> None:
     a, b = Box(30, 30, 5), Box(20, 20, 5)
-    plan = SolidCraftTranslator().translate_shape((a + b).move(x=2).move(y=3).to_ir())
+    plan = ShapeTranslator().translate_shape((a + b).move(x=2).move(y=3).to_ir())
     assert [step.target for step in plan] == [None, 0, 1, 2]
     assert plan[2].bind(["Actual", "Actual"]).to_dict()["params"] == {
         "bodies": ["Actual"],
@@ -65,7 +65,7 @@ def test_repeated_body_moves_preserve_history() -> None:
 
 def test_two_composite_unions_are_not_flattened() -> None:
     a, b, c, d = (Box(n, n, n) for n in (30, 20, 10, 5))
-    plan = SolidCraftTranslator().translate_shape(((a + b) + (c + d)).to_ir())
+    plan = ShapeTranslator().translate_shape(((a + b) + (c + d)).to_ir())
     assert [step.command.operation for step in plan] == [
         "new",
         "join",
@@ -85,7 +85,7 @@ def test_two_composite_unions_are_not_flattened() -> None:
 def test_reject_multiple_objects() -> None:
     box = ShapeIR(BoxIR(1, 2, 3))
     with pytest.raises(ForgeError) as caught:
-        SolidCraftTranslator().translate(ModelIR((box, box)))
+        ShapeTranslator().translate(ModelIR((box, box)))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
 
 
@@ -93,7 +93,7 @@ def test_composite_tool_is_not_flattened() -> None:
     a = Box(60, 40, 10)
     b = Box(20, 20, 20).move(x=-5)
     c = Box(20, 20, 20).move(x=5)
-    plan = SolidCraftTranslator().translate_shape((a & (b + c)).to_ir())
+    plan = ShapeTranslator().translate_shape((a & (b + c)).to_ir())
     assert [step.command.operation for step in plan] == [
         "new",
         "new",
