@@ -278,9 +278,10 @@ def test_linked_occurrence_configuration_uses_shared_definition(
         ):
             result = query(backend, "config.activate", {"row": row})
             assert result["errors"] == [] and result["matches"]
-            assert query(backend, "timeline.inspect", {"feature": identity})[
-                "suppressed"
-            ] is suppressed
+            assert (
+                query(backend, "timeline.inspect", {"feature": identity})["suppressed"]
+                is suppressed
+            )
             bodies = backend.measure()
             assert len(bodies) in (1, 2)
             volume = (size * 20 - (0 if suppressed else math.pi * 2.5**2)) * 4
