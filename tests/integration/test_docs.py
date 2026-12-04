@@ -8,6 +8,8 @@ def test_public_api_and_qualified_evidence() -> None:
     data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
     assert [item["id"] for item in data["operations"]] == [
         "primitives.box",
+        "primitives.cylinder",
+        "primitives.sphere",
         "transformations.move",
         "booleans.cut",
         "booleans.intersect",
@@ -22,4 +24,7 @@ def test_public_api_and_qualified_evidence() -> None:
     reference = (docs / "modeling.md").read_text(encoding="utf-8")
     assert "shape.move(x=0, y=0, z=0)" in reference
     assert "Box(length, width, height)" in reference
+    assert "Cylinder(*, d, h, axis=Axis.Z)" in reference
+    assert "Vector(1, 1, 0)" in reference
+    assert "Sphere(radius)" in reference
     assert "BooleanIR" not in reference

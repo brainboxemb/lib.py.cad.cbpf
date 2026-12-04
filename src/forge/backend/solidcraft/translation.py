@@ -2,22 +2,32 @@
 
 from dataclasses import dataclass, replace
 
-from forge.backend.solidcraft.commands import BoxCommand, CombineCommand
+from forge.backend.solidcraft.commands import (
+    BoxCommand,
+    CombineCommand,
+    CylinderCommand,
+    SphereCommand,
+)
 from forge.diagnostics import ForgeError
+from forge.geometry import Axis
 from forge.ir.box import BoxIR
+from forge.ir.cylinder import CylinderIR
 from forge.ir.model import ModelIR
-from forge.ir.shape import ShapeIR
+from forge.ir.shape import BooleanIR, ShapeIR
+from forge.ir.sphere import SphereIR
 
 
 @dataclass(frozen=True)
 class PlannedCommand:
     """One native command with indices of prior observed body results."""
 
-    command: BoxCommand | CombineCommand
+    command: BoxCommand | CylinderCommand | SphereCommand | CombineCommand
     target: int | None = None
     tool: int | None = None
 
-    def bind(self, results: list[str]) -> BoxCommand | CombineCommand:
+    def bind(
+        self, results: list[str]
+    ) -> BoxCommand | CylinderCommand | SphereCommand | CombineCommand:
         """Bind native identities without predicting body names."""
         if isinstance(self.command, CombineCommand):
             assert self.target is not None and self.tool is not None
@@ -37,7 +47,7 @@ class SolidCraftTranslator:
         if len(model.objects) != 1:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Step0006 supports exactly one geometry root.",
+                "Step0007 supports exactly one geometry root.",
                 "backend_translation",
             )
         return self.translate_shape(model.objects[0])
@@ -56,10 +66,27 @@ class SolidCraftTranslator:
     ) -> int:
         position = _position(shape, parent)
         geometry = shape.geometry
-        if isinstance(geometry, BoxIR):
-            name = "Box" if not commands else f"Box{len(commands) + 1}"
-            commands.append(PlannedCommand(_box(geometry, position, "new", name)))
+        if not isinstance(geometry, BooleanIR):
+            name = (
+                "Box"
+                if isinstance(geometry, BoxIR)
+                else "Cylinder"
+                if isinstance(geometry, CylinderIR)
+                else "Sphere"
+            )
+            if commands:
+                name += str(len(commands) + 1)
+            commands.append(PlannedCommand(_primitive(geometry, position, "new", name)))
             return len(commands) - 1
+        # A union can use its completed right subtree as the native target.
+        # This preserves the authored grouping without a temporary primitive body.
+        if (
+            geometry.operation == "join"
+            and not isinstance(geometry.left.geometry, BooleanIR)
+            and isinstance(geometry.right.geometry, BooleanIR)
+        ):
+            right = self._realize(geometry.right, position, commands)
+            return self._apply(geometry.left, position, "join", right, commands)
         left = self._realize(geometry.left, position, commands)
         return self._apply(geometry.right, position, geometry.operation, left, commands)
 
@@ -73,13 +100,10 @@ class SolidCraftTranslator:
     ) -> int:
         position = _position(shape, parent)
         geometry = shape.geometry
-        if isinstance(geometry, BoxIR):
+        if not isinstance(geometry, BooleanIR):
             commands.append(
-                PlannedCommand(_box(geometry, position, operation, None), target)
+                PlannedCommand(_primitive(geometry, position, operation, None), target)
             )
-        elif operation == "join" and _all_join(shape):
-            target = self._apply(geometry.left, position, "join", target, commands)
-            return self._apply(geometry.right, position, "join", target, commands)
         else:
             tool = self._realize(shape, parent, commands)
             commands.append(PlannedCommand(CombineCommand(operation), target, tool))
@@ -100,22 +124,29 @@ def _position(
     return (x + px, y + py, z + pz)
 
 
-def _all_join(shape: ShapeIR) -> bool:
-    geometry = shape.geometry
-    return isinstance(geometry, BoxIR) or (
-        geometry.operation == "join"
-        and _all_join(geometry.left)
-        and _all_join(geometry.right)
-    )
-
-
-def _box(
-    geometry: BoxIR,
+def _primitive(
+    geometry: BoxIR | CylinderIR | SphereIR,
     position: tuple[float, float, float],
     operation: str,
     name: str | None,
-) -> BoxCommand:
+) -> BoxCommand | CylinderCommand | SphereCommand:
     x, y, z = position
+    if isinstance(geometry, SphereIR):
+        return SphereCommand(geometry.radius, position, name, operation)
+    if isinstance(geometry, CylinderIR):
+        axis = geometry.axis
+        if isinstance(axis, str):
+            axis = Axis(axis)
+        ux, uy, uz = axis.unit_vector()
+        half = geometry.height / 2
+        return CylinderCommand(
+            geometry.diameter,
+            geometry.height,
+            (x - half * ux, y - half * uy, z - half * uz),
+            axis.value if isinstance(axis, Axis) else (ux, uy, uz),
+            name,
+            operation,
+        )
     return BoxCommand(
         geometry.length,
         geometry.width,

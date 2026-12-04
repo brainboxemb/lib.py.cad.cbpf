@@ -8,18 +8,20 @@ from typing import Literal
 
 from forge.diagnostics import ForgeError
 from forge.ir.box import BoxIR
+from forge.ir.cylinder import CylinderIR
+from forge.ir.sphere import SphereIR
 
 
 @dataclass(frozen=True)
 class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
 
-    geometry: BoxIR | BooleanIR
+    geometry: BoxIR | CylinderIR | SphereIR | BooleanIR
     position: tuple[float, float, float] = (0, 0, 0)
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
-        if not isinstance(self.geometry, (BoxIR, BooleanIR)):
+        if not isinstance(self.geometry, (BoxIR, CylinderIR, SphereIR, BooleanIR)):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )

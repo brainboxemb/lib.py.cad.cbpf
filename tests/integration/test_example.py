@@ -44,18 +44,18 @@ def test_frontend_import_is_independent() -> None:
     code = (
         "from importlib.metadata import requires; "
         "import sys; "
-        "from forge import Box; "
-        "assert not requires('forge-dev-step0006'); "
+        "from forge import Axis, Box, Cylinder, Sphere, Vector; "
+        "assert not requires('forge-dev-step0007'); "
         "assert 'forge.forge' not in sys.modules; "
         "assert 'forge.backend' not in sys.modules; "
-        "assert Box(1, 2, 3).to_ir().geometry.length == 1"
+        "assert Box(1, 2, 3).to_ir().geometry.length == 1; assert Cylinder(d=2, h=3, axis=Vector(1,1,0)).to_ir().geometry.height == 3"
     )
     subprocess.run([python, "-I", "-c", code], check=True)
 
 
-def test_unsupported_sphere() -> None:
+def test_unsupported_cone() -> None:
     python = os.environ["FORGE_CLEAN_PYTHON"]
-    example = STEP / "examples/unsupported_sphere/model.py"
+    example = STEP / "examples/unsupported_cone/model.py"
     result = subprocess.run(
         [python, "-I", "-m", "forge", str(example), "--error-format", "json"],
         capture_output=True,
@@ -65,9 +65,9 @@ def test_unsupported_sphere() -> None:
     assert not result.stdout
     diagnostic = json.loads(result.stderr)
     assert diagnostic["code"] == "API_SYMBOL_UNAVAILABLE"
-    assert diagnostic["details"]["symbol"] == "Sphere"
+    assert diagnostic["details"]["symbol"] == "Cone"
     assert diagnostic["location"]["line"] == 1
-    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/unsupported_sphere"
+    output = Path(os.environ["FORGE_EVIDENCE"]) / "examples/unsupported_cone"
     output.mkdir(parents=True, exist_ok=True)
     (output / "diagnostic.json").write_text(result.stderr, encoding="utf-8")
     (output / "exit_status.json").write_text(
@@ -78,7 +78,7 @@ def test_unsupported_sphere() -> None:
     )
     assert human.returncode == 1
     assert "API_SYMBOL_UNAVAILABLE" in human.stderr
-    assert "Sphere" in human.stderr
+    assert "Cone" in human.stderr
     assert "Traceback" not in human.stderr
 
 
@@ -121,6 +121,18 @@ def test_scripted_connector_evidence() -> None:
         "composite_intersect",
         "unchanged_cut",
         "containing_intersect",
+        "cylinder_z",
+        "cylinder_x",
+        "cylinder_y",
+        "cylinder_diagonal",
+        "cylinder_scaled",
+        "cylinder_arbitrary",
+        "cylinder_negative",
+        "sphere",
+        "moved_sphere",
+        "round_through_hole",
+        "round_boss",
+        "curved_intersect",
     ):
         folder = STEP / "examples"
         if case != "single_box":
@@ -132,6 +144,23 @@ def test_scripted_connector_evidence() -> None:
         backend = SolidCraftBackend(connector=StubConnector(fixture))
         forge.configure_backend(backend)
         ir = forge.load_model(folder / "model.py")
+        expected_ir = folder / "expected-ir.yml"
+        if expected_ir.is_file() and case in {
+            "moved_join",
+            "cylinder_z",
+            "cylinder_x",
+            "cylinder_y",
+            "cylinder_diagonal",
+            "cylinder_scaled",
+            "cylinder_arbitrary",
+            "cylinder_negative",
+            "sphere",
+            "moved_sphere",
+            "round_through_hole",
+            "round_boss",
+            "curved_intersect",
+        }:
+            assert ir.to_dict() == json.loads(expected_ir.read_text(encoding="utf-8"))
         with forge:
             result = forge.execute(ir)
         assert result.backend == "solidcraft"

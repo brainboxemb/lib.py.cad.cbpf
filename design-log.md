@@ -1,51 +1,57 @@
-# Step0006 design log — Ordered Boolean operations
+# Step0007 design log — Heterogeneous primitives
 
-Status: candidate, 2026-11-30. Design change [0020](../docs/changes/0020-ordered-booleans.md).
+Status: candidate. [Approved change 0023](../docs/changes/0023-heterogeneous-primitives.md).
 
 ## Accepted decisions
 
-- A Shape owns immutable geometry and local placement; BooleanIR retains
-  left and right operand relationships. Python parentheses determine the
-  authored expression tree. No additional frontend classes.
-- Native lowering uses direct primitive operations or materializes a
-  composite tool and combines it with the target. References in the plan
-  bind to observed native identities, not predicted names.
-- Forge Engine, protocol session and connector responsibilities remain
-  unchanged. Scripted connector evidence is not native geometry proof.
+- Axis and Vector are shared neutral geometric values. Axis retains
+  uppercase tokens; Vector retains authored magnitude and normalizes
+  only for direction use. Zero is a valid vector, not a valid axis.
+- Common ShapeIR and ordered Boolean plan remain. CylinderIR and SphereIR
+  carry specific dimensions; direct typed commands map native geometry.
+- Engine, session and connector remain unchanged.
+- Approved S7-only correction: preserve authored union grouping during
+  native lowering. For a + (b + c), realize b, join c, then join a;
+  a + b + c still realizes a, joins b, then c. Two composite operands
+  are realized separately before combining. Union is commutative, so a
+  completed right subtree can serve as native target when the left
+  operand is primitive. Cut and intersection keep their operand order.
+  The native target/history may differ from S6; public API and IR do not
+  change. This correction is not applied retroactively to S0–S6.
 
-## Temporary limitations
+## Temporary limitations and follow-up
 
-| ID | Limitation | Why now | Follow-up / review trigger |
-| --- | --- | --- | --- |
-| S6-L01 | A Boolean result must retain one surviving native body and its target identity. Newly created split bodies, empty results and replaced target identities are rejected. | Qualify the basic ordered operations without prematurely designing result collections. | [#44](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/44): review before independent objects and Components, or earlier when an example needs it. |
-| S6-L02 | Box is the only supported primitive. Connected join-only subtrees may use direct additive lowering. | Keep the first mixed-Boolean proof small. | Heterogeneous primitive use cases; reassess general disconnected union semantics with #44. |
-| S6-L03 | Placement is geometric, not an independently authored native history feature. | Preserve the S5 proof. | Review explicit history and anchor/face dependencies when their use cases arrive. |
+| ID | Limitation | Review trigger |
+| --- | --- | --- |
+| S6-L01 | Single surviving native body and preserved target identity | [#44](https://github.com/brainboxemb/lib.py.cad.forge.DEV/issues/44), before independent objects and Components |
+| S6-L03 | Placement is geometric, not an authored history feature | Anchor/face/history proofs |
+| S7-L01 | No angle constructors, rotation, AxisLine or topology-selected axes | Concrete transform, revolve or pattern use case |
+| S7-L02 | No explicit anchors; centered origin only | Anchor review |
 
-These are snapshot constraints, not permanent public API invariants.
-
-## Open design questions — S6-L01 / #44
-
-A Shape may realize zero, one or several disconnected solids. Native
-body identity and geometric connectedness are distinct; inspect actual
-SolidCraft responses before deciding the representation.
-
-~~~python
-a = Box(60, 40, 10)
-b = Box(10, 50, 20)
-model = a - b
-~~~
-
-Expected geometry: two disconnected solids, 10000 mm³ each (20000 mm³
-total). This is a future acceptance case, not a supported S6 example.
-Also review complete removal, disjoint intersection, replacement
-identities and further operations on a split result.
-
-Do not equate multi-body Boolean results with independently authored
-objects or Component ownership. Carry #44 forward until a reviewed
-design and native evidence resolve it.
+S6-L02 (Box only) is addressed by this candidate; closure requires qualification.
 
 ## Qualification observations
 
-Initial candidate run 46442783777: unit, integration, documentation and
-native backend passed; static qualification failed on formatting and
-type narrowing. Full acceptance still requires all gates green.
+Native and scripted qualification pending. No claim of production parity.
+
+## Compatibility with production Forge
+
+Source baseline: brainboxemb/lib.py.solidcraft.forge main at
+b115b13ae7164dcbda48ee6910bd019b5c330fa3, frontend/primitives.py,
+frontend/selectors.py and public __init__.py.
+
+| Contract | S7 vs production | Status |
+| --- | --- | --- |
+| Cylinder(d=, h=), Sphere(radius), centered default | Same usage and geometry | Preserve |
+| Axis.X/Y/Z and uppercase string axis | Same values and meanings | Preserve |
+| Cylinder axis=Vector(x,y,z) | New public Vector and arbitrary primitive direction; old Cylinder only accepts principal axes | Extension |
+| Cylinder/Sphere/Box anchor= | Old Forge supports it; S7 does not | Deferred compatibility gap, anchor review |
+| Box(thickness=...) | Old keyword is thickness, DEV uses height since S1 | Existing signature incompatibility, not introduced in S7; review before migration |
+| AxisLine, patterns, revolve, transform, occurrence rotation | Old APIs exist; DEV does not yet expose them | Deferred, not removed from production |
+| Vector angle constructors, rotate, Euler angles | Not selected | Deferred until actual use case |
+
+Do not claim full source compatibility. Package name differs (forge vs
+scpf), and production remains untouched. S7 preserves S6's accepted
+public contracts and extends them. Record the comparison in each new
+snapshot's design log, distinguishing additions, preserved contracts,
+deferred gaps and actual breaking changes.

@@ -13,7 +13,7 @@ STEP = Path(__file__).resolve().parents[2]
 
 def test_composite_binds_observed_target() -> None:
     exchanges = _fixture("moved_join")
-    model = Box(10, 10, 5) + (Box(20, 20, 8).move(z=6.5) + Box(10, 10, 5).move(z=13))
+    model = Box(30, 30, 5) + (Box(20, 20, 8).move(z=6.5) + Box(10, 10, 5).move(z=13))
     backend = SolidCraftBackend(connector=StubConnector(exchanges))
     forge = Forge()
     forge.configure_backend(backend)
@@ -24,6 +24,7 @@ def test_composite_binds_observed_target() -> None:
     params = [command.to_dict()["params"] for command in backend.last_commands]
     assert [p["operation"] for p in params] == ["new", "join", "join"]
     assert params[1]["targets"] == params[2]["targets"] == ["FixtureBody"]
+    assert [p["length"] for p in params] == [20, 10, 30]
 
 
 def test_invalid_join_result() -> None:

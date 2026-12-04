@@ -1,10 +1,19 @@
 shape: forge.frontend.shapes.shape.Shape
 constructors:
   - forge.Box
+  - forge.Cylinder
+  - forge.Sphere
+auxiliary_types: [forge.Axis, forge.Vector]
 operations:
   primitives.box:
     symbols: [forge.Box.__init__]
     evidence: forge.Box
+  primitives.cylinder:
+    symbols: [forge.Cylinder.__init__]
+    evidence: forge.Cylinder
+  primitives.sphere:
+    symbols: [forge.Sphere.__init__]
+    evidence: forge.Sphere
   transformations.move:
     symbols: [forge.frontend.shapes.shape.Shape.move]
     evidence: forge.ir.ShapeIR

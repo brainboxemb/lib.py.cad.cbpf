@@ -1,4 +1,5 @@
 import json
+import math
 import os
 from dataclasses import asdict
 from pathlib import Path
@@ -33,7 +34,14 @@ STEP = Path(__file__).resolve().parents[2]
             (15, 15, 15.5),
             3,
         ),
-        ("moved_join", "moved_join/model.py", 4200, (-8, -10, -2.5), (12, 10, 15.5), 3),
+        (
+            "moved_join",
+            "moved_join/model.py",
+            8200,
+            (-13, -15, -2.5),
+            (17, 15, 15.5),
+            3,
+        ),
         (
             "cut",
             "cut/model.py",
@@ -88,6 +96,102 @@ STEP = Path(__file__).resolve().parents[2]
             24000,
             (-30, -20, -5),
             (30, 20, 5),
+            2,
+        ),
+        (
+            "cylinder_z",
+            "cylinder_z/model.py",
+            500 * math.pi,
+            (-5, -5, -10),
+            (5, 5, 10),
+            1,
+        ),
+        (
+            "cylinder_x",
+            "cylinder_x/model.py",
+            500 * math.pi,
+            (-10, -5, -5),
+            (10, 5, 5),
+            1,
+        ),
+        (
+            "cylinder_y",
+            "cylinder_y/model.py",
+            500 * math.pi,
+            (-5, -10, -5),
+            (5, 10, 5),
+            1,
+        ),
+        (
+            "cylinder_diagonal",
+            "cylinder_diagonal/model.py",
+            500 * math.pi,
+            (-10.606601717798213, -10.606601717798213, -5),
+            (10.606601717798213, 10.606601717798213, 5),
+            1,
+        ),
+        (
+            "cylinder_scaled",
+            "cylinder_scaled/model.py",
+            500 * math.pi,
+            (-10.606601717798213, -10.606601717798213, -5),
+            (10.606601717798213, 10.606601717798213, 5),
+            1,
+        ),
+        (
+            "cylinder_arbitrary",
+            "cylinder_arbitrary/model.py",
+            500 * math.pi,
+            (-7.490732977421401, -9.57099611189107, -11.005908780708715),
+            (7.490732977421401, 9.57099611189107, 11.005908780708715),
+            1,
+        ),
+        (
+            "cylinder_negative",
+            "cylinder_negative/model.py",
+            500 * math.pi,
+            (-5, -5, -10),
+            (5, 5, 10),
+            1,
+        ),
+        (
+            "sphere",
+            "sphere/model.py",
+            4000 * math.pi / 3,
+            (-10, -10, -10),
+            (10, 10, 10),
+            1,
+        ),
+        (
+            "moved_sphere",
+            "moved_sphere/model.py",
+            4000 * math.pi / 3,
+            (-7, -12, -4),
+            (13, 8, 16),
+            1,
+        ),
+        (
+            "round_through_hole",
+            "round_through_hole/model.py",
+            24000 - 250 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 5),
+            2,
+        ),
+        (
+            "round_boss",
+            "round_boss/model.py",
+            24000 + 375 * math.pi,
+            (-30, -20, -5),
+            (30, 20, 20),
+            2,
+        ),
+        (
+            "curved_intersect",
+            "curved_intersect/model.py",
+            2750 * math.pi / 3,
+            (-10, -10, -5),
+            (10, 10, 5),
             2,
         ),
     ],
@@ -185,7 +289,20 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         json.dumps(verification, indent=2), encoding="utf-8"
     )
     execution = json.loads((output / "execution.json").read_text(encoding="utf-8"))
-    expected_types = ["BoxCommand"] * count
+    expected_types = {
+        "cylinder_z": ["CylinderCommand"],
+        "cylinder_x": ["CylinderCommand"],
+        "cylinder_y": ["CylinderCommand"],
+        "cylinder_diagonal": ["CylinderCommand"],
+        "cylinder_scaled": ["CylinderCommand"],
+        "cylinder_arbitrary": ["CylinderCommand"],
+        "cylinder_negative": ["CylinderCommand"],
+        "sphere": ["SphereCommand"],
+        "moved_sphere": ["SphereCommand"],
+        "round_through_hole": ["BoxCommand", "CylinderCommand"],
+        "round_boss": ["BoxCommand", "CylinderCommand"],
+        "curved_intersect": ["CylinderCommand", "SphereCommand"],
+    }.get(case, ["BoxCommand"] * count)
     if case == "composite_intersect":
         expected_types[-1] = "CombineCommand"
     assert execution["command_types"] == expected_types
@@ -196,6 +313,17 @@ def test_real_solidcraft_shape(case, example, volume, minimum, maximum, count) -
         if item.get("request", {}).get("params", {}).get("name") == "execute"
     ]
     assert sent == execution["translated_commands"]
+    if case in {"triple_join", "moved_join"}:
+        params = [item["params"] for item in sent]
+        assert [p["operation"] for p in params] == ["new", "join", "join"]
+        expected_lengths = [30, 20, 10] if case == "triple_join" else [20, 10, 30]
+        assert [p["length"] for p in params] == expected_lengths
+        if case == "moved_join":
+            assert [p["corner"] for p in params] == [
+                [-8, -10, 2.5],
+                [-3, -5, 10.5],
+                [-13, -15, -2.5],
+            ]
     requests = [item["request"] for item in trace if "request" in item]
     responses = [item["response"] for item in trace if "response" in item]
     assert [item["id"] for item in requests if "id" in item] == [
