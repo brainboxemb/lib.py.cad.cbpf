@@ -178,6 +178,14 @@ def collect_results(
         plan = json.loads(selection.read_text(encoding="utf-8"))
         if plan.get("native_scope") not in {None, native_scope}:
             raise ValueError("Verification selection scope mismatch")
+        native_report = output / "tests/backend.xml"
+        selected_marked = {
+            node
+            for node in plan.get("selected", [])
+            if node.partition("[")[0] in indexed
+        }
+        if native_report.is_file() and selected_marked - cases.keys():
+            raise ValueError("Selected native verification cases lack collection evidence")
         for node in plan.get("omitted", []):
             row = indexed.get(node.partition("[")[0])
             if row is not None and node not in cases:
