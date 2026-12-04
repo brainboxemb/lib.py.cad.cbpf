@@ -36,7 +36,7 @@ from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
 from forge.ir.presentation import MaterialIR
-from forge.ir.primitives3d import BoxIR, CylinderIR
+from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.shape import (
@@ -199,7 +199,7 @@ class ShapeTranslator:
                 command = source.command
                 if (
                     isinstance(command, PatternCommand)
-                    and command.feature_source is None
+                    and not command.feature_sources
                 ):
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
@@ -369,8 +369,11 @@ class ShapeTranslator:
             copies.named_features[shape.feature_name] = index
             commands[index] = replace(commands[index], named_feature=shape.feature_name)
         if key in copies.pattern_sources:
-            copies.applied_results[key] = index
-            commands[index] = replace(commands[index], pattern_source=True)
+            indices = copies.applied_results.setdefault(key, (index,))
+            for feature_index in indices:
+                commands[feature_index] = replace(
+                    commands[feature_index], pattern_source=True
+                )
         if tracked:
             copies.results[key] = index
             self._emit_copies(shape, index, commands, copies)
@@ -434,22 +437,29 @@ class ShapeTranslator:
             if parent != (0, 0, 0) or shape.position != (0, 0, 0):
                 raise _copy_error("Pattern requires an unshifted owner-local source.")
             source = self._realize(geometry.source, parent, commands, copies)
-            feature_index = None
+            feature_indices: tuple[int, ...] = ()
             if geometry.source_step is not None:
-                feature_index = copies.applied_results.get(
-                    id(geometry.feature_source())
+                feature_indices = copies.applied_results.get(
+                    id(geometry.feature_source()), ()
                 )
+                ancestors: set[int] = set()
                 ancestor: int | None = source
-                while ancestor is not None and ancestor != feature_index:
+                while ancestor is not None:
+                    ancestors.add(ancestor)
                     ancestor = commands[ancestor].target
-                if feature_index is None or ancestor is None:
+                if not feature_indices or not set(feature_indices) <= ancestors:
                     raise _copy_error(
                         "Missing exact applied operation in native history."
+                    )
+                if len(feature_indices) > 1 and geometry.kind != "rectangular":
+                    raise _copy_error(
+                        "Composed cut patterns require a rectangular pattern."
                     )
             elif geometry.feature is not None:
                 feature_index = copies.named_features.get(geometry.feature)
                 if feature_index is None:
                     raise _copy_error("Missing named feature in source history.")
+                feature_indices = (feature_index,)
             params: dict[str, object] = {
                 "alignment": native_alignment(geometry.alignment[0]),
                 "reversed": geometry.reversed[0],
@@ -487,7 +497,7 @@ class ShapeTranslator:
             count = math.prod(int(scalar_value(v)) for v in geometry.counts)
             commands.append(
                 PlannedCommand(
-                    PatternCommand(kind, params, count, feature_index),
+                    PatternCommand(kind, params, count, feature_indices),
                     source,
                     pattern_path=geometry.path,
                 )
@@ -727,6 +737,32 @@ class ShapeTranslator:
                 "backend_translation",
             )
         right_geometry = geometry.right.geometry
+        if geometry.operation == "cut" and id(shape) in copies.pattern_sources:
+            tool = geometry.right
+            while isinstance(tool.geometry, BodyMoveIR):
+                tool = tool.geometry.source
+            if isinstance(tool.geometry, BooleanIR):
+                leaves = _composed_cut_leaves(geometry.right, position, copies)
+                if leaves is None or len(leaves) < 2 or shape.feature_name is not None:
+                    raise _copy_error(
+                        "Patterned composite cuts require an unnamed union of "
+                        "placed cylinder or cone tools."
+                    )
+                target = self._realize(geometry.left, position, commands, copies)
+                indices = []
+                for leaf, center in leaves:
+                    primitive = leaf.primitive_geometry()
+                    translator = self._primitive_translator(primitive)
+                    commands.append(
+                        PlannedCommand(
+                            translator.translate(primitive, center, "cut", None),
+                            target,
+                        )
+                    )
+                    target = len(commands) - 1
+                    indices.append(target)
+                copies.applied_results[id(shape)] = tuple(indices)
+                return target
         if isinstance(right_geometry, RevolveIR):
             if (
                 geometry.operation not in {"join", "cut"}
@@ -936,7 +972,7 @@ class _CopyPlan:
     names: set[str] = field(default_factory=set)
     named_features: dict[str, int] = field(default_factory=dict)
     pattern_sources: set[int] = field(default_factory=set)
-    applied_results: dict[int, int] = field(default_factory=dict)
+    applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
 
     def collect(self, shape: ShapeIR) -> None:
         if id(shape) in self.seen:
@@ -978,10 +1014,46 @@ class _CopyPlan:
             index += 1
 
 
+def _composed_cut_leaves(
+    shape: ShapeIR, offset: ScalarXYZ, copies: _CopyPlan
+) -> list[tuple[ShapeIR, ScalarXYZ]] | None:
+    """Distribute relative moves over an unnamed primitive union only."""
+    if (
+        id(shape) in copies.dependencies
+        or shape.name is not None
+        or shape.feature_name is not None
+        or shape.operation_name is not None
+        or shape.material is not None
+        or shape.appearance is not None
+    ):
+        return None
+    geometry = shape.geometry
+    x, y, z = offset
+    if isinstance(geometry, (CylinderIR, ConeIR)):
+        px, py, pz = shape.primitive_center_coordinates()
+        return [(shape, (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz)))]
+    px, py, pz = shape.position
+    offset = (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
+    if isinstance(geometry, BodyMoveIR):
+        dx, dy, dz = geometry.offset
+        x, y, z = offset
+        return _composed_cut_leaves(
+            geometry.source,
+            (add_scalar(x, dx), add_scalar(y, dy), add_scalar(z, dz)),
+            copies,
+        )
+    if isinstance(geometry, BooleanIR) and geometry.operation == "join":
+        left = _composed_cut_leaves(geometry.left, offset, copies)
+        right = _composed_cut_leaves(geometry.right, offset, copies)
+        if left is not None and right is not None:
+            return left + right
+    return None
+
+
 def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
     if shape.material is None and shape.appearance is None:
         return step
-    if isinstance(step.command, PatternCommand) and step.command.feature_source is None:
+    if isinstance(step.command, PatternCommand) and not step.command.feature_sources:
         raise _copy_error("Presentation requires exactly one final body.")
     return replace(
         step,
