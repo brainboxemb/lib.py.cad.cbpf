@@ -7,7 +7,9 @@ import pytest
 from forge.ir import BoxIR, ModelIR, ShapeIR
 
 
-def test_native_two_cut_features_saved_pattern(native_case, native_session, native_query):
+def test_native_two_cut_features_saved_pattern(
+    native_case, native_session, native_query
+):
     """Verify native pattern support before changing the public adapter.
 
     Given: A plate with a cylindrical bore and adjoining truncated cone cut.
