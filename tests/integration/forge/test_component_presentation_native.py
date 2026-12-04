@@ -37,14 +37,18 @@ def test_component_presentation(
             if item["command"] == "material.create"
         ]
         assert set(material_creates) == {
-            "PETG prototype", "Aluminum prototype", "Wood prototype"
+            "PETG prototype",
+            "Aluminum prototype",
+            "Wood prototype",
         }
         assert len(material_creates) == 3
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
         (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
         (output / "execution.json").write_text(
-            json.dumps({**asdict(result), "status": "passed", "commands": commands}, indent=2)
+            json.dumps(
+                {**asdict(result), "status": "passed", "commands": commands}, indent=2
+            )
         )
         (output / "verification.json").write_text(
             json.dumps(

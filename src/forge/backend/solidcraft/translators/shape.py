@@ -1098,7 +1098,10 @@ def _component_presentation(
         explicit.append((material, appearance))
         if index not in roots:
             continue
-        if isinstance(step.command, PatternCommand) and not step.command.feature_sources:
+        if (
+            isinstance(step.command, PatternCommand)
+            and not step.command.feature_sources
+        ):
             raise _copy_error("Component presentation requires single-body roots.")
         commands[index] = replace(
             step,

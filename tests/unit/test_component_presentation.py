@@ -29,9 +29,11 @@ def test_existing_factory_fields_not_intercepted():
             self.appearance = appearance
 
         def build(self):
-            return Box(10, 10, 5).with_material(
-                self.material, density_g_cm3=1.27
-            ).with_appearance(self.appearance)
+            return (
+                Box(10, 10, 5)
+                .with_material(self.material, density_g_cm3=1.27)
+                .with_appearance(self.appearance)
+            )
 
     part = Part(material="PETG", appearance="#112233")
     body = part.to_ir().objects[0]
@@ -80,24 +82,30 @@ def test_plan_explicit_copy_annotations_and_default_precedence():
     petg = Material("PETG", density_g_cm3=1.27, color="#30343B")
     with Component("Part", material=petg, appearance="#202020") as part:
         Box(10, 10, 5, name="Default")
-        seed = Box(10, 10, 6, name="Seed").with_material(
-            "Aluminum", density_g_cm3=2.7
-        ).with_appearance("#112233")
+        seed = (
+            Box(10, 10, 6, name="Seed")
+            .with_material("Aluminum", density_g_cm3=2.7)
+            .with_appearance("#112233")
+        )
         seed.copy(name="Copy").move(x=20)
         Box(10, 10, 7, name="Color").with_appearance("#FF8000")
-        Box(10, 10, 8, name="Metal").with_material(
-            "Aluminum", density_g_cm3=2.7
-        )
+        Box(10, 10, 8, name="Metal").with_material("Aluminum", density_g_cm3=2.7)
     owner = part.to_ir()
-    commands, roots = ShapeTranslator().plan_model(
-        ModelIR(owner.objects), owner=owner
-    )
+    commands, roots = ShapeTranslator().plan_model(ModelIR(owner.objects), owner=owner)
     selected = [commands[i] for i in roots]
     assert [step.material.name for step in selected] == [
-        "PETG", "Aluminum", "Aluminum", "PETG", "Aluminum"
+        "PETG",
+        "Aluminum",
+        "Aluminum",
+        "PETG",
+        "Aluminum",
     ]
     assert [step.appearance for step in selected] == [
-        "#202020", "#112233", "#112233", "#FF8000", "#202020"
+        "#202020",
+        "#112233",
+        "#112233",
+        "#FF8000",
+        "#202020",
     ]
 
 
