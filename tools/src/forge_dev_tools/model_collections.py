@@ -12,7 +12,7 @@ import pytest
 import yaml
 
 from forge_dev_tools.qualification_scope import load_scope, scoped_modules
-from forge_dev_tools.test_layout import native_modules, native_roots
+from forge_dev_tools.test_layout import layered, native_modules, native_roots
 
 
 @dataclass(frozen=True)
@@ -281,9 +281,16 @@ def _same_build_config(previous: Path, step: Path) -> bool:
 
 def _changed_paths(previous: Path, step: Path) -> tuple[str, ...]:
     def files(owner: Path) -> dict[str, Path]:
+        # Layered tests share fixtures and oracles outside the native roots.
+        # Unknown helper dependencies must not silently narrow qualification.
+        folders = (
+            (owner / "src", owner / "tests")
+            if layered(owner)
+            else (owner / "src", *native_roots(owner))
+        )
         return {
             path.relative_to(owner).as_posix(): path
-            for folder in (owner / "src", *native_roots(owner))
+            for folder in folders
             for path in folder.rglob("*")
             if path.is_file() and "__pycache__" not in path.parts
         }
