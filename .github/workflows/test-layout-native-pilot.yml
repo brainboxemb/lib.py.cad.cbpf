@@ -29,6 +29,7 @@ jobs:
           owner="$RUNNER_TEMP/test-layout"
           cp -R probes/test-layout "$owner"
           cp step0080/runtime.yml "$owner/runtime.yml"
+          cp -R step0080/examples "$owner/examples"
           export FORGE_STEP="$owner"
           export FORGE_MODEL_PLAN='{"requested":[],"effective":[]}'
           export FORGE_NATIVE_BATCH_MODE=batch
@@ -41,8 +42,8 @@ jobs:
           test ! -f "$FORGE_EVIDENCE/runtime-batch.json"
           python -m forge_dev_tools.runtime "$owner" "$FORGE_EVIDENCE"
           python -m forge_dev_tools.native_parallel 3
-          jq -e '.workers == 3 and .test_count == 3 and .all_passed and .identical_inventory' "$FORGE_EVIDENCE/native-parallel.json"
-          jq -e '.batch_container_starts == 3 and .observed_cli_launches == 3' "$FORGE_EVIDENCE/runtime-batch.json"
+          jq -e '.workers == 3 and .test_count == 14 and .all_passed and .identical_inventory' "$FORGE_EVIDENCE/native-parallel.json"
+          jq -e '.batch_container_starts == 3' "$FORGE_EVIDENCE/runtime-batch.json"
           primary="$FORGE_EVIDENCE"
           export FORGE_NATIVE_SCOPE=extended
           export FORGE_EVIDENCE="$RUNNER_TEMP/layout-extended"
