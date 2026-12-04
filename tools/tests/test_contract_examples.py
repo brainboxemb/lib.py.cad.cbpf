@@ -126,7 +126,9 @@ def test_build_job_rejects_invalid_inventory(monkeypatch, results):
 def test_build_job_propagates_worker_failure(monkeypatch, capsys):
     monkeypatch.setattr(
         "forge_dev_tools.contract_examples.subprocess.run",
-        lambda args, **kwargs: subprocess.CompletedProcess(args, 1, "", "failed source"),
+        lambda args, **kwargs: subprocess.CompletedProcess(
+            args, 1, "", "failed source"
+        ),
     )
     with pytest.raises(subprocess.CalledProcessError):
         _execute_batch("clean-python", ["source"])
