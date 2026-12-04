@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/421-archive-parked-milestone
+branch: issue/374-revolve-loft-specification
 steps: [step0092]
-layers: [static]
+layers: [static, unit, integration, docs, backend]
 run_strategy: fail-fast
+model_collections: [revolve, loft]
+risk_reason: "Map existing revolve and loft proofs without changing test inventory."

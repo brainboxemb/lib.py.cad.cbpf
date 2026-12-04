@@ -14,6 +14,7 @@ from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-SC-LOFT-EXAMPLE", id="TEST-SC-LOFT-EXAMPLE")
 def test_loft_documented_example():
     output, command = _runtime("loft_frustum")
     folder = Path(__file__).resolve().parents[2] / "examples" / "loft_frustum"
@@ -46,6 +47,7 @@ def test_loft_documented_example():
     _write(output, "session", backend.trace)
 
 
+@pytest.mark.verifies("VER-SC-LOFT-SAVED-EDIT", id="TEST-SC-LOFT-SAVED-EDIT")
 def test_loft_saved_height_and_radius():
     output, command = _runtime("loft_saved_edits")
     height = Parameter("loft_height_mm", 12)
