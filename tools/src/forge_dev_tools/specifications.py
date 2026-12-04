@@ -10,9 +10,7 @@ import yaml
 from forge_dev_tools.layout import step_name
 
 
-def generate_specifications(
-    step: Path, output: Path, api_ids: set[str]
-) -> None:
+def generate_specifications(step: Path, output: Path, api_ids: set[str]) -> None:
     """Write independent versioned specification data beside the API evidence."""
     data = load_specifications(step, api_ids)
     target = output / "specifications.json"
