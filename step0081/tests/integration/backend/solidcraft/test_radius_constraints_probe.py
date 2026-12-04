@@ -43,9 +43,7 @@ def test_native_fixed_vertex_fillet_probe(native_case, native_session, native_qu
         native_query(backend, "sketch.finish", {})
         native_query(backend, "solid.extrude", {"sketch": sketch, "distance": 10})
         (before,) = backend.measure()
-        assert before.volume_mm3 == pytest.approx(
-            (1200 - (1 - math.pi / 4) * 25) * 10
-        )
+        assert before.volume_mm3 == pytest.approx((1200 - (1 - math.pi / 4) * 25) * 10)
         changed = native_query(
             backend, "parameters.change", {"name": "radius_mm", "expression": 8}
         )
@@ -54,6 +52,4 @@ def test_native_fixed_vertex_fillet_probe(native_case, native_session, native_qu
         inspected = native_query(backend, "sketch.inspect", {"sketch": sketch})
         (output / "edited-sketch.json").write_text(json.dumps(inspected, indent=2))
         print("edited sketch:", json.dumps(inspected))
-        assert after.volume_mm3 == pytest.approx(
-            (1200 - (1 - math.pi / 4) * 64) * 10
-        )
+        assert after.volume_mm3 == pytest.approx((1200 - (1 - math.pi / 4) * 64) * 10)

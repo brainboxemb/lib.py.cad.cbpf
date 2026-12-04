@@ -43,9 +43,7 @@ def test_open_and_edit_previous_runtime_design(
         backend.save(output / "migrated_0541.sc")
 
     with native_session(output, command, "reopen-session.json") as backend:
-        native_query(
-            backend, "doc.open", {"path": str(output / "migrated_0541.sc")}
-        )
+        native_query(backend, "doc.open", {"path": str(output / "migrated_0541.sc")})
         assert backend.measure() == after
         changed = native_query(
             backend, "parameters.change", {"name": "scale_ratio", "expression": 3}

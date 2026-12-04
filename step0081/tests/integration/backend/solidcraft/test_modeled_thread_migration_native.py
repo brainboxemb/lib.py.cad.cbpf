@@ -33,9 +33,7 @@ def test_open_and_resave_previous_modeled_thread(
         backend.save(output / "migrated_0541.sc")
 
     with native_session(output, command, "reopen-session.json") as backend:
-        native_query(
-            backend, "doc.open", {"path": str(output / "migrated_0541.sc")}
-        )
+        native_query(backend, "doc.open", {"path": str(output / "migrated_0541.sc")})
         (after,) = backend.measure()
         assert after.closed
         assert after.name == body.name

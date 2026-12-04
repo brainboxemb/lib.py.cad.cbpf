@@ -52,7 +52,9 @@ def test_simple_mft_consumer_production_parity(native_case, native_query):
                 assert cut["operation"] == "cut"
                 assert cut["through_all"] is True
                 assert "distance" not in cut
-            identities = _sketch_identities(backend, result.created_sketches, native_query)
+            identities = _sketch_identities(
+                backend, result.created_sketches, native_query
+            )
             forge.save(design)
             forge.screenshot(output / "preview.png")
             target = output / reference.name
@@ -99,7 +101,10 @@ def test_simple_mft_consumer_production_parity(native_case, native_query):
         try:
             native_query(reopened, "doc.open", {"path": str(design.resolve())})
             _verify(fresh, reopened, expected, native_query)
-            assert _sketch_identities(reopened, result.created_sketches, native_query) == identities
+            assert (
+                _sketch_identities(reopened, result.created_sketches, native_query)
+                == identities
+            )
             for edit in expected["edits"]:
                 change = native_query(
                     reopened,
@@ -107,12 +112,13 @@ def test_simple_mft_consumer_production_parity(native_case, native_query):
                     {"name": edit["name"], "expression": edit["value"]},
                 )
                 assert change["errors"] == []
-                assert _table(reopened, native_query)[edit["name"]]["value"] == pytest.approx(
-                    edit["value"]
-                )
+                assert _table(reopened, native_query)[edit["name"]][
+                    "value"
+                ] == pytest.approx(edit["value"])
                 _verify(fresh, reopened, {**expected, **edit}, native_query)
                 assert (
-                    _sketch_identities(reopened, result.created_sketches, native_query) == identities
+                    _sketch_identities(reopened, result.created_sketches, native_query)
+                    == identities
                 )
             fresh.save(output / "edited.sc")
         finally:
@@ -129,7 +135,8 @@ def _blob(path):
 def _sketch_identities(backend, sketches, native_query):
     assert len(sketches) == 2
     observed = [
-        native_query(backend, "sketch.inspect", {"sketch": identity}) for identity in sketches
+        native_query(backend, "sketch.inspect", {"sketch": identity})
+        for identity in sketches
     ]
     assert [len(s["profiles"]) for s in observed] == [63, 8]
     return [
@@ -180,7 +187,9 @@ def _verify(forge, backend, expected, native_query):
                 wall["radial_direction"], abs=0.001, rel=0
             )
     assert not cylinders
-    response = native_query(backend, "assembly.mass_properties", {"every_placement": True})
+    response = native_query(
+        backend, "assembly.mass_properties", {"every_placement": True}
+    )
     (part,) = [
         b
         for occurrence in response["occurrences"]
