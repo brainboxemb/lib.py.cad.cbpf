@@ -1,3 +1,3 @@
-# Step0026 — Polygon2D and semantic contour names
+# Step0027 — Native corner rounding
 
-Approved change 0050. One native closed polyline, shared neutral contour IR, and backend-independent segment/vertex names.
+Approved change 0050. Polygon2D supports individual corner radii, native tangent arcs, and semantic identity preservation.

@@ -1,6 +1,8 @@
 """Native commands for authoring one sketch."""
 
-from dataclasses import dataclass
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
 
 from forge.backend.solidcraft.commands.command import Command
 
@@ -31,6 +33,25 @@ class SketchEntityCommand(Command):
     def curve_count(self) -> int:
         """Return the number of expected native curves."""
         raise NotImplementedError
+
+    @property
+    def semantic_names(self) -> tuple[str, ...]:
+        """Return semantic names for the curves this command creates."""
+        return ()
+
+    @property
+    def continues_boundary(self) -> bool:
+        """Whether this command extends the previous authored boundary."""
+        return False
+
+    @property
+    def insert_before(self) -> str | None:
+        """Return the existing semantic segment preceding which to insert."""
+        return None
+
+    def bind_curves(self, bindings: dict[str, str]) -> SketchEntityCommand:
+        """Bind observed curve identities, if required."""
+        return self
 
 
 @dataclass(frozen=True)
@@ -77,11 +98,57 @@ class SketchPolylineCommand(SketchEntityCommand):
         """Return the number of expected native boundary curves."""
         return len(self.points)
 
+    @property
+    def semantic_names(self) -> tuple[str, ...]:
+        """Return ordered authored names."""
+        return self.names
+
     def to_dict(self) -> dict[str, object]:
         """Return a single native polyline request."""
         return {
             "command": "sketch.line",
             "params": {"points": [list(p) for p in self.points], "closed": True},
+        }
+
+
+@dataclass(frozen=True)
+class SketchFilletCommand(SketchEntityCommand):
+    """Round one theoretical corner between observed adjacent curves."""
+
+    curve_count = 1
+    incoming: str
+    outgoing: str
+    name: str
+    radius: float
+    a: str | None = None
+    b: str | None = None
+
+    @property
+    def semantic_names(self) -> tuple[str, ...]:
+        """Return the generated arc's semantic name."""
+        return (self.name,)
+
+    @property
+    def continues_boundary(self) -> bool:
+        """Extend the existing contour rather than create a separate one."""
+        return True
+
+    @property
+    def insert_before(self) -> str:
+        """Insert the new arc immediately before the outgoing segment."""
+        return self.outgoing
+
+    def bind_curves(self, bindings: dict[str, str]) -> SketchFilletCommand:
+        """Bind both adjacent segments from actual native responses."""
+        return replace(self, a=bindings[self.incoming], b=bindings[self.outgoing])
+
+    def to_dict(self) -> dict[str, object]:
+        """Return one native independent-radius fillet request."""
+        if self.a is None or self.b is None:
+            raise ValueError("Fillet requires observed native curves.")
+        return {
+            "command": "sketch.fillet",
+            "params": {"a": self.a, "b": self.b, "radius": self.radius},
         }
 
 

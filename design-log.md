@@ -1,3 +1,26 @@
+# Step0027 — Native corner radii
+
+Approved change 0050 and naming design. The common contour IR retains the
+theoretical sharp vertex and independent radius intent. Polygon2D accepts
+(x,y,radius), including named tuples. Draw one closed polyline then bind
+each fillet to its two observed adjacent curve identities; inspect the
+resulting actual curves and preserve shortened line identities.
+Names include fillet_<vertex-name> in contour order; theoretical vertex
+names are not claimed to be physical tangent endpoints.
+One native fillet per independent radius; no silent equality constraint
+or geometric approximation. Impossible radii are native diagnostics.
+
+Production comparison pinned 538faa7e999b5b40c111d1a7c105bbceb15c7ce5:
+old Polygon2D has explicit lines and names, no per-vertex-radius tuple
+contract. DEV adds native radius intent and deterministic generated names;
+no old ids= or plane/world signature compatibility. No general sketch
+constraint or downstream edge selector API.
+
+S27-L01: line-line corner rounding only; mixed path line/arc junctions
+deferred. No general 2D Boolean lowering for contours, open paths or
+parameter expressions. Native curve identity preservation is required,
+not inferred from names. MitCAD not yet qualified.
+
 # Step0026 — Polygon2D and shared contour naming
 
 Approved changes 0050/0051, #136 and #138, 2026-12-01.

@@ -28,10 +28,7 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
-from forge.backend.solidcraft.commands.sketch import (
-    SketchEntityCommand,
-    SketchPolylineCommand,
-)
+from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -551,10 +548,21 @@ class SolidCraftBackend(Backend):
         if face is not None and created.get("attachment") != "exact_face":
             raise self._invalid("Native sketch did not attach to exact face history.")
         curves: set[str] = set()
-        boundaries: list[tuple[str, ...]] = []
+        boundaries: list[list[str]] = []
+        bindings: dict[str, str] = {}
+        verify_curves = False
         for command in commands[1:-1]:
             if not isinstance(command, SketchEntityCommand):
                 raise self._invalid("Expected a sketch entity command.")
+            if not command.continues_boundary:
+                bindings = {}
+                boundaries.append([])
+            elif not boundaries:
+                raise self._invalid("Missing preceding sketch boundary.")
+            try:
+                command = command.bind_curves(bindings)
+            except KeyError as error:
+                raise self._invalid("Missing observed sketch curve.") from error
             self._last_commands += (command,)
             result = self._payload(session.call("execute", command.to_dict()))
             ids = result.get("curves")
@@ -568,13 +576,23 @@ class SolidCraftBackend(Backend):
             ):
                 raise self._invalid("Invalid or reused sketch curve identities.")
             curves.update(ids)
-            boundaries.append(tuple(ids))
-            if isinstance(command, SketchPolylineCommand):
+            boundary = boundaries[-1]
+            if command.insert_before is not None:
+                verify_curves = True
+                index = boundary.index(bindings[command.insert_before])
+                boundary[index:index] = ids
+            else:
+                boundary.extend(ids)
+            names = command.semantic_names
+            if names:
+                if len(names) != expected or set(names).intersection(bindings):
+                    raise self._invalid("Invalid semantic curve binding.")
+                bindings.update(zip(names, ids, strict=True))
                 self._logger.info(
                     "Sketch %s contour %s bindings: %s",
                     identity,
                     len(boundaries) - 1,
-                    dict(zip(command.names, ids, strict=True)),
+                    bindings,
                 )
         self._last_commands += (finish,)
         finished = self._payload(session.call("execute", finish.to_dict()))
@@ -586,13 +604,24 @@ class SolidCraftBackend(Backend):
         ):
             raise self._invalid("Invalid finished sketch identity or profiles.")
         normal_sign = 1.0
-        if face is not None:
+        if face is not None or verify_curves:
             inspected = self._payload(
                 session.call(
                     "execute",
                     {"command": "sketch.inspect", "params": {"sketch": identity}},
                 )
             )
+            if verify_curves:
+                observed = {
+                    curve["id"]
+                    for curve in inspected["curves"]
+                    if not curve.get("construction", False)
+                }
+                if observed != curves or not profiles:
+                    raise self._invalid(
+                        "Rounded contour did not preserve native curve identities."
+                    )
+        if face is not None:
             try:
                 plane = inspected["plane"]
                 origin = tuple(float(v) for v in plane["origin"])
@@ -619,7 +648,7 @@ class SolidCraftBackend(Backend):
                     raise ValueError("Native sketch frame or authored curves differ.")
             except (KeyError, TypeError, ValueError) as error:
                 raise self._invalid(str(error)) from error
-        return identity, tuple(boundaries), normal_sign
+        return identity, tuple(tuple(boundary) for boundary in boundaries), normal_sign
 
     @staticmethod
     def _single_result(

@@ -14,5 +14,7 @@ class EntityTranslator(Generic[T], ABC):
     geometry_type: type[T]
 
     @abstractmethod
-    def translate(self, entity: T) -> SketchEntityCommand:
-        """Return the native entity command for the active sketch."""
+    def translate(
+        self, entity: T
+    ) -> SketchEntityCommand | tuple[SketchEntityCommand, ...]:
+        """Return ordered native entity commands for the active sketch."""

@@ -379,6 +379,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
         "backend/solidcraft/commands/sketch.py": {
+            "__future__",
             "dataclasses",
             "typing",
             "forge.backend.solidcraft.commands.command",

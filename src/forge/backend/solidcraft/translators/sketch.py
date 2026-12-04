@@ -82,6 +82,10 @@ class SketchTranslator:
                     f"No sketch translator for {type(entity).__name__}.",
                     "backend_translation",
                 )
-            commands.append(translator.translate(entity))
+            entity_commands = translator.translate(entity)
+            if isinstance(entity_commands, tuple):
+                commands.extend(entity_commands)
+            else:
+                commands.append(entity_commands)
         commands.append(SketchFinishCommand())
         return commands

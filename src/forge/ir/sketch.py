@@ -75,15 +75,23 @@ class ContourVertexIR:
 
     point: tuple[float, float]
     name: str
+    radius: float | None = None
 
     def __post_init__(self) -> None:
         """Validate local coordinates and semantic identity."""
         _validate_position(self.point)
         _validate_label(self.name)
+        if self.radius is not None:
+            object.__setattr__(
+                self, "radius", positive_dimension(self.radius, "radius")
+            )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the authored vertex."""
-        return {"point": list(self.point), "name": self.name}
+        result: dict[str, object] = {"point": list(self.point), "name": self.name}
+        if self.radius is not None:
+            result["radius"] = self.radius
+        return result
 
 
 @dataclass(frozen=True)
@@ -129,7 +137,19 @@ class ContourIR(ProfileIR):
             for i, vertex in enumerate(self.vertices)
         ):
             raise _invalid_contour("Zero-length contour edge.")
+        all_names = self.segment_names()
+        if len(set(all_names)) != len(all_names):
+            raise _invalid_contour("Generated fillet name collides with a segment.")
         _validate_position(self.position)
+
+    def segment_names(self) -> tuple[str, ...]:
+        """Return boundary names including intended fillet arcs."""
+        names: list[str] = []
+        for vertex, segment in zip(self.vertices, self.segments, strict=True):
+            if vertex.radius is not None:
+                names.append(f"fillet_{vertex.name}")
+            names.append(segment.name)
+        return tuple(names)
 
     def to_dict(self) -> dict[str, object]:
         """Preserve authored topology, names and local placement."""

@@ -9,7 +9,7 @@ class Contour2D(Shape2D):
 
     def segment_names(self) -> tuple[str, ...]:
         """Return authored segment names in boundary order."""
-        return tuple(s.name for s in self._contour().segments)
+        return self._contour().segment_names()
 
     def vertex_names(self) -> tuple[str, ...]:
         """Return theoretical vertex names in authoring order."""
