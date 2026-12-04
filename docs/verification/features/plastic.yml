@@ -1,0 +1,58 @@
+verifications:
+  - id: VER-PLASTIC-RECEIVER
+    verifies: [SPEC-PLASTIC-RECEIVER, features.plastic-at]
+    owner: unit.frontend
+    method: Apply each of the four typed features to a named receiving plate.
+    criteria:
+      - Exact receiver object, literal position and authored body name are retained in neutral IR.
+  - id: VER-PLASTIC-SYMBOLIC
+    verifies: [SPEC-PLASTIC-DIMENSIONS, SPEC-PLASTIC-PLACEMENT, features.boss]
+    owner: unit.frontend
+    method: Construct a symbolic-height Boss and exercise invalid applications.
+    criteria:
+      - The exact height parameter IR survives.
+      - Symbolic support Z, unplaced application and a bore equal to the boss diameter each raise ForgeError.
+  - id: VER-PLASTIC-INNER-FLOOR
+    verifies: [SPEC-PLASTIC-INNER-FLOOR, features.plastic-on]
+    owner: unit.frontend
+    method: Apply a Boss on the exact shell inner-bottom Face.
+    criteria:
+      - The exact face object, literal owner XY and serialized inner-bottom selector survive.
+      - A different receiver, Lip on the face and Boss on rim-top each raise ForgeError.
+  - id: VER-PLASTIC-DIMENSIONS
+    verifies: [SPEC-PLASTIC-DIMENSIONS]
+    owner: unit.frontend
+    method: Construct each feature with one invalid dimension and exercise two SnapFit cross-field violations.
+    criteria:
+      - Four nonpositive, nonfinite or boolean dimension inputs raise INVALID_DIMENSION.
+      - An equal catch and arm length or nonperpendicular hook raises INVALID_PLASTIC_FEATURE.
+      - All six errors are reported in model_definition before native execution.
+  - id: VER-SC-PLASTIC-POINT-LINEAGE
+    verifies: [BKS-SC-PLASTIC-FLOOR]
+    owner: unit.backend
+    method: Resolve two exact floor descendants and an unrelated coplanar face using controlled native observations.
+    criteria:
+      - Only the two exact descendants are candidates.
+      - Standalone selection is ambiguous, while a point with observed face identity selects its exact descendant.
+  - id: VER-SC-PLASTIC-INVALID-LINEAGE
+    verifies: [BKS-SC-PLASTIC-FLOOR]
+    owner: unit.backend
+    method: Supply absent or duplicated exact floor identities.
+    criteria:
+      - Missing lineage raises FACE_NOT_FOUND and duplicate identity raises BACKEND_INVALID_RESPONSE.
+  - id: VER-SC-PLASTIC-SAVED-EDIT
+    verifies: [SPEC-PLASTIC-GEOMETRY, SPEC-PLASTIC-DIMENSIONS, BKS-SC-PLASTIC-NATIVE]
+    owner: integration.forge
+    method: Execute four representative plastic feature models and edit one saved dimension after reopening.
+    criteria:
+      - Exactly one named receiver is created and the corresponding native plastic command targets it.
+      - The body remains closed with independent expected maximum Z and volume before and after the saved edit.
+      - The native edit reports no errors.
+  - id: VER-SC-PLASTIC-SHELL-SUPPORT
+    verifies: [SPEC-PLASTIC-INNER-FLOOR, BKS-SC-PLASTIC-FLOOR]
+    owner: integration.forge
+    method: Apply four bosses to a rounded shell using both literal and face-relative placement, then save, reopen and edit.
+    criteria:
+      - Exactly four native Boss requests target the one named tray with the expected initial floor points.
+      - Independent outer bounds and analytic material volume agree.
+      - Eight rays measure each blind bore floor and annular top at the expected heights through wall and height edits and restoration.
