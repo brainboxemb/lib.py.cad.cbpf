@@ -44,7 +44,7 @@ from forge.frontend.primitives3d import (
     PlacedHole,
     ThreadedHole,
 )
-from forge.ir.shape import Depth, Face, Reference
+from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
 
@@ -94,7 +94,6 @@ __all__ = [
     "Cone",
     "Cylinder",
     "Direction",
-    "Depth",
     "Hole",
     "PlacedHole",
     "CounterboreHole",

@@ -8,13 +8,13 @@ from pathlib import Path
 import pytest
 from test_parameters_native import _query, _runtime
 
-from forge import Box, Depth, Faces, Hole, Parameter, Vector, feature
+from forge import Box, Faces, Hole, Parameter, Vector, feature
 from forge.backend.solidcraft import SolidCraftBackend
 from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
-@pytest.mark.parametrize("depth", [Depth.THROUGH_ALL, 4])
+@pytest.mark.parametrize("depth", [None, 4])
 def test_native_hole(depth):
     output, command = _runtime("native_hole_" + str(depth))
     body = Box(60, 40, 8, name="Plate") + Box(30, 30, 14).move(z=11)
@@ -24,7 +24,7 @@ def test_native_hole(depth):
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
-    length = 22 if depth is Depth.THROUGH_ALL else 4
+    length = 22 if depth is None else 4
     total = 60 * 40 * 8 + 30 * 30 * 14
     with forge:
         forge.execute(ModelIR((drilled.to_ir(),)))

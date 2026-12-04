@@ -47,6 +47,7 @@ from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import select_edges
 from forge.backend.solidcraft.embedded_connector import EmbeddedConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
+from forge.backend.solidcraft.hole_entry import entry_rays, validate_entry
 from forge.backend.solidcraft.named_edges import (
     NamedPick,
     ObservedPick,
@@ -539,6 +540,10 @@ class SolidCraftBackend(Backend):
                 )
                 sketches.append(sketch_id)
                 command = command.bind_point(sketch_id, point)
+            elif isinstance(command, HoleCommand) and command.direction is None:
+                if target is None:
+                    raise self._invalid("Missing absolute hole receiver.")
+                self._validate_hole_entry(target, command)
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")
@@ -793,6 +798,54 @@ class SolidCraftBackend(Backend):
             )
         )
         return select_face(reference, body, response)
+
+    def _validate_hole_entry(self, body: str, hole: HoleCommand) -> None:
+        """Observe actual entry membership without freezing native expressions."""
+        session = self._require_session()
+        coordinates: list[float] = []
+        for coordinate in hole.position:
+            if isinstance(coordinate, str):
+                evaluated = self._payload(
+                    session.call(
+                        "execute",
+                        {
+                            "command": "expr.evaluate",
+                            "params": {"expression": coordinate, "kind": "length"},
+                        },
+                    )
+                )
+                value = evaluated.get("value")
+                if evaluated.get("ok") is not True or evaluated.get("kind") != "length":
+                    raise self._invalid("Cannot evaluate native entry expression.")
+            else:
+                value = coordinate
+            if (
+                not isinstance(value, (int, float))
+                or isinstance(value, bool)
+                or not math.isfinite(value)
+            ):
+                raise self._invalid("Invalid evaluated entry coordinate.")
+            coordinates.append(float(value))
+        point = (coordinates[0], coordinates[1], coordinates[2])
+        topology = self._payload(
+            session.call(
+                "execute", {"command": "model.faces", "params": {"body": body}}
+            )
+        )
+        picks = self._payload(
+            session.call(
+                "execute",
+                {
+                    "command": "view.pick",
+                    "params": {
+                        "rays": entry_rays(point, topology),
+                        "bodies": [body],
+                        "clouds": False,
+                    },
+                },
+            )
+        )
+        validate_entry(body, point, picks, topology)
 
     def _create_hole_point(
         self, face: NativeFace, hole: HoleCommand, name: str

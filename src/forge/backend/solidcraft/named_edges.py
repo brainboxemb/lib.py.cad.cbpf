@@ -94,10 +94,24 @@ def plan_named_edges(
     contour = plan.sketch.entities[0]
     lower, upper = geometry.bounds()
     result: list[NamedPick] = []
-    for name in selection.names:
+    names = selection.names
+    if selection.kind == "between":
+        first, second = names
+        if not isinstance(first, str) or not isinstance(second, str):
+            raise _unsupported()
+        index = contour.shared_vertex_index(first, second)
+        if index is None:
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected two distinct segments sharing one authored vertex.",
+                "backend_translation",
+            )
+        vertex = contour.vertices[index]
+        names = (vertex.name,)
+    for name in names:
         if not isinstance(name, str):
             raise _unsupported()
-        if selection.kind == "vertices":
+        if selection.kind in ("vertices", "between"):
             matches = [
                 i for i, vertex in enumerate(contour.vertices) if vertex.name == name
             ]

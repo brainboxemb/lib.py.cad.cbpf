@@ -6,7 +6,6 @@ from forge import (
     Box,
     CounterboreHole,
     CountersinkHole,
-    Depth,
     Edges,
     ForgeError,
     Hole,
@@ -20,7 +19,7 @@ from forge.ir.model import ModelIR
 from forge.ir.scalar import scalar_value
 
 
-@pytest.mark.parametrize("depth", [Depth.THROUGH_ALL, 4])
+@pytest.mark.parametrize("depth", [None, 4])
 def test_native_hole_plan(depth):
     body = Box(60, 40, 10, name="Plate")
     drilled = body + Hole(d=6, depth=depth, direction=Vector(0, 0, -2)).at(0, 0, 5)
@@ -32,7 +31,7 @@ def test_native_hole_plan(depth):
         "diameter": 6,
         "targets": ["Plate"],
     }
-    if depth != Depth.THROUGH_ALL:
+    if depth is not None:
         params["depth"] = 4
     assert plan[1].bind(["Plate"]).to_dict() == {
         "command": "solid.hole",
@@ -62,11 +61,17 @@ def test_invalid_hole_diameter(d):
         Hole(d=d)
 
 
-def test_hole_requires_placement_and_direction():
+def test_hole_requires_placement_but_direction_can_be_unresolved():
     with pytest.raises(ForgeError):
         Box(60, 40, 10) + Hole(d=6)
-    with pytest.raises(ForgeError):
-        Hole(d=6).at(0, 0, 5)
+    plate = Box(60, 40, 10)
+    drilled = plate + Hole(d=6, through_all=True).at(0, 0, 5)
+    plan = ShapeTranslator().translate(ModelIR((drilled.to_ir(),)))
+    params = plan[1].bind(["Plate"]).to_dict()["params"]
+    assert drilled.to_ir().geometry.direction is None
+    assert "direction" not in params
+    assert "depth" not in params
+    assert params["targets"] == ["Plate"]
 
 
 @pytest.mark.parametrize(
@@ -170,3 +175,27 @@ def test_hole_family_is_owned_by_primitives3d():
     for constructor in (Hole, CounterboreHole, CountersinkHole, ThreadedHole):
         assert constructor is getattr(primitives3d, constructor.__name__)
         assert constructor.__module__ == "forge.frontend.primitives3d.hole"
+
+
+@pytest.mark.parametrize(
+    ("constructor", "options"),
+    [
+        (Hole, {"d": 6}),
+        (CounterboreHole, {"d": 6, "counterbore_d": 12, "counterbore_depth": 2}),
+        (CountersinkHole, {"d": 6, "countersink_d": 12}),
+        (ThreadedHole, {"thread": "M6"}),
+    ],
+)
+def test_extent_contract_across_hole_family(constructor, options):
+    assert constructor(**options) == constructor(**options, through_all=True)
+    assert constructor(**options, depth=8) == constructor(
+        **options, depth=8, through_all=False
+    )
+    for invalid in (
+        {"depth": 8, "through_all": True},
+        {"through_all": False},
+        {"through_all": 1},
+        {"depth": 0},
+    ):
+        with pytest.raises(ForgeError):
+            constructor(**options, **invalid)

@@ -48,6 +48,7 @@ def test_embedded_box_uses_shared_backend_and_observed_identity():
         ("not JSON", "BACKEND_INVALID_RESPONSE"),
         ("[]", "BACKEND_INVALID_RESPONSE"),
         ('{"error":"rejected"}', "BACKEND_COMMAND_FAILED"),
+        ('{"error":{"code":17,"message":"rejected"}}', "BACKEND_COMMAND_FAILED"),
         (
             '{"created_bodies":[],"changed_bodies":[],"removed_bodies":[],"bodies":[]}',
             "BACKEND_INVALID_RESPONSE",
@@ -117,3 +118,26 @@ with f:
     assert f.execute(ir).created_bodies == ('HostBody',)
 """
     subprocess.run([sys.executable, "-c", script], check=True)
+
+
+def test_timeline_inspection_preserves_nullable_feature_diagnostics():
+    native = {
+        "id": 4,
+        "type": "hole",
+        "name": "Hole1",
+        "error": None,
+        "warning": None,
+        "rolled_back": False,
+        "suppressed": False,
+    }
+    raw = json.dumps(native)
+    connector = EmbeddedConnector(lambda *_: raw)
+    connector.open()
+    try:
+        result = connector.call(
+            "execute", {"command": "timeline.inspect", "params": {"feature": 4}}
+        )
+        assert result == {"content": [{"type": "text", "text": raw}]}
+        assert connector.trace[-1] == {"native_response": native}
+    finally:
+        connector.close()

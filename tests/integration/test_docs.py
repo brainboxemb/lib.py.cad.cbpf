@@ -142,7 +142,6 @@ def test_public_api_and_qualified_evidence() -> None:
         "Anchor",
         "Axis",
         "Direction",
-        "Depth",
         "Faces",
         "Edges",
         "Plane",

@@ -35,7 +35,8 @@ class Hole:
         *,
         d: Scalar | None = None,
         r: Scalar | None = None,
-        depth: Scalar | Depth = Depth.THROUGH_ALL,
+        depth: Scalar | None = None,
+        through_all: bool | None = None,
         direction: Axis | Vector | None = None,
     ) -> None:
         """Create a through-all or blind hole.
@@ -43,10 +44,11 @@ class Hole:
         Args:
             d: Positive diameter in mm; alternative to r.
             r: Positive radius in mm; alternative to d.
-            depth: Positive drill depth in mm, or Depth.THROUGH_ALL.
-            direction: Inward direction, required for absolute entry placement.
+            depth: Positive blind drill depth in mm.
+            through_all: True for through-all; omit both extent arguments for through-all.
+            direction: Optional drilling direction; otherwise resolve at execution.
         """
-        _initialize(self, round_dimension(r, d), depth, direction, None)
+        _initialize(self, round_dimension(r, d), depth, through_all, direction, None)
 
     def at(self, x: Scalar, y: Scalar, z: Scalar) -> PlacedHole:
         """Set the actual entry point in owner coordinates.
@@ -59,12 +61,6 @@ class Hole:
         Returns:
             A placed operation that can be applied to a receiver using +.
         """
-        if self.direction is None:
-            raise ForgeError(
-                "INVALID_HOLE",
-                "Absolute placement requires an explicit direction.",
-                "model_definition",
-            )
         return PlacedHole(
             self,
             (dimension_value(x), dimension_value(y), dimension_value(z)),
@@ -118,7 +114,8 @@ class CounterboreHole(Hole):
         counterbore_d: Scalar | None = None,
         counterbore_r: Scalar | None = None,
         counterbore_depth: Scalar,
-        depth: Scalar | Depth = Depth.THROUGH_ALL,
+        depth: Scalar | None = None,
+        through_all: bool | None = None,
         direction: Axis | Vector | None = None,
     ) -> None:
         """Create a counterbored hole with independent drill and recess depths."""
@@ -126,6 +123,7 @@ class CounterboreHole(Hole):
             self,
             round_dimension(r, d),
             depth,
+            through_all,
             direction,
             CounterboreIR(
                 round_dimension(counterbore_r, counterbore_d),
@@ -146,7 +144,8 @@ class CountersinkHole(Hole):
         countersink_d: Scalar | None = None,
         countersink_r: Scalar | None = None,
         countersink_angle: Scalar = 90,
-        depth: Scalar | Depth = Depth.THROUGH_ALL,
+        depth: Scalar | None = None,
+        through_all: bool | None = None,
         direction: Axis | Vector | None = None,
     ) -> None:
         """Create a countersunk hole; the angle is included degrees."""
@@ -154,6 +153,7 @@ class CountersinkHole(Hole):
             self,
             round_dimension(r, d),
             depth,
+            through_all,
             direction,
             CountersinkIR(
                 round_dimension(countersink_r, countersink_d),
@@ -172,7 +172,8 @@ class ThreadedHole(Hole):
         thread: str,
         d: Scalar | None = None,
         r: Scalar | None = None,
-        depth: Scalar | Depth = Depth.THROUGH_ALL,
+        depth: Scalar | None = None,
+        through_all: bool | None = None,
         direction: Axis | Vector | None = None,
         hand: Literal["right", "left"] = "right",
         thread_depth: Scalar | None = None,
@@ -184,6 +185,7 @@ class ThreadedHole(Hole):
             self,
             None if d is None and r is None else round_dimension(r, d),
             depth,
+            through_all,
             direction,
             HoleThreadIR(
                 thread,
@@ -222,7 +224,8 @@ class PlacedHole:
 def _initialize(
     hole: Hole,
     d: ScalarValue | None,
-    depth: Scalar | Depth,
+    depth: Scalar | None,
+    through_all: bool | None,
     direction: Axis | Vector | None,
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None,
 ) -> None:
@@ -235,11 +238,22 @@ def _initialize(
         "diameter",
         None if d is None else positive_scalar_dimension(d, "d"),
     )
+    if (
+        (through_all is not None and type(through_all) is not bool)
+        or (through_all is True and depth is not None)
+        or (through_all is False and depth is None)
+        or isinstance(depth, Depth)
+    ):
+        raise ForgeError(
+            "INVALID_HOLE",
+            "Use through_all=True or a positive blind depth, not both.",
+            "model_definition",
+        )
     object.__setattr__(
         hole,
         "depth",
-        depth
-        if isinstance(depth, Depth)
+        Depth.THROUGH_ALL
+        if depth is None
         else positive_scalar_dimension(dimension_value(depth), "depth"),
     )
     if direction is not None and not isinstance(direction, (Axis, Vector)):

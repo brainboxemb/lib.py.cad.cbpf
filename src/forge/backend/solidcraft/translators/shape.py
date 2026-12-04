@@ -507,7 +507,7 @@ class ShapeTranslator:
                 plan_named_edges(
                     geometry.source, geometry.edges, position, self._extrude.translate
                 )
-                if geometry.edges.kind in ("vertices", "profile")
+                if geometry.edges.kind in ("vertices", "profile", "between")
                 else ()
             )
             source = self._realize(geometry.source, position, commands, copies)

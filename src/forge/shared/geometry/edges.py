@@ -28,6 +28,7 @@ class Edges:
         "points",
         "vertices",
         "profile",
+        "between",
     ]
     faces: tuple[Faces, ...] = ()
     points: tuple[tuple[float, float, float], ...] = ()
@@ -119,6 +120,17 @@ class Edges:
                 )
                 and self.sides == "both"
             )
+        elif self.kind == "between":
+            valid = (
+                not self.faces
+                and not self.points
+                and self.direction is None
+                and isinstance(self.names, tuple)
+                and len(self.names) == 2
+                and all(isinstance(name, str) and name.strip() for name in self.names)
+                and self.names[0] != self.names[1]
+                and self.sides == "both"
+            )
         elif self.names or self.sides != "both":
             valid = False
         if not valid:
@@ -171,6 +183,11 @@ class Edges:
     ) -> Edges:
         """Select profile boundary edges at the extrusion's extent ends."""
         return cls("profile", names=names, sides=sides)
+
+    @classmethod
+    def between(cls, first: str, second: str) -> Edges:
+        """Select the extrusion edge from two exactly named adjacent segments."""
+        return cls("between", names=(first, second))
 
     def to_dict(self) -> dict[str, object]:
         """Retain the semantic selection for inspection."""

@@ -143,6 +143,15 @@ class ContourIR(ProfileIR):
             raise invalid_contour("Generated fillet name collides with a segment.")
         validate_position(self.position)
 
+    def shared_vertex_index(self, first: str, second: str) -> int | None:
+        """Resolve authored connectivity, never coordinate coincidence or BRep."""
+        matches = [
+            i
+            for i, segment in enumerate(self.segments)
+            if {self.segments[i - 1].name, segment.name} == {first, second}
+        ]
+        return matches[0] if first != second and len(matches) == 1 else None
+
     def segment_names(self) -> tuple[str, ...]:
         """Return boundary names including intended fillet arcs."""
         names: list[str] = []
