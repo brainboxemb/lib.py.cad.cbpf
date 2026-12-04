@@ -228,3 +228,64 @@ actual failures. GitHub schedules only execute from the default branch (main);
 the dev candidate's schedule is not active until separately promoted or installed
 on main. No unapproved main promotion. This deliberately changes the old
 historical acceptance policy; active contract checks and all native gates remain.
+
+## Follow-up — eliminate redundant active API example invocations
+
+#351 accepted at 24d5b525a100c0ec933fcb379c6c8835db3d4c6c. Its final
+ready qualification 47287844889 passed with three workers and all 392
+primary native nodes. Draft 47287597157 took 35.2 s, compared with 58.7 s
+in the #350 shared-tooling draft; no historical gate was executed. Full
+ready run took 206.3 s (141.4 s backend), demonstrating considerable
+host variance, not a controlled comparison with the previous 127.7 s
+permanent qualification. Daily historical maintenance is not yet scheduled
+on the default branch.
+
+The published active S80 modeling.json contains 112 operations, 179 example
+references and only 126 distinct exact source strings (22 repeated groups,
+53 duplicate invocations, no conflicting expected IR in the repeated groups).
+Execute each distinct exact source once per qualification in a fresh isolated
+clean-install process and temporary directory. Reuse its observed stdout only
+within that invocation of contract_examples. Compare independently against
+every original expected IR, including aliases with differing expectations;
+any mismatch still fails. Retain all per-operation evidence paths and PASS
+lines in original contract order. Log reference and process counts. No persistent
+cache, fixture changes, snapshot changes, native test changes or worker changes.
+Test duplicate references, conflicting expectations and exact-text distinction.
+Measure full qualification and API example elapsed time; do not infer a 29.6%
+wall-time improvement merely from the eliminated process count.
+
+Native inventory audit: accepted #350 manifest 127.731 s total, backend
+82.861 s, 392 nodes / 73 modules / 236.202 s aggregate test durations.
+Tube family (32.184 s), Shell (20.079 s) and Hole composition (13.415 s)
+account for 65.678 s aggregate, around 28%. Direct probe modules cost little
+and some supply public composition proofs. Next prioritize actual expensive
+overlap, retaining direct kernel geometry, unique helper placement, signed
+extrusion, native edit and evidence contracts. Do not edit frozen S80 to
+change its test scope; apply reviewed native test rationalization in a new
+snapshot, not a silent shared override. #349 remains parked.
+
+### Superseding execution design — a source build job
+
+Maintainer direction 2026-12-04: do not launch Python repeatedly for the
+API examples; follow the proven build-job pattern from the older Forge.
+Inspection of canonical Forge dev modules/ci/src/cad_library_ci/batch.py
+and runtime.py confirms a manifest with build/verify/preview records and
+one Python runtime per batch (or engine interpreter). The SCPF builder
+calls run_script in-process. Use the same principle, not the old CAD stack.
+
+For this PR, supersede the per-source isolated subprocess design above.
+Prepare a manifest of exact distinct source texts in the shared runner;
+execute the manifest in one clean-install isolated Python interpreter per
+selected snapshot, using the existing Forge model-loading API and a fresh
+Forge instance / fresh model file directory for every source. Old snapshots
+with the earlier path-based load_model API remain supported. Return ordered
+observed IR; independently validate each original reference and publish its
+own evidence file. No native CAD, cache, or state reuse between model
+instances. A Python interpreter is shared, so this is for trusted repository
+examples, not a security sandbox for arbitrary scripts. Existing integration
+CLI tests remain mandatory (including isolated interpreter invocation and
+structured errors). Explicitly test the worker's per-model lifecycle and
+legacy path, process count, output inventory, conflicting expectations and
+failure propagation. Validate all 179 S80 references in actual CI before
+acceptance. Retain three native workers. Do not copy the old architecture
+or change frozen snapshots.

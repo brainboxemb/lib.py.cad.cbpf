@@ -1,11 +1,11 @@
-"""Execute public API examples unchanged using the installed package."""
+"""Execute a source build job using the installed package."""
 
 import json
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 from forge_dev_tools.modeling_api import load_contract
 
@@ -18,34 +18,56 @@ def main() -> None:
         for op in load_contract(step)
         for index, example in enumerate(op["examples"], start=1)
     ]
-    # Each example still executes in its own directory and fresh isolated process.
-    # Publish results in contract order, not worker completion order.
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        results = pool.map(lambda case: _execute(python, case[2]["code"]), cases)
-        for (operation, index, example), stdout in zip(cases, results, strict=True):
-            actual = json.loads(stdout)
-            if actual != example["expected"]:
-                raise ValueError(
-                    f"Example result differs: {operation} / {example['name']}"
-                )
-            target = output / "api-examples" / operation / f"{index}.json"
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(stdout, encoding="utf-8")
-            print(f"PASS {operation} / {example['name']}")
+    sources = list(dict.fromkeys(example["code"] for _, _, example in cases))
+    print(
+        f"API examples: {len(cases)} references, {len(sources)} unique sources, "
+        f"{int(bool(sources))} Python build jobs",
+        flush=True,
+    )
+    observed = _execute_batch(python, sources) if sources else []
+    results = dict(zip(sources, observed, strict=True))
+    for operation, index, example in cases:
+        actual = results[example["code"]]
+        if actual != example["expected"]:
+            raise ValueError(f"Example result differs: {operation} / {example['name']}")
+        target = output / "api-examples" / operation / f"{index}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(actual, indent=2) + "\n", encoding="utf-8")
+        print(f"PASS {operation} / {example['name']}")
 
 
-def _execute(python: str, code: str) -> str:
-    """Run one source file in a fresh isolated clean-package process."""
+def _execute_batch(python: str, sources: list[str]) -> list[dict[str, Any]]:
+    """Submit one manifest to the clean interpreter, without installing tooling."""
+    worker = Path(__file__).with_name("contract_example_worker.py").resolve()
     with tempfile.TemporaryDirectory() as directory:
-        script = Path(directory) / "model.py"
-        script.write_text(code, encoding="utf-8")
+        manifest = Path(directory) / "build-job.json"
+        manifest.write_text(
+            json.dumps({"schema": 1, "sources": sources}), encoding="utf-8"
+        )
         result = subprocess.run(
-            [python, "-I", "-m", "forge", str(script)],
-            check=True,
+            [python, "-I", str(worker), str(manifest)],
+            check=False,
             capture_output=True,
             text=True,
         )
-    return result.stdout
+    if result.stderr:
+        print(result.stderr, file=sys.stderr, end="")
+    result.check_returncode()
+    report = json.loads(result.stdout)
+    if (
+        not isinstance(report, dict)
+        or report.get("schema") != 1
+        or not isinstance(report.get("results"), list)
+        or len(report["results"]) != len(sources)
+        or any(
+            not isinstance(row, dict)
+            or row.get("index") != index
+            or not isinstance(row.get("ir"), dict)
+            for index, row in enumerate(report["results"])
+        )
+    ):
+        raise ValueError("Invalid API example build-job results")
+    return [row["ir"] for row in report["results"]]
 
 
 if __name__ == "__main__":
