@@ -19,6 +19,7 @@ from forge.ir.primitives3d.hole import HoleIR
 from forge.ir.scalar import scalar_value
 
 
+@pytest.mark.verifies("VER-HOLE-ORDER-POSE", id="TEST-HOLE-ORDER-POSE")
 def test_composed_seat_order_rotation_and_copy():
     wall = Parameter("wall_mm", 12)
     recess = Parameter("recess_mm", 1)
@@ -53,6 +54,7 @@ def test_composed_seat_order_rotation_and_copy():
     }
 
 
+@pytest.mark.verifies("VER-HOLE-MIXED-ROTATION", id="TEST-HOLE-MIXED-ROTATION")
 def test_nonzero_pivot_and_mixed_axis_rotation():
     first = Hole(d=4, direction=Vector(0, 0, -1)).at(10, 20, 30)
     second = Hole(d=6, direction=Vector(1, 0, 0)).at(11, 22, 33)
@@ -65,6 +67,10 @@ def test_nonzero_pivot_and_mixed_axis_rotation():
     assert _entry(_holes(Box(60, 40, 30) + pair)[0]) == (10, 20, 30)
 
 
+@pytest.mark.verifies(
+    "VER-HOLE-OPTIONS-APPLICATION",
+    id="TEST-HOLE-OPTIONS-APPLICATION",
+)
 def test_all_hole_options_and_duplicate_application():
     direction = Vector(0, 0, -1)
     operations = (
@@ -84,6 +90,7 @@ def test_all_hole_options_and_duplicate_application():
     assert [hole.options for hole in holes] == [op.options for op in operations] * 2
 
 
+@pytest.mark.verifies("VER-HOLE-INVALID-INTENT", id="TEST-HOLE-INVALID-INTENT")
 def test_unsupported_intents_fail_explicitly():
     plate = Box(60, 40, 10)
     attached = Hole(d=6).on(plate.top)
