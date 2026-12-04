@@ -27,6 +27,7 @@ class BossIR:
     direction: XYZ | None = None
 
     def __post_init__(self) -> None:
+        """Validate the authored values without discarding expressions."""
         _validate(self, ("diameter", "height", "hole_diameter"), ("direction",))
         if self.hole_diameter is not None and scalar_value(
             self.hole_diameter
@@ -42,6 +43,7 @@ class LipIR:
     height: ScalarValue
 
     def __post_init__(self) -> None:
+        """Validate the authored values without discarding expressions."""
         _validate(self, ("width", "height"), ())
 
 
@@ -56,6 +58,7 @@ class RestIR:
     direction: XYZ | None = None
 
     def __post_init__(self) -> None:
+        """Validate the authored values without discarding expressions."""
         _validate(self, ("width", "height", "length"), ("along", "direction"))
 
 
@@ -72,6 +75,7 @@ class SnapFitIR:
     direction: XYZ | None = None
 
     def __post_init__(self) -> None:
+        """Validate the authored values without discarding expressions."""
         _validate(
             self,
             ("length", "thickness", "width", "catch_depth", "catch_length"),
@@ -95,6 +99,7 @@ class PlasticIR(SourceOperationIR):
     position: XYZ
 
     def __post_init__(self) -> None:
+        """Validate the authored values without discarding expressions."""
         from forge.ir.shape import ShapeIR
 
         if not isinstance(self.source, ShapeIR) or not isinstance(
@@ -129,7 +134,7 @@ def _validate(
 ) -> None:
     for name in dimensions:
         value = getattr(feature, name)
-        if value is None and name in ("hole_diameter", "length"):
+        if value is None and (name == "hole_diameter" or (name == "length" and isinstance(feature, RestIR))):
             continue
         object.__setattr__(feature, name, positive_scalar_dimension(value, name))
     for name in vectors:

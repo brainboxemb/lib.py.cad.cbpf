@@ -18,11 +18,13 @@ class PlasticCommand(Command):
     body: str | None = None
 
     def bind(self, target: str | None, tool: str | None) -> "PlasticCommand":
+        """Bind exactly one live receiver."""
         if target is None or tool is not None:
             raise ValueError("Expected one plastic feature receiver.")
         return replace(self, body=target)
 
     def to_dict(self) -> dict[str, object]:
+        """Render the native request without absent options."""
         if self.body is None:
             raise ValueError("Missing plastic feature receiver.")
         params: dict[str, object] = {

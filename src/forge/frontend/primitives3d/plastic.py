@@ -6,14 +6,24 @@ from dataclasses import dataclass
 
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.ir.coordinates import coordinate
-from forge.ir.primitives3d.plastic import BossIR, LipIR, PlasticIR, PlasticSpec
-from forge.ir.primitives3d.plastic import RestIR, SnapFitIR
+from forge.ir.primitives3d.plastic import (
+    BossIR,
+    LipIR,
+    PlasticIR,
+    PlasticSpec,
+    RestIR,
+    SnapFitIR,
+)
 from forge.ir.shape import ShapeIR
 from forge.shared.geometry.frame import XYZ
 
 
 def Boss(
-    *, d: Scalar, h: Scalar, hole_d: Scalar | None = None, direction: XYZ | None = None
+    *,
+    d: Scalar,
+    h: Scalar,
+    hole_d: Scalar | None = None,
+    direction: XYZ | None = None,
 ) -> PlasticFeature:
     """Create a screw boss to be placed on a receiving surface."""
     return PlasticFeature(
