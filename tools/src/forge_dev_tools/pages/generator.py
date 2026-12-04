@@ -769,6 +769,10 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
     specs = data["specifications"]
     root = folder / "specifications"
     operations = {op["id"]: op for op in data["operations"]}
+    geometry = {
+        entry["concept"]: entry for entry in data.get("geometry_types", [])
+    }
+    family_links: dict[str, list[tuple[str, str]]] = {}
     category_titles = {
         category["id"]: category["title"]
         for op in operations.values()
@@ -789,7 +793,13 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
                 else category_titles.get(child, part.replace("-", " ").title())
             )
             navigation.setdefault(parent, {})[part] = title
-        selected = [operations[api_id] for api_id in family["api"]]
+        unknown = set(family["api"]) - operations.keys() - geometry.keys()
+        if unknown:
+            raise ValueError(f"Unknown normalized API IDs: {sorted(unknown)}")
+        selected = [operations[api_id] for api_id in family["api"] if api_id in operations]
+        selected_geometry = [
+            geometry[api_id] for api_id in family["api"] if api_id in geometry
+        ]
         api_path = "../" * (len(parts) + 1) + "api/"
         clauses = family["specifications"]
         spec_ids = {clause["id"] for clause in clauses}
@@ -815,7 +825,7 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         for clause in clauses:
             lines.append(f"| {_cell(clause['id'])} | {_cell(clause['statement'])} |")
         lines.append("")
-        if selected:
+        if selected or selected_geometry:
             lines.extend(
                 [
                     f"[Standalone API Reference]({api_path})",
@@ -823,8 +833,8 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
                     render_reference(
                         {**data, "operations": selected},
                         geometry_path=api_path + "geometry/",
-                        include_geometry=False,
                         section_heading="API definition",
+                        selected_geometry=selected_geometry,
                     ),
                 ]
             )
@@ -863,6 +873,7 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
             if runtime := observed.get("runtime"):
                 lines.extend([f"Native runtime: {_cell(runtime['cli_version'])}.", ""])
         for item in verifications:
+            family_links.setdefault(item["id"], []).append((key, family["title"]))
             lines.extend(
                 [
                     f"### {_cell(item['id'])}",
@@ -894,7 +905,63 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
             "",
             *[f"- [{_cell(name)}]({slug}/)" for slug, name in children.items()],
         ]
+        if not key:
+            lines.extend(["", "[Verification matrix](verification-matrix/)"])
         _page(root / key / "_index.md", title, "\n".join(lines))
+    _verification_matrix(root, specs["verifications"], data.get("verification"), family_links)
+
+
+def _verification_matrix(
+    root: Path,
+    verifications: list[dict[str, Any]],
+    observed: dict[str, Any] | None,
+    family_links: dict[str, list[tuple[str, str]]],
+) -> None:
+    """Summarize declared links and actual outcomes without claiming coverage."""
+    lines = [
+        "# Verification matrix",
+        "",
+        "A declaration is not proof of completeness or assertion adequacy.",
+        "Counts are concrete pytest cases, not unique logical tests or requirements.",
+        "Cases linked to multiple verification IDs appear in multiple rows.",
+        "",
+    ]
+    if observed is None:
+        lines.extend(["No revision-bound test evidence available.", ""])
+    elif observed["exploratory"] or not observed["source_clean"]:
+        lines.extend(["**Diagnostic evidence only** (focused or dirty source).", ""])
+    lines.extend(
+        [
+            "| Verification | Family | Logical tests | Observed cases |",
+            "| --- | --- | --- | --- |",
+        ]
+    )
+    tests = (observed or {}).get("tests", [])
+    for verification in verifications:
+        identifier = verification["id"]
+        links = [
+            f"[{_cell(title)}](../{key}/)"
+            for key, title in family_links.get(identifier, [])
+        ]
+        linked = [test for test in tests if identifier in test["verifies"]]
+        counts: dict[str, int] = {}
+        for test in linked:
+            if not test["cases"]:
+                counts["not collected (logical test)"] = (
+                    counts.get("not collected (logical test)", 0) + 1
+                )
+            for case in test["cases"]:
+                status = case["status"]
+                counts[status] = counts.get(status, 0) + 1
+        status_text = ", ".join(
+            f"{status}: {count}" for status, count in sorted(counts.items())
+        )
+        lines.append(
+            f"| {_cell(identifier)} | {', '.join(links) or '—'} | "
+            f"{len(linked) if linked else 'Unmapped'} | "
+            f"{_cell(status_text) if status_text else '—'} |"
+        )
+    _page(root / "verification-matrix/index.md", "Verification matrix", "\n".join(lines))
 
 
 def _verification_cases(identifier: str, observed: dict[str, Any] | None) -> list[str]:
