@@ -42,6 +42,10 @@ def translate_plastic(geometry: PlasticIR, position: XYZ) -> PlasticCommand:
     return PlasticCommand(
         kind,
         position,
-        tuple((name, native_scalar(value)) for name, value in dimensions if value is not None),
+        tuple(
+            (name, native_scalar(value))
+            for name, value in dimensions
+            if value is not None
+        ),
         tuple((name, value) for name, value in vectors if value is not None),
     )

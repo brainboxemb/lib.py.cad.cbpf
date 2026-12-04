@@ -13,7 +13,11 @@ from forge.ir.primitives3d.plastic import BossIR, PlasticIR
         Lip(width=1, height=2),
         Rest(width=8, height=3, length=10, along=(1, 0, 0)),
         SnapFit(
-            length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3,
+            length=15,
+            thickness=1.5,
+            width=6,
+            catch_depth=1,
+            catch_length=3,
             hook=(1, 0, 0),
         ),
     ],

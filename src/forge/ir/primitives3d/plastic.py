@@ -108,7 +108,9 @@ class PlasticIR(SourceOperationIR):
             raise _invalid("Expected one receiver and a typed plastic feature.")
         x, y, z = self.position
         object.__setattr__(
-            self, "position", (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z"))
+            self,
+            "position",
+            (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
 
     def to_dict(self) -> dict[str, object]:
@@ -134,7 +136,10 @@ def _validate(
 ) -> None:
     for name in dimensions:
         value = getattr(feature, name)
-        if value is None and (name == "hole_diameter" or (name == "length" and isinstance(feature, RestIR))):
+        if value is None and (
+            name == "hole_diameter"
+            or (name == "length" and isinstance(feature, RestIR))
+        ):
             continue
         object.__setattr__(feature, name, positive_scalar_dimension(value, name))
     for name in vectors:

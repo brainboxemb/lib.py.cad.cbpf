@@ -71,7 +71,9 @@ class Shape:
         """Join a shape or apply a placed native feature."""
         if isinstance(other, PlasticFeature):
             raise ForgeError(
-                "INVALID_PLASTIC_FEATURE", "Place the feature first.", "model_definition"
+                "INVALID_PLASTIC_FEATURE",
+                "Place the feature first.",
+                "model_definition",
             )
         if isinstance(other, PlacedPlasticFeature):
             require_owned(self)

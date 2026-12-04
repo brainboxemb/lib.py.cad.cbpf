@@ -1248,7 +1248,8 @@ def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
         if isinstance(geometry, BooleanIR) and geometry.operation in {"join", "cut"}:
             current = geometry.left
         elif isinstance(
-            geometry, (HoleIR, PlasticIR, ShellIR, EdgeModifierIR, BodyPatternIR, BodyRenameIR)
+            geometry,
+            (HoleIR, PlasticIR, ShellIR, EdgeModifierIR, BodyPatternIR, BodyRenameIR),
         ):
             current = geometry.source
         else:

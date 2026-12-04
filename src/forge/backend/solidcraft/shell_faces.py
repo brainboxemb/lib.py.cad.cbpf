@@ -114,7 +114,9 @@ def _shell_source(owner: ShapeIR) -> ShellIR | None:
             if geometry.source_step is None and geometry.feature is None:
                 return None
             owner = geometry.source
-        elif isinstance(geometry, (BodyMoveIR, BodyRenameIR, EdgeModifierIR, HoleIR, PlasticIR)):
+        elif isinstance(
+            geometry, (BodyMoveIR, BodyRenameIR, EdgeModifierIR, HoleIR, PlasticIR)
+        ):
             owner = geometry.source
         else:
             return None
