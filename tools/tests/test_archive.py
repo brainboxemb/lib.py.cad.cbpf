@@ -1,0 +1,118 @@
+"""Prove archive immutability and publication with a real local Git remote."""
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from forge_dev_tools.archive import archive_accepted, maintenance_entries, verify_legacy
+
+
+def test_archive_exact_source_and_evidence(tmp_path: Path) -> None:
+    repo = tmp_path / "source"
+    remote = tmp_path / "remote.git"
+    repo.mkdir()
+    subprocess.run(["git", "init", "--bare", str(remote)], check=True)
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(repo), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    for step in ("step0000", "step0001"):
+        (repo / step).mkdir()
+        (repo / step / "README.md").write_text(step)
+    git("add", ".")
+    git("commit", "-m", "legacy")
+    baseline = git("rev-parse", "HEAD")
+    rows = {}
+    parent = baseline
+    for step in ("step0000", "step0001"):
+        tree = git("rev-parse", f"{baseline}:{step}")
+        parent = git("commit-tree", tree, "-p", parent, "-m", f"Archive {step}")
+        rows[step] = {
+            "commit": parent,
+            "tree": tree,
+            "legacy_source": baseline,
+            "legacy_path": step,
+        }
+    git("branch", "archive/steps", parent)
+    git("rm", "-r", "step0000", "step0001")
+    (repo / "step.txt").write_text("step0002\n")
+    index = repo / "docs/history/snapshots.json"
+    index.parent.mkdir(parents=True)
+    index.write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "archive": "archive/steps",
+                "legacy_source": baseline,
+                "steps": rows,
+            }
+        )
+    )
+    git("add", ".")
+    git("commit", "-m", "active source")
+    source = git("rev-parse", "HEAD")
+    git("switch", "--orphan", "build/dev")
+    (repo / "step0002").mkdir()
+    manifest = repo / "step0002/manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "source_sha": source,
+                "branch": "dev",
+                "step": "step0002",
+                "exploratory": False,
+                "result": "passed",
+                "native_scope": "primary",
+                "gates": dict.fromkeys(
+                    ("static", "unit", "integration", "docs", "backend"), "passed"
+                ),
+            }
+        )
+    )
+    git("add", ".")
+    git("commit", "-m", "published qualification")
+    evidence = git("rev-parse", "HEAD")
+    git("switch", "dev")
+    git("remote", "add", "origin", str(remote))
+    git("push", "origin", "dev", "archive/steps", "build/dev")
+
+    assert verify_legacy(repo) == rows
+    with pytest.raises(ValueError, match="checkout differs"):
+        archive_accepted(repo, baseline, evidence)
+    commit = archive_accepted(repo, source, evidence)
+    assert git("rev-parse", f"{commit}^{{tree}}") == git(
+        "rev-parse", f"{source}^{{tree}}"
+    )
+    assert git("rev-parse", f"{commit}^1") == parent
+    assert git("rev-parse", f"{commit}^2") == source
+    assert archive_accepted(repo, source, evidence) == commit
+    tags = git("ls-remote", "--tags", "origin").splitlines()
+    assert {line.split()[1] for line in tags} == {
+        "refs/tags/snapshot/step0000",
+        "refs/tags/snapshot/step0001",
+        "refs/tags/snapshot/step0002",
+    }
+    assert [row["step"] for row in maintenance_entries(repo, "all")] == [
+        "step0000",
+        "step0001",
+        "step0002",
+    ]
+    assert [row["step"] for row in maintenance_entries(repo, "all", qualify=True)] == [
+        "step0001",
+        "step0002",
+    ]
+    assert maintenance_entries(repo, "step0002") == [
+        {"step": "step0002", "archive": commit, "source": commit}
+    ]
+    assert maintenance_entries(repo, "step0001") == [
+        {"step": "step0001", "archive": rows["step0001"]["commit"], "source": baseline}
+    ]
+    with pytest.raises(ValueError, match="not executable"):
+        maintenance_entries(repo, "step0000", qualify=True)

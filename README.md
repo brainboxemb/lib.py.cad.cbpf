@@ -1,3 +1,11 @@
-# Step0082 — associative cardinal datum support
+# Forge DEV
 
-Consumer blocker #349 / CAD #380. Temporary native performance hold as approved. See Change 0104. Candidate, not yet accepted.
+An independent, incremental experiment to understand and rebuild a Python CAD library. It is not a replacement for the production Forge repository.
+
+Start with [requirements](docs/requirements.md), [architecture](docs/architecture.md), [design impact](docs/design-impact.md), [plan](docs/plan.md) and [handoff](docs/handoff.md).
+
+The repository contains one active Python package in `src/forge`, with tests, examples, API contracts and runtime configuration at the root. Install with `python -m pip install .`. The current milestone is recorded in `step.txt`.
+
+Historical steps are immutable source snapshots on `archive/steps`, tagged `snapshot/stepXXXX`; see the [snapshot index](docs/history/snapshots.json). Normal qualification uses only the active source. Historical maintenance is a separate operation. Stable promotion to main remains reviewed.
+
+For model authors and agents, use the [model authoring guide](model-authoring.md) and the qualified API reference for your selected revision.

@@ -1,0 +1,245 @@
+"""Render normalized modeling contracts without source or YAML dependencies."""
+
+import re
+from typing import Any
+
+
+def render_reference(
+    data: dict[str, Any],
+    *,
+    geometry_path: str | None = None,
+    include_geometry: bool = True,
+) -> str:
+    """Render the public CAD API from normalized contract data."""
+    lines = ["# Modeling API", "", *_provenance(data)]
+    current = None
+    for op in data["operations"]:
+        category = " / ".join(c["title"] for c in op["categories"])
+        if category != current:
+            lines.extend([f"## {_text(category)}", ""])
+            current = category
+        lines.extend(
+            [
+                f"### {_text(op['name'])} {{#{operation_anchor(op['id'])}}}",
+                "",
+                *_paragraphs(op["description"]),
+                "",
+                _code(op["syntax"]),
+                "",
+            ]
+        )
+        if op.get("usage"):
+            lines.extend(["**Usage**", ""])
+            for usage in op["usage"]:
+                lines.extend(
+                    [_text(usage["description"]), "", _code(usage["code"]), ""]
+                )
+        lines.extend(
+            [
+                "| Parameter | Type | Unit | Default | Description |",
+                "| --- | --- | --- | --- | --- |",
+            ]
+        )
+        for param in op["parameters"]:
+            default = str(param["default"]) if "default" in param else "Required"
+            description = param["description"] + " " + param.get("constraint", "")
+            lines.append(
+                "| "
+                + " | ".join(
+                    v
+                    for v in (
+                        _text(param["name"]),
+                        _type_links(param["type"], data, geometry_path),
+                        _text(param.get("unit", "—")),
+                        _text(default),
+                        _text(description),
+                    )
+                )
+                + " |"
+            )
+        lines.extend(
+            [
+                "",
+                f"**Returns:** {_text(op['returns'])}. {_text(op['return_description'])}",
+                "",
+            ]
+        )
+        lines.extend(["**Complete examples**", ""])
+        for example in op["examples"]:
+            lines.extend(
+                [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
+            )
+        lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
+        for name, status in op["support"].items():
+            lines.append(f"| {_text(name)} | {_text(status)} |")
+        lines.append("")
+        for label, path in op["evidence"].items():
+            lines.append(f"- [{_text(label.replace('_', ' ').title())}]({path})")
+        lines.append("")
+    if include_geometry and data.get("geometry_types"):
+        lines.extend(["## Geometry", ""])
+        for entry in data["geometry_types"]:
+            lines.extend(_geometry_lines(entry))
+    return "\n".join(lines)
+
+
+def render_geometry(entry: dict[str, Any]) -> str:
+    """Render a standalone geometric value-type reference."""
+    return "\n".join(_geometry_lines(entry))
+
+
+def render_cheatsheet(data: dict[str, Any], reference: str = "modeling.md") -> str:
+    """Render one compact row per operation, using the same category hierarchy."""
+    lines = ["# Modeling cheatsheet", "", *_provenance(data)]
+    current = None
+    for op in data["operations"]:
+        category = " / ".join(c["title"] for c in op["categories"])
+        if category != current:
+            lines.extend(
+                [
+                    "",
+                    f"## {_text(category)}",
+                    "",
+                    "| Operation | Syntax | Description |",
+                    "| --- | --- | --- |",
+                ]
+            )
+            current = category
+        syntax = op["syntax"].replace("\n", " / ").replace("|", r"\|")
+        if not re.fullmatch(r"[a-zA-Z0-9_.,=+&|/()* \\'\"-]+", syntax):
+            raise ValueError(f"Invalid operation syntax: {op['id']}")
+        lines.append(
+            f"| [{_text(op['name'])}]({reference}#{operation_anchor(op['id'])}) | "
+            f"`{syntax}` | {_text(op.get('summary', op['description']))} |"
+        )
+    if data.get("geometry_types"):
+        lines.extend(["", "## Geometry", "", "| Type | Usage |", "| --- | --- |"])
+        for entry in data["geometry_types"]:
+            name = entry["name"]
+            link = f"{reference}#geometry-{name.lower()}"
+            syntax = entry.get("constructor", name)
+            if entry.get("values"):
+                syntax = f"{name}.{entry['values'][0]['name']}"
+            lines.append(f"| [{name}]({link}) | `{syntax}` |")
+    lines.extend(["", "## Examples", ""])
+    for op in data["operations"]:
+        if op.get("usage"):
+            usage = op["usage"][0]
+            lines.extend([f"**{_text(op['name'])}**", "", _code(usage["code"]), ""])
+        else:
+            example = op["examples"][0]
+            lines.extend(
+                [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
+            )
+    return "\n".join(lines)
+
+
+def operation_anchor(value: str) -> str:
+    """Return a safe stable heading identifier for an operation."""
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+", value):
+        raise ValueError(f"Invalid operation ID: {value}")
+    return value.replace(".", "-")
+
+
+def _geometry_lines(entry: dict[str, Any]) -> list[str]:
+    name = entry["name"]
+    kind = "Enum" if entry["value_type"] == "enum" else "Value object"
+    lines = [
+        f"### {name} {{#geometry-{name.lower()}}}",
+        "",
+        f"**Type:** {kind}",
+        "",
+        *_paragraphs(entry["description"]),
+    ]
+    if "constructor" in entry:
+        lines.extend([_code(entry["constructor"]), ""])
+    if entry.get("values"):
+        if any("description" in value for value in entry["values"]):
+            lines.extend(["| Member | Value | Meaning |", "| --- | --- | --- |"])
+            for value in entry["values"]:
+                meaning = value.get("description", "")
+                if value.get("alias_of"):
+                    meaning += f" Alias of {name}.{value['alias_of']}."
+                lines.append(
+                    f"| `{name}.{value['name']}` | {_text(str(value['value']))} | "
+                    f"{_text(meaning)} |"
+                )
+        else:
+            lines.extend(["| Member | Value |", "| --- | --- |"])
+            for value in entry["values"]:
+                lines.append(f"| `{name}.{value['name']}` | {_text(value['value'])} |")
+        lines.append("")
+    if entry.get("fields"):
+        lines.extend(["| Field | Type |", "| --- | --- |"])
+        for field in entry["fields"]:
+            lines.append(f"| `{field['name']}` | {_text(field['type'])} |")
+        lines.append("")
+    for member in entry["members"]:
+        if not member["name"].startswith("_"):
+            lines.extend(
+                [
+                    _code(f"{name}.{member['signature']}"),
+                    "",
+                    *_paragraphs(member["description"]),
+                ]
+            )
+    for usage in entry["usage"]:
+        lines.extend([_text(usage["description"]), "", _code(usage["code"]), ""])
+    return lines
+
+
+def _type_links(value: str, data: dict[str, Any], geometry_path: str | None) -> str:
+    names = {entry["name"] for entry in data.get("geometry_types", [])}
+    parts = re.split(r"([A-Za-z_][A-Za-z0-9_]*)", value)
+    for index, part in enumerate(parts):
+        if part in names:
+            slug = part.lower()
+            target = (
+                f"{geometry_path}#geometry-{slug}"
+                if geometry_path is not None
+                else f"#geometry-{slug}"
+            )
+            parts[index] = f"[{part}]({target})"
+        else:
+            parts[index] = _text(part)
+    return "".join(parts)
+
+
+def _provenance(data: dict[str, Any]) -> list[str]:
+    lines = [f"Snapshot: **{_text(data['step'])}**", ""]
+    if "source_sha" in data:
+        lines.extend([f"Qualified source: `{_text(data['source_sha'])}`", ""])
+    if "qualification" in data:
+        lines.extend([f"Qualification: **{_text(data['qualification'])}**", ""])
+    return lines
+
+
+def _paragraphs(value: str) -> list[str]:
+    return [
+        line
+        for paragraph in re.split(r"\n\s*\n", value.strip())
+        for line in (_text(paragraph), "")
+    ]
+
+
+def _text(value: str) -> str:
+    return (
+        value.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("|", "&#124;")
+        .replace("{", "&#123;")
+        .replace("}", "&#125;")
+        .replace("`", "&#96;")
+        .replace("[", "&#91;")
+        .replace("]", "&#93;")
+        .replace("\n", " ")
+    )
+
+
+def _code(value: str) -> str:
+    value = value.replace("{{", "{\u200b{")
+    fence = "`" * max(
+        3, max((len(run) for run in re.findall(r"`+", value)), default=0) + 1
+    )
+    return f"{fence}python\n{value.rstrip()}\n{fence}"

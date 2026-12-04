@@ -1,0 +1,43 @@
+name: Historical API maintenance
+
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: historical-api-maintenance
+  cancel-in-progress: false
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'dev' || github.ref }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/pyproject.toml
+      - name: Install shared contract tooling
+        run: python -m pip install ./tools
+      - name: Validate historical API corpus
+        env:
+          FORGE_CONTRACT_SCOPE: all
+        run: |
+          git rev-parse HEAD
+          python -m pytest tools/tests/test_api_contracts.py --junitxml=historical-api.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-api-evidence
+          path: historical-api.xml
+          if-no-files-found: warn

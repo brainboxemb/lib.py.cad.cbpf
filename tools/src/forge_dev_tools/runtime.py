@@ -1,0 +1,79 @@
+"""Prepare the pinned native backend runtime only for backend tests."""
+
+import argparse
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+import yaml
+
+
+def main() -> None:
+    """Pull and verify the configured immutable runtime image."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("step", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--cache", type=Path)
+    args = parser.parse_args()
+    prepare(args.step, args.output, cache=args.cache)
+
+
+def prepare(step: Path, output: Path, *, cache: Path | None = None) -> None:
+    """Verify the runtime and retain per-step evidence, reusing a job-local pull."""
+    config = yaml.safe_load((step / "runtime.yml").read_text(encoding="utf-8"))
+    image = config["image"]
+    expected = config["solidcraft_version"]
+    if not image.startswith("ghcr.io/brainboxemb/cad-solidcraft:v"):
+        raise ValueError("An immutable released SolidCraft image is required")
+    entry = (
+        cache / (hashlib.sha256(image.encode("utf-8")).hexdigest() + ".json")
+        if cache is not None
+        else None
+    )
+    if entry is not None and entry.is_file():
+        evidence = json.loads(entry.read_text(encoding="utf-8"))
+        if evidence["image"] != image:
+            raise RuntimeError("Runtime cache image mismatch")
+        print(f"Reusing prepared runtime {image}")
+    else:
+        evidence = _inspect(image)
+    version = evidence["cli_version"]
+    if version != f"solidcraft-cli {expected}":
+        raise RuntimeError(f"Expected SolidCraft {expected}, observed {version}")
+    content = json.dumps(evidence, indent=2) + "\n"
+    if entry is not None and not entry.exists():
+        entry.write_text(content, encoding="utf-8")
+    (output / "runtime.json").write_text(content, encoding="utf-8")
+    print(version)
+
+
+def _inspect(image: str) -> dict[str, object]:
+    subprocess.run(["docker", "pull", image], check=True)
+    metadata = json.loads(
+        subprocess.check_output(["docker", "image", "inspect", image], text=True)
+    )[0]
+    image_id = metadata["Id"]
+    version = subprocess.check_output(
+        [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "none",
+            image_id,
+            "solidcraft-cli",
+            "--version",
+        ],
+        text=True,
+    ).strip()
+    return {
+        "image": image,
+        "image_id": image_id,
+        "repo_digests": metadata["RepoDigests"],
+        "cli_version": version,
+    }
+
+
+if __name__ == "__main__":
+    main()
