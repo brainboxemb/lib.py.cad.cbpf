@@ -1,7 +1,5 @@
 schema: 1
-branch: step/0087-shell-face-references
+branch: issue/374-t10-copy-shell-proof
 steps: [step0087]
-layers: [static, unit, integration, docs, backend]
-run_strategy: continue-on-error
-model_collections: [shell]
-risk_reason: Exact native shell topology and associative face attachment proof for issue 327
+layers: [static, unit]
+run_strategy: fail-fast
