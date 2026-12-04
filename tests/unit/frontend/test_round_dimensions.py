@@ -7,6 +7,7 @@ from forge.ir.model import ModelIR
 from forge.ir.scalar import scalar_value
 
 
+@pytest.mark.verifies("VER-ROUND-SPHERE-ALIAS", id="TEST-ROUND-SPHERE-ALIAS")
 def test_sphere_retains_legacy_positional_radius():
     """Preserve equivalent legacy sphere authoring.
 
@@ -21,6 +22,7 @@ def test_sphere_retains_legacy_positional_radius():
     assert Sphere(d=20).to_ir().to_dict() == expected
 
 
+@pytest.mark.verifies("VER-ROUND-EQUIVALENT", id="TEST-ROUND-EQUIVALENT")
 def test_radius_diameter_equivalent_intent():
     """Normalize round primitive dimensions.
 
@@ -61,6 +63,7 @@ def test_radius_diameter_equivalent_intent():
         (Cone, {"r": 5, "top_r": -1, "h": 20}),
     ],
 )
+@pytest.mark.verifies("VER-ROUND-INVALID", id="TEST-ROUND-INVALID")
 def test_invalid_round_size_selection(constructor, kwargs):
     """Reject missing, conflicting or invalid round dimensions.
 
@@ -74,6 +77,7 @@ def test_invalid_round_size_selection(constructor, kwargs):
     assert caught.value.phase == "model_definition"
 
 
+@pytest.mark.verifies("VER-ROUND-SYMBOLIC", id="TEST-ROUND-SYMBOLIC")
 def test_symbolic_size_conversion_retains_parameter_identity():
     """Retain symbolic size conversions.
 

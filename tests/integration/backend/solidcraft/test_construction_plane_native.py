@@ -15,6 +15,7 @@ from forge.ir.sketch import SketchIR
 from forge.shared.geometry import Plane
 
 
+@pytest.mark.verifies("VER-SC-FRAME-SAVED-EDIT", id="TEST-SC-FRAME-SAVED-EDIT")
 def test_native_rotated_positioned_sketch(native_case, native_session, native_query):
     """Prove an editable oblique extrusion without post-extrusion movement.
 

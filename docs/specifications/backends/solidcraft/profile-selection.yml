@@ -1,0 +1,8 @@
+backend: solidcraft
+specifications:
+  - id: BKS-SC-PROFSEL-POINT
+    realizes: [SPEC-PROFSEL-POINT]
+    statement: Bind exact local XY points to the native extrusion profile request.
+  - id: BKS-SC-PROFSEL-GRID
+    realizes: [SPEC-PROFSEL-GRID, SPEC-PROFSEL-EDIT]
+    statement: Resolve initial grid positions to observed native circle identities and bind the selected boundaries to the extrusion rather than using all profiles or construction suppression.

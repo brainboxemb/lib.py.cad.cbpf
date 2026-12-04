@@ -3,8 +3,9 @@
 import pytest
 
 from forge import Anchor, Axis, Faces, ForgeError, OvalTube, Parameter, RectTube, Tube
-from forge.ir import ShellIR
+from forge.ir import BoxIR, ShellIR
 from forge.ir.model import ModelIR
+from forge.ir.scalar import scalar_value
 
 
 @pytest.mark.parametrize(
@@ -15,6 +16,7 @@ from forge.ir.model import ModelIR
         (Axis.Z, (Faces.BOTTOM, Faces.TOP)),
     ],
 )
+@pytest.mark.verifies("VER-TUBE-ROUND-INTENT", id="TEST-TUBE-ROUND-INTENT")
 def test_round_tube_axis_and_parameter_dependencies(axis, faces):
     """Lower public Tube authoring to a neutral shell history.
 
@@ -63,6 +65,7 @@ def test_round_tube_axis_and_parameter_dependencies(axis, faces):
         "zero-height",
     ],
 )
+@pytest.mark.verifies("VER-TUBE-INVALID", id="TEST-TUBE-INVALID")
 def test_invalid_tube_dimensions(construct):
     """Reject invalid hollow-section inputs before execution.
 
@@ -74,6 +77,7 @@ def test_invalid_tube_dimensions(construct):
         construct()
 
 
+@pytest.mark.verifies("VER-TUBE-OVAL-ANCHOR", id="TEST-TUBE-OVAL-ANCHOR")
 def test_oval_keeps_own_origin_and_symbolic_anchor():
     """Preserve the authored oval origin and symbolic position.
 
@@ -95,3 +99,37 @@ def test_oval_keeps_own_origin_and_symbolic_anchor():
     assert extrusion.direction.value == "negative"
     assert extrusion.source.entities[0].position[0].evaluate() == -30
     assert extrusion.source.entities[0].position[1].evaluate() == 20
+
+
+@pytest.mark.verifies("VER-TUBE-RECT-INTENT", id="TEST-TUBE-RECT-INTENT")
+def test_rect_tube_keeps_box_anchor_and_parameters():
+    """Given: A rectangular tube with four named dimensions and a bounds datum.
+    When: Author the factory without a backend.
+    Then: The exact box/shell intent retains all dimensions and the datum.
+    """
+    shape = RectTube(
+        Parameter("width_mm", 60),
+        Parameter("depth_mm", 40),
+        Parameter("wall_mm", 2),
+        Parameter("height_mm", 30),
+        anchor=Anchor.FRONT_TOP_RIGHT,
+    )
+    model = ModelIR((shape.to_ir(),))
+    shell = model.objects[0].geometry
+    assert isinstance(shell, ShellIR)
+    assert shell.open_faces == (Faces.BOTTOM, Faces.TOP)
+    assert shell.source.anchor is Anchor.FRONT_TOP_RIGHT
+    box = shell.source.geometry
+    assert isinstance(box, BoxIR)
+    assert (
+        scalar_value(box.length),
+        scalar_value(box.width),
+        scalar_value(box.height),
+        scalar_value(shell.thickness),
+    ) == (60, 40, 30, 2)
+    assert {parameter.name for parameter in model.parameters} == {
+        "width_mm",
+        "depth_mm",
+        "height_mm",
+        "wall_mm",
+    }

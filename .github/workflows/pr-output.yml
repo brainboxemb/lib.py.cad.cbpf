@@ -27,13 +27,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Publish current claim
+        id: claim
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: tools/src
         run: python -m forge_dev_tools.pr_output
       - name: Request independent Pages refresh
+        # A manual dispatch or rerun can recover a previously failed dispatch.
+        if: steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"

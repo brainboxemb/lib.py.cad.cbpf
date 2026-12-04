@@ -13,6 +13,9 @@ from forge.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("kind", ["mount", "locator"])
+@pytest.mark.verifies(
+    "VER-SC-REVOLVE-HUB75-PATTERN", id="TEST-SC-REVOLVE-HUB75-PATTERN"
+)
 def test_hub75_exact_stepped_revolve_pattern(kind):
     """Use one real retained profile and a native feature pattern, not cutters."""
     output, command = _runtime("native_hub75_revolve_pattern_" + kind)
