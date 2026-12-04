@@ -12,9 +12,9 @@ class PatternCommand(Command):
     kind: str
     params: dict[str, object]
     count: int
-    feature_source: int | None = None
+    feature_sources: tuple[int, ...] = ()
     body: str | None = None
-    feature: str | None = None
+    features: tuple[str, ...] = ()
 
     def bind(self, target: str | None, tool: str | None) -> "PatternCommand":
         """Bind the observed source body."""
@@ -22,9 +22,15 @@ class PatternCommand(Command):
             raise ValueError("Expected one source body.")
         return replace(self, body=target)
 
-    def bind_feature(self, name: str) -> "PatternCommand":
-        """Bind the observed native feature name."""
-        return replace(self, feature=name)
+    def bind_features(self, names: tuple[str, ...]) -> "PatternCommand":
+        """Bind the ordered, distinct native feature names."""
+        if (
+            not names
+            or len(names) != len(self.feature_sources)
+            or len(set(names)) != len(names)
+        ):
+            raise ValueError("Invalid observed pattern features.")
+        return replace(self, features=names)
 
     def bind_path(self, sketch: int, curves: tuple[str, ...]) -> "PatternCommand":
         """Bind ordered observed curve identities from the authored path."""
@@ -36,16 +42,14 @@ class PatternCommand(Command):
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the native pattern operation."""
-        if self.body is None or (
-            self.feature_source is not None and self.feature is None
-        ):
+        if self.body is None or len(self.features) != len(self.feature_sources):
             raise ValueError("Missing observed pattern source.")
         if self.kind == "path" and "path" not in self.params:
             raise ValueError("Missing observed path curves.")
         source = (
             {"bodies": [self.body]}
-            if self.feature is None
-            else {"features": [self.feature]}
+            if not self.features
+            else {"features": list(self.features)}
         )
         return {
             "command": "solid.pattern." + self.kind,

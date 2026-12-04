@@ -20,7 +20,7 @@ def test_exact_hole_not_geometrically_equal_new_operand():
     assert pattern.to_dict()["feature"] is None
     plan = ShapeTranslator().translate_shape(result.to_ir())
     assert plan[1].pattern_source and plan[1].named_feature is None
-    assert plan[-1].command.feature_source == 1
+    assert plan[-1].command.feature_sources == (1,)
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         applied.rectangular_pattern(equal, count=(2, 2), spacing=(70, 30))
 
@@ -38,7 +38,7 @@ def test_earlier_cut_not_last_operation_and_explicit_cut_result():
         assert pattern.feature_source() is cut.to_ir()
         plan = ShapeTranslator().translate_shape(result.to_ir())
         assert plan[1].pattern_source and not plan[2].pattern_source
-        assert plan[-1].command.feature_source == 1
+        assert plan[-1].command.feature_sources == (1,)
 
 
 def test_attached_through_all_extrude_is_applied_operation_not_tool_body():
@@ -51,7 +51,7 @@ def test_attached_through_all_extrude_is_applied_operation_not_tool_body():
     plan = ShapeTranslator().translate_shape(result.to_ir())
     assert len(plan) == 3
     assert plan[1].pattern_source and plan[1].extrusion is not None
-    assert plan[-1].command.feature_source == 1
+    assert plan[-1].command.feature_sources == (1,)
 
 
 @pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])
@@ -70,7 +70,7 @@ def test_all_patterns_accept_same_applied_source(kind):
             Polygon2D([(0, 0), (100, 0), (100, 60), (0, 60)])
         result = plate.path_pattern(hole, path=path, count=3, spacing=20)
     plan = ShapeTranslator().translate_shape(result.to_ir())
-    assert plan[-1].command.feature_source == 1
+    assert plan[-1].command.feature_sources == (1,)
 
 
 def test_unapplied_unrelated_and_multiply_applied_source_are_rejected():
