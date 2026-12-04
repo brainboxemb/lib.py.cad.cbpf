@@ -132,8 +132,10 @@ collections:
   text:
     - test_text2d_native.py
   datum-through-all:
+    - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_historical_cap_native.py: [datum-through-all, sketch]
   tests/integration/retired/test_ellipse_shell_performance_hold.py: [shell, tube-family]
   tests/native_legacy/test_component_enum_native.py: [parameters, edges]
   tests/native_legacy/test_composite_reference_native.py: [composite-reference]

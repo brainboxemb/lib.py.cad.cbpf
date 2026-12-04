@@ -1152,6 +1152,8 @@ def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:
 def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
     """Find an exact historical receiver before any later rigid transformation."""
     while current is not owner:
+        if current.position != (0, 0, 0):
+            return False
         geometry = current.geometry
         if isinstance(geometry, BooleanIR) and geometry.operation in {"join", "cut"}:
             current = geometry.left

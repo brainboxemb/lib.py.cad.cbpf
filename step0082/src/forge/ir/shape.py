@@ -947,8 +947,8 @@ class Reference:
         """Resolve the point and outward-facing frame from the owner."""
         if self.is_extrusion_datum:
             origin, basis = self.extrusion_cap()
-            x, y, z = (scalar_value(value) for value in origin)
-            return basis.translated((x, y, z))
+            px, py, pz = (scalar_value(value) for value in origin)
+            return basis.translated((px, py, pz))
         center = self.owner.local_frame()
         if self.name == "origin":
             return Frame(self.owner.origin_position(), center.x, center.y, center.z)
