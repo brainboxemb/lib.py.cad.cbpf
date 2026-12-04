@@ -149,3 +149,26 @@ Each step has a `design-log.md` recording accepted decisions, limitations,
 open questions and review triggers. Carry unresolved design items into
 subsequent snapshots by issue reference. A temporary qualification boundary
 must not silently become a permanent API or IR invariant.
+
+
+## Next modeling cases and catalog-scale decision
+
+See [next modeling use cases and implementation strategy](design/modeling-next-use-cases.md).
+Keep the current typed path while proving heterogeneous primitives,
+anchors, topology-dependent faces and component ownership/reuse.
+Code generation and interpreted mappings remain deferred alternatives,
+not current implementation tasks.
+
+## Snapshot design logs
+
+Each step has a `design-log.md` recording accepted decisions, limitations,
+open questions and review triggers. Carry unresolved design items into
+subsequent snapshots by issue reference. A temporary qualification boundary
+must not silently become a permanent API or IR invariant.
+
+## Proposed S7 heterogeneous primitives
+
+See [change 0023](changes/0023-heterogeneous-primitives.md) for the next
+use-case design. Common ShapeIR and ordered Boolean execution remain;
+primitive-specific typed payloads and native commands are extended only.
+This section records a proposal, not accepted API signatures.

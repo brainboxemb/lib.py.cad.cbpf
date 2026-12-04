@@ -1,6 +1,6 @@
 # Agent guidance
 
-Read README.md, the canonical main-branch docs/plan.md, requirements.md, architecture.md and design-impact.md before implementation. Inspect live issues and PRs. During initial bootstrap, read the pending design PR if these documents are not yet on main.
+Read this file and README.md, docs/plan.md, docs/handoff.md, requirements.md, architecture.md and design-impact.md on the active development track before implementation. The default authoritative working track is dev; use exp or another named track only when explicitly selected. Inspect live issues and PRs. During initial bootstrap, read the pending design PR if these documents are not yet on main.
 
 Follow [meta.cad.solidcraft](https://github.com/brainboxemb/meta.cad.solidcraft/tree/main):
 [Python coding style](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/python-coding-style.md),
@@ -12,10 +12,10 @@ Engineering text is English; user interaction follows the user's language.
 - Public/high-level definitions first; private helpers later. No unnecessary wrappers or speculative managers. Use type hints and Google-style public docstrings.
 - Keep frontend and IR free of engine/backend dependencies. Forge Engine owns execution, not frontend semantics.
 - Each completed step is a standalone historical snapshot; do not silently rewrite it or import from previous steps.
-- Maintain `design-log.md` in each step, separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the canonical main plan; carry them forward explicitly until resolved or superseded. Historical logs are retrospective documentation, not permission to change frozen implementation.
+- Maintain `design-log.md` in each step, separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. Historical logs are retrospective documentation, not permission to change frozen implementation.
 - Prove contracts at the cheapest reliable layer. Use executable user examples and retain useful evidence. Batch compatible expensive runtime tests.
 - Follow [test architecture and review guidance](docs/test-architecture.md) for new tests. A backend integration test consumes neutral IR/native commands, not frontend constructors or the Forge engine. Describe the test contract in code before adding expensive native coverage.
-- Work on issue branches and PRs into dev; promote dev to main after review. Canonical plan/handoff are on main; initial governance documents may be reviewed directly against main. Never invent merge automation before policy exists.
+- Work on issue branches and PRs into dev; promote dev to main after review. Current governance, plans, handoff and accepted development state belong on dev (or the explicitly selected working track). Main is the stable release lane and points agents to the active track; do not maintain a second live plan on main. Never invent merge automation before policy exists.
 - Reuse shared CI/template ownership; do not modify production Forge or external repositories without a separate approved change.
 
 ## Autonomous development workflow
@@ -29,6 +29,8 @@ not necessary to ask again for routine implementation choices.
   qualification, diagnosis and repair, review of evidence, and merge to dev.
   Merge only when the required current-head checks pass and acceptance criteria
   are met. Preserve the existing review requirement for promotion to main.
+- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Configure build.yml when creating the branch; use ci.yml for final acceptance. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
+- Ordinary Markdown-only changes, including AGENTS.md, do not execute software qualification on any track. Executable contracts, test inputs, code and CI configuration remain build-relevant. A triggered workflow may report that there is nothing to build. Final acceptance must still qualify a code-changing PR at its current head.
 - Use substantial coherent work batches. Do not stop merely because a commit
   was created, a PR was opened, or CI is running. Correct ordinary bugs,
   formatting, typing, tests and documentation independently. Internal refactoring

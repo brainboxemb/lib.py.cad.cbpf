@@ -78,3 +78,39 @@ Record accepted choices and temporary constraints separately. S6's
 single surviving native body and preserved identity requirement is a
 qualification boundary, not a permanent Shape invariant. Revisit empty
 and multi-body results before independent objects and Components (#44).
+
+
+## Change 0019
+
+REQ-008/025: image-first model result groups link the same immutable
+source and build artifacts. No change to qualification, model code or
+runtime evidence. Native previews and simulated traces remain distinct.
+
+## Change 0023
+
+REQ-001/002/010/011/024/025/027: add heterogeneous primitive payloads and
+native commands, without new engine or connector behavior. Carry #44
+forward. Axis and Vector are shared neutral geometry values; preserve authored
+vector components. Approved scope excludes angle constructors/rotation.
+
+## Change 0042 — Nested components (S19)
+
+REQ-009/016: extend existing ordered ComponentIR owner scopes to nested
+components and occurrences; no new assembly solver or grouping API.
+REQ-010: parent-local placement and linked parent reuse require independent
+world-geometry proof. REQ-002/008: keep scoped identities neutral, observe
+native parent and occurrence IDs, validate ownership/activation. REQ-015:
+MitCAD design-policy insertion fallback requires explicit future handling.
+See [change 0042](changes/0042-nested-components.md) for approved semantics, limitations and acceptance. S19 candidate
+qualified and merged to dev.
+
+S19 naming: explicit semantic occurrence labels support scoped child lookup; native names stay backend-owned. S21 body naming/copy uses a separate native history proof; Sketch name already exists, clipboard entity copy is not equivalent.
+
+## Proposed change 0043 — Native Shape mirroring (S20)
+
+REQ-010/014: native mirror retains a real history dependency; removal of
+the consumed source leaves one final body. REQ-002/008/027: typed neutral
+intent, observed mirror/source IDs, independent connector verification.
+REQ-016: no reflection through occurrence placement. REQ-015: compare
+MitCAD body mirror but do not claim qualification. See [change 0043](changes/0043-shape-mirroring.md).
+Explicit result/source-retention semantics pending approval.
