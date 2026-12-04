@@ -19,7 +19,7 @@ def test_names_and_movement():
             ("left", (0, 40)),
         ]
     )
-    assert contour.segment_names() == (
+    assert contour.segments.names == (
         "bottom",
         "line3",
         "line2",
@@ -27,7 +27,7 @@ def test_names_and_movement():
         "line5",
         "left",
     )
-    assert contour.vertex_names() == (
+    assert contour.vertices.names == (
         "bottom",
         "vertex2",
         "line2",
@@ -35,13 +35,13 @@ def test_names_and_movement():
         "vertex5",
         "left",
     )
-    assert contour.move(5, 6).segment_names() == contour.segment_names()
+    assert contour.move(5, 6).segments.names == contour.segments.names
     with Sketch() as sketch:
         profile = Polygon2D([("a", (0, 0)), ("b", (10, 0)), ("c", (0, 10))])
-        assert profile.segment_names() == profile.vertex_names() == ("a", "b", "c")
+        assert profile.segments.names == profile.vertices.names == ("a", "b", "c")
         profile.move(2, 3)
     assert sketch.to_ir().entities[0].position == (2, 3)
-    assert profile.segment_names() == ("a", "b", "c")
+    assert profile.segments.names == ("a", "b", "c")
 
 
 @pytest.mark.parametrize("count", [4, 20, 100, 1000])
@@ -76,11 +76,11 @@ def test_duplicate_explicit_names():
 
 def test_unnamed_vertices_and_edges():
     profile = Polygon2D(POINTS)
-    assert profile.vertex_names() == tuple(f"vertex{i}" for i in range(1, 7))
-    assert profile.segment_names() == tuple(f"line{i}" for i in range(1, 7))
+    assert profile.vertices.names == tuple(f"vertex{i}" for i in range(1, 7))
+    assert profile.segments.names == tuple(f"line{i}" for i in range(1, 7))
 
 
 def test_inline_vertex_name_collision():
     profile = Polygon2D([(0, 0), ("vertex1", (10, 0)), (0, 10)])
-    assert profile.vertex_names() == ("vertex2", "vertex1", "vertex3")
-    assert profile.segment_names() == ("line1", "vertex1", "line3")
+    assert profile.vertices.names == ("vertex2", "vertex1", "vertex3")
+    assert profile.segments.names == ("line1", "vertex1", "line3")

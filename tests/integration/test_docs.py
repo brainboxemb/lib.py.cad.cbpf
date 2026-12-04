@@ -12,20 +12,20 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives2d.circle",
         "primitives2d.close",
         "primitives2d.down",
+        "primitives2d.ellipse",
         "primitives2d.left",
         "primitives2d.line-by",
         "primitives2d.line-to",
-        "primitives2d.move",
         "primitives2d.path",
         "primitives2d.polygon",
         "primitives2d.rectangle",
+        "primitives2d.regular-polygon",
         "primitives2d.right",
-        "primitives2d.segment-names",
-        "primitives2d.segments",
+        "primitives2d.rounded-rectangle",
         "primitives2d.start",
         "primitives2d.up",
-        "primitives2d.vertex-names",
-        "primitives2d.vertices",
+        "shape2d.named-geometry.segments",
+        "shape2d.named-geometry.vertices",
         "primitives3d.box",
         "primitives3d.cylinder",
         "primitives3d.sphere",
@@ -69,6 +69,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "transformations.attach",
         "transformations.mirror",
         "transformations.move",
+        "transformations.move2d",
         "transformations.on",
         "transformations.rotate",
         "body.copy",
@@ -177,6 +178,17 @@ def test_public_api_and_qualified_evidence() -> None:
             "features.counterbore-hole",
             "features.countersink-hole",
             "features.threaded-hole",
+        }:
+            assert item["support"]["SolidCraft"] == "observed"
+    assert "profile.segment_names()" not in reference
+    assert "profile.vertex_names()" not in reference
+    assert "RoundedRectangle2D(length, width, *, radius)" in reference
+    assert "Ellipse2D(length, width)" in reference
+    for item in data["operations"]:
+        if item["id"] in {
+            "primitives2d.rounded-rectangle",
+            "primitives2d.ellipse",
+            "primitives2d.regular-polygon",
         }:
             assert item["support"]["SolidCraft"] == "observed"
     assert "BooleanIR" not in reference

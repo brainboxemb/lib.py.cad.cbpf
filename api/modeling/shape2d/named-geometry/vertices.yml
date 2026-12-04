@@ -1,9 +1,10 @@
-id: primitives2d.vertices
+id: shape2d.named-geometry.vertices
 name: vertices
 form: property
 receiver: profile
 summary: Read authored named vertices without a backend.
 description: |
+  Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology.
   Ordered read-only mapping. Use .names for the immutable name tuple,
   or ["name"] for a typed reference. These are authored contour references,
   not live native topology. A removed edge may no longer be selectable.

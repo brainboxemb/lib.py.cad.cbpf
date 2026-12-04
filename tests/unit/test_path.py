@@ -34,7 +34,7 @@ def test_equivalent_absolute_relative_and_polygon():
         ]
     )
     assert relative.to_ir() == absolute.to_ir() == polygon.to_ir()
-    assert relative.segment_names() == (
+    assert relative.segments.names == (
         "line1",
         "line2",
         "fillet_vertex3",
@@ -56,7 +56,7 @@ def test_arc_names_and_batched_straight_runs():
                 Close(),
             ]
         )
-        assert path.segment_names() == (
+        assert path.segments.names == (
             "line1",
             "arc1",
             "line2",

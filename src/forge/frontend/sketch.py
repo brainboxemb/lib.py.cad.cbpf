@@ -18,7 +18,7 @@ from forge.ir.profile_selection import (
 )
 from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
-from forge.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
+from forge.ir.sketch import SketchEntityIR, SketchIR
 from forge.ir.sketch_pattern import (
     CircularPatternIR,
     PatternSourceIR,
@@ -56,7 +56,7 @@ class Sketch:
             require_owned(plane.owner)
         self._name = name
         self._plane = plane
-        self._entities: list[Rectangle2DIR | Circle2DIR | ContourIR] = []
+        self._entities: list[SketchEntityIR] = []
         self._patterns: list[SketchOperationIR] = []
         self._intent: SketchIR | None = None
         self._token: Token[Sketch | None] | None = None
@@ -291,13 +291,13 @@ class Sketch:
         self._patterns.append(operation)
         return SketchPattern(self, len(self._patterns) - 1)
 
-    def _append(self, entity: Rectangle2DIR | Circle2DIR | ContourIR) -> int:
+    def _append(self, entity: SketchEntityIR) -> int:
         self._entities.append(entity)
         return len(self._entities) - 1
 
     def _move(
         self, index: int, x: float | ScalarIR, y: float | ScalarIR
-    ) -> Rectangle2DIR | Circle2DIR | ContourIR:
+    ) -> SketchEntityIR:
         if _ACTIVE.get() is not self:
             raise _scope_error("Entity can only move in its active owner Sketch.")
         if (

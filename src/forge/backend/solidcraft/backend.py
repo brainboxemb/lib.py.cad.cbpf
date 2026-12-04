@@ -822,6 +822,7 @@ class SolidCraftBackend(Backend):
         verify_curves = False
         patterns: list[tuple[str, ...]] = []
         construction: set[str] = set()
+        constrained_curves: set[str] = set()
         for command in commands[1:-1]:
             if isinstance(command, SketchPatternCommand):
                 pattern_curves = self._execute_sketch_pattern(
@@ -852,9 +853,36 @@ class SolidCraftBackend(Backend):
                 or len(ids) != expected
                 or not all(isinstance(item, str) and item for item in ids)
                 or len(set(ids)) != expected
-                or curves.intersection(ids)
+                or (curves | construction).intersection(ids)
             ):
                 raise self._invalid("Invalid or reused sketch curve identities.")
+            if command.construction_keys:
+                auxiliaries = [result.get(key) for key in command.construction_keys]
+                if (
+                    not all(isinstance(item, str) and item for item in auxiliaries)
+                    or len(set(auxiliaries)) != len(auxiliaries)
+                    or (curves | construction | set(ids)).intersection(auxiliaries)
+                ):
+                    raise self._invalid("Invalid auxiliary sketch curve identities.")
+                created_entities = result.get("created")
+                added_curves = (
+                    created_entities.get("curves")
+                    if isinstance(created_entities, dict)
+                    else None
+                )
+                if (
+                    not isinstance(added_curves, list)
+                    or not all(isinstance(item, str) and item for item in added_curves)
+                    or len(set(added_curves)) != len(added_curves)
+                    or not set(ids).union(auxiliaries).issubset(added_curves)
+                    or (curves | construction).intersection(added_curves)
+                ):
+                    raise self._invalid("Invalid native sketch creation evidence.")
+                # The polygon also returns an auxiliary tangent line via
+                # created.curves. Every added ID outside its boundary must
+                # be independently confirmed as construction by inspect.
+                construction.update(set(added_curves) - set(ids))
+                verify_curves = True
             curves.update(ids)
             fixed = command.fixed_points(ids)
             if fixed:
@@ -867,6 +895,22 @@ class SolidCraftBackend(Backend):
                     raise self._invalid(
                         "Native authored vertex constraint did not solve."
                     )
+            try:
+                constraints = command.finishing_constraints(result)
+            except ValueError as error:
+                raise self._invalid(str(error)) from error
+            for finishing in constraints:
+                self._last_commands += (finishing,)
+                constrained = self._payload(
+                    session.call("execute", finishing.to_dict())
+                )
+                if constrained.get("sketch", {}).get("solved") is not True:
+                    raise self._invalid(
+                        "Native profile dimension constraint did not solve."
+                    )
+            if constraints:
+                constrained_curves.update(ids)
+                verify_curves = True
             boundary = boundaries[-1]
             if command.insert_before is not None:
                 verify_curves = True
@@ -907,6 +951,15 @@ class SolidCraftBackend(Backend):
                 )
             )
             if verify_curves:
+                fully_constrained = {
+                    curve["id"]
+                    for curve in inspected["curves"]
+                    if curve.get("fully_constrained", False)
+                }
+                if not constrained_curves <= fully_constrained:
+                    raise self._invalid(
+                        "Native rounded rectangle is not fully constrained."
+                    )
                 observed = {
                     curve["id"]
                     for curve in inspected["curves"]
@@ -916,7 +969,7 @@ class SolidCraftBackend(Backend):
                     raise self._invalid(
                         "Sketch did not preserve observed normal curve identities."
                     )
-                if sketch.patterns:
+                if sketch.patterns or construction:
                     actual_construction = {
                         curve["id"]
                         for curve in inspected["curves"]
@@ -924,7 +977,8 @@ class SolidCraftBackend(Backend):
                     }
                     if actual_construction != construction:
                         raise self._invalid(
-                            "Sketch pattern construction identities differ from intent."
+                            f"Sketch construction identities differ: expected {sorted(construction)}, "
+                            f"observed {sorted(actual_construction)}."
                         )
         if face is not None:
             try:

@@ -6,6 +6,9 @@ decorators: [forge.component]
 function_modules: [forge.cadmath]
 functions: [forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
+  - forge.RegularPolygon2D
+  - forge.Ellipse2D
+  - forge.RoundedRectangle2D
   - forge.Hole
   - forge.CounterboreHole
   - forge.CountersinkHole
@@ -94,7 +97,7 @@ operations:
     return_type: forge.Rectangle2D
     evidence: forge.Sketch
     evidence_case: sketch_plate
-  primitives2d.move:
+  transformations.move2d:
     symbols: [forge.frontend.primitives2d.shape.Shape2D.move]
     return_type: forge.frontend.primitives2d.shape.Shape2D
     owner: forge.frontend.primitives2d.shape.Shape2D
@@ -248,22 +251,6 @@ operations:
     return_type: forge.Polygon2D
     evidence: forge.Polygon2D
     evidence_case: polygon
-  primitives2d.segment-names:
-    symbols: [forge.frontend.primitives2d.contour.Contour2D.segment_names]
-    owner: forge.frontend.primitives2d.contour.Contour2D
-    value_return: "tuple[str, ...]"
-    evidence: forge.Polygon2D
-    evidence_case: polygon
-    native: not verified
-    stub: not verified
-  primitives2d.vertex-names:
-    symbols: [forge.frontend.primitives2d.contour.Contour2D.vertex_names]
-    owner: forge.frontend.primitives2d.contour.Contour2D
-    value_return: "tuple[str, ...]"
-    evidence: forge.Polygon2D
-    evidence_case: polygon
-    native: not verified
-    stub: not verified
   primitives2d.arc-by:
     symbols: [forge.ArcBy.__init__]
     return_type: forge.ArcBy
@@ -464,14 +451,14 @@ operations:
     evidence: forge.ir.EdgeModifierIR
     evidence_case: chamfer_vertical
     stub: not verified
-  primitives2d.vertices:
+  shape2d.named-geometry.vertices:
     symbols: [forge.frontend.primitives2d.contour.Contour2D.vertices]
     owner: forge.frontend.primitives2d.contour.Contour2D
     evidence: forge.Polygon2D
     evidence_case: polygon
     native: not verified
     stub: not verified
-  primitives2d.segments:
+  shape2d.named-geometry.segments:
     symbols: [forge.frontend.primitives2d.contour.Contour2D.segments]
     owner: forge.frontend.primitives2d.contour.Contour2D
     evidence: forge.Polygon2D
@@ -525,3 +512,21 @@ operations:
     return_type: forge.PlacedHole
     evidence: forge.Hole
     evidence_case: hole_face
+
+  primitives2d.rounded-rectangle:
+    symbols: [forge.RoundedRectangle2D.__init__]
+    return_type: forge.RoundedRectangle2D
+    evidence: forge.RoundedRectangle2D
+    evidence_case: rounded_rectangle2d
+
+  primitives2d.ellipse:
+    symbols: [forge.Ellipse2D.__init__]
+    return_type: forge.Ellipse2D
+    evidence: forge.Ellipse2D
+    evidence_case: ellipse2d
+
+  primitives2d.regular-polygon:
+    symbols: [forge.RegularPolygon2D.__init__]
+    return_type: forge.RegularPolygon2D
+    evidence: forge.RegularPolygon2D
+    evidence_case: regular_polygon2d

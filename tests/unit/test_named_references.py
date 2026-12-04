@@ -29,8 +29,8 @@ def test_named_collections():
         with pytest.raises(KeyError):
             collection["missing"]
         assert not hasattr(collection, "__setitem__")
-    assert profile.vertex_names() == body.vertices.names
-    assert profile.segment_names() == body.segments.names
+    assert profile.vertices.names == body.vertices.names
+    assert profile.segments.names == body.segments.names
     assert body.vertices["b"].source is profile.vertices["b"].source
     assert body.segments["c"].index == 2
     assert body.fillet(1, edges=Edges.VERTICAL).vertices.names == body.vertices.names
@@ -61,7 +61,7 @@ def test_rounded_segments_include_native_fillet_labels():
     profile = Polygon2D([("a", (0, 0, 3)), ("b", (60, 0)), ("c", (0, 40))])
     body = profile.extrude(15)
     assert profile.segments.names == ("fillet_a", "a", "b", "c")
-    assert body.segments.names == profile.segment_names()
+    assert body.segments.names == profile.segments.names
     assert body.segments["fillet_a"].name == "fillet_a"
 
 
