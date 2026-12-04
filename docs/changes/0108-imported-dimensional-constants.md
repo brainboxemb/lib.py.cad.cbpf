@@ -1,7 +1,7 @@
 # Change 0108 — Step0085: fixed dimensions in ordinary imported Python modules
 
-Status: proposed public contract; maintainer approved the step priority on
-2026-12-04, not yet the new API spelling/mechanism. Issue #176.
+Status: revised design review; maintainer requests production-equivalent
+ordinary Python authoring, not a mandatory new constant helper. Issue #176.
 Baseline: dev 0a903aebfc278ea7d0694b17f7fb84e3b5feebf2 (S84). Production comparison:
 `538faa7e999b5b40c111d1a7c105bbceb15c7ce5` (v0.30.1).
 
@@ -23,53 +23,64 @@ The selected source preprocessor wraps eligible uppercase assignments using
 preprocessor. The name of a plain integer is no longer available at the
 arithmetic operator; guessing its unit there would be incorrect.
 
-The pinned production source loader uses normal Python local import
-contexts; production frontend scalars have Parameter and Expression,
-not a verified equivalent explicit fixed-dimensional literal constructor.
-Retain existing import and editable-root behavior. DEV has a stricter
-dimensional expression contract; do not transplant the production loader or
-relax units simply to make the failing example pass.
+## Production comparison and revised direction
 
-## Recommended public contract (approval required)
+The pinned production source_loader.py executes ordinary Python modules
+within a local import context and supports imported component roots.
+frontend/scalars.py accepts plain numeric operands and scalar_ir.py retains
+untyped ScalarLiteralIR; no variable-name metadata or explicit constant
+constructor is required for ordinary authoring. SolidCraft common.py
+renders literals according to use-site roles for bounded affine expressions,
+and permits mixed-role source parameters. The catalog main Center Coupler
+already imports a reusable class from family.py, and Mounting Rail uses
+ordinary uppercase dimensional constants. These are source evidence of
+production authoring conventions, not proof that the exact new DEV native
+floor/round ratio and all saved-edit combinations were supported by production.
 
-Use a single explicit public helper for a fixed scalar where automatic
-source conventions do not apply:
+The initial mandatory `constant(100, unit="mm")` proposal is withdrawn.
+Retain existing ordinary Python authoring in shared modules:
 
 ~~~python
-from forge import constant
+PITCH_MM = 100
 
-PITCH_MM = constant(100, unit="mm")
-TAPER_LENGTH_MM = constant(10, unit="mm")
+# In a reusable component or helper:
+count = cadmath.floor(length_mm / PITCH_MM)
 ~~~
 
-The helper returns the existing symbolic Expression backed by
-DimensionedLiteralIR, with no ParameterIR, name or editable declaration.
-The unit is required and uses the existing unit vocabulary and validation.
-For lengths/angles num() returns canonical mm/degrees; no second conversion.
-Plain numeric constants remain ordinary Python values in ordinary modules.
-Existing directly selected source `PITCH_MM = 100` keeps its automatic
-binding. Explicit expressions remain intact when passed through that same
-binding. Existing explicit Parameter and imported component-root contracts
-remain unchanged. Do not expose bind_parameter or require internal imports.
+DEV has explicit dimensional parameters and stricter expression role
+resolution. In parameter_units.py, operand_units currently resolves a
+unitless quotient as a dimensional ratio only when both sides already
+carry equal dimensional hints. An imported numeric divisor has no hint.
+The same operand role function is shared with native expression rendering.
+Prefer fixing context-sensitive resolution of plain literals there, using
+the required output role and known operand dimension, not guessing the
+original Python variable name. For example, a length divided by a plain
+literal in a length field is scaling; the same quotient in a count/ratio
+context can require a length divisor. Preserve correct native mm/degree
+spelling and existing mismatch diagnostics.
 
-Alternative: preprocess imported model modules via an opt-in import loader
-or explicit source registration. That could preserve the exact plain
-assignment spelling in selected modules, but changes import/cache behavior,
-requires ownership and isolation policy, and cannot transparently cover
-already imported installed packages. Do not add a global import hook or
-mutate module globals. A separate public design decision would be required
-if exact automatic syntax for imported modules is mandatory.
+Verify nested min/floor/round ratios and multiplication in the actual
+Center Coupler source before choosing an inference algorithm. A standalone
+numeric quotient can be ambiguous in nested contexts. Do not silently relax
+explicit units, mutate module globals, erase parameter units or introduce a
+global import hook. If use-site inference cannot distinguish a real
+ambiguous case, document it and review the smallest explicit alternative.
+Noncanonical imported units (e.g. a plain PITCH_CM = 10) cannot be recovered
+from the numeric value alone; this is a distinct contract question.
+Existing automatic suffix binding in directly loaded model source stays.
 
 ## Architecture and implementation plan
 
 REQ-001/002/013/018/021/024/026. No new module or IR/backend type.
-1. Approve public spelling and explicit-vs-automatic import contract.
-2. Add the narrow helper to frontend parameters; reuse it from existing
-   uppercase binding; export through forge and existing API YAML.
+1. Confirm production parity on the exact imported consumer expressions;
+   establish expected use-site roles and genuinely ambiguous cases.
+2. Repair existing neutral unit-role inference and native rendering if
+   sufficient; preserve the current public API and import machinery.
 3. Add source integration with two ordinary imported component entry
    points and fixed length constants, named editable root arguments and
    dimensionless count/ratio. Check ordinary Python constants and no extra
-   parameter; test canonical conversions, invalid units and mismatch.
+   parameter; test plain scaling, nested ratios, explicit unit mismatch
+   and existing canonical conversions.
 4. Reuse an existing native editable-pattern scenario with imported
    fixed dimensional values. Verify save/reopen and length edits changing
    count, exact native units and no new editable names. Reuse existing
@@ -82,6 +93,6 @@ REQ-001/002/013/018/021/024/026. No new module or IR/backend type.
    requirement, and the step execution retrospective. No CAD repo writes
    in this change.
 
-No changes to Python import machinery, automatic parameter ownership,
+Preferred scope: no changes to Python import machinery, automatic parameter ownership,
 native command vocabulary, model geometry, frozen snapshots, production
 Forge or main release lane. No broad parameter refactor.
