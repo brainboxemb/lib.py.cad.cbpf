@@ -263,3 +263,29 @@ overlap, retaining direct kernel geometry, unique helper placement, signed
 extrusion, native edit and evidence contracts. Do not edit frozen S80 to
 change its test scope; apply reviewed native test rationalization in a new
 snapshot, not a silent shared override. #349 remains parked.
+
+### Superseding execution design — a source build job
+
+Maintainer direction 2026-12-04: do not launch Python repeatedly for the
+API examples; follow the proven build-job pattern from the older Forge.
+Inspection of canonical Forge dev modules/ci/src/cad_library_ci/batch.py
+and runtime.py confirms a manifest with build/verify/preview records and
+one Python runtime per batch (or engine interpreter). The SCPF builder
+calls run_script in-process. Use the same principle, not the old CAD stack.
+
+For this PR, supersede the per-source isolated subprocess design above.
+Prepare a manifest of exact distinct source texts in the shared runner;
+execute the manifest in one clean-install isolated Python interpreter per
+selected snapshot, using the existing Forge model-loading API and a fresh
+Forge instance / fresh model file directory for every source. Old snapshots
+with the earlier path-based load_model API remain supported. Return ordered
+observed IR; independently validate each original reference and publish its
+own evidence file. No native CAD, cache, or state reuse between model
+instances. A Python interpreter is shared, so this is for trusted repository
+examples, not a security sandbox for arbitrary scripts. Existing integration
+CLI tests remain mandatory (including isolated interpreter invocation and
+structured errors). Explicitly test the worker's per-model lifecycle and
+legacy path, process count, output inventory, conflicting expectations and
+failure propagation. Validate all 179 S80 references in actual CI before
+acceptance. Retain three native workers. Do not copy the old architecture
+or change frozen snapshots.
