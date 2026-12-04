@@ -44,3 +44,23 @@ analytic full volume, bounds, radii, saved rows and tolerances. This is a
 diagnostic, not a change to the public API or the CAD consumer.
 The first native run 47371574449 reproduced the identical k10/k11/k15/k16
 flip on a single quadrant; mirror is not necessary to trigger it.
+
+## Native reproduction and regularity control
+
+Run 47374598481 on fbe4774b confirmed the original Small edit fails
+on one, two and four mirrored quadrants and on the directly drawn entire
+cross. Exact direct native command replay (no Forge engine) reproduced
+k10/k11/k15/k16. Inspection proves all four are tangent constraints
+between the concave arc and the two adjacent segments and between the
+outer arc and its two adjacent segments. The explicit-arc control passed.
+
+The shared horizontal tangent segment length h-a-ro-ri changes from
++7.1234375 mm (Medium) to -0.8765625 mm (Small) to +15.1234375 mm
+(Large). Thus original Small dimensions are outside the domain of a
+regular tangent rounded cross. Explicit arc points can create a reversed
+segment; successful volume/STEP alone cannot prove tangent continuity.
+Test a separate radius expression min(10,h-max(a,b)-ro-0.25), giving
+positive 0.25 mm minimum tangent length and Small inner radius 8.8734375.
+Keep original negative reproductions unchanged until the controlled native
+comparison completes. This diagnostic deliberately changes geometry at
+Small; do not adopt it silently in the CAD catalog or claim STEP parity.

@@ -73,26 +73,30 @@ def _full_cross(h, a, b, ro, ri):
     )
 
 
-def _expected(row, count):
+def _expected(row, count, regular=False):
     size, wall, depth = row
     h = size / 2
     a = 12.6265625 + 0.25 + wall
     b = 9.9909375 + 0.25 + wall
     ro = min(6, min(a, b) - 0.01)
-    ri = min(10, h - max(a, b) - 0.01)
+    if regular:
+        ri = min(10, h - max(a, b) - ro - 0.25)
+    else:
+        ri = min(10, h - max(a, b) - 0.01)
     area = h * (a + b) - a * b + (1 - math.pi / 4) * (ri**2 - 2 * ro**2)
     return (
         area * count * depth,
         (-h if count >= 2 else 0, -depth, -h if count == 4 else 0),
         (h, 0, h),
+        (ro, ri),
     )
 
 
-def _verify(backend, query, sketch_id, output, label, row, count):
+def _verify(backend, query, sketch_id, output, label, row, count, regular=False):
     inspected = query(backend, "sketch.inspect", {"sketch": sketch_id})
     (output / f"sketch-{label}.json").write_text(json.dumps(inspected, indent=2))
     (body,) = backend.measure()
-    volume, minimum, maximum = _expected(row, count)
+    volume, minimum, maximum, (ro, ri) = _expected(row, count, regular)
     assert body.closed
     assert body.minimum == pytest.approx(minimum, abs=1e-5)
     assert body.maximum == pytest.approx(maximum, abs=1e-5)
@@ -103,7 +107,7 @@ def _verify(backend, query, sketch_id, output, label, row, count):
         if curve["type"] == "arc" and not curve.get("construction")
     ]
     assert sorted(curve["radius"] for curve in arcs) == pytest.approx(
-        sorted([6, 6, 10] * count)
+        sorted([ro, ro, ri] * count)
     )
 
 
@@ -124,11 +128,55 @@ def test_rounded_cross_saved_edits(
     When: Save/reopen and atomically edit size, wall and extrusion depth.
     Then: Every row is closed and matches independent analytic cross geometry.
     """
+    _run_cross(
+        count,
+        explicit,
+        direct,
+        False,
+        native_case,
+        forge_session,
+        native_session,
+        native_query,
+    )
+
+
+@pytest.mark.parametrize(("count", "direct"), [(1, False), (4, False), (4, True)])
+def test_regular_cross_saved_edits(
+    count, direct, native_case, forge_session, native_session, native_query
+):
+    """Given: Adjacent fillets sharing a straight segment with positive length.
+    When: Apply the same saved Small/Large/Medium edits as the retained cross.
+    Then: The exact native fillets retain their orientation and geometry.
+    """
+    _run_cross(
+        count,
+        False,
+        direct,
+        True,
+        native_case,
+        forge_session,
+        native_session,
+        native_query,
+    )
+
+
+def _run_cross(
+    count,
+    explicit,
+    direct,
+    regular,
+    native_case,
+    forge_session,
+    native_session,
+    native_query,
+):
     case = f"rounded_cross_{count}_{'arcs' if explicit else 'radii'}"
     if direct:
         case += "_direct"
+    if regular:
+        case += "_regular"
     output, command = native_case(case)
-    model = _model(count, explicit, direct=direct)
+    model = _model(count, explicit, direct=direct, regular=regular)
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(model)
         (sketch_id,) = result.created_sketches
@@ -139,13 +187,15 @@ def test_rounded_cross_saved_edits(
         if direct:
             assert sum(c["command"] == "sketch.line" for c in commands) == 1
             assert sum(c["command"] == "sketch.fillet" for c in commands) == 12
-        _verify(backend, native_query, sketch_id, output, "initial", _ROWS[0], count)
+        _verify(
+            backend, native_query, sketch_id, output, "initial", _ROWS[0], count, regular
+        )
         forge.save(output / "model.sc")
     with native_session(output, command, "reopen-session.json") as backend:
-        _edit_saved(backend, native_query, sketch_id, output, count)
+        _edit_saved(backend, native_query, sketch_id, output, count, regular)
 
 
-def _model(count, explicit, *, direct=False):
+def _model(count, explicit, *, direct=False, regular=False):
     size = Parameter("size_mm", 80)
     wall = Parameter("wall_mm", 4)
     depth = Parameter("base_depth_mm", 3)
@@ -154,7 +204,10 @@ def _model(count, explicit, *, direct=False):
     a = 12.6265625 + fit + wall
     b = 9.9909375 + fit + wall
     ro = cadmath.min(6, cadmath.min(a, b) - 0.01)
-    ri = cadmath.min(10, h - cadmath.max(a, b) - 0.01)
+    if regular:
+        ri = cadmath.min(10, h - cadmath.max(a, b) - ro - 0.25)
+    else:
+        ri = cadmath.min(10, h - cadmath.max(a, b) - 0.01)
     with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
         if direct:
             _full_cross(h, a, b, ro, ri)
@@ -168,9 +221,9 @@ def _model(count, explicit, *, direct=False):
     return ModelIR((sketch.extrude(depth, name="Center").to_ir(),))
 
 
-def _edit_saved(backend, query, sketch_id, output, count):
+def _edit_saved(backend, query, sketch_id, output, count, regular=False):
     query(backend, "doc.open", {"path": str(output / "model.sc")})
-    _verify(backend, query, sketch_id, output, "reopen", _ROWS[0], count)
+    _verify(backend, query, sketch_id, output, "reopen", _ROWS[0], count, regular)
     for index, row in enumerate(_ROWS[1:], 1):
         changes = dict(zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True))
         response = query(backend, "parameters.change", {"changes": changes})
@@ -184,7 +237,7 @@ def _edit_saved(backend, query, sketch_id, output, count):
                 json.dumps(after, indent=2)
             )
         assert response["errors"] == [], response
-        _verify(backend, query, sketch_id, output, str(index), row, count)
+        _verify(backend, query, sketch_id, output, str(index), row, count, regular)
     backend.save(output / "restored.sc")
 
 
