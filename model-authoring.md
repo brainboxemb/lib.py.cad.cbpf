@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Current guide:** Step0084 (maintenance of Step0082 modeling contracts). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Current guide:** Step0085. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -55,7 +55,7 @@ def plate(width_mm=60, thickness_mm=10):
 model = plate()
 ```
 
-Only a directly selected local plain function has automatic argument binding. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Ordinary imports/programmatic construction require explicit Parameter.
+Only a directly selected local plain function has automatic argument binding. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Ordinary imports/programmatic construction require explicit Parameter for independent editable inputs. Plain fixed numbers in imported modules need no wrapper: a known length divided by a fixed number in a unitless count context treats the divisor as a canonical length, while division in a length context is scaling. Imported numbers have ordinary Python semantics (canonical mm/degrees in geometry); suffix-based conversion of noncanonical units only applies to declarations in the selected source. Explicit units and dimension conflicts remain checked.
 
 ```python
 from forge import Box, component

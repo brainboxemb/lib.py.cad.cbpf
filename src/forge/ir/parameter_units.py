@@ -76,8 +76,21 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
         return unit, unit
     if value.operator == "/":
         left, right = _unit_hint(value.left), _unit_hint(value.right)
-        if unit == "" and left is not None and left == right and left in ("mm", "deg"):
-            return left, left
+        if unit == "":
+            # A required ratio may give a plain Python number the known
+            # operand's canonical unit. A length result still means scaling.
+            if (
+                left is not None
+                and left in ("mm", "deg")
+                and (left == right or isinstance(value.right, LiteralIR))
+            ):
+                return left, left
+            if (
+                right is not None
+                and right in ("mm", "deg")
+                and isinstance(value.left, LiteralIR)
+            ):
+                return right, right
         return unit, ""
     if unit == "":
         return "", ""
@@ -90,6 +103,11 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
         return "", unit
     if right is None and (isinstance(value.right, LiteralIR) or left == unit):
         return unit, ""
+    if left == right == unit:
+        left_ratio = _contextual_ratio(value.left, unit)
+        right_ratio = _contextual_ratio(value.right, unit)
+        if left_ratio != right_ratio:
+            return ("", unit) if left_ratio else (unit, "")
     raise ForgeError(
         "AMBIGUOUS_PARAMETER_UNIT",
         "Multiplication needs one explicit unitless factor or a numeric literal.",
@@ -187,6 +205,17 @@ def _unit_hint(value: ScalarIR) -> str | None:
         if right == "" or isinstance(value.right, LiteralIR):
             return left
     return None
+
+
+def _contextual_ratio(value: ScalarIR, unit: str) -> bool:
+    # Preserve the ordinary scaling default unless multiplication by a
+    # dimensioned operand specifically requires the quotient to be a ratio.
+    return (
+        isinstance(value, BinaryIR)
+        and value.operator == "/"
+        and isinstance(value.right, LiteralIR)
+        and _unit_hint(value.left) == unit
+    )
 
 
 def _unit_error(name: str, expected: str, actual: str | None) -> ForgeError:

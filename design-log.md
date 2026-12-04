@@ -1,4 +1,4 @@
-# Current design log — Step0084 (S80–S84 decisions)
+# Current design log — Step0085 (S80–S85 decisions)
 
 Design PR #332 records the two-section contract and retained seam acceptance. Loft([foot, tip], name=None) is the initial review candidate. Keep both owner-local symbolic sketch offsets and order; consume both roots. No generic feature manager, rails, arbitrary frame or approximated slices. Dependent on provisional S79; incorporate all S79 corrections before acceptance. No qualification results claimed.
 
@@ -64,3 +64,20 @@ No new modeling behavior, API changes or compatibility extensions; retain
 all S82/S83 supported behavior, limitations and native performance holds.
 Review the maintenance workflow and historical evidence resolution, then
 reconcile actual consumer results and migrate bounded source-test ownership.
+
+## Step0085 — ordinary imported constants
+
+Change 0108 / #176; maintainer approved 2026-12-04. Preserve ordinary
+Python authoring without a new public helper or import hook. Production
+pin `538faa7e999b5b40c111d1a7c105bbceb15c7ce5` uses ordinary numeric
+literals and role-based lowering; DEV retains its explicit unit checking
+and automatic suffix behavior for selected source. The existing neutral
+operand resolver now uses a known length/angle and the unitless quotient
+context to assign a canonical role to an adjacent plain numeric literal.
+Length-context division remains scaling. Multiplication may infer a single
+otherwise ambiguous literal-divisor quotient as a ratio when the other
+operand supplies the dimension. Explicit conflicting units and ambiguous
+products remain rejected. No new IR/backend dependency or public export.
+Ordinary imported constants use canonical mm/degrees, not name-derived
+noncanonical conversions. Exact production parity of every new symbolic
+function combination is not claimed. Qualification pending.
