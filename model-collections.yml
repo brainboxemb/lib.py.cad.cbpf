@@ -70,7 +70,13 @@ collections:
     - test_mounting_rail_native.py
   native-placement-probe:
     - test_native_placement_probe.py
+  mitcad-feasibility:
+    - test_mitcad_feasibility_native.py
+    - test_mitcad_adapter_native.py
 dependencies:
+  tests/backend/test_mitcad_adapter_native.py: [mitcad-feasibility]
+  src/forge/backend/mitcad/: [mitcad-feasibility]
+  tests/backend/test_mitcad_feasibility_native.py: [mitcad-feasibility]
   tests/backend/test_embedded_plate_native.py: [holes, runtime]
   tests/backend/test_hole_inferred_direction_native.py: [holes]
   tests/backend/test_consumer_bracket_native.py: [holes, edges]
