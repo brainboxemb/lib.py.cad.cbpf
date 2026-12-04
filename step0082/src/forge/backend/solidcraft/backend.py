@@ -629,7 +629,7 @@ class SolidCraftBackend(Backend):
                         raise self._invalid("Missing observed face support body.")
                     face = self._resolve_face(sketch.plane, target)
                 datum = step.extrusion.datum
-                if datum is not None:
+                if datum is not None and datum.support is not None:
                     if target is None:
                         raise self._invalid("Missing observed datum support body.")
                     datum_face = self._resolve_face(datum.support, target)

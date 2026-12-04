@@ -18,15 +18,18 @@ from forge.shared.geometry.frame import Frame, dot, sub
 class CardinalDatumPlan:
     """Bounded authored frame plus the exact receiver topology to verify."""
 
-    support: Face
+    support: Face | None
     origin: ScalarXYZ
     sign: int
     attach_face: bool
+    basis: Frame | None = None
 
     @property
     def frame(self) -> Frame:
         """Evaluate the initial frame only for independent native validation."""
         x, y, z = (scalar_value(value) for value in self.origin)
+        if self.basis is not None:
+            return self.basis.translated((x, y, z))
         return Frame((x, y, z), (1, 0, 0), (0, self.sign, 0), (0, 0, self.sign))
 
     def sketch_command(self, name: str) -> SketchCreateCommand:
@@ -92,6 +95,12 @@ def plan_cardinal_datum(reference: Reference) -> CardinalDatumPlan:
         sign,
         attach_face,
     )
+
+
+def plan_extrusion_cap(reference: Reference) -> CardinalDatumPlan:
+    """Lower a historical authored cap, not a current observed topology pick."""
+    origin, basis = reference.extrusion_cap()
+    return CardinalDatumPlan(None, origin, 1, False, basis)
 
 
 def _box_center(owner: ShapeIR) -> tuple[ScalarXYZ, BoxIR]:

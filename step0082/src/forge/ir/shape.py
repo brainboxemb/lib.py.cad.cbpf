@@ -35,7 +35,9 @@ from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
+from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
+from forge.shared.geometry.plane import standard_frame
 
 __all__ = [
     "AlignmentIR",
@@ -882,8 +884,50 @@ class Reference:
                 "model_definition",
             )
 
+    @property
+    def is_extrusion_datum(self) -> bool:
+        """Identify a cardinal datum on the supported extrusion history."""
+        owner = self.owner
+        while isinstance(owner.geometry, (BodyMoveIR, BodyRenameIR)):
+            owner = owner.geometry.source
+        return isinstance(owner.geometry, ExtrudeIR) and self.name not in {
+            "origin",
+            "center",
+        }
+
+    def extrusion_cap(self) -> tuple[ScalarXYZ, Frame]:
+        """Resolve an authored standard-plane cap without freezing its extent."""
+        origin, axis, lower, upper = _extrusion_extent(self.owner)
+        normal = {
+            "top": (0, 0, 1),
+            "bottom": (0, 0, -1),
+            "left": (-1, 0, 0),
+            "right": (1, 0, 0),
+            "front": (0, -1, 0),
+            "back": (0, 1, 0),
+        }.get(self.name)
+        if normal is None or abs(dot(normal, axis)) != 1:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Only authored extrusion caps are supported; side datums need profile extents.",
+                "model_definition",
+            )
+        extent = upper if dot(normal, axis) > 0 else lower
+        point = _sum_coordinates(
+            origin,
+            (
+                scale_scalar(extent, axis[0]),
+                scale_scalar(extent, axis[1]),
+                scale_scalar(extent, axis[2]),
+            ),
+        )
+        tangent: XYZ = (0, 1, 0) if normal[0] else (1, 0, 0)
+        return point, Frame(x=tangent, y=cross(normal, tangent), z=normal)
+
     def orientation_frame(self) -> Frame:
         """Resolve only the orientation of a named datum."""
+        if self.is_extrusion_datum:
+            return self.extrusion_cap()[1]
         center = self.owner.orientation_frame()
         if self.name in {"origin", "center"}:
             return center
@@ -901,6 +945,10 @@ class Reference:
 
     def frame(self) -> Frame:
         """Resolve the point and outward-facing frame from the owner."""
+        if self.is_extrusion_datum:
+            origin, basis = self.extrusion_cap()
+            x, y, z = (scalar_value(value) for value in origin)
+            return basis.translated((x, y, z))
         center = self.owner.local_frame()
         if self.name == "origin":
             return Frame(self.owner.origin_position(), center.x, center.y, center.z)
@@ -1310,3 +1358,51 @@ def _negative_coordinates(a: ScalarXYZ) -> ScalarXYZ:
         scale_scalar(a[1], -1),
         scale_scalar(a[2], -1),
     )
+
+
+def _extrusion_extent(
+    owner: ShapeIR,
+) -> tuple[ScalarXYZ, XYZ, ScalarValue, ScalarValue]:
+    """Return standard-plane origin and scalar cap interval."""
+    geometry = owner.geometry
+    if isinstance(geometry, (BodyMoveIR, BodyRenameIR)):
+        origin, axis, lower, upper = _extrusion_extent(geometry.source)
+        if isinstance(geometry, BodyMoveIR):
+            origin = _sum_coordinates(origin, geometry.offset)
+        return _sum_coordinates(origin, owner.position), axis, lower, upper
+    if not isinstance(geometry, ExtrudeIR) or geometry.through_all:
+        raise ForgeError(
+            "UNSUPPORTED_REFERENCE", "Expected a finite extrusion.", "model_definition"
+        )
+    source = geometry.source
+    if isinstance(source, SketchIR):
+        if not isinstance(source.plane, Plane):
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Only standard-plane extrusion caps are supported.",
+                "model_definition",
+            )
+        axis = standard_frame(source.plane).z
+        offset = source.offset
+    else:
+        axis = (0, 0, 1)
+        offset = 0
+    origin = _sum_coordinates(
+        owner.position,
+        (
+            scale_scalar(offset, axis[0]),
+            scale_scalar(offset, axis[1]),
+            scale_scalar(offset, axis[2]),
+        ),
+    )
+    distance = geometry.distance
+    assert distance is not None
+    if isinstance(distance, tuple):
+        return origin, axis, distance[0], distance[1]
+    if geometry.direction is Direction.BOTH:
+        return origin, axis, scale_scalar(distance, -0.5), scale_scalar(distance, 0.5)
+    if geometry.direction is Direction.NEGATIVE:
+        return origin, axis, scale_scalar(distance, -1), 0
+    if scalar_value(distance) < 0:
+        return origin, axis, distance, 0
+    return origin, axis, 0, distance

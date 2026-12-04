@@ -1005,6 +1005,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/shape.py": {
+            "forge.shared.geometry.direction",
+            "forge.shared.geometry.plane",
             "forge.ir.loft",
             "forge.ir.revolve",
             "forge.ir.presentation",
