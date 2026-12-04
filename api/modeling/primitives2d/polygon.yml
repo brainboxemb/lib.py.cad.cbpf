@@ -9,6 +9,7 @@ description: |
   Each segment and theoretical vertex receives a semantic name.
   Named tuples label both the vertex and its outgoing edge.
   Named and unnamed rows may be mixed freely.
+  Coordinates, dimensions and corner radii accept symbolic scalars.
 usage:
   - description: Create a polygon and extrude it.
     code: |
@@ -16,7 +17,7 @@ usage:
       model = Polygon2D([("bottom", (0, 0)), (60, 0), (60, 20), (0, 20)]).extrude(10)
 parameters:
   - name: points
-    type: "Sequence[tuple[float, float] | tuple[float, float, float] | tuple[str, tuple[float, float] | tuple[float, float, float]]]"
+    type: "Sequence[tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar] | tuple[str, tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar]]]"
     description: Ordered XY or XY-radius points, optionally named.
 returns: Polygon2D
 return_description: The authored closed profile.
@@ -27,3 +28,6 @@ examples:
   - name: Individual native corner radii
     file: examples/rounded_rectangle/model.py
     expected_file: examples/rounded_rectangle/expected-ir.yml
+  - name: Editable polygon width and corner radius
+    file: examples/parameter_polygon_radius/model.py
+    expected_file: examples/parameter_polygon_radius/expected-ir.yml

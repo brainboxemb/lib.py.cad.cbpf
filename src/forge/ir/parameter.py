@@ -1,8 +1,9 @@
 """Backend-neutral named scalar declarations."""
 
+import math
 from dataclasses import dataclass
 
-from forge.ir.scalar import ScalarIR
+from forge.ir.scalar import LiteralIR, ScalarIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -28,8 +29,11 @@ class ParameterIR(ScalarIR):
             )
 
     def evaluate(self) -> float:
-        """Evaluate the declaration in its authored numeric convention."""
-        return self.expression.evaluate()
+        """Evaluate in canonical millimeters, degrees or unitless values."""
+        value = self.expression.evaluate()
+        if isinstance(self.expression, LiteralIR):
+            value *= _UNIT_SCALE[self.unit or ""]
+        return value
 
     def to_dict(self) -> dict[str, object]:
         """Return a structured declaration and its expression."""
@@ -39,3 +43,24 @@ class ParameterIR(ScalarIR):
             "unit": self.unit,
             "expression": self.expression.to_dict(),
         }
+
+
+_UNIT_SCALE = {
+    "": 1.0,
+    "mm": 1.0,
+    "cm": 10.0,
+    "m": 1000.0,
+    "in": 25.4,
+    "ft": 304.8,
+    "deg": 1.0,
+    "rad": 180.0 / math.pi,
+}
+
+
+def unit_role(unit: str) -> str:
+    """Map a supported display unit to its canonical dimensional role."""
+    if unit in ("mm", "cm", "m", "in", "ft"):
+        return "mm"
+    if unit in ("deg", "rad"):
+        return "deg"
+    return unit

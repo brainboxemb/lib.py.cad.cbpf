@@ -2,9 +2,13 @@
 
 from collections.abc import Sequence
 
+from forge.frontend.parameters import Expression, Scalar, dimension_value
 from forge.frontend.primitives2d.contour import Contour2D, allocate_names
+from forge.ir.scalar import ScalarIR
 from forge.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR
 from forge.shared.diagnostics import ForgeError
+
+Point = tuple[float | ScalarIR, float | ScalarIR]
 
 
 class Polygon2D(Contour2D):
@@ -13,9 +17,9 @@ class Polygon2D(Contour2D):
     def __init__(
         self,
         points: Sequence[
-            tuple[float, float]
-            | tuple[float, float, float]
-            | tuple[str, tuple[float, float] | tuple[float, float, float]]
+            tuple[Scalar, Scalar]
+            | tuple[Scalar, Scalar, Scalar]
+            | tuple[str, tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar]]
         ],
     ) -> None:
         """Create a closed polygon.
@@ -25,7 +29,7 @@ class Polygon2D(Contour2D):
         """
         rows = tuple(points)
         vertex_labels: list[str | None] = []
-        coordinates: list[tuple[tuple[float, float], float | None]] = []
+        coordinates: list[tuple[Point, float | ScalarIR | None]] = []
         for row in rows:
             if not isinstance(row, (tuple, list)) or len(row) not in (2, 3):
                 raise _invalid("Expected an XY vertex.")
@@ -52,14 +56,18 @@ class Polygon2D(Contour2D):
         )
 
 
-def _point(value: object) -> tuple[tuple[float, float], float | None]:
+def _point(value: object) -> tuple[Point, float | ScalarIR | None]:
     if not isinstance(value, (tuple, list)) or len(value) not in (2, 3):
         raise _invalid("Expected an XY or XY-radius vertex.")
-    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value):
+    if not all(
+        isinstance(v, (int, float, Expression)) and not isinstance(v, bool)
+        for v in value
+    ):
         raise _invalid("Expected numeric coordinates and radius.")
-    return (float(value[0]), float(value[1])), float(value[2]) if len(
-        value
-    ) == 3 else None
+    return (
+        (dimension_value(value[0]), dimension_value(value[1])),
+        dimension_value(value[2]) if len(value) == 3 else None,
+    )
 
 
 def _invalid(message: str) -> ForgeError:

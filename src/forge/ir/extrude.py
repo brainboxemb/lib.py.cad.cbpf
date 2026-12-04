@@ -3,6 +3,8 @@
 import math
 from dataclasses import dataclass
 
+from forge.ir.dimensions import dimension_dict
+from forge.ir.scalar import ScalarIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
@@ -13,7 +15,7 @@ class ExtrudeIR:
     """One solid extrusion from an immutable sketch or planar expression."""
 
     source: SketchIR | ProfileIR
-    distance: float | tuple[float, float] | None
+    distance: float | ScalarIR | tuple[float, float] | None
     direction: Direction | None = None
     through_all: bool = False
 
@@ -52,6 +54,14 @@ class ExtrudeIR:
             lower, upper = self.distance
             if not lower <= 0 <= upper or lower >= upper:
                 raise _invalid()
+        elif isinstance(self.distance, ScalarIR):
+            value = self.distance.evaluate()
+            if (
+                not _finite(value)
+                or value == 0
+                or (self.direction is not None and value < 0)
+            ):
+                raise _invalid()
         elif (
             self.distance is None
             or not _finite(self.distance)
@@ -66,11 +76,16 @@ class ExtrudeIR:
             raise _invalid()
         if isinstance(self.distance, tuple):
             return self.distance
+        value = (
+            self.distance.evaluate()
+            if isinstance(self.distance, ScalarIR)
+            else self.distance
+        )
         if self.direction is Direction.BOTH:
-            return (-self.distance / 2, self.distance / 2)
-        if self.direction is Direction.NEGATIVE or self.distance < 0:
-            return (-abs(self.distance), 0)
-        return (0, self.distance)
+            return (-value / 2, value / 2)
+        if self.direction is Direction.NEGATIVE or value < 0:
+            return (-abs(value), 0)
+        return (0, value)
 
     def to_dict(self) -> dict[str, object]:
         """Retain authored distance convention and source dependency."""
@@ -80,6 +95,8 @@ class ExtrudeIR:
             "distance": (
                 list(self.distance)
                 if isinstance(self.distance, tuple)
+                else dimension_dict(self.distance)
+                if isinstance(self.distance, ScalarIR)
                 else self.distance
             ),
             "direction": self.direction.value if self.direction is not None else None,

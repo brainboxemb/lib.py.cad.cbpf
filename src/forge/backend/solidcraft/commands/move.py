@@ -9,7 +9,7 @@ from forge.backend.solidcraft.commands.command import BodyCommand
 class MoveCommand(BodyCommand):
     """Translate a body identified by the preceding observed result."""
 
-    offset: tuple[float, float, float]
+    offset: tuple[float | str, float | str, float | str]
     body_name: str | None
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:

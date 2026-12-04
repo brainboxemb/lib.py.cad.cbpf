@@ -7,6 +7,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 def test_layer_dependencies() -> None:
     allowed = {
         "ir/parameter_units.py": {
+            "forge.ir.shape",
             "collections.abc",
             "dataclasses",
             "forge.ir.parameter",
@@ -48,6 +49,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/scalar.py": {
+            "builtins",
             "__future__",
             "math",
             "abc",
@@ -56,11 +58,18 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/parameter.py": {
+            "math",
             "dataclasses",
             "forge.ir.scalar",
             "forge.shared.diagnostics",
         },
+        "cadmath.py": {
+            "typing",
+            "forge.frontend.parameters",
+            "forge.ir.scalar",
+        },
         "__init__.py": {
+            "forge",
             "forge.frontend",
             "forge.frontend.component",
             "forge.frontend.parameters",
@@ -123,6 +132,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "frontend/rotation.py": {
+            "forge.frontend.parameters",
+            "typing",
             "forge.shared.diagnostics",
             "forge.shared.geometry",
         },
@@ -188,6 +199,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "forge.ir.scalar",
+            "forge.frontend.parameters",
             "forge.frontend.authoring",
             "forge.frontend.primitives3d.shape",
             "forge.shared.geometry.direction",
@@ -210,6 +223,7 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives2d.shape",
         },
         "frontend/primitives2d/shape.py": {
+            "forge.frontend.parameters",
             "__future__",
             "copy",
             "typing",
@@ -229,6 +243,8 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "frontend/primitives2d/path.py": {
+            "forge.frontend.parameters",
+            "forge.ir.scalar",
             "math",
             "collections.abc",
             "forge.frontend.primitives2d.contour",
@@ -236,18 +252,25 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.shared.diagnostics",
         },
-        "frontend/primitives2d/path_elements.py": {"forge.ir.dimensions"},
+        "frontend/primitives2d/path_elements.py": {
+            "forge.frontend.parameters",
+            "forge.ir.dimensions",
+        },
         "frontend/primitives2d/polygon.py": {
+            "forge.frontend.parameters",
+            "forge.ir.scalar",
             "collections.abc",
             "forge.frontend.primitives2d.contour",
             "forge.ir.sketch",
             "forge.shared.diagnostics",
         },
         "frontend/primitives2d/rectangle.py": {
+            "forge.frontend.parameters",
             "forge.frontend.primitives2d.shape",
             "forge.ir.sketch",
         },
         "frontend/primitives2d/circle.py": {
+            "forge.frontend.parameters",
             "forge.frontend.primitives2d.shape",
             "forge.ir.sketch",
         },
@@ -264,6 +287,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.parameters",
             "forge.frontend.rotation",
             "typing",
             "forge.frontend.authoring",
@@ -296,6 +320,8 @@ def test_layer_dependencies() -> None:
         "shared/geometry/axis.py": {"enum"},
         "shared/geometry/direction.py": {"enum"},
         "ir/extrude.py": {
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
             "math",
             "dataclasses",
             "forge.shared.diagnostics",
@@ -308,6 +334,9 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translators/extrude.py": {
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
             "math",
             "dataclasses",
             "forge.backend.solidcraft.commands.extrude",
@@ -354,6 +383,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/sketch.py": {
+            "forge.ir.scalar",
             "__future__",
             "math",
             "dataclasses",
@@ -364,6 +394,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
         },
         "ir/shape.py": {
+            "forge.ir.scalar",
             "forge.ir.dimensions",
             "forge.ir.extrude",
             "forge.shared.geometry",
@@ -485,6 +516,9 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.backend.solidcraft.translators.parameters",
             "forge.shared.geometry.rotation",
             "forge.backend.solidcraft.commands.mirror",
             "forge.backend.solidcraft.commands.naming",
@@ -519,6 +553,8 @@ def test_layer_dependencies() -> None:
         "backend/solidcraft/translators/primitives3d/__init__.py": set(),
         "backend/solidcraft/translators/primitives2d/__init__.py": set(),
         "backend/solidcraft/translators/primitives2d/contour.py": {
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.scalar",
             "forge.backend.solidcraft.commands.sketch",
             "forge.backend.solidcraft.translators.primitives2d.primitive",
             "forge.ir.sketch",
@@ -551,6 +587,7 @@ def test_layer_dependencies() -> None:
             f"backend/solidcraft/translators/primitives2d/{name}.py": {
                 "forge.backend.solidcraft.commands.sketch",
                 "forge.backend.solidcraft.translators.primitives2d.primitive",
+                "forge.backend.solidcraft.translators.parameters",
                 "forge.ir.sketch",
             }
             for name in ("rectangle", "circle")

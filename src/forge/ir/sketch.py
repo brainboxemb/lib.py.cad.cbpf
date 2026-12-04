@@ -6,7 +6,8 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from forge.ir.dimensions import positive_dimension
+from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
+from forge.ir.scalar import ScalarIR, scalar_value
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.plane import Plane
 
@@ -26,23 +27,27 @@ class ProfileIR:
 class Rectangle2DIR(ProfileIR):
     """Centered rectangle in sketch-local coordinates."""
 
-    length: float
-    width: float
-    position: tuple[float, float] = (0, 0)
+    length: float | ScalarIR
+    width: float | ScalarIR
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
     def __post_init__(self) -> None:
         """Validate dimensions and location."""
-        object.__setattr__(self, "length", positive_dimension(self.length, "length"))
-        object.__setattr__(self, "width", positive_dimension(self.width, "width"))
+        object.__setattr__(
+            self, "length", positive_scalar_dimension(self.length, "length")
+        )
+        object.__setattr__(
+            self, "width", positive_scalar_dimension(self.width, "width")
+        )
         _validate_position(self.position)
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored geometry."""
         return {
             "type": "rectangle2d",
-            "length": self.length,
-            "width": self.width,
-            "position": list(self.position),
+            "length": dimension_dict(self.length),
+            "width": dimension_dict(self.width),
+            "position": [dimension_dict(value) for value in self.position],
         }
 
 
@@ -50,13 +55,13 @@ class Rectangle2DIR(ProfileIR):
 class Circle2DIR(ProfileIR):
     """Circle in sketch-local coordinates."""
 
-    diameter: float
-    position: tuple[float, float] = (0, 0)
+    diameter: float | ScalarIR
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
     def __post_init__(self) -> None:
         """Validate dimensions and location."""
         object.__setattr__(
-            self, "diameter", positive_dimension(self.diameter, "diameter")
+            self, "diameter", positive_scalar_dimension(self.diameter, "diameter")
         )
         _validate_position(self.position)
 
@@ -64,8 +69,8 @@ class Circle2DIR(ProfileIR):
         """Serialize authored geometry."""
         return {
             "type": "circle2d",
-            "diameter": self.diameter,
-            "position": list(self.position),
+            "diameter": dimension_dict(self.diameter),
+            "position": [dimension_dict(value) for value in self.position],
         }
 
 
@@ -73,9 +78,9 @@ class Circle2DIR(ProfileIR):
 class ContourVertexIR:
     """One theoretical vertex of an authored contour."""
 
-    point: tuple[float, float]
+    point: tuple[float | ScalarIR, float | ScalarIR]
     name: str
-    radius: float | None = None
+    radius: float | ScalarIR | None = None
 
     def __post_init__(self) -> None:
         """Validate local coordinates and semantic identity."""
@@ -83,14 +88,17 @@ class ContourVertexIR:
         _validate_label(self.name)
         if self.radius is not None:
             object.__setattr__(
-                self, "radius", positive_dimension(self.radius, "radius")
+                self, "radius", positive_scalar_dimension(self.radius, "radius")
             )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the authored vertex."""
-        result: dict[str, object] = {"point": list(self.point), "name": self.name}
+        result: dict[str, object] = {
+            "point": [dimension_dict(value) for value in self.point],
+            "name": self.name,
+        }
         if self.radius is not None:
-            result["radius"] = self.radius
+            result["radius"] = dimension_dict(self.radius)
         return result
 
 
@@ -114,7 +122,7 @@ class ArcThroughSegmentIR:
     """An exact three-point arc, from its vertex to the next vertex."""
 
     name: str
-    through: tuple[float, float]
+    through: tuple[float | ScalarIR, float | ScalarIR]
 
     def __post_init__(self) -> None:
         """Validate authored identity and local through point."""
@@ -126,7 +134,7 @@ class ArcThroughSegmentIR:
         return {
             "type": "arc_three_point",
             "name": self.name,
-            "through": list(self.through),
+            "through": [dimension_dict(value) for value in self.through],
         }
 
 
@@ -136,7 +144,7 @@ class ContourIR(ProfileIR):
 
     vertices: tuple[ContourVertexIR, ...]
     segments: tuple[LineSegmentIR | ArcThroughSegmentIR, ...]
-    position: tuple[float, float] = (0, 0)
+    position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
     def __post_init__(self) -> None:
         """Validate structure without implementing a planar kernel."""
@@ -163,7 +171,8 @@ class ContourIR(ProfileIR):
             if len(set(names)) != len(names):
                 raise _invalid_contour("Duplicate contour name.")
         if any(
-            vertex.point == self.vertices[(i + 1) % len(self.vertices)].point
+            _numeric_point(vertex.point)
+            == _numeric_point(self.vertices[(i + 1) % len(self.vertices)].point)
             for i, vertex in enumerate(self.vertices)
         ):
             raise _invalid_contour("Zero-length contour edge.")
@@ -178,14 +187,16 @@ class ContourIR(ProfileIR):
                     "Corner radius currently requires two straight segments."
                 )
             if isinstance(segment, ArcThroughSegmentIR):
-                end = self.vertices[(i + 1) % len(self.vertices)].point
-                if segment.through in (vertex.point, end):
+                end = _numeric_point(self.vertices[(i + 1) % len(self.vertices)].point)
+                start = _numeric_point(vertex.point)
+                through = _numeric_point(segment.through)
+                if through in (start, end):
                     raise _invalid_contour(
                         "Arc through point must differ from its endpoints."
                     )
-                x, y = vertex.point
+                x, y = start
                 ex, ey = end
-                tx, ty = segment.through
+                tx, ty = through
                 if (ex - x) * (ty - y) == (ey - y) * (tx - x):
                     raise _invalid_contour("Arc points must not be collinear.")
         all_names = self.segment_names()
@@ -208,7 +219,7 @@ class ContourIR(ProfileIR):
             "type": "contour",
             "vertices": [v.to_dict() for v in self.vertices],
             "segments": [s.to_dict() for s in self.segments],
-            "position": list(self.position),
+            "position": [dimension_dict(value) for value in self.position],
         }
 
 
@@ -244,7 +255,7 @@ class ProfileMoveIR(ProfileIR):
     """Translate a planar expression without changing either operand."""
 
     source: ProfileIR
-    offset: tuple[float, float]
+    offset: tuple[float | ScalarIR, float | ScalarIR]
 
     def __post_init__(self) -> None:
         """Validate local displacement."""
@@ -255,7 +266,7 @@ class ProfileMoveIR(ProfileIR):
         return {
             "type": "profile_move",
             "source": self.source.to_dict(),
-            "offset": list(self.offset),
+            "offset": [dimension_dict(value) for value in self.offset],
         }
 
 
@@ -315,14 +326,22 @@ class SketchIR:
         }
 
 
-def _validate_position(position: tuple[float, float]) -> None:
+def _numeric_point(
+    point: tuple[float | ScalarIR, float | ScalarIR],
+) -> tuple[float, float]:
+    return scalar_value(point[0]), scalar_value(point[1])
+
+
+def _validate_position(
+    position: tuple[float | ScalarIR, float | ScalarIR],
+) -> None:
     if (
         not isinstance(position, tuple)
         or len(position) != 2
         or not all(
-            isinstance(value, (int, float))
+            isinstance(value, (int, float, ScalarIR))
             and not isinstance(value, bool)
-            and math.isfinite(value)
+            and math.isfinite(scalar_value(value))
             for value in position
         )
     ):

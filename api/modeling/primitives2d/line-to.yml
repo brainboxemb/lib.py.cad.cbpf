@@ -3,6 +3,7 @@ name: LineTo
 form: constructor
 summary: Draw a straight line to an absolute sketch-local endpoint.
 description: Draw a straight line to an absolute sketch-local endpoint.
+  Coordinates, dimensions and corner radii accept symbolic scalars.
 usage:
   - description: Author a connected contour.
     code: |
@@ -19,13 +20,13 @@ usage:
       model = profile.extrude(10)
 parameters:
   - name: x
-    type: "float"
+    type: "Scalar"
     description: Local X coordinate.
   - name: y
-    type: "float"
+    type: "Scalar"
     description: Local Y coordinate.
   - name: radius
-    type: "float | None"
+    type: "Scalar | None"
     description: Optional tangent rounding at the theoretical transition.
     kind: keyword-only
     default: null

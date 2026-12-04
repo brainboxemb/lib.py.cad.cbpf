@@ -3,6 +3,7 @@ name: Close
 form: constructor
 summary: Close the path with one straight line if needed. An already closed path adds no line and rejects a closing name or radius.
 description: Close the path with one straight line if needed. An already closed path adds no line and rejects a closing name or radius.
+  Coordinates, dimensions and corner radii accept symbolic scalars.
 usage:
   - description: Author a connected contour.
     code: |
@@ -20,7 +21,7 @@ usage:
       model = profile.extrude(10)
 parameters:
   - name: radius
-    type: "float | None"
+    type: "Scalar | None"
     description: Optional tangent rounding at the theoretical transition.
     kind: keyword-only
     default: null

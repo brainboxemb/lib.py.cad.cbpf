@@ -156,3 +156,114 @@ expected API list, and linked observed/simulated evidence by execution ID.
 Final qualification required. Parameters on non-center anchors, geometric
 references, component scopes, sketches, transforms and non-mm unit conversion
 remain explicitly outside this proof. No claims of native angle use yet.
+
+## S30 — Parametric geometry (draft)
+
+Approved change 0052; comparison baseline production Forge
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Preserve the existing public
+Rectangle2D, Circle2D, Polygon2D, Path2D, corner radii and extrude signatures
+with symbolic scalar input, not a second geometry API. Existing literals must
+retain their prior IR and command representations. Extend the single neutral
+scalar IR and keep native expression text in backend translators only.
+
+SolidCraft 0.50.0 reference confirms expression-valued rectangle corners,
+circle diameters, line points, fillet radii and extrusion distances. Native
+edit tests must establish actual geometry changes; the schema alone is not
+proof. Start with rectangle/circle and extrude, then contour coordinates and
+radii, transformations, CADMath and unit handling. Profile containment tests
+must not silently flatten symbolic geometry. Preserve typed failures for
+unsupported combinations. REQ-002/003/008/010/013/014/024/027 affected.
+S29 candidate is the provisional parent, not an accepted snapshot yet.
+
+Initial candidate implements symbolic dimensions for rectangles, circles and
+scalar extrusion, as well as polygon/path coordinates and independent
+fillet radius expressions. Relative path coordinates compose neutral IR.
+Initial numeric values are used only for structural validation. Native
+qualification probes a plate with an editable hole and thickness plus
+independent Polygon2D and Path2D radius edits. Symbolic interval bounds,
+standalone face sketches, general symbolic planar Booleans and coincident
+but non-identical symbolic path endpoints remain explicitly deferred.
+CADMath, transform parameters and additional units still outstanding.
+
+Run 46722696522: 359 unit, 50 integration, 107 native and docs passed.
+The plate width/hole/thickness native edit passed. Both independent corner
+radius edits failed the geometric volume assertion: solver moved free contour
+points while changing radius. This is a genuine shape-stability problem,
+not an acceptable approximation. Keep the tests; investigate fixing sharp
+vertices or driving dimensions before native fillets. Added a direct native
+fixed-vertex probe and edited-sketch/trace capture. No change to expected volume.
+
+Native probe 46723408890 proved fixing the original literal vertices before
+filleting retains the correct area after radius change. Production candidate
+now binds literal vertices from actual returned line identities and adds native
+point constraints before fillet commands. Expression coordinates are not
+frozen by a fix. Qualification must verify both literal and mixed cases;
+no historical literal-only command form changes. Native curve identity remains
+separate from point constraints.
+
+Transform candidate: symbolic move/at create ordered BodyMoveIR even for
+primitives; literal primitive placement remains unchanged. Symbolic rotation
+uses ordered native principal-axis moves (X then Y then Z) around the authored
+literal origin, while literal rotations retain the existing rigid matrix.
+Degree use sites are explicit in dependency resolution. Initial zero symbolic
+values must not be optimized away. Source origins involving earlier symbolic
+moves and explicit symbolic anchor selection remain unsupported until proven.
+Native regressions check changed bounds, unchanged volume and body identity.
+
+Units candidate keeps the complete authored names and display units, with
+canonical mm/deg numeric evaluation. A direct numeric declaration uses its
+explicit unit; arithmetic literals within dimensional expressions use mm or
+degrees consistently, including derived declarations. E.g. width_cm=6 means
+60 mm, width_cm-2 means 58 mm, and a dependent inner_cm displays 5.8 cm.
+This resolves the compatible-unit literal ambiguity without implicit display
+unit arithmetic. Tests cover cm/m/in/ft and rad, dependent native geometry,
+parameter table display versus canonical values, and edits. Native capability
+must pass before acceptance.
+
+CADMath candidate restores production names min/max/sqrt/abs/round/floor/atan
+via a public forge.cadmath module with no backend strings, typed FunctionIR,
+canonical evaluation and native lowering. First slice restricts sqrt/round/floor
+to unitless input/output; atan takes a unitless input and returns degrees.
+Min/max/abs preserve compatible dimension roles. Native multi-function edits
+must be qualified; rounding tie behavior still needs an explicit native probe.
+
+Run 46725494337 before CADMath changes passed 369 unit, 50 integration,
+121 native and one docs test: mixed symbolic contour width/radius edits,
+relative/absolute moves, single/compound rotations and all display units
+cm/m/in/ft/rad passed. Static failures were formatting and type annotations,
+not geometry failures. Corrected typing without modifying those assertions.
+CADMath now has one executable user script and independent expected IR;
+its operation support is evidence-driven, not assumed from the old API.
+
+Planar placement candidate extends the existing entity.move(x,y) contract
+both inside Sketch and for independent profiles. IR retains the position
+expression; native rectangle corner and center, circle center and contour
+coordinates consume it without numeric baking. The native hole-position test
+checks the actual edited circle center, not only unchanged plate volume.
+
+Run 46726442377 passed 379 unit, 50 integration and all 122 native tests,
+including the full CADMath example and edited geometry. Static/docs failed
+on formatting and Griffe's synthetic empty variadic default; normalized that
+metadata rather than relaxing signature checks. Added explicit native round
+tie verification to settle the production Python/native edge case.
+
+Run 46727160397: static, 381 unit and 50 integration tests green; native
+123 passed, including moved-hole center verification. The one failing
+native probe proved round(2.5) returns 3 rather than Python's 2. Align the
+neutral CADMath convention to native half-away-from-zero and prove both
+signs; this explicitly corrects the old Forge Python/native inconsistency
+at ties, not a change to Python built-in round. Docs generation found a
+Griffe external typing alias while inspecting the new exported module;
+restrict module inventory to explicitly exported members and test it.
+
+Added actual flat-script examples and independent expected IR for native
+plate, Polygon2D and Path2D parameter edit proofs, with native session,
+preview and verification evidence. Public reference examples use these same
+scripts; no generated expected fixtures from the implementation.
+
+Focused run 46728111339 passed every gate: static 48, unit 384,
+integration 50, native backend 124, docs 1. Separate native arc probe
+46728955947 passed all 125 backend tests, including a semicircular Path2D
+whose radius edits from 10 to 15 mm. Closed-body status, exact bounds
+and analytic volume are independently asserted. Retain the successful
+arc test in S30. Restore normal qualification for acceptance.

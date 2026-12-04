@@ -3,6 +3,7 @@ name: Down
 form: constructor
 summary: Draw a positive-length line down along a local sketch axis.
 description: Draw a positive-length line down along a local sketch axis.
+  Coordinates, dimensions and corner radii accept symbolic scalars.
 usage:
   - description: Author a connected contour.
     code: |
@@ -19,10 +20,10 @@ usage:
       model = profile.extrude(10)
 parameters:
   - name: distance
-    type: "float"
+    type: "Scalar"
     description: Positive distance in mm.
   - name: radius
-    type: "float | None"
+    type: "Scalar | None"
     description: Optional tangent rounding at the theoretical transition.
     kind: keyword-only
     default: null

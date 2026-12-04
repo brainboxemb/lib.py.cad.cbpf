@@ -9,7 +9,7 @@ from forge.backend.solidcraft.commands.command import Command
 class ExtrudeCommand(Command):
     """Extrude selected authored profiles in one native feature."""
 
-    distance: float | None
+    distance: float | str | None
     direction: str
     distance2: float | None = None
     sketch: int | None = None

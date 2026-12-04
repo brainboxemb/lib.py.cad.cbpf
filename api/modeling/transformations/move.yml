@@ -10,6 +10,8 @@ description: |
   preserves an ordered body translation in IR and creates a SolidCraft Move
   feature after the source operations. Repeated body moves remain separate.
   A zero move is a no-op. No earlier geometry is rewritten.
+  Symbolic coordinates or angles retain native parameter dependencies.
+  Absolute placement and rotation currently require a literal source origin.
 usage:
   - description: Move a box 6.5 mm upwards along Z.
     code: |
@@ -29,9 +31,9 @@ usage:
       b = Box(20, 20, 10).move(z=10)
       model = (a + b).move(x=20)
 parameters:
-  - {name: x, type: float, default: 0, unit: mm, description: Relative X displacement., constraint: Finite.}
-  - {name: y, type: float, default: 0, unit: mm, description: Relative Y displacement., constraint: Finite.}
-  - {name: z, type: float, default: 0, unit: mm, description: Relative Z displacement., constraint: Finite.}
+  - {name: x, type: Scalar, default: 0, unit: mm, description: Relative X displacement., constraint: Finite.}
+  - {name: y, type: Scalar, default: 0, unit: mm, description: Relative Y displacement., constraint: Finite.}
+  - {name: z, type: Scalar, default: 0, unit: mm, description: Relative Z displacement., constraint: Finite.}
 returns: Shape
 return_description: A translated shape preserving the original geometry intent.
 examples:

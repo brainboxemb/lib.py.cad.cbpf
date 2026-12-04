@@ -1,6 +1,7 @@
 """Typed declarative path authoring elements."""
 
-from forge.ir.dimensions import positive_dimension
+from forge.frontend.parameters import Scalar, dimension_value
+from forge.ir.dimensions import positive_scalar_dimension
 
 
 class Start:
@@ -8,10 +9,10 @@ class Start:
 
     def __init__(
         self,
-        x: float,
-        y: float,
+        x: Scalar,
+        y: Scalar,
         *,
-        radius: float | None = None,
+        radius: Scalar | None = None,
         name: str | None = None,
     ) -> None:
         """Set the initial sketch-local point.
@@ -33,10 +34,10 @@ class LineTo:
 
     def __init__(
         self,
-        x: float,
-        y: float,
+        x: Scalar,
+        y: Scalar,
         *,
-        radius: float | None = None,
+        radius: Scalar | None = None,
         name: str | None = None,
     ) -> None:
         """Draw a line to an absolute sketch-local point.
@@ -58,10 +59,10 @@ class LineBy:
 
     def __init__(
         self,
-        dx: float,
-        dy: float,
+        dx: Scalar,
+        dy: Scalar,
         *,
-        radius: float | None = None,
+        radius: Scalar | None = None,
         name: str | None = None,
     ) -> None:
         """Draw a line by a relative XY displacement.
@@ -82,7 +83,7 @@ class Right(LineBy):
     """Draw a relative line right along a sketch axis."""
 
     def __init__(
-        self, distance: float, *, radius: float | None = None, name: str | None = None
+        self, distance: Scalar, *, radius: Scalar | None = None, name: str | None = None
     ) -> None:
         """Draw a line of positive length.
 
@@ -91,7 +92,7 @@ class Right(LineBy):
             radius: Optional rounding of the transition into this line.
             name: Optional semantic segment name.
         """
-        distance = positive_dimension(distance, "distance")
+        positive_scalar_dimension(dimension_value(distance), "distance")
         super().__init__(distance, 0, radius=radius, name=name)
 
 
@@ -99,7 +100,7 @@ class Left(LineBy):
     """Draw a relative line left along a sketch axis."""
 
     def __init__(
-        self, distance: float, *, radius: float | None = None, name: str | None = None
+        self, distance: Scalar, *, radius: Scalar | None = None, name: str | None = None
     ) -> None:
         """Draw a line of positive length.
 
@@ -108,7 +109,7 @@ class Left(LineBy):
             radius: Optional rounding of the transition into this line.
             name: Optional semantic segment name.
         """
-        distance = positive_dimension(distance, "distance")
+        positive_scalar_dimension(dimension_value(distance), "distance")
         super().__init__(-distance, 0, radius=radius, name=name)
 
 
@@ -116,7 +117,7 @@ class Up(LineBy):
     """Draw a relative line up along a sketch axis."""
 
     def __init__(
-        self, distance: float, *, radius: float | None = None, name: str | None = None
+        self, distance: Scalar, *, radius: Scalar | None = None, name: str | None = None
     ) -> None:
         """Draw a line of positive length.
 
@@ -125,7 +126,7 @@ class Up(LineBy):
             radius: Optional rounding of the transition into this line.
             name: Optional semantic segment name.
         """
-        distance = positive_dimension(distance, "distance")
+        positive_scalar_dimension(dimension_value(distance), "distance")
         super().__init__(0, distance, radius=radius, name=name)
 
 
@@ -133,7 +134,7 @@ class Down(LineBy):
     """Draw a relative line down along a sketch axis."""
 
     def __init__(
-        self, distance: float, *, radius: float | None = None, name: str | None = None
+        self, distance: Scalar, *, radius: Scalar | None = None, name: str | None = None
     ) -> None:
         """Draw a line of positive length.
 
@@ -142,7 +143,7 @@ class Down(LineBy):
             radius: Optional rounding of the transition into this line.
             name: Optional semantic segment name.
         """
-        distance = positive_dimension(distance, "distance")
+        positive_scalar_dimension(dimension_value(distance), "distance")
         super().__init__(0, -distance, radius=radius, name=name)
 
 
@@ -152,8 +153,8 @@ class ArcTo:
     def __init__(
         self,
         *,
-        through: tuple[float, float],
-        end: tuple[float, float],
+        through: tuple[Scalar, Scalar],
+        end: tuple[Scalar, Scalar],
         name: str | None = None,
     ) -> None:
         """Define an arc through a point and ending at a point.
@@ -174,8 +175,8 @@ class ArcBy:
     def __init__(
         self,
         *,
-        through: tuple[float, float],
-        end: tuple[float, float],
+        through: tuple[Scalar, Scalar],
+        end: tuple[Scalar, Scalar],
         name: str | None = None,
     ) -> None:
         """Define an arc through a point and ending at a point.
@@ -193,7 +194,9 @@ class ArcBy:
 class Close:
     """Close the path with a straight segment if necessary."""
 
-    def __init__(self, *, radius: float | None = None, name: str | None = None) -> None:
+    def __init__(
+        self, *, radius: Scalar | None = None, name: str | None = None
+    ) -> None:
         """Close the path.
 
         Args:

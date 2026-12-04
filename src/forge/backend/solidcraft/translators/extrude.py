@@ -4,7 +4,10 @@ import math
 from dataclasses import dataclass, replace
 
 from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.translators.parameters import native_scalar
+from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
@@ -48,6 +51,19 @@ class ExtrudeTranslator:
             return ExtrudePlan(
                 sketch, ExtrudeCommand(None, "negative", through_all=True)
             )
+        if isinstance(intent.distance, ScalarIR):
+            direction = (
+                "symmetric"
+                if intent.direction is Direction.BOTH
+                else "negative"
+                if intent.direction is Direction.NEGATIVE
+                else "positive"
+            )
+            return ExtrudePlan(
+                sketch,
+                ExtrudeCommand(native_scalar(intent.distance), direction),
+                selected,
+            )
         lower, upper = intent.bounds()
         if intent.direction is Direction.BOTH:
             command = ExtrudeCommand(upper - lower, "symmetric")
@@ -90,7 +106,7 @@ def _entity(source: ProfileIR) -> Entity:
         entity = _entity(source.source)
         x, y = entity.position
         dx, dy = source.offset
-        return replace(entity, position=(x + dx, y + dy))
+        return replace(entity, position=(add_scalar(x, dx), add_scalar(y, dy)))
     raise _unsupported()
 
 
@@ -98,20 +114,37 @@ def _contains(outer: Entity, inner: Entity) -> bool:
     """Recognize strict containment for the current two primitive families."""
     if isinstance(outer, ContourIR) or isinstance(inner, ContourIR):
         raise _unsupported()
-    dx = abs(outer.position[0] - inner.position[0])
-    dy = abs(outer.position[1] - inner.position[1])
+    dx = abs(
+        literal_dimension(outer.position[0]) - literal_dimension(inner.position[0])
+    )
+    dy = abs(
+        literal_dimension(outer.position[1]) - literal_dimension(inner.position[1])
+    )
     if isinstance(outer, Rectangle2DIR):
         hx, hy = (
-            (inner.length / 2, inner.width / 2)
+            (
+                literal_dimension(inner.length) / 2,
+                literal_dimension(inner.width) / 2,
+            )
             if isinstance(inner, Rectangle2DIR)
-            else (inner.diameter / 2, inner.diameter / 2)
+            else (literal_dimension(inner.diameter) / 2,) * 2
         )
-        return dx + hx < outer.length / 2 and dy + hy < outer.width / 2
+        return (
+            dx + hx < literal_dimension(outer.length) / 2
+            and dy + hy < literal_dimension(outer.width) / 2
+        )
     if isinstance(inner, Rectangle2DIR):
-        return math.hypot(dx + inner.length / 2, dy + inner.width / 2) < (
-            outer.diameter / 2
+        return (
+            math.hypot(
+                dx + literal_dimension(inner.length) / 2,
+                dy + literal_dimension(inner.width) / 2,
+            )
+            < literal_dimension(outer.diameter) / 2
         )
-    return math.hypot(dx, dy) + inner.diameter / 2 < outer.diameter / 2
+    return (
+        math.hypot(dx, dy) + literal_dimension(inner.diameter) / 2
+        < literal_dimension(outer.diameter) / 2
+    )
 
 
 def _unsupported() -> ForgeError:

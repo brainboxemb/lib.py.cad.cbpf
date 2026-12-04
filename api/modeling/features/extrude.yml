@@ -11,6 +11,8 @@ description: |
   Independent profiles use XY. Explicit Sketch preserves the authored plane.
   Native support is restricted to simple closed sketch regions and strictly
   nested pairs of rectangles/circles until general planar regions are proven.
+  Scalar extrusion distance may retain a parameter expression; tuple bounds
+  currently remain literal.
 usage:
   - description: Extrude the source into a solid.
     code: |
@@ -19,7 +21,7 @@ usage:
       model = Rectangle2D(60, 40).extrude(40)
 parameters:
   - name: distance
-    type: "float | tuple[float, float]"
+    type: "Scalar | tuple[float, float]"
     unit: mm
     description: Signed scalar distance or ordered signed extent bounds.
   - name: dir
@@ -56,3 +58,6 @@ examples:
   - name: extrude_intersection
     file: examples/extrude_intersection/model.py
     expected_file: examples/extrude_intersection/expected-ir.yml
+  - name: Editable path width and corner radius
+    file: examples/parameter_path_radius/model.py
+    expected_file: examples/parameter_path_radius/expected-ir.yml

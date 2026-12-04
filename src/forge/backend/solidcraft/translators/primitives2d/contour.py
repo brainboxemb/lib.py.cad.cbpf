@@ -6,7 +6,9 @@ from forge.backend.solidcraft.commands.sketch import (
     SketchFilletCommand,
     SketchPolylineCommand,
 )
+from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
+from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.sketch import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from forge.shared.diagnostics import ForgeError
 
@@ -25,11 +27,16 @@ class ContourTranslator(EntityTranslator[ContourIR]):
                 "backend_translation",
             )
         dx, dy = entity.position
-        points = tuple((v.point[0] + dx, v.point[1] + dy) for v in entity.vertices)
+        points = tuple(_point(v.point, dx, dy) for v in entity.vertices)
+        preserve = any(isinstance(v.radius, ScalarIR) for v in entity.vertices)
         draws: list[SketchEntityCommand] = []
         if all(isinstance(s, LineSegmentIR) for s in entity.segments):
             draws.append(
-                SketchPolylineCommand(points, tuple(s.name for s in entity.segments))
+                SketchPolylineCommand(
+                    points,
+                    tuple(s.name for s in entity.segments),
+                    preserve_vertices=preserve,
+                )
             )
         else:
             i = 0
@@ -37,12 +44,11 @@ class ContourTranslator(EntityTranslator[ContourIR]):
             while i < count:
                 segment = entity.segments[i]
                 if isinstance(segment, ArcThroughSegmentIR):
-                    tx, ty = segment.through
                     draws.append(
                         SketchArcCommand(
                             points[i],
                             points[(i + 1) % count],
-                            (tx + dx, ty + dy),
+                            _point(segment.through, dx, dy),
                             segment.name,
                             continuation=bool(draws),
                         )
@@ -58,6 +64,7 @@ class ContourTranslator(EntityTranslator[ContourIR]):
                             tuple(s.name for s in entity.segments[first:i]),
                             closed=False,
                             continuation=bool(draws),
+                            preserve_vertices=preserve,
                         )
                     )
         fillets = tuple(
@@ -65,9 +72,20 @@ class ContourTranslator(EntityTranslator[ContourIR]):
                 entity.segments[i - 1].name,
                 entity.segments[i].name,
                 f"fillet_{vertex.name}",
-                vertex.radius,
+                native_scalar(vertex.radius),
             )
             for i, vertex in enumerate(entity.vertices)
             if vertex.radius is not None
         )
         return (*draws, *fillets)
+
+
+def _point(
+    point: tuple[float | ScalarIR, float | ScalarIR],
+    dx: float | ScalarIR,
+    dy: float | ScalarIR,
+) -> tuple[float | str, float | str]:
+    return (
+        native_scalar(add_scalar(point[0], dx)),
+        native_scalar(add_scalar(point[1], dy)),
+    )

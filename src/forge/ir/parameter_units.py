@@ -3,16 +3,17 @@
 from collections.abc import Iterable
 from dataclasses import fields, is_dataclass
 
-from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import BinaryIR, LiteralIR, NegateIR, ScalarIR
+from forge.ir.parameter import ParameterIR, unit_role
+from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
+from forge.ir.shape import BodyRotateIR
 from forge.shared.diagnostics import ForgeError
 
 
 def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
     """Return geometry-reachable declarations, dependencies before consumers.
 
-    S29 accepts scalar IR only in primitive length fields. Additional roles
-    must use explicit typed traversal when introduced in subsequent steps.
+    Primitive, planar dimension and extrusion extent fields are lengths.
+    Other roles require explicit typed traversal when introduced.
     """
     definitions: dict[str, ParameterIR] = {}
     resolved: dict[str, ParameterIR] = {}
@@ -26,22 +27,30 @@ def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
                     "PARAMETER_NAME_CONFLICT", value.name, "model_definition"
                 )
             definitions[value.name] = value
-            if value.unit is not None and value.unit != unit:
+            if value.unit is not None and unit_role(value.unit) != unit:
                 raise _unit_error(value.name, unit, value.unit)
             if value.name in active:
                 raise ForgeError("PARAMETER_CYCLE", value.name, "model_definition")
             if value.name in resolved:
-                if resolved[value.name].unit != unit:
+                existing_unit = resolved[value.name].unit
+                assert existing_unit is not None
+                if unit_role(existing_unit) != unit:
                     raise _unit_error(value.name, unit, resolved[value.name].unit)
                 return
             active.add(value.name)
             visit(value.expression, unit)
             active.remove(value.name)
-            resolved[value.name] = ParameterIR(value.name, value.expression, unit)
+            resolved[value.name] = ParameterIR(
+                value.name, value.expression, unit if value.unit is None else value.unit
+            )
         elif isinstance(value, BinaryIR):
             left, right = operand_units(value, unit)
             visit(value.left, left)
             visit(value.right, right)
+        elif isinstance(value, FunctionIR):
+            roles = function_units(value, unit)
+            for argument, role in zip(value.arguments, roles, strict=True):
+                visit(argument, role)
         elif isinstance(value, NegateIR):
             visit(value.operand, unit)
         elif not isinstance(value, LiteralIR):
@@ -49,8 +58,8 @@ def resolve_parameters(objects: object) -> tuple[ParameterIR, ...]:
                 "UNSUPPORTED_SCALAR", type(value).__name__, "model_definition"
             )
 
-    for scalar in _geometry_scalars(objects, set()):
-        visit(scalar, "mm")
+    for scalar, unit in _geometry_scalars(objects, set()):
+        visit(scalar, unit)
     return tuple(resolved.values())
 
 
@@ -63,9 +72,13 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
     if unit == "":
         return "", ""
     left, right = _unit_hint(value.left), _unit_hint(value.right)
-    if isinstance(value.left, LiteralIR) or left == "" or right == unit:
+    if right == "" and left != "":
+        return unit, ""
+    if left == "" and right != "":
         return "", unit
-    if isinstance(value.right, LiteralIR) or right == "" or left == unit:
+    if left is None and (isinstance(value.left, LiteralIR) or right == unit):
+        return "", unit
+    if right is None and (isinstance(value.right, LiteralIR) or left == unit):
         return unit, ""
     raise ForgeError(
         "AMBIGUOUS_PARAMETER_UNIT",
@@ -74,22 +87,62 @@ def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
     )
 
 
-def _geometry_scalars(value: object, seen: set[int]) -> Iterable[ScalarIR]:
+def function_units(value: FunctionIR, unit: str) -> tuple[str, ...]:
+    """Resolve the supported function dimensional contracts."""
+    if value.name in ("sqrt", "atan"):
+        expected = "deg" if value.name == "atan" else ""
+        if unit != expected:
+            raise ForgeError(
+                "SCALAR_FUNCTION_UNIT",
+                f"{value.name} returns {expected or 'a unitless value'}, not {unit}.",
+                "model_definition",
+            )
+        return ("",)
+    if value.name in ("round", "floor") and unit != "":
+        raise ForgeError(
+            "SCALAR_FUNCTION_UNIT",
+            f"{value.name} currently requires a unitless value.",
+            "model_definition",
+        )
+    return (unit,) * len(value.arguments)
+
+
+def _geometry_scalars(
+    value: object, seen: set[int], unit: str = "mm"
+) -> Iterable[tuple[ScalarIR, str]]:
     if isinstance(value, ScalarIR):
-        yield value
+        yield value, unit
     elif isinstance(value, tuple):
         for item in value:
-            yield from _geometry_scalars(item, seen)
+            yield from _geometry_scalars(item, seen, unit)
     elif is_dataclass(value) and not isinstance(value, type):
         if id(value) not in seen:
             seen.add(id(value))
             for field in fields(value):
-                yield from _geometry_scalars(getattr(value, field.name), seen)
+                role = (
+                    "deg"
+                    if isinstance(value, BodyRotateIR) and field.name == "angles"
+                    else unit
+                )
+                yield from _geometry_scalars(getattr(value, field.name), seen, role)
 
 
 def _unit_hint(value: ScalarIR) -> str | None:
     if isinstance(value, ParameterIR):
-        return value.unit if value.unit is not None else _unit_hint(value.expression)
+        return (
+            unit_role(value.unit)
+            if value.unit is not None
+            else _unit_hint(value.expression)
+        )
+    if isinstance(value, FunctionIR):
+        if value.name == "atan":
+            return "deg"
+        if value.name in ("sqrt", "round", "floor"):
+            return ""
+        return next(
+            (hint for arg in value.arguments if (hint := _unit_hint(arg)) is not None),
+            None,
+        )
     if isinstance(value, NegateIR):
         return _unit_hint(value.operand)
     if isinstance(value, BinaryIR):

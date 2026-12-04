@@ -8,13 +8,17 @@ from typing import Literal
 
 from forge.ir.box import BoxIR
 from forge.ir.cylinder import CylinderIR
-from forge.ir.dimensions import literal_dimension
+from forge.ir.dimensions import dimension_dict, literal_dimension
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
 from forge.ir.sketch import SketchIR
 from forge.ir.sphere import SphereIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Faces, Plane, Vector
 from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
+
+ScalarValue = float | ScalarIR
+ScalarXYZ = tuple[ScalarValue, ScalarValue, ScalarValue]
 
 
 @dataclass(frozen=True)
@@ -95,9 +99,11 @@ class ShapeIR:
             (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z")),
         )
 
-    def translated(self, x: float, y: float, z: float) -> ShapeIR:
+    def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
-        offset = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        offset = _scalar_coordinates(x, y, z)
+        if any(isinstance(value, ScalarIR) for value in offset):
+            return ShapeIR(BodyMoveIR(self, offset), name=self.name)
         if isinstance(
             self.geometry,
             (
@@ -117,24 +123,46 @@ class ShapeIR:
         return replace(
             self,
             position=(
-                px + offset[0],
-                py + offset[1],
-                pz + offset[2],
+                px + literal_dimension(offset[0]),
+                py + literal_dimension(offset[1]),
+                pz + literal_dimension(offset[2]),
             ),
         )
 
-    def rotated(self, x: float, y: float, z: float) -> ShapeIR:
+    def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
-        angles = _rotation_angles(x, y, z)
+        angles = _scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             return self
         return ShapeIR(BodyRotateIR(self, angles), name=self.name)
 
     def positioned(
-        self, x: float, y: float, z: float, anchor: Anchor | str | None = None
+        self,
+        x: ScalarValue,
+        y: ScalarValue,
+        z: ScalarValue,
+        anchor: Anchor | str | None = None,
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
-        point = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        authored = _scalar_coordinates(x, y, z)
+        if any(isinstance(value, ScalarIR) for value in authored):
+            if anchor is not None:
+                raise ForgeError(
+                    "SYMBOLIC_GEOMETRY_UNSUPPORTED",
+                    "Symbolic absolute placement with an explicit anchor is deferred.",
+                    "model_definition",
+                )
+            ox, oy, oz = self.origin_position()
+            return self.translated(
+                add_scalar(authored[0], -ox),
+                add_scalar(authored[1], -oy),
+                add_scalar(authored[2], -oz),
+            )
+        point = (
+            literal_dimension(authored[0]),
+            literal_dimension(authored[1]),
+            literal_dimension(authored[2]),
+        )
         if isinstance(
             self.geometry,
             (
@@ -193,7 +221,11 @@ class ShapeIR:
         if isinstance(geometry, BodyMoveIR):
             ox, oy, oz = geometry.source.origin_position()
             dx, dy, dz = geometry.offset
-            return (x + ox + dx, y + oy + dy, z + oz + dz)
+            return (
+                x + ox + literal_dimension(dx),
+                y + oy + literal_dimension(dy),
+                z + oz + literal_dimension(dz),
+            )
         return self.position
 
     def center_position(self) -> tuple[float, float, float]:
@@ -327,31 +359,34 @@ class BodyMoveIR:
     """An ordered relative translation of a previously constructed body."""
 
     source: ShapeIR
-    offset: tuple[float, float, float]
+    offset: ScalarXYZ
 
     def __post_init__(self) -> None:
-        """Validate one composite source and nonzero finite displacement."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(
-            self.source.geometry,
-            (
-                BooleanIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyRotateIR,
-                ExtrudeIR,
-            ),
-        ):
-            raise ForgeError(
-                "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
-            )
+        """Validate source and preserve an ordered symbolic or literal displacement."""
         if not isinstance(self.offset, tuple) or len(self.offset) != 3:
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected XYZ offset.", "model_definition"
             )
+        if not isinstance(self.source, ShapeIR) or (
+            not any(isinstance(value, ScalarIR) for value in self.offset)
+            and not isinstance(
+                self.source.geometry,
+                (
+                    BooleanIR,
+                    BodyMoveIR,
+                    BodyMirrorIR,
+                    BodyCopyIR,
+                    BodyRenameIR,
+                    BodyRotateIR,
+                    ExtrudeIR,
+                ),
+            )
+        ):
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
+            )
         x, y, z = self.offset
-        offset = (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        offset = _scalar_coordinates(x, y, z)
         if offset == (0, 0, 0):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected nonzero offset.", "model_definition"
@@ -363,7 +398,7 @@ class BodyMoveIR:
         return {
             "type": "body_move",
             "source": self.source.to_dict(),
-            "offset": list(self.offset),
+            "offset": [dimension_dict(value) for value in self.offset],
         }
 
 
@@ -448,7 +483,7 @@ class BodyRotateIR:
     """Ordered rigid body rotation about the source's authored origin."""
 
     source: ShapeIR
-    angles: XYZ
+    angles: ScalarXYZ
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""
@@ -461,7 +496,7 @@ class BodyRotateIR:
                 "model_definition",
             )
         x, y, z = self.angles
-        angles = _rotation_angles(x, y, z)
+        angles = _scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             raise ForgeError(
                 "INVALID_ROTATION", "Expected nonzero rotation.", "model_definition"
@@ -473,7 +508,7 @@ class BodyRotateIR:
         return {
             "type": "body_rotate",
             "source": self.source.to_dict(),
-            "angles": list(self.angles),
+            "angles": [dimension_dict(value) for value in self.angles],
         }
 
 
@@ -811,9 +846,21 @@ def _coordinate(value: float, name: str) -> float:
     return offset
 
 
-def _rotation_angles(x: float, y: float, z: float) -> XYZ:
+def _scalar_coordinates(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ScalarXYZ:
+    def checked(value: ScalarValue, name: str) -> ScalarValue:
+        if isinstance(value, ScalarIR):
+            _coordinate(scalar_value(value), name)
+            return value
+        return _coordinate(value, name)
+
+    return checked(x, "x"), checked(y, "y"), checked(z, "z")
+
+
+def _scalar_rotation_angles(
+    x: ScalarValue, y: ScalarValue, z: ScalarValue
+) -> ScalarXYZ:
     try:
-        return (_coordinate(x, "x"), _coordinate(y, "y"), _coordinate(z, "z"))
+        return _scalar_coordinates(x, y, z)
     except ForgeError as error:
         raise ForgeError(
             "INVALID_ROTATION",

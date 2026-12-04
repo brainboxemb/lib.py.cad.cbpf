@@ -49,6 +49,10 @@ class SketchEntityCommand(Command):
         """Return the existing semantic segment preceding which to insert."""
         return None
 
+    def fixed_points(self, curves: list[str]) -> tuple[str, ...]:
+        """Return observed point references that must retain their coordinates."""
+        return ()
+
     def bind_curves(self, bindings: dict[str, str]) -> SketchEntityCommand:
         """Bind observed curve identities, if required."""
         return self
@@ -59,8 +63,8 @@ class SketchRectangleCommand(SketchEntityCommand):
     """Draw a centered rectangle in the active sketch."""
 
     curve_count = 4
-    center: tuple[float, float]
-    corner: tuple[float, float]
+    center: tuple[float | str, float | str]
+    corner: tuple[float | str, float | str]
 
     def to_dict(self) -> dict[str, object]:
         """Return native rectangle coordinates."""
@@ -75,8 +79,8 @@ class SketchCircleCommand(SketchEntityCommand):
     """Draw a circle in the active sketch."""
 
     curve_count = 1
-    center: tuple[float, float]
-    diameter: float
+    center: tuple[float | str, float | str]
+    diameter: float | str
 
     def to_dict(self) -> dict[str, object]:
         """Return native circle geometry."""
@@ -90,10 +94,11 @@ class SketchCircleCommand(SketchEntityCommand):
 class SketchPolylineCommand(SketchEntityCommand):
     """Draw one entire closed contour with ordered semantic names."""
 
-    points: tuple[tuple[float, float], ...]
+    points: tuple[tuple[float | str, float | str], ...]
     names: tuple[str, ...]
     closed: bool = True
     continuation: bool = False
+    preserve_vertices: bool = False
 
     @property
     def curve_count(self) -> int:
@@ -110,6 +115,19 @@ class SketchPolylineCommand(SketchEntityCommand):
         """Whether this is another straight run in the current contour."""
         return self.continuation
 
+    def fixed_points(self, curves: list[str]) -> tuple[str, ...]:
+        """Bind literal vertices to actual native line endpoints before fillets."""
+        if not self.preserve_vertices:
+            return ()
+        refs = [f"{curve}.start" for curve in curves]
+        if not self.closed:
+            refs.append(f"{curves[-1]}.end")
+        return tuple(
+            ref
+            for ref, point in zip(refs, self.points, strict=True)
+            if all(isinstance(value, (int, float)) for value in point)
+        )
+
     def to_dict(self) -> dict[str, object]:
         """Return a single native polyline request."""
         return {
@@ -123,9 +141,9 @@ class SketchArcCommand(SketchEntityCommand):
     """Draw one exact native circular three-point arc."""
 
     curve_count = 1
-    start: tuple[float, float]
-    end: tuple[float, float]
-    through: tuple[float, float]
+    start: tuple[float | str, float | str]
+    end: tuple[float | str, float | str]
+    through: tuple[float | str, float | str]
     name: str
     continuation: bool = False
 
@@ -160,7 +178,7 @@ class SketchFilletCommand(SketchEntityCommand):
     incoming: str
     outgoing: str
     name: str
-    radius: float
+    radius: float | str
     a: str | None = None
     b: str | None = None
 
@@ -190,6 +208,20 @@ class SketchFilletCommand(SketchEntityCommand):
         return {
             "command": "sketch.fillet",
             "params": {"a": self.a, "b": self.b, "radius": self.radius},
+        }
+
+
+@dataclass(frozen=True)
+class SketchFixPointsCommand(Command):
+    """Hold authored literal vertices before constructing dependent fillets."""
+
+    points: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, object]:
+        """Emit native point constraints on observed endpoint references."""
+        return {
+            "command": "sketch.constraint.fix",
+            "params": {"entities": list(self.points), "fixed": True},
         }
 
 

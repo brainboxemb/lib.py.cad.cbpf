@@ -9,6 +9,8 @@ description: |
   regardless of the native target body. Composite at emits a body move from
   that origin; explicit composite anchors are deferred. Unspecified
   coordinates are zero. Shape-to-shape alignment is deferred.
+  Symbolic coordinates or angles retain native parameter dependencies.
+  Absolute placement and rotation currently require a literal source origin.
 usage:
   - description: Put the bottom origin at Z=20, ignoring the previous move.
     code: |
@@ -23,9 +25,9 @@ usage:
       b = Box(20, 20, 10).at(z=15)
       model = (a + b).at(z=20)
 parameters:
-  - {name: x, type: float, default: 0, unit: mm, description: Absolute X coordinate.}
-  - {name: y, type: float, default: 0, unit: mm, description: Absolute Y coordinate.}
-  - {name: z, type: float, default: 0, unit: mm, description: Absolute Z coordinate.}
+  - {name: x, type: Scalar, default: 0, unit: mm, description: Absolute X coordinate.}
+  - {name: y, type: Scalar, default: 0, unit: mm, description: Absolute Y coordinate.}
+  - {name: z, type: Scalar, default: 0, unit: mm, description: Absolute Z coordinate.}
   - name: anchor
     type: Anchor | str | None
     kind: keyword-only

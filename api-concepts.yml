@@ -1,4 +1,4 @@
-modules: [backend.solidcraft, frontend.primitives3d.shape]
+modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
 symbols:
   forge.Box:
     concept: primitives3d.box
@@ -335,3 +335,55 @@ symbols:
     execution_evidence: ../examples/parameter_box/execution.json
     verification_evidence: ../examples/parameter_box/verification.json
     stub_evidence: ../examples/stub_parameter_box/execution.json
+  forge.cadmath:
+    concept: cadmath
+    group: CADMath
+  forge.cadmath.min:
+    concept: cadmath.min
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.max:
+    concept: cadmath.max
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.sqrt:
+    concept: cadmath.sqrt
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.abs:
+    concept: cadmath.abs
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.round:
+    concept: cadmath.round
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.floor:
+    concept: cadmath.floor
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json
+  forge.cadmath.atan:
+    concept: cadmath.atan
+    group: CADMath
+    example: examples/parameter_math/model.py
+    ir_evidence: ../examples/parameter_math/ir.json
+    execution_evidence: ../examples/parameter_math/execution.json
+    verification_evidence: ../examples/parameter_math/verification.json

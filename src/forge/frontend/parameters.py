@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Literal, TypeAlias
 
 from forge.ir.parameter import ParameterIR
-from forge.ir.scalar import BinaryIR, LiteralIR, NegateIR, ScalarIR
+from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -167,6 +167,8 @@ def _parameter_names(value: ScalarIR) -> set[str]:
         return {value.name} | _parameter_names(value.expression)
     if isinstance(value, BinaryIR):
         return _parameter_names(value.left) | _parameter_names(value.right)
+    if isinstance(value, FunctionIR):
+        return set().union(*(_parameter_names(arg) for arg in value.arguments))
     if isinstance(value, NegateIR):
         return _parameter_names(value.operand)
     return set()

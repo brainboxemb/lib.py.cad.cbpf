@@ -28,7 +28,10 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
-from forge.backend.solidcraft.commands.sketch import SketchEntityCommand
+from forge.backend.solidcraft.commands.sketch import (
+    SketchEntityCommand,
+    SketchFixPointsCommand,
+)
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.faces import NativeFace, select_face
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -420,7 +423,17 @@ class SolidCraftBackend(Backend):
                 "Parameter scope for components requires a separate qualification.",
                 "backend_translation",
             )
-        self._shape_translator.plan_model(model)
+        if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
+            sketch = model.objects[0]
+            if isinstance(sketch.plane, Face):
+                raise ForgeError(
+                    "PARAMETRIC_FACE_SKETCH_DEFERRED",
+                    "Standalone parameterized face sketches need a later proof.",
+                    "backend_translation",
+                )
+            self._sketch_translator.translate(sketch)
+        else:
+            self._shape_translator.plan_model(model)
         commands = translate_parameters(model.parameters)
         session = self._require_session()
         for command in commands:
@@ -607,6 +620,17 @@ class SolidCraftBackend(Backend):
             ):
                 raise self._invalid("Invalid or reused sketch curve identities.")
             curves.update(ids)
+            fixed = command.fixed_points(ids)
+            if fixed:
+                constraint = SketchFixPointsCommand(fixed)
+                self._last_commands += (constraint,)
+                constrained = self._payload(
+                    session.call("execute", constraint.to_dict())
+                )
+                if constrained.get("sketch", {}).get("solved") is not True:
+                    raise self._invalid(
+                        "Native authored vertex constraint did not solve."
+                    )
             boundary = boundaries[-1]
             if command.insert_before is not None:
                 verify_curves = True

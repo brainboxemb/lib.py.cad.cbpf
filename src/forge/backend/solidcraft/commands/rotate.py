@@ -10,8 +10,11 @@ from forge.shared.geometry.rotation import Matrix4
 class RotateCommand(BodyCommand):
     """Rotate an existing body without creating a copy."""
 
-    matrix: Matrix4
+    matrix: Matrix4 | None
     body_name: str | None = None
+    axis: tuple[float, float, float] | None = None
+    angle: float | str | None = None
+    origin: tuple[float, float, float] | None = None
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the observed body identity."""
@@ -23,10 +26,15 @@ class RotateCommand(BodyCommand):
         """Emit one native Move feature with a row-major rigid matrix."""
         if not self.body_name:
             raise ValueError("Native rotation source has not been bound.")
-        return {
-            "command": "solid.move",
-            "params": {
-                "bodies": [self.body_name],
-                "matrix": [list(row) for row in self.matrix],
-            },
-        }
+        params: dict[str, object] = {"bodies": [self.body_name]}
+        if self.matrix is not None:
+            params["matrix"] = [list(row) for row in self.matrix]
+        else:
+            if self.axis is None or self.angle is None or self.origin is None:
+                raise ValueError(
+                    "Axis-angle rotation requires a complete native pivot."
+                )
+            params.update(
+                axis=list(self.axis), angle=self.angle, origin=list(self.origin)
+            )
+        return {"command": "solid.move", "params": params}

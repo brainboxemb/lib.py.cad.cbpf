@@ -3,6 +3,7 @@ name: LineBy
 form: constructor
 summary: Draw a straight line by relative displacement.
 description: Draw a straight line by relative displacement.
+  Coordinates, dimensions and corner radii accept symbolic scalars.
 usage:
   - description: Author a connected contour.
     code: |
@@ -19,13 +20,13 @@ usage:
       model = profile.extrude(10)
 parameters:
   - name: dx
-    type: "float"
+    type: "Scalar"
     description: Relative X displacement.
   - name: dy
-    type: "float"
+    type: "Scalar"
     description: Relative Y displacement.
   - name: radius
-    type: "float | None"
+    type: "Scalar | None"
     description: Optional tangent rounding at the theoretical transition.
     kind: keyword-only
     default: null

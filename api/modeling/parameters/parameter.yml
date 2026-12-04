@@ -8,8 +8,11 @@ description: |
   or to control the name and unit. Expressions remain symbolic.
   A lowercase name is public; uppercase constants and leading underscores
   are not automatically published. Only geometry-reachable declarations
-  become native parameters. In S29, length inputs use mm and dimensionless
-  scaling factors use an empty unit. Other unit conversions are deferred.
+  become native parameters. Geometry uses canonical mm and degrees; an explicit display unit or suffix
+  (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table.
+  A numeric declaration uses its declared unit, whereas arithmetic literals
+  in dimensional expressions are canonical mm or degrees. pv() returns the
+  canonical value. Unitless scaling factors use an empty unit.
 usage:
   - description: Declare an editable length explicitly.
     code: |

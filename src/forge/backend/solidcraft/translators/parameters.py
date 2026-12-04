@@ -1,9 +1,9 @@
 """Render neutral expressions only at the SolidCraft translation boundary."""
 
 from forge.backend.solidcraft.commands.parameters import AddParameterCommand
-from forge.ir.parameter import ParameterIR
-from forge.ir.parameter_units import operand_units
-from forge.ir.scalar import BinaryIR, LiteralIR, NegateIR, ScalarIR
+from forge.ir.parameter import ParameterIR, unit_role
+from forge.ir.parameter_units import function_units, operand_units
+from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -13,19 +13,19 @@ def translate_parameters(
     """Lower declarations in dependency order, preserving authored names."""
     commands = []
     for item in parameters:
-        if item.unit not in ("mm", "deg", ""):
+        if item.unit is None:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_PARAMETER_UNIT",
-                f"Unit {item.unit!r} is not qualified in S29.",
+                "Resolve parameter units before native translation.",
                 "backend_translation",
             )
+        unit = item.unit
+        if isinstance(item.expression, LiteralIR) and unit_role(unit) != unit:
+            expression: float | str = f"{_number(item.expression.value)} {unit}"
+        else:
+            expression = native_scalar(item.expression, unit_role(unit))
         commands.append(
-            AddParameterCommand(
-                item.name,
-                native_scalar(item.expression, item.unit),
-                item.unit,
-                item.evaluate(),
-            )
+            AddParameterCommand(item.name, expression, unit, item.evaluate())
         )
     return tuple(commands)
 
@@ -37,6 +37,20 @@ def native_scalar(value: float | ScalarIR, unit: str = "mm") -> float | str:
     if isinstance(value, ScalarIR):
         return _expression(value, unit)
     return value
+
+
+def half_offset(position: float | ScalarIR, size: float | ScalarIR) -> float | str:
+    """Retain an associative half-size offset from a literal position."""
+    if isinstance(position, ScalarIR):
+        offset = (
+            f"({_expression(size, 'mm')}) / 2"
+            if isinstance(size, ScalarIR)
+            else f"{_number(size / 2)} mm"
+        )
+        return f"({_expression(position, 'mm')} + {offset})"
+    if isinstance(size, ScalarIR):
+        return f"({_number(position)} mm + ({_expression(size, 'mm')}) / 2)"
+    return position + size / 2
 
 
 def cylinder_base(
@@ -58,6 +72,13 @@ def _expression(value: ScalarIR, unit: str) -> str:
         return f"{_number(value.value)} {unit}".rstrip()
     if isinstance(value, ParameterIR):
         return value.name
+    if isinstance(value, FunctionIR):
+        roles = function_units(value, unit)
+        arguments = ", ".join(
+            _expression(arg, role)
+            for arg, role in zip(value.arguments, roles, strict=True)
+        )
+        return f"{value.name}({arguments})"
     if isinstance(value, NegateIR):
         return f"(-{_expression(value.operand, unit)})"
     if isinstance(value, BinaryIR):
