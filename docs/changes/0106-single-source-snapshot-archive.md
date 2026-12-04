@@ -2,7 +2,7 @@
 
 Approved by maintainer 2026-12-04; issue #364. S82 accepted source:
 `1d27a6109fb659420ae7bffe3d06c7004fe9c839`, PR #361, acceptance run 47320097175.
-Permanent dev publication is tracked independently in run 47321038582.
+Permanent dev publication succeeded in run 47321038582.
 
 ## Contract
 
@@ -39,6 +39,27 @@ Permanent dev publication is tracked independently in run 47321038582.
 | D | Historical source resolution and Pages | existing main/dev/history links and evidence compatibility |
 | E | Archive and explicit maintenance workflow | immutable tags/index; reproducible selection; no automatic historical rebuild |
 | F | Review governance, consumer paths and qualify | source equivalence, all required S83 gates, publication and reviewed merge |
+
+## Migration checkpoint
+
+83 historical source trees were copied by identity into the archive commit
+chain and independently checked against the pinned legacy tree and every
+parent link. Archive tip: 00d5fd0646d2a03a8cfc07db5dae8af5d6683a27.
+The legacy index is committed. Candidate root source, API, examples, runtime
+and native inventory are exact S82 Git objects; the clean install test now
+checks the stable distribution name. Focused run 47323242874 passed 1078
+unit and 52 integration cases; seven historical API tooling regressions are
+not run in the normal root checkout and remain on the pinned legacy source
+for explicit maintenance. New archive and Pages regression tests are added.
+
+Consumer audit: CAD #380 pins exact S82 commit 1d27a610 and snapshot step0082;
+runtime dev sources.json pins S77 commit b54cb6c0 with explicit legacy paths.
+Neither pin is invalidated. A future upgrade to S83+ requires root package
+installation and `src/forge` source paths, not a step subdirectory. Do not
+change those separate repos in this PR. Remote consumes runtime; audit its
+next dependency update separately. New historical requalification is stored
+as a separate Actions artifact, not a replacement of original evidence.
+Maintenance publish requests Pages from existing evidence; no CAD rebuild.
 
 Do not merge until A–F are complete. Do not rewrite history. Record unresolved
 S82 limitations (#349 and performance holds) separately from this migration.

@@ -98,9 +98,10 @@ def test_archive_exact_source_and_evidence(tmp_path: Path) -> None:
         "step0001",
         "step0002",
     ]
-    assert [
-        row["step"] for row in maintenance_entries(repo, "all", qualify=True)
-    ] == ["step0001", "step0002"]
+    assert [row["step"] for row in maintenance_entries(repo, "all", qualify=True)] == [
+        "step0001",
+        "step0002",
+    ]
     assert maintenance_entries(repo, "step0002") == [
         {"step": "step0002", "archive": commit, "source": commit}
     ]

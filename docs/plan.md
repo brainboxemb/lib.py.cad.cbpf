@@ -10,8 +10,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | Step | Scope | State / dependency |
 | --- | --- | --- |
 | S81 | Test architecture adoption | Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated |
-| S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Active #361, Change 0104; do not resurrect #344 |
-| S83 | Documentation and test review | After S82 acceptance; improve readability and ownership, explicitly report remaining migration gaps |
+| S82 | Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold | Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open |
+| S83 | Single active source and immutable historical archive; repository/CI/Pages migration only | Active #365 / #364, Change 0106; 83 historical trees verified, root migration candidate |
 | Later | Remaining modeling and consumer requirements | Reconcile with actual open issues, not old step reservations |
 
 CI Change 0103 continues with shared support dependency selection (#360,
@@ -22,9 +22,9 @@ and retains high priority. #344 is superseded, not a future step.
 
 ## Backlog and open requirements
 
-Keep actual open issues authoritative for details. S83 includes the outstanding
-documentation/readability work and continued test-ownership review, not a new
-modeling feature. After it, review priorities with the maintainer; these are
+Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
+The broader documentation/readability and test-ownership review remains
+open for a separate discussion after S83. After it, review priorities with the maintainer; these are
 not allocated step numbers.
 
 | Area | Open tracking |

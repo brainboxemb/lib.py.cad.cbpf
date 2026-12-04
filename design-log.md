@@ -42,3 +42,16 @@ and does not claim production on=/parent=, sym= or exact_regions= syntax
 compatibility. Shared neutral rotation mathematics already used by IR pose
 is reused for rigid datum frames; no frontend, engine or backend dependency
 is introduced into the IR.
+
+## Step0083 — repository restructuring
+
+Change 0106 / #364, approved 2026-12-04. No public modeling behavior is
+changed from accepted Step0082. The production comparison remains pinned at
+brainboxemb/lib.py.solidcraft.forge@538faa7e999b5b40c111d1a7c105bbceb15c7ce5;
+all preserved behavior, extensions and deferred compatibility gaps from S82
+remain unchanged. Source, API, examples, runtime and native inventory move
+byte-for-byte to the root. The distribution name becomes the stable
+`forge-dev` (import remains `forge`); the clean-install test changes only that
+metadata lookup. Legacy source pins remain valid at original commit SHAs.
+Archive snapshots use exact Git tree identities. Explicit historical maintenance
+never replaces original accepted evidence with new or failed runs.

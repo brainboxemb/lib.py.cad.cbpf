@@ -25,8 +25,8 @@ Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a 
 | REQ-019 | MCP integration | Later | MCP consumer obtains compatible discovery data and executes supported operations through public boundaries. |
 | REQ-020 | Modeling skills | Later | Maintained skills link to current API and validated examples; unresolved symbols fail validation. |
 | REQ-021 | Executable examples | S1 | Documentation includes the same example source exercised in integration tests. |
-| REQ-022 | Independent snapshots | S1 | Install and test one step without importing another step. |
-| REQ-023 | Efficient, centralized CI | S0/S1 | One shared test entrypoint with validated step/layer selection; build evidence separated from source. |
+| REQ-022 | Independent snapshots | S1 | Install and test one pinned snapshot without importing another; from S83, keep only the active package in the development checkout. |
+| REQ-023 | Efficient, centralized CI | S0/S1 | One shared active-only test entrypoint with validated layer selection; historical maintenance separate; build evidence separated from source. |
 | REQ-024 | Readable object-oriented source and architecture | S0/S1 | Shared style rules configured and dependency boundaries checked; step review explains new owners. |
 | REQ-025 | Concept overview and backend support | S1/S2 | Generate concept overview from API inventory; distinguish untested, unsupported and observed execution. |
 | REQ-026 | Structured actionable diagnostics | S1 | Stable codes, source context when known, and actual unsupported Sphere rejection evidence. |
