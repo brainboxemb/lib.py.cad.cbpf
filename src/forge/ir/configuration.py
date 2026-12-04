@@ -62,7 +62,9 @@ class ConfigurationIR:
                 or drive.parameter.name in driven
                 or not any(column is drive.parameter for column in self.columns)
             ):
-                raise invalid_configuration("Expected a unique drive on a parameter column.")
+                raise invalid_configuration(
+                    "Expected a unique drive on a parameter column."
+                )
             validate_value(drive.value)
             driven.add(drive.parameter.name)
             drive_names.add(drive.name)
@@ -104,7 +106,11 @@ class ConfigurationIR:
             "columns": [column_key(column) for column in self.columns],
             "rows": {name: list(cells) for name, cells in self.rows},
             "drives": [
-                {"name": drive.name, "parameter": drive.parameter.name, "value": drive.value}
+                {
+                    "name": drive.name,
+                    "parameter": drive.parameter.name,
+                    "value": drive.value,
+                }
                 for drive in self.drives
             ],
         }
@@ -128,7 +134,11 @@ def validate_value(value: Cell) -> None:
     """Accept finite numbers and authored expression text, not booleans."""
     if isinstance(value, str) and value.strip():
         return
-    if type(value) in (int, float) and math.isfinite(value):
+    if (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    ):
         return
     raise invalid_configuration("Parameter cells require a finite number or expression.")
 

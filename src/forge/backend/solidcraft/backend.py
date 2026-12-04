@@ -49,7 +49,10 @@ from forge.backend.solidcraft.commands.sketch_pattern import (
     SketchConstructionCommand,
     SketchPatternCommand,
 )
-from forge.backend.solidcraft.configuration import ConfigurationCommand, apply_configuration
+from forge.backend.solidcraft.configuration import (
+    ConfigurationCommand,
+    apply_configuration,
+)
 from forge.backend.solidcraft.connector import Connector, SolidCraftConnector
 from forge.backend.solidcraft.edges import (
     generated_faces,
@@ -215,7 +218,9 @@ class SolidCraftBackend(Backend):
             ):
                 return self._execute_components(model, execution_id)
             names: dict[str, str] = {}
-            bodies, sketches, features = self._execute_solids(model, configuration_names=names)
+            bodies, sketches, features = self._execute_solids(
+                model, configuration_names=names
+            )
             if model.configuration is not None:
                 apply_configuration(
                     model.configuration, model.parameters, names, self._configuration_call

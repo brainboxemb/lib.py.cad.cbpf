@@ -42,15 +42,19 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         loaded = load_source_bytes(data, filename)
         namespace = loaded.namespace
     configured = [
-        obj for obj in roots.values()
+        obj
+        for obj in roots.values()
         if isinstance(obj, Shape) and obj._configuration is not None
     ]
     if configured and (
-        len(configured) != 1 or len(roots) != 1
+        len(configured) != 1
+        or len(roots) != 1
         or ("model" in namespace and namespace["model"] is not configured[0])
     ):
         raise ForgeError(
-            "INVALID_CONFIGURATION", "Select one configured final body.", "model_definition"
+            "INVALID_CONFIGURATION",
+            "Select one configured final body.",
+            "model_definition",
         )
     configuration = configured[0]._configuration if configured else None
     if "model" not in namespace and roots:

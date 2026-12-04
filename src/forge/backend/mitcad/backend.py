@@ -92,7 +92,8 @@ class MitcadBackend(Backend):
         """Execute a preflighted shape chain using observed native identities."""
         if model.configuration is not None:
             raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION", "Configurations require SolidCraft.",
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Configurations require SolidCraft.",
                 "backend_translation",
             )
         plan = Plan.from_model(model)

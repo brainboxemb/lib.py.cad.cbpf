@@ -102,7 +102,9 @@ def require_final_configuration(target: object) -> None:
         scope.component or scope.roots.get(id(target)) is not target
     ):
         raise ForgeError(
-            "INVALID_CONFIGURATION", "Configure the final document root.", "model_definition"
+            "INVALID_CONFIGURATION",
+            "Configure the final document root.",
+            "model_definition",
         )
 
 
@@ -111,9 +113,13 @@ def register(result: object, *operands: object, intent: object | None = None) ->
     scope = _SCOPE.get()
     if scope is not None:
         require_owned(*operands)
-        if any(getattr(operand, "_configuration", None) is not None for operand in operands):
+        if any(
+            getattr(operand, "_configuration", None) is not None for operand in operands
+        ):
             raise ForgeError(
-                "INVALID_CONFIGURATION", "Configure after geometry is complete.", "model_definition"
+                "INVALID_CONFIGURATION",
+                "Configure after geometry is complete.",
+                "model_definition",
             )
         for operand in operands:
             scope.roots.pop(id(operand), None)

@@ -76,7 +76,9 @@ def apply_configuration(
                         "effect": {
                             "type": "drive_parameter",
                             "parameter": drive.parameter.name,
-                            "expression": _expression(drive.value, units[drive.parameter.name]),
+                            "expression": _expression(
+                                drive.value, units[drive.parameter.name]
+                            ),
                         },
                     }
                 },
@@ -93,10 +95,10 @@ def apply_configuration(
     if (
         table.get("active") != config.active
         or table.get("matches") is not True
-        or [row["name"] for row in table.get("rows", [])] != [row for row, _ in config.rows]
-        or [rule["name"] for rule in table.get("rules", [])] != [
-            drive.name for drive in config.drives
-        ]
+        or [row["name"] for row in table.get("rows", [])]
+        != [row for row, _ in config.rows]
+        or [rule["name"] for rule in table.get("rules", [])]
+        != [drive.name for drive in config.drives]
         or any(rule["enabled"] for rule in table.get("rules", []))
     ):
         raise _invalid("Native configuration state differs from authored intent.")

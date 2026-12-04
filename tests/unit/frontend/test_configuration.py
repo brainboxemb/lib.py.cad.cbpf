@@ -29,8 +29,11 @@ def test_configuration_preserves_exact_model_intent():
     assert model.configuration.to_dict() == {
         "active": "Medium",
         "columns": ["parameter:size_mm", "parameter:installed", "feature:panel_pin"],
-        "rows": {"Small": [60, 0, True], "Medium": [80, 0, True],
-                 "Large": [100, 0, False]},
+        "rows": {
+            "Small": [60, 0, True],
+            "Medium": [80, 0, True],
+            "Large": [100, 0, False],
+        },
         "drives": [{"name": "Installed", "parameter": "installed", "value": 1}],
     }
 

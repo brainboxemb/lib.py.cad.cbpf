@@ -34,10 +34,14 @@ def configuration(
         if not isinstance(pair, (tuple, list)) or len(pair) != 2:
             raise invalid_configuration("Expected (Parameter, value) drive pair.")
         parameter, value = pair
-        if not isinstance(parameter, Parameter) or not isinstance(parameter.ir, ParameterIR):
+        if not isinstance(parameter, Parameter) or not isinstance(
+            parameter.ir, ParameterIR
+        ):
             raise invalid_configuration("Expected a Parameter drive target.")
         rules.append(DriveIR(name, parameter.ir, value))
     return ConfigurationIR(
-        active, tuple(normalized), tuple((name, tuple(cells)) for name, cells in rows.items()),
+        active,
+        tuple(normalized),
+        tuple((name, tuple(cells)) for name, cells in rows.items()),
         tuple(rules),
     )
