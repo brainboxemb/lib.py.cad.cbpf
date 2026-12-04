@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/site.webmanifest" rel="manifest" />
 <title>Plan – Forge DEV</title>
   <meta name="description" content="Forge DEV plan This is the authoritative current development plan on dev. For an explicitly selected experimental track, consult that track’s plan and handoff instead. Main is a stable release snapshot, not an independently maintained live plan. Inspect live GitHub issues, PRs and accepted evidence before acting.
-Current execution order (maintainer decision 2026-12-04) Step Scope State / dependency S81 Test architecture adoption Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated S82 Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open S83 Single active source and immutable historical archive; repository/CI/Pages migration only Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified S84 P0–P2 maintenance, consumer reconciliation, documentation and test ownership Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 S85 Imported Python model libraries and fixed dimensional constants (#176) Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified S86 Composed geometry and Boolean patterns (#372; #371 dependent) Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent S87 Shell inner/outer face references (#327) Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified S88 Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified S89 Investigate corner radius and native mirror report (#369) Invalid CAD-model input proven; positive and negative regression qualification, Change 0129; CAD #408 owns correction Later Remaining requirements See open issues CI Change 0103 continues with shared support dependency selection (#360, accepted d5736c18). Ordinary Markdown-only edits do not need software qualification. Keep build.yml branch-local, final qualification in ci.yml, and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently qualified the S83 root layout (47327918934). #349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/plan/" itemprop="url" />
+Current execution order (maintainer decision 2026-12-04) Step Scope State / dependency S81 Test architecture adoption Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated S82 Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open S83 Single active source and immutable historical archive; repository/CI/Pages migration only Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified S84 P0–P2 maintenance, consumer reconciliation, documentation and test ownership Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 S85 Imported Python model libraries and fixed dimensional constants (#176) Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified S86 Composed geometry and Boolean patterns (#372; #371 dependent) Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent S87 Shell inner/outer face references (#327) Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified S88 Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified S89 Investigate corner radius and native mirror report (#369) Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction S90 Native configuration tables, independent parameter drives, feature suppression (#399) Focused qualification 47385445041 green; combine staged #400 and full acceptance pending S91 Valid asymmetric Edge native mirror/fillet saved round trip (#403) Maintainer-approved next investigation; no assumed library defect S92 Positioned and rotated construction planes (#291, #297) Design and native qualification S93 Component material and appearance (#314) Geometry-independent assignment S94 Generated face and edge references (#317, #294, #302, #349) Semantic provenance, scoped by consumer evidence S95 Production API parity audit Identify remaining actual migration blockers S96 Forge-owned modeling skills and API knowledge bundle (#339) Versioned validated knowledge S97 Assemblies, joints and constraints Design and native feasibility before implementation S98 Stabilization and release qualification Stable public contract and release readiness Later Remaining requirements See open issues CI Change 0103 continues with shared support dependency selection (#360, accepted d5736c18). Ordinary Markdown-only edits do not need software qualification. Keep build.yml branch-local, final qualification in ci.yml, and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently qualified the S83 root layout (47327918934). #349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/guide/plan/" itemprop="url" />
 
 <meta property="og:title" content="Plan">
 <meta
@@ -74,7 +74,52 @@ Current execution order (maintainer decision 2026-12-04)
 			
 					S89
 					Investigate corner radius and native mirror report (#369)
-					Invalid CAD-model input proven; positive and negative regression qualification, Change 0129; CAD #408 owns correction
+					Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction
+			
+			
+					S90
+					Native configuration tables, independent parameter drives, feature suppression (#399)
+					Focused qualification 47385445041 green; combine staged #400 and full acceptance pending
+			
+			
+					S91
+					Valid asymmetric Edge native mirror/fillet saved round trip (#403)
+					Maintainer-approved next investigation; no assumed library defect
+			
+			
+					S92
+					Positioned and rotated construction planes (#291, #297)
+					Design and native qualification
+			
+			
+					S93
+					Component material and appearance (#314)
+					Geometry-independent assignment
+			
+			
+					S94
+					Generated face and edge references (#317, #294, #302, #349)
+					Semantic provenance, scoped by consumer evidence
+			
+			
+					S95
+					Production API parity audit
+					Identify remaining actual migration blockers
+			
+			
+					S96
+					Forge-owned modeling skills and API knowledge bundle (#339)
+					Versioned validated knowledge
+			
+			
+					S97
+					Assemblies, joints and constraints
+					Design and native feasibility before implementation
+			
+			
+					S98
+					Stabilization and release qualification
+					Stable public contract and release readiness
 			
 			
 					Later
@@ -103,12 +148,12 @@ datum coverage, not the Center Coupler blocker. #344 is superseded, not a future
 
 	<meta itemprop="name" content="Plan">
 	<meta itemprop="description" content="Forge DEV plan This is the authoritative current development plan on dev. For an explicitly selected experimental track, consult that track’s plan and handoff instead. Main is a stable release snapshot, not an independently maintained live plan. Inspect live GitHub issues, PRs and accepted evidence before acting.
-Current execution order (maintainer decision 2026-12-04) Step Scope State / dependency S81 Test architecture adoption Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated S82 Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open S83 Single active source and immutable historical archive; repository/CI/Pages migration only Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified S84 P0–P2 maintenance, consumer reconciliation, documentation and test ownership Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 S85 Imported Python model libraries and fixed dimensional constants (#176) Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified S86 Composed geometry and Boolean patterns (#372; #371 dependent) Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent S87 Shell inner/outer face references (#327) Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified S88 Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified S89 Investigate corner radius and native mirror report (#369) Invalid CAD-model input proven; positive and negative regression qualification, Change 0129; CAD #408 owns correction Later Remaining requirements See open issues CI Change 0103 continues with shared support dependency selection (#360, accepted d5736c18). Ordinary Markdown-only edits do not need software qualification. Keep build.yml branch-local, final qualification in ci.yml, and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently qualified the S83 root layout (47327918934). #349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.">
-	<meta itemprop="wordCount" content="702">
+Current execution order (maintainer decision 2026-12-04) Step Scope State / dependency S81 Test architecture adoption Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated S82 Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open S83 Single active source and immutable historical archive; repository/CI/Pages migration only Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified S84 P0–P2 maintenance, consumer reconciliation, documentation and test ownership Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 S85 Imported Python model libraries and fixed dimensional constants (#176) Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified S86 Composed geometry and Boolean patterns (#372; #371 dependent) Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent S87 Shell inner/outer face references (#327) Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified S88 Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified S89 Investigate corner radius and native mirror report (#369) Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction S90 Native configuration tables, independent parameter drives, feature suppression (#399) Focused qualification 47385445041 green; combine staged #400 and full acceptance pending S91 Valid asymmetric Edge native mirror/fillet saved round trip (#403) Maintainer-approved next investigation; no assumed library defect S92 Positioned and rotated construction planes (#291, #297) Design and native qualification S93 Component material and appearance (#314) Geometry-independent assignment S94 Generated face and edge references (#317, #294, #302, #349) Semantic provenance, scoped by consumer evidence S95 Production API parity audit Identify remaining actual migration blockers S96 Forge-owned modeling skills and API knowledge bundle (#339) Versioned validated knowledge S97 Assemblies, joints and constraints Design and native feasibility before implementation S98 Stabilization and release qualification Stable public contract and release readiness Later Remaining requirements See open issues CI Change 0103 continues with shared support dependency selection (#360, accepted d5736c18). Ordinary Markdown-only edits do not need software qualification. Keep build.yml branch-local, final qualification in ci.yml, and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently qualified the S83 root layout (47327918934). #349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.">
+	<meta itemprop="wordCount" content="820">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Plan">
 	<meta name="twitter:description" content="Forge DEV plan This is the authoritative current development plan on dev. For an explicitly selected experimental track, consult that track’s plan and handoff instead. Main is a stable release snapshot, not an independently maintained live plan. Inspect live GitHub issues, PRs and accepted evidence before acting.
-Current execution order (maintainer decision 2026-12-04) Step Scope State / dependency S81 Test architecture adoption Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated S82 Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open S83 Single active source and immutable historical archive; repository/CI/Pages migration only Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified S84 P0–P2 maintenance, consumer reconciliation, documentation and test ownership Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 S85 Imported Python model libraries and fixed dimensional constants (#176) Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified S86 Composed geometry and Boolean patterns (#372; #371 dependent) Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent S87 Shell inner/outer face references (#327) Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified S88 Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified S89 Investigate corner radius and native mirror report (#369) Invalid CAD-model input proven; positive and negative regression qualification, Change 0129; CAD #408 owns correction Later Remaining requirements See open issues CI Change 0103 continues with shared support dependency selection (#360, accepted d5736c18). Ordinary Markdown-only edits do not need software qualification. Keep build.yml branch-local, final qualification in ci.yml, and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently qualified the S83 root layout (47327918934). #349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.">
+Current execution order (maintainer decision 2026-12-04) Step Scope State / dependency S81 Test architecture adoption Accepted #358, bc806835, permanent run 47307422674 green; source/native test ownership partly migrated S82 Cardinal datums, high-priority consumer blocker #349 / CAD #380; temporary native Tube and ellipse Shell performance hold Accepted #361, 1d27a610, permanent run 47321038582 passed; #349 remains open S83 Single active source and immutable historical archive; repository/CI/Pages migration only Accepted #365, 18dd59b2; permanent 47326767922 and extended 47327109825 passed; snapshot/step0083 verified S84 P0–P2 maintenance, consumer reconciliation, documentation and test ownership Merged #367, 3cc6140d; permanent primary 47331913397 (publish passed), extended 47332414085 passed. #366 tracks live archive/Pages/maintenance closeout; stable infrastructure only #368 S85 Imported Python model libraries and fixed dimensional constants (#176) Accepted #373, f3fcb496; full PR 47340063142, permanent 47340636279, extended 47341182057 passed; snapshot/step0085 verified S86 Composed geometry and Boolean patterns (#372; #371 dependent) Accepted #383, 60f1be9f; permanent 47349397571 and extended 47349850489 passed; snapshot/step0086 verified; consumer #372 acceptance independent S87 Shell inner/outer face references (#327) Accepted #385, abb0397c; permanent 47359175427 and extended 47359892609 passed; snapshot/step0087 verified S88 Native plastic geometry features: Boss, Lip, Rest, SnapFit (#326) Accepted #387, 0b9c1877; full 47369161467 and permanent 47369960371 passed; snapshot/step0088 verified S89 Investigate corner radius and native mirror report (#369) Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction S90 Native configuration tables, independent parameter drives, feature suppression (#399) Focused qualification 47385445041 green; combine staged #400 and full acceptance pending S91 Valid asymmetric Edge native mirror/fillet saved round trip (#403) Maintainer-approved next investigation; no assumed library defect S92 Positioned and rotated construction planes (#291, #297) Design and native qualification S93 Component material and appearance (#314) Geometry-independent assignment S94 Generated face and edge references (#317, #294, #302, #349) Semantic provenance, scoped by consumer evidence S95 Production API parity audit Identify remaining actual migration blockers S96 Forge-owned modeling skills and API knowledge bundle (#339) Versioned validated knowledge S97 Assemblies, joints and constraints Design and native feasibility before implementation S98 Stabilization and release qualification Stable public contract and release readiness Later Remaining requirements See open issues CI Change 0103 continues with shared support dependency selection (#360, accepted d5736c18). Ordinary Markdown-only edits do not need software qualification. Keep build.yml branch-local, final qualification in ci.yml, and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently qualified the S83 root layout (47327918934). #349 remains open for generic datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.">
 
     <link rel="preload" href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" as="style" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
     <link href="/lib.py.cad.forge.DEV/css/compiled/main.min.5c5292f6426f595eec6607f037b1441790fdf327942e5108d82a77b7685594c6.css" rel="stylesheet" integrity="sha256-XFKS9kJvWV7sZgfwN7FEF5D98yeULlEI2Cp3t2hVlMY=" />
@@ -1369,6 +1414,17 @@ Current execution order (maintainer decision 2026-12-04) Step Scope State / depe
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">step0089</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0090/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0090</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -7038,6 +7094,70 @@ Current execution order (maintainer decision 2026-12-04) Step Scope State / depe
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0090/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">step0090</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0090/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0090/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0090/concepts/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Concepts</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0090/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Developer Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/steps/step0090/model-authoring/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Model Authoring Guide</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
             </li></ul>
       </div>
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -7289,7 +7409,52 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.</p>
 			<tr>
 					<td>S89</td>
 					<td>Investigate corner radius and native mirror report (#369)</td>
-					<td>Invalid CAD-model input proven; positive and negative regression qualification, Change 0129; CAD #408 owns correction</td>
+					<td>Accepted #395, 4409c898; full 47377460401 and permanent 47378905829 passed; snapshot/step0089 verified; CAD #408 owns correction</td>
+			</tr>
+			<tr>
+					<td>S90</td>
+					<td>Native configuration tables, independent parameter drives, feature suppression (#399)</td>
+					<td>Focused qualification 47385445041 green; combine staged #400 and full acceptance pending</td>
+			</tr>
+			<tr>
+					<td>S91</td>
+					<td>Valid asymmetric Edge native mirror/fillet saved round trip (#403)</td>
+					<td>Maintainer-approved next investigation; no assumed library defect</td>
+			</tr>
+			<tr>
+					<td>S92</td>
+					<td>Positioned and rotated construction planes (#291, #297)</td>
+					<td>Design and native qualification</td>
+			</tr>
+			<tr>
+					<td>S93</td>
+					<td>Component material and appearance (#314)</td>
+					<td>Geometry-independent assignment</td>
+			</tr>
+			<tr>
+					<td>S94</td>
+					<td>Generated face and edge references (#317, #294, #302, #349)</td>
+					<td>Semantic provenance, scoped by consumer evidence</td>
+			</tr>
+			<tr>
+					<td>S95</td>
+					<td>Production API parity audit</td>
+					<td>Identify remaining actual migration blockers</td>
+			</tr>
+			<tr>
+					<td>S96</td>
+					<td>Forge-owned modeling skills and API knowledge bundle (#339)</td>
+					<td>Versioned validated knowledge</td>
+			</tr>
+			<tr>
+					<td>S97</td>
+					<td>Assemblies, joints and constraints</td>
+					<td>Design and native feasibility before implementation</td>
+			</tr>
+			<tr>
+					<td>S98</td>
+					<td>Stabilization and release qualification</td>
+					<td>Stable public contract and release readiness</td>
 			</tr>
 			<tr>
 					<td>Later</td>
@@ -7478,7 +7643,7 @@ historical; use the current execution order above and current issues.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.ea6ca7e998f14be767632eead2f7582e0fa8d8364a8d0f7d432dedbd96b3fdba.js" integrity="sha256-6myn6ZjxS&#43;dnYy7q0vdYLg&#43;o2DZKjQ99Qy3tvZaz/bo="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.93898a0bc0632c05eefbeac718cb15388ca3393fb09c6c5f50f4cac46a5a2e2b.js" integrity="sha256-k4mKC8BjLAXu&#43;&#43;rHGMsVOIyjOT&#43;wnGxfUPTKxGpaLis="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.52c93edbd6f6d5a7432c6f4d6420570080054152e575ac2c9a5d84efaba16c08.js" integrity="sha256-Usk&#43;29b21adDLG9NZCBXAIAFQVLldawsml2E76uhbAg="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
