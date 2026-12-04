@@ -1,5 +1,7 @@
 schema: 1
-branch: step/0085-imported-constants
+branch: issue/201-active-model-collection-completeness
 steps: [step0085]
-layers: [static, unit, integration, docs]
+layers: [static, backend]
 run_strategy: fail-fast
+model_collections: [dimensioned-constants]
+risk_reason: "Restore the complete existing collection inventory and prove the imported-constants group."
