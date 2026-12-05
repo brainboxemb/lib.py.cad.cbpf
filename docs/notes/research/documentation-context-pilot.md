@@ -343,3 +343,22 @@ may update build/dev for this maintenance delivery. The trace capture
 observes JSON files directly within registered native case workspaces;
 unregistered workspaces, nested files, unchanged/replaced traces or
 missing matching JUnit identities are not asserted as case evidence.
+
+### D4 generated artifact inspection and progressive disclosure
+
+Downloaded and inspected actual agent artifact 15950768205 (candidate
+`74c29b0ea2762cede2ae02d0390a8d3e029c935d`). It contains 167 files,
+3,546,278 uncompressed bytes, 146 topics and 238 declared tests.
+The Box page was 11,142 UTF-8 bytes because every repeated source path
+also carried a full pinned GitHub URL. The human-site projection was
+1,259,711 bytes and is deliberately not the agent's reading entry point.
+
+The subsequent refinement publishes a compact per-topic reading plan
+first, with an explicit optional details page. Both use a single pinned
+source-tree URL and exact repository-relative path/line references, rather
+than repeat the entire URL for every record. Human Hugo retains the
+individual clickable source links. This is a consumption-view decision,
+not a change to contract ownership. The root also points to the retained
+qualification directories, clearly separated from source-only context.
+Measure the new generated artifact separately; byte reduction is not
+a tokenizer or independent agent-task benchmark.

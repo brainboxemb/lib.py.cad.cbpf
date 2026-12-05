@@ -12,6 +12,7 @@ from forge_dev_tools.developer_context import (
     checkout_identity,
     context_from_inventory,
     load_context_inventory,
+    project_context,
     render_context,
 )
 
@@ -58,6 +59,7 @@ def render_bundle(
     test_topics: dict[str, list[str]] = defaultdict(list)
     topics: dict[str, Any] = {}
     source = identity["repository_url"] + "/blob/" + identity["source_sha"]
+    source_tree = identity["repository_url"] + "/tree/" + identity["source_sha"]
     source_index: dict[str, dict[str, list[int]]] = {}
     for identifier in sorted({row["id"] for row in api}):
         group, path = _topic_path(identifier)
@@ -68,12 +70,23 @@ def render_bundle(
         for test in context["tests"]:
             test_topics[test["id"]].append(identifier)
         topics[identifier] = _human_topic(context, source)
-        content = render_context(context, "md-grouped", links=True)
-        content = content.replace("# Developer context\n", f"# {identifier}\n", 1)
-        files[path] = (
+        detail = path.removesuffix(".md") + ".details.md"
+        if path in files or detail in files:
+            raise ValueError(f"Duplicate agent topic route: {identifier}")
+        navigation = (
             "[Start](../../index.md) | [Category](index.md) | "
-            "[Tests](../../verification/index.md)\n\n" + content
+            "[Tests](../../verification/index.md)\n\n"
+            f"[Pinned source tree]({source_tree}) — paths and lines below refer to it.\n\n"
         )
+        index = project_context(context, "index")
+        index["view"] = "Reading plan; expand the linked detail page when needed."
+        for target, view, link in (
+            (path, index, f"[Contract details]({Path(detail).name})"),
+            (detail, context, f"[Compact reading plan]({Path(path).name})"),
+        ):
+            content = render_context(view, "md-grouped")
+            content = content.replace("# Developer context\n", f"# {identifier}\n", 1)
+            files[target] = navigation + link + "\n\n" + content
 
     for group, identifiers in sorted(groups.items()):
         lines = [f"# {group}", "", "[Start](../../index.md)", ""]
@@ -135,10 +148,14 @@ def _index(identity: dict[str, Any], groups: dict[str, list[str]]) -> str:
         "- [Change, review or debug a feature](workflows/index.md)",
         "- [Understand the architecture](architecture/index.md)",
         "- [Find a declared test](verification/index.md)",
+        f"- [Retained qualification directories]({identity['repository_url']}/tree/build/dev)",
+        "  Check the step manifest and source SHA; these are not candidate results.",
         "",
         "## Find a public operation",
         "",
-        "Choose a category, then one operation. Read only the relevant topic.",
+        "Choose a category, then one operation. Read the compact plan first.",
+        "Open its details only when you need contract statements or acceptance criteria.",
+        "developer-data.json is the human-site input, not a required agent read.",
         "For a known ID such as primitives3d.box, open api/primitives3d/box.md.",
         "",
     ]

@@ -54,7 +54,12 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     box = (out / "api/primitives3d/box.md").read_text()
     assert "SPEC-BOX-GEOMETRY" in box
     assert "TEST-BOX-NATIVE-GEOMETRY" in box
-    assert identity["source_sha"] + "/src/forge/frontend/primitives3d/box.py" in box
+    assert "src/forge/frontend/primitives3d/box.py" in box
+    assert "/tree/" + identity["source_sha"] in box
+    detail = (out / "api/primitives3d/box.details.md").read_text()
+    assert "[Contract details](box.details.md)" in box
+    assert "Dimensions must be finite and strictly positive." in detail
+    assert len(box.encode()) < len(detail.encode())
     assert "Source-only query; no observed results" in box
     assert "--view" not in box
     pages = list((out / "verification").glob("*.md"))
