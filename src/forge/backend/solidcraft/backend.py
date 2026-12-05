@@ -402,7 +402,9 @@ class SolidCraftBackend(Backend):
                 continue
             assert group is not None
             if component is not None:
-                create = CreateComponentCommand(component.name, parent)
+                create = CreateComponentCommand(
+                    component.name, parent, grounded=False if component.assembly else None
+                )
                 self._last_commands += (create,)
                 observed = self._payload(session.call("execute", create.to_dict()))
                 component_id = observed.get("component")
@@ -418,6 +420,7 @@ class SolidCraftBackend(Backend):
                     or not isinstance(name, str)
                     or not name
                     or type(grounded) is not bool
+                    or (component.assembly and grounded is not False)
                     or any(
                         item[0] == component_id or item[1] == occurrence_id
                         for item in placed.values()
