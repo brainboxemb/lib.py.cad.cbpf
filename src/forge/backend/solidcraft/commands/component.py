@@ -17,7 +17,9 @@ class CreateComponentCommand(Command):
     def to_dict(self) -> dict[str, object]:
         """Return the native creation request."""
         params: dict[str, object] = {
-            "name": self.name, "parent": self.parent, "activate": True
+            "name": self.name,
+            "parent": self.parent,
+            "activate": True,
         }
         if self.grounded is not None:
             params["grounded"] = self.grounded
