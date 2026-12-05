@@ -112,6 +112,7 @@ def _verify_dependent_mirror(forge, height):
     assert other.maximum == pytest.approx((21.5, 1.5, 1))
 
 
+@pytest.mark.verifies("VER-OCCURRENCE-EDITABLE-NATIVE", id="TEST-OCCURRENCE-EDITABLE-NATIVE")
 def test_first_editable_occurrence_placement(native_case, forge_session, native_query):
     """Given: A component and a linked copy at independent identity poses.
     When: Place one using a parameter, save, reopen and edit it.
@@ -144,7 +145,9 @@ linked.at(x=spacing, rotation=(0, 0, 90))
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         for value in (45, 30):
             response = native_query(
-                backend, "parameters.change", {"name": "spacing_mm", "expression": value}
+                backend,
+                "parameters.change",
+                {"name": "spacing_mm", "expression": value},
             )
             assert response["errors"] == []
             _verify_editable_occurrence(fresh, value)
@@ -156,4 +159,6 @@ def _verify_editable_occurrence(forge, spacing):
     assert left.maximum == pytest.approx((5, 3, 2))
     assert right.minimum == pytest.approx((spacing - 3, -5, -2))
     assert right.maximum == pytest.approx((spacing + 3, 5, 2))
-    assert all(body.closed and body.volume_mm3 == pytest.approx(240) for body in (left, right))
+    assert all(
+        body.closed and body.volume_mm3 == pytest.approx(240) for body in (left, right)
+    )

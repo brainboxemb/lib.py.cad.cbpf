@@ -68,8 +68,7 @@ class PlaceOccurrenceCommand(Command):
             params["to_matrix"] = [list(row) for row in self.matrix]
         else:
             params["matrix"] = [
-                [*self.matrix[i][:3], value]
-                for i, value in enumerate(self.translation)
+                [*self.matrix[i][:3], value] for i, value in enumerate(self.translation)
             ] + [[0, 0, 0, 1]]
             params["space"] = "local"
         return {"command": "occurrence.move", "params": params}

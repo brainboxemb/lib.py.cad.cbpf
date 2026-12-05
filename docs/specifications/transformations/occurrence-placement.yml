@@ -1,0 +1,6 @@
+title: Typed occurrence translation
+api: [components.at-component, components.at-occurrence, components.move-component, components.move-occurrence]
+specifications:
+  - id: SPEC-OCCURRENCE-EDITABLE-TRANSLATION
+    refines: [REQ-010, REQ-016]
+    statement: "Preserve typed length coordinates in occurrence placement. An editable first placement of an identity occurrence retains native translation dependencies with a literal rigid orientation. Fixed length constants retain the existing numeric path. Reject copying an editable pose or composing a subsequent placement until qualified."

@@ -489,7 +489,5 @@ def _place(
             )
         vector = Vector(*rotation)
         orientation = (vector.x, vector.y, vector.z)
-    action = PlacementIR(
-        target.to_ir(), operation, (x, y, z), orientation
-    )
+    action = PlacementIR(target.to_ir(), operation, (x, y, z), orientation)
     register_placement(target, action)

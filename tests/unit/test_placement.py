@@ -124,6 +124,7 @@ def test_invalid_placement_rotation_forms(tmp_path: Path, target, arguments):
         Forge().load_file_model(path)
 
 
+@pytest.mark.verifies("VER-OCCURRENCE-EDITABLE-IR", id="TEST-OCCURRENCE-EDITABLE-IR")
 def test_symbolic_occurrence_position_intent():
     """Given: A length parameter and a first absolute occurrence placement.
     When: Inspect the neutral action and its initial numeric pose.
