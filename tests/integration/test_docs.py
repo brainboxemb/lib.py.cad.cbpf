@@ -187,8 +187,7 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "profile.extrude(distance, *, dir=None, name=None, taper_deg=0)" in reference
     assert (
         "sketch.extrude(distance=None, *, through_all=False, dir=None, "
-        "name=None, profiles=None, taper_deg=0)"
-        in reference
+        "name=None, profiles=None, taper_deg=0)" in reference
     )
     assert "entity.move(x=0, y=0)" in reference
     assert "shape.face(selector)" in reference
