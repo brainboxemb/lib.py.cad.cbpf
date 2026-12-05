@@ -104,10 +104,8 @@ def test_imported_root_rebinding_is_rejected(suffix):
 @pytest.mark.parametrize(
     "source",
     [
-        "from imported_component_geometry import imported_box\n"
-        "model = imported_box()",
-        "from imported_component_geometry import imported_box as part\n"
-        "model = part()",
+        "from imported_component_geometry import imported_box\nmodel = imported_box()",
+        "from imported_component_geometry import imported_box as part\nmodel = part()",
         "import imported_component_geometry as geometry\n"
         "model = geometry.imported_box()",
         "import imported_component_geometry\n"
