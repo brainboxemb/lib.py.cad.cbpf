@@ -2,7 +2,16 @@
 
 import pytest
 
-from forge import Anchor, Box, Component, ForgeError, Material, Parameter, component
+from forge import (
+    Anchor,
+    Box,
+    Component,
+    ForgeError,
+    Material,
+    Parameter,
+    assembly,
+    component,
+)
 from forge.frontend.authoring import collect_roots
 from forge.ir.component import ComponentIR, OccurrenceIR
 
@@ -166,3 +175,35 @@ def test_fresh_instance_datum_alignment_ignores_first_rotation():
     assert action.target is second.to_ir()
     assert action.xyz == (15, 0, 0)
     assert first.to_ir() is second.to_ir().source
+
+
+def test_reusable_named_assembly_instances_share_child_definitions():
+    """Given: A named reusable assembly containing two linked part instances.
+    When: Instantiate the complete assembly twice with independent placements.
+    Then: Share the assembly definition and retain its local child identities.
+    """
+
+    @component
+    class Part:
+        def build(self):
+            return Box(10, 6, 4)
+
+    @assembly
+    class Pair:
+        def build(self):
+            first = Part.instance()
+            second = Part.instance().at(x=20)
+            return first + second
+
+    with collect_roots():
+        left = Pair.instance(name="Left").at(x=-40)
+        right = Pair.instance(name="Right").at(x=40)
+    definition = left.to_ir()
+    link = right.to_ir()
+    assert isinstance(definition, ComponentIR) and definition.assembly
+    assert isinstance(link, OccurrenceIR)
+    assert link.source is definition and not link.inherit_pose
+    child, child_link, _ = definition.objects
+    assert isinstance(child, ComponentIR)
+    assert isinstance(child_link, OccurrenceIR)
+    assert child_link.source is child and not child_link.inherit_pose
