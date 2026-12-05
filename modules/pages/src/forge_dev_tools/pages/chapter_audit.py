@@ -63,9 +63,7 @@ def audit_chapters(data: Path, public: Path, chapter: Path) -> None:
         print(f"Native chapter {lane}: {len(wanted)} exact controlled record anchors")
 
 
-def expected_records(
-    specs: dict[str, Any], keys: list[str]
-) -> set[str] | None:
+def expected_records(specs: dict[str, Any], keys: list[str]) -> set[str] | None:
     """Independently derive the required records from canonical relations."""
     families = {family["key"]: family for family in specs["families"]}
     if not set(keys).issubset(families):
