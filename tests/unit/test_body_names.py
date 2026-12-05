@@ -173,3 +173,31 @@ def test_copy_within_component_is_one_native_source():
         "MoveCommand",
     ]
     assert roots == (0, 2)
+
+
+def test_component_rename_reserves_free_physical_name():
+    backend = SolidCraftBackend()
+    backend._completed_body_names.update({"Corner", "corner (2)"})
+    assert backend._available_body_name("Corner", "Stock", {"Stock"}) == "Corner (3)"
+    assert backend._available_body_name("Stock", "Stock", {"Stock"}) == "Stock"
+
+
+def test_component_fallback_checks_exact_native_owner(monkeypatch):
+    backend = SolidCraftBackend()
+
+    class Session:
+        def call(self, name, arguments):
+            assert name == "execute"
+            assert arguments == {"command": "component.list", "params": {}}
+            return {"content": [{"type": "text", "text": json.dumps({
+                "components": [
+                    {"id": 1, "bodies": ["Corner"]},
+                    {"id": 2, "bodies": ["Body8"]},
+                ],
+            })}]}
+
+    monkeypatch.setattr(backend, "_require_session", Session)
+    backend._verify_native_body_owner(2, "Body8")
+    for owner, body in [(1, "Body8"), (2, "Corner"), (2, "Missing")]:
+        with pytest.raises(ForgeError, match="does not belong"):
+            backend._verify_native_body_owner(owner, body)
