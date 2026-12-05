@@ -1,0 +1,224 @@
+"""Offline behavioral tests for the repository-owned merge gate."""
+
+from copy import deepcopy
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from forge_dev_merge_policy import merge as policy
+
+REPO = "owner/forge"
+BASE = "a" * 40
+HEAD = "b" * 40
+TEST_MERGE = "c" * 40
+TREE = "d" * 40
+MERGED = "e" * 40
+
+
+def pr_fixture():
+    return {
+        "number": 7, "state": "open", "draft": False, "mergeable": True,
+        "base": {"ref": "dev", "sha": BASE},
+        "head": {"ref": "step/0097", "sha": HEAD, "repo": {"full_name": REPO}},
+        "merge_commit_sha": TEST_MERGE,
+    }
+
+
+def run_fixture():
+    pr = pr_fixture()
+    return {
+        "id": 100, "run_number": 10, "run_attempt": 1,
+        "event": "pull_request", "head_sha": HEAD,
+        "pull_requests": [{
+            "number": 7, "head": pr["head"], "base": pr["base"],
+        }],
+    }
+
+
+def job_fixture(**changes):
+    return {
+        "name": "qualify-read-only", "run_id": 100, "run_attempt": 1,
+        "status": "completed", "conclusion": "success", **changes,
+    }
+
+
+class QualificationTests(unittest.TestCase):
+    def test_primary_success_does_not_depend_on_pages_or_extended(self):
+        for status, conclusion in [
+            ("in_progress", None), ("completed", "failure"),
+            ("queued", None), ("completed", "cancelled"),
+        ]:
+            with self.subTest(status=status, conclusion=conclusion):
+                jobs = [job_fixture(), job_fixture(
+                    name="render-preview", status=status, conclusion=conclusion,
+                ), job_fixture(name="extended", status=status, conclusion=conclusion)]
+                policy.require_primary_job(jobs, run_fixture())
+
+    def test_required_job_must_succeed_in_current_attempt(self):
+        for changes in [
+            {"status": "in_progress", "conclusion": None},
+            {"status": "queued", "conclusion": None},
+            {"conclusion": "failure"}, {"conclusion": "skipped"},
+            {"conclusion": "neutral"}, {"conclusion": "cancelled"},
+            {"run_attempt": 0}, {"run_id": 99},
+        ]:
+            with self.subTest(changes=changes):
+                with self.assertRaises(policy.Refused):
+                    policy.require_primary_job([job_fixture(**changes)], run_fixture())
+
+    def test_missing_and_duplicate_primary_refused(self):
+        for jobs in [[], [job_fixture(name="render-preview")],
+                     [job_fixture(), job_fixture()]]:
+            with self.assertRaises(policy.Refused):
+                policy.require_primary_job(jobs, run_fixture())
+
+    def test_newest_primary_workflow_run_wins(self):
+        old = run_fixture()
+        latest = dict(old, id=101, run_number=11)
+        self.assertIs(policy.primary_run([latest, old], pr_fixture()), latest)
+
+    def test_missing_stale_or_unrelated_workflow_cannot_qualify(self):
+        for mutation in [
+            lambda run: run.update(head_sha="f" * 40),
+            lambda run: run.update(event="workflow_dispatch"),
+            lambda run: run["pull_requests"][0].update(number=8),
+            lambda run: run["pull_requests"][0]["base"].update(sha="f" * 40),
+            lambda run: run["pull_requests"][0]["head"].update(ref="step/0098"),
+            lambda run: run.update(pull_requests=[]),
+        ]:
+            run = run_fixture()
+            mutation(run)
+            with self.assertRaises(policy.Refused):
+                policy.primary_run([run], pr_fixture())
+
+    def test_newer_stale_base_does_not_fall_back_to_old_success(self):
+        old = run_fixture()
+        latest = deepcopy(old)
+        latest.update(id=101, run_number=11)
+        latest["pull_requests"][0]["base"]["sha"] = "f" * 40
+        with self.assertRaises(policy.Refused):
+            policy.primary_run([old, latest], pr_fixture())
+
+    def test_qualify_fetches_only_ci_workflow_and_binds_test_merge_parents(self):
+        with patch.object(policy, "collection", side_effect=[
+            [run_fixture()], [job_fixture()],
+        ]) as collection, patch.object(policy, "request", return_value={
+            "parents": [{"sha": BASE}, {"sha": HEAD}], "tree": {"sha": TREE},
+        }):
+            self.assertEqual(policy.qualify(REPO, pr_fixture()), TREE)
+        self.assertIn("actions/workflows/ci.yml/runs?", collection.call_args_list[0].args[1])
+        self.assertIn("actions/runs/100/jobs?", collection.call_args_list[1].args[1])
+
+    def test_wrong_test_merge_parents_refused(self):
+        with patch.object(policy, "collection", side_effect=[
+            [run_fixture()], [job_fixture()],
+        ]), patch.object(policy, "request", return_value={
+            "parents": [{"sha": HEAD}, {"sha": BASE}], "tree": {"sha": TREE},
+        }):
+            with self.assertRaises(policy.Refused):
+                policy.qualify(REPO, pr_fixture())
+
+
+class MergeTests(unittest.TestCase):
+    def test_branch_roles(self):
+        for base in ("main", "dev", "exp"):
+            self.assertEqual(policy.merge_method(base, "step/0097"), "squash")
+        for pair in [("main", "dev"), ("dev", "main"), ("main", "exp"), ("exp", "main")]:
+            self.assertEqual(policy.merge_method(*pair), "merge")
+        for pair in [
+            ("dev", "exp"), ("archive/steps", "step/0097"),
+            ("dev", "backup/old"), ("dev", "build/main"), ("dev", "dev"),
+        ]:
+            with self.assertRaises(policy.Refused):
+                policy.merge_method(*pair)
+
+    def test_squash_uses_expected_head_and_verifies_tree_and_parent(self):
+        pr = pr_fixture()
+        with patch.object(policy, "read_pr", return_value=pr), \
+             patch.object(policy, "qualify", return_value=TREE), \
+             patch.object(policy, "fresh"), \
+             patch.object(policy, "request", return_value={"merged": True, "sha": MERGED}) as api, \
+             patch.object(policy, "verify_commit") as verify, \
+             patch.object(policy, "require_ref"), \
+             patch.object(policy, "finish_branch"), patch.object(policy, "report"):
+            policy.merge(REPO, 7, "/merge")
+        api.assert_called_once_with(REPO, "pulls/7/merge", method="PUT",
+                                    data={"sha": HEAD, "merge_method": "squash"})
+        verify.assert_called_once_with(REPO, MERGED, TREE, [BASE])
+
+    def test_failed_qualification_or_freshness_never_mutates_refs(self):
+        for blocked in ("qualify", "fresh"):
+            with patch.object(policy, "read_pr", return_value=pr_fixture()), \
+                 patch.object(policy, "qualify", return_value=TREE), \
+                 patch.object(policy, "fresh"), \
+                 patch.object(policy, blocked, side_effect=policy.Refused("blocked")), \
+                 patch.object(policy, "request") as api:
+                with self.assertRaises(policy.Refused):
+                    policy.merge(REPO, 7, "/merge")
+                api.assert_not_called()
+
+    def test_changed_head_or_base_refuses(self):
+        for side in ("base", "head"):
+            pr = pr_fixture()
+            current = deepcopy(pr)
+            current[side]["sha"] = "f" * 40
+            with patch.object(policy, "read_pr", return_value=current), \
+                 patch.object(policy, "request") as api:
+                with self.assertRaises(policy.Refused):
+                    policy.fresh(REPO, pr, True)
+                api.assert_not_called()
+
+    def test_moved_branch_is_not_deleted(self):
+        with patch.object(policy, "request", return_value=[[]]) as api, \
+             patch.object(policy, "require_ref", side_effect=policy.Refused("moved")):
+            policy.cleanup(REPO, "step/0097", HEAD)
+        self.assertEqual(api.call_count, 1)
+        self.assertNotEqual(api.call_args.kwargs.get("method"), "DELETE")
+
+    def test_other_open_pr_prevents_cleanup(self):
+        with patch.object(policy, "request", return_value=[[{"number": 8}]]) as api, \
+             patch.object(policy, "require_ref") as check:
+            policy.cleanup(REPO, "step/0097", HEAD)
+        check.assert_not_called()
+        self.assertEqual(api.call_count, 1)
+
+    def test_wrong_tree_or_parent_refused_after_merge(self):
+        for tree, parents in [(HEAD, [BASE]), (TREE, [BASE, HEAD])]:
+            with patch.object(policy, "request", return_value={
+                "tree": {"sha": tree}, "parents": [{"sha": p} for p in parents],
+            }):
+                with self.assertRaises(policy.Refused):
+                    policy.verify_commit(REPO, MERGED, TREE, [BASE])
+
+    def test_reviewed_resolution_command_and_invalid_tree(self):
+        command = "\n".join([
+            "/merge-resolved", "base " + BASE, "head " + HEAD,
+            "resolution-pr 8", "resolution resolve/pr-7 " + TEST_MERGE + " " + TREE,
+        ])
+        self.assertEqual(policy.parse_resolution(command),
+                         (BASE, HEAD, 8, "resolve/pr-7", TEST_MERGE, TREE))
+        with self.assertRaises((policy.Refused, ValueError)):
+            policy.parse_resolution(command.replace(TREE, "unknown"))
+
+    def test_unauthorized_comment_never_calls_api(self):
+        event = {
+            "action": "created", "issue": {"number": 7, "pull_request": {}},
+            "comment": {"user": {"login": "other"}, "body": "/merge"},
+        }
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "event.json"
+            path.write_text(json.dumps(event))
+            with patch.dict(os.environ, {
+                "GITHUB_REPOSITORY": REPO, "GITHUB_EVENT_NAME": "issue_comment",
+                "GITHUB_EVENT_PATH": str(path), "GITHUB_ACTOR": "other",
+            }), patch.object(policy, "request") as api:
+                with self.assertRaises(policy.Refused):
+                    policy.main()
+                api.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

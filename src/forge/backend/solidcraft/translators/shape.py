@@ -4,10 +4,16 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-from forge.backend.references import local_owner_orientation
-from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.core.references import local_owner_orientation
+from forge.backend.solidcraft.commands import (
+    CombineCommand,
+    Command,
+    CylinderCommand,
+    MoveCommand,
+)
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
@@ -37,6 +43,7 @@ from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
+from forge.ir.operations.history import material_dependencies
 from forge.ir.presentation import MaterialIR
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR
 from forge.ir.revolve import RevolveIR
@@ -389,7 +396,7 @@ class ShapeTranslator:
         if shape.feature_name is not None:
             if shape.feature_name in copies.named_features:
                 raise _copy_error("Duplicate named feature in owner.")
-            copies.named_features[shape.feature_name] = index
+            copies.named_features.add(shape.feature_name)
             commands[index] = replace(
                 commands[index],
                 named_feature=shape.feature_name,
@@ -397,11 +404,28 @@ class ShapeTranslator:
                 feature_target=shape,
             )
         if key in copies.pattern_sources:
-            indices = copies.applied_results.setdefault(key, (index,))
+            indices = copies.applied_results.get(key, (index,))
+            geometry = shape.geometry
             for feature_index in indices:
-                commands[feature_index] = replace(
-                    commands[feature_index], pattern_source=True
-                )
+                step = commands[feature_index]
+                if step.target is None or not (
+                    (
+                        isinstance(geometry, HoleIR)
+                        and isinstance(step.command, HoleCommand)
+                    )
+                    or (
+                        isinstance(geometry, BooleanIR)
+                        and getattr(step.command, "operation", None)
+                        == geometry.operation
+                    )
+                ):
+                    raise ForgeError(
+                        "BACKEND_UNSUPPORTED_OPERATION",
+                        "Selected operation has no exact native feature realization.",
+                        "backend_translation",
+                    )
+                commands[feature_index] = replace(step, pattern_source=True)
+            copies.applied_results[key] = indices
         if tracked:
             copies.results[key] = index
             self._emit_copies(shape, index, commands, copies)
@@ -462,11 +486,13 @@ class ShapeTranslator:
             return len(commands) - 1
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
+            if geometry.operation_ref is not None:
+                _validate_additive_pattern(geometry)
             if parent != (0, 0, 0) or shape.position != (0, 0, 0):
                 raise _copy_error("Pattern requires an unshifted owner-local source.")
             source = self._realize(geometry.source, parent, commands, copies)
             feature_indices: tuple[int, ...] = ()
-            if geometry.source_step is not None:
+            if geometry.has_feature_source:
                 feature_indices = copies.applied_results.get(
                     id(geometry.feature_source()), ()
                 )
@@ -476,18 +502,29 @@ class ShapeTranslator:
                     ancestors.add(ancestor)
                     ancestor = commands[ancestor].target
                 if not feature_indices or not set(feature_indices) <= ancestors:
+                    if geometry.feature is not None:
+                        raise _copy_error("Missing named feature in source history.")
                     raise _copy_error(
                         "Missing exact applied operation in native history."
                     )
+                if geometry.operation_ref is not None:
+                    if len(feature_indices) != 1:
+                        raise _unqualified_pattern()
+                    seed = commands[feature_indices[0]]
+                    if (
+                        feature_indices[0] != source
+                        or seed.tool is not None
+                        or seed.target is None
+                        or not isinstance(
+                            seed.command, (CylinderCommand, ExtrudeCommand)
+                        )
+                        or seed.command.operation != "join"
+                    ):
+                        raise _unqualified_pattern()
                 if len(feature_indices) > 1 and geometry.kind != "rectangular":
                     raise _copy_error(
                         "Composed cut patterns require a rectangular pattern."
                     )
-            elif geometry.feature is not None:
-                feature_index = copies.named_features.get(geometry.feature)
-                if feature_index is None:
-                    raise _copy_error("Missing named feature in source history.")
-                feature_indices = (feature_index,)
             params: dict[str, object] = {
                 "alignment": native_alignment(geometry.alignment[0]),
                 "reversed": geometry.reversed[0],
@@ -790,7 +827,7 @@ class ShapeTranslator:
                 "backend_translation",
             )
         right_geometry = geometry.right.geometry
-        if geometry.operation == "cut" and id(shape) in copies.pattern_sources:
+        if geometry.operation == "cut" and id(shape) in copies.direct_pattern_sources:
             tool = geometry.right
             while isinstance(tool.geometry, BodyMoveIR):
                 tool = tool.geometry.source
@@ -1053,8 +1090,9 @@ class _CopyPlan:
     results: dict[int, int] = field(default_factory=dict)
     seen: set[int] = field(default_factory=set)
     names: set[str] = field(default_factory=set)
-    named_features: dict[str, int] = field(default_factory=dict)
+    named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
+    direct_pattern_sources: set[int] = field(default_factory=set)
     applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
 
     def collect(self, shape: ShapeIR) -> None:
@@ -1064,29 +1102,18 @@ class _CopyPlan:
         if shape.name is not None:
             self.names.add(shape.name)
         geometry = shape.geometry
-        if isinstance(geometry, BodyPatternIR) and geometry.source_step is not None:
-            self.pattern_sources.add(id(geometry.feature_source()))
+        if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
+            selected = id(geometry.feature_source())
+            self.pattern_sources.add(selected)
+            if geometry.feature is None:
+                self.direct_pattern_sources.add(selected)
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
-        if isinstance(
-            geometry,
-            (
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                BodyRotateIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                ShellIR,
-                HoleIR,
-                PlasticIR,
-            ),
-        ):
-            self.collect(geometry.source)
-        elif isinstance(geometry, BooleanIR):
-            self.collect(geometry.left)
-            self.collect(geometry.right)
+        # Relative placement has its own support scheduling; do not treat its
+        # child/support pair as independent material roots of this copy plan.
+        if not isinstance(geometry, (AttachmentIR, AlignmentIR)):
+            for dependency in material_dependencies(shape):
+                self.collect(dependency)
 
     def mirror_source_name(self, name: str, index: int) -> str:
         """Reserve a deterministic temporary historical source label."""
@@ -1096,6 +1123,39 @@ class _CopyPlan:
                 self.names.add(candidate)
                 return candidate
             index += 1
+
+
+def _unqualified_pattern() -> ForgeError:
+    return ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Native lowering for this applied pattern source is not qualified.",
+        "backend_translation",
+    )
+
+
+def _validate_additive_pattern(pattern: BodyPatternIR) -> None:
+    """Bound new selectors to immediate native rectangular additive features."""
+    selected = pattern.feature_source()
+    applied = selected.geometry
+    if (
+        pattern.kind != "rectangular"
+        or selected is not pattern.source
+        or not isinstance(applied, BooleanIR)
+        or applied.operation != "join"
+    ):
+        raise _unqualified_pattern()
+    tool = applied.right.geometry
+    if isinstance(tool, CylinderIR):
+        return
+    if (
+        isinstance(tool, ExtrudeIR)
+        and not tool.through_all
+        and isinstance(tool.source, SketchIR)
+        and isinstance(tool.source.plane, Face)
+        and tool.source.plane.owner is applied.left
+    ):
+        return
+    raise _unqualified_pattern()
 
 
 def _composed_cut_leaves(

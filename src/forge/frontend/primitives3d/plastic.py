@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
+from forge.frontend.authoring import require_owned, track_owned
+from forge.frontend.operations import Application
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.ir.coordinates import coordinate
+from forge.ir.operations.history import Relation
 from forge.ir.primitives3d.plastic import (
     BossIR,
     LipIR,
@@ -94,9 +97,11 @@ class PlasticFeature:
 
     def at(self, x: float, y: float, z: float) -> PlacedPlasticFeature:
         """Place at a literal XYZ point on the receiver in its owner frame."""
-        return PlacedPlasticFeature(
+        placed = PlacedPlasticFeature(
             self.feature, (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z"))
         )
+        track_owned(placed._identity)
+        return placed
 
     def on(self, target: Face, *, x: float = 0, y: float = 0) -> PlacedPlasticFeature:
         """Place a Boss on the exact shell inner bottom in owner XY coordinates."""
@@ -106,8 +111,29 @@ class PlasticFeature:
                 "Expected an explicit Face.",
                 "model_definition",
             )
-        return PlacedPlasticFeature(
+        placed = PlacedPlasticFeature(
             self.feature, (coordinate(x, "x"), coordinate(y, "y"), 0), target
+        )
+        track_owned(placed._identity, support=target.owner)
+        return placed
+
+    def _accepts_relation(self, relation: Relation) -> bool:
+        if relation is Relation.JOIN:
+            raise ForgeError(
+                "INVALID_PLASTIC_FEATURE",
+                "Place the feature first.",
+                "model_definition",
+            )
+        return False
+
+    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+        raise ForgeError(
+            "INVALID_PLASTIC_FEATURE", "Place the feature first.", "model_definition"
+        )
+
+    def _source_key(self) -> object:
+        raise ForgeError(
+            "INVALID_FEATURE", "Place the feature first.", "model_definition"
         )
 
 
@@ -118,7 +144,21 @@ class PlacedPlasticFeature:
     feature: PlasticSpec
     position: XYZ
     face: Face | None = None
+    _identity: object = field(default_factory=object, compare=False, repr=False)
 
     def to_ir(self, source: ShapeIR) -> PlasticIR:
         """Retain the exact source body and native feature intent."""
-        return PlasticIR(source, self.feature, self.position, self.face)
+        return PlasticIR(source, self.feature, self.position, self.face, self._identity)
+
+    def _accepts_relation(self, relation: Relation) -> bool:
+        return relation is Relation.JOIN
+
+    def _source_key(self) -> object:
+        return self._identity
+
+    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+        assert relation is Relation.JOIN
+        require_owned(self._identity)
+        if self.face is not None:
+            require_owned(self.face.owner)
+        return Application((ShapeIR(self.to_ir(receiver), name=receiver.name),))

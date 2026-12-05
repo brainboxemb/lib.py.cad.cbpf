@@ -1,0 +1,20 @@
+title: Solid body and feature patterns
+api: [features.shape-linear-pattern, features.shape-rectangular-pattern, features.shape-circular-pattern, features.shape-path-pattern, features.feature]
+specifications:
+  - id: SPEC-SOLPAT-BODY
+    statement: Omitting the feature source copies the entire body as distinct terminal bodies, including the original in the count.
+  - id: SPEC-SOLPAT-PLACEMENT
+    statement: Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Circular copies use the authored axis through the owner origin.
+  - id: SPEC-SOLPAT-PATH
+    statement: A path pattern uses a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour in authored order. Copies keep identical orientation.
+  - id: SPEC-SOLPAT-SOURCE
+    refines: [REQ-014]
+    statement: Select exactly one previously applied operation on the current receiver using its authored operand or exact applied result; retain legacy named feature selection. Geometrically equal but unrelated operands, unapplied and multiply applied sources are rejected. Selection does not imply backend support.
+  - id: SPEC-SOLPAT-COMPOSED
+    statement: A selected unnamed union of relatively moved Cylinder and Cone cutters supports rectangular feature patterns as an ordered set of applied cuts. Other composed histories are not implied.
+  - id: SPEC-SOLPAT-EDIT
+    refines: [REQ-013]
+    statement: Supported native patterns retain authored parameter expressions and update the body or applied feature geometry after saved count, pitch and source dimension edits.
+  - id: SPEC-SOLPAT-ADDITIVE
+    refines: [REQ-011, REQ-014]
+    statement: Repeat a supported previously joined additive tool as a feature on the same receiver, without requiring a named feature context or native identity from the author. Backend capability limits are explicit.

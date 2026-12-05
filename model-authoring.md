@@ -94,7 +94,7 @@ operations, not native mechanical joints.
 
 A component may contain nested components; a separate public Assembly
 contract and native occurrence joints are not yet qualified. The
-[Step0097 positioning and assembly design](docs/design/s97-placement-and-assembly-contract.md)
+[Step0097 positioning and assembly design](docs/notes/planning/s97-placement-and-assembly-contract.md)
 records the proposed complete receiver/target matrix, nested assemblies,
 and the proposed delivery split: joint-free nested assembly composition and
 positioning first, then native mechanical joints. Existing geometric

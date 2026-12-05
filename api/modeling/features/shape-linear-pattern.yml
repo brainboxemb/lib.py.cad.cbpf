@@ -10,6 +10,9 @@ description: |
   that native operation. A named feature context is not required.
   The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
   or multiple-source histories and per-instance suppression are not qualified.
+  The neutral source selector can identify other authored applied operations, but
+  new source/receiver combinations require separate native qualification. SolidCraft
+  0.54.1 does not support native Boss patterns; no geometric substitute is performed.
 usage:
   - description: Repeat a previously applied cutter directly.
     code: |
@@ -29,7 +32,7 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Exact applied operand or operation result; omit for body pattern. Native capability limits apply.}
   - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
   - {name: spacing, type: "Scalar", kind: keyword-only, description: Pitch in mm.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Owner-local direction.}

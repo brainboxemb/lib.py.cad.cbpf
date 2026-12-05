@@ -5,10 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Literal
 
+from forge.frontend.authoring import require_owned, track_owned
+from forge.frontend.operations import Application
 from forge.frontend.parameters import Scalar, dimension_value, round_dimension
 from forge.frontend.transformations.rotation import rotation_arguments
 from forge.ir.coordinates import ScalarValue, ScalarXYZ, coordinate
 from forge.ir.dimensions import positive_scalar_dimension
+from forge.ir.operations.history import Relation
 from forge.ir.primitives3d.hole import (
     CounterboreIR,
     CountersinkIR,
@@ -64,11 +67,13 @@ class Hole:
         Returns:
             A placed operation that can be applied to a receiver using +.
         """
-        return PlacedHole(
+        placed = PlacedHole(
             self,
             (dimension_value(x), dimension_value(y), dimension_value(z)),
             self.direction,
         )
+        track_owned(placed._identity)
+        return placed
 
     def on(
         self, target: Face | Reference, *, x: Scalar = 0, y: Scalar = 0
@@ -97,12 +102,27 @@ class Hole:
             raise ForgeError(
                 "INVALID_HOLE", "Expected a planar face.", "model_definition"
             )
-        return PlacedHole(
+        placed = PlacedHole(
             self,
             (dimension_value(x), dimension_value(y), 0),
             self.direction,
             target,
         )
+        track_owned(placed._identity, support=target.owner)
+        return placed
+
+    def _accepts_relation(self, relation: Relation) -> bool:
+        if relation is Relation.JOIN:
+            raise _invalid("Place the hole first.")
+        if relation is Relation.CUT:
+            raise _invalid("Apply placed holes using +, not -.")
+        return False
+
+    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+        raise _invalid("Place the hole first.")
+
+    def _source_key(self) -> object:
+        raise ForgeError("INVALID_FEATURE", "Place the hole first.", "model_definition")
 
 
 @dataclass(frozen=True, init=False)
@@ -303,6 +323,33 @@ class PlacedHole:
             self._identity,
         )
 
+    def _accepts_relation(self, relation: Relation) -> bool:
+        if relation is Relation.CUT:
+            raise _invalid("Apply placed holes using +, not -.")
+        return relation is Relation.JOIN
+
+    def _source_key(self) -> object:
+        if self._following:
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Pattern source must identify exactly one applied cut.",
+                "model_definition",
+            )
+        return self._identity
+
+    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+        assert relation is Relation.JOIN
+        members = self._members()
+        require_owned(*(member._identity for member in members))
+        for member in members:
+            if member.face is not None:
+                require_owned(member.face.owner)
+        steps = []
+        for member in self._application_members():
+            receiver = ShapeIR(member.to_ir(receiver), name=receiver.name)
+            steps.append(receiver)
+        return Application(tuple(steps))
+
     def _members(self) -> tuple[PlacedHole, ...]:
         if not self._following:
             return (self,)
@@ -315,7 +362,9 @@ class PlacedHole:
         return tuple(replace(member, _identity=object()) for member in self._members())
 
     def _require_free(self, *, direction: bool = False) -> None:
-        for member in self._members():
+        members = self._members()
+        require_owned(*(member._identity for member in members))
+        for member in members:
             if member.face is not None:
                 raise _invalid(
                     "Exact face-attached holes cannot be transformed or composed."
@@ -339,7 +388,10 @@ class PlacedHole:
 
 
 def _compose(members: tuple[PlacedHole, ...]) -> PlacedHole:
-    return replace(members[0], _following=members[1:])
+    result = replace(members[0], _following=members[1:])
+    for member in members:
+        track_owned(member._identity)
+    return result
 
 
 def _add(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:

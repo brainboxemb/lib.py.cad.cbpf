@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Literal
 
 from forge.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
+from forge.ir.operations.history import Lineage, Relation
 from forge.ir.operations.origin import SourceOperationIR
 from forge.ir.scalar import scalar_value
 from forge.shared.diagnostics import ForgeError
@@ -151,6 +152,11 @@ class HoleIR(SourceOperationIR):
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None = None
     face: Face | None = None
     authored_source: object | None = field(default=None, compare=False, repr=False)
+
+    def lineage(self) -> Lineage:
+        """Preserve the applied native operand's exact authored identity."""
+        keys = () if self.authored_source is None else (self.authored_source,)
+        return Lineage(self.source, source_keys=keys, relation=Relation.CUT)
 
     def __post_init__(self) -> None:
         """Validate initial dimensions and retain symbolic entry coordinates."""

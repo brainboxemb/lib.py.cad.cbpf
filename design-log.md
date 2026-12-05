@@ -1,32 +1,19 @@
-# Step0097 — static assemblies first
+# Step0098 — generic applied operations and backend core (M1)
 
-Change [0195](docs/changes/0195-s97-static-assemblies.md), issue #412.
-Accepted S96: 4b84ba1b, snapshot 224c361d. Production reference
-538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Change [0198](docs/dhf/changes/0198-generic-operations-and-backend-core.md), issues #475 and #477. Accepted S97: 9956a0ba, snapshot ed524849. Production comparison pin: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 
 ## Active decisions
 
-- Joint-free component/assembly composition using +; named reusable
-  subassembly boundaries, no material union or implicit joint.
-- Preserve Shape.attach and all existing Shape Boolean behavior.
-- Reuse ComponentIR, existing occurrence placement/copy and root parameter
-  binding. No public Placement class, no separate solver.
-- An unnamed sum selects siblings in the existing owner and retains the
-  original authoring/action chronology; a named Assembly scope or @assembly
-  is the explicit reusable native group. This is the initial bounded
-  implementation decision for review, not a fully qualified contract.
-- #470: copy exact local main policy and primary governance tests here,
-  preserving immutable S96 evidence and existing dev archive machinery.
+- Backend core owns generic contracts, execution/transport and reference services; stable compatibility imports retain identical class objects. No runtime protocol change.
+- One authored operand and receiver-lineage contract separates source identity, applied operation and observed native feature identity. Keep legacy source_step ordering and named selectors. No public new feature type or required feature() context.
+- Immediate rectangular repetition of direct cylinder joins and exact face-attached extrusion joins uses one native feature on one receiving body. Existing qualified cut/Hole/revolve modes are preserved. Distinct body patterns remain terminal.
+- Native plastic Boss repetition is unsupported in SolidCraft 0.54.1; do not emulate. Other new source/receiver/mode combinations are not qualified. #483 body-pattern composition is separate.
+- Current DHF specification/BKS/VER sources and TEST markers describe the changed contract; no Hugo implementation changes. Adopt accepted module and Pages infrastructure from dev.
 
-## Qualification state
+## Production comparison
 
-First checkpoint candidate: named context, decorator, addition, root
-parameter tests and IR examples. Cheap qualification pending. No claim
-of native assembly qualification yet. Later checkpoints: native nested
-and linked-copy pose evidence, associative align/on, minimal generic assembly saved edits, complete API/native verification. Mechanical joints deferred. Actual HUB75 qualification belongs to the consumer, not Forge.
+The pinned production API and S95 inventory are the compatibility baseline (see [inventory](docs/notes/research/production-parity-inventory-s95.md) and reviewed audit #477). Preserve existing model syntax, backend exports, exact applied cutter/Hole and named selection, parameter expressions and current qualified native behavior. Extend the DEV direct selector to applied additive extrusion/cylinder without exposing native feature identifiers; no existing public argument removed. The optional neutral operation_ref is additive inspection data, not a native ID or protocol change. This is a bounded extension, not blanket production parity: arbitrary feature histories, other new pattern modes, native Boss repetition, patterned-body composition (#483) and mechanical joints remain deferred. No production repository changes.
 
-Production uses an Assembly collection and explicit group names; DEV
-reuses existing nested component owners for named groups. Production's
-Placement constructor and attachment/joint solver behavior are not
-restored by this step. Exact additional reference forms are deferred
-until supported by native evidence.
+## Qualification
+
+Focused checkpoint 8c4f1d8d, run 47544311683 passed all four additive fixtures (including rounded shell floor annulus with wall/pitch/height edits), 1341 unit, 68 integration, 265 tooling (9 skipped), 5 architecture and 139 native tests. Full reconciled S98 candidate qualification required before /merge, permanent evidence and immutable archive.

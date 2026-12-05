@@ -55,10 +55,14 @@ jobs:
           python-version: "3.12"
       - name: Append verified snapshot and tags
         env:
-          PYTHONPATH: tools/src
           SOURCE: ${{ inputs.source_sha }}
           EVIDENCE: ${{ inputs.evidence_sha }}
         run: |
+          if [[ -d modules/archive ]]; then
+            export PYTHONPATH=modules/common/src:modules/archive/src
+          else
+            export PYTHONPATH=tools/src
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -m forge_dev_tools.archive archive --source "$SOURCE" --evidence "$EVIDENCE"
