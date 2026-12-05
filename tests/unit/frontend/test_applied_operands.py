@@ -31,7 +31,10 @@ def _state():
     ],
 )
 def test_boolean_application_keeps_exact_intents(apply, relation):
-    """Given two independent bodies, apply their relation without copying intents."""
+    """Given: Two independent bodies.
+    When: Apply a Boolean relation.
+    Then: Keep their exact intents and one final root.
+    """
     with collect_roots() as roots:
         receiver = Box(20, 20, 4)
         tool = Box(4, 4, 4)
@@ -45,7 +48,10 @@ def test_boolean_application_keeps_exact_intents(apply, relation):
 
 @pytest.mark.parametrize("create", [lambda: Hole(d=3), lambda: Boss(d=6, h=3)])
 def test_placed_operands_keep_distinct_source_identity(create):
-    """Equal authored dimensions are not an identity for native applications."""
+    """Given: Two native operands with equal dimensions.
+    When: Apply one operand to a receiver.
+    Then: Keep distinct source keys and only the material result as root.
+    """
     with collect_roots() as roots:
         receiver = Box(20, 20, 4)
         first = create().at(0, 0, 2)
@@ -63,7 +69,10 @@ def test_placed_operands_keep_distinct_source_identity(create):
 
 @pytest.mark.parametrize("configured", ["receiver", "tool"])
 def test_failed_configured_application_keeps_roots_and_feature(configured):
-    """A caught configuration error must not consume roots or capture a feature."""
+    """Given: A configured receiver or tool and an active feature.
+    When: Catch a failed application and perform a valid cut.
+    Then: Preserve root order and capture only the valid cut.
+    """
     with collect_roots() as roots:
         size = Parameter("size_mm", 10)
         receiver = Box(size, 20, 4)
@@ -85,7 +94,10 @@ def test_failed_configured_application_keeps_roots_and_feature(configured):
 
 
 def test_composed_hole_cannot_partially_capture_feature():
-    """Reject multiple cuts in a named feature before modifying authored state."""
+    """Given: A composed hole and an active feature.
+    When: Catch the rejected composition and apply one hole.
+    Then: Leave state unchanged until the single cut succeeds.
+    """
     with collect_roots() as roots:
         body = Box(20, 20, 4)
         drill = Hole(d=2, direction=Vector(0, 0, -1))
@@ -104,7 +116,10 @@ def test_composed_hole_cannot_partially_capture_feature():
 
 
 def test_second_hole_failure_leaves_no_intermediate_root(monkeypatch):
-    """A failure while preparing the second cut must leave the receiver intact."""
+    """Given: A two-hole composition with an injected second-member failure.
+    When: Prepare the application and catch the error.
+    Then: Keep the original root and permit a subsequent valid cut.
+    """
     original = PlacedHole.to_ir
     calls = 0
 
@@ -133,7 +148,10 @@ def test_second_hole_failure_leaves_no_intermediate_root(monkeypatch):
 
 @pytest.mark.parametrize("create", [lambda: Hole(d=3), lambda: Boss(d=6, h=3)])
 def test_placed_operand_cannot_cross_component_owner(create):
-    """A free placed operand has an owner even though it is not a root."""
+    """Given: A free placed operand authored in another component.
+    When: Try applying it in a different component.
+    Then: Reject the foreign owner without modifying the roots.
+    """
     with collect_roots():
         with collect_component() as roots:
             placed = create().at(0, 0, 2)
@@ -149,7 +167,10 @@ def test_placed_operand_cannot_cross_component_owner(create):
 
 
 def test_invalid_relations_keep_existing_diagnostics():
-    """Operator dispatch must preserve the previous errors and NotImplemented."""
+    """Given: Placed and unplaced holes and plastic features.
+    When: Use unsupported Boolean relations.
+    Then: Retain prior diagnostics and NotImplemented behavior.
+    """
     body = Box(20, 20, 4)
     drill = Hole(d=3)
     placed = drill.at(0, 0, 2)
