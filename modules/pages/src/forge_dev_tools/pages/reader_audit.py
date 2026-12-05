@@ -27,7 +27,16 @@ def audit_readers(data: Path, public: Path, base_path: str | None = None) -> Non
             continue
         payload = json.loads(source.read_text(encoding="utf-8"))
         root = public / prefix
-        matrix = _read(root / "specifications/verification-matrix/index.html")
+        matrix_path = root / "specifications/verification-matrix/index.html"
+        matrix = _read(matrix_path)
+        text = matrix_path.read_text(encoding="utf-8")
+        if "verification-matrix" not in matrix.ids:
+            raise ValueError(f"Missing matrix compatibility anchor: {lane}")
+        for value in (payload["step"], payload.get("source_sha", "Unavailable")):
+            if value not in text:
+                raise ValueError(f"Missing matrix provenance: {lane}")
+        if lane == "candidate" and "Source revision:" not in text:
+            raise ValueError("Candidate matrix must not claim qualified source")
         if matrix.rows != expected_matrix(payload):
             raise ValueError(f"Verification matrix rows differ: {lane}")
         cards = expected_guide(payload)
@@ -107,7 +116,11 @@ def expected_guide(data: dict[str, Any]) -> list[tuple[str, str, str]]:
     for family in data["specifications"]["families"]:
         guide = family.get("guide", {})
         primary = operations.get(guide.get("example_api"), {})
-        if primary.get("examples") and guide.get("example_title") and guide.get("overview"):
+        if (
+            primary.get("examples")
+            and guide.get("example_title")
+            and guide.get("overview")
+        ):
             cards.append(
                 (
                     f"../specifications/{family['key']}/",
@@ -128,6 +141,7 @@ def _read(path: Path) -> "_Reader":
 class _Reader(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
+        self.ids: set[str] = set()
         self.rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
         self.cards: list[tuple[str, str, str]] = []
         self._row: str | None = None
@@ -140,6 +154,8 @@ class _Reader(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if identifier := values.get("id"):
+            self.ids.add(identifier)
         if tag == "tr" and (identifier := values.get("data-verification-id")):
             self._row = identifier
             self._cells = []
