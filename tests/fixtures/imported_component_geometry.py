@@ -1,0 +1,39 @@
+"""Reusable decorated components without model-source preprocessing."""
+
+from forge import Box, component
+
+
+@component
+class ImportedPart:
+    """A simple component with dependent geometry."""
+
+    length_mm = 10
+    height_mm = 5
+
+    def build(self):
+        return Box(self.length_mm, self.length_mm / 2, self.height_mm * 2)
+
+
+@component
+class ImportedChild:
+    """A child with its own local defaults."""
+
+    child_width_mm = 3
+
+    def build(self):
+        return Box(self.child_width_mm, 2, 1)
+
+
+@component
+class ImportedAssembly:
+    """A standalone assembly with an independently authored child."""
+
+    offset_mm = 20
+
+    def build(self):
+        ImportedChild().at(x=self.offset_mm)
+
+
+def ordinary_helper():
+    """A plain imported helper is not a decorated root."""
+    return ImportedPart()
