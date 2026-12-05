@@ -41,7 +41,12 @@ from forge.frontend import (
     Up,
 )
 from forge.frontend.axis_line import AxisLine
-from forge.frontend.components.component import ChildReference, Occurrence, assembly, component
+from forge.frontend.components.component import (
+    ChildReference,
+    Occurrence,
+    assembly,
+    component,
+)
 from forge.frontend.features.feature import Feature, feature
 from forge.frontend.loft import Loft
 from forge.frontend.parameters import Parameter, half, midpoint, num
