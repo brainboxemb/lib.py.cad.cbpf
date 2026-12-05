@@ -77,3 +77,11 @@ Compose the straight lower rectangle extrusion and exact-receiver native upper
 join through its authored top datum. The lower sketch origin follows the full
 outer anchor, avoiding a measured face pick or numeric body repositioning.
 The upper angle is the retained negative atan of inset over remaining height.
+
+## Implementation checkpoint — composite cap datums
+
+Extend discovery to either operand of an authored join, retaining the existing
+Box support resolver. Two-section lofts contribute the exact symbolic maximum
+of the section distances along their common axis. Loft side or oblique
+support remains explicitly unsupported; native Face selection remains strict.
+The Box+Loft regression exercises current top after independent height edits.

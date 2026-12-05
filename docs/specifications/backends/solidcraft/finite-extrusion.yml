@@ -15,3 +15,6 @@ specifications:
   - id: BKS-SC-TAPERED-BOX
     realizes: [SPEC-TAPERED-BOX, SPEC-EXTRUDE-TAPER]
     statement: "Construct a straight rectangular lower extrusion and a native tapered extrusion joined to the exact receiver via its authored top datum. Preserve symbolic angle and height; no loft or independent tool."
+  - id: BKS-SC-LOFT-COMPOSITE-DATUM
+    realizes: [SPEC-LOFT-COMPOSITE-DATUM]
+    statement: "Apply finite extrusion to the exact current receiver using the authored support plane and symbolic maximum; reject unqualified loft side datums."

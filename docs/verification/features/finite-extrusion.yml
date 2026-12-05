@@ -82,3 +82,9 @@ verifications:
     method: "Execute a top corner anchored tapered box, save, reopen and edit height and inset."
     criteria:
       - "One closed body, two native extrusions, exact independent bounds, volume and top area after edits."
+  - id: VER-LOFT-COMPOSITE-DATUM
+    verifies: [SPEC-LOFT-COMPOSITE-DATUM, BKS-SC-LOFT-COMPOSITE-DATUM]
+    owner: integration.forge
+    method: "Join a rectangular loft to a box and cut on the current top; save, reopen, edit loft height and restore."
+    criteria:
+      - "One closed body, independent bounds and volume, and current cap sketch frame follow every edit."
