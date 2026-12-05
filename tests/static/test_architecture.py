@@ -7,6 +7,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 def test_layer_dependencies() -> None:
     allowed = {
         "ir/primitives3d/plastic.py": {
+            "forge.ir.operations.history",
             "__future__",
             "dataclasses",
             "typing",
@@ -230,6 +231,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.contour_reference",
         },
         "frontend/provenance.py": {
+            "forge.ir.operations.history",
             "forge.ir.extrude",
             "forge.ir.shape",
             "forge.ir.sketch",
@@ -252,6 +254,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.rotation",
         },
         "frontend/features/feature.py": {
+            "forge.ir.operations.history",
             "forge.ir.configuration",
             "__future__",
             "contextvars",
@@ -469,7 +472,16 @@ def test_layer_dependencies() -> None:
             "forge.ir.operations.history",
             "forge.ir.shape",
         },
-        "ir/operations/history.py": {"enum"},
+        "ir/operations/history.py": {
+            "__future__",
+            "collections.abc",
+            "dataclasses",
+            "enum",
+            "typing",
+            "forge.ir.primitives3d.hole",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+        },
         "frontend/authoring.py": {
             "collections.abc",
             "contextlib",
@@ -552,6 +564,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.frame",
         },
         "backend/solidcraft/shell_faces.py": {
+            "forge.ir.operations.history",
             "math",
             "typing",
             "forge.backend.solidcraft.faces",
@@ -975,6 +988,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.primitives3d.primitive",
         },
         "ir/configuration.py": {
+            "forge.ir.operations.history",
             "forge.ir.component",
             "math",
             "dataclasses",
@@ -1117,13 +1131,20 @@ def test_layer_dependencies() -> None:
             "forge.ir.shape",
         },
         "ir/operations/__init__.py": set(),
-        "ir/operations/origin.py": {"__future__", "abc", "typing", "forge.ir.shape"},
+        "ir/operations/origin.py": {
+            "__future__",
+            "abc",
+            "typing",
+            "forge.ir.shape",
+            "forge.ir.operations.history",
+        },
         "ir/coordinates.py": {
             "math",
             "forge.ir.scalar",
             "forge.shared.diagnostics",
         },
         "ir/primitives3d/hole.py": {
+            "forge.ir.operations.history",
             "__future__",
             "dataclasses",
             "enum",
@@ -1150,6 +1171,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/shape.py": {
+            "forge.ir.operations.history",
             "forge.ir.primitives3d.plastic",
             "forge.shared.geometry.faces",
             "forge.shared.geometry.rotation",

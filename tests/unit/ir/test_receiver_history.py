@@ -252,9 +252,7 @@ def test_named_operation_policy_does_not_expand_with_generic_selection():
     Then: Keep cut eligibility and modifier lineage separate from pattern seeds.
     """
     base = ShapeIR(BoxIR(20, 20, 6))
-    modifier = ShapeIR(
-        EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round"
-    )
+    modifier = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round")
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(modifier, tool, "cut"), feature_name="Bore")
     join = ShapeIR(BooleanIR(cut, ShapeIR(BoxIR(3, 3, 3)), "join"))

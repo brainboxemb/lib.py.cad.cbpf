@@ -128,10 +128,7 @@ def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:
             if current.feature_name is not None:
                 result.append(current)
             lineage = lineage_of(current)
-            if lineage is None or lineage.relation in (
-                Relation.ATTACH,
-                Relation.ALIGN,
-            ):
+            if lineage is None or lineage.relation in (Relation.ATTACH, Relation.ALIGN):
                 break
             # Configuration locates authored definitions, not a feature seed on
             # the current native body. Preserve existing copy/mirror ancestry.
