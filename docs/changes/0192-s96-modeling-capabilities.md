@@ -94,3 +94,7 @@ path; an editable first placement of an identity occurrence sends the native
 relative matrix with expression-valued translation. Validate the observed
 initial rigid pose independently. Reject later placement and copy from an
 editable pose before native edits until the corresponding history is proven.
+
+## Focused qualification — 2026-12-05
+
+Exact head `5ed3f78d038a5cc38fbc69be5f1a4c0912e5017d`, workflow [47516463055](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47516463055): all five layers passed, including 1,236 unit, 68 integration and 90 selected native cases (366 deselected). Tooling: 228 passed, 9 skipped. All seven new native proofs passed: owner-local names, dependent mirror removal, Box+Loft current cap, first editable occurrence placement, tapered rectangle, tapered box saved edits and tapered box example. Reported qualification duration: 102.4 s. This is targeted evidence, not the permanent qualification. Remove focused model selection for the full gate. No consumer validation or consumer repository changes are part of this acceptance.
