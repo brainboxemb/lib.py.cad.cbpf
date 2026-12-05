@@ -77,11 +77,9 @@ def test_reader_parses_exact_cells_and_cards() -> None:
         '<tr data-verification-id="VER-BOX"><td>VER-BOX</td>'
         '<td><a href="../box/#ver-box">Box</a></td><td>failed: 1</td></tr>'
         '<a class="forge-route" href="../specifications/box/">'
-        '<span>Make a box →</span><span>A simple box.</span></a>'
+        "<span>Make a box →</span><span>A simple box.</span></a>"
     )
     assert reader.rows == [
         ("VER-BOX", ("VER-BOX", "Box", "failed: 1"), ("../box/#ver-box",))
     ]
-    assert reader.cards == [
-        ("../specifications/box/", "Make a box →", "A simple box.")
-    ]
+    assert reader.cards == [("../specifications/box/", "Make a box →", "A simple box.")]
