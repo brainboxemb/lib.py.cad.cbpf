@@ -27,11 +27,12 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S96 | Consumer-driven modeling capability package (#435, #436, #349, #210, #450, #464) | Accepted #461 at `4b84ba1b`; permanent primary evidence `cd5630f9`, immutable `snapshot/step0096` at `224c361d`. 1256 unit, 68 integration and 445 primary native tests in exact-head qualification; actual consumer adoption independent. |
 | S97 | Static assembly ownership, + composition, nested subassemblies and associative positioning (#412, #473) | Accepted #474 at `9956a0ba`; permanent run 47533050875 passed; evidence `b72b242d`, immutable `snapshot/step0097` at `ed524849`. Consumer HUB75 independent. |
 | S98 | Generic applied operation identity and native additive patterns (M1, #475 / #477) | Accepted #490 (successor to #478), 3ae10e9d, permanent 47548010284 and extended 47548411178 passed; snapshot/step0098 at b0564bcb. Pi representative shell proven; actual consumer adoption separate. |
-| Next (unallocated) | Assembly execution planning #487 and explicit component instances/variants #489 | Maintainer prioritized after S98; #491 draft for planning/ownership first. Allocate after qualification/design coordination. |
-| S99 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
-| S100 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
-| S101 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
-| S102 | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
+| S99 | Assembly execution planning and ownership (#487) | #491 candidate; compact native regression and independent HUB75 diagnostics passed; full gate and archive pending. |
+| S100 | Explicit component instances and immutable material/appearance variants (#489) | Proposed next; design and implementation after S99 acceptance. |
+| S101 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
+| S102 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
+| S103 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
+| S104 | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
 | Later | Remaining requirements | See open issues |
 
@@ -96,7 +97,7 @@ group the six modeling work items in S96, not six numbered snapshots.
 Maintainer follow-up includes #464 and consistent explicit function/component
 root imports as the seventh internal checkpoint.
 S97 is split: static assembly composition and positioning first, mechanical
-joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; proposed sheet-metal and stabilization slots shift to S99–S102. Knowledge #339 / design PR #459 is a
+joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; S99 is allocated to assembly execution planning, S100 reserved for the requested explicit component-instance API; proposed sheet-metal and stabilization slots now S101–S104. Knowledge #339 / design PR #459 is a
 parallel workstream, subject to its own review, not a CAD delivery gate.
 
 DEV S90 already supports nested Component/@component, linked occurrences,
@@ -109,7 +110,7 @@ existing component architecture. Treat drawing/exploded/BOM
 parity as separate scope. Sheet-metal modeling (#413) is a separate capability
 from material/appearance (#314); native sheet rules, base, bends and continuation
 features, formed/flat state and manufacturing evidence must be explicitly
-qualified. The S99–S102 split is a planning proposal, not approval of new public
+qualified. The S101–S104 split is a planning proposal, not approval of new public
 syntax; adjust the decomposition after reviewing the pinned production API.
 
 ## External CAD architecture research (non-blocking)

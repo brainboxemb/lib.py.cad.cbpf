@@ -679,6 +679,28 @@ def test_bad_copy_identity(payload):
     assert error.value.code == "BACKEND_INVALID_RESPONSE"
 
 
+def test_copy_reply_cannot_hide_observed_body_reparenting():
+    """Given: A linked-copy fixture with successful IDs but incorrect ownership.
+    When: The backend observes the component tree after realization.
+    Then: Reject reparenting without returning a successful execution result.
+    """
+    folder = STEP / "examples/linked_copy"
+    forge = Forge()
+    ir = forge.load_file_model(folder / "model.py")
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    message = fixture[-1]["response"]["result"]["content"][0]
+    snapshot = json.loads(message["text"])
+    root, definition = snapshot["components"]
+    root["bodies"] = definition["bodies"]
+    definition["bodies"] = []
+    message["text"] = json.dumps(snapshot)
+    forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
+    with forge:
+        with pytest.raises(ForgeError, match="body membership changed") as error:
+            forge.execute(ir)
+    assert error.value.code == "BACKEND_INVALID_RESPONSE"
+
+
 def test_occurrence_placement_connector():
     folder = STEP / "examples/occurrence_placement"
     forge = Forge()
@@ -728,7 +750,14 @@ def test_invalid_placement_response(field, value):
     folder = STEP / "examples/occurrence_placement"
     forge = Forge()
     ir = forge.load_file_model(folder / "model.py")
-    fixture = json.loads((folder / "connector-fixture.json").read_text())[:7]
+    fixture = json.loads((folder / "connector-fixture.json").read_text())
+    first_move = next(
+        i
+        for i, exchange in enumerate(fixture)
+        if exchange["request"].get("params", {}).get("arguments", {}).get("command")
+        == "occurrence.move"
+    )
+    fixture = fixture[: first_move + 1]
     message = fixture[-1]["response"]["result"]["content"][0]
     payload = json.loads(message["text"])
     payload[field] = value
