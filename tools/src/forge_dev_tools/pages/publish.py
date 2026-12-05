@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from time import perf_counter
 
 _INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/pr")
 
@@ -47,8 +48,28 @@ def publish(
         work = Path(directory) / "site"
         try:
             if target:
-                _git(repo, "fetch", "--no-tags", "origin", "refs/heads/gh-pages")
-                _git(repo, "worktree", "add", "--detach", str(work), "FETCH_HEAD")
+                started = perf_counter()
+                previous = target.split()[0]
+                _git(
+                    repo,
+                    "fetch",
+                    "--depth=1",
+                    "--no-tags",
+                    "--filter=blob:none",
+                    "origin",
+                    "refs/heads/gh-pages",
+                )
+                if _git(repo, "rev-parse", "FETCH_HEAD") != previous:
+                    raise RuntimeError("Published Pages tip moved during fetch")
+                print(
+                    f"Pages publication tip fetched in {perf_counter() - started:.3f}s",
+                    flush=True,
+                )
+                _require_fresh(repo, expected)
+                _git(
+                    repo, "worktree", "add", "--no-checkout", "--detach", str(work), previous
+                )
+                _git(work, "read-tree", "--empty")
             else:
                 _git(repo, "worktree", "add", "--detach", str(work), "HEAD")
                 _git(work, "switch", "--orphan", "gh-pages-bootstrap")
@@ -69,15 +90,18 @@ def publish(
                 "41898282+github-actions[bot]@users.noreply.github.com",
             )
             _git(work, "add", "-A")
-            if _git(work, "diff", "--cached", "--name-only"):
+            if _git(work, "diff", "--cached", "--no-renames", "--name-only"):
                 _git(
                     work,
+                    "-c",
+                    "diff.renames=false",
                     "commit",
+                    "-q",
                     "-m",
                     "pages: publish evidence lanes",
                 )
                 _require_fresh(repo, expected)
-                _git(work, "push", "origin", "HEAD:refs/heads/gh-pages")
+                _git(work, "push", "--no-thin", "origin", "HEAD:refs/heads/gh-pages")
         finally:
             subprocess.run(
                 ["git", "worktree", "remove", "--force", str(work)],
