@@ -55,15 +55,21 @@ class PlaceOccurrenceCommand(Command):
 
     occurrence: int
     matrix: Matrix4
+    translation: tuple[float | str, float | str, float | str] | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Return a row-major native absolute placement request."""
-        return {
-            "command": "occurrence.move",
-            "params": {
-                "occurrence": self.occurrence,
-                "to_matrix": [list(row) for row in self.matrix],
-                "capture": True,
-                "move_grounded": True,
-            },
+        params: dict[str, object] = {
+            "occurrence": self.occurrence,
+            "capture": True,
+            "move_grounded": True,
         }
+        if self.translation is None:
+            params["to_matrix"] = [list(row) for row in self.matrix]
+        else:
+            params["matrix"] = [
+                [*self.matrix[i][:3], value]
+                for i, value in enumerate(self.translation)
+            ] + [[0, 0, 0, 1]]
+            params["space"] = "local"
+        return {"command": "occurrence.move", "params": params}

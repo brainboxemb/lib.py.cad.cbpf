@@ -504,6 +504,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/pose.py": {
+            "forge.ir.scalar",
             "dataclasses",
             "forge.ir.component",
             "forge.shared.geometry.rotation",
@@ -544,6 +545,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "forge.ir.coordinates",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
             "forge.ir.presentation",
             "forge.ir.sketch",
             "forge.shared.geometry.vector",
@@ -1197,6 +1201,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.ir.parameter_units",
             "forge.backend.solidcraft.configuration",
             "forge.backend.solidcraft.commands.plastic",
             "forge.shared.geometry.faces",

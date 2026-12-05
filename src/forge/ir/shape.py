@@ -1465,8 +1465,7 @@ def _has_extrusion_datum(owner: ShapeIR) -> bool:
         return _has_extrusion_datum(geometry.source)
     if isinstance(geometry, BooleanIR):
         return geometry.operation == "join" and (
-            _has_extrusion_datum(geometry.left)
-            or _has_extrusion_datum(geometry.right)
+            _has_extrusion_datum(geometry.left) or _has_extrusion_datum(geometry.right)
         )
     return isinstance(geometry, (ExtrudeIR, LoftIR))
 

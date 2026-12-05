@@ -94,9 +94,13 @@ from forge.backend.solidcraft.translators.datum import (
     CardinalDatumPlan,
     plan_extrusion_datum,
 )
-from forge.backend.solidcraft.translators.parameters import translate_parameters
+from forge.backend.solidcraft.translators.parameters import (
+    native_scalar,
+    translate_parameters,
+)
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
+from forge.ir.parameter_units import resolve_parameters
 from forge.ir.pose import Matrix4, Pose
 from forge.ir.presentation import MaterialIR
 from forge.ir.profile_selection import PatternProfileSelectionIR
@@ -359,7 +363,11 @@ class SolidCraftBackend(Backend):
                 key = id(component.target)
                 pose = poses[key].apply(component)
                 occurrence = placed[key][1]
-                observed_pose = self._place_occurrence(occurrence, pose)
+                translation = None
+                if resolve_parameters(component.xyz):
+                    x, y, z = (native_scalar(value) for value in component.xyz)
+                    translation = (x, y, z)
+                observed_pose = self._place_occurrence(occurrence, pose, translation)
                 placements.append(PlacementResult(occurrence, observed_pose))
                 poses[key] = pose
                 continue
@@ -485,7 +493,30 @@ class SolidCraftBackend(Backend):
         """Validate every solid/planar group before native edits."""
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
         groups: list[ModelIR] = []
+        placed: set[int] = set()
+        symbolic: set[int] = set()
         for obj in model.objects:
+            if isinstance(obj, OccurrenceIR):
+                if id(obj.source) in symbolic:
+                    raise ForgeError(
+                        "SYMBOLIC_OCCURRENCE_COPY_DEFERRED",
+                        "Copy before applying an editable occurrence placement.",
+                        "backend_translation",
+                    )
+                if id(obj.source) in placed:
+                    placed.add(id(obj))
+            elif isinstance(obj, PlacementIR):
+                key = id(obj.target)
+                editable = bool(resolve_parameters(obj.xyz))
+                if key in symbolic or (editable and key in placed):
+                    raise ForgeError(
+                        "SYMBOLIC_OCCURRENCE_PLACEMENT_DEFERRED",
+                        "Editable translation requires a first identity placement.",
+                        "backend_translation",
+                    )
+                if editable:
+                    symbolic.add(key)
+                placed.add(key)
             if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
                 if roots:
                     groups.append(ModelIR(tuple(roots)))
@@ -539,10 +570,15 @@ class SolidCraftBackend(Backend):
         self._last_commands += (command,)
         return self._payload(self._require_session().call("execute", command.to_dict()))
 
-    def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
+    def _place_occurrence(
+        self,
+        occurrence: int,
+        pose: Pose,
+        translation: tuple[float | str, float | str, float | str] | None = None,
+    ) -> Matrix4:
         """Capture a rigid pose and validate the native column-major response."""
         matrix = pose.matrix()
-        command = PlaceOccurrenceCommand(occurrence, matrix)
+        command = PlaceOccurrenceCommand(occurrence, matrix, translation)
         self._last_commands += (command,)
         observed = self._payload(
             self._require_session().call("execute", command.to_dict())

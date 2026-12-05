@@ -85,3 +85,12 @@ Box support resolver. Two-section lofts contribute the exact symbolic maximum
 of the section distances along their common axis. Loft side or oblique
 support remains explicitly unsupported; native Face selection remains strict.
 The Box+Loft regression exercises current top after independent height edits.
+
+## Implementation checkpoint — occurrence translation
+
+Retain typed length coordinates in PlacementIR. Resolve parameter units in
+ModelIR. A fixed dimensioned expression can use the existing numeric pose
+path; an editable first placement of an identity occurrence sends the native
+relative matrix with expression-valued translation. Validate the observed
+initial rigid pose independently. Reject later placement and copy from an
+editable pose before native edits until the corresponding history is proven.

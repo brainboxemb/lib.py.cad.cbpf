@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from forge import Box, Component, ForgeError
+from forge import Box, Component, ForgeError, Parameter
 from forge.forge import Forge
 from forge.ir import ModelIR, PlacementIR
 from forge.ir.pose import Pose
@@ -122,3 +122,19 @@ def test_invalid_placement_rotation_forms(tmp_path: Path, target, arguments):
     )
     with pytest.raises(ForgeError):
         Forge().load_file_model(path)
+
+
+def test_symbolic_occurrence_position_intent():
+    """Given: A length parameter and a first absolute occurrence placement.
+    When: Inspect the neutral action and its initial numeric pose.
+    Then: The editable expression is retained and its initial pose is exact.
+    """
+    with Component("Part") as part:
+        Box(1, 2, 3)
+    target = part.to_ir()
+    distance = Parameter("distance_mm", 20)
+    action = PlacementIR(target, "at", (distance.ir, 2, 3), (0, 0, 90))
+    model = ModelIR((target, action))
+    assert model.parameters[0].name == "distance_mm"
+    assert action.to_dict(0)["xyz"] == [distance.ir.to_dict(), 2, 3]
+    assert Pose().apply(action).position == (20, 2, 3)
