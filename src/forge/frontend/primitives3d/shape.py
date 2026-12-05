@@ -49,11 +49,13 @@ from forge.ir.shape import (
     ShellIR,
     body_label,
 )
+from forge.ir.sheet_metal import FixedPoint, SheetEdgeFlangeIR, SheetFoldIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
+from forge.shared.geometry.frame import XYZ
 
 if TYPE_CHECKING:
-    from forge.frontend.sketch import Sketch
+    from forge.frontend.sketch import OpenSketchChain, Sketch
 
 
 __all__ = ["Shape"]
@@ -650,6 +652,102 @@ class Shape:
                 name=self.name,
             )
         )
+        register(result, self)
+        return result
+
+    def fold(
+        self,
+        *,
+        line: OpenSketchChain | tuple[FixedPoint, FixedPoint] | list[FixedPoint],
+        angle: Scalar = 90,
+        fixed: FixedPoint | None = None,
+        position: str = "centerline",
+        flip: bool = False,
+    ) -> Shape:
+        """Fold existing sheet material along a straight line.
+
+        Args:
+            line: Completed Sketch.line or two fixed XY/XYZ points.
+            angle: Signed bend angle in degrees.
+            fixed: A fixed point on the side that stays put.
+            position: Bend-zone reference: centerline, start, end or mould.
+            flip: Reverse the bend direction.
+
+        Returns:
+            The same sheet body with its authored fold history.
+        """
+        from forge.frontend.sketch import OpenSketchChain
+
+        require_application(self)
+        if isinstance(line, OpenSketchChain):
+            owner = line._owner
+            require_application(owner)
+            sketch = owner.to_ir()
+            if sketch.open_chain is not line._intent:
+                raise ForgeError(
+                    "INVALID_SHEET_METAL",
+                    "Expected the exact completed fold line.",
+                    "model_definition",
+                )
+            intent = SheetFoldIR(
+                self._intent, sketch, dimension_value(angle), fixed, position, flip
+            )
+            result = Shape(ShapeIR(intent, name=self.name))
+            register(result, self, owner)
+            return result
+        if not isinstance(line, (list, tuple)) or len(line) != 2:
+            raise ForgeError(
+                "INVALID_SHEET_METAL",
+                "Fold requires a sketch line or two fixed points.",
+                "model_definition",
+            )
+        intent = SheetFoldIR(
+            self._intent, (line[0], line[1]), dimension_value(angle), fixed, position, flip
+        )
+        result = Shape(ShapeIR(intent, name=self.name))
+        register(result, self)
+        return result
+
+    def flange(
+        self,
+        *,
+        edges: list[XYZ] | tuple[XYZ, ...],
+        height: Scalar,
+        angle: Scalar = 90,
+        height_from: str | None = None,
+        position: str | None = None,
+        flip: bool = False,
+    ) -> Shape:
+        """Add native edge flanges to existing sheet material.
+
+        Args:
+            edges: Fixed XYZ points on sheet edges.
+            height: Positive flange height in mm.
+            angle: Signed authored bend angle in degrees.
+            height_from: Optional outer, inner or tangent height origin.
+            position: Optional bend position relative to the selected edge.
+            flip: Reverse the flange direction.
+
+        Returns:
+            The same sheet body with its authored flange history.
+        """
+        require_application(self)
+        if not isinstance(edges, (tuple, list)):
+            raise ForgeError(
+                "INVALID_SHEET_METAL",
+                "Sheet flange requires nonempty fixed XYZ edge picks.",
+                "model_definition",
+            )
+        intent = SheetEdgeFlangeIR(
+            self._intent,
+            tuple(edges),
+            dimension_value(height),
+            dimension_value(angle),
+            height_from,
+            position,
+            flip,
+        )
+        result = Shape(ShapeIR(intent, name=self.name))
         register(result, self)
         return result
 

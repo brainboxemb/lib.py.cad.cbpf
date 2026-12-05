@@ -20,7 +20,13 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "ir/sheet_metal.py": {
+            "__future__",
             "dataclasses",
+            "typing",
+            "forge.ir.operations.origin",
+            "forge.ir.primitives2d.contour",
+            "forge.ir.shape",
+            "forge.shared.geometry.frame",
             "forge.ir.coordinates",
             "forge.ir.dimensions",
             "forge.ir.scalar",
