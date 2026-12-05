@@ -65,9 +65,11 @@ is `8d2c2286088666e0aae9e5f70ebec8af024960ec`, source
 Full PR qualification: 1181 unit, 68 integration and 425 native passes;
 442 native collected, 17 omitted including 14 retired. The consolidated
 132 TEST identities and 307 concrete verification links are preserved.
-S95 parity audit is next; #210, #435 and #440 are concrete consumer concerns,
-not implicit approval of implementation. #294 remains open for actual MFT
-consumer qualification; #302 and #349 retain their separate scopes.
+S95 parity audit is next. The [live consumer blocker register](design/consumer-blockers.md)
+separates confirmed upstream failures, parity gaps, accepted Forge capabilities
+and catalog-only qualification. #210, #435, #436, #440 and #349 are concrete
+consumer concerns, not implicit approval of implementation. #294 remains open
+for actual MFT consumer qualification; #302 retains its separate scope.
 
 DEV S90 already supports nested Component/@component, linked occurrences,
 explicit placement/move/rotate, child feature references and configuration.
