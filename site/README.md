@@ -77,3 +77,15 @@ manifests, incomplete HTML or output digest mismatches trigger a fresh lane
 render. Current is always rebuilt, redirects regenerated, and the publication
 freshness guard remains authoritative. A new accepted evidence revision can
 invalidate the entire history lane; no per-step cache is assumed.
+
+## Exact-ref shallow checkout (Change 0199)
+
+The Pages workflow checks out the executable renderer at depth 1 and fetches
+only the main/dev source tips, available build/main/dev/pr evidence tips,
+gh-pages tip, immutable snapshot tags and missing exact commits referenced
+by retained manifests and snapshot indices. No unrelated branches or full
+history are necessary. Run `python -m forge_dev_tools.pages.prepare_checkout --repo .`
+on a fresh shallow checkout to obtain the same data. The publisher refreshes
+only the gh-pages tip and preserves its non-force update and source freshness
+checks. Older main/snapshot renderers retain their original bootstrap until
+reviewed promotion.
