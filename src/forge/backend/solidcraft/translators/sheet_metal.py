@@ -8,7 +8,7 @@ from forge.backend.solidcraft.commands.sheet_metal import (
 )
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.scalar import scalar_value
-from forge.ir.sheet_metal import SheetBaseIR
+from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
 from forge.ir.sketch import SketchIR
 
 
@@ -21,9 +21,19 @@ class SheetPlan:
     command: SheetFlangeCommand
 
 
-def translate_sheet_base(intent: SheetBaseIR, name: str | None = None) -> SheetPlan:
+def translate_sheet_base(
+    intent: SheetBaseIR | SheetContourFlangeIR, name: str | None = None
+) -> SheetPlan:
     """Keep scalar expressions and the exact sketch and rule identities."""
     rule = intent.rule
+    if isinstance(intent, SheetContourFlangeIR):
+        sketch = intent.contour
+        command = SheetFlangeCommand(
+            rule.name, name, distance=native_scalar(intent.distance), flip=intent.flip, reverse=intent.reverse
+        )
+    else:
+        sketch = intent.blank
+        command = SheetFlangeCommand(rule.name, name)
     return SheetPlan(
         SheetRuleCommand(
             rule.name,
@@ -36,6 +46,6 @@ def translate_sheet_base(intent: SheetBaseIR, name: str | None = None) -> SheetP
                 scalar_value(rule.k_factor),
             ),
         ),
-        intent.blank,
-        SheetFlangeCommand(rule.name, name),
+        sketch,
+        command,
     )

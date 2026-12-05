@@ -6,6 +6,8 @@ from forge.backend.solidcraft.commands import Command
 from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
     SketchFinishCommand,
+    SketchPolylineCommand,
+    SketchTangentArcCommand,
 )
 from forge.backend.solidcraft.faces import NativeFace
 from forge.backend.solidcraft.translators.datum import CardinalDatumPlan
@@ -34,6 +36,8 @@ from forge.backend.solidcraft.translators.primitives2d.text import (
     require_text_sketch,
 )
 from forge.backend.solidcraft.translators.sketch_pattern import translate_pattern
+from forge.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from forge.ir.scalar import scalar_value
 from forge.ir.shape import Face, Reference
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -133,6 +137,8 @@ class SketchTranslator:
         else:
             create = SketchCreateCommand(sketch.name, sketch.plane.value)
         commands: list[Command] = [create]
+        if sketch.open_chain is not None:
+            commands.extend(_translate_open_chain(sketch.open_chain))
         for entity in sketch.entities:
             translator = self._translators.get(type(entity))
             if translator is None:
@@ -149,3 +155,21 @@ class SketchTranslator:
         commands.extend(translate_pattern(pattern) for pattern in sketch.patterns)
         commands.append(SketchFinishCommand())
         return commands
+
+
+def _translate_open_chain(chain: OpenChainIR) -> list[Command]:
+    commands: list[Command] = []
+    for i, segment in enumerate(chain.segments):
+        start, end = chain.points[i:i + 2]
+        if isinstance(segment, TangentArcSegmentIR):
+            commands.append(SketchTangentArcCommand(
+                chain.segments[i - 1].name,
+                (scalar_value(end[0]), scalar_value(end[1])),
+                segment.name,
+            ))
+        else:
+            points = tuple((native_scalar(p[0]), native_scalar(p[1])) for p in (start, end))
+            commands.append(SketchPolylineCommand(
+                points, (segment.name,), closed=False, continuation=bool(commands), connect=True
+            ))
+    return commands

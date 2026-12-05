@@ -186,7 +186,7 @@ def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> 
         ("thickness", "bend_radius", "k_factor"), command.expected, strict=True
     ):
         value = values.get(name)
-        if type(value) not in (int, float) or not math.isclose(
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isclose(
             value, expected, rel_tol=1e-8, abs_tol=1e-8
         ):
             raise _invalid("Invalid evaluated native sheet rule value.")

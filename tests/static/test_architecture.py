@@ -6,6 +6,13 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "ir/primitives2d/open_chain.py": {
+            "dataclasses",
+            "forge.ir.dimensions",
+            "forge.ir.primitives2d.contour",
+            "forge.ir.primitives2d.profile",
+            "forge.ir.scalar",
+        },
         "ir/sheet_metal.py": {
             "dataclasses",
             "forge.ir.coordinates",
@@ -673,6 +680,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.plane",
             "forge.ir.sketch",
             "forge.ir.sheet_metal",
+            "forge.frontend.primitives2d.path_elements",
+            "forge.ir.primitives2d.contour",
+            "forge.ir.primitives2d.open_chain",
         },
         "frontend/primitives2d/__init__.py": {
             "forge.frontend.primitives2d.text",
@@ -1170,6 +1180,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry.plane",
             "forge.ir.shape",
+            "forge.ir.primitives2d.open_chain",
         },
         "ir/operations/__init__.py": set(),
         "ir/operations/origin.py": {
@@ -1615,6 +1626,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.backend.solidcraft.faces",
             "forge.ir.shape",
+            "forge.ir.primitives2d.open_chain",
         },
         "backend/solidcraft/translators/primitives3d/__init__.py": set(),
         "backend/solidcraft/translators/primitives2d/__init__.py": set(),

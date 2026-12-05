@@ -62,7 +62,7 @@ from forge.ir.shape import (
     ShapeIR,
     ShellIR,
 )
-from forge.ir.sheet_metal import SheetBaseIR
+from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 from forge.shared.geometry.frame import Frame
@@ -438,7 +438,7 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
-        if isinstance(geometry, SheetBaseIR):
+        if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
             if position != (0, 0, 0):
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",

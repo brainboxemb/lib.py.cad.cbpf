@@ -36,22 +36,39 @@ class SheetFlangeCommand(Command):
     rule: str
     body_name: str | None = None
     sketch: int | None = None
+    distance: float | str | None = None
+    flip: bool = False
+    reverse: bool = False
+    curves: tuple[str, ...] = ()
 
-    def bind_sketch(self, identity: int) -> "SheetFlangeCommand":
+    def bind_sketch(
+        self, identity: int, curves: tuple[str, ...] = ()
+    ) -> "SheetFlangeCommand":
         """Bind the independently observed completed native sketch."""
         if type(identity) is not int or identity < 0:
             raise ValueError("Invalid native sheet sketch identity.")
-        return replace(self, sketch=identity)
+        if (self.distance is None) != (not curves) or len(set(curves)) != len(curves):
+            raise ValueError("Invalid observed contour curve identities.")
+        return replace(self, sketch=identity, curves=curves)
 
     def to_dict(self) -> dict[str, object]:
         """Return the native flange request with no active-rule fallback."""
         if self.sketch is None:
             raise ValueError("Native sheet sketch has not been bound.")
         params: dict[str, object] = {
-            "type": "base",
+            "type": "base" if self.distance is None else "contour",
             "sketch": self.sketch,
             "rule": self.rule,
         }
+        if self.distance is not None:
+            if not self.curves:
+                raise ValueError("Contour flange requires observed curves.")
+            params["curves"] = list(self.curves)
+            params["distance"] = self.distance
+            if self.flip:
+                params["flip"] = True
+            if self.reverse:
+                params["reverse"] = True
         if self.body_name is not None:
             params["body_name"] = self.body_name
         return {"command": "sheet.flange", "params": params}

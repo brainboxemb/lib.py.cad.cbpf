@@ -410,6 +410,7 @@ class SketchPolylineCommand(SketchEntityCommand):
     closed: bool = True
     continuation: bool = False
     preserve_vertices: bool = False
+    connect: bool | None = None
 
     @property
     def curve_count(self) -> int:
@@ -441,9 +442,43 @@ class SketchPolylineCommand(SketchEntityCommand):
 
     def to_dict(self) -> dict[str, object]:
         """Return a single native polyline request."""
+        params: dict[str, object] = {"points": [list(p) for p in self.points], "closed": self.closed}
+        if self.connect is not None:
+            params["connect"] = self.connect
+        return {"command": "sketch.line", "params": params}
+
+
+@dataclass(frozen=True)
+class SketchTangentArcCommand(SketchEntityCommand):
+    """Native tangent arc bound to the observed preceding line."""
+
+    curve_count = 1
+    preceding: str
+    end: tuple[float, float]
+    name: str
+    curve: str | None = None
+
+    @property
+    def semantic_names(self) -> tuple[str, ...]:
+        return (self.name,)
+
+    @property
+    def continues_boundary(self) -> bool:
+        return True
+
+    def bind_curves(self, bindings: dict[str, str]) -> SketchTangentArcCommand:
+        return replace(self, curve=bindings[self.preceding])
+
+    def to_dict(self) -> dict[str, object]:
+        if self.curve is None:
+            raise ValueError("Tangent arc requires the observed preceding line.")
         return {
-            "command": "sketch.line",
-            "params": {"points": [list(p) for p in self.points], "closed": self.closed},
+            "command": "sketch.arc.tangent",
+            "params": {
+                "start": f"{self.curve}.end",
+                "curve": self.curve,
+                "end": list(self.end),
+            },
         }
 
 

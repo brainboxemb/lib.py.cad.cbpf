@@ -77,5 +77,35 @@ class SheetBaseIR:
         }
 
 
+@dataclass(frozen=True)
+class SheetContourFlangeIR:
+    """Native sheet swept along a connected open sketch chain."""
+
+    contour: SketchIR
+    rule: SheetRuleIR
+    distance: ScalarValue
+    flip: bool = False
+    reverse: bool = False
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.contour, SketchIR) or self.contour.open_chain is None:
+            raise _invalid("Contour flange requires one open sketch chain.")
+        if not isinstance(self.rule, SheetRuleIR):
+            raise _invalid("Expected a typed sheet rule.")
+        object.__setattr__(self, "distance", positive_scalar_dimension(self.distance, "distance"))
+        if not isinstance(self.flip, bool) or not isinstance(self.reverse, bool):
+            raise _invalid("Expected boolean contour flange orientation.")
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "type": "sheet_contour_flange",
+            "contour": self.contour.to_dict(),
+            "rule": self.rule.to_dict(),
+            "distance": dimension_dict(self.distance),
+            "flip": self.flip,
+            "reverse": self.reverse,
+        }
+
+
 def _invalid(message: str) -> ForgeError:
     return ForgeError("INVALID_SHEET_METAL", message, "model_definition")
