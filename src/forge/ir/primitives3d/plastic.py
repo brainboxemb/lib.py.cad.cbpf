@@ -100,7 +100,9 @@ class PlasticIR(SourceOperationIR):
     feature: PlasticSpec
     position: XYZ
     face: Face | None = None
-    authored_source: object | None = dataclass_field(default=None, compare=False, repr=False)
+    authored_source: object | None = dataclass_field(
+        default=None, compare=False, repr=False
+    )
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""

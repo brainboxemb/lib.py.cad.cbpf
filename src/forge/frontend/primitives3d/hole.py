@@ -122,9 +122,7 @@ class Hole:
         raise _invalid("Place the hole first.")
 
     def _source_key(self) -> object:
-        raise ForgeError(
-            "INVALID_FEATURE", "Place the hole first.", "model_definition"
-        )
+        raise ForgeError("INVALID_FEATURE", "Place the hole first.", "model_definition")
 
 
 @dataclass(frozen=True, init=False)

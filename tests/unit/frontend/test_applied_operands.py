@@ -15,7 +15,9 @@ def _state():
     assert scope is not None
     return (
         tuple((key, id(value)) for key, value in scope.roots.items()),
-        tuple((key, id(value), id(owner)) for key, (value, owner) in scope.owners.items()),
+        tuple(
+            (key, id(value), id(owner)) for key, (value, owner) in scope.owners.items()
+        ),
     )
 
 

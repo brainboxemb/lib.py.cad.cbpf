@@ -778,7 +778,9 @@ class Shape:
             )
             if receiver is not previous:
                 raise ForgeError(
-                    "INVALID_FEATURE", "Invalid applied receiver chain.", "model_definition"
+                    "INVALID_FEATURE",
+                    "Invalid applied receiver chain.",
+                    "model_definition",
                 )
             previous = intent
         intents, scope = prepare_capture(application.steps)
@@ -795,9 +797,7 @@ class Shape:
                 for intermediate in results[:-1]:
                     track_owned(intermediate)
                     track_owned(intermediate.to_ir())
-                register(
-                    final, self, *application.consumed, intent=final.to_ir()
-                )
+                register(final, self, *application.consumed, intent=final.to_ir())
                 if scope is not None:
                     scope._intent = final.to_ir()
         except BaseException:
