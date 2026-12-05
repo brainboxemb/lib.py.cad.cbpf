@@ -100,7 +100,7 @@ def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, _Pose]:
         elif isinstance(item, OccurrenceIR):
             if id(item.source) not in poses:
                 raise _invalid("Linked datum occurrence must retain its source.")
-            poses[id(item)] = poses[id(item.source)]
+            poses[id(item)] = poses[id(item.source)] if item.inherit_pose else _Pose()
         elif isinstance(item, PlacementIR):
             if id(item.target) not in poses:
                 raise _invalid("Missing earlier occurrence placement.")

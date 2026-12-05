@@ -45,3 +45,7 @@ The decorated class is currently replaced by a function, and root discovery uses
 ## Reconciliation
 
 Adopt dev d5828fac (Changes 0201 and 0203, Hugo/native specification navigation). Rename this proposal from 0203 to 0204 to avoid duplicate change IDs. Preserve all upstream Pages/module files without modifications. No archived S99 changes.
+
+## Checkpoint A — neutral pose policy
+
+Implement optional inherit_pose=False on exact definition links; old copy JSON remains identical. Update numeric and symbolic datum folds and SolidCraft preflight. Existing three-phase native copy realizes identity without a synthetic reset. Tests distinguish copy-time rotation and fresh identity, including independent editable translations. Source qualification required.
