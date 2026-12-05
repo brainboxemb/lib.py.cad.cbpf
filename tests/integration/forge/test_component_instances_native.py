@@ -309,9 +309,7 @@ def _verify_rail(forge, backend, query, parts, linked, rail):
         {
             "bodies": [housing.bodies[0]],
             "clouds": False,
-            "rays": [
-                {"origin": [x, 0, 20], "dir": [0, 0, -1]} for x in (0, 14.5, 19)
-            ],
+            "rays": [{"origin": [x, 0, 20], "dir": [0, 0, -1]} for x in (0, 14.5, 19)],
         },
     )["hits"]
     assert [hit["point"][2] for hit in hits] == pytest.approx(
