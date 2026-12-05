@@ -7,6 +7,7 @@ from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.forge import Forge
 
 
+@pytest.mark.verifies("VER-SOLPAT-COMPOSED-BINDING", id="TEST-SOLPAT-COMPOSED-BINDING")
 def test_composed_cut_binds_ordered_observed_features():
     """Given: A reusable placed cylinder/frustum union selected by identity.
     When: Translate its subtraction and rectangular feature pattern.
@@ -40,6 +41,9 @@ def test_composed_cut_binds_ordered_observed_features():
         command.bind_features(("Cylinder1", "Cylinder1"))
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPOSED-SYMBOLIC", id="TEST-SOLPAT-COMPOSED-SYMBOLIC"
+)
 def test_symbolic_placed_composed_cut_retains_offsets():
     """Given: A model with symbolic cutter dimensions and group placement.
     When: The exact cut is lowered to direct native features.
@@ -73,6 +77,7 @@ body = body.rectangular_pattern(bore, count=(3, 2), spacing=20, plane=Plane.XZ)
     assert cylinder["height"] == "straight_mm"
 
 
+@pytest.mark.verifies("VER-SOLPAT-COMPOSED-SCOPE", id="TEST-SOLPAT-COMPOSED-SCOPE")
 def test_composed_cut_scope_does_not_change_other_booleans():
     """Given: An unpatterned cut, a mixed Boolean tool and a circular request.
     When: Translate their native operations.

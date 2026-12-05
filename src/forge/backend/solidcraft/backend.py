@@ -825,7 +825,7 @@ class SolidCraftBackend(Backend):
                         )
                         if joined is None:
                             raise self._invalid("Missing observed join edge.")
-                        indices = (joined,)
+                        indices: tuple[int, ...] = (joined,)
                     elif member.kind == "pair" and any(
                         face not in CARDINAL_FACES for face in member.faces
                     ):

@@ -10,6 +10,7 @@ from forge_dev_tools.pr_output import (
     PROutput,
     StaleEvidence,
     extract_evidence,
+    main,
     resolve_claim,
 )
 
@@ -90,11 +91,14 @@ def test_replacement_isolated_and_claim_guard(monkeypatch, tmp_path: Path) -> No
     publisher = PROutput(REPO, root)
     claim = {"status": "claimed", "pr": 1}
     monkeypatch.setattr(publisher, "claim", lambda: claim)
-    publisher.replace(output, claim)
+    assert publisher.replace(output, claim) is True
     assert _git(origin, "show", "build/pr:owner.json") == "first"
+    first = _git(origin, "rev-parse", "build/pr")
+    assert publisher.replace(output, claim) is False
+    assert _git(origin, "rev-parse", "build/pr") == first
     (output / "old.json").unlink()
     (output / "owner.json").write_text("second", encoding="utf-8")
-    publisher.replace(output, claim)
+    assert publisher.replace(output, claim) is True
     assert _git(origin, "show", "build/pr:owner.json") == "second"
     assert "old.json" not in _git(origin, "ls-tree", "--name-only", "build/pr")
     for lane in ("main", "dev"):
@@ -104,6 +108,53 @@ def test_replacement_isolated_and_claim_guard(monkeypatch, tmp_path: Path) -> No
     with pytest.raises(RuntimeError, match="claim changed"):
         publisher.replace(output, claim)
     assert _git(origin, "show", "build/pr:owner.json") == "second"
+
+
+def test_publish_from_shallow_trusted_checkout(monkeypatch, tmp_path: Path) -> None:
+    origin = tmp_path / "origin.git"
+    source = tmp_path / "source"
+    checkout = tmp_path / "checkout"
+    _git(tmp_path, "init", "--bare", str(origin))
+    _git(tmp_path, "init", "-b", "main", str(source))
+    _git(source, "config", "user.name", "Test")
+    _git(source, "config", "user.email", "test@example.invalid")
+    path = source / "source.txt"
+    path.write_text("first", encoding="utf-8")
+    _git(source, "add", ".")
+    _git(source, "commit", "-m", "first")
+    path.write_text("second", encoding="utf-8")
+    _git(source, "commit", "-am", "second")
+    _git(source, "remote", "add", "origin", str(origin))
+    _git(source, "push", "origin", "HEAD:main", "HEAD:build/dev")
+    _git(
+        tmp_path, "clone", "--depth", "1", "-b", "main", origin.as_uri(), str(checkout)
+    )
+    assert _git(checkout, "rev-parse", "--is-shallow-repository") == "true"
+
+    publisher = PROutput(REPO, checkout)
+    claim = {"status": "unclaimed", "claims": []}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    assert publisher.publish() is True
+    first = _git(origin, "rev-parse", "build/pr")
+    assert publisher.publish() is False
+    assert _git(origin, "rev-parse", "build/pr") == first
+    claim = {"status": "conflict", "claims": [1, 2]}
+    assert publisher.publish() is True
+    assert json.loads(_git(origin, "show", "build/pr:owner.json")) == claim
+    assert _git(origin, "show", "build/dev:source.txt") == "second"
+    assert _git(checkout, "rev-parse", "HEAD") == _git(origin, "rev-parse", "main")
+
+
+@pytest.mark.parametrize("changed", [True, False])
+def test_main_reports_successful_evidence_change(monkeypatch, tmp_path, changed):
+    output = tmp_path / "github-output"
+    output.write_text("previous=value\n", encoding="utf-8")
+    monkeypatch.setenv("GITHUB_REPOSITORY", REPO)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    monkeypatch.setattr(PROutput, "publish", lambda self: changed)
+    main()
+    expected = "true" if changed else "false"
+    assert output.read_text(encoding="utf-8") == f"previous=value\nchanged={expected}\n"
 
 
 def _archive(entries: dict[str, str]) -> bytes:

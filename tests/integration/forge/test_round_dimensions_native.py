@@ -3,19 +3,23 @@
 import math
 
 import pytest
-from test_parameters_native import _query, _runtime, _table
 
 from forge import BOTTOM, Circle2D, Cone, Cylinder, Parameter, Sphere
-from forge.backend.solidcraft import SolidCraftBackend
-from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
 @pytest.mark.parametrize(
     "kind", ["circle_r", "cylinder_r", "sphere_d", "cone_r", "cone_top_r"]
 )
-def test_round_size_saved_parameter_edit(kind):
-    output, command = _runtime("round_size_" + kind)
+@pytest.mark.verifies("VER-SC-ROUND-SAVED-EDIT", id="TEST-SC-ROUND-SAVED-EDIT")
+def test_round_size_saved_parameter_edit(
+    kind, native_case, native_query, forge_session
+):
+    """Given: A round primitive authored through an alternate size convention.
+    When: Save, reopen and edit the single driving size parameter.
+    Then: The closed solid retains the bottom datum and analytic geometry.
+    """
+    output, command = native_case("round_size_" + kind)
     size = Parameter("size_mm", 10)
     if kind == "circle_r":
         shape = Circle2D(r=size).extrude(20)
@@ -27,20 +31,16 @@ def test_round_size_saved_parameter_edit(kind):
         shape = Cone(r=size, top_d=10, h=20, anchor=BOTTOM)
     else:
         shape = Cone(d=40, top_r=size, h=20, anchor=BOTTOM)
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
+    with forge_session(output, command) as (forge, backend):
         forge.execute(ModelIR((shape.to_ir(),)))
-        assert set(_table(backend)) == {"size_mm"}
+        table = native_query(backend, "parameters.list", {"filter": "user"})
+        assert table["cycles"] == []
+        assert {row["name"] for row in table["parameters"]} == {"size_mm"}
         forge.save(output / "model.sc")
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
+    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
         for value in (10, 14):
-            changed = _query(
+            changed = native_query(
                 reopened,
                 "parameters.change",
                 {"name": "size_mm", "expression": value},
@@ -61,5 +61,7 @@ def test_round_size_saved_parameter_edit(kind):
             assert body.volume_mm3 == pytest.approx(volume)
             assert body.minimum == pytest.approx((-radius, -radius, 0), abs=1e-6)
             assert body.maximum == pytest.approx((radius, radius, height), abs=1e-6)
-            assert set(_table(reopened)) == {"size_mm"}
+            table = native_query(reopened, "parameters.list", {"filter": "user"})
+            assert table["cycles"] == []
+            assert {row["name"] for row in table["parameters"]} == {"size_mm"}
         fresh.save(output / "edited.sc")

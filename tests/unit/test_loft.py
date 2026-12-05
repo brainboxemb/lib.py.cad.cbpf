@@ -10,6 +10,7 @@ from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-LOFT-INTENT", id="TEST-LOFT-INTENT")
 def test_loft_consumes_both_roots_and_preserves_symbolic_sections():
     height = Parameter("height_mm", 12)
     with collect_roots() as roots:
@@ -39,6 +40,7 @@ def test_loft_consumes_both_roots_and_preserves_symbolic_sections():
 
 
 @pytest.mark.parametrize("operation", ["join", "cut"])
+@pytest.mark.verifies("VER-LOFT-APPLIED-PLAN", id="TEST-LOFT-APPLIED-PLAN")
 def test_direct_loft_binds_exact_receiver(operation):
     body = Box(40, 40, 10, name="Base")
     with Sketch("Foot") as foot:
@@ -55,6 +57,7 @@ def test_direct_loft_binds_exact_receiver(operation):
     assert plan[1].command.operation == operation
 
 
+@pytest.mark.verifies("VER-LOFT-INVALID", id="TEST-LOFT-INVALID")
 def test_loft_rejects_ambiguous_sections():
     with Sketch("Foot") as foot:
         Circle2D(r=8)
