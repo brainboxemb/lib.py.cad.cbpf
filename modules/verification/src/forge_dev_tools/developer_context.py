@@ -87,7 +87,9 @@ def source_context(
             "backends": [],
             "verifications": [],
             "tests": [],
-            "warnings": ["No explicit mapping for this source; impact remains unknown."],
+            "warnings": [
+                "No explicit mapping for this source; impact remains unknown."
+            ],
         }
     result["revision"] = identity
     result["requirements"] = _requirements(root, result["specifications"])
@@ -117,13 +119,10 @@ def select_context(
     }
     if len(api_seeds) > 1:
         raise ValueError(
-            "Ambiguous public source; choose an API ID: "
-            + ", ".join(sorted(api_seeds))
+            "Ambiguous public source; choose an API ID: " + ", ".join(sorted(api_seeds))
         )
     family_seeds = {
-        row["key"]
-        for row in specs["families"]
-        if query in (row["key"], row["source"])
+        row["key"] for row in specs["families"] if query in (row["key"], row["source"])
     }
     node = query.partition("[")[0] if "::" in query else query
     test_seeds = {
@@ -547,11 +546,15 @@ def _markdown(
             else:
                 yield f"{prefix}- **{label}:** {item}"
     elif isinstance(value, list):
-        if grouped and value and all(
-            isinstance(item, dict)
-            and "source" in item
-            and any(key in item for key in ("id", "key", "symbol"))
-            for item in value
+        if (
+            grouped
+            and value
+            and all(
+                isinstance(item, dict)
+                and "source" in item
+                and any(key in item for key in ("id", "key", "symbol"))
+                for item in value
+            )
         ):
             yield from _grouped_sources(value, depth, source_base)
             return
