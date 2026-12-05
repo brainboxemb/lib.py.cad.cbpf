@@ -10,8 +10,8 @@ from forge.frontend.primitives2d.path_elements import (
     Close,
     LineBy,
     LineTo,
+    NormalizedSegment,
     Start,
-    _NormalizedSegment,
     _initial_point,
     _invalid,
     _point,
@@ -49,7 +49,7 @@ def _normalize(elements: Sequence[PathElement]) -> ContourIR:
     radii: list[float | ScalarIR | None] = [
         dimension_value(start.radius) if start.radius is not None else None
     ]
-    segments: list[_NormalizedSegment] = []
+    segments: list[NormalizedSegment] = []
     for element in elements[1:-1]:
         if not isinstance(element, (LineTo, LineBy, ArcTo, ArcBy)):
             raise _invalid("Only line and arc elements may occur inside a path.")
@@ -76,7 +76,7 @@ def _normalize(elements: Sequence[PathElement]) -> ContourIR:
         radii.pop()
     else:
         radii[-1] = dimension_value(close.radius) if close.radius is not None else None
-        segments.append(_NormalizedSegment(points[0], close.name))
+        segments.append(NormalizedSegment(points[0], close.name))
     vertex_names = allocate_names(
         ("vertex",) * len(points), (start.name, *((None,) * (len(points) - 1)))
     )

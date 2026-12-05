@@ -12,7 +12,7 @@ Point = tuple[float | ScalarIR, float | ScalarIR]
 
 
 @dataclass(frozen=True)
-class _NormalizedSegment:
+class NormalizedSegment:
     """One exact endpoint and optional arc/transition intent."""
 
     end: Point
@@ -70,9 +70,9 @@ class LineTo:
         self.radius = radius
         self.name = name
 
-    def _normalize_from(self, current: Point) -> _NormalizedSegment:
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
         radius = dimension_value(self.radius) if self.radius is not None else None
-        return _NormalizedSegment(_point((self.x, self.y)), self.name, radius=radius)
+        return NormalizedSegment(_point((self.x, self.y)), self.name, radius=radius)
 
 class LineBy:
     """Draw a line by a relative XY displacement."""
@@ -98,10 +98,10 @@ class LineBy:
         self.radius = radius
         self.name = name
 
-    def _normalize_from(self, current: Point) -> _NormalizedSegment:
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
         radius = dimension_value(self.radius) if self.radius is not None else None
         end = _add(current, _point((self.dx, self.dy)))
-        return _NormalizedSegment(end, self.name, radius=radius)
+        return NormalizedSegment(end, self.name, radius=radius)
 
 class Right(LineBy):
     """Draw a relative line right along a sketch axis."""
@@ -192,9 +192,9 @@ class ArcTo:
         self.end = end
         self.name = name
 
-    def _normalize_from(self, current: Point) -> _NormalizedSegment:
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
         end, through = _point(self.end), _point(self.through)
-        return _NormalizedSegment(end, self.name, through)
+        return NormalizedSegment(end, self.name, through)
 
 class ArcBy:
     """Draw an exact circular arc through relative coordinates."""
@@ -217,9 +217,9 @@ class ArcBy:
         self.end = end
         self.name = name
 
-    def _normalize_from(self, current: Point) -> _NormalizedSegment:
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
         end, through = _point(self.end), _point(self.through)
-        return _NormalizedSegment(_add(current, end), self.name, _add(current, through))
+        return NormalizedSegment(_add(current, end), self.name, _add(current, through))
 
 class Close:
     """Close the path with a straight segment if necessary."""
