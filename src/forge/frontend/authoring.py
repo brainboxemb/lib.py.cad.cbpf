@@ -15,6 +15,7 @@ class AuthoringScope:
     roots: dict[int, object] = field(default_factory=dict)
     owners: dict[int, tuple[object, object]] = field(default_factory=dict)
     component: bool = False
+    definitions: dict[tuple[object, ...], object] = field(default_factory=dict)
 
 
 _SCOPE: ContextVar[AuthoringScope | None] = ContextVar("scope", default=None)
@@ -41,6 +42,20 @@ def collect_component() -> Iterator[dict[int, object]]:
         yield scope.roots
     finally:
         _SCOPE.reset(token)
+
+
+def find_definition(key: tuple[object, ...]) -> object | None:
+    """Find a completed reusable definition only in the active owner."""
+    scope = _SCOPE.get()
+    return None if scope is None else scope.definitions.get(key)
+
+
+def remember_definition(key: tuple[object, ...], definition: object) -> None:
+    """Remember a completed local definition for subsequent explicit instances."""
+    scope = _SCOPE.get()
+    if scope is not None:
+        require_copy_source(definition)
+        scope.definitions[key] = definition
 
 
 def require_owned(*objects: object) -> None:
@@ -153,6 +168,7 @@ def atomic_registration() -> Iterator[None]:
         yield
         return
     roots, owners = scope.roots.copy(), scope.owners.copy()
+    definitions = scope.definitions.copy()
     try:
         yield
     except BaseException:
@@ -160,6 +176,8 @@ def atomic_registration() -> Iterator[None]:
         scope.roots.update(roots)
         scope.owners.clear()
         scope.owners.update(owners)
+        scope.definitions.clear()
+        scope.definitions.update(definitions)
         raise
 
 

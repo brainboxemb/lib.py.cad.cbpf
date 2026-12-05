@@ -49,3 +49,7 @@ Adopt dev d5828fac (Changes 0201 and 0203, Hugo/native specification navigation)
 ## Checkpoint A — neutral pose policy
 
 Implement optional inherit_pose=False on exact definition links; old copy JSON remains identical. Update numeric and symbolic datum folds and SolidCraft preflight. Existing three-phase native copy realizes identity without a synthetic reset. Tests distinguish copy-time rotation and fresh identity, including independent editable translations. Source qualification required.
+
+## Checkpoint B — explicit factory operations
+
+Retain marked callable factories and add typed protocol and definition-variant closures. Scope-owned registry uses normalized constructor/field arguments, typed immutable keys and strong symbolic identity references; rejects unsupported mutable/custom instance arguments and variadic constructors without altering legacy calls. Seal first successful instance; restore registry on failed authoring. Fresh links start at identity. Initial variant palette Red/Blue plus opaque hex, legacy handle colors unchanged. Root selection changes and full tests are next; no acceptance claim yet.
