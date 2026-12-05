@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.forge.DEV/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.forge.DEV/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.forge.DEV/dev/history/site.webmanifest" rel="manifest" />
+<title>Shell – Forge history</title>
+  <meta name="description" content="Create an inward shell with exact selected open faces.
+Snapshot step0093 · passed
+API reference · Expected behavior · Verification evidence
+Open tray from forge import Box, Faces model = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) Native model · Geometry verification" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/history/step0093/specifications/features/shell/" itemprop="url" />
+
+<meta property="og:title" content="Shell">
+<meta
+  property="og:description"
+  content="
+    
+      Create an inward shell with exact selected open faces.
+Snapshot step0093 · passed
+API reference · Expected behavior · Verification evidence
+Open tray
+    
+
+from forge import Box, Faces
+
+model = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP)
+  
+    
+
+  
+
+
+Native model · Geometry verification
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/history/step0093/specifications/features/shell/"><meta property="article:section" content="step0093">
+
+
+
+
+	<meta itemprop="name" content="Shell">
+	<meta itemprop="description" content="Create an inward shell with exact selected open faces.
+Snapshot step0093 · passed
+API reference · Expected behavior · Verification evidence
+Open tray from forge import Box, Faces model = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) Native model · Geometry verification">
+	<meta itemprop="wordCount" content="2233">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Shell">
+	<meta name="twitter:description" content="Create an inward shell with exact selected open faces.
+Snapshot step0093 · passed
+API reference · Expected behavior · Verification evidence
+Open tray from forge import Box, Faces model = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) Native model · Geometry verification">
+
+    <link rel="preload" href="/lib.py.cad.forge.DEV/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+    <link href="/lib.py.cad.forge.DEV/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.forge.DEV/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.forge.DEV/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">Forge history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.forge.DEV/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#open-tray">Open tray
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Shell</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.forge.DEV/dev/history/">History overview</a>
+      <a href="/lib.py.cad.forge.DEV/dev/history/step0093/">step0093 overview</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0093/api/">API Reference</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0093/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0093/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0093/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0093/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0093/specifications/">Specifications</a>
+    </nav>
+          <p>Create an inward shell with exact selected open faces.</p>
+<p>Snapshot <strong>step0093</strong> · passed</p>
+<p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="open-tray">Open tray<span class="hx:absolute hx:-mt-20" id="open-tray"></span>
+    <a href="#open-tray" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tray&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/shell_box/model.sc" target="_blank" rel="noopener">Native model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/shell_box/verification.json" target="_blank" rel="noopener">Geometry verification</a></p>
+<p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.forge.DEV/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/shell_box/preview.png" alt="Native model preview"  loading="lazy" /></p>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-shell-inward-wall" class="forge-contract-anchor">Inward wall</span></td>
+					<td>Produce one closed material body with constant inward wall thickness and requested distinct cardinal planar openings.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shell-editable-thickness" class="forge-contract-anchor">Editable thickness</span></td>
+					<td>Preserve editable source dimensions and wall thickness across save and reopen.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shell-opening-validation" class="forge-contract-anchor">Opening validation</span></td>
+					<td>Reject invalid, empty, duplicate or non-cardinal opening selectors and invalid wall thickness at the appropriate boundary.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shell-face-lineage" class="forge-contract-anchor">Face lineage</span></td>
+					<td>INNER identifies the offset of the exact source face, OUTER its surviving exterior and RIM the opening rim. Missing or ambiguous lineage fails rather than selecting another parallel face.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shell-face-attachment" class="forge-contract-anchor">Face attachment</span></td>
+					<td>Attach operations to the exact selected surface and preserve the native attachment and one-sided cut geometry after supported saved edits.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-shell-rim-edge" class="forge-contract-anchor">Rim edge</span></td>
+					<td>Select the common edge of an exact pair of shell-relative faces; supported downstream features persist after saved edits.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0093</strong></p>
+<p>Qualified source: <code>3f3ba4288feacc1dccb8788555b19ffa60e98e36</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="features">Features<span class="hx:absolute hx:-mt-20" id="features"></span>
+    <a href="#features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="features-shell">shell<span class="hx:absolute hx:-mt-20" id="features-shell"></span>
+    <a href="#features-shell" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Remove one or more distinct cardinal faces and retain a constant native inward wall thickness. Openings must resolve to unique actual planar faces.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">shape</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="n">thickness</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Create an open tray.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tray&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>thickness</td>
+					<td>Scalar</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Positive wall thickness in mm.</td>
+			</tr>
+			<tr>
+					<td>open</td>
+					<td><a href="../../../api/geometry/#geometry-faces">Faces</a> | list[<a href="../../../api/geometry/#geometry-faces">Faces</a>] | tuple[<a href="../../../api/geometry/#geometry-faces">Faces</a>, &hellip;]</td>
+					<td>—</td>
+					<td>Faces.TOP</td>
+					<td>Distinct cardinal openings.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. One inward shelled body.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Open tray</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tray&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/shell_box/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/shell_box/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/shell_box/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/api-examples/features.shell/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h3 data-hextra-search-id="body-operations">Body operations<span class="hx:absolute hx:-mt-20" id="body-operations"></span>
+    <a href="#body-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="body-face">face<span class="hx:absolute hx:-mt-20" id="body-face"></span>
+    <a href="#body-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Return a neutral reference to the exact Shape snapshot, not a native face index or a bounds datum. Resolution requires one planar match in the owning component frame. Ambiguous and missing matches fail. Unlike a local TOP datum (body.top), this selector does not choose the highest of multiple parallel faces. Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment. After an inward shell, INNER_* identifies the offset of the original source face, OUTER_* its surviving exterior, and RIM_* the opening rim. These require observed exact native lineage; missing or changed lineage fails rather than falling back to an arbitrary parallel face.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">shape</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">selector</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Select the top of a moved plate.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">face</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>selector</td>
+					<td><a href="../../../api/geometry/#geometry-faces">Faces</a></td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Cardinal outward normal or explicit shell-relative lineage.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Face. An unresolved native topology reference.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Face-attached through cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Native planar face selection</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">face</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">face</span><span class="o">.</span><span class="n">owner</span> <span class="ow">is</span> <span class="n">plate</span><span class="o">.</span><span class="n">to_ir</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>not verified</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/face_through/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/face_through/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/face_through/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/examples/stub_face_through/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/api-examples/body.face/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/api-examples/body.face/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+</ul>
+<h3 data-hextra-search-id="geometry">Geometry<span class="hx:absolute hx:-mt-20" id="geometry"></span>
+    <a href="#geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="geometry-faces">Faces<span class="hx:absolute hx:-mt-20" id="geometry-faces"></span>
+    <a href="#geometry-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>Type:</strong> Enum</p>
+<p>Select a planar cardinal surface or an explicit source-face lineage after native Shell.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Member</th>
+					<th>Value</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>Faces.TOP</code></td>
+					<td>top</td>
+					<td>Positive Z.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.BOTTOM</code></td>
+					<td>bottom</td>
+					<td>Negative Z.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.LEFT</code></td>
+					<td>left</td>
+					<td>Negative X.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.RIGHT</code></td>
+					<td>right</td>
+					<td>Positive X.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.FRONT</code></td>
+					<td>front</td>
+					<td>Negative Y.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.BACK</code></td>
+					<td>back</td>
+					<td>Positive Y.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.INNER_TOP</code></td>
+					<td>inner_top</td>
+					<td>Inward offset of the source top face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.INNER_BOTTOM</code></td>
+					<td>inner_bottom</td>
+					<td>Inward offset of the source bottom face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.INNER_LEFT</code></td>
+					<td>inner_left</td>
+					<td>Inward offset of the source left face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.INNER_RIGHT</code></td>
+					<td>inner_right</td>
+					<td>Inward offset of the source right face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.INNER_FRONT</code></td>
+					<td>inner_front</td>
+					<td>Inward offset of the source front face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.INNER_BACK</code></td>
+					<td>inner_back</td>
+					<td>Inward offset of the source back face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.OUTER_TOP</code></td>
+					<td>outer_top</td>
+					<td>Surviving exterior of the source top face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.OUTER_BOTTOM</code></td>
+					<td>outer_bottom</td>
+					<td>Surviving exterior of the source bottom face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.OUTER_LEFT</code></td>
+					<td>outer_left</td>
+					<td>Surviving exterior of the source left face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.OUTER_RIGHT</code></td>
+					<td>outer_right</td>
+					<td>Surviving exterior of the source right face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.OUTER_FRONT</code></td>
+					<td>outer_front</td>
+					<td>Surviving exterior of the source front face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.OUTER_BACK</code></td>
+					<td>outer_back</td>
+					<td>Surviving exterior of the source back face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.RIM_TOP</code></td>
+					<td>rim_top</td>
+					<td>Rim at the removed source top face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.RIM_BOTTOM</code></td>
+					<td>rim_bottom</td>
+					<td>Rim at the removed source bottom face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.RIM_LEFT</code></td>
+					<td>rim_left</td>
+					<td>Rim at the removed source left face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.RIM_RIGHT</code></td>
+					<td>rim_right</td>
+					<td>Rim at the removed source right face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.RIM_FRONT</code></td>
+					<td>rim_front</td>
+					<td>Rim at the removed source front face.</td>
+			</tr>
+			<tr>
+					<td><code>Faces.RIM_BACK</code></td>
+					<td>rim_back</td>
+					<td>Rim at the removed source back face.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Select the top face of a plate.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">face</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h4 data-hextra-search-id="geometry-edges">Edges<span class="hx:absolute hx:-mt-20" id="geometry-edges"></span>
+    <a href="#geometry-edges" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>Type:</strong> Value object</p>
+<p>Semantic edge selection in the owning component&rsquo;s coordinates.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;vertical&#39;</span><span class="p">,</span> <span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;parallel&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;pair&#39;</span><span class="p">,</span> <span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;vertices&#39;</span><span class="p">,</span> <span class="s1">&#39;profile&#39;</span><span class="p">,</span> <span class="s1">&#39;between&#39;</span><span class="p">,</span> <span class="s1">&#39;at_start&#39;</span><span class="p">,</span> <span class="s1">&#39;at_end&#39;</span><span class="p">,</span> <span class="s1">&#39;union&#39;</span><span class="p">,</span> <span class="s1">&#39;operation&#39;</span><span class="p">],</span> <span class="n">faces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Faces</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">VertexReference</span> <span class="o">|</span> <span class="n">SegmentReference</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">sides</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">],</span> <span class="n">members</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Edges</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">VERTICAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">HORIZONTAL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">ALL</span><span class="p">:</span> <span class="n">Edges</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>kind</code></td>
+					<td>Literal[&lsquo;vertical&rsquo;, &lsquo;horizontal&rsquo;, &lsquo;all&rsquo;, &lsquo;parallel&rsquo;, &lsquo;faces&rsquo;, &lsquo;pair&rsquo;, &lsquo;points&rsquo;, &lsquo;vertices&rsquo;, &lsquo;profile&rsquo;, &lsquo;between&rsquo;, &lsquo;at_start&rsquo;, &lsquo;at_end&rsquo;, &lsquo;union&rsquo;, &lsquo;operation&rsquo;]</td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td>tuple[Faces, &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>points</code></td>
+					<td>tuple[tuple[float, float, float], &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>direction</code></td>
+					<td>tuple[float, float, float] | None</td>
+			</tr>
+			<tr>
+					<td><code>names</code></td>
+					<td>tuple[str | VertexReference | SegmentReference, &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>sides</code></td>
+					<td>Literal[&lsquo;both&rsquo;]</td>
+			</tr>
+			<tr>
+					<td><code>members</code></td>
+					<td>tuple[Edges, &hellip;]</td>
+			</tr>
+			<tr>
+					<td><code>VERTICAL</code></td>
+					<td>Edges</td>
+			</tr>
+			<tr>
+					<td><code>HORIZONTAL</code></td>
+					<td>Edges</td>
+			</tr>
+			<tr>
+					<td><code>ALL</code></td>
+					<td>Edges</td>
+			</tr>
+	</tbody>
+</table>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_faces</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Faces</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select all boundary edges of unique planar faces.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">parallel</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Axis</span> <span class="o">|</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select straight edges parallel or antiparallel to a direction.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Normalize an orthogonal two-direction edge selector.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_vertices</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">VertexReference</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select extrusion edges from named theoretical vertices.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_profile</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">SegmentReference</span><span class="p">,</span> <span class="n">sides</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select profile boundary edges at the extrusion&rsquo;s extent ends.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Faces</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select an exact boundary between named or explicit planar faces.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">at_start</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">segment</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge at the authored segment start vertex.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">at_end</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">segment</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge at the authored segment end vertex.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">from_operation</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Faces</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Edges</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select current generated-face boundaries of a named operation.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">constituents</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Edges</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Return the flat ordered selectors composing this selection.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Edges</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Retain the semantic selection for inspection.</p>
+<p>Select groups relative to the owning component.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">VERTICAL</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">HORIZONTAL</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">ALL</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">parallel</span><span class="p">(</span><span class="n">Axis</span><span class="o">.</span><span class="n">X</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_faces</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the single shared boundary of two cardinal faces.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">FRONT</span><span class="p">,</span> <span class="n">LEFT</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">FRONT</span> <span class="o">+</span> <span class="n">LEFT</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select authored extrusion edges by names or typed references.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">vertex</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="s2">&#34;b&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_vertices</span><span class="p">(</span><span class="n">vertex</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select matching profile boundary edges on both extrusion ends.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_profile</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="n">sides</span><span class="o">=</span><span class="s2">&#34;both&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_vertices</span><span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the extrusion edge at a directed segment endpoint. Combine selectors with + for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">at_start</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">)</span> <span class="o">+</span> <span class="n">Edges</span><span class="o">.</span><span class="n">at_end</span><span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select generated cap boundaries of a named modifier operation. The body name stays unchanged.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">FRONT</span><span class="p">,</span> <span class="n">RIGHT</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">FRONT</span> <span class="o">+</span> <span class="n">RIGHT</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;outer_corner&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">from_operation</span><span class="p">(</span><span class="s2">&#34;outer_corner&#34;</span><span class="p">,</span> <span class="n">faces</span><span class="o">=</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">,)))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select actual shared edges between a named modifier&rsquo;s generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Polygon2D</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Polygon2D</span><span class="p">([(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;b&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;c&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)),</span> <span class="p">(</span><span class="s2">&#34;d&#34;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))])</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="s2">&#34;b&#34;</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;bevel&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">chamfer</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="s2">&#34;bevel&#34;</span><span class="p">,</span> <span class="s2">&#34;a&#34;</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span>
+</span></span><span class="line"><span class="cl"><span class="n">tray</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">tray</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">Edges</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">OUTER_BACK</span><span class="p">,</span> <span class="n">Faces</span><span class="o">.</span><span class="n">RIM_TOP</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Backend specification — how the contract is realized</summary>
+  <div class="forge-details-body">
+    <h4 data-hextra-search-id="bks-sc-shell-parameters">solidcraft · Parameters<span class="hx:absolute hx:-mt-20" id="bks-sc-shell-parameters"></span>
+    <a href="#bks-sc-shell-parameters" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Execute a native inward shell command retaining the symbolic wall expression and resolved body and opening identities.</p>
+<p>Realizes: <a href="#spec-shell-inward-wall"><code>SPEC-SHELL-INWARD-WALL</code></a>, <a href="#spec-shell-editable-thickness"><code>SPEC-SHELL-EDITABLE-THICKNESS</code></a></p>
+<h4 data-hextra-search-id="bks-sc-shell-lineage">solidcraft · Lineage<span class="hx:absolute hx:-mt-20" id="bks-sc-shell-lineage"></span>
+    <a href="#bks-sc-shell-lineage" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Observe exact source planes before shell and generated feature planes afterward. Bind exact names and reject missing or ambiguous descendant names.</p>
+<p>Realizes: <a href="#spec-shell-face-lineage"><code>SPEC-SHELL-FACE-LINEAGE</code></a>, <a href="#spec-shell-face-attachment"><code>SPEC-SHELL-FACE-ATTACHMENT</code></a>, <a href="#spec-shell-rim-edge"><code>SPEC-SHELL-RIM-EDGE</code></a></p>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>12 verification obligations</strong> · 6 functional specifications · 2 backend specifications</p>
+<p>Snapshot: <strong>step0093</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>3f3ba4288feacc1dccb8788555b19ffa60e98e36</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.54.1.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Frontend intent</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-frontend-intent">
+    <p>Inspect neutral shell intent.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Source identity and named wall parameter are retained.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-FRONTEND-INTENT</code></p>
+<p>Verifies: <code>features.shell</code>, <a href="#spec-shell-editable-thickness"><code>SPEC-SHELL-EDITABLE-THICKNESS</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/frontend/test_shell.py#L10" target="_blank" rel="noopener">TEST-SHELL-FRONTEND-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_shell_preserves_source_and_symbolic_thickness</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid opening</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">5 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-invalid-opening">
+    <p>Construct shell with invalid opening selectors.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Each of five invalid selectors raises ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-INVALID-OPENING</code></p>
+<p>Verifies: <a href="#spec-shell-opening-validation"><code>SPEC-SHELL-OPENING-VALIDATION</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/frontend/test_shell.py#L28" target="_blank" rel="noopener">TEST-SHELL-INVALID-OPENING</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_opening[Faces.INNER_BOTTOM]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_opening[opening0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_opening[opening1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_opening[opening2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_opening[top]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid thickness</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">3 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-invalid-thickness">
+    <p>Construct shell with invalid wall dimensions.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Zero, negative and boolean wall values raise ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-INVALID-THICKNESS</code></p>
+<p>Verifies: <a href="#spec-shell-opening-validation"><code>SPEC-SHELL-OPENING-VALIDATION</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/frontend/test_shell.py#L41" target="_blank" rel="noopener">TEST-SHELL-INVALID-THICKNESS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_thickness[-1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_thickness[0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_invalid_shell_thickness[True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Shell wire binding</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-shell-wire-binding">
+    <p>Serialize the bound shell command.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact native command, body and two face names match independently specified values.</li>
+<li>Thickness is the named parameter, direction is inside and tangent chain is false.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-SHELL-WIRE-BINDING</code></p>
+<p>Verifies: <a href="#bks-sc-shell-parameters"><code>BKS-SC-SHELL-PARAMETERS</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/backend/test_shell_binding.py#L18" target="_blank" rel="noopener">TEST-SC-SHELL-WIRE-BINDING</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_shell_binding.py::test_shell_binds_symbolic_thickness</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Shell invalid bindings</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-shell-invalid-bindings">
+    <p>Bind incomplete or duplicate identities and attempt serialization without a required binding.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>All invalid bindings raise ValueError before execution.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-SHELL-INVALID-BINDINGS</code></p>
+<p>Verifies: <a href="#bks-sc-shell-parameters"><code>BKS-SC-SHELL-PARAMETERS</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/backend/test_shell_binding.py#L49" target="_blank" rel="noopener">TEST-SC-SHELL-INVALID-FACES</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces[names2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/backend/test_shell_binding.py#L64" target="_blank" rel="noopener">TEST-SC-SHELL-INCOMPLETE-BINDING</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_shell_binding.py::test_shell_requires_target_and_exact_face_bindings</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Shell lineage</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-shell-lineage">
+    <p>Resolve exact source and generated faces in controlled native responses.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Inner floor, exterior and rim names match independent expected identities.</li>
+<li>Missing, stale, split or ambiguous lineage is rejected and an unrelated plane is not selected.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-SHELL-LINEAGE</code></p>
+<p>Verifies: <a href="#bks-sc-shell-lineage"><code>BKS-SC-SHELL-LINEAGE</code></a>, <a href="#spec-shell-face-lineage"><code>SPEC-SHELL-FACE-LINEAGE</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/backend/test_shell_binding.py#L80" target="_blank" rel="noopener">TEST-SC-SHELL-LINEAGE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_shell_binding.py::test_shell_lineage_distinguishes_floor_rim_and_stale_faces</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Shell native wall edit</span>
+    <span class="forge-record-owner">SolidCraft native</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-shell-native-wall-edit">
+    <p>Measure rectangular and round annular shells before and after reopening and saved edits.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Closed material volume equals independent annular geometry.</li>
+<li>Height and wall edits retain correct geometry.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-SHELL-NATIVE-WALL-EDIT</code></p>
+<p>Verifies: <a href="#spec-shell-inward-wall"><code>SPEC-SHELL-INWARD-WALL</code></a>, <a href="#spec-shell-editable-thickness"><code>SPEC-SHELL-EDITABLE-THICKNESS</code></a></p>
+<p>Owner: integration.backend.solidcraft</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/integration/backend/solidcraft/test_adapter_shell.py#L23" target="_blank" rel="noopener">TEST-SC-SHELL-NATIVE-WALL-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[rect]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[round]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Shell impossible</span>
+    <span class="forge-record-owner">SolidCraft native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-sc-shell-impossible">
+    <p>Request a 40 mm inward wall on an 80 by 50 by 30 mm box.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>ForgeError is raised without an earlier successful native shell command.</li>
+</ul>
+<p>Verification ID: <code>VER-SC-SHELL-IMPOSSIBLE</code></p>
+<p>Verifies: <a href="#spec-shell-opening-validation"><code>SPEC-SHELL-OPENING-VALIDATION</code></a></p>
+<p>Owner: integration.backend.solidcraft</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/integration/backend/solidcraft/test_adapter_shell.py#L65" target="_blank" rel="noopener">TEST-SC-SHELL-IMPOSSIBLE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_impossible_thickness</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native face select</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-native-face-select">
+    <p>Resolve shell-relative selectors on the actual rounded tray.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Ten distinct exact face names have expected plane coordinates.</li>
+<li>An ambiguous engraved floor and removed or absent faces produce the expected diagnostics.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-NATIVE-FACE-SELECT</code></p>
+<p>Verifies: <a href="#spec-shell-face-lineage"><code>SPEC-SHELL-FACE-LINEAGE</code></a>, <a href="#bks-sc-shell-lineage"><code>BKS-SC-SHELL-LINEAGE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/integration/forge/test_shell_face_references_native.py#L97" target="_blank" rel="noopener">TEST-SHELL-NATIVE-FACE-ATTACHMENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[False]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native attached cuts</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-native-attached-cuts">
+    <p>Inspect cut geometry and sketch origins before save, after reopen and after five saved edits.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Closed body bounds and independent volume match expected material.</li>
+<li>Three sketch origins and the native text link remain correct.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-NATIVE-ATTACHED-CUTS</code></p>
+<p>Verifies: <a href="#spec-shell-face-attachment"><code>SPEC-SHELL-FACE-ATTACHMENT</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/integration/forge/test_shell_face_references_native.py#L97" target="_blank" rel="noopener">TEST-SHELL-NATIVE-FACE-ATTACHMENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[False]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Native rim</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-native-rim">
+    <p>Inspect the native rear rim edge and independent pick rays across saved edits.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The selected edge endpoints and outer-only rounding match expected geometry.</li>
+<li>Reopened and edited bodies retain the intended rounded outer edge.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-NATIVE-RIM</code></p>
+<p>Verifies: <a href="#spec-shell-rim-edge"><code>SPEC-SHELL-RIM-EDGE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/integration/forge/test_shell_face_references_native.py#L49" target="_blank" rel="noopener">TEST-SHELL-NATIVE-RIM</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_shell_face_references_native.py::test_shell_outer_rim_edge</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Pair intent</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-shell-pair-intent">
+    <p>Construct the neutral shell-relative edge pair.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact pair is retained and invalid cardinal-only usage raises ForgeError.</li>
+</ul>
+<p>Verification ID: <code>VER-SHELL-PAIR-INTENT</code></p>
+<p>Verifies: <code>geometry.edges</code>, <a href="#spec-shell-rim-edge"><code>SPEC-SHELL-RIM-EDGE</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3f3ba4288feacc1dccb8788555b19ffa60e98e36/tests/unit/frontend/test_shell.py#L53" target="_blank" rel="noopener">TEST-SHELL-PAIR-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/b72b242df4e13908f3f45bd3080761c15d65a24f/step0093/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-shell-inward-wall"><code>SPEC-SHELL-INWARD-WALL</code></a></td>
+					<td>Inward wall</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shell-editable-thickness"><code>SPEC-SHELL-EDITABLE-THICKNESS</code></a></td>
+					<td>Editable thickness</td>
+					<td><code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shell-opening-validation"><code>SPEC-SHELL-OPENING-VALIDATION</code></a></td>
+					<td>Opening validation</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shell-face-lineage"><code>SPEC-SHELL-FACE-LINEAGE</code></a></td>
+					<td>Face lineage</td>
+					<td><code>REQ-012</code>, <code>REQ-014</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shell-face-attachment"><code>SPEC-SHELL-FACE-ATTACHMENT</code></a></td>
+					<td>Face attachment</td>
+					<td><code>REQ-012</code>, <code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-shell-rim-edge"><code>SPEC-SHELL-RIM-EDGE</code></a></td>
+					<td>Rim edge</td>
+					<td><code>REQ-012</code>, <code>REQ-013</code></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-shell-parameters"><code>BKS-SC-SHELL-PARAMETERS</code></a></td>
+					<td>Parameters</td>
+					<td><a href="#spec-shell-inward-wall"><code>SPEC-SHELL-INWARD-WALL</code></a>, <a href="#spec-shell-editable-thickness"><code>SPEC-SHELL-EDITABLE-THICKNESS</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-shell-lineage"><code>BKS-SC-SHELL-LINEAGE</code></a></td>
+					<td>Lineage</td>
+					<td><a href="#spec-shell-face-lineage"><code>SPEC-SHELL-FACE-LINEAGE</code></a>, <a href="#spec-shell-face-attachment"><code>SPEC-SHELL-FACE-ATTACHMENT</code></a>, <a href="#spec-shell-rim-edge"><code>SPEC-SHELL-RIM-EDGE</code></a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.forge.DEV/dev/history/js/main.min.5bb3a7b630ad49bd5daca7023a61a07309effbea9b837a04e6860ba7ca34546c.js" integrity="sha256-W7OntjCtSb1drKcCOmGgcwnv&#43;&#43;qbg3oE5oYLp8o0VGw="></script>
+
+  </body>
+</html>
