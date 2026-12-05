@@ -24,3 +24,26 @@ verifications:
       - Actual neutral intent equals committed expected IR.
       - Native sheet geometry and rule observations satisfy the same independent measurements.
       - Retain the example source, IR, execution ID, measured verification and preview evidence.
+  - id: VER-SC-SHEET-FOLD-EDIT
+    verifies: [SPEC-SHEET-FOLD, BKS-SC-SHEET-CONTINUATION]
+    owner: integration.backend
+    method: Native fixed and associative fold with independent saved edits.
+    criteria:
+      - One exact receiver and one rule, no synthetic solid.
+      - Formed bounds, volume, flat size and bend allowance match independent geometry.
+      - Saved angle and sketch-line edits remain associative.
+  - id: VER-SC-SHEET-EDGE-EDIT
+    verifies: [SPEC-SHEET-EDGE-FLANGE, BKS-SC-SHEET-CONTINUATION]
+    owner: integration.backend
+    method: Native full-width edge flange with saved height and angle edits.
+    criteria:
+      - Preserve the receiver and explicit original rule.
+      - Formed bounds, volume, flat size, radius and bend allowance match independent geometry.
+  - id: VER-SC-SHEET-CONTINUATION-EXAMPLE
+    verifies: [sketch.line, features.fold, features.flange, SPEC-SHEET-FOLD, SPEC-SHEET-EDGE-FLANGE]
+    owner: integration.forge
+    method: Execute canonical public fold and edge-flange examples.
+    criteria:
+      - Authored IR matches the independently committed expected intent.
+      - Native closed body and independent geometric reference agree.
+      - Retain model, execution, verification, saved design and preview.

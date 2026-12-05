@@ -7,4 +7,11 @@ specifications:
       and observed sketch identity. For a contour, bind the ordered observed
       curve IDs and resolve tangent arcs from the observed preceding line.
       Validate the rule and exact new-body transition. Qualify standalone
-      single-sheet roots first; shared rules and sheet continuation are deferred.
+      single-sheet roots first; shared document rule ownership remains deferred.
+  - id: BKS-SC-SHEET-CONTINUATION
+    realizes: [SPEC-SHEET-FOLD, SPEC-SHEET-EDGE-FLANGE]
+    statement: >
+      Use native sheet.fold or sheet.flange(type=edge) with the observed
+      receiver and observed fold sketch curve if applicable. Retain the
+      original rule and require exactly one changed receiver with valid
+      native feature identity; no created or removed body.

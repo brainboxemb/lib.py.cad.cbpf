@@ -160,6 +160,20 @@ class Sketch:
         self._chain = SketchChain(self, start)
         return self._chain
 
+    def line(
+        self, *, start: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar]
+    ) -> OpenSketchChain:
+        """Author one straight line using the existing open-chain lifecycle.
+
+        Args:
+            start: Initial local XY point in mm.
+            end: Final local XY point in mm.
+
+        Returns:
+            The finished owner-local line.
+        """
+        return self.chain(start=start).line_to(end).finish()
+
     def sheet_metal(
         self,
         *,

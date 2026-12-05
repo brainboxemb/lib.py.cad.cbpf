@@ -3,13 +3,21 @@
 from dataclasses import dataclass
 
 from forge.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
     SheetFlangeCommand,
+    SheetFoldCommand,
     SheetRuleCommand,
 )
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.ir.scalar import scalar_value
-from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
+from forge.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetContourFlangeIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+)
 from forge.ir.sketch import SketchIR
+from forge.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
@@ -52,4 +60,40 @@ def translate_sheet_creation(
         ),
         sketch,
         command,
+    )
+
+
+def translate_sheet_continuation(
+    intent: SheetFoldIR | SheetEdgeFlangeIR,
+) -> tuple[SheetFoldCommand | SheetEdgeFlangeCommand, SketchIR | None]:
+    """Lower one receiver-preserving operation without rule mutation."""
+    angle = native_scalar(intent.angle, "deg")
+    if isinstance(intent, SheetFoldIR):
+        sketch = intent.line if isinstance(intent.line, SketchIR) else None
+        return (
+            SheetFoldCommand(
+                angle,
+                intent.position,
+                intent.flip,
+                intent.fixed,
+                None if isinstance(intent.line, SketchIR) else intent.line,
+            ),
+            sketch,
+        )
+    if scalar_value(intent.angle) < 0:
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "Native edge flange requires a positive angle; signed parity is unqualified.",
+            "backend_translation",
+        )
+    return (
+        SheetEdgeFlangeCommand(
+            intent.edges,
+            native_scalar(intent.height),
+            angle,
+            intent.height_from,
+            intent.position,
+            intent.flip,
+        ),
+        None,
     )

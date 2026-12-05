@@ -1,13 +1,25 @@
-"""Native-independent sheet rules and authored blank geometry."""
+"""Native-independent sheet rules, creation and continuation history."""
+
+from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
-from forge.ir.coordinates import ScalarValue
+from forge.ir.coordinates import ScalarValue, coordinate
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
-from forge.ir.scalar import scalar_value
+from forge.ir.operations.origin import SourceOperationIR
+from forge.ir.primitives2d.contour import LineSegmentIR
+from forge.ir.scalar import ScalarIR, scalar_value
 from forge.ir.sketch import SketchIR, Text2DIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.frame import XYZ
 from forge.shared.geometry.plane import Plane
+
+if TYPE_CHECKING:
+    from forge.ir.shape import ShapeIR
+
+FixedPoint = tuple[float, float] | XYZ
+FoldPoints = tuple[FixedPoint, FixedPoint]
 
 
 @dataclass(frozen=True)
@@ -109,6 +121,154 @@ class SheetContourFlangeIR:
             "flip": self.flip,
             "reverse": self.reverse,
         }
+
+
+@dataclass(frozen=True)
+class SheetFoldIR(SourceOperationIR):
+    """Fold one existing sheet along an exact sketch line or fixed point pair."""
+
+    source: ShapeIR
+    line: SketchIR | FoldPoints
+    angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
+    fixed: FixedPoint | None = None
+    position: str = "centerline"
+    flip: bool = False
+
+    def __post_init__(self) -> None:
+        """Validate one straight line, signed angle and persistent side intent."""
+        _require_sheet(self.source)
+        if isinstance(self.line, SketchIR):
+            chain = self.line.open_chain
+            if (
+                chain is None
+                or len(chain.segments) != 1
+                or not isinstance(chain.segments[0], LineSegmentIR)
+            ):
+                raise _invalid("Fold requires exactly one straight sketch line.")
+        else:
+            if not isinstance(self.line, (tuple, list)) or len(self.line) != 2:
+                raise _invalid("Fold requires a sketch line or two fixed points.")
+            start = _fixed_point(self.line[0])
+            end = _fixed_point(self.line[1])
+            if start == end:
+                raise _invalid("Fold line points must be different.")
+            object.__setattr__(self, "line", (start, end))
+        if self.fixed is not None:
+            object.__setattr__(self, "fixed", _fixed_point(self.fixed))
+        object.__setattr__(self, "angle", _angle(self.angle))
+        if self.position not in ("centerline", "start", "end", "mould"):
+            raise _invalid("Expected centerline, start, end or mould fold position.")
+        if not isinstance(self.flip, bool):
+            raise _invalid("Expected boolean fold orientation.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize authored receiver and line without native identities."""
+        return {
+            "type": "sheet_fold",
+            "source": self.source.to_dict(),
+            "line": (
+                self.line.to_dict()
+                if isinstance(self.line, SketchIR)
+                else [list(point) for point in self.line]
+            ),
+            "angle": dimension_dict(self.angle),
+            "fixed": None if self.fixed is None else list(self.fixed),
+            "position": self.position,
+            "flip": self.flip,
+        }
+
+
+@dataclass(frozen=True)
+class SheetEdgeFlangeIR(SourceOperationIR):
+    """Add native flanges on fixed edge picks of an existing sheet."""
+
+    source: ShapeIR
+    edges: tuple[XYZ, ...]
+    height: ScalarValue
+    angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
+    height_from: str | None = None
+    position: str | None = None
+    flip: bool = False
+
+    def __post_init__(self) -> None:
+        """Retain production's fixed picks and signed authored angle domain."""
+        _require_sheet(self.source)
+        if not isinstance(self.edges, (list, tuple)) or not self.edges:
+            raise _invalid("Sheet flange requires nonempty fixed XYZ edge picks.")
+        object.__setattr__(
+            self, "edges", tuple(_fixed_point(p, xyz=True) for p in self.edges)
+        )
+        object.__setattr__(
+            self, "height", positive_scalar_dimension(self.height, "height")
+        )
+        object.__setattr__(self, "angle", _angle(self.angle))
+        if self.height_from not in (None, "outer", "inner", "tangent"):
+            raise _invalid("Expected outer, inner or tangent flange height origin.")
+        if self.position not in (
+            None,
+            "inside",
+            "outside",
+            "middle",
+            "material_outside",
+            "tangent",
+        ):
+            raise _invalid("Invalid sheet flange position.")
+        if not isinstance(self.flip, bool):
+            raise _invalid("Expected boolean flange orientation.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the exact receiver and authored manufacturing dimensions."""
+        return {
+            "type": "sheet_edge_flange",
+            "source": self.source.to_dict(),
+            "edges": [list(point) for point in self.edges],
+            "height": dimension_dict(self.height),
+            "angle": dimension_dict(self.angle),
+            "height_from": self.height_from,
+            "position": self.position,
+            "flip": self.flip,
+        }
+
+
+def _require_sheet(source: ShapeIR) -> None:
+    from forge.ir.shape import ShapeIR
+
+    if not isinstance(source, ShapeIR) or not isinstance(
+        source.geometry,
+        (SheetBaseIR, SheetContourFlangeIR, SheetFoldIR, SheetEdgeFlangeIR),
+    ):
+        raise _invalid("Sheet continuation requires existing sheet material.")
+
+
+def _fixed_point(point: object, *, xyz: bool = False) -> XYZ:
+    if not isinstance(point, (list, tuple)) or len(point) not in (
+        (3,) if xyz else (2, 3)
+    ):
+        raise _invalid(
+            "Expected a fixed XYZ point."
+            if xyz
+            else "Expected a fixed XY or XYZ point."
+        )
+    try:
+        return (
+            coordinate(point[0], "x"),
+            coordinate(point[1], "y"),
+            coordinate(point[2], "z") if len(point) == 3 else 0,
+        )
+    except ForgeError as error:
+        raise _invalid("Sheet picks must contain fixed finite numbers.") from error
+
+
+def _angle(value: ScalarValue) -> ScalarValue:
+    try:
+        initial = coordinate(
+            scalar_value(value) if isinstance(value, ScalarIR) else value, "angle"
+        )
+    except ForgeError as error:
+        raise _invalid("Expected a finite sheet angle.") from error
+    if initial == 0 or abs(initial) >= 180:
+        raise _invalid("Sheet angle must be nonzero and below 180 degrees.")
+    return value if isinstance(value, ScalarIR) else initial
 
 
 def _invalid(message: str) -> ForgeError:

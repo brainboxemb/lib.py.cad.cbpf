@@ -37,7 +37,10 @@ from forge.backend.solidcraft.commands.naming import RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
-from forge.backend.solidcraft.commands.sheet_metal import SheetFlangeCommand
+from forge.backend.solidcraft.commands.sheet_metal import (
+    SheetFlangeCommand,
+    SheetFoldCommand,
+)
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
@@ -849,6 +852,14 @@ class SolidCraftBackend(Backend):
                         raise self._invalid("Invalid observed open chain.")
                     sheet_curves = boundaries[0]
                 command = command.bind_sketch(sketch_id, sheet_curves)
+            if step.fold_sketch is not None:
+                if not isinstance(command, SheetFoldCommand) or target is None:
+                    raise self._invalid("Expected one observed fold receiver.")
+                sketch_id, boundaries, _, _ = self._create_sketch(step.fold_sketch)
+                if len(boundaries) != 1 or len(boundaries[0]) != 1:
+                    raise self._invalid("Expected one observed straight fold curve.")
+                sketches.append(sketch_id)
+                command = command.bind_sketch(sketch_id, boundaries[0][0])
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")

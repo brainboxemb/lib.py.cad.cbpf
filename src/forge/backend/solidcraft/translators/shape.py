@@ -10,6 +10,10 @@ from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
+    SheetFoldCommand,
+)
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.booleans import plan_boolean
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
@@ -32,7 +36,10 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
-from forge.backend.solidcraft.translators.sheet_metal import translate_sheet_creation
+from forge.backend.solidcraft.translators.sheet_metal import (
+    translate_sheet_continuation,
+    translate_sheet_creation,
+)
 from forge.backend.solidcraft.translators.sketch_features import plan_sketch_feature
 from forge.backend.solidcraft.translators.transforms import plan_transform
 from forge.ir.component import ComponentIR
@@ -63,7 +70,12 @@ from forge.ir.shape import (
     ShapeIR,
     ShellIR,
 )
-from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
+from forge.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetContourFlangeIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+)
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
@@ -96,11 +108,8 @@ class ShapeTranslator:
         if (
             len(model.objects) != 1
             or not isinstance(model.objects[0], ShapeIR)
-            or not isinstance(
-                model.objects[0].geometry, (SheetBaseIR, SheetContourFlangeIR)
-            )
+            or not _valid_sheet_history(model.objects[0])
             or model.configuration is not None
-            or model.objects[0].position != (0, 0, 0)
         ):
             raise _copy_error(
                 "Sheet creation currently requires one standalone sheet root."
@@ -174,13 +183,24 @@ class ShapeTranslator:
                     )
         if any(step.sheet is not None for step in commands) and (
             owner is not None
-            or len(commands) != 1
-            or len(roots) != 1
+            or roots != [len(commands) - 1]
             or model.configuration is not None
+            or commands[0].sheet is None
+            or commands[0].target is not None
+            or commands[0].tool is not None
+            or any(
+                step.sheet is not None
+                or not isinstance(
+                    step.command, (SheetFoldCommand, SheetEdgeFlangeCommand)
+                )
+                or step.target != index - 1
+                or step.tool is not None
+                for index, step in enumerate(commands[1:], 1)
+            )
         ):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Sheet creation currently requires one standalone sheet root.",
+                "Sheet history requires one standalone sheet root and linear native continuation.",
                 "backend_translation",
             )
         if any(not _available(index, commands) for index in roots):
@@ -458,6 +478,17 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
+        if isinstance(geometry, (SheetFoldIR, SheetEdgeFlangeIR)):
+            if position != (0, 0, 0):
+                raise _copy_error("Sheet continuation requires unshifted geometry.")
+            command, fold_sketch = translate_sheet_continuation(geometry)
+            source = self._realize(geometry.source, position, commands, copies)
+            commands.append(
+                PlannedCommand(
+                    command, source, expected_name=shape.name, fold_sketch=fold_sketch
+                )
+            )
+            return len(commands) - 1
         if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
             if position != (0, 0, 0):
                 raise ForgeError(
@@ -644,12 +675,31 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
     )
 
 
+def _valid_sheet_history(root: ShapeIR) -> bool:
+    """Accept only a single unshifted sheet creation and its linear continuations."""
+    current = root
+    seen: set[int] = set()
+    while True:
+        if id(current) in seen or current.position != (0, 0, 0):
+            return False
+        seen.add(id(current))
+        geometry = current.geometry
+        if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
+            return True
+        if not isinstance(geometry, (SheetFoldIR, SheetEdgeFlangeIR)):
+            return False
+        current = geometry.source
+
+
 def _contains_sheet(value: object, seen: set[int]) -> bool:
     if id(value) in seen:
         return False
     seen.add(id(value))
     if isinstance(value, ShapeIR):
-        if isinstance(value.geometry, (SheetBaseIR, SheetContourFlangeIR)):
+        if isinstance(
+            value.geometry,
+            (SheetBaseIR, SheetContourFlangeIR, SheetFoldIR, SheetEdgeFlangeIR),
+        ):
             return True
         return any(_contains_sheet(node, seen) for node in material_dependencies(value))
     if isinstance(value, ComponentIR):
