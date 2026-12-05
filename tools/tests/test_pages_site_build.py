@@ -55,7 +55,7 @@ def test_legacy_redirects_preserve_deep_route_and_fragment(tmp_path: Path) -> No
         redirect = root / "steps/step0095/specifications/features/configuration/index.html"
         assert redirect.is_file()
         text = redirect.read_text()
-        assert 'href="../../../../history/step0095/specifications/features/configuration/"' in text
+        assert 'href="../../../../../history/step0095/specifications/features/configuration/"' in text
         assert "location.search + location.hash" in text
         assert "Moved to history" in text
         assert (root / "steps/index.html").is_file()
