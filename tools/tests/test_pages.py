@@ -608,7 +608,9 @@ def test_history_content_is_independent_of_current_search_source(
         lambda ref: list(artifacts) if ref == build else list(source_files),
     )
     monkeypatch.setattr(
-        reader, "read", lambda ref, path: artifacts[path] if ref == build else sources[path]
+        reader,
+        "read",
+        lambda ref, path: artifacts[path] if ref == build else sources[path],
     )
     generator = SiteGenerator(reader, "owner/repo")
     current = tmp_path / "current"

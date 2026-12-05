@@ -1626,9 +1626,7 @@ def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
     return {**data, "operations": grouped}
 
 
-def _page(
-    path: Path, title: str, body: str, *, exclude_sidebar: bool = False
-) -> None:
+def _page(path: Path, title: str, body: str, *, exclude_sidebar: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     sidebar = "sidebar:\n  exclude: true\n" if exclude_sidebar else ""
     path.write_text(
