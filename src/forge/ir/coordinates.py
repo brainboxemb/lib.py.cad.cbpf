@@ -73,9 +73,7 @@ def subtract_xyz(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
     return add_xyz(a, negate_xyz(b))
 
 
-def scale_xyz(
-    value: ScalarValue, direction: XYZ, *, snap: bool = True
-) -> ScalarXYZ:
+def scale_xyz(value: ScalarValue, direction: XYZ, *, snap: bool = True) -> ScalarXYZ:
     """Scale a direction using the caller's cardinal coefficient policy."""
     x, y, z = direction
     return (

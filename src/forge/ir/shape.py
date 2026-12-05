@@ -398,9 +398,7 @@ class ShapeIR:
             if selected is not primitive.anchor:
                 own = primitive.geometry.anchor_offset(_anchor(primitive.anchor))
                 chosen = primitive.geometry.anchor_offset(_anchor(selected))
-                wanted = add_xyz(
-                    add_xyz(authored, own), negate_xyz(chosen)
-                )
+                wanted = add_xyz(add_xyz(authored, own), negate_xyz(chosen))
             if primitive is self and not any(
                 isinstance(value, ScalarIR) for value in wanted
             ):
@@ -413,9 +411,7 @@ class ShapeIR:
                     ),
                 )
             return self.translated(
-                *add_xyz(
-                    wanted, negate_xyz(self.origin_coordinates())
-                )
+                *add_xyz(wanted, negate_xyz(self.origin_coordinates()))
             )
         if anchor is not None:
             if not isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
@@ -430,9 +426,7 @@ class ShapeIR:
             )
         else:
             datum = self.origin_coordinates()
-        return self.translated(
-            *add_xyz(authored, negate_xyz(datum))
-        )
+        return self.translated(*add_xyz(authored, negate_xyz(datum)))
 
     def origin_position(self) -> XYZ:
         """Resolve a numeric authored origin for operations requiring a rigid frame."""
