@@ -39,3 +39,21 @@ no CAD or historical republishing to render documentation.
   verification/Pages checks, source-only generation and actual Hugo preview.
 - No claim of independent agent benchmark; the existing six-task rubric
   remains unexecuted until independent agent sessions are available.
+
+## Actual S103 preview and refinement
+
+Candidate 50529191, Pages run 47575134557, artifact 15956460752: 238
+unique formal records, 546 observed cases and 546 retained report paths;
+zero trace links in the accepted pre-#505 S103 inventory. Its source is
+34a58bbc, not the current developer revision. No historical trace was
+inferred from nearby files. The first prefix-based result projection had
+a 1,322-byte root but a 16,364-byte Box shard, and its largest shard was
+20,913 bytes. That is excessive for a developer who knows one TEST ID.
+
+Use one small directly addressable record per logical test instead of
+embedding case bodies in prefix indexes. Prefixes become discovery-only
+pointers; this avoids duplicating the case payload and allows a known-ID
+lookup in one read. The separate read-only preview records the pinned
+build SHA in preview.json; permanent paths resolve inside the same build
+commit, preserving publication idempotence. Validate all records against
+the real inventory again, then qualify the final candidate.

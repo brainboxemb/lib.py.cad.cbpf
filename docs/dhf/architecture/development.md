@@ -190,8 +190,9 @@ source directly. Do not load the complete generated site data.
 ### Published baseline versus current source
 
 On the permanent build branch, agent/index.json links evidence/index.json
-when baseline navigation has been generated. Its prefix map uses the same
-TEST-ID convention as the source test catalog. Read a selected record and
+when baseline navigation has been generated. For a known TEST ID, open
+`evidence/tests/<TEST-ID lowercase>.json` directly; prefix indexes are
+only for discovery. Read the selected record and
 the indicated report or trace in the same pinned build revision. The source
 SHA in a baseline record belongs to the actual historical execution, not
 the current developer context. An absent trace is not reconstructed; use

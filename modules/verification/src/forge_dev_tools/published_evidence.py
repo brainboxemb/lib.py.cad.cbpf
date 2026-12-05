@@ -31,6 +31,7 @@ def main() -> None:
     index = write_baseline(
         output, paths, lambda path: _git(root, "show", f"{build}:{path}"), source
     )
+    _write(output / "preview.json", {"build_sha": build, "context_source_sha": source})
     print(json.dumps({**index, "preview_build_sha": build}, indent=2))
 
 
@@ -103,7 +104,7 @@ def write_baseline(
     read: Callable[[str], str],
     source: str,
 ) -> dict[str, Any]:
-    """Project recorded formal cases into small prefix records under agent/evidence."""
+    """Project formal cases into direct ID records and compact discovery indexes."""
     index, verification = published_baseline(paths, read, source)
     directory = output / "evidence"
     directory.mkdir()
@@ -117,13 +118,23 @@ def write_baseline(
             raise ValueError(f"Duplicate published test identity: {identifier}")
         seen.add(identifier)
         prefix = identifier.split("-")[1].lower()
-        groups[prefix][identifier] = {
-            key: value for key, value in test.items() if key != "cases"
-        }
-        groups[prefix][identifier]["cases"] = [
-            _case(case, index["step"], paths) for case in test["cases"]
-        ]
+        relative = f"evidence/tests/{identifier.lower()}.json"
+        cases = [_case(case, index["step"], paths) for case in test["cases"]]
+        record = {key: value for key, value in test.items() if key != "cases"}
+        _write(
+            output / relative,
+            {
+                "schema": 1,
+                "kind": index["kind"],
+                "source_sha": index["source_sha"],
+                "step": index["step"],
+                "path_base": index["path_base"],
+                "test": {**record, "cases": cases},
+            },
+        )
+        groups[prefix][identifier] = {"record": relative, "cases": len(cases)}
     index["logical_prefixes"] = {}
+    index["test_record"] = "evidence/tests/<TEST-ID lowercase>.json"
     for prefix, tests in sorted(groups.items()):
         relative = f"evidence/ids/{prefix}.json"
         _write(

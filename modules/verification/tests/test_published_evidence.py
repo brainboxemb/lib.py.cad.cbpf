@@ -65,7 +65,11 @@ def test_historical_baseline_is_separate_and_retained_paths_only(tmp_path):
     assert index["source_sha"] == SHA
     assert index["context_source_sha"] == OTHER
     shard = json.loads((tmp_path / index["logical_prefixes"]["box"]).read_text())
-    case = shard["tests"]["TEST-BOX-NATIVE-GEOMETRY"]["cases"][0]
+    reference = shard["tests"]["TEST-BOX-NATIVE-GEOMETRY"]
+    assert reference["record"] == "evidence/tests/test-box-native-geometry.json"
+    record = json.loads((tmp_path / reference["record"]).read_text())
+    assert record["source_sha"] == SHA
+    case = record["test"]["cases"][0]
     assert case["report"] == REPORT
     assert case["artifacts"] == []
     assert shard["source_sha"] == SHA
