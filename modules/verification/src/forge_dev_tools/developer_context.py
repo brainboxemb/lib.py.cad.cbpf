@@ -2,10 +2,12 @@
 
 import argparse
 import json
+import re
 import subprocess
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import griffe
 import yaml
@@ -33,10 +35,18 @@ def main() -> None:
         "--format", choices=("md", "json", "json-compact", "yaml"), default="md"
     )
     parser.add_argument("--view", choices=("index", "full"), default="full")
+    parser.add_argument(
+        "--links", action="store_true", help="Link Markdown sources to clean Git revision"
+    )
     parser.add_argument("--evidence", type=Path, help="Optional retained step evidence")
     args = parser.parse_args()
     context = source_context(args.root.resolve(), args.id, evidence=args.evidence)
-    print(render_context(project_context(context, args.view), args.format), end="")
+    print(
+        render_context(
+            project_context(context, args.view), args.format, links=args.links
+        ),
+        end="",
+    )
 
 
 def source_context(
@@ -53,6 +63,7 @@ def source_context(
     result = select_context(query, api, specs, tests)
     result["revision"] = identity
     result["requirements"] = _requirements(root, result["specifications"])
+    _source_lines(root, result)
     result["reading"] = _reading(root)
     result["evidence"] = _evidence(evidence, identity, result["tests"])
     if identity != _identity(root):
@@ -184,9 +195,9 @@ def project_context(context: dict[str, Any], view: str) -> dict[str, Any]:
     if view != "index":
         raise ValueError(f"Unknown context view: {view}")
     fields = {
-        "specifications": ("id", "source", "refines"),
-        "backends": ("id", "source", "backend", "realizes"),
-        "verifications": ("id", "source", "owner", "verifies"),
+        "specifications": ("id", "source", "line", "refines"),
+        "backends": ("id", "source", "line", "backend", "realizes"),
+        "verifications": ("id", "source", "line", "owner", "verifies"),
         "tests": ("id", "source", "line", "function", "verifies"),
         "requirements": ("id", "source", "line", "statement"),
     }
@@ -210,7 +221,9 @@ def project_context(context: dict[str, Any], view: str) -> dict[str, Any]:
     return result
 
 
-def render_context(context: dict[str, Any], format_name: str) -> str:
+def render_context(
+    context: dict[str, Any], format_name: str, *, links: bool = False
+) -> str:
     """Project one semantic context into equivalent human or structured formats."""
     if format_name == "json":
         return json.dumps(context, ensure_ascii=False, indent=2) + "\n"
@@ -225,11 +238,15 @@ def render_context(context: dict[str, Any], format_name: str) -> str:
     keys = ("revision", "view", "seeds")
     ordered = {key: context[key] for key in keys if key in context}
     ordered.update(context)
+    revision = context["revision"]
+    source_base = None
+    if links and not revision["dirty"] and revision.get("repository_url"):
+        source_base = revision["repository_url"] + "/blob/" + revision["source_sha"]
     for key, value in ordered.items():
         if key == "query":
             continue
         lines.extend([f"## {key.replace('_', ' ').title()}", ""])
-        lines.extend(_markdown(value))
+        lines.extend(_markdown(value, source_base=source_base))
         lines.append("")
     return "\n".join(lines)
 
@@ -302,11 +319,57 @@ def _identity(root: Path) -> dict[str, Any]:
 
     if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
         raise ValueError("Context root must be the exact Git checkout root")
-    return {
+    identity = {
         "step": step_name(root),
         "source_sha": git("rev-parse", "HEAD"),
         "dirty": bool(git("status", "--porcelain", "--untracked-files=normal")),
     }
+    origin = subprocess.run(
+        ["git", "remote", "get-url", "origin"],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    match = re.fullmatch(
+        r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+        r"([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+?)(?:\.git)?",
+        origin.stdout.strip(),
+    )
+    if origin.returncode == 0 and match:
+        identity["repository_url"] = "https://github.com/" + match.group(1)
+    return identity
+
+
+def _source_lines(root: Path, context: dict[str, Any]) -> None:
+    """Locate unique authored YAML record IDs, without assuming file layout lines."""
+    index: dict[str, dict[str, list[int]]] = {}
+
+    def walk(node: Any, found: dict[str, list[int]]) -> None:
+        if isinstance(node, yaml.MappingNode):
+            for key, value in node.value:
+                if (
+                    isinstance(key, yaml.ScalarNode)
+                    and key.value == "id"
+                    and isinstance(value, yaml.ScalarNode)
+                ):
+                    found.setdefault(value.value, []).append(value.start_mark.line + 1)
+                else:
+                    walk(value, found)
+        elif isinstance(node, yaml.SequenceNode):
+            for value in node.value:
+                walk(value, found)
+
+    for section in ("api", "specifications", "backends", "verifications"):
+        for record in context[section]:
+            source = record["source"]
+            if source not in index:
+                found: dict[str, list[int]] = {}
+                walk(yaml.compose((root / source).read_text(encoding="utf-8")), found)
+                index[source] = found
+            lines = index[source].get(record["id"], [])
+            if len(lines) == 1:
+                record["line"] = lines[0]
 
 
 def _requirements(root: Path, clauses: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -407,7 +470,9 @@ def _evidence(
     }
 
 
-def _markdown(value: Any, depth: int = 0) -> Iterable[str]:
+def _markdown(
+    value: Any, depth: int = 0, *, source_base: str | None = None
+) -> Iterable[str]:
     """Keep every field visible without embedding JSON in the reading view."""
     prefix = "  " * depth
     if isinstance(value, dict):
@@ -415,7 +480,11 @@ def _markdown(value: Any, depth: int = 0) -> Iterable[str]:
             label = key.replace("_", " ")
             if isinstance(item, (dict, list)):
                 yield f"{prefix}- **{label}:**"
-                yield from _markdown(item, depth + 1)
+                yield from _markdown(item, depth + 1, source_base=source_base)
+            elif key == "source" and source_base:
+                anchor = f"#L{value['line']}" if value.get("line") else ""
+                target = source_base + "/" + quote(item, safe="/") + anchor
+                yield f"{prefix}- **{label}:** [{item}]({target})"
             else:
                 yield f"{prefix}- **{label}:** {item}"
     elif isinstance(value, list):
@@ -432,10 +501,11 @@ def _markdown(value: Any, depth: int = 0) -> Iterable[str]:
                     yield from _markdown(
                         {key: val for key, val in item.items() if key != identity_key},
                         depth + 1,
+                        source_base=source_base,
                     )
                 else:
                     yield f"{prefix}- Record:"
-                    yield from _markdown(item, depth + 1)
+                    yield from _markdown(item, depth + 1, source_base=source_base)
             else:
                 yield f"{prefix}- {item}"
     else:
