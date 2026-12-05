@@ -7,7 +7,7 @@ from forge.model_parser import dimensioned_constant_candidates, parameter_candid
 BINDING_NAME = "_forge_bind_parameter"
 ROOT_BINDING_NAME = "_forge_bind_root"
 COMPONENT_ROOT_BINDING_NAME = "_forge_bind_component_root"
-IMPORTED_COMPONENT_BINDING_NAME = "_forge_bind_imported_component_root"
+IMPORTED_ROOT_BINDING_NAME = "_forge_bind_imported_root"
 
 
 def preprocess_model(
@@ -36,7 +36,7 @@ def preprocess_model(
             continue
         function = selected.func
         selected.func = ast.copy_location(
-            ast.Name(id=IMPORTED_COMPONENT_BINDING_NAME, ctx=ast.Load()), function
+            ast.Name(id=IMPORTED_ROOT_BINDING_NAME, ctx=ast.Load()), function
         )
         selected.args[:0] = [
             function,
