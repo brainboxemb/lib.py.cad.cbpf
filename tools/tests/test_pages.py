@@ -581,7 +581,11 @@ def test_history_content_is_independent_of_current_search_source(
     tmp_path: Path, monkeypatch
 ) -> None:
     head, build = "a" * 40, "b" * 40
-    source_files = {"step0005/README.md", "step0006/README.md"}
+    sources = {
+        "step0005/README.md": "# Step 0005 — Qualified scope",
+        "step0006/README.md": "# Step0006 — Failed scope",
+    }
+    source_files = set(sources)
     artifacts = {
         "step0005/manifest.json": json.dumps({"source_sha": head, "result": "passed"}),
         "step0005/docs/reference.md": "Qualified current reference.",
@@ -603,7 +607,9 @@ def test_history_content_is_independent_of_current_search_source(
         "files",
         lambda ref: list(artifacts) if ref == build else list(source_files),
     )
-    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    monkeypatch.setattr(
+        reader, "read", lambda ref, path: artifacts[path] if ref == build else sources[path]
+    )
     generator = SiteGenerator(reader, "owner/repo")
     current = tmp_path / "current"
     archive = tmp_path / "archive"
@@ -625,7 +631,10 @@ def test_history_content_is_independent_of_current_search_source(
         overview = (archive / lane / "_index.md").read_text()
         assert overview.index("step0006") < overview.index("step0005")
         assert "failed" in overview and "passed" in overview
-        assert "old_case" in (archive / lane / "step0005/_index.md").read_text()
+        assert "Qualified scope" in overview and "Failed scope" in overview
+        archived = (archive / lane / "step0005/_index.md").read_text()
+        assert "sidebar:\n  exclude: true\n" in archived
+        assert "old_case" in archived
         assert (
             "Failed candidate reference."
             in (archive / lane / "step0006/reference/index.md").read_text()

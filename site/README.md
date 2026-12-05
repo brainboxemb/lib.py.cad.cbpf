@@ -63,3 +63,10 @@ history outputs and current content are validated before the existing
 atomic publisher is allowed to replace gh-pages. The first implementation
 renders both history lanes on each Pages invocation; independent reuse is a
 follow-up after exact content/theme provenance and build costs are measured.
+
+History navigation is step-local. The step roots are excluded from
+Hextra's global sidebar tree, not from the site; the overview table
+and compact step navigation are the entry points. Historical RSS is
+disabled because it repeated archived documentation and test tables.
+The legacy compatibility routes cover HTML documents and anchors, not
+retired RSS feed URLs.

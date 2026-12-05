@@ -251,8 +251,8 @@ class SiteGenerator:
             "",
             f"Evidence revision: `{build or 'Unavailable'}`",
             "",
-            "| Step | Qualification | Passed | Failed/errors | Skipped |",
-            "| --- | --- | ---: | ---: | ---: |",
+            "| Step | Scope | Qualification | Passed | Failed/errors | Skipped |",
+            "| --- | --- | --- | ---: | ---: | ---: |",
         ]
         for step in reversed(steps):
             result = self._step(
@@ -449,9 +449,33 @@ class SiteGenerator:
             lines.append("Tooling documentation; no standalone CAD qualification.")
         else:
             lines.append("No qualified evidence is available for this step.")
-        _page(step_folder / "_index.md", step, "\n".join(lines))
+        _page(
+            step_folder / "_index.md",
+            step,
+            "\n".join(lines),
+            exclude_sidebar=not section,
+        )
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
+        if not section:
+            scope = self._history_scope(step, source, files, prefix)
+            return f"{_cell(scope)} | {status} | {totals}"
         return f"{status} | {totals}"
+
+    def _history_scope(
+        self, step: str, source: str | None, files: set[str], prefix: str
+    ) -> str:
+        """Use only the selected source's own milestone heading."""
+        if source:
+            pattern = rf"^#+\s+step\s*{int(step[4:]):04d}\s*[-–—:]\s*(.+)$"
+            for name in ("README.md", "design-log.md"):
+                path = prefix + name
+                if path in files:
+                    heading = re.search(
+                        pattern, self._source.read(source, path), re.I | re.M
+                    )
+                    if heading:
+                        return heading.group(1).strip()
+        return "—"
 
     def _authoring_page(self, folder: Path, step: str, source: str | None) -> bool:
         """Render only the authoring guide from the matching source snapshot."""
@@ -1602,10 +1626,14 @@ def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
     return {**data, "operations": grouped}
 
 
-def _page(path: Path, title: str, body: str) -> None:
+def _page(
+    path: Path, title: str, body: str, *, exclude_sidebar: bool = False
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    sidebar = "sidebar:\n  exclude: true\n" if exclude_sidebar else ""
     path.write_text(
-        f"---\ntitle: {json.dumps(title)}\n---\n\n{body}\n", encoding="utf-8"
+        f"---\ntitle: {json.dumps(title)}\n{sidebar}---\n\n{body}\n",
+        encoding="utf-8",
     )
 
 

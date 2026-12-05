@@ -1,0 +1,12 @@
+{{- if not .IsHome -}}
+  {{- $page := . -}}
+  {{- with .FirstSection -}}
+    <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="{{ site.Home.RelPermalink }}">History overview</a>
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }} overview</a>
+      {{- range (union .RegularPages .Sections).ByWeight }}
+        <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{- end }}
+    </nav>
+  {{- end -}}
+{{- end -}}

@@ -206,3 +206,13 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
 .forge-route-title { color: var(--cad-accent-strong); font-weight: 650; }
 .forge-route-description { font-size: .88rem; line-height: 1.45; color: var(--cad-muted); }
 @media (max-width: 680px) { .forge-route-grid { grid-template-columns: 1fr; } }
+
+/* History has a compact local navigation, never the global step tree. */
+.forge-history-nav {
+  display: flex; flex-wrap: wrap; gap: .35rem .85rem;
+  padding: .65rem .85rem; margin: .75rem 0 1.25rem;
+  border: 1px solid var(--cad-line); border-radius: 8px;
+  background: var(--cad-card); font-size: .88rem;
+}
+.forge-history-nav a { color: var(--cad-accent-strong); }
+.forge-history-nav a[aria-current="page"] { font-weight: 650; }

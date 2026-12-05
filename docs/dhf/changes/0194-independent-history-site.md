@@ -30,3 +30,35 @@ tag, CAD contract, or qualified evidence changes.
 This is a presentation and delivery change (REQ-005/008/021/025), not a
 second history registry or new permanent branch. Use the existing archive
 index, build evidence manifests and shared publication freshness guard.
+
+## First actual split-site qualification and S96 synchronization
+
+Candidate 0781baff passed focused run 47523724515 (65.6 s) and actual
+Hugo run 47523724473. Compared JUnit with permanent S95: 25 added
+tooling cases, zero lost/changed identities or outcomes. The actual
+HTML ZIP 15934652466 has a 912,714-byte search index, 63 current pages,
+zero historical/PR routes (previous 59,065,398 bytes / 2,492 pages).
+All 2,377 old historical HTML routes resolve to the new exact paths,
+including redirect query/fragment retention in the generated script.
+Hugo: current 4.943 s, stable history 0.120 s, dev history 186.676 s.
+
+The dev archive is still too large: 1,609 global mobile-sidebar links
+are repeated in each page, while desktop navigation is already
+step-local. The initial history HTML is ~5.05 GB uncompressed and RSS
+~256 MB. Use Hextra's existing sidebar.exclude parameter only on
+history step roots, retain the step-local desktop tree, add a small
+history-only navigation partial for all viewport widths. Disable
+generated RSS in the history project (archive browsing, not news
+syndication); old HTML routes remain supported, old RSS feed URLs are
+not part of this compatibility promise. Add the source milestone
+heading to the overview, with an explicit unavailable fallback, never
+infer scope from a later revision. Measure actual archive output again.
+
+S96 #461 merged via shared squash policy at 4b84ba1b. Synchronize this
+independent candidate with the exact source: move the nine new/changed
+formal files into DHF byte-for-byte, preserve source/API/examples/tests
+except the already qualified Configuration screenshot commands, preserve
+the restored governance section and its history record, reconcile the
+active plan and design-log links. Cheap qualification on S96 first;
+do not replace its permanent snapshot or merge without the next
+compatible acceptance boundary.
