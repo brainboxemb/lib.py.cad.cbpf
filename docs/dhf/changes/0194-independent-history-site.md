@@ -62,3 +62,33 @@ the restored governance section and its history record, reconcile the
 active plan and design-log links. Cheap qualification on S96 first;
 do not replace its permanent snapshot or merge without the next
 compatible acceptance boundary.
+
+## Optimized actual History build and reuse design
+
+Exact head 8c7a65f8 passed S96-focused qualification 47525304249 and
+Hugo preview 47525304231 (artifact 15935168252, ZIP CRC clean).
+Actual current search: 64 pages, 943,409 bytes, no history/PR entries.
+Dev history HTML 524,467,869 bytes versus 5,053,906,176 bytes before
+step-local navigation (89.62% smaller); actual Hugo render 61.518 s
+versus 186.676 s. The previous 2,377 historical HTML routes all survive;
+56 new routes for S96, total 2,433, all correct legacy redirect targets.
+Every historical page has only three global mobile menu links; the 2,431
+step pages each have their own compact local navigation (no foreign step
+links). No historical source/evidence modifications. Dev overview has 96
+rows; two source headings unavailable, explicitly left blank.
+
+Implement optional whole-lane reuse from the already published immutable
+gh-pages commit (resolved once from origin/gh-pages). Do not use shared
+Actions caches or PR-generated content for a permanent publication. Key
+by exact generated history content paths/bytes, staged history configuration,
+shared theme inputs, pinned Hugo/Go versions and lane base URL. Include
+the renderer source bytes; changes to current-only content need not
+invalidate history. Reuse only a matching versioned manifest, with complete
+expected HTML inventory; otherwise render the lane normally. Archive the
+selected Git tree, not arbitrary local files or a moving ref. Preserve
+publication freshness checks and regenerate compatibility redirects.
+Add real local-Git tests for a hit, changed content/theme/tool/base,
+missing/incomplete cache, and no-cache fallback. Measure cold build and
+actual warm reuse separately; do not claim warm CI speed before observed.
+A changed cumulative evidence commit can change the entire lane's links;
+per-step reuse across new accepted milestones is outside this change.
