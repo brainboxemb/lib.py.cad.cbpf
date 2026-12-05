@@ -135,3 +135,7 @@ retained in SketchIR and lowered to the existing native sketch.create frame.
 No separate construction manager or post-extrusion body move. Historical
 cardinal datums use the authored frame; oblique supports remain rejected.
 Other plane consumers are deferred until separately qualified.
+
+## Change 0196 — M1 generic operations and explicit backend core
+
+Proposed implementation against accepted S97; #477 reviewed DSD and #475. REQ-001/002/006/008/014/015/023: move existing generic backend responsibilities without changing their public class identity or native behavior. A common authored application/lineage contract must preserve legacy selectors and separate semantic identities from observed physical names. Native capability must be proved independently; no new solver or backend abstraction. L0 pure relocation first, then A0/F0/A1/A2, source gates before native work. Documentation-track relocation and next accepted milestone number remain coordinated before merge. See [Change 0196](changes/0196-generic-operations-and-backend-core.md).
