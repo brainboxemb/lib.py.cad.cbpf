@@ -78,7 +78,7 @@ def root_function_call(tree: ast.Module, path: Path | str) -> ast.Call | None:
 
 
 def root_component_call(tree: ast.Module, path: Path | str) -> ast.Call | None:
-    """Select a local @component class explicitly assigned to model."""
+    """Select a local @component or @assembly class assigned to model."""
     classes = {
         node.name: node.lineno
         for node in tree.body
@@ -192,4 +192,4 @@ def _root_call(
 
 def _component_decorator(node: ast.expr) -> bool:
     target = node.func if isinstance(node, ast.Call) else node
-    return isinstance(target, ast.Name) and target.id == "component"
+    return isinstance(target, ast.Name) and target.id in ("component", "assembly")

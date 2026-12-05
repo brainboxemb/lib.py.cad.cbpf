@@ -230,6 +230,27 @@ symbols:
     execution_evidence: ../examples/component_decorator/execution.json
     verification_evidence: ../examples/component_decorator/verification.json
     stub_evidence: ../examples/stub_component_decorator/execution.json
+  forge.Assembly:
+    concept: components.assembly
+    group: Components
+    example: examples/assembly_context/model.py
+    ir_evidence: ../examples/assembly_context/ir.json
+    execution_evidence: ../examples/assembly_context/execution.json
+    verification_evidence: ../examples/assembly_context/verification.json
+  forge.assembly:
+    concept: components.assembly-decorator
+    group: Components
+    example: examples/assembly_decorator/model.py
+    ir_evidence: ../examples/assembly_decorator/ir.json
+    execution_evidence: ../examples/assembly_decorator/execution.json
+    verification_evidence: ../examples/assembly_decorator/verification.json
+  forge.OccurrenceDatum:
+    concept: components.datum-component
+    group: Components
+    example: examples/assembly_alignment/model.py
+    ir_evidence: ../examples/assembly_alignment/ir.json
+    execution_evidence: ../examples/assembly_alignment/execution.json
+    verification_evidence: ../examples/assembly_alignment/verification.json
   forge.Occurrence:
     concept: components.copy
     group: Components

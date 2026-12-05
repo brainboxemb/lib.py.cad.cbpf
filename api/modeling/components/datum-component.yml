@@ -1,0 +1,20 @@
+id: components.datum-component
+name: datum
+form: method
+receiver: component
+summary: Select a cardinal datum on one exact final body.
+description: |
+  Select an authored cardinal reference using Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK. A single final body is unambiguous; body= names a final local body when there is more than one. The reference preserves the exact occurrence path, not a native body name or guessed bounding box.
+usage:
+  - description: Select or position an exact component occurrence datum.
+    code: |
+      datum = part.datum(Anchor.TOP)
+parameters:
+  - {name: anchor, type: Anchor, description: Cardinal selector on the authored body.}
+  - {name: body, type: "str | None", kind: keyword-only, default: null, description: Exact local body name when needed.}
+returns: OccurrenceDatum
+return_description: Exact authored datum with semantic occurrence path.
+examples:
+  - name: Nested assembly placement
+    file: examples/assembly_alignment/model.py
+    expected_file: examples/assembly_alignment/expected-ir.yml

@@ -142,6 +142,7 @@ class SolidCraftBackend(Backend):
         self._last_commands: tuple[Command, ...] = ()
         self._shell_faces: dict[int, ShellFaceNames] = {}
         self._component_feature_names: set[str] | None = None
+        self._completed_body_names: set[str] = set()
 
     @property
     def trace(self) -> tuple[dict[str, Any], ...]:
@@ -211,6 +212,7 @@ class SolidCraftBackend(Backend):
             execution_id = str(uuid4())
         self._last_commands = ()
         self._component_feature_names = None
+        self._completed_body_names.clear()
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
             self._validate_materials(model)
@@ -400,7 +402,11 @@ class SolidCraftBackend(Backend):
                 continue
             assert group is not None
             if component is not None:
-                create = CreateComponentCommand(component.name, parent)
+                create = CreateComponentCommand(
+                    component.name,
+                    parent,
+                    grounded=False if component.assembly else None,
+                )
                 self._last_commands += (create,)
                 observed = self._payload(session.call("execute", create.to_dict()))
                 component_id = observed.get("component")
@@ -416,6 +422,7 @@ class SolidCraftBackend(Backend):
                     or not isinstance(name, str)
                     or not name
                     or type(grounded) is not bool
+                    or (component.assembly and grounded is not False)
                     or any(
                         item[0] == component_id or item[1] == occurrence_id
                         for item in placed.values()
@@ -444,8 +451,12 @@ class SolidCraftBackend(Backend):
                 placements.extend(nested.placements)
             else:
                 local, local_sketches, local_features = self._execute_solids(
-                    group, configuration_names=configuration_names, owner=owner
+                    group,
+                    configuration_names=configuration_names,
+                    owner=owner,
+                    native_owner=parent if owner is not None else None,
                 )
+                self._completed_body_names.update(local)
                 owned = local
                 if direct_bodies is not None:
                     direct_bodies.extend(local)
@@ -657,6 +668,7 @@ class SolidCraftBackend(Backend):
         *,
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
+        native_owner: int | None = None,
     ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
@@ -707,6 +719,11 @@ class SolidCraftBackend(Backend):
             tool = execution.operand(step.tool)
             live = execution.live
             command = step.command.bind(target, tool)
+            if isinstance(command, RenameBodyCommand) and native_owner is not None:
+                command = replace(
+                    command,
+                    name=self._available_body_name(command.name, target, live),
+                )
             join_requests = join_required.get(index, [])
             if join_requests:
                 if (
@@ -1032,13 +1049,16 @@ class SolidCraftBackend(Backend):
                     response.get("body") != target
                     or response.get("name") != command.name
                     or (command.name in live and command.name != target)
+                    or command.name in self._completed_body_names
                 ):
                     raise self._invalid("Invalid body rename identity.")
                 identities = (command.name,)
             elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
                 identities = self._result_bodies(response, None, None, live, False)
                 if isinstance(command, CopyBodyCommand) and (
-                    command.name is not None and identities != (command.name,)
+                    command.name is not None
+                    and identities != (command.name,)
+                    and native_owner is None
                 ):
                     raise self._invalid("Native copy did not preserve requested name.")
             else:
@@ -1111,8 +1131,25 @@ class SolidCraftBackend(Backend):
                 raise self._invalid(
                     "Applied sketch feature must preserve its source body."
                 )
-            if step.expected_name is not None and identities != (step.expected_name,):
-                raise self._invalid("Native body did not preserve requested name.")
+            # BodyExecution binds plan-local operation indices to observed native
+            # identities. Authored labels in another component are not identities.
+            if set(identities).intersection(self._completed_body_names):
+                raise self._invalid("Operation returned a body owned by another group.")
+            expected = step.expected_name
+            if isinstance(command, CopyBodyCommand):
+                expected = command.name
+            if expected is not None and identities != (expected,):
+                if native_owner is None:
+                    raise self._invalid("Native body did not preserve requested name.")
+                if (
+                    isinstance(command, (MirrorCommand, CopyBodyCommand))
+                    or target is None
+                ):
+                    if len(identities) != 1:
+                        raise self._invalid("Expected one observed named body.")
+                    self._verify_native_body_owner(native_owner, identities[0])
+                elif identities != (target,):
+                    raise self._invalid("Named operation lost its observed target.")
             if join_requests:
                 if identities != (target,):
                     raise self._invalid("Join must preserve the original receiver.")
@@ -1348,6 +1385,45 @@ class SolidCraftBackend(Backend):
             )
         )
         validate_entry(body, point, picks, topology)
+
+    def _available_body_name(
+        self, authored: str, target: str | None, live: Set[str]
+    ) -> str:
+        # Explicit rename has no safe creation fallback. Choose a free physical
+        # label; keep the authored name and all subsequent references in the IR.
+        used = {
+            name.casefold()
+            for name in self._completed_body_names.union(live)
+            if name != target
+        }
+        physical = authored
+        number = 2
+        while physical.casefold() in used:
+            suffix = f" ({number})"
+            physical = authored[: 128 - len(suffix)].rstrip() + suffix
+            number += 1
+        return physical
+
+    def _verify_native_body_owner(self, owner: int, body: str) -> None:
+        # A fallback name is valid only when SolidCraft reports the new body
+        # in the actual active definition, not an unrelated occurrence.
+        result = self._payload(
+            self._require_session().call(
+                "execute", {"command": "component.list", "params": {}}
+            )
+        )
+        components = result.get("components")
+        if not isinstance(components, list):
+            raise self._invalid("Missing native component ownership.")
+        owners = [
+            entry.get("id")
+            for entry in components
+            if isinstance(entry, dict)
+            and isinstance(entry.get("bodies"), list)
+            and body in entry["bodies"]
+        ]
+        if owners != [owner]:
+            raise self._invalid("Observed body does not belong to its component.")
 
     def _physical_feature_name(self, authored: str) -> str:
         """Reserve a native label without changing owner-local authored intent."""

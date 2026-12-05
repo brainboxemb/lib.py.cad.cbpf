@@ -1,6 +1,6 @@
 """Public frontend modeling objects."""
 
-from forge.frontend.components.component import Component
+from forge.frontend.components.component import Assembly, Component
 from forge.frontend.primitives2d import (
     ArcBy,
     ArcTo,
@@ -57,6 +57,7 @@ __all__ = [
     "Up",
     "Box",
     "Circle2D",
+    "Assembly",
     "Component",
     "Cone",
     "Cylinder",

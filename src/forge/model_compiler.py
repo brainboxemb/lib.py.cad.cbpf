@@ -5,11 +5,11 @@ from __future__ import annotations
 import re
 
 from forge.frontend.authoring import collect_roots
-from forge.frontend.components.component import Component, Occurrence
+from forge.frontend.components.component import Assembly, Component, Occurrence
 from forge.frontend.primitives2d.shape import Shape2D
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import Sketch
-from forge.ir.component import PlacementIR
+from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
 from forge.model_loader import WarningSink, load_source_bytes
 from forge.shared.diagnostics import ForgeError
@@ -86,6 +86,11 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             "model_load",
         )
     model = namespace["model"]
+    if isinstance(model, Assembly) and model._members is not None:
+        result = ModelIR(_assembly_objects(model, roots), configuration=configuration)
+        if logger is not None:
+            loaded.report_parameters(result, logger)
+        return result
     if isinstance(model, Occurrence):
         raise ForgeError(
             "INVALID_OCCURRENCE_SOURCE",
@@ -115,6 +120,29 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     if logger is not None:
         loaded.report_parameters(result, logger)
     return result
+
+
+def _assembly_objects(
+    model: Assembly, roots: dict[int, object]
+) -> tuple[ComponentIR | OccurrenceIR | PlacementIR, ...]:
+    assert model._members is not None
+    selected = {}
+    for member in model._members:
+        if roots.get(id(member)) is not member:
+            raise ForgeError(
+                "INVALID_ASSEMBLY_MEMBER",
+                "Select assembly members in the active design root.",
+                "model_load",
+            )
+        selected[id(member)] = member.to_ir()
+    targets = {id(intent) for intent in selected.values()}
+    objects: list[ComponentIR | OccurrenceIR | PlacementIR] = []
+    for obj in roots.values():
+        if id(obj) in selected:
+            objects.append(selected[id(obj)])
+        elif isinstance(obj, PlacementIR) and id(obj.target) in targets:
+            objects.append(obj)
+    return tuple(objects)
 
 
 def _source_line(filename: str, error: Exception) -> int | None:
