@@ -80,7 +80,9 @@ def _verify(forge, backend, query, count, width, height):
     assert centers == {(i * 100, 0, 0) for i in range(count)}
 
 
-@pytest.mark.parametrize("fluent", [False, True], ids=["direct", "fluent"])
+@pytest.mark.parametrize(
+    "fluent", [False, True, "qualified"], ids=["direct", "fluent", "qualified"]
+)
 def test_imported_component_root_saved_edits(
     native_case, forge_session, native_query, monkeypatch, fluent
 ):
@@ -94,7 +96,13 @@ def test_imported_component_root_saved_edits(
         "from imported_component_geometry import ImportedPart as Part\n"
         "PETG = Material('PETG prototype', density_g_cm3=1.27)\n"
     )
-    if fluent:
+    if fluent == "qualified":
+        source += (
+            "import imported_component_geometry as geometry\n"
+            "model = geometry.ImportedPart().with_material(PETG)\n"
+            "model.with_appearance('#112233')\n"
+        )
+    elif fluent:
         source += "model = Part().with_material(PETG).with_appearance('#112233')\n"
     else:
         source += (
