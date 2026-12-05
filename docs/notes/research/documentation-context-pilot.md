@@ -247,8 +247,8 @@ permanent qualification.
   the final human developer experience. A human-facing view should open
   with the task and design intent, then link into the contract/evidence
   details; do not simply publish a raw graph.
-- Direct scope should reduce a precise debugging/change question further.
-  Its additional regression and measurement are in the next candidate.
+- Direct scope reduces a precise debugging/change question further; see
+  the measured follow-up below.
 - Current extraction validates the complete source contract inventory
   before selecting the context. An unrelated malformed contract can
   therefore prevent a query. Preserve explicit diagnostics; evaluate
@@ -273,3 +273,27 @@ for acceptance on this evidence alone. The extra real-checkout pilot
 tests take measurable time; before adoption, keep benchmark runs
 separate from ordinary cheap regression tests rather than make the
 entire experiment a new permanent mandatory gate.
+
+## D3 follow-up: precise change context and unmarked diagnostic tests
+
+Independent module run [47560834914](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47560834914), verification job 145801549965, candidate 3730195c: **37 passed in 26.33 s**. Build and Pages independent modules also passed. The primary qualification rejected one formatting line, corrected in 55a737f3; no gate was relaxed.
+
+| Context | Grouped Markdown, full | Grouped Markdown, index |
+| --- | ---: | ---: |
+| Box | 5,855 | 4,267 |
+| Shell | 13,422 | 8,857 |
+| Occurrence placement | 14,426 | 9,110 |
+
+Extraction 1.522, 1.577 and 1.535 s respectively. The exact SPEC-BOX-DIMENSIONS query reduced grouped Markdown from 5,861 bytes (family) to 3,167 bytes (direct), a 46% reduction. This is measured context size, not measured token usage or task completion quality. Direct is an advisory reading plan, not a sufficient impact analysis.
+
+### Human debugging: test without formal traceability
+
+Inspected the actual S100 telemetry investigation (#494, focused qualification run [47556810001](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47556810001), candidate fa319077, artifact 15947264272). A single height edit and restoration reported recomputed/restored 1/0; atomic height/spacing edits and reversal reported 0/0. Rail edits 5→6 and restoration also reported 0/0 despite passing independent geometry, parameter, transform and reopen assertions. Do not equate the reported counter with geometric correctness.
+
+The test `tests/integration/forge/test_component_instances_native.py::test_path_cut_and_linked_placement_parameter_telemetry` is an unmarked diagnostic. Its existing Given/When/Then contract is useful even without declared VER/TEST identities. The pilot now resolves such an exact node through the existing review inventory, returning source, line, owner, scope and contract, with an explicit unknown mapping warning. It does not invent an obligation or attach a historical result. The regression is included in the 37 passing tests.
+
+This demonstrates why a developer/debug entry point must not require formal traceability to exist before it is useful. The next design should attach actual per-case artifacts and reproduction prerequisites where observed, not require a separate manually curated diagnostic registry.
+
+### Design checkpoint
+
+Keep one extracted context with task-sized views, avoid moving the canonical source hierarchy prematurely, and distinguish human navigation from machine serialization. A generated output-first task index/bundle, independently timed agent tasks, actual tokenizer counts, a human participant walkthrough and supported case-level debugging remain unproven. The current prototype has experimental rendering variants and repeats whole-inventory extraction; consolidate with the existing impact tooling and separate expensive benchmarks from ordinary regressions before adoption. Draft PR only; no product changes, new permanent gates, or accepted evidence modifications.
