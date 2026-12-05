@@ -56,6 +56,9 @@ def test_observed_tree_matches_realized_definition_and_copy():
     verify_assembly_ownership(snapshot, components, copies)
 
 
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-OWNERSHIP", id="TEST-OCCURRENCE-OWNERSHIP"
+)
 @pytest.mark.parametrize(
     "defect", ["reparent", "duplicate-body", "lost-copy", "parent"]
 )
@@ -80,3 +83,14 @@ def test_observed_tree_rejects_valid_reply_with_wrong_membership(defect):
         verify_assembly_ownership(snapshot, components, copies)
     assert caught.value.code == "BACKEND_INVALID_RESPONSE"
     assert caught.value.phase == "backend_execution"
+
+
+def test_duplicate_native_occurrence_result_is_not_hidden_by_sets():
+    """Given: Two realized copies reporting the same native occurrence ID.
+    When: Validate the complete component tree.
+    Then: Reject the duplicated result rather than collapsing its identity.
+    """
+    components, copies, snapshot = _case()
+    copies.append(copies[0])
+    with pytest.raises(ForgeError, match="Duplicate realized"):
+        verify_assembly_ownership(snapshot, components, copies)

@@ -11,6 +11,7 @@ from forge.ir.scalar import LiteralIR
 from forge.ir.shape import ShapeIR
 
 
+@pytest.mark.verifies("VER-OCCURRENCE-COPY-POSE", id="TEST-OCCURRENCE-COPY-POSE")
 def test_copy_pose_is_snapshotted_before_later_source_motion():
     """Given: A placed and rotated component, followed by two linked copies.
     When: Plan the authored moves, including later moves of the source.

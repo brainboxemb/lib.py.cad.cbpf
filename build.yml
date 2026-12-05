@@ -1,5 +1,7 @@
 schema: 1
 branch: fix/487-assembly-execution-planning
 steps: [step0098]
-layers: [static, unit, integration, docs]
+layers: [static, unit, integration, docs, backend]
 run_strategy: fail-fast
+model_collections: [s97-assemblies, presentation, parameters, configurations, placement-parity]
+risk_reason: "Exploratory #487 assembly/ownership feedback; required core/smoke retained, full new-step gate still required."

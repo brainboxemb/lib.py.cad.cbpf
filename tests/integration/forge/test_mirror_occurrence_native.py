@@ -166,6 +166,9 @@ def _verify_editable_occurrence(forge, spacing):
     )
 
 
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-DEFERRED-NATIVE", id="TEST-OCCURRENCE-DEFERRED-NATIVE"
+)
 def test_interleaved_nested_mirror_copy(native_case, forge_session, native_query):
     """Given: The nested #487 reproduction with an earlier sibling placement.
     When: Build mirrored linked geometry, save, reopen and edit its height.
@@ -269,3 +272,78 @@ def _verify_interleaved_geometry(forge, height):
         assert body.minimum == pytest.approx(minimum)
         assert body.maximum == pytest.approx(maximum)
         assert body.volume_mm3 == pytest.approx(volume)
+
+
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-COPY-INHERITED-NATIVE",
+    id="TEST-OCCURRENCE-COPY-INHERITED-NATIVE",
+)
+def test_untouched_linked_copy_keeps_earlier_pose(
+    native_case, forge_session, native_query
+):
+    """Given: A placed/rotated mirrored part and a linked copy of its copy.
+    When: Move the two earlier occurrences after their respective copy points.
+    Then: Materialize the untouched copy's inherited pose and preserve all others.
+    """
+    source = """
+from forge import Box, Component, Plane
+
+with Component("Part") as part:
+    Box(10, 6, 4, name="Plate").move(x=8).mirror(Plane.YZ)
+part.at(x=10, rotation=(0, 0, 90))
+first = part.copy(name="First")
+part.at(x=40)
+second = first.copy(name="Second")
+first.move(y=20)
+"""
+    output, command = native_case("untouched_linked_copy_pose")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(forge.load_model(source, filename="copy_pose.py"))
+        (part,) = result.created_components
+        first, second = result.created_occurrences
+        assert first.component == second.component == part.component
+        assert first.source == part.occurrence
+        assert second.source == first.occurrence
+        assert len(result.placements) == 3
+        commands = [item.to_dict()["command"] for item in backend.last_commands]
+        assert commands.count("occurrence.move") == 4
+        assert commands.count("occurrence.copy") == 2
+        first_move = commands.index("occurrence.move")
+        assert "occurrence.copy" not in commands[first_move:]
+        _verify_copy_pose(forge, backend, native_query, part, first, second)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_copy_pose(fresh, backend, native_query, part, first, second)
+
+
+def _verify_copy_pose(forge, backend, query, part, first, second):
+    tree = query(backend, "component.list", {})
+    definition = next(
+        item for item in tree["components"] if item["id"] == part.component
+    )
+    assert definition["bodies"] == list(part.bodies)
+    actual = {
+        item["id"]: item["transform"] for item in definition["occurrences"]
+    }
+    assert set(actual) == {part.occurrence, first.occurrence, second.occurrence}
+    for identity, x, y in (
+        (part.occurrence, 40, 0),
+        (first.occurrence, 10, 20),
+        (second.occurrence, 10, 0),
+    ):
+        expected = [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [x, y, 0, 1]]
+        for column, wanted in zip(actual[identity], expected, strict=True):
+            assert column == pytest.approx(wanted)
+    bodies = sorted(forge.measure(), key=lambda item: item.minimum)
+    assert len(bodies) == 3
+    for body, minimum, maximum in zip(
+        bodies,
+        [(7, -13, -2), (7, 7, -2), (37, -13, -2)],
+        [(13, -3, 2), (13, 17, 2), (43, -3, 2)],
+        strict=True,
+    ):
+        assert body.closed and body.volume_mm3 == pytest.approx(240)
+        assert body.minimum == pytest.approx(minimum)
+        assert body.maximum == pytest.approx(maximum)

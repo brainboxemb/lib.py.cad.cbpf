@@ -11,3 +11,27 @@ verifications:
     method: "Place a linked occurrence using a length parameter, save, reopen, edit and restore."
     criteria:
       - "The native matrix retains its expression, and the original and linked occurrences preserve their shared definition and independent bounds."
+  - id: VER-OCCURRENCE-COPY-POSE
+    verifies: [SPEC-OCCURRENCE-COPY-POSE]
+    owner: unit.backend
+    method: "Plan an authored placed/rotated component, linked copy and copy-of-copy with subsequent independent source moves."
+    criteria:
+      - "Exact copy-time pose snapshots and original authored actions survive; the untouched copy has a derived placement."
+  - id: VER-OCCURRENCE-OWNERSHIP
+    verifies: [SPEC-OCCURRENCE-OWNERSHIP, BKS-SC-OCCURRENCE-OWNERSHIP]
+    owner: unit.backend
+    method: "Verify observed component membership with independently corrupted tree snapshots."
+    criteria:
+      - "Reject reparented or duplicate bodies, missing linked IDs and wrong parent membership with BACKEND_INVALID_RESPONSE."
+  - id: VER-OCCURRENCE-DEFERRED-NATIVE
+    verifies: [SPEC-OCCURRENCE-OWNERSHIP, BKS-SC-OCCURRENCE-REALIZATION-ORDER, BKS-SC-OCCURRENCE-OWNERSHIP]
+    owner: integration.forge
+    method: "Execute the nested interleaved #487 mirror/copy reproduction; save, reopen, edit and restore height."
+    criteria:
+      - "All definitions and copies precede captured moves; the two exact definitions retain their bodies and all three occurrences have expected bounds, volume and placement."
+  - id: VER-OCCURRENCE-COPY-INHERITED-NATIVE
+    verifies: [SPEC-OCCURRENCE-COPY-POSE, BKS-SC-OCCURRENCE-REALIZATION-ORDER]
+    owner: integration.forge
+    method: "Copy a placed/rotated mirrored occurrence, copy its copy, then move the earlier occurrences; save and reopen."
+    criteria:
+      - "All three share one definition; independent copy-time positions and rotations persist, and only authored moves appear in placement results."
