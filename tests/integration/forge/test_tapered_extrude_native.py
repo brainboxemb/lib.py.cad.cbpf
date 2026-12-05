@@ -86,7 +86,7 @@ def test_tapered_box_saved_edits(native_case, forge_session, native_query):
         anchor=Anchor.FRONT_TOP_RIGHT,
         name="DraftBox",
     )
-    output, command = native_case("tapered_box")
+    output, command = native_case("tapered_box_saved_edits")
     design = output / "model.sc"
 
     with forge_session(output, command) as (forge, backend):
@@ -137,3 +137,23 @@ def _verify_box(forge, backend, query, height, inset):
         and face["point"][2] == pytest.approx(0, abs=1e-5)
     ]
     assert top["area"] == pytest.approx((60 - 2 * inset) * (40 - 2 * inset))
+
+
+@pytest.mark.verifies("VER-TAPERED-BOX-NATIVE", id="TEST-TAPERED-BOX-EXAMPLE")
+def test_tapered_box_documented_example(native_case, forge_session):
+    """Given: The documented bottom-anchored tapered box.
+    When: Execute its literal public construction.
+    Then: The exact closed body has independent bounds and volume.
+    """
+    shape = TaperedBox(
+        60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="DraftBox"
+    )
+    output, command = native_case("tapered_box")
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(ModelIR((shape.to_ir(),)))
+        assert result.created_bodies == ("DraftBox",)
+        (body,) = forge.measure()
+        assert body.closed
+        assert body.minimum == pytest.approx((-30, -20, 0))
+        assert body.maximum == pytest.approx((30, 20, 10))
+        assert body.volume_mm3 == pytest.approx(12000 + 5 * (2400 - 500 + 100 / 3))
