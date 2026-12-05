@@ -9,3 +9,20 @@ Maintain current governance, planning, handoff and working state on the active d
 For stable-release model authoring, consult the exact qualified snapshot's API and evidence. Do not assume dev capabilities exist on main.
 
 Ordinary Markdown-only updates, including AGENTS.md, require no software build. Preserve qualification of code changes and branch protection.
+
+## Mandatory merge policy
+
+All PR merges must use the owner-authorized `/merge` command on the PR, handled
+by [Merge policy](.github/workflows/merge-policy.yml). Do not use the GitHub merge
+button, direct merge APIs, or direct ref updates as an alternative. The pinned
+shared `tool.cad.ci` policy chooses squash for temporary branches and merge commits
+only for direct promotion/synchronization between configured permanent tracks.
+The policy verifies current-head checks and PR freshness and reports the result.
+
+The workflow dispatches ordinary software qualification on the actual merged
+main/dev revision, not on Markdown-only merges. For a reviewed
+`/merge-resolved` permanent-track conflict recovery, the maintainer must explicitly
+request qualification of any changed software revision. Preserve archives,
+build branches and history-repair backups. Repository-level protection is
+separate from this workflow; do not bypass the policy even where GitHub still
+offers other merge options.
