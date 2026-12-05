@@ -7,7 +7,8 @@ on:
       - "site/**"
       - "tools/src/forge_dev_tools/pages/**"
       - "tools/src/forge_dev_tools/modeling_render.py"
-      - "tools/tests/test_pages.py"
+      - "tools/tests/test_pages*.py"
+      - ".github/actions/render-pages/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
   push:
@@ -27,21 +28,93 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  render-preview:
-    if: github.event_name == 'pull_request'
+  verify-publisher:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/render-pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Test atomic publisher and freshness guards
+        env:
+          PYTHONPATH: tools/src
+        run: python -m pytest -q tools/tests/test_pages_publish.py
+
+  render-preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      expected-refs: ${{ steps.inputs.outputs.expected-refs }}
+    steps:
+      # Update only via a reviewed main PR; never check out mutable DEV
+      # as an executable renderer in the publication job.
+      - uses: actions/checkout@v4
+        with:
+          ref: d5828facab4edc646ab6ec7f586f25e5661849a8
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      - name: Fetch exact Pages inputs
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
+      - name: Capture source and evidence identities
+        id: inputs
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          refs = {}
+          for ref in ("main", "dev", "build/main", "build/dev", "build/pr"):
+              result = subprocess.run(
+                  ["git", "rev-parse", "--verify", f"refs/remotes/origin/{ref}"],
+                  capture_output=True, text=True, check=False,
+              )
+              refs[ref] = result.stdout.strip() if result.returncode == 0 else ""
+          assert refs["main"] and refs["dev"]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("expected-refs=" + json.dumps(refs, separators=(",", ":")), file=output)
+          print(json.dumps(refs, indent=2))
+          PY
+      - name: Install documentation and Pages dependencies
+        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Render stable, development, PR and history lanes (no CAD)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m forge_dev_tools.pages --root . --out build/site/content \
+            --history-out build/site/history-content --data-out build/site/data
+          python -m forge_dev_tools.pages.site_build --site site --build build/site --repo .
+          python -m forge_dev_tools.pages.chapter_audit \
+            --data build/site/data --public build/site/public \
+            --chapters site/current/data/forge/specification_chapters.yml \
+            --base-path "/${GITHUB_REPOSITORY#*/}/"
+          test -f build/site/public/index.html
+          test -f build/site/public/dev/index.html
+          test -f build/site/public/pr/index.html
+          grep -Fq 'Development' build/site/public/dev/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
           path: build/site/public/
+          include-hidden-files: true
 
   publish:
+    needs: [verify-publisher, render-preview]
     if: github.event_name != 'pull_request' && github.ref_name == 'main'
     runs-on: ubuntu-latest
     permissions:
@@ -50,13 +123,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 0
-      - uses: ./.github/actions/render-pages
-      - name: Publish generated gh-pages branch
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-preview
+          path: ${{ runner.temp }}/forge-rendered-site
+      - name: Publish static artifact using trusted main code
         env:
           PYTHONPATH: tools/src
-        run: python -m forge_dev_tools.pages.publish --repo . --site build/site/public
+          EXPECTED_REFS: ${{ needs.render-preview.outputs.expected-refs }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$EXPECTED_REFS"
+          python -m forge_dev_tools.pages.publish --repo . \
+            --site "$RUNNER_TEMP/forge-rendered-site" \
+            --expected-refs-json "$EXPECTED_REFS"
       - name: Request Pages hosting refresh if enabled
         env:
           GH_TOKEN: ${{ github.token }}
