@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge.backend.core.assembly import plan_assembly_placements
+from forge.backend.core.assembly import plan_assembly
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.parameter import ParameterIR
 from forge.ir.pose import Pose
@@ -23,9 +23,10 @@ def test_copy_pose_is_snapshotted_before_later_source_motion():
     source_move = PlacementIR(part, "move", (30, 0, 0))
     copy_of_copy = OccurrenceIR(linked)
     linked_move = PlacementIR(linked, "move", (0, 15, 0))
-    result = plan_assembly_placements(
-        (part, at, linked, source_move, copy_of_copy, linked_move)
-    )
+    plan = plan_assembly((part, at, linked, source_move, copy_of_copy, linked_move))
+    result = plan.placements
+    assert [id(item.target) for item in plan.copies] == [id(linked), id(copy_of_copy)]
+    assert all(item.owner is None for item in plan.copies)
 
     assert [item.action for item in result] == [
         at,
@@ -55,7 +56,11 @@ def test_nested_owner_placements_are_in_one_document_plan():
     copy = OccurrenceIR(right)
     right_group = ComponentIR("Right", (right, right_at, copy), assembly=True)
 
-    plan = plan_assembly_placements((left_group, group_at, right_group))
+    assembly_plan = plan_assembly((left_group, group_at, right_group))
+    (planned_copy,) = assembly_plan.copies
+    assert planned_copy.target is copy
+    assert planned_copy.owner is right_group
+    plan = assembly_plan.placements
     assert [id(item.target) for item in plan] == [
         id(left),
         id(left_group),
@@ -80,7 +85,7 @@ def test_identity_copies_need_no_synthetic_native_placement():
     first = OccurrenceIR(part)
     second = OccurrenceIR(first)
     action = PlacementIR(second, "at", (25, 0, 0), (0, 0, 45))
-    (planned,) = plan_assembly_placements((part, first, second, action))
+    (planned,) = plan_assembly((part, first, second, action)).placements
     assert planned.action is action
     assert planned.target is second
     assert planned.pose.position == (25, 0, 0)
@@ -96,7 +101,7 @@ def test_first_editable_placement_keeps_exact_parameter_expression():
     linked = OccurrenceIR(part)
     spacing = ParameterIR("spacing_mm", LiteralIR(30), "mm")
     action = PlacementIR(linked, "at", (spacing, 0, 0))
-    (planned,) = plan_assembly_placements((part, linked, action))
+    (planned,) = plan_assembly((part, linked, action)).placements
 
     assert planned.action is action
     assert planned.action.xyz[0] is spacing
