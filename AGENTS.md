@@ -3,8 +3,11 @@
 Read this file first. The default authoritative working track is dev; use exp or another named track only when explicitly selected. Inspect live issues and PRs.
 
 For a feature, change, review or debug request on dev, start at the generated
-[developer documentation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/build/dev/agent/index.md).
-Read its source SHA before following the relevant topic. The generated view is
+[developer documentation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/build/dev/agent/index.json).
+Read its source SHA, then the relevant feature JSON (or a known topic directly).
+Feature JSON includes related test intent and links to module-level test records.
+Read the test index for an exact logical test ID or source module. Markdown is
+reserved for workflow and architecture guidance; never load the whole site data. The generated view is
 read-only and source-only: it does not establish that a test passed. Work in
 the actual source checkout and read the linked authoritative files before
 editing. If the bundle is missing or stale, use the current source files;

@@ -45,36 +45,35 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     assert "primitives3d.box" in human["tests"]["TEST-BOX-NATIVE-GEOMETRY"]["topics"]
     assert human["kind"] == "source-only"
 
-    index = (out / "index.md").read_text()
-    assert "api/primitives3d/index.md" in index
-    assert "workflows/index.md" in index
-    assert "verification/index.md" in index
-    category = (out / "api/primitives3d/index.md").read_text()
-    assert "[primitives3d.box](box.md)" in category
-    box = (out / "api/primitives3d/box.md").read_text()
-    assert "SPEC-BOX-GEOMETRY" in box
-    assert "TEST-BOX-NATIVE-GEOMETRY" in box
-    assert "src/forge/frontend/primitives3d/box.py" in box
-    assert "/tree/" + identity["source_sha"] in box
-    detail = (out / "api/primitives3d/box.details.md").read_text()
-    assert "[Contract details](box.details.md)" in box
-    assert "Dimensions must be finite and strictly positive." in detail
-    assert len(box.encode()) < len(detail.encode())
-    assert "Source-only query; no observed results" in box
-    assert "--view" not in box
-    pages = list((out / "verification").glob("*.md"))
-    reverse = next(
-        page.read_text()
-        for page in pages
-        if "TEST-BOX-NATIVE-GEOMETRY" in page.read_text()
+    index = json.loads((out / "index.json").read_text())
+    assert index["categories"]["primitives3d"] == "api/primitives3d/index.json"
+    assert index["source_sha"] == manifest["source_sha"]
+    category = json.loads((out / index["categories"]["primitives3d"]).read_text())
+    path = category["topics"]["primitives3d.box"]["record"]
+    box = json.loads((out / path).read_text())
+    assert box["source_sha"] == manifest["source_sha"]
+    assert "SPEC-BOX-GEOMETRY" in {row["id"] for row in box["specifications"]}
+    assert "SPEC-BOX-DIMENSIONS" in {row["id"] for row in box["specifications"]}
+    assert "evidence" not in box
+    native = next(
+        row for row in box["tests"] if row["id"] == "TEST-BOX-NATIVE-GEOMETRY"
     )
-    assert "../api/primitives3d/box.md" in reverse
-    agent_bundle._check_navigation(
-        {
-            page.relative_to(out).as_posix(): page.read_text()
-            for page in out.rglob("*.md")
-        }
+    assert native["purpose"]
+    module = json.loads((out / native["record"]).read_text())
+    case = next(
+        row for row in module["definitions"] if row["logical_id"] == native["id"]
     )
+    assert "60 x 40 x 10" in case["scenario"]["given"]
+    assert any("volume_mm3" in row["expression"] for row in case["assertions"])
+    assert "primitives3d.box" in case["topics"]
+    assert case["owner"] == "backend"
+    assert module["source"] == native["source"]
+    test_index = json.loads((out / index["test_index"]).read_text())
+    assert test_index["logical_ids"][native["id"]]["record"] == native["record"]
+    assert manifest["test_definitions"] > manifest["declared_tests"]
+    assert len(test_index["modules"]) == manifest["test_modules"]
+    assert not list((out / "api").rglob("*.md"))
+    assert not (out / "verification").exists()
     with pytest.raises(ValueError, match="output must be empty"):
         agent_bundle.build_bundle(ROOT, out)
 

@@ -9,13 +9,29 @@
 {{ end }}
 {{ partial "forge/developer-provenance.html" $data }}
 <p><a href="../">Developer workflow</a></p>
-<p>Search by logical test ID, source path or pytest function. Open the source and related feature before diagnosing the failure. Unmarked diagnostic tests may not appear here.</p>
+<p>Search by logical test ID, source path or pytest function. Open the source and related feature before diagnosing the failure. The source inventory includes unmarked, retired and tooling definitions; it does not enumerate collected parameterized cases.</p>
+{{ with $data.test_modules }}
+<h2>Browse test source modules</h2>
+<p>Inspect authored intent, Given/When/Then, arguments, decorators and direct assertions. Missing documentation is shown as missing.</p>
+{{ $groups := slice }}
+{{ range $slug, $module := . }}{{ $groups = $groups | append $module.group }}{{ end }}
+{{ range $group := sort (uniq $groups) }}
+<details class="forge-details"><summary>{{ $group }}</summary><ul>
+{{ range $slug, $module := $data.test_modules }}{{ if eq $group $module.group }}
+<li><a href="../test-modules/{{ $slug }}/">{{ $module.source }}</a> ({{ len $module.definitions }} definitions)</li>
+{{ end }}{{ end }}
+</ul></details>
+{{ end }}
+<h2>Formal verification tests</h2>
+{{ end }}
 {{ if not $observed }}<p>No matching observed qualification data is available for this source revision.</p>{{ end }}
 {{ if and $modeling $modeling.specifications }}<p><a href="../../specifications/verification-matrix/">Qualification and verification matrix</a> — inspect its revision separately.</p>{{ end }}
 {{ range $id, $test := $data.tests }}
   <details class="forge-record" id="{{ lower $id }}"><summary>{{ $id }} — {{ $test.function }}</summary>
   <div class="forge-record-body">
     <p><a href="{{ $test.source_link }}">{{ $test.source }}::{{ $test.function }}</a></p>
+    {{ with $test.purpose }}<p>{{ . }}</p>{{ end }}
+    {{ with $test.module }}<p><a href="../test-modules/{{ . }}/">Test intent and assertions</a></p>{{ end }}
     <p>Verifies: {{ delimit $test.verifies ", " }}</p>
     {{ range $topicID := $test.topics }}{{ $topic := index $data.topics $topicID }}<p>Related feature: <a href="../topics/{{ $topic.slug }}/">{{ $topicID }}</a></p>{{ end }}
     {{ $result := index $observed $id }}

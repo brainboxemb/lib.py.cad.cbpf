@@ -12,13 +12,12 @@ from forge_dev_tools.developer_context import (
     checkout_identity,
     context_from_inventory,
     load_context_inventory,
-    project_context,
-    render_context,
 )
+from forge_dev_tools.test_catalog import build_test_catalog
 
 
 def main() -> None:
-    """Build Markdown files for direct reading, not a required agent command."""
+    """Build structured context for direct reading, not a required agent command."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path, required=True)
@@ -59,8 +58,26 @@ def render_bundle(
     test_topics: dict[str, list[str]] = defaultdict(list)
     topics: dict[str, Any] = {}
     source = identity["repository_url"] + "/blob/" + identity["source_sha"]
-    source_tree = identity["repository_url"] + "/tree/" + identity["source_sha"]
     source_index: dict[str, dict[str, list[int]]] = {}
+    revision = {
+        "schema": 1,
+        "kind": "source-only",
+        "source_sha": identity["source_sha"],
+        "step": identity["step"],
+        "repository_url": identity["repository_url"],
+    }
+    modules = build_test_catalog(root, tests)
+    formal: dict[str, dict[str, Any]] = {}
+    for slug, module in modules.items():
+        for row in module["definitions"]:
+            if row["logical_id"]:
+                formal[row["logical_id"]] = {
+                    "module": slug,
+                    "function": row["function"],
+                    "purpose": row["purpose"],
+                    "scope": row["scope"],
+                    "owner": row["owner"],
+                }
     for identifier in sorted({row["id"] for row in api}):
         group, path = _topic_path(identifier)
         groups[group].append(identifier)
@@ -69,46 +86,87 @@ def render_bundle(
         )
         for test in context["tests"]:
             test_topics[test["id"]].append(identifier)
+            test.update(formal[test["id"]])
+            test["record"] = f"tests/modules/{test['module']}.json"
         topics[identifier] = _human_topic(context, source)
-        detail = path.removesuffix(".md") + ".details.md"
-        if path in files or detail in files:
-            raise ValueError(f"Duplicate agent topic route: {identifier}")
-        navigation = (
-            "[Start](../../index.md) | [Category](index.md) | "
-            "[Tests](../../verification/index.md)\n\n"
-            f"[Pinned source tree]({source_tree}) — paths and lines below refer to it.\n\n"
-        )
-        index = project_context(context, "index")
-        index["view"] = "Reading plan; expand the linked detail page when needed."
-        for target, view, link in (
-            (path, index, f"[Contract details]({Path(detail).name})"),
-            (detail, context, f"[Compact reading plan]({Path(path).name})"),
-        ):
-            content = render_context(view, "md-grouped")
-            content = content.replace("# Developer context\n", f"# {identifier}\n", 1)
-            files[target] = navigation + link + "\n\n" + content
-
+        record = {
+            **revision,
+            "topic": identifier,
+            **{
+                key: value
+                for key, value in context.items()
+                if key not in {"revision", "query", "reading", "evidence"}
+            },
+        }
+        files[path] = _json(record)
     for group, identifiers in sorted(groups.items()):
-        lines = [f"# {group}", "", "[Start](../../index.md)", ""]
-        for identifier in identifiers:
-            _, path = _topic_path(identifier)
-            lines.append(f"- [{identifier}]({Path(path).name})")
-        files[f"api/{group}/index.md"] = _text(lines)
-
-    files.update(_verification_pages(tests, test_topics, source))
+        files[f"api/{group}/index.json"] = _json(
+            {
+                **revision,
+                "topics": {
+                    identifier: {
+                        "purpose": topics[identifier]["summary"],
+                        "record": _topic_path(identifier)[1],
+                    }
+                    for identifier in identifiers
+                },
+            }
+        )
+    for slug, module in modules.items():
+        for row in module["definitions"]:
+            row["topics"] = test_topics.get(row["logical_id"], [])
+        files[f"tests/modules/{slug}.json"] = _json({**revision, **module})
+    files["tests/index.json"] = _json(
+        {
+            **revision,
+            "coverage": "Static definitions, not pytest collection or observed results.",
+            "logical_ids": {
+                identifier: {
+                    "record": f"tests/modules/{row['module']}.json",
+                    "function": row["function"],
+                }
+                for identifier, row in sorted(formal.items())
+            },
+            "modules": {
+                module["source"]: {
+                    "record": f"tests/modules/{slug}.json",
+                    "definitions": len(module["definitions"]),
+                }
+                for slug, module in modules.items()
+            },
+        }
+    )
     files["architecture/index.md"] = _architecture(root, source)
     files["workflows/index.md"] = _workflows(source)
-    files["index.md"] = _index(identity, groups)
+    files["index.md"] = _index(identity)
     manifest = {
-        "schema": 1,
-        "source_sha": identity["source_sha"],
-        "step": identity["step"],
-        "repository_url": identity["repository_url"],
-        "kind": "source-only",
-        "topics": len({row["id"] for row in api}),
+        **revision,
+        "topics": len(topics),
         "declared_tests": len(tests),
+        "test_modules": len(modules),
+        "test_definitions": sum(len(m["definitions"]) for m in modules.values()),
     }
-    files["manifest.json"] = json.dumps(manifest, indent=2) + "\n"
+    files["manifest.json"] = _json(manifest)
+    files["index.json"] = _json(
+        {
+            **manifest,
+            "instructions": [
+                "Paths are relative to agent/ unless identified as source paths.",
+                "Check source_sha against the active checkout before editing.",
+                "Read one relevant category or known topic directly.",
+                "Read only the relevant test module when more detail is needed.",
+                "Static declarations and assertions are not observed test outcomes.",
+                "Unmapped tests and indirect dependencies require source inspection.",
+            ],
+            "categories": {
+                group: f"api/{group}/index.json" for group in sorted(groups)
+            },
+            "test_index": "tests/index.json",
+            "architecture": "architecture/index.md",
+            "workflow": "workflows/index.md",
+            "qualification": "Inspect the exact step manifest and tests/verification.json",
+        }
+    )
     if len({topic["slug"] for topic in topics.values()}) != len(topics):
         raise ValueError("Duplicate developer topic route")
     developer = {
@@ -118,92 +176,42 @@ def render_bundle(
         "tests": {
             test["id"]: {
                 **_linked(test, source),
-                "group": _test_group(test),
+                **formal[test["id"]],
                 "topics": test_topics.get(test["id"], []),
             }
             for test in tests
         },
+        "test_modules": modules,
         "architecture": _architecture_links(root, source),
     }
-    files["developer-data.json"] = (
-        json.dumps(developer, ensure_ascii=False, separators=(",", ":")) + "\n"
-    )
+    files["developer-data.json"] = _json(developer)
     _check_navigation(files)
+    _check_json_navigation(files)
     return files, manifest
 
 
-def _index(identity: dict[str, Any], groups: dict[str, list[str]]) -> str:
-    lines = [
-        "# Forge developer documentation",
-        "",
-        f"Source revision: `{identity['source_sha']}` ({identity['step']})",
-        "",
-        "Generated reading surface. Edit the source checkout, never these files.",
-        "Check the revision against your checkout before relying on a statement.",
-        "If it differs, inspect current sources; this is orientation, not authority.",
-        "The bundle contains declarations, not observed qualification results.",
-        "",
-        "## Start with your task",
-        "",
-        "- [Change, review or debug a feature](workflows/index.md)",
-        "- [Understand the architecture](architecture/index.md)",
-        "- [Find a declared test](verification/index.md)",
-        f"- [Retained qualification directories]({identity['repository_url']}/tree/build/dev)",
-        "  Check the step manifest and source SHA; these are not candidate results.",
-        "",
-        "## Find a public operation",
-        "",
-        "Choose a category, then one operation. Read the compact plan first.",
-        "Open its details only when you need contract statements or acceptance criteria.",
-        "developer-data.json is the human-site input, not a required agent read.",
-        "For a known ID such as primitives3d.box, open api/primitives3d/box.md.",
-        "",
-    ]
-    for group, identifiers in sorted(groups.items()):
-        lines.append(f"- [{group}](api/{group}/index.md) ({len(identifiers)} topics)")
-    return _text(lines)
+def _json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
-def _verification_pages(
-    tests: list[dict[str, Any]], topics: dict[str, list[str]], source: str
-) -> dict[str, str]:
-    files: dict[str, str] = {}
-    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for test in tests:
-        groups[_test_group(test)].append(test)
-    index = [
-        "# Find a declared test",
-        "",
-        "[Start](../index.md)",
-        "",
-        "Search a group by TEST ID, source path or pytest function.",
-        "These are declarations, not execution results; unmarked tests may exist.",
-        "",
-    ]
-    for group, rows in sorted(groups.items()):
-        index.append(f"- [{group}]({group}.md) ({len(rows)} declarations)")
-        lines = [f"# Tests: {group}", "", "[Tests](index.md)", ""]
-        for test in sorted(rows, key=lambda row: row["id"]):
-            node = f"{test['source']}::{test['function']}"
-            link = _source_link(source, test["source"], test.get("line"))
-            lines.extend(
-                [
-                    f"## {test['id']}",
-                    "",
-                    f"- Source: [{node}]({link})",
-                    "- Verifies: " + ", ".join(test["verifies"]),
-                ]
-            )
-            related = topics.get(test["id"], [])
-            if not related:
-                lines.append("- No mapped public topic; impact is unknown.")
-            for identifier in related:
-                _, path = _topic_path(identifier)
-                lines.append(f"- Related topic: [{identifier}](../{path})")
-            lines.append("")
-        files[f"verification/{group}.md"] = _text(lines)
-    files["verification/index.md"] = _text(index)
-    return files
+def _index(identity: dict[str, Any]) -> str:
+    return _text(
+        [
+            "# Forge developer context",
+            "",
+            f"Source revision: `{identity['source_sha']}` ({identity['step']})",
+            "",
+            "Agents: start with [index.json](index.json).",
+            "Read the relevant feature JSON and only the test modules you need.",
+            "For a known ID: [Box](api/primitives3d/box.json).",
+            "For a test ID or source path: [test index](tests/index.json).",
+            "Use the [development workflow](workflows/index.md) and "
+            "[architecture](architecture/index.md) for rationale.",
+            "",
+            "Generated source context is not qualification evidence.",
+            "Edit the authoritative source, never this bundle.",
+        ]
+    )
 
 
 def _architecture(root: Path, source: str) -> str:
@@ -247,7 +255,7 @@ def _workflows(source: str) -> str:
             "",
             "## Investigate a failure",
             "",
-            "Start at the [test index](../verification/index.md) or the failing node.",
+            "Start at the [test index](../tests/index.json) or the failing node.",
             "Find the declaration and related topic, then inspect the test source.",
             "Use the actual run report and available native trace for observed results.",
             "Do not infer that a historical pass applies to a different source revision.",
@@ -293,14 +301,6 @@ def _linked(record: dict[str, Any], source: str) -> dict[str, Any]:
     }
 
 
-def _test_group(test: dict[str, Any]) -> str:
-    parts = Path(test["source"]).parts
-    group = parts[1] if len(parts) > 2 and parts[0] == "tests" else "other"
-    if not re.fullmatch(r"[a-zA-Z0-9_-]+", group):
-        raise ValueError(f"Invalid test group: {group}")
-    return group
-
-
 def _architecture_links(root: Path, source: str) -> list[dict[str, str]]:
     paths = sorted((root / "docs/dhf/architecture").glob("*.md"))
     paths.extend(
@@ -323,7 +323,7 @@ def _topic_path(identifier: str) -> tuple[str, str]:
     group, name = identifier.split(".", 1)
     if name == "index":
         raise ValueError(f"Reserved public topic ID: {identifier}")
-    return group, f"api/{group}/{name}.md"
+    return group, f"api/{group}/{name}.json"
 
 
 def _source_link(source: str, path: str, line: int | None = None) -> str:
@@ -341,12 +341,35 @@ def _check_navigation(files: dict[str, str]) -> None:
     for name, content in files.items():
         if not name.endswith(".md"):
             continue
-        for target in re.findall(r"\]\(([^)]+\.md)\)", content):
+        for target in re.findall(r"\]\(([^)]+\.(?:md|json))\)", content):
             if "://" in target:
                 continue
             resolved = normpath(str(Path(name).parent / target))
             if resolved not in files:
                 raise ValueError(f"Missing generated link: {name} -> {target}")
+
+
+def _check_json_navigation(files: dict[str, str]) -> None:
+    """Check root-relative machine-readable record targets."""
+    root = json.loads(files["index.json"])
+    targets = [
+        *root["categories"].values(),
+        root["test_index"],
+        root["architecture"],
+        root["workflow"],
+    ]
+    for path in list(root["categories"].values()):
+        targets.extend(
+            row["record"] for row in json.loads(files[path])["topics"].values()
+        )
+    tests = json.loads(files[root["test_index"]])
+    for key in ("logical_ids", "modules"):
+        targets.extend(row["record"] for row in tests[key].values())
+    for name in list(targets):
+        if name.startswith("api/") and not name.endswith("/index.json"):
+            targets.extend(row["record"] for row in json.loads(files[name])["tests"])
+    if missing := set(targets) - files.keys():
+        raise ValueError(f"Missing generated JSON records: {sorted(missing)}")
 
 
 if __name__ == "__main__":
