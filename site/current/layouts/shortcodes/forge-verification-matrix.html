@@ -9,7 +9,7 @@
     {{ $families.SetInMap "links" .id ($links | append $family) }}
   {{ end }}
 {{ end }}
-<h1 id="verification-matrix">Verification matrix</h1>
+<span id="verification-matrix"></span>
 <p>Snapshot: <strong>{{ $data.step }}</strong></p>
 <p>{{ if eq .Page.Params.chapterLane "candidate" }}Source revision:{{ else }}Qualified source:{{ end }} <code>{{ default "Unavailable" $data.source_sha }}</code></p>
 <p>Qualification: <strong>{{ default "unavailable" $data.qualification }}</strong></p>

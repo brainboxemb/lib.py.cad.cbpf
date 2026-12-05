@@ -33,3 +33,10 @@ and current infrastructure were retained. No modeling change. Return to
 draft for current-only and complete Pages previews before exact full
 qualification. S104 modeling work remains independent; refresh at its
 next compatible acceptance boundary.
+
+Actual current-only Hugo preview 47576398170 passed 234 candidate
+verification rows, one authored guide and all 20 family route checks.
+Independent HTML inspection revealed two H1s on the native matrix
+(the theme already renders the page title). Preserve the historical
+verification-matrix fragment via an empty anchor instead; require
+exactly one H1 in both actual reader routes. Re-run the preview.

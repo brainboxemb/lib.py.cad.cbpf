@@ -30,6 +30,8 @@ def audit_readers(data: Path, public: Path, base_path: str | None = None) -> Non
         matrix_path = root / "specifications/verification-matrix/index.html"
         matrix = _read(matrix_path)
         text = matrix_path.read_text(encoding="utf-8")
+        if matrix.h1_count != 1:
+            raise ValueError(f"Expected one matrix heading: {lane}")
         if "verification-matrix" not in matrix.ids:
             raise ValueError(f"Missing matrix compatibility anchor: {lane}")
         for value in (payload["step"], payload.get("source_sha", "Unavailable")):
@@ -42,7 +44,10 @@ def audit_readers(data: Path, public: Path, base_path: str | None = None) -> Non
         cards = expected_guide(payload)
         guide = root / "modeling-guide/index.html"
         if cards:
-            if _read(guide).cards != cards:
+            rendered = _read(guide)
+            if rendered.h1_count != 1:
+                raise ValueError(f"Expected one Modeling Guide heading: {lane}")
+            if rendered.cards != cards:
                 raise ValueError(f"Modeling Guide cards differ: {lane}")
         elif guide.exists():
             raise ValueError(f"Unexpected Modeling Guide: {lane}")
@@ -142,6 +147,7 @@ class _Reader(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.ids: set[str] = set()
+        self.h1_count = 0
         self.rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
         self.cards: list[tuple[str, str, str]] = []
         self._row: str | None = None
@@ -154,6 +160,8 @@ class _Reader(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "h1":
+            self.h1_count += 1
         if identifier := values.get("id"):
             self.ids.add(identifier)
         if tag == "tr" and (identifier := values.get("data-verification-id")):

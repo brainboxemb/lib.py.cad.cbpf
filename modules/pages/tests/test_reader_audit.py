@@ -74,11 +74,14 @@ def test_guide_uses_only_authored_runnable_examples() -> None:
 def test_reader_parses_exact_cells_and_cards() -> None:
     reader = _Reader()
     reader.feed(
+        '<h1>Verification matrix</h1><span id="verification-matrix"></span>'
         '<tr data-verification-id="VER-BOX"><td>VER-BOX</td>'
         '<td><a href="../box/#ver-box">Box</a></td><td>failed: 1</td></tr>'
         '<a class="forge-route" href="../specifications/box/">'
         "<span>Make a box →</span><span>A simple box.</span></a>"
     )
+    assert reader.h1_count == 1
+    assert "verification-matrix" in reader.ids
     assert reader.rows == [
         ("VER-BOX", ("VER-BOX", "Box", "failed: 1"), ("../box/#ver-box",))
     ]
