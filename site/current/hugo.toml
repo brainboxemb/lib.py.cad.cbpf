@@ -1,0 +1,33 @@
+baseURL = "https://brainboxemb.github.io/lib.py.cad.forge.DEV/"
+title = "Forge DEV"
+defaultContentLanguage = "en"
+enableRobotsTXT = false
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[[menu.main]]
+  name = "Stable"
+  pageRef = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "Development"
+  pageRef = "/dev"
+  weight = 2
+
+[[menu.main]]
+  name = "PR preview"
+  pageRef = "/pr"
+  weight = 3
+
+[[menu.main]]
+  name = "Repository"
+  url = "https://github.com/brainboxemb/lib.py.cad.forge.DEV"
+  weight = 4
+
+[[menu.main]]
+  name = "Search"
+  weight = 5
+  [menu.main.params]
+    type = "search"
