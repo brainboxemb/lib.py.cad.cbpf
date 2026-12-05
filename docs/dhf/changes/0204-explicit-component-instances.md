@@ -1,6 +1,6 @@
-# Change 0203 — Explicit component instances and immutable definition variants (#489)
+# Change 0204 — Explicit component instances and immutable definition variants (#489)
 
-Status: proposed S100 design, maintainer-requested 2026-12-05. S99 #491 squash 2b3370586b79c9652eacb8a42074c186b431c8ee; permanent qualification 47551523473 is in progress. This document may be prepared while CI runs; do not implement dependent product changes until the accepted S99 archive is verified. Reconcile concurrent documentation changes before final qualification.
+Status: proposed S100 design, maintainer-requested 2026-12-05. S99 #491 squash 2b3370586b79c9652eacb8a42074c186b431c8ee; permanent qualification 47551523473 and archive succeeded. snapshot/step0099 read back. This document may be prepared while CI runs; S99 archive is verified; implementation authorized by maintainer continuation. Reconcile concurrent documentation changes before final qualification.
 
 ## Public contract
 
@@ -41,3 +41,7 @@ Production Forge v0.27.0 1d9881646 and build123d comparison establish the linked
 
 The decorated class is currently replaced by a function, and root discovery uses identity rather than arbitrary attributes copied by wrappers. A callable-class redesign would disturb that contract; preserve the real factory function and test detection. Existing ComponentIR includes its first occurrence, so avoid a second physical occurrence merely to normalize handle type. The registry must be owner-scoped, not globally shared across sibling assemblies or script executions. Existing native material and naming rules apply. Owner identity and measured geometry, not only native response IDs, are acceptance criteria.
 
+
+## Reconciliation
+
+Adopt dev d5828fac (Changes 0201 and 0203, Hugo/native specification navigation). Rename this proposal from 0203 to 0204 to avoid duplicate change IDs. Preserve all upstream Pages/module files without modifications. No archived S99 changes.

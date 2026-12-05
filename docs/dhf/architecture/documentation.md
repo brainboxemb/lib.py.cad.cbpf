@@ -8,7 +8,7 @@ The normative modeling API lives in each snapshot's api/modeling/ category tree.
 
 [Griffe](https://mkdocstrings.github.io/griffe/) is used for source-based implementation validation and developer reference extraction. Test source-only mode with runtime dependencies absent. [Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html), [Napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) and autosummary are an alternative; conventional autodoc imports modules, which is a consideration for backend-free generation.
 
-Do not pick a second website system solely to extract API data. Render Markdown for later Hugo/Hextra presentation, following shared site conventions. Generated output belongs in build evidence, not manually edited source.
+Do not pick a second website system solely to extract API data. Canonical JSON and optional standalone Markdown are generated from source, following shared site conventions. Generated qualification output belongs in build evidence, not manually edited source. Hugo owns website presentation; new website-specific Python markup generation is not the target architecture.
 
 ## Documentation source ownership
 
@@ -34,6 +34,27 @@ realization and observed verification; the detailed IDs and evidence remain
 available without making them the main reading experience. Source paths and
 historical evidence must remain revision-bound. Change 0188 owns the visual
 redesign; live publication uses the reviewed trusted renderer.
+
+## Website presentation ownership (Change 0201)
+
+Follow the [shared Hugo/Hextra convention](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/hugo-pages-styling.md)
+and the CAD model-project native content-adapter pattern. The current and
+history Hugo roots remain separate. Use authored content, structured
+JSON/YAML, content adapters, layouts and reusable partials; Hextra and CSS
+own the common shell and styling. Python Pages selects exact source/evidence,
+validates provenance, stages data, audits output and publishes it. Python
+Documentation may still generate standalone Markdown as a qualification
+or export format; that must not become a second website layout engine.
+
+The first native chapter is a bounded pilot. Existing family routes,
+verification matrix, API and history remain compatible until equivalent
+Hugo presentation is qualified. Next migrate current family/specification
+navigation, then verification and modeling-guide pages, API/cheatsheet
+and landings. Migrate historical presentation separately only with exact
+route/anchor/evidence equivalence. Remove old page-assembly code after each
+qualified slice; avoid parallel permanent implementations. Test current
+Hugo presentation without fetching history or running CAD, and separately
+retain the full primary and complete Pages publication checks.
 
 ## Ownership and linkage
 

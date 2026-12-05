@@ -1,0 +1,52 @@
+{{ $data := index hugo.Data.forge.modeling .Page.Params.chapterLane }}
+{{ $chapter := index (where hugo.Data.forge.specification_chapters.chapters "id" .Page.Params.chapterID) 0 }}
+<p>{{ $chapter.intro }}</p>
+<p>For signatures, see the <a href="../../api/">API reference</a>.
+The <a href="../verification-matrix/">verification matrix</a> lists all obligations.</p>
+{{ if eq .Page.Params.chapterLane "candidate" }}
+  <p><strong>Candidate preview — not an accepted release.</strong></p>
+{{ end }}
+{{ with $data.verification_warning }}<p><strong>{{ . }}</strong></p>{{ end }}
+{{ with $data.verification }}
+  {{ if or .exploratory (not .source_clean) }}<p><strong>Diagnostic evidence only (focused or dirty source).</strong></p>{{ end }}
+{{ else }}<p>No revision-bound test evidence available.</p>{{ end }}
+<details class="forge-details">
+  <summary>Source and qualification · {{ $data.step }}</summary>
+  <div class="forge-details-body">
+    <p>{{ $data.qualification }}</p>
+    <p>Source revision: <code>{{ $data.source_sha }}</code></p>
+  </div>
+</details>
+<nav aria-label="Chapter contents">
+  <h2 id="chapter-contents">Contents</h2>
+  <ul>
+    {{ range $key := $chapter.families }}
+      {{ $family := index (where $data.specifications.families "key" $key) 0 }}
+      <li><a href="#{{ replace $key "/" "-" }}">{{ $family.title }}</a></li>
+    {{ end }}
+  </ul>
+</nav>
+{{ $seen := newScratch }}
+{{ $seen.Set "ids" (slice) }}
+{{ range $key := $chapter.families }}
+  {{ $family := index (where $data.specifications.families "key" $key) 0 }}
+  {{ $ids := slice }}
+  {{ range $family.specifications }}{{ $ids = $ids | append .id }}{{ end }}
+  {{ $backends := slice }}
+  {{ range $data.specifications.backends }}
+    {{ if intersect .realizes $ids }}{{ $backends = $backends | append . }}{{ end }}
+  {{ end }}
+  {{ $targets := union $ids $family.api }}
+  {{ range $backends }}{{ $targets = $targets | append .id }}{{ end }}
+  {{ $verifications := slice }}
+  {{ range $data.specifications.verifications }}
+    {{ if intersect .verifies $targets }}{{ $verifications = $verifications | append . }}{{ end }}
+  {{ end }}
+  {{ range (slice $family.specifications $backends $verifications) }}
+    {{ range . }}
+      {{ if in ($seen.Get "ids") .id }}{{ errorf "Duplicate chapter record %s" .id }}{{ end }}
+      {{ $seen.Add "ids" (slice .id) }}
+    {{ end }}
+  {{ end }}
+  {{ partial "forge/specification-family.html" (dict "data" $data "family" $family "backends" $backends "verifications" $verifications) }}
+{{ end }}
