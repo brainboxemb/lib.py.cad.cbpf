@@ -138,4 +138,7 @@ def test_symbolic_occurrence_position_intent():
     model = ModelIR((target, action))
     assert model.parameters[0].name == "distance_mm"
     assert action.to_dict(0)["xyz"] == [distance.ir.to_dict(), 2, 3]
-    assert Pose().apply(action).position == (20, 2, 3)
+    pose = Pose().apply(action)
+    assert pose.position[0] is distance.ir
+    assert pose.position[1:] == (2, 3)
+    assert tuple(row[3] for row in pose.matrix()[:3]) == (20, 2, 3)

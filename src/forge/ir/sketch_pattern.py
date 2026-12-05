@@ -1,7 +1,7 @@
 """Neutral sketch copy operations, with owner-local source references."""
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from forge.ir.dimensions import dimension_dict
 from forge.ir.scalar import ScalarIR, scalar_value
@@ -34,9 +34,9 @@ class RectangularPatternIR:
     """Associative grid, including its original source."""
 
     source: PatternSourceIR
-    count: float | ScalarIR
+    count: float | ScalarIR = field(metadata={"unit_role": ""})
     spacing: float | ScalarIR
-    count2: float | ScalarIR
+    count2: float | ScalarIR = field(metadata={"unit_role": ""})
     spacing2: float | ScalarIR | None
     direction: tuple[float, float]
     direction2: tuple[float, float] | None
@@ -101,9 +101,9 @@ class CircularPatternIR:
     """Associative angular copies around a fixed sketch-local center."""
 
     source: PatternSourceIR
-    count: float | ScalarIR
+    count: float | ScalarIR = field(metadata={"unit_role": ""})
     center: tuple[float, float]
-    angle: float | ScalarIR
+    angle: float | ScalarIR = field(metadata={"unit_role": "deg"})
     alignment: str
     reversed: bool
 
