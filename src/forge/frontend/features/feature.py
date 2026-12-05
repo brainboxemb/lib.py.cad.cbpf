@@ -7,7 +7,8 @@ from dataclasses import replace
 from types import TracebackType
 
 from forge.ir.configuration import local_features
-from forge.ir.shape import BooleanIR, HoleIR, ShapeIR, body_label
+from forge.ir.operations.history import can_name
+from forge.ir.shape import ShapeIR, body_label
 from forge.shared.diagnostics import ForgeError
 
 
@@ -57,16 +58,8 @@ class Feature:
     def _reference(self, source: ShapeIR) -> str:
         """Resolve this exact authored operation on the source's left history."""
         if self._intent is not None and self._token is None:
-            current = source
-            while True:
-                if current is self._intent:
-                    return self._name
-                if isinstance(current.geometry, HoleIR):
-                    current = current.geometry.source
-                elif isinstance(current.geometry, BooleanIR):
-                    current = current.geometry.left
-                else:
-                    break
+            if any(operation is self._intent for operation in source.pattern_history()):
+                return self._name
         raise _invalid("Feature must be a completed operation in this body history.")
 
 
@@ -114,13 +107,7 @@ def prepare_capture(
             "Feature context requires one cut or native revolve join; author helpers outside."
         )
     (intent,) = intents
-    if not isinstance(intent.geometry, HoleIR) and (
-        not isinstance(intent.geometry, BooleanIR)
-        or (
-            intent.geometry.operation != "cut"
-            and not intent.geometry.is_direct_revolve_join()
-        )
-    ):
+    if not can_name(intent):
         raise _invalid(
             "Feature context requires one cut or native revolve join; author helpers outside."
         )

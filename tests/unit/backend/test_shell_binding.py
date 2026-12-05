@@ -9,7 +9,7 @@ from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.ir import BoxIR, ModelIR, ShapeIR, ShellIR
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR
-from forge.ir.shape import Face
+from forge.ir.shape import BodyCopyIR, BodyMoveIR, BodyRotateIR, Face
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 
@@ -133,6 +133,23 @@ def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
     with pytest.raises(ForgeError) as caught:
         shell_face_name(reference, names)
     assert caught.value.code == "AMBIGUOUS_FACE"
+
+
+def test_shell_face_provenance_preserves_native_history_boundaries():
+    """Given: An observed shell and same-receiver and independent transformations.
+    When: Resolve the shell-relative native face name.
+    Then: Follow the move but reject copied or unqualified rotated ancestry.
+    """
+    source = ShapeIR(BoxIR(80, 50, 30))
+    shell = ShellIR(source, 2, (Faces.TOP,))
+    owner = ShapeIR(shell)
+    observed = {id(shell): {Faces.INNER_BOTTOM: ("F2:floor",)}}
+    moved = ShapeIR(BodyMoveIR(owner, (5, 0, 0)))
+    assert shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == "F2:floor"
+    for geometry in (BodyCopyIR(owner), BodyRotateIR(owner, (0, 0, 90))):
+        with pytest.raises(ForgeError) as caught:
+            shell_face_name(Face(ShapeIR(geometry), Faces.INNER_BOTTOM), observed)
+        assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
 
 
 def _face(index, name, normal, z):

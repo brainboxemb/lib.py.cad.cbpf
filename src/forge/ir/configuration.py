@@ -4,9 +4,10 @@ import math
 from dataclasses import dataclass
 
 from forge.ir.component import ComponentIR, PlacementIR
+from forge.ir.operations.history import Relation, can_suppress, lineage_of
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR
-from forge.ir.shape import BooleanIR, HoleIR, ShapeIR
+from forge.ir.shape import ShapeIR
 from forge.shared.diagnostics import ForgeError
 
 Cell = int | float | str | bool
@@ -126,15 +127,15 @@ def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:
         while True:
             if current.feature_name is not None:
                 result.append(current)
-            geometry = current.geometry
-            source = (
-                geometry.left
-                if isinstance(geometry, BooleanIR)
-                else getattr(geometry, "source", None)
-            )
-            if not isinstance(source, ShapeIR):
+            lineage = lineage_of(current)
+            if lineage is None or lineage.relation in (
+                Relation.ATTACH,
+                Relation.ALIGN,
+            ):
                 break
-            current = source
+            # Configuration locates authored definitions, not a feature seed on
+            # the current native body. Preserve existing copy/mirror ancestry.
+            current = lineage.receiver
     return tuple(result)
 
 
@@ -162,13 +163,7 @@ def column_key(column: Column) -> str:
     if (
         isinstance(column, ShapeIR)
         and column.feature_name is not None
-        and (
-            isinstance(column.geometry, HoleIR)
-            or (
-                isinstance(column.geometry, BooleanIR)
-                and column.geometry.operation == "cut"
-            )
-        )
+        and can_suppress(column)
     ):
         return f"feature:{column.feature_name}"
     raise invalid_configuration("Expected a parameter or named history feature.")

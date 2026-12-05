@@ -128,6 +128,22 @@ def at_history_offset(receiver: ShapeIR, offset: int) -> ShapeIR:
     raise _invalid("Expected an eligible operation at the receiver history offset.")
 
 
+def can_name(node: ShapeIR) -> bool:
+    """Preserve the existing cut or direct-revolve naming contract."""
+    from forge.ir.shape import BooleanIR
+
+    geometry = node.geometry
+    return can_suppress(node) or (
+        isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join()
+    )
+
+
+def can_suppress(node: ShapeIR) -> bool:
+    """Only material cut operations are eligible for suppression."""
+    lineage = lineage_of(node)
+    return lineage is not None and lineage.relation is Relation.CUT
+
+
 def legacy_pattern_history(
     receiver: ShapeIR,
 ) -> tuple[tuple[ShapeIR, ...], tuple[ShapeIR, ...]]:

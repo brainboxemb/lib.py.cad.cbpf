@@ -2,10 +2,13 @@
 
 import pytest
 
+from forge.ir.configuration import local_features
 from forge.ir.operations.history import (
     Continuity,
     Relation,
     at_history_offset,
+    can_name,
+    can_suppress,
     history_offset,
     lineage_of,
     material_dependencies,
@@ -24,12 +27,13 @@ from forge.ir.shape import (
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
+    EdgeModifierIR,
     Reference,
     ShapeIR,
     ShellIR,
 )
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces, Plane
+from forge.shared.geometry import Edges, Faces, Plane
 
 
 def test_receiver_spine_excludes_tool_history():
@@ -240,3 +244,28 @@ def test_invalid_or_multiple_operation_selectors(selectors):
         BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), **selectors)
     assert caught.value.code == "INVALID_FEATURE"
     assert caught.value.phase == "model_definition"
+
+
+def test_named_operation_policy_does_not_expand_with_generic_selection():
+    """Given: A named modifier, cut and additive join on one receiver.
+    When: Inspect named provenance and naming/suppression eligibility.
+    Then: Keep cut eligibility and modifier lineage separate from pattern seeds.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    modifier = ShapeIR(
+        EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round"
+    )
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(modifier, tool, "cut"), feature_name="Bore")
+    join = ShapeIR(BooleanIR(cut, ShapeIR(BoxIR(3, 3, 3)), "join"))
+
+    assert cut.operation_names() == ("Round",)
+    assert join.operation_names() == ()
+    assert can_name(cut) and can_suppress(cut)
+    assert not can_name(join) and not can_suppress(join)
+    assert resolve_applied(join, join) is join
+    assert local_features((join,))[0] is cut
+    copy = ShapeIR(BodyCopyIR(join))
+    assert local_features((copy,))[0] is cut
+    with pytest.raises(ForgeError):
+        resolve_applied(copy, cut)
