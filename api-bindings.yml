@@ -252,6 +252,12 @@ operations:
     return_type: forge.Component
     evidence: forge.component
     evidence_case: component_decorator
+  components.compose:
+    symbols: [forge.Component.__add__, forge.Occurrence.__add__]
+    owner: forge.Component
+    return_type: forge.Assembly
+    evidence: forge.assembly
+    evidence_case: assembly_decorator
   components.assembly:
     symbols: [forge.Assembly.__init__]
     return_type: forge.Assembly
