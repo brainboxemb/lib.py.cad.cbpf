@@ -40,7 +40,7 @@ from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
 from forge.ir.operations.history import material_dependencies
 from forge.ir.presentation import MaterialIR
-from forge.ir.primitives3d import BoxIR
+from forge.ir.primitives3d import BoxIR, CylinderIR
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import add_scalar
 from forge.ir.shape import (
