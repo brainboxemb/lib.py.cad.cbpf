@@ -15,6 +15,9 @@ STEP = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize(("method", "holes"), [("select", 2), ("exclude", 61)])
+@pytest.mark.verifies(
+    "VER-PROFSEL-NATIVE-GRID-COUNT", id="TEST-PROFSEL-NATIVE-GRID-COUNT"
+)
 def test_grid_selection(method, holes):
     name = f"profile_grid_{method}"
     output, command = _runtime(name)
@@ -66,6 +69,9 @@ def test_grid_selection(method, holes):
 
 
 @pytest.mark.parametrize("region", ["outside", "inside", "both"])
+@pytest.mark.verifies(
+    "VER-PROFSEL-NATIVE-NESTED-POINTS", id="TEST-PROFSEL-NATIVE-NESTED-POINTS"
+)
 def test_exact_nested_points(region):
     name = f"profile_points_{region}"
     output, command = _runtime(name)

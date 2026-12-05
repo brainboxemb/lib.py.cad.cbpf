@@ -14,6 +14,7 @@ from forge.forge import Forge
 STEP = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.verifies("VER-SC-CMIRROR-REOPEN", id="TEST-SC-CMIRROR-REOPEN")
 def test_documented_independent_rounded_contours():
     output, command = _runtime("contour_copy_mirror")
     folder = STEP / "examples/contour_copy_mirror"

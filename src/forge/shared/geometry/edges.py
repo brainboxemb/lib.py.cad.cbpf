@@ -29,6 +29,7 @@ class Edges:
         "vertices",
         "profile",
         "between",
+        "join_between",
         "at_start",
         "at_end",
         "union",
@@ -165,6 +166,22 @@ class Edges:
                     for member in self.members
                 )
             )
+        elif self.kind == "join_between":
+            valid = (
+                isinstance(self.faces, tuple)
+                and len(self.faces) == 2
+                and all(face in CARDINAL_FACES for face in self.faces)
+                and not self.points
+                and self.direction is None
+                and isinstance(self.names, tuple)
+                and len(self.names) == 2
+                and all(
+                    isinstance(name, str) and bool(name) and name == name.strip()
+                    for name in self.names
+                )
+                and self.names[0] != self.names[1]
+                and self.sides == "both"
+            )
         elif self.kind == "between":
             valid = (
                 not self.faces
@@ -232,8 +249,27 @@ class Edges:
         return cls("profile", names=names, sides=sides)
 
     @classmethod
-    def between(cls, first: str | Faces, second: str | Faces) -> Edges:
-        """Select an exact boundary between named or explicit planar faces."""
+    def between(
+        cls,
+        first: str | Faces,
+        second: str | Faces,
+        *,
+        faces: tuple[Faces, Faces] | None = None,
+    ) -> Edges:
+        """Select an exact boundary between named or explicit planar faces.
+
+        With faces, the names identify the original receiver and one
+        separately realized join tool. Each cardinal is scoped to its
+        operand in component coordinates, before the tool is consumed.
+        """
+        if faces is not None:
+            if isinstance(first, str) and isinstance(second, str):
+                return cls("join_between", faces=faces, names=(first, second))
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected two named join operands with cardinal faces.",
+                "model_definition",
+            )
         if isinstance(first, Faces) and isinstance(second, Faces):
             return cls("pair", faces=(first, second))
         if isinstance(first, str) and isinstance(second, str):

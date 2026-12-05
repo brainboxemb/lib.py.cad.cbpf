@@ -131,6 +131,7 @@ collections:
     - test_corner_bracket_named_operations_native.py
     - test_simple_mft_consumer_native.py
   edge-lineage:
+    - test_boolean_join_edges_native.py
     - test_corner_bracket_face_provenance_native.py
     - test_edge_composition_native.py
     - test_named_operations_native.py
@@ -152,6 +153,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_boolean_join_edges_native.py: [edge-lineage, edges]
   tests/integration/forge/test_component_presentation_native.py: [presentation]
   tests/integration/backend/solidcraft/test_construction_plane_native.py: [signed-extrusion]
   tests/integration/forge/test_configuration_native.py: [configurations, parameters]
@@ -186,7 +188,7 @@ dependencies:
   tests/native_legacy/test_parameter_publication_native.py: [parameter-publication]
   tests/native_legacy/test_straight_slots_native.py: [straight-slots]
   tests/native_legacy/test_dimensioned_constants_native.py: [dimensioned-constants]
-  tests/native_legacy/test_round_dimensions_native.py: [basic-3d]
+  tests/integration/forge/test_round_dimensions_native.py: [basic-3d]
   tests/native_legacy/test_basic_3d_native.py: [basic-3d]
   tests/native_legacy/test_parametric_placement_native.py: [placement-parity]
   tests/native_legacy/test_modeled_thread_native.py: [threads-heavy]

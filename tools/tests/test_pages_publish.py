@@ -44,8 +44,12 @@ def test_publish_generated_branch(tmp_path: Path) -> None:
     _git(repo, "push", "origin", "main")
     # Simulate the captured source revision becoming stale.
     _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD~1")
-    with pytest.raises(RuntimeError, match="moved"):
+    before = _git(origin, "rev-parse", "gh-pages")
+    with pytest.raises(RuntimeError, match="moved") as caught:
         publish(repo, site)
+    assert f"main: {_git(repo, 'rev-parse', 'HEAD~1')} -> " in str(caught.value)
+    assert _git(origin, "rev-parse", "main") in str(caught.value)
+    assert _git(origin, "rev-parse", "gh-pages") == before
 
 
 def _git(repo: Path, *args: str) -> str:

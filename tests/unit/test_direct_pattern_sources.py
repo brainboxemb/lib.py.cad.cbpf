@@ -7,6 +7,7 @@ from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.forge import Forge
 
 
+@pytest.mark.verifies("VER-SOLPAT-EXACT-HOLE", id="TEST-SOLPAT-EXACT-HOLE")
 def test_exact_hole_not_geometrically_equal_new_operand():
     plate = Box(100, 60, 10)
     hole = Hole(d=8).on(plate.top, x=-35, y=-15)
@@ -25,6 +26,7 @@ def test_exact_hole_not_geometrically_equal_new_operand():
         applied.rectangular_pattern(equal, count=(2, 2), spacing=(70, 30))
 
 
+@pytest.mark.verifies("VER-SOLPAT-EARLIER-CUT", id="TEST-SOLPAT-EARLIER-CUT")
 def test_earlier_cut_not_last_operation_and_explicit_cut_result():
     plate = Box(100, 60, 10)
     first = Cylinder(d=6, h=20).move(x=-30)
@@ -41,6 +43,7 @@ def test_earlier_cut_not_last_operation_and_explicit_cut_result():
         assert plan[-1].command.feature_sources == (1,)
 
 
+@pytest.mark.verifies("VER-SOLPAT-EXTRUDE-CUT", id="TEST-SOLPAT-EXTRUDE-CUT")
 def test_attached_through_all_extrude_is_applied_operation_not_tool_body():
     plate = Box(120, 80, 10)
     with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
@@ -55,6 +58,7 @@ def test_attached_through_all_extrude_is_applied_operation_not_tool_body():
 
 
 @pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])
+@pytest.mark.verifies("VER-SOLPAT-ALL-KINDS", id="TEST-SOLPAT-ALL-KINDS")
 def test_all_patterns_accept_same_applied_source(kind):
     plate = Box(160, 120, 10)
     hole = Hole(d=6).on(plate.top, x=20)
@@ -73,6 +77,7 @@ def test_all_patterns_accept_same_applied_source(kind):
     assert plan[-1].command.feature_sources == (1,)
 
 
+@pytest.mark.verifies("VER-SOLPAT-INVALID-SOURCES", id="TEST-SOLPAT-INVALID-SOURCES")
 def test_unapplied_unrelated_and_multiply_applied_source_are_rejected():
     plate = Box(100, 60, 10)
     cutter = Cylinder(d=6, h=20)

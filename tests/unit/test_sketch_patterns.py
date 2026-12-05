@@ -8,6 +8,7 @@ from forge.backend.solidcraft.translators.sketch_pattern import translate_patter
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-SKPAT-GRID-COUNT", id="TEST-SKPAT-GRID-COUNT")
 def test_typed_grid_and_derived_count():
     width = Parameter("width_cm", 70)
     margin = Parameter("margin_mm", 40)
@@ -34,6 +35,7 @@ def test_typed_grid_and_derived_count():
     assert len(SketchTranslator().translate(ir)) == 4
 
 
+@pytest.mark.verifies("VER-SKPAT-CHAIN-SOURCE", id="TEST-SKPAT-CHAIN-SOURCE")
 def test_circular_and_mirror_chain_retains_source():
     angle = Parameter("angle_deg", 180)
     with Sketch() as sketch:
@@ -49,6 +51,7 @@ def test_circular_and_mirror_chain_retains_source():
 
 
 @pytest.mark.parametrize("count", [0, -1, 2.5, True, 501])
+@pytest.mark.verifies("VER-SKPAT-INVALID-COUNT", id="TEST-SKPAT-INVALID-COUNT")
 def test_invalid_count(count):
     with pytest.raises(ForgeError):
         with Sketch() as sketch:
@@ -56,6 +59,7 @@ def test_invalid_count(count):
             sketch.linear_pattern(seed, count=count, spacing=20)
 
 
+@pytest.mark.verifies("VER-SKPAT-INVALID-OWNER", id="TEST-SKPAT-INVALID-OWNER")
 def test_wrong_owner_and_closed_scope():
     with Sketch() as other:
         seed = Circle2D(d=8)
@@ -66,6 +70,9 @@ def test_wrong_owner_and_closed_scope():
         other.circular_pattern(seed, count=3)
 
 
+@pytest.mark.verifies(
+    "VER-SKPAT-INVALID-COUNT-UNIT", id="TEST-SKPAT-INVALID-COUNT-UNIT"
+)
 def test_dimension_mismatch_rejected():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
@@ -74,6 +81,9 @@ def test_dimension_mismatch_rejected():
         ModelIR((sketch.to_ir(),))
 
 
+@pytest.mark.verifies(
+    "VER-SKPAT-INVALID-COUNT-RATIO", id="TEST-SKPAT-INVALID-COUNT-RATIO"
+)
 def test_incompatible_ratio_rejected():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
@@ -86,6 +96,7 @@ def test_incompatible_ratio_rejected():
         ModelIR((sketch.to_ir(),))
 
 
+@pytest.mark.verifies("VER-SKPAT-GRID-BINDING", id="TEST-SKPAT-GRID-BINDING")
 def test_grid_binding_uses_observed_positions_not_return_order():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
@@ -112,6 +123,9 @@ def test_grid_binding_uses_observed_positions_not_return_order():
 
 
 @pytest.mark.parametrize("indices", [[(1, 1)], [(0, 0), (0, 0)], [(3, 0)], [(-1, 0)]])
+@pytest.mark.verifies(
+    "VER-SKPAT-INVALID-SUPPRESSION", id="TEST-SKPAT-INVALID-SUPPRESSION"
+)
 def test_invalid_suppression(indices):
     with pytest.raises(ForgeError):
         with Sketch() as sketch:
@@ -125,6 +139,7 @@ def test_invalid_suppression(indices):
             )
 
 
+@pytest.mark.verifies("VER-SKPAT-GRID-PAIRS", id="TEST-SKPAT-GRID-PAIRS")
 def test_rectangular_pairs_and_shared_spacing():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
@@ -146,6 +161,7 @@ def test_rectangular_pairs_and_shared_spacing():
     assert params["reversed2"] is True
 
 
+@pytest.mark.verifies("VER-SKPAT-LINEAR-VECTOR", id="TEST-SKPAT-LINEAR-VECTOR")
 def test_linear_vector_and_local_direction():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
@@ -158,6 +174,7 @@ def test_linear_vector_and_local_direction():
 
 
 @pytest.mark.parametrize("direction", [Axis.Z, Vector(1, 0, 1), Vector(0, 0, 0)])
+@pytest.mark.verifies("VER-SKPAT-INVALID-DIRECTION", id="TEST-SKPAT-INVALID-DIRECTION")
 def test_invalid_linear_direction(direction):
     with pytest.raises(ForgeError):
         with Sketch() as sketch:
@@ -165,6 +182,7 @@ def test_invalid_linear_direction(direction):
             sketch.linear_pattern(seed, count=5, spacing=40, direction=direction)
 
 
+@pytest.mark.verifies("VER-SKPAT-GRID-COUNT-PAIR", id="TEST-SKPAT-GRID-COUNT-PAIR")
 def test_rectangular_requires_two_counts():
     with pytest.raises(ForgeError, match="count"):
         with Sketch() as sketch:
@@ -174,6 +192,9 @@ def test_rectangular_requires_two_counts():
 
 @pytest.mark.parametrize(
     "public,native", [("start", "right"), ("center", "center"), ("end", "left")]
+)
+@pytest.mark.verifies(
+    "VER-SKPAT-ALIGNMENT-LOWERING", id="TEST-SKPAT-ALIGNMENT-LOWERING"
 )
 def test_alignment_is_neutral_until_native_lowering(public, native):
     with Sketch() as sketch:
@@ -186,6 +207,7 @@ def test_alignment_is_neutral_until_native_lowering(public, native):
 
 
 @pytest.mark.parametrize("old", ["left", "right", "invalid"])
+@pytest.mark.verifies("VER-SKPAT-INVALID-ALIGNMENT", id="TEST-SKPAT-INVALID-ALIGNMENT")
 def test_old_public_alignment_is_rejected(old):
     with pytest.raises(ForgeError):
         with Sketch() as sketch:
