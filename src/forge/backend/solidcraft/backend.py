@@ -85,13 +85,16 @@ from forge.backend.solidcraft.shell_faces import (
     shell_face_name,
 )
 from forge.backend.solidcraft.text import observe_text, text_regions
-from forge.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
+from forge.backend.solidcraft.translators import (
+    JoinEdgePlan,
+    ShapeTranslator,
+    SketchTranslator,
+)
 from forge.backend.solidcraft.translators.datum import (
     CardinalDatumPlan,
     plan_extrusion_datum,
 )
 from forge.backend.solidcraft.translators.parameters import translate_parameters
-from forge.backend.solidcraft.translators.shape import JoinEdgePlan
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
 from forge.ir.pose import Matrix4, Pose
