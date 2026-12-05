@@ -70,27 +70,35 @@ def test_current_checkout_pilot(
     )
     assert json.loads(js) == json.loads(compact) == yaml.safe_load(ym) == context
     index = project_context(context, "index")
+    grouped = render_context(context, "md-grouped")
     index_md = render_context(index, "md")
+    index_grouped = render_context(index, "md-grouped")
     index_json = render_context(index, "json-compact")
     for key in ("specifications", "backends", "verifications", "tests"):
         assert [row["id"] for row in index[key]] == [row["id"] for row in context[key]]
         for row in context[key]:
             assert row["id"] in md and row["source"] in md
             assert row["id"] in index_md and row["source"] in index_md
+            assert row["id"] in grouped and row["source"] in grouped
+            assert row["id"] in index_grouped and row["source"] in index_grouped
             if key != "tests":
                 line = (ROOT / row["source"]).read_text(encoding="utf-8").splitlines()
                 assert row["id"] in line[row["line"] - 1]
     assert len(index_md) < len(md)
+    assert len(index_grouped) < len(index_md)
+    assert len(grouped) < len(md)
     with capsys.disabled():
         print(
             f"Context pilot {query}: {actual}, source extraction {elapsed:.3f}s, "
             f"MD={len(md.encode())} JSON={len(js.encode())} "
             f"compact JSON={len(compact.encode())} YAML={len(ym.encode())} bytes; "
+            f"grouped MD={len(grouped.encode())}; "
             f"index MD={len(index_md.encode())} "
+            f"index grouped MD={len(index_grouped.encode())} "
             f"index compact JSON={len(index_json.encode())} bytes"
         )
         if query == "primitives3d.box":
-            print("Example index for review:\n" + index_md)
+            print("Example grouped index for review:\n" + index_grouped)
 
 
 def test_reverse_test_and_contract_navigation() -> None:
@@ -144,6 +152,8 @@ def test_markdown_links_use_exact_clean_revision() -> None:
     }
     md = render_context(context, "md", links=True)
     assert "/blob/" + "a" * 40 + "/api/box.yml#L7" in md
+    grouped = render_context(context, "md-grouped", links=True)
+    assert "/blob/" + "a" * 40 + "/api/box.yml#L7" in grouped
     assert "/blob/" not in render_context(context, "md")
     context["revision"]["dirty"] = True
     assert "/blob/" not in render_context(context, "md", links=True)
