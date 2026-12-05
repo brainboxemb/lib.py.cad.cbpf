@@ -51,6 +51,38 @@ def test_publish_generated_branch(tmp_path: Path) -> None:
     assert _git(origin, "rev-parse", "main") in str(caught.value)
     assert _git(origin, "rev-parse", "gh-pages") == before
 
+    # A separate publication runner may have fresh or missing local refs.
+    # It must use the identities captured by the renderer instead.
+    rendered = {
+        "main": _git(origin, "rev-parse", "main"),
+        "dev": _git(origin, "rev-parse", "dev"),
+        "build/main": "",
+        "build/dev": "",
+        "build/pr": "",
+    }
+    (site / "dev/index.html").write_text("Explicit render", encoding="utf-8")
+    publish(repo, site, rendered)
+    assert _git(origin, "show", "gh-pages:dev/index.html") == "Explicit render"
+    before = _git(origin, "rev-parse", "gh-pages")
+    with pytest.raises(ValueError, match="input refs"):
+        publish(repo, site, {"main": rendered["main"]})
+    with pytest.raises(ValueError, match="input identity"):
+        publish(repo, site, {**rendered, "dev": "not-a-sha"})
+    with pytest.raises(ValueError, match="input identity"):
+        publish(repo, site, {**rendered, "main": ""})
+    (site / ".git").write_text("not a static site file", encoding="utf-8")
+    with pytest.raises(ValueError, match="Unsafe generated site entry"):
+        publish(repo, site, rendered)
+    (site / ".git").unlink()
+    (site / "link").symlink_to(repo / "source.txt")
+    with pytest.raises(ValueError, match="Unsafe generated site entry"):
+        publish(repo, site, rendered)
+    (site / "link").unlink()
+    _git(repo, "push", "origin", "HEAD:build/pr")
+    with pytest.raises(RuntimeError, match="build/pr: absent"):
+        publish(repo, site, rendered)
+    assert _git(origin, "rev-parse", "gh-pages") == before
+
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
