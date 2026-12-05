@@ -112,7 +112,10 @@ def _execute(
     from forge.forge import Forge
     from forge.shared.diagnostics import ForgeError
 
-    if not forge.__file__ or Path(forge.__file__).resolve().parent != root / "src/forge":
+    if (
+        not forge.__file__
+        or Path(forge.__file__).resolve().parent != root / "src/forge"
+    ):
         raise ValueError("Install the active product checkout with pip install -e .")
     application = Forge()
     try:
