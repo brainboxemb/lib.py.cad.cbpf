@@ -25,8 +25,7 @@ def test_imported_component_root_parameters(root):
     source = (
         "from forge import Material\n"
         "from imported_component_geometry import ImportedPart as Part\n"
-        "PETG = Material('PETG', density_g_cm3=1.27)\n"
-        + root
+        "PETG = Material('PETG', density_g_cm3=1.27)\n" + root
     )
     model = Forge().load_model(source)
     assert {p.name: (p.unit, p.evaluate()) for p in model.parameters} == {
@@ -48,8 +47,7 @@ def test_imported_root_matches_local_root():
         "model = Part()\n"
     )
     imported = Forge().load_model(
-        "from imported_component_geometry import ImportedPart\n"
-        "model = ImportedPart()\n"
+        "from imported_component_geometry import ImportedPart\nmodel = ImportedPart()\n"
     )
     assert imported.parameters == local.parameters
 
