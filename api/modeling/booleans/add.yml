@@ -2,13 +2,17 @@ id: booleans.add
 name: Addition
 form: binary
 operators: ["+"]
-summary: Join solid shapes or apply a placed native feature.
+summary: Join solids, apply a feature, or compose independent occurrences.
 description: |
   For two Shapes, + forms a Boolean union, with the same solid semantics as |.
   For a placed Hole, + applies the native drilling operation to its receiver;
   this is not a Boolean union. The hole must be placed before application.
   Placed Boss, Lip, Rest and SnapFit features also apply directly to the receiver.
   The entire Hole family is documented under Primitives 3D.
+  For Component, Occurrence or Assembly operands, + selects independent
+  sibling occurrences without a Boolean union or a mechanical joint.
+  A chain of unnamed sums remains a flat selection; named assembly boundaries
+  stay nested and authored placement/copy order is preserved.
 usage:
   - description: Join two overlapping boxes.
     code: |
@@ -22,10 +26,10 @@ usage:
       plate = Box(60, 40, 10)
       model = plate + Hole(r=3).on(plate.top)
 parameters:
-  - {name: a, type: Shape, description: Left solid receiver.}
-  - {name: b, type: 'Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature', description: Right solid or placed native feature; an unplaced feature is rejected.}
-returns: Shape
-return_description: New authored shape retaining the operation history.
+  - {name: a, type: 'Shape | Component | Occurrence | Assembly', description: Left solid or independent occurrence receiver.}
+  - {name: b, type: 'Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature | Component | Occurrence | Assembly', description: Compatible solid/feature or occurrence operand; mixed Shape/Component operands are rejected.}
+returns: 'Shape | Assembly'
+return_description: New authored shape, or independent occurrence composition.
 examples:
   - name: Stack two boxes
     file: examples/join/model.py
