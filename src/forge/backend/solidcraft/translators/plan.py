@@ -67,6 +67,7 @@ class PlannedCommand:
     edge_owner: ShapeIR | None = None
     join_edges: tuple[JoinEdgePlan | None, ...] = ()
     sheet: SheetPlan | None = None
+    fold_sketch: SketchIR | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.

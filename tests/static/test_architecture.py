@@ -39,6 +39,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translators/sheet_metal.py": {
+            "forge.shared.diagnostics",
             "dataclasses",
             "forge.backend.solidcraft.commands.sheet_metal",
             "forge.backend.solidcraft.translators.parameters",

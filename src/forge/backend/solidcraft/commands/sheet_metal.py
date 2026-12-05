@@ -1,4 +1,4 @@
-"""Native named sheet rule and flange creation commands."""
+"""Native sheet rules, creation and receiver-preserving continuation commands."""
 
 from dataclasses import dataclass, replace
 
@@ -71,4 +71,94 @@ class SheetFlangeCommand(Command):
                 params["reverse"] = True
         if self.body_name is not None:
             params["body_name"] = self.body_name
+        return {"command": "sheet.flange", "params": params}
+
+
+@dataclass(frozen=True)
+class SheetFoldCommand(Command):
+    """Fold an observed sheet along fixed points or one observed sketch curve."""
+
+    angle: float | str
+    position: str
+    flip: bool
+    fixed: tuple[float, ...] | None = None
+    points: tuple[tuple[float, ...], ...] | None = None
+    body: str | None = None
+    sketch: int | None = None
+    curve: str | None = None
+
+    def bind(self, target: str | None, tool: str | None) -> "SheetFoldCommand":
+        """Bind exactly one live sheet receiver."""
+        if target is None or tool is not None:
+            raise ValueError("Expected one fold target.")
+        return replace(self, body=target)
+
+    def bind_sketch(self, sketch: int, curve: str) -> "SheetFoldCommand":
+        """Bind the actual completed sketch and its one straight curve."""
+        if (
+            self.points is not None
+            or type(sketch) is not int
+            or sketch < 0
+            or not isinstance(curve, str)
+            or not curve
+        ):
+            raise ValueError("Invalid observed fold line.")
+        return replace(self, sketch=sketch, curve=curve)
+
+    def to_dict(self) -> dict[str, object]:
+        """Emit native fold; never infer a body or curve name."""
+        if self.body is None:
+            raise ValueError("Missing fold target.")
+        params: dict[str, object] = {
+            "body": self.body,
+            "angle": self.angle,
+            "position": self.position,
+            "flip": self.flip,
+        }
+        if self.points is not None:
+            params["points"] = [list(point) for point in self.points]
+        else:
+            if self.sketch is None or self.curve is None:
+                raise ValueError("Missing observed fold line.")
+            params.update(sketch=self.sketch, curve=self.curve)
+        if self.fixed is not None:
+            params["fixed"] = list(self.fixed)
+        return {"command": "sheet.fold", "params": params}
+
+
+@dataclass(frozen=True)
+class SheetEdgeFlangeCommand(Command):
+    """Add edge flanges without creating or changing the sheet rule."""
+
+    edges: tuple[tuple[float, float, float], ...]
+    height: float | str
+    angle: float | str
+    height_from: str | None = None
+    position: str | None = None
+    flip: bool = False
+    body: str | None = None
+
+    def bind(self, target: str | None, tool: str | None) -> "SheetEdgeFlangeCommand":
+        """Bind exactly the observed sheet body."""
+        if target is None or tool is not None:
+            raise ValueError("Expected one edge flange target.")
+        return replace(self, body=target)
+
+    def to_dict(self) -> dict[str, object]:
+        """Keep omitted native defaults omitted."""
+        if self.body is None:
+            raise ValueError("Missing edge flange target.")
+        params: dict[str, object] = {
+            "type": "edge",
+            "edges": [list(point) for point in self.edges],
+            "height": self.height,
+            "angle": self.angle,
+            "body": self.body,
+        }
+        if self.height_from is not None:
+            params["height_from"] = self.height_from
+        if self.position is not None:
+            params["position"] = self.position
+        if self.flip:
+            params["flip"] = True
         return {"command": "sheet.flange", "params": params}

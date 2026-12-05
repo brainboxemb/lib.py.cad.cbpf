@@ -18,7 +18,9 @@ from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
     SheetFlangeCommand,
+    SheetFoldCommand,
     SheetRuleCommand,
 )
 from forge.backend.solidcraft.commands.shell import ShellCommand
@@ -121,6 +123,18 @@ def validate_transition(
     if isinstance(command, SheetFlangeCommand):
         if target is not None or tool is not None or len(identities) != 1:
             raise _invalid("Sheet creation must create one independent body.")
+        feature = feature_identity(response, "Missing native sheet feature identity.")
+    if isinstance(command, (SheetFoldCommand, SheetEdgeFlangeCommand)):
+        assert observed is not None
+        if (
+            target is None
+            or tool is not None
+            or identities != (target,)
+            or observed.changed != (target,)
+            or observed.created
+            or observed.removed
+        ):
+            raise _invalid("Sheet continuation must change only its exact receiver.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
     if isinstance(command, PatternCommand):
         if (
