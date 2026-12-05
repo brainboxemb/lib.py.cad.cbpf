@@ -11,6 +11,10 @@ The repository has a sound typed frontend/neutral IR/backend boundary and workin
 
 Accepted architecture already requires real behavior/invariants, composition first, substitutable contracts and no speculative abstractions. See [architecture](../architecture.md), AGENTS.md, and meta.cad.solidcraft engineering principles. Reuse this direction; do not move SolidCraft-specific semantics into neutral IR or create an additional engine/registry.
 
+## Detailed follow-up design
+
+See [proposed operation contracts and migration design](oo-modeling-architecture-design-20261205.md) for the concrete interfaces, identity model, before/after paths, responsibilities, compatibility decisions, acceptance matrix and staged migration for A1–A9. All examples in that document are proposals, not implemented API claims.
+
 ## Method and coverage
 
 Enumerated the complete pinned Git tree and fetched every production Python module; counted literal `isinstance(` occurrences and source lines (text screening, not an AST-derived complexity score). Manually traced the high-risk modeling paths, validation and native planning/execution, with representative adjacent modules. All 185 source files were retrieved; the initial oversized tool batch was restarted as smaller batches. No source was skipped in this inventory.
