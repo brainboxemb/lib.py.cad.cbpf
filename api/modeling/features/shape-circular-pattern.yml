@@ -10,6 +10,9 @@ description: |
   that native operation. A named feature context is not required.
   The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
   or multiple-source histories and per-instance suppression are not qualified.
+  The neutral source selector can identify other authored applied operations, but
+  new source/receiver combinations require separate native qualification. SolidCraft
+  0.54.1 does not support native Boss patterns; no geometric substitute is performed.
 usage:
   - description: Pattern a body.
     code: |
@@ -21,7 +24,7 @@ usage:
       seed = Box(10, 6, 4).move(x=30)
       seed = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Exact applied operand or operation result; omit for body pattern. Native capability limits apply.}
   - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
   - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Angular extent in degrees.}
   - {name: axis, type: "Axis | Vector", kind: keyword-only, default: Axis.Z, default_kind: symbol, description: Axis through owner origin.}

@@ -70,3 +70,30 @@ def test_direct_revolve_pattern_plans_one_applied_feature(join):
     assert isinstance(plan[1].command, RevolveCommand)
     assert plan[1].command.operation == ("join" if join else "cut")
     assert plan[2].target == 1
+
+
+def test_legacy_revolve_history_indices_follow_cuts_before_joins():
+    """Given: A direct authored revolve join after an earlier Boolean cut.
+    When: Select either exact applied operation for a pattern.
+    Then: Preserve the legacy cuts-first indices, not chronological offsets.
+    """
+    base = Box(80, 10, 80)
+    cutter = Box(6, 20, 6).move(x=-20)
+    cut = base - cutter
+    with Sketch() as sketch:
+        Rectangle2D(10, 4).move(x=5, y=2)
+    tool = sketch.revolve(axis=Axis.X)
+    joined = cut + tool
+    intent = joined.to_ir()
+    assert intent.geometry.is_direct_revolve_join()
+    assert not (cut + tool.move(x=1)).to_ir().geometry.is_direct_revolve_join()
+    assert not (cut + tool.rename("Tool")).to_ir().geometry.is_direct_revolve_join()
+    history = intent.pattern_history()
+    assert len(history) == 2
+    assert history[0] is cut.to_ir()
+    assert history[1] is intent
+    for source, expected, target in ((cutter, 0, cut), (tool, 1, joined)):
+        pattern = joined.linear_pattern(source, count=2, spacing=20).to_ir().geometry
+        assert pattern.source_step == expected
+        assert pattern.feature_source() is target.to_ir()
+        assert "operation_ref" not in pattern.to_dict()

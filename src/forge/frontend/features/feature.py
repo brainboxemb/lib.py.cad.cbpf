@@ -7,7 +7,8 @@ from dataclasses import replace
 from types import TracebackType
 
 from forge.ir.configuration import local_features
-from forge.ir.shape import BooleanIR, HoleIR, ShapeIR, body_label
+from forge.ir.operations.history import can_name
+from forge.ir.shape import ShapeIR, body_label
 from forge.shared.diagnostics import ForgeError
 
 
@@ -57,16 +58,8 @@ class Feature:
     def _reference(self, source: ShapeIR) -> str:
         """Resolve this exact authored operation on the source's left history."""
         if self._intent is not None and self._token is None:
-            current = source
-            while True:
-                if current is self._intent:
-                    return self._name
-                if isinstance(current.geometry, HoleIR):
-                    current = current.geometry.source
-                elif isinstance(current.geometry, BooleanIR):
-                    current = current.geometry.left
-                else:
-                    break
+            if any(operation is self._intent for operation in source.pattern_history()):
+                return self._name
         raise _invalid("Feature must be a completed operation in this body history.")
 
 
@@ -96,27 +89,32 @@ def feature_reference(objects: tuple[object, ...], name: str) -> Feature:
 
 def capture_feature(intent: ShapeIR) -> ShapeIR:
     """Attach the active semantic label to the exact authored operation."""
+    (prepared,), scope = prepare_capture((intent,))
+    if scope is not None:
+        scope._intent = prepared
+    return prepared
+
+
+def prepare_capture(
+    intents: tuple[ShapeIR, ...],
+) -> tuple[tuple[ShapeIR, ...], Feature | None]:
+    """Validate a complete application without mutating the active Feature."""
     scope = _ACTIVE.get()
     if scope is None:
-        return intent
-    if scope._intent is not None or (
-        not isinstance(intent.geometry, HoleIR)
-        and (
-            not isinstance(intent.geometry, BooleanIR)
-            or (
-                intent.geometry.operation != "cut"
-                and not intent.geometry.is_native_revolve_join()
-            )
+        return intents, None
+    if len(intents) != 1 or scope._intent is not None:
+        raise _invalid(
+            "Feature context requires one cut or native revolve join; author helpers outside."
         )
-    ):
+    (intent,) = intents
+    if not can_name(intent):
         raise _invalid(
             "Feature context requires one cut or native revolve join; author helpers outside."
         )
     result = replace(
         intent, feature_name=scope._name, feature_suppressed=scope._suppressed
     )
-    scope._intent = result
-    return result
+    return (result,), scope
 
 
 def _invalid(message: str) -> ForgeError:

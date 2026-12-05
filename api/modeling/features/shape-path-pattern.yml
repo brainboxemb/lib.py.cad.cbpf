@@ -9,6 +9,9 @@ description: |
   Omit source for whole-body copies; pass an exact applied cut in the current Hole/Boolean
   history to repeat that operation. Arbitrary modifier and multiple-source histories are deferred.
   Open paths and other orientation modes are deferred.
+  The neutral source selector can identify other authored applied operations, but
+  new source/receiver combinations require separate native qualification. SolidCraft
+  0.54.1 does not support native Boss patterns; no geometric substitute is performed.
 usage:
   - description: Repeat a body along a closed path.
     code: |
@@ -23,7 +26,7 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Exact applied operand or operation result; omit for body pattern. Native capability limits apply.}
   - {name: path, type: Sketch, kind: keyword-only, description: Completed one-contour path sketch.}
   - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive number of instances.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch along the path in mm.}

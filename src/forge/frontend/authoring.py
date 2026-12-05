@@ -120,10 +120,9 @@ def require_final_configuration(target: object) -> None:
         )
 
 
-def register(result: object, *operands: object, intent: object | None = None) -> None:
-    """Replace consumed roots by identity and retain their owner records."""
-    scope = _SCOPE.get()
-    if scope is not None:
+def require_application(*operands: object) -> None:
+    """Preflight ownership and configured roots without changing the scope."""
+    if _SCOPE.get() is not None:
         require_owned(*operands)
         if any(
             getattr(operand, "_configuration", None) is not None for operand in operands
@@ -133,6 +132,42 @@ def register(result: object, *operands: object, intent: object | None = None) ->
                 "Configure after geometry is complete.",
                 "model_definition",
             )
+
+
+def track_owned(obj: object, *, support: object | None = None) -> None:
+    """Record a non-root identity without creating independent geometry."""
+    scope = _SCOPE.get()
+    if scope is not None:
+        if support is not None:
+            require_owned(support)
+        if id(obj) in scope.owners:
+            require_owned(obj)
+        scope.owners[id(obj)] = (obj, scope)
+
+
+@contextmanager
+def atomic_registration() -> Iterator[None]:
+    """Restore the existing ordered scope in place if application commit fails."""
+    scope = _SCOPE.get()
+    if scope is None:
+        yield
+        return
+    roots, owners = scope.roots.copy(), scope.owners.copy()
+    try:
+        yield
+    except BaseException:
+        scope.roots.clear()
+        scope.roots.update(roots)
+        scope.owners.clear()
+        scope.owners.update(owners)
+        raise
+
+
+def register(result: object, *operands: object, intent: object | None = None) -> None:
+    """Replace consumed roots by identity and retain their owner records."""
+    scope = _SCOPE.get()
+    if scope is not None:
+        require_application(*operands)
         for operand in operands:
             scope.roots.pop(id(operand), None)
         scope.roots[id(result)] = result
