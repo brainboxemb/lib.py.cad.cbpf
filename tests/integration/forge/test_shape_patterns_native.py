@@ -16,7 +16,7 @@ def test_shape_pattern(
 ):
     """Given: A documented body or feature pattern with symbolic count or pitch.
     When: Execute, save, reopen and edit the driving count or pitch.
-    Then: Exact body counts, centers, volumes and feature holes agree.
+    Then: Exact counts, centers, volumes, path bounds and feature holes agree.
     """
     name = f"shape_pattern_{kind}"
     output, command = native_case(name)
@@ -85,6 +85,22 @@ def _verify(bodies, kind, count):
             }
         elif kind == "circular":
             assert all(math.hypot(x, y) == pytest.approx(30) for x, y, _ in centers)
+            # Full circle: independently expected evenly spaced angular positions.
+            assert centers == {
+                (
+                    round(30 * math.cos(2 * math.pi * i / count), 6),
+                    round(30 * math.sin(2 * math.pi * i / count), 6),
+                    0,
+                )
+                for i in range(count)
+            }
+        elif kind == "path":
+            # The 10 x 6 x 4 seed must not turn with the path tangent.
+            for body in bodies:
+                dimensions = tuple(
+                    hi - lo for lo, hi in zip(body.minimum, body.maximum)
+                )
+                assert dimensions == pytest.approx((10, 6, 4), abs=1e-6)
 
 
 def _centers(bodies):
