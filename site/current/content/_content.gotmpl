@@ -30,6 +30,18 @@
     "content" (dict "mediaType" "text/markdown" "value" "{{< forge-specification-index >}}")
     "params" (dict "chapterLane" $lane "excludeSearch" $candidate)
   ) }}
+  {{ $categories := partial "forge/specification-categories.html" $data }}
+  {{ range $key, $children := $categories.children }}
+    {{ $parts := split $key "/" }}
+    {{ $name := index $parts (sub (len $parts) 1) }}
+    {{ $.AddPage (dict
+      "kind" "section"
+      "path" (printf "%s/%s" $root $key)
+      "title" (default (title $name) (index $categories.titles $key))
+      "content" (dict "mediaType" "text/markdown" "value" "{{< forge-specification-category >}}")
+      "params" (dict "chapterLane" $lane "categoryKey" $key "sidebar" (dict "exclude" true) "excludeSearch" true)
+    ) }}
+  {{ end }}
   {{ range $i, $chapter := $chapters }}
     {{ if partial "forge/chapter-available.html" (dict "data" $data "chapter" $chapter) }}
       {{ $.AddPage (dict
