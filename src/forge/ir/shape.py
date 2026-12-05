@@ -155,7 +155,7 @@ class ShapeIR:
                 not isinstance(self.geometry, BooleanIR)
                 or (
                     self.geometry.operation != "cut"
-                    and not self.geometry.is_native_revolve_join()
+                    and not self.geometry.is_direct_revolve_join()
                 )
             ):
                 raise ForgeError(
@@ -353,7 +353,7 @@ class ShapeIR:
         while isinstance(current.geometry, (BooleanIR, HoleIR)):
             geometry = current.geometry
             if isinstance(geometry, BooleanIR):
-                if geometry.is_native_revolve_join():
+                if geometry.is_direct_revolve_join():
                     joins.append(current)
                 current = geometry.left
             else:
@@ -627,8 +627,8 @@ class BooleanIR(AuthoredOriginIR):
                 "model_definition",
             )
 
-    def is_native_revolve_join(self) -> bool:
-        """Identify only the qualified direct native join form."""
+    def is_direct_revolve_join(self) -> bool:
+        """Identify an authored join with an unshifted, unnamed revolve operand."""
         return (
             self.operation == "join"
             and isinstance(self.right.geometry, RevolveIR)

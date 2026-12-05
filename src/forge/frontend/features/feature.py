@@ -105,7 +105,7 @@ def capture_feature(intent: ShapeIR) -> ShapeIR:
             not isinstance(intent.geometry, BooleanIR)
             or (
                 intent.geometry.operation != "cut"
-                and not intent.geometry.is_native_revolve_join()
+                and not intent.geometry.is_direct_revolve_join()
             )
         )
     ):
