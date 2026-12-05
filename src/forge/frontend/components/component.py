@@ -620,6 +620,40 @@ class ComponentFactory(Protocol[_FactoryT]):
         ...
 
 
+def ordered_occurrence_roots(
+    roots: Iterable[object],
+    *,
+    selected: tuple[Component | Occurrence, ...] | None = None,
+) -> tuple[ComponentIR | OccurrenceIR | PlacementIR, ...]:
+    """Read completed occurrence roots and their actions in authored order."""
+    ordered = tuple(roots)
+    chosen: dict[int, ComponentIR | OccurrenceIR] = {}
+    if selected is not None:
+        handles = {id(obj): obj for obj in ordered}
+        for member in selected:
+            if handles.get(id(member)) is not member:
+                raise ForgeError(
+                    "INVALID_ASSEMBLY_MEMBER",
+                    "Select assembly members in the active design root.",
+                    "model_load",
+                )
+            chosen[id(member)] = member.to_ir()
+    targets = {id(intent) for intent in chosen.values()}
+    objects: list[ComponentIR | OccurrenceIR | PlacementIR] = []
+    for obj in ordered:
+        if isinstance(obj, PlacementIR):
+            if selected is None or id(obj.target) in targets:
+                objects.append(obj)
+        elif selected is not None:
+            if id(obj) in chosen:
+                objects.append(chosen[id(obj)])
+        elif isinstance(obj, Component) and obj._intent is not None:
+            objects.append(obj._intent)
+        elif isinstance(obj, Occurrence):
+            objects.append(obj.to_ir())
+    return tuple(objects)
+
+
 def _component_factory(
     cls: type, definition_name: str | None, owner_type: type[_ComponentT]
 ) -> ComponentFactory[_ComponentT]:
@@ -769,40 +803,6 @@ def _relative_place(
         )
     action = resolve_relative(relative, ordered_occurrence_roots(active_owner_roots()))
     register_placement(receiver, action)
-
-
-def ordered_occurrence_roots(
-    roots: Iterable[object],
-    *,
-    selected: tuple[Component | Occurrence, ...] | None = None,
-) -> tuple[ComponentIR | OccurrenceIR | PlacementIR, ...]:
-    """Read completed occurrence roots and their actions in authored order."""
-    ordered = tuple(roots)
-    chosen: dict[int, ComponentIR | OccurrenceIR] = {}
-    if selected is not None:
-        handles = {id(obj): obj for obj in ordered}
-        for member in selected:
-            if handles.get(id(member)) is not member:
-                raise ForgeError(
-                    "INVALID_ASSEMBLY_MEMBER",
-                    "Select assembly members in the active design root.",
-                    "model_load",
-                )
-            chosen[id(member)] = member.to_ir()
-    targets = {id(intent) for intent in chosen.values()}
-    objects: list[ComponentIR | OccurrenceIR | PlacementIR] = []
-    for obj in ordered:
-        if isinstance(obj, PlacementIR):
-            if selected is None or id(obj.target) in targets:
-                objects.append(obj)
-        elif selected is not None:
-            if id(obj) in chosen:
-                objects.append(chosen[id(obj)])
-        elif isinstance(obj, Component) and obj._intent is not None:
-            objects.append(obj._intent)
-        elif isinstance(obj, Occurrence):
-            objects.append(obj.to_ir())
-    return tuple(objects)
 
 
 def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
