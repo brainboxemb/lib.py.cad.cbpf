@@ -403,7 +403,9 @@ class SolidCraftBackend(Backend):
             assert group is not None
             if component is not None:
                 create = CreateComponentCommand(
-                    component.name, parent, grounded=False if component.assembly else None
+                    component.name,
+                    parent,
+                    grounded=False if component.assembly else None,
                 )
                 self._last_commands += (create,)
                 observed = self._payload(session.call("execute", create.to_dict()))
