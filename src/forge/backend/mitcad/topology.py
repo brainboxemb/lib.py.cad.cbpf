@@ -3,7 +3,7 @@
 import math
 from typing import Any
 
-from forge.backend.references import ObservedFace, select_planar_face
+from forge.backend.core.references import ObservedFace, select_planar_face
 from forge.ir.shape import Face
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.frame import XYZ

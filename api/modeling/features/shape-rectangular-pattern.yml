@@ -6,14 +6,20 @@ description: |
   Alignment is start, center or end; the original stays fixed. Reversal
   flips placement and the extra side of an even centered count.
   Counts include the original. Omit the source to copy the whole body (distinct terminal bodies).
-  Pass the exact previously applied Hole or cut tool as the first argument to repeat
-  that native operation. A named feature context is not required.
+  Pass the exact previously applied Hole, cut tool or supported additive tool as
+  the first argument to repeat that native operation. A named feature context is
+  not required. Immediate direct cylinder joins and exact face-attached sketch
+  extrusion joins are qualified; no temporary tool bodies are created.
   A selected unnamed union of Cylinder and Cone cutters with relative moves
   is lowered as ordered direct cuts and patterned together, preserving symbolic
   placement, dimensions, count and pitch. Other composed tools are not qualified.
-  The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
+  Legacy cut sources use the existing Hole/Boolean history. New additive sources
+  must be the immediate applied join. Arbitrary intervening modifier, copied-body
   or independently selected multiple-source histories and per-instance suppression
   are not qualified.
+  The neutral source selector can identify other authored applied operations, but
+  new source/receiver combinations require separate native qualification. SolidCraft
+  0.54.1 does not support native Boss patterns; no geometric substitute is performed.
 usage:
   - description: Repeat an applied native hole directly, without a feature context.
     code: |
@@ -36,6 +42,17 @@ usage:
       plate = plate.rectangular_pattern(
           bore, count=(3, 2), spacing=20, plane=Plane.XZ
       )
+  - description: Repeat a joined annular sketch extrusion as a native feature.
+    code: |
+      from forge import Anchor, Box, Circle2D, Faces, Sketch
+
+      plate = Box(100, 60, 2, anchor=Anchor.BOTTOM)
+      with Sketch("Post", plane=plate.face(Faces.TOP)) as sketch:
+          Circle2D(d=6).move(x=-20, y=-10)
+          Circle2D(d=2.5).move(x=-20, y=-10)
+      post = sketch.extrude(4)
+      plate = plate + post
+      plate = plate.rectangular_pattern(post, count=(2, 2), spacing=(40, 20))
   - description: Pattern a body.
     code: |
       from forge import Box, Plane
@@ -48,7 +65,7 @@ usage:
           count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
       )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Exact applied operand or operation result; omit for body pattern. Native capability limits apply.}
   - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Counts along plane letters.}
   - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared or paired pitches.}
   - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Owner-local grid plane.}

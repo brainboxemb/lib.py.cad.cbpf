@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from forge.backend.transport import Connector, ProcessConnector
+from forge.backend.core.transport import Connector, ProcessConnector
 
 if TYPE_CHECKING:
     from pathlib import Path

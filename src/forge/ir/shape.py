@@ -20,6 +20,16 @@ from forge.ir.dimensions import (
 )
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
+from forge.ir.operations.history import (
+    Continuity,
+    Lineage,
+    Relation,
+    at_history_offset,
+    can_name,
+    can_suppress,
+    legacy_pattern_history,
+    lineage_of,
+)
 from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
@@ -151,13 +161,7 @@ class ShapeIR:
         if self.appearance is not None:
             object.__setattr__(self, "appearance", rgb_color(self.appearance))
         if self.feature_name is not None:
-            if not isinstance(self.geometry, HoleIR) and (
-                not isinstance(self.geometry, BooleanIR)
-                or (
-                    self.geometry.operation != "cut"
-                    and not self.geometry.is_native_revolve_join()
-                )
-            ):
+            if not can_name(self):
                 raise ForgeError(
                     "INVALID_FEATURE",
                     "Expected one cut or native revolve join.",
@@ -166,16 +170,7 @@ class ShapeIR:
             body_label(self.feature_name)
         if type(self.feature_suppressed) is not bool or (
             self.feature_suppressed
-            and (
-                self.feature_name is None
-                or not (
-                    isinstance(self.geometry, HoleIR)
-                    or (
-                        isinstance(self.geometry, BooleanIR)
-                        and self.geometry.operation == "cut"
-                    )
-                )
-            )
+            and (self.feature_name is None or not can_suppress(self))
         ):
             raise ForgeError(
                 "INVALID_FEATURE",
@@ -247,22 +242,17 @@ class ShapeIR:
         while True:
             if current.operation_name is not None:
                 names.append(current.operation_name)
-            geometry = current.geometry
-            if isinstance(
-                geometry,
-                (
-                    EdgeModifierIR,
-                    ShellIR,
-                    HoleIR,
-                    PlasticIR,
-                    BodyMoveIR,
-                    BodyRotateIR,
-                    BodyRenameIR,
-                ),
-            ):
-                current = geometry.source
-            elif isinstance(geometry, BooleanIR) and geometry.operation == "cut":
-                current = geometry.left
+            lineage = lineage_of(current)
+            if lineage is None or lineage.continuity is Continuity.BOUNDARY:
+                return tuple(names)
+            # Named edge provenance retains its original stop at Boolean joins
+            # and patterns; native attached additive operations have no tool body.
+            if lineage.relation in (
+                Relation.CUT,
+                Relation.MODIFIER,
+                Relation.TRANSFORM,
+            ) or (lineage.relation is Relation.JOIN and not lineage.tools):
+                current = lineage.receiver
             else:
                 return tuple(names)
 
@@ -270,21 +260,30 @@ class ShapeIR:
         """Return the original receiver and the tools of a pure join spine."""
         tools: list[ShapeIR] = []
         current = self
-        while isinstance(current.geometry, BooleanIR):
-            if current.geometry.operation != "join":
+        while True:
+            lineage = lineage_of(current)
+            if (
+                lineage is None
+                or lineage.relation is not Relation.JOIN
+                or len(lineage.tools) != 1
+            ):
                 break
-            tools.append(current.geometry.right)
-            current = current.geometry.left
+            tools.append(lineage.tools[0])
+            current = lineage.receiver
         operands = (current, *reversed(tools))
         for operand in operands:
-            geometry = operand.geometry
-            while isinstance(
-                geometry,
-                (BodyCopyIR, BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR),
-            ):
-                geometry = geometry.source.geometry
+            current = operand
+            while True:
+                lineage = lineage_of(current)
+                if lineage is None or lineage.relation not in (
+                    Relation.COPY,
+                    Relation.MIRROR,
+                    Relation.TRANSFORM,
+                ):
+                    break
+                current = lineage.receiver
             if not isinstance(
-                geometry,
+                current.geometry,
                 (
                     BoxIR,
                     ConeIR,
@@ -330,34 +329,13 @@ class ShapeIR:
         return names.index(second) - 1
 
     def cut_history(self) -> tuple[ShapeIR, ...]:
-        """Return exact applied cut snapshots, newest first, on the receiver."""
-        cuts: list[ShapeIR] = []
-        current = self
-        while True:
-            geometry = current.geometry
-            if isinstance(geometry, HoleIR):
-                cuts.append(current)
-                current = geometry.source
-            elif isinstance(geometry, BooleanIR):
-                if geometry.operation == "cut":
-                    cuts.append(current)
-                current = geometry.left
-            else:
-                return tuple(cuts)
+        """Return exact legacy applied cuts, newest first, on the receiver."""
+        cuts, _ = legacy_pattern_history(self)
+        return cuts
 
     def pattern_history(self) -> tuple[ShapeIR, ...]:
         """Retain existing cut indices; append direct native revolve joins."""
-        cuts = self.cut_history()
-        joins: list[ShapeIR] = []
-        current = self
-        while isinstance(current.geometry, (BooleanIR, HoleIR)):
-            geometry = current.geometry
-            if isinstance(geometry, BooleanIR):
-                if geometry.is_native_revolve_join():
-                    joins.append(current)
-                current = geometry.left
-            else:
-                current = geometry.source
+        cuts, joins = legacy_pattern_history(self)
         return (*cuts, *joins)
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
@@ -596,6 +574,15 @@ class BooleanIR(AuthoredOriginIR):
     right: ShapeIR
     operation: Literal["join", "cut", "intersect"] = "join"
 
+    def lineage(self) -> Lineage:
+        """Keep material receiver and tool branches separate by identity."""
+        return Lineage(
+            self.left,
+            tools=(self.right,),
+            source_keys=(self.right,),
+            relation=Relation(self.operation),
+        )
+
     def __post_init__(self) -> None:
         """Reject invalid direct IR input."""
         if (
@@ -627,8 +614,8 @@ class BooleanIR(AuthoredOriginIR):
                 "model_definition",
             )
 
-    def is_native_revolve_join(self) -> bool:
-        """Identify only the qualified direct native join form."""
+    def is_direct_revolve_join(self) -> bool:
+        """Identify an authored join with an unshifted, unnamed revolve operand."""
         return (
             self.operation == "join"
             and isinstance(self.right.geometry, RevolveIR)
@@ -656,6 +643,10 @@ class BodyMoveIR(SourceOperationIR):
 
     source: ShapeIR
     offset: ScalarXYZ
+
+    def lineage(self) -> Lineage:
+        """Preserve the authored receiver through a transformation."""
+        return Lineage(self.source, relation=Relation.TRANSFORM)
 
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
@@ -716,6 +707,12 @@ class BodyMirrorIR(SourceOperationIR):
     source: ShapeIR
     plane: Plane
 
+    def lineage(self) -> Lineage:
+        """Expose the dependency without sharing its private receiver history."""
+        return Lineage(
+            self.source, relation=Relation.MIRROR, continuity=Continuity.BOUNDARY
+        )
+
     def __post_init__(self) -> None:
         """Validate one shape and an explicit named plane."""
         if not isinstance(self.source, ShapeIR) or not isinstance(self.plane, Plane):
@@ -754,6 +751,12 @@ class BodyCopyIR(SourceOperationIR):
 
     source: ShapeIR
 
+    def lineage(self) -> Lineage:
+        """Expose the dependency without sharing its private receiver history."""
+        return Lineage(
+            self.source, relation=Relation.COPY, continuity=Continuity.BOUNDARY
+        )
+
     def __post_init__(self) -> None:
         """Validate the source reference."""
         if not isinstance(self.source, ShapeIR):
@@ -772,6 +775,10 @@ class BodyRenameIR(SourceOperationIR):
 
     source: ShapeIR
     name: str
+
+    def lineage(self) -> Lineage:
+        """Preserve the authored receiver through a transformation."""
+        return Lineage(self.source, relation=Relation.TRANSFORM)
 
     def __post_init__(self) -> None:
         """Require one source and an explicit nonempty label."""
@@ -796,6 +803,10 @@ class BodyRotateIR(SourceOperationIR):
 
     source: ShapeIR
     angles: ScalarXYZ
+
+    def lineage(self) -> Lineage:
+        """Preserve the authored receiver through a transformation."""
+        return Lineage(self.source, relation=Relation.TRANSFORM)
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""
@@ -826,7 +837,7 @@ class BodyRotateIR(SourceOperationIR):
 
 @dataclass(frozen=True)
 class BodyPatternIR(SourceOperationIR):
-    """Repeat one body or one exact applied cut in its history."""
+    """Repeat one body or one exact applied operation in its history."""
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
@@ -840,6 +851,20 @@ class BodyPatternIR(SourceOperationIR):
     feature: str | None = None
     path: SketchIR | None = None
     source_step: int | None = None
+    operation_ref: int | None = None
+
+    @property
+    def has_feature_source(self) -> bool:
+        """Distinguish a feature selector from a whole-body pattern."""
+        return any(
+            value is not None
+            for value in (self.feature, self.source_step, self.operation_ref)
+        )
+
+    def lineage(self) -> Lineage:
+        """Distinguish a feature repetition from a whole-body repetition."""
+        continuity = Continuity.SAME if self.has_feature_source else Continuity.BOUNDARY
+        return Lineage(self.source, relation=Relation.PATTERN, continuity=continuity)
 
     def __post_init__(self) -> None:
         """Validate original-inclusive quantities and one source history."""
@@ -902,11 +927,19 @@ class BodyPatternIR(SourceOperationIR):
             raise ForgeError(
                 "INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition"
             )
-        if self.feature is not None or self.source_step is not None:
+        if self.has_feature_source:
             self.feature_source()
 
     def feature_source(self) -> ShapeIR:
-        """Resolve the exact cut using a neutral history index or legacy label."""
+        """Resolve one exact operation from a legacy selector or spine offset."""
+        if self.operation_ref is not None:
+            if self.feature is not None or self.source_step is not None:
+                raise ForgeError(
+                    "INVALID_FEATURE",
+                    "Expected one applied operation selector.",
+                    "model_definition",
+                )
+            return at_history_offset(self.source, self.operation_ref)
         cuts = self.source.pattern_history()
         if self.source_step is not None:
             if (
@@ -942,6 +975,8 @@ class BodyPatternIR(SourceOperationIR):
         }
         if self.source_step is not None:
             result["source_step"] = self.source_step
+        if self.operation_ref is not None:
+            result["operation_ref"] = self.operation_ref
         if self.path is not None:
             result["path"] = self.path.to_dict()
         return result
@@ -1103,6 +1138,15 @@ class AttachmentIR:
     child: Reference
     surface_offset: tuple[ScalarValue, ScalarValue] | None = None
 
+    def lineage(self) -> Lineage:
+        """Retain child and support dependencies at a placement boundary."""
+        return Lineage(
+            self.child.owner,
+            tools=(self.target.owner,),
+            relation=Relation.ATTACH,
+            continuity=Continuity.BOUNDARY,
+        )
+
     def __post_init__(self) -> None:
         """Reject self-attachment and unsupported repeated attachment."""
         if not isinstance(self.target, Reference) or not isinstance(
@@ -1246,6 +1290,15 @@ class AlignmentIR:
 
     target: Reference
     child: Reference
+
+    def lineage(self) -> Lineage:
+        """Retain child and support dependencies at a placement boundary."""
+        return Lineage(
+            self.child.owner,
+            tools=(self.target.owner,),
+            relation=Relation.ALIGN,
+            continuity=Continuity.BOUNDARY,
+        )
 
     def __post_init__(self) -> None:
         """Validate ownership, primitive scope and parallel normals."""

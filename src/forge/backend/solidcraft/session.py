@@ -1,7 +1,7 @@
 """Native SolidCraft MCP protocol configuration."""
 
-from forge.backend.mcp_session import McpSession
-from forge.backend.transport import Connector
+from forge.backend.core.mcp_session import McpSession
+from forge.backend.core.transport import Connector
 from forge.shared.logging import Logger
 
 

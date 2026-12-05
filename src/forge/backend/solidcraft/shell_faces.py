@@ -4,19 +4,9 @@ import math
 from typing import Any
 
 from forge.backend.solidcraft.faces import select_face
+from forge.ir.operations.history import Continuity, Relation, lineage_of
 from forge.ir.scalar import scalar_value
-from forge.ir.shape import (
-    BodyMoveIR,
-    BodyPatternIR,
-    BodyRenameIR,
-    BooleanIR,
-    EdgeModifierIR,
-    Face,
-    HoleIR,
-    PlasticIR,
-    ShapeIR,
-    ShellIR,
-)
+from forge.ir.shape import BodyPatternIR, BodyRotateIR, Face, ShapeIR, ShellIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.faces import CARDINAL_FACES, Faces
 from forge.shared.geometry.frame import XYZ, dot
@@ -108,18 +98,24 @@ def _shell_source(owner: ShapeIR) -> ShellIR | None:
         geometry = owner.geometry
         if isinstance(geometry, ShellIR):
             return geometry
-        if isinstance(geometry, BooleanIR) and geometry.operation in ("cut", "join"):
-            owner = geometry.left
-        elif isinstance(geometry, BodyPatternIR):
-            if geometry.source_step is None and geometry.feature is None:
-                return None
-            owner = geometry.source
-        elif isinstance(
-            geometry, (BodyMoveIR, BodyRenameIR, EdgeModifierIR, HoleIR, PlasticIR)
-        ):
-            owner = geometry.source
-        else:
+        lineage = lineage_of(owner)
+        if lineage is None or lineage.continuity is Continuity.BOUNDARY:
             return None
+        # Retain the native shell support policy: rotation and newly authored,
+        # unqualified pattern selectors do not imply observed face continuity.
+        if isinstance(geometry, BodyRotateIR) or (
+            isinstance(geometry, BodyPatternIR) and geometry.operation_ref is not None
+        ):
+            return None
+        if lineage.relation not in (
+            Relation.CUT,
+            Relation.JOIN,
+            Relation.MODIFIER,
+            Relation.PATTERN,
+            Relation.TRANSFORM,
+        ):
+            return None
+        owner = lineage.receiver
 
 
 def _on_plane(face: dict[str, Any], normal: XYZ, offset: float) -> bool:
