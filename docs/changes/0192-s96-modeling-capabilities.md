@@ -115,3 +115,17 @@ Exact head `5ed3f78d038a5cc38fbc69be5f1a4c0912e5017d`, workflow [47516463055](ht
 ## Full-candidate regression review
 
 Exact head `8fd3f5d97a360f3c8eeeb563aff462e9b26bd5a7`, workflow [47516754586](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47516754586): 1,236 unit, 68 integration and all 439 selected native tests passed (17 deselected). Tooling 228 passed, 9 skipped. The final API-evidence validation failed on the newly added TaperedBox operation in the fixed expected public API list. The correction retains the full exact-list and signature assertions, including the new taper arguments. No native regression was found. Before rerunning the combined gate, extend the existing taper proof with an explicit negative circle and initially zero editable angle; also edit the TaperedBox transition height in the saved design. These are additional tests for the already specified S96 scope, not new public contracts.
+
+## Final root consistency review — 2026-12-05
+
+Maintainer directs completion with consistent consumer authoring, no special
+imports. Extend the explicit root selection to imported ordinary Python
+functions as well as decorated component factories, including module-qualified
+calls. The explicit `model = ...` selects the root; ordinary helper calls
+elsewhere, nested component defaults and module-level imported assignments stay
+ordinary Python. Do not bind Forge library primitives/functions as model
+function signatures. Use existing runtime signature and component binding,
+not module preprocessing or a new public API. The prior S31 restriction to
+local root functions is superseded for these explicit imported root forms.
+Verify local/imported equivalence, aliases, qualified calls, native saved edits
+and fixed helper inputs before rerunning full exact-head qualification.
