@@ -34,6 +34,7 @@ with Assembly("Frame") as model:
     )
     (frame,) = model["objects"]
     assert frame["name"] == "Frame"
+    assert frame["assembly"] is True
     assert [obj["type"] for obj in frame["objects"]] == [
         "component",
         "occurrence",
@@ -131,6 +132,8 @@ model = Display()
     panels, copy, pose = display["objects"]
     assert display["name"] == "Display"
     assert panels["name"] == "Panels"
+    assert display["assembly"] is True
+    assert panels["assembly"] is True
     assert len(panels["objects"]) == 3
     assert copy["source"] == 0
     assert pose["target"] == 1
