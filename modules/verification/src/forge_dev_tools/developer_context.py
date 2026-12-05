@@ -19,6 +19,7 @@ from forge_dev_tools.modeling_api import (
     specification_api_ids,
 )
 from forge_dev_tools.specifications import load_specifications
+from forge_dev_tools.test_layout import layered, review_inventory
 from forge_dev_tools.verification_links import declarations
 
 
@@ -78,27 +79,7 @@ def source_context(
     try:
         result = select_context(query, api, specs, tests, scope=scope)
     except UnmappedContext:
-        path = Path(query)
-        target = (root / path).resolve()
-        if path.is_absolute() or ".." in path.parts or not target.is_relative_to(root):
-            raise
-        if not target.is_file():
-            raise
-        result = {
-            "query": query,
-            "scope": scope,
-            "seeds": [],
-            "unmapped_source": path.as_posix(),
-            "api": [],
-            "families": [],
-            "specifications": [],
-            "backends": [],
-            "verifications": [],
-            "tests": [],
-            "warnings": [
-                "No explicit mapping for this source; impact remains unknown."
-            ],
-        }
+        result = _unmapped_context(root, query, scope)
     result["revision"] = identity
     result["requirements"] = _requirements(root, result["specifications"])
     _source_lines(root, result)
@@ -330,6 +311,51 @@ def render_context(
         lines.extend(_markdown(value, source_base=source_base, grouped=grouped))
         lines.append("")
     return "\n".join(lines)
+
+
+def _unmapped_context(root: Path, query: str, scope: str) -> dict[str, Any]:
+    """Navigate real unmarked tests or code without inventing formal obligations."""
+    result: dict[str, Any] = {
+        "query": query,
+        "scope": scope,
+        "seeds": [],
+        "api": [],
+        "families": [],
+        "specifications": [],
+        "backends": [],
+        "verifications": [],
+        "tests": [],
+        "warnings": ["No explicit mapping for this source; impact remains unknown."],
+    }
+    source, separator, member = query.partition("::")
+    path = Path(source)
+    target = (root / path).resolve()
+    if (
+        path.is_absolute()
+        or ".." in path.parts
+        or not target.is_relative_to(root)
+        or not target.is_file()
+    ):
+        raise UnmappedContext(f"No mapped context for {query}; impact is unknown")
+    if separator:
+        name = member.partition("[")[0].replace("::", ".")
+        if not layered(root):
+            raise UnmappedContext(f"No source review inventory for {query}")
+        matches = [
+            row
+            for row in review_inventory(root)
+            if row["source"] == path.as_posix() and row["test"] == name
+        ]
+        if len(matches) != 1:
+            raise UnmappedContext(f"No unique test source for {query}; impact is unknown")
+        result["unmapped_test"] = matches[0]
+        result["warnings"].append(
+            "Unmarked test: source contract available, no declared VER/TEST relation "
+            "or observed case through the verification report."
+        )
+    else:
+        result["unmapped_source"] = path.as_posix()
+    return result
 
 
 def _api_records(
