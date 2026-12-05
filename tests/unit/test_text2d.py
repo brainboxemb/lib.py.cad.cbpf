@@ -5,7 +5,10 @@ import pytest
 from forge import Box, Faces, ForgeError, Parameter, Sketch, Text2D
 from forge.backend.solidcraft.commands.sketch import SketchTextCommand
 from forge.backend.solidcraft.text import observe_text, text_regions
+from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.backend.solidcraft.translators.sketch import SketchTranslator
+from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
 
 
@@ -60,3 +63,17 @@ def test_native_region_selection_excludes_counter():
     assert text_regions(sketch, link, command, curves) == (("i",), ("o",))
     with pytest.raises(ForgeError):
         text_regions(sketch, link, command, curves | {"unexpected"})
+
+
+def test_text_capability_retains_caller_specific_diagnostics():
+    """Reject the same unsupported sketch at each existing translation boundary."""
+    with Sketch() as sketch:
+        Text2D("IO")
+    with pytest.raises(ForgeError, match="Text requires one entity") as error:
+        SketchTranslator().translate(sketch.to_ir())
+    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    with pytest.raises(
+        ForgeError, match="Text requires finite attached extrusion"
+    ) as error:
+        ExtrudeTranslator().translate(ExtrudeIR(sketch.to_ir(), 1))
+    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"

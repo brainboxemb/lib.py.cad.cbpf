@@ -10,6 +10,7 @@ from forge import (
     LineBy,
     LineTo,
     Path2D,
+    Parameter,
     Polygon2D,
     Right,
     Sketch,
@@ -129,3 +130,22 @@ def test_absolute_arc_matches_relative():
 def test_invalid_path(elements):
     with pytest.raises(ForgeError):
         Path2D(elements)
+
+
+def test_symbolic_coincident_closure_preserves_exact_parameter_identity():
+    """Distinct declarations cannot be collapsed merely because they compare equal."""
+    start = Parameter("x_mm", 0)
+    end = Parameter("x_mm", 0)
+    assert start.ir is not end.ir
+    assert start.ir == end.ir
+    with pytest.raises(ForgeError, match="Symbolic coincident endpoints"):
+        Path2D(
+            [
+                Start(start, 0),
+                LineTo(10, 0),
+                LineTo(10, 10),
+                LineTo(0, 10),
+                LineTo(end, 0),
+                Close(),
+            ]
+        )

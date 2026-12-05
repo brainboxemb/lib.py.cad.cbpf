@@ -702,16 +702,18 @@ def test_layer_dependencies() -> None:
         "frontend/primitives2d/path.py": {
             "forge.frontend.parameters",
             "forge.ir.scalar",
-            "math",
             "collections.abc",
             "forge.frontend.primitives2d.contour",
             "forge.frontend.primitives2d.path_elements",
             "forge.ir.sketch",
-            "forge.shared.diagnostics",
         },
         "frontend/primitives2d/path_elements.py": {
             "forge.frontend.parameters",
             "forge.ir.dimensions",
+            "math",
+            "dataclasses",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
         },
         "frontend/primitives2d/polygon.py": {
             "forge.frontend.parameters",
@@ -928,6 +930,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.plane",
             "forge.ir.extrude",
             "forge.ir.sketch",
+            "forge.backend.solidcraft.translators.primitives2d.text",
         },
         "shared/geometry/plane.py": {"enum", "forge.shared.geometry.frame"},
         "shared/geometry/frame.py": {"__future__", "math", "dataclasses"},
@@ -1080,6 +1083,8 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.parameters",
             "forge.backend.solidcraft.translators.primitives2d.primitive",
             "forge.ir.sketch",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
         },
         "backend/solidcraft/text.py": {
             "math",
