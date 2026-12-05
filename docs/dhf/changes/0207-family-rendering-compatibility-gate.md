@@ -17,10 +17,14 @@ current-only Hugo renders from the same source revision and data.
   data. The existing independent link, chapter and search audits still apply.
 - No new production API, modeling milestone, evidence or historical
   snapshot change. No CAD or history render needed for this gate.
-- The source-only comparison does not prove equivalence of executed
-  verification evidence or actual native capture PNGs. Before migrating
-  leaf bodies, extend the same check to accepted evidence and real assets.
-  A synthetic regression verifies byte-level asset changes are rejected.
+- A second comparison in the complete Pages preview stages the legacy
+  reference directly from the same accepted lane modeling JSON used by
+  the native output, including executed verification outcomes, source/report
+  links and native capture references. It renders only Current, not History.
+- The accepted lanes link capture PNGs by immutable evidence URL; the
+  comparison checks these references, not the remote image bytes. Synthetic
+  regressions reject changed local asset bytes. Exact-run candidate PNG
+  bundle comparison remains required before replacing leaf bodies.
 
 ## Acceptance
 
