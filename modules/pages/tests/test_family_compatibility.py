@@ -6,7 +6,6 @@ import pytest
 
 from forge_dev_tools.pages.family_compatibility import compare_families
 
-
 KEY = "primitives3d/box"
 BODY = (
     '<div class="content"><h2 id="expected-behavior">Expected</h2>'
