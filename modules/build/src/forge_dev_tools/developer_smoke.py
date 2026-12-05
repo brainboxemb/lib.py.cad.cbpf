@@ -108,7 +108,11 @@ def _run_route(
     finally:
         validator.write_bytes(original)
     repaired = _run_test(checkout, output, python, targeted, "restored", stages)
-    if repaired["tests"] != baseline["tests"] or repaired["failures"] or repaired["errors"]:
+    if (
+        repaired["tests"] != baseline["tests"]
+        or repaired["failures"]
+        or repaired["errors"]
+    ):
         raise RuntimeError("Restored source did not reproduce baseline")
     _execute(checkout, output, python, "cheap", cheap, stages)
     _retain_manifest(checkout, output, "cheap", {"static", "unit"})
@@ -179,7 +183,12 @@ def _run_test(
 ) -> dict[str, Any]:
     report = output / f"{name}.xml"
     _execute(
-        checkout, output, python, name, [*command, f"--junitxml={report}"], stages,
+        checkout,
+        output,
+        python,
+        name,
+        [*command, f"--junitxml={report}"],
+        stages,
         expected,
     )
     tree = ET.parse(report)
