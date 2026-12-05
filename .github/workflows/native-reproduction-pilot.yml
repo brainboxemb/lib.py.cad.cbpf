@@ -11,6 +11,8 @@ on:
       - "modules/build/src/forge_dev_tools/developer_trace.py"
       - "modules/build/tests/test_developer_trace.py"
       - "modules/build/tests/test_model_probe.py"
+      - "modules/build/tests/model_probe_acceptance.py"
+      - "modules/build/tests/fixtures/probe_impossible_shell.py"
       - "modules/build/tests/test_native_case.py"
       - ".github/workflows/native-reproduction-pilot.yml"
 
@@ -39,6 +41,14 @@ jobs:
         run: python -m forge_dev_tools.native_case tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry --out build/developer/native-box
       - name: Probe model through actual native backend
         run: python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/model-probe --native --save --screenshot
+      - name: Reproduce actual impossible native shell
+        shell: bash
+        run: |
+          set +e
+          python -m forge_dev_tools.model_probe modules/build/tests/fixtures/probe_impossible_shell.py --out build/developer/impossible-shell --native
+          result=$?
+          set -e
+          test "$result" = 1
       - name: Verify independent probe expectations
         run: python -m pytest -q modules/build/tests/model_probe_acceptance.py
       - uses: actions/upload-artifact@v4
