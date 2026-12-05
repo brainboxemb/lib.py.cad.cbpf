@@ -95,9 +95,7 @@ def test_imported_component_root_saved_edits(
         "PETG = Material('PETG prototype', density_g_cm3=1.27)\n"
     )
     if fluent:
-        source += (
-            "model = Part().with_material(PETG).with_appearance('#112233')\n"
-        )
+        source += "model = Part().with_material(PETG).with_appearance('#112233')\n"
     else:
         source += (
             "model = Part()\n"
