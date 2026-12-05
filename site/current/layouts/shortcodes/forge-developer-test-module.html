@@ -14,6 +14,8 @@
 {{ with .docstring }}<pre>{{ . }}</pre>{{ else }}<p>No authored test description.</p>{{ end }}
 {{ with .arguments }}<p>Arguments: {{ delimit . ", " }}</p>{{ end }}
 {{ with .decorators }}<details><summary>Decorators</summary><pre>{{ delimit . "\n" }}</pre></details>{{ end }}
+{{ with .other_checks }}<h3>Other explicit checks</h3><ul>{{ range . }}<li><a href="{{ $source }}#L{{ .line }}">Line {{ .line }}</a>: <code>{{ .expression }}</code></li>{{ end }}</ul>{{ end }}
 {{ with .assertions }}<h3>Direct assertion expressions</h3><ul>{{ range . }}<li><a href="{{ $source }}#L{{ .line }}">Line {{ .line }}</a>: <code>{{ .expression }}</code></li>{{ end }}</ul>{{ else }}<p>No direct assert expressions found; check helper calls and exception contexts.</p>{{ end }}
+{{ range .verifies }}{{ $verification := index $module.verification . }}<details class="forge-record"><summary>{{ . }} — {{ $verification.method }}</summary><ul>{{ range $verification.criteria }}<li>{{ . }}</li>{{ end }}</ul></details>{{ end }}
 </section>
 {{ end }}

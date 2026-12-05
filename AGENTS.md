@@ -6,7 +6,9 @@ For a feature, change, review or debug request on dev, start at the generated
 [developer documentation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/build/dev/agent/index.json).
 Read its source SHA, then the relevant feature JSON (or a known topic directly).
 Feature JSON includes related test intent and links to module-level test records.
-Read the test index for an exact logical test ID or source module. Markdown is
+For a known TEST ID, use tests/ids/<first segment after TEST->.json in lowercase;
+for a known source path, use tests/modules/<repository path without .py>.json.
+All paths are relative to agent/. Browse tests/index.json only when discovery is needed. Markdown is
 reserved for workflow and architecture guidance; never load the whole site data. The generated view is
 read-only and source-only: it does not establish that a test passed. Work in
 the actual source checkout and read the linked authoritative files before

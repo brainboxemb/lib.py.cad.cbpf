@@ -20,6 +20,8 @@ def test_catalog_preserves_unmarked_and_missing_description(tmp_path):
         "        def helper():\n"
         "            assert False\n"
         "        assert fixture == 4\n"
+        "        with pytest.raises(ValueError):\n"
+        "            int('bad')\n"
     )
     tooling = tmp_path / "modules/example/tests/test_tools.py"
     tooling.parent.mkdir(parents=True)
@@ -34,4 +36,5 @@ def test_catalog_preserves_unmarked_and_missing_description(tmp_path):
     assert rows[1]["arguments"] == ["fixture"]
     assert rows[1]["scenario"]["then"] == "independently known value."
     assert [r["expression"] for r in rows[1]["assertions"]] == ["fixture == 4"]
+    assert rows[1]["other_checks"][0]["expression"] == "pytest.raises(ValueError)"
     assert catalog["modules-example-tests-test-tools-py"]["group"] == "tooling"

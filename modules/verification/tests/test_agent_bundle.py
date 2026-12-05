@@ -69,9 +69,17 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     assert case["owner"] == "backend"
     assert module["source"] == native["source"]
     test_index = json.loads((out / index["test_index"]).read_text())
-    assert test_index["logical_ids"][native["id"]]["record"] == native["record"]
+    lookup = json.loads((out / test_index["logical_prefixes"]["box"]).read_text())
+    assert lookup["logical_ids"][native["id"]]["record"] == native["record"]
+    assert module["verification"]["VER-BOX-NATIVE-GEOMETRY"]["criteria"]
     assert manifest["test_definitions"] > manifest["declared_tests"]
-    assert len(test_index["modules"]) == manifest["test_modules"]
+    assert (
+        sum(
+            len(json.loads((out / path).read_text())["modules"])
+            for path in test_index["groups"].values()
+        )
+        == manifest["test_modules"]
+    )
     assert not list((out / "api").rglob("*.md"))
     assert not (out / "verification").exists()
     with pytest.raises(ValueError, match="output must be empty"):

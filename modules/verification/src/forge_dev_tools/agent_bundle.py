@@ -52,7 +52,7 @@ def render_bundle(
     identity: dict[str, Any],
 ) -> tuple[dict[str, str], dict[str, Any]]:
     """Render a navigable source-only reading surface from one inventory."""
-    api, _, tests = inventory
+    api, specs, tests = inventory
     files: dict[str, str] = {}
     groups: dict[str, list[str]] = defaultdict(list)
     test_topics: dict[str, list[str]] = defaultdict(list)
@@ -68,11 +68,13 @@ def render_bundle(
     }
     modules = build_test_catalog(root, tests)
     formal: dict[str, dict[str, Any]] = {}
+    verification = {row["id"]: row for row in specs["verifications"]}
     for slug, module in modules.items():
         for row in module["definitions"]:
             if row["logical_id"]:
                 formal[row["logical_id"]] = {
                     "module": slug,
+                    "record": _test_record(module["source"]),
                     "function": row["function"],
                     "purpose": row["purpose"],
                     "scope": row["scope"],
@@ -86,8 +88,10 @@ def render_bundle(
         )
         for test in context["tests"]:
             test_topics[test["id"]].append(identifier)
-            test.update(formal[test["id"]])
-            test["record"] = f"tests/modules/{test['module']}.json"
+            details = formal[test["id"]]
+            test.update(
+                {key: value for key, value in details.items() if key != "module"}
+            )
         topics[identifier] = _human_topic(context, source)
         record = {
             **revision,
@@ -112,30 +116,13 @@ def render_bundle(
                 },
             }
         )
-    for slug, module in modules.items():
+    for module in modules.values():
         for row in module["definitions"]:
             row["topics"] = test_topics.get(row["logical_id"], [])
-        files[f"tests/modules/{slug}.json"] = _json({**revision, **module})
-    files["tests/index.json"] = _json(
-        {
-            **revision,
-            "coverage": "Static definitions, not pytest collection or observed results.",
-            "logical_ids": {
-                identifier: {
-                    "record": f"tests/modules/{row['module']}.json",
-                    "function": row["function"],
-                }
-                for identifier, row in sorted(formal.items())
-            },
-            "modules": {
-                module["source"]: {
-                    "record": f"tests/modules/{slug}.json",
-                    "definitions": len(module["definitions"]),
-                }
-                for slug, module in modules.items()
-            },
-        }
-    )
+        refs = {ref for row in module["definitions"] for ref in row["verifies"]}
+        module["verification"] = {ref: verification[ref] for ref in sorted(refs)}
+        files[_test_record(module["source"])] = _json({**revision, **module})
+    _test_indexes(files, revision, modules, formal)
     files["architecture/index.md"] = _architecture(root, source)
     files["workflows/index.md"] = _workflows(source)
     files["index.md"] = _index(identity)
@@ -155,6 +142,8 @@ def render_bundle(
                 "Check source_sha against the active checkout before editing.",
                 "Read one relevant category or known topic directly.",
                 "Read only the relevant test module when more detail is needed.",
+                "Known TEST IDs use tests/ids/<first segment after TEST->.json in lowercase.",
+                "Known source modules use tests/modules/<repository path without .py>.json.",
                 "Static declarations and assertions are not observed test outcomes.",
                 "Unmapped tests and indirect dependencies require source inspection.",
             ],
@@ -188,6 +177,53 @@ def render_bundle(
     _check_navigation(files)
     _check_json_navigation(files)
     return files, manifest
+
+
+def _test_record(source: str) -> str:
+    return "tests/modules/" + source.removesuffix(".py") + ".json"
+
+
+def _test_indexes(
+    files: dict[str, str],
+    revision: dict[str, Any],
+    modules: dict[str, dict[str, Any]],
+    formal: dict[str, dict[str, Any]],
+) -> None:
+    groups: dict[str, dict[str, Any]] = defaultdict(dict)
+    prefixes: dict[str, dict[str, Any]] = defaultdict(dict)
+    for module in modules.values():
+        source = module["source"]
+        parts = Path(source).parts
+        group = f"tooling-{parts[1]}" if parts[0] == "modules" else parts[1]
+        groups[group][source] = {
+            "record": _test_record(source),
+            "definitions": len(module["definitions"]),
+        }
+    for identifier, row in sorted(formal.items()):
+        prefix = identifier.split("-")[1].lower()
+        prefixes[prefix][identifier] = {
+            "record": row["record"],
+            "function": row["function"],
+        }
+    group_paths = {}
+    prefix_paths = {}
+    for group, rows in sorted(groups.items()):
+        path = f"tests/catalog/{group}.json"
+        files[path] = _json({**revision, "modules": rows})
+        group_paths[group] = path
+    for prefix, rows in sorted(prefixes.items()):
+        path = f"tests/ids/{prefix}.json"
+        files[path] = _json({**revision, "logical_ids": rows})
+        prefix_paths[prefix] = path
+    files["tests/index.json"] = _json(
+        {
+            **revision,
+            "coverage": "Static definitions, not pytest collection or observed results.",
+            "groups": group_paths,
+            "logical_prefixes": prefix_paths,
+            "source_record": "tests/modules/<repository path without .py>.json",
+        }
+    )
 
 
 def _json(value: Any) -> str:
@@ -363,8 +399,10 @@ def _check_json_navigation(files: dict[str, str]) -> None:
             row["record"] for row in json.loads(files[path])["topics"].values()
         )
     tests = json.loads(files[root["test_index"]])
-    for key in ("logical_ids", "modules"):
-        targets.extend(row["record"] for row in tests[key].values())
+    for group, key in (("logical_prefixes", "logical_ids"), ("groups", "modules")):
+        for path in tests[group].values():
+            targets.append(path)
+            targets.extend(row["record"] for row in json.loads(files[path])[key].values())
     for name in list(targets):
         if name.startswith("api/") and not name.endswith("/index.json"):
             targets.extend(row["record"] for row in json.loads(files[name])["tests"])

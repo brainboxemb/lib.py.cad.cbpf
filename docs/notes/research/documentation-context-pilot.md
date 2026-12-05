@@ -362,3 +362,28 @@ not a change to contract ownership. The root also points to the retained
 qualification directories, clearly separated from source-only context.
 Measure the new generated artifact separately; byte reduction is not
 a tokenizer or independent agent-task benchmark.
+
+## D4.5 JSON-first delivery and trace pipeline checkpoint
+
+The full S101 qualification of the preceding candidate (run 47564677992,
+merge revision 652be455e91a51cd0224bf8627e4c9ea2b6d7696) passed, including
+actual SolidCraft backend execution (122.5 s). Downloaded evidence artifact
+15951940746 and independently checked every trace digest against the
+retained archive: 589/589 match, across 124 marked cases and 254 unmarked
+diagnostic cases. TEST-BOX-NATIVE-GEOMETRY links to its actual worker JUnit
+and examples/test_adapter_box_geometry/session.json. The source is the
+PR merge candidate, not an accepted dev qualification.
+
+First JSON-only topic candidate aea0ddc8: actual artifact 15951299748
+contains 146 feature topics, 238 formal identities, 1,096 static test
+function/method definitions across 276 modules (including tooling and
+retired). Root index 1,322 bytes; Box feature 5,801 bytes; Box native test
+module 1,639 bytes, including authored Given/When/Then and six exact assert
+expressions. Three other formal Box tests lack authored descriptions;
+no intent is fabricated. Largest feature record 57,875 bytes; largest
+test module 17,412 bytes. The all-tests index was 76,877 bytes, so shard it
+by group and logical prefix and allow deterministic direct source paths.
+These are byte and navigation observations, not token/agent benchmarks.
+Independent module and current-template checks passed; the earlier full
+qualification failed the exact-base governance check during concurrent
+S102 promotion. Synchronized with S102 without modifying product files.

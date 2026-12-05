@@ -22,14 +22,14 @@ def build_test_catalog(
         if layered(root)
         else {}
     )
+    scopes = load_scope(root) or {}
+    native_paths = native_modules(root) if scopes else {}
     native = {
-        native_modules(root)[name].relative_to(root).as_posix(): scope
-        for scope, names in (load_scope(root) or {}).items()
+        native_paths[name].relative_to(root).as_posix(): scope
+        for scope, names in scopes.items()
         for name in names
     }
-    declared = {
-        (row["source"], row["function"]): row for row in declarations
-    }
+    declared = {(row["source"], row["function"]): row for row in declarations}
     found: set[tuple[str, str]] = set()
     modules: dict[str, dict[str, Any]] = {}
     paths = sorted(
@@ -78,6 +78,7 @@ def build_test_catalog(
                 "verifies": formal.get("verifies", []),
             }
             row["scenario"] = _scenario(doc)
+            row["other_checks"] = _other_checks(function)
             rows.append(row)
         if rows:
             slug = re.sub(r"[^a-z0-9]+", "-", source.lower()).strip("-")
@@ -120,6 +121,21 @@ def _direct_nodes(
             continue
         yield node
         queue[0:0] = list(ast.iter_child_nodes(node))
+
+
+def _other_checks(
+    function: ast.FunctionDef | ast.AsyncFunctionDef,
+) -> list[dict[str, Any]]:
+    checks = []
+    for node in _direct_nodes(function):
+        if not isinstance(node, ast.Call):
+            continue
+        name = ast.unparse(node.func)
+        if name in {"pytest.raises", "pytest.warns"} or re.fullmatch(
+            r"self\.assert[A-Z]\w*", name
+        ):
+            checks.append({"line": node.lineno, "expression": ast.unparse(node)})
+    return checks
 
 
 def _scenario(doc: str) -> dict[str, str]:
