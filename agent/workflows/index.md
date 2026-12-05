@@ -1,8 +1,8 @@
 # Develop, test and verify Forge
 
 Use this route for an approved change or bug fix. Read
-[fundamentals](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/docs/dhf/architecture/orientation.md) and the
-applicable [development policy](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/docs/dhf/architecture/development-policy.md) once per relevant
+[fundamentals](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/architecture/orientation.md) and the
+applicable [development policy](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/architecture/development-policy.md) once per relevant
 context, not every file for every task. Confirm branch, source SHA,
 current issue, approved delta and test owner before editing.
 
@@ -11,14 +11,14 @@ current issue, approved delta and test owner before editing.
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
-[runtime.yml](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/runtime.yml) are needed only for native execution.
+[runtime.yml](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/runtime.yml) are needed only for native execution.
 Install the existing product and tooling distributions in one command:
 
 ```sh
 python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
 ```
 
-This is the existing package closure from [modules](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/modules/README.md)
+This is the existing package closure from [modules](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/modules/README.md)
 plus an editable product install for quick feedback. No native CAD is
 started. An install error means setup is not complete.
 
@@ -40,13 +40,13 @@ started. An install error means setup is not complete.
 
 Box rejects non-finite, zero, negative and otherwise unsupported input
 at both public construction and direct neutral BoxIR construction.
-Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/docs/dhf/specifications/primitives3d/box.yml),
-[verification criteria](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/docs/dhf/verification/primitives3d/box.yml),
-[public constructor](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/src/forge/frontend/primitives3d/box.py),
-[BoxIR](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/src/forge/ir/primitives3d/box.py) and
-[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/src/forge/ir/dimensions.py).
+Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/specifications/primitives3d/box.yml),
+[verification criteria](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/verification/primitives3d/box.yml),
+[public constructor](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/src/forge/frontend/primitives3d/box.py),
+[BoxIR](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/src/forge/ir/primitives3d/box.py) and
+[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/src/forge/ir/dimensions.py).
 The validator is shared, so the Box test is not a complete impact proof.
-The [existing unit test](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/tests/unit/test_box.py) checks all
+The [existing unit test](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/tests/unit/test_box.py) checks all
 three axes at both boundaries. Native geometry is a different obligation.
 
 ### Targeted feedback
@@ -101,7 +101,7 @@ relevant existing tests and any new independent regression pass, required
 documentation agrees, applicable cheap and full gates pass, and the
 evidence identifies the source, runtime and execution scope. Report
 unknown impacts and unexecuted checks. Do not merge until the applicable
-[development policy](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/docs/dhf/architecture/development-policy.md) permits it.
+[development policy](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/architecture/development-policy.md) permits it.
 
 ## Experiment and inspect a model without CAD
 
@@ -117,6 +117,38 @@ not native geometry. Inspect dimensions, parameter dependencies, anchor
 and root identity before starting the runtime. Never execute an untrusted
 Python model as part of this workflow.
 
+## Probe an arbitrary trusted model
+
+Use the existing model CLI for a quick IR-only read. To retain exact input,
+IR and exploratory diagnostics in a new directory, run:
+
+```sh
+python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/box-intent
+```
+
+For native execution and independent measurement, use the same probe with
+the configured runtime (Docker required):
+
+```sh
+python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/box-probe --native --save --screenshot
+```
+
+Read probe.json first: mode, result, stage, source and model identity, actual
+runtime launches and artifact digests. ir.json is authored intent;
+execution.json identifies observed execution; measurements.json reports
+native geometry. Start with trace-index.json for actual tool names, commands,
+small argument objects, response positions and error previews. It indexes
+session.json (the complete protocol trace) without duplicating screenshots or
+large payloads. Reply presence does not establish geometric success. Native stderr and error.log/diagnostic.json
+explain failures when available. The optional design and image are in
+examples/model/model.sc and model.png. Omit --save and --screenshot if not
+needed. Source-only runs never start CAD, and an invalid model fails before
+runtime setup. Each run uses a new evidence directory; trusted Python is
+not sandboxed. Model bytes are retained, but dirty imports are not a full
+reproducibility closure. Completed means the requested observation
+succeeded, not that any specification is verified. For a regression,
+record independent expected values in a test and use the exact test route.
+
 ## Reproduce one native test
 
 After setup, with Docker available, select an exact node from the
@@ -131,7 +163,8 @@ for parameterized cases; the runner refuses expanded selections,
 unmapped/retired tests and existing output. It verifies the configured
 runtime, then uses the existing native test fixture and records the
 actual execution and trace. Inspect reproduction.json, case.log,
-tests/backend.xml, runtime.json and any listed artifact paths. The
+tests/backend.xml, runtime.json, the listed trace-index files and their raw
+artifact paths. The
 result remains exploratory even if clean and passed. A dirty checkout
 is allowed but marked; no native pass is claimed without an observed
 CLI launch. This pilot is separate from full qualification.
@@ -145,8 +178,8 @@ the operational pilot. The others are not yet independently demonstrated.
 | --- | --- | --- |
 | Add feature | Modeling guide, architecture, approved change and public contract | Design approval, independent test and qualification |
 | Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
-| Experiment / probe | Existing example, runtime config, test architecture | Isolated exploratory result; not acceptance |
-| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/283731911b87f2e8480f443944c94989ed3fe18c/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
+| Experiment / probe | Trusted model and model-probe command above | Inspect intent, commands and measurement; not acceptance |
+| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
 | Debug native failure | Exact test node, matching report and available trace | Use the exact native reproduction route above; inspect report and trace |
 | Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
 
