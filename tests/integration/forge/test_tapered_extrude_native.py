@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from forge import Anchor, Parameter, Rectangle2D, TaperedBox
+from forge import Anchor, Circle2D, Direction, Parameter, Rectangle2D, Sketch, TaperedBox
 from forge.ir import ModelIR
 
 
@@ -77,11 +77,12 @@ def test_tapered_box_saved_edits(native_case, forge_session, native_query):
     """
     height = Parameter("height_mm", 20)
     inset = Parameter("inset_mm", 2)
+    transition = Parameter("transition_mm", 5)
     shape = TaperedBox(
         60,
         40,
         height,
-        from_z=5,
+        from_z=transition,
         inset=inset,
         anchor=Anchor.FRONT_TOP_RIGHT,
         name="DraftBox",
@@ -102,31 +103,35 @@ def test_tapered_box_saved_edits(native_case, forge_session, native_query):
         assert not any(
             item["command"] in ("solid.loft", "solid.combine") for item in commands
         )
-        _verify_box(forge, backend, native_query, 20, 2)
+        _verify_box(forge, backend, native_query, 20, 2, 5)
         forge.save(design)
 
     with forge_session(output, command, "reopen-session.json") as (fresh, backend):
         native_query(backend, "doc.open", {"path": str(design)})
-        _verify_box(fresh, backend, native_query, 20, 2)
-        for name, value, h, i in (
-            ("height_mm", 24, 24, 2),
-            ("inset_mm", 3, 24, 3),
-            ("inset_mm", 2, 24, 2),
-            ("height_mm", 20, 20, 2),
+        _verify_box(fresh, backend, native_query, 20, 2, 5)
+        for name, value, h, i, t in (
+            ("height_mm", 24, 24, 2, 5),
+            ("inset_mm", 3, 24, 3, 5),
+            ("transition_mm", 8, 24, 3, 8),
+            ("transition_mm", 5, 24, 3, 5),
+            ("inset_mm", 2, 24, 2, 5),
+            ("height_mm", 20, 20, 2, 5),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert edit["errors"] == []
-            _verify_box(fresh, backend, native_query, h, i)
+            _verify_box(fresh, backend, native_query, h, i, t)
 
 
-def _verify_box(forge, backend, query, height, inset):
+def _verify_box(forge, backend, query, height, inset, transition):
     (body,) = forge.measure()
     assert body.name == "DraftBox" and body.closed
     assert body.minimum == pytest.approx((-60, 0, -height), abs=1e-5)
     assert body.maximum == pytest.approx((0, 40, 0), abs=1e-5)
-    volume = 12000 + (height - 5) * (2400 - 100 * inset + 4 * inset**2 / 3)
+    volume = 2400 * transition + (height - transition) * (
+        2400 - 100 * inset + 4 * inset**2 / 3
+    )
     assert body.volume_mm3 == pytest.approx(volume, rel=1e-7)
     faces = query(backend, "model.faces", {"body": body.name})["faces"]
     (top,) = [
@@ -157,3 +162,70 @@ def test_tapered_box_documented_example(native_case, forge_session):
         assert body.minimum == pytest.approx((-30, -20, 0))
         assert body.maximum == pytest.approx((30, 20, 10))
         assert body.volume_mm3 == pytest.approx(12000 + 5 * (2400 - 500 + 100 / 3))
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-NATIVE", id="TEST-EXTRUDE-TAPER-CIRCLE")
+def test_tapered_circle_negative_direction(native_case, forge_session, native_query):
+    """Given: A circle on an explicit sketch with initially zero editable taper.
+    When: Extrude in the negative direction, reopen and edit angle and height.
+    Then: The axial bounds, far cap and independent frustum volume follow edits.
+    """
+    height = Parameter("height_mm", 12)
+    draft = Parameter("draft_deg", 0)
+    with Sketch("Round profile") as profile:
+        Circle2D(d=20)
+    shape = profile.extrude(
+        height, dir=Direction.NEGATIVE, taper_deg=draft, name="Draft"
+    )
+    output, command = native_case("tapered_circle_negative")
+    design = output / "model.sc"
+
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(ModelIR((shape.to_ir(),)))
+        assert result.created_bodies == ("Draft",)
+        (extrusion,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.extrude"
+        ]
+        assert extrusion["direction"] == "negative"
+        assert extrusion["taper"] == "draft_deg"
+        assert extrusion["distance"] == "height_mm"
+        _verify_circle(forge, backend, native_query, 12, 0)
+        forge.save(design)
+
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_circle(fresh, backend, native_query, 12, 0)
+        for name, value, h, angle in (
+            ("draft_deg", -5, 12, -5),
+            ("height_mm", 16, 16, -5),
+            ("draft_deg", 5, 16, 5),
+            ("draft_deg", 0, 16, 0),
+            ("height_mm", 12, 12, 0),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_circle(fresh, backend, native_query, h, angle)
+
+
+def _verify_circle(forge, backend, query, height, angle):
+    (body,) = forge.measure()
+    assert body.name == "Draft" and body.closed
+    radius = 10 + height * math.tan(math.radians(angle))
+    outer = max(10, radius)
+    volume = math.pi * height * (100 + 10 * radius + radius**2) / 3
+    assert body.minimum == pytest.approx((-outer, -outer, -height), abs=1e-5)
+    assert body.maximum == pytest.approx((outer, outer, 0), abs=1e-5)
+    assert body.volume_mm3 == pytest.approx(volume, rel=1e-7)
+    faces = query(backend, "model.faces", {"body": body.name})["faces"]
+    (cap,) = [
+        face
+        for face in faces
+        if face.get("plane_normal") is not None
+        and face["plane_normal"][2] == pytest.approx(-1)
+        and face["point"][2] == pytest.approx(-height)
+    ]
+    assert cap["area"] == pytest.approx(math.pi * radius**2, rel=1e-7)

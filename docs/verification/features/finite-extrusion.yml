@@ -55,7 +55,7 @@ verifications:
   - id: VER-EXTRUDE-TAPER-NATIVE
     verifies: [SPEC-EXTRUDE-TAPER, BKS-SC-EXTRUDE-TAPER]
     owner: integration.forge
-    method: "Execute a non-square single rectangle draft, reopen and edit angle/height."
+    method: "Execute a non-square rectangle draft and an explicit circle with initially zero editable taper in the negative direction; reopen, edit angle and height, and restore."
     criteria:
       - "One closed body, one native extrusion, expected independent volume, bounds and far-end face area after every edit."
   - id: VER-EXTRUDE-TAPER-TRANSLATE
@@ -79,7 +79,7 @@ verifications:
   - id: VER-TAPERED-BOX-NATIVE
     verifies: [SPEC-TAPERED-BOX, BKS-SC-TAPERED-BOX]
     owner: integration.forge
-    method: "Execute a top corner anchored tapered box, save, reopen and edit height and inset."
+    method: "Execute a top corner anchored tapered box, save, reopen and edit height, inset and transition."
     criteria:
       - "One closed body, two native extrusions, exact independent bounds, volume and top area after edits."
   - id: VER-LOFT-COMPOSITE-DATUM

@@ -50,6 +50,7 @@ def test_public_api_and_qualified_evidence() -> None:
         "primitives3d.oval-tube",
         "primitives3d.rect-tube",
         "primitives3d.sphere",
+        "primitives3d.tapered-box",
         "primitives3d.threaded-hole",
         "primitives3d.torus",
         "primitives3d.tube",
@@ -151,6 +152,10 @@ def test_public_api_and_qualified_evidence() -> None:
     assert "shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)" in cheatsheet
     assert "Box(length, width, height, *, anchor=Anchor.CENTER, name=None)" in reference
     assert (
+        "TaperedBox(length, width, height, *, from_z, inset, "
+        "anchor=Anchor.CENTER, name=None)" in reference
+    )
+    assert (
         "Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)"
         in reference
     )
@@ -179,9 +184,10 @@ def test_public_api_and_qualified_evidence() -> None:
         "Reference",
         "Vector",
     }
-    assert "profile.extrude(distance, *, dir=None, name=None)" in reference
+    assert "profile.extrude(distance, *, dir=None, name=None, taper_deg=0)" in reference
     assert (
-        "sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None)"
+        "sketch.extrude(distance=None, *, through_all=False, dir=None, "
+        "name=None, profiles=None, taper_deg=0)"
         in reference
     )
     assert "entity.move(x=0, y=0)" in reference
@@ -242,6 +248,7 @@ def test_public_api_and_qualified_evidence() -> None:
             "primitives2d.slot-overall",
             "primitives3d.cone",
             "primitives3d.torus",
+            "primitives3d.tapered-box",
             "primitives2d.rounded-rectangle",
             "primitives2d.ellipse",
             "primitives2d.regular-polygon",
