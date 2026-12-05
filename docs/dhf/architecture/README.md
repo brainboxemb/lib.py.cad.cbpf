@@ -166,3 +166,15 @@ See [change 0023](../changes/0023-heterogeneous-primitives.md) for the next
 use-case design. Common ShapeIR and ordered Boolean execution remain;
 primitive-specific typed payloads and native commands are extended only.
 This section records a proposal, not accepted API signatures.
+
+## S98 authored operation and realization ownership
+
+Frontend operands prepare immutable operations and validate ownership before
+atomic authoring registration. Neutral IR receiver lineage identifies exact
+applications, distinguishes material dependencies from receiver history and
+stops at independent-body boundaries. Legacy selectors retain their meaning.
+The adapter plans observed feature spans and binds actual runtime identities;
+capability checks remain backend-owned. Generic backend contracts and services
+live in backend/core; stable compatibility imports re-export the same objects.
+No adapter-specific state enters frontend or IR, and no new public feature class
+or CAD command framework is introduced. See [Change 0198](../changes/0198-generic-operations-and-backend-core.md).

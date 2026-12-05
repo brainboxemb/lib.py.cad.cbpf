@@ -137,3 +137,21 @@ verifications:
     method: "Measure asymmetric body orientation along a path with a turn before and after a pitch edit."
     criteria:
       - "Each copy has the original orientation and exact centers; existing center and volume checks do not prove orientation independently."
+  - id: VER-SOLPAT-GENERIC-SOURCE
+    verifies: [SPEC-SOLPAT-SOURCE]
+    owner: unit.frontend
+    method: "Select an applied additive tool, placed Boss or earlier cut with each public pattern mode."
+    criteria:
+      - "The neutral offset identifies the exact applied result; no legacy cut index or label is fabricated."
+  - id: VER-SOLPAT-ADDITIVE-SCOPE
+    verifies: [BKS-SC-SOLPAT-ADDITIVE]
+    owner: unit.backend
+    method: "Translate new selectors for a box join, a linear cylinder pattern, an earlier cylinder after a move and a Boss."
+    criteria:
+      - "Each raises BACKEND_UNSUPPORTED_OPERATION in backend translation before native execution."
+  - id: VER-SOLPAT-NATIVE-ADDITIVE
+    verifies: [SPEC-SOLPAT-ADDITIVE, BKS-SC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: "Repeat a direct cylinder, rectangle extrusion, plate annulus and rounded shell inner-floor annulus; reopen and independently edit height and both pitches, plus shell wall thickness."
+    criteria:
+      - "One native target-bound join and one pattern use the exact observed seed name, not body copies or combine; one closed receiver has exact independent volume, bounds and four stations including blind annular bores; saved edits regenerate and restore."

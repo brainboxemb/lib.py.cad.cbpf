@@ -7,6 +7,7 @@ from forge.frontend.authoring import collect_component, collect_roots
 from forge.ir.shape import BodyPatternIR
 
 
+@pytest.mark.verifies("VER-SOLPAT-GENERIC-SOURCE", id="TEST-SOLPAT-GENERIC-SOURCE")
 @pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])
 @pytest.mark.parametrize("source_kind", ["additive", "boss", "earlier-cut"])
 def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):

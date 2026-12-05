@@ -9,6 +9,7 @@ from forge.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, ShapeIR
 from forge.shared.diagnostics import ForgeError
 
 
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-ADDITIVE-SCOPE")
 @pytest.mark.parametrize("kind", ["box", "linear-cylinder", "earlier-cylinder", "boss"])
 def test_new_selector_fails_closed_before_native_lowering(kind):
     """Given: A valid neutral source outside the new native capability.

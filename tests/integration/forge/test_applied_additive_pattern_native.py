@@ -55,6 +55,7 @@ plate = plate.rectangular_pattern(
 """
 
 
+@pytest.mark.verifies("VER-SOLPAT-NATIVE-ADDITIVE", id="TEST-SOLPAT-NATIVE-ADDITIVE")
 @pytest.mark.parametrize("kind", ["cylinder", "extrude", "annulus", "tray-annulus"])
 def test_applied_additive_pattern_native(
     kind, native_case, native_query, forge_session
