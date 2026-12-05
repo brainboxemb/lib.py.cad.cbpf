@@ -872,9 +872,7 @@ class BodyPatternIR(SourceOperationIR):
     def lineage(self) -> Lineage:
         """Distinguish a feature repetition from a whole-body repetition."""
         continuity = (
-            Continuity.SAME
-            if self.has_feature_source
-            else Continuity.BOUNDARY
+            Continuity.SAME if self.has_feature_source else Continuity.BOUNDARY
         )
         return Lineage(self.source, relation=Relation.PATTERN, continuity=continuity)
 

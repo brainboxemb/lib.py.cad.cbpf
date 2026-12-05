@@ -50,7 +50,9 @@ class Lineage:
 class LineageProvider(Protocol):
     """Internal relationship contract independent of authored origin behavior."""
 
-    def lineage(self) -> Lineage | None: ...
+    def lineage(self) -> Lineage | None:
+        """Return this geometry's authored receiver relationship."""
+        ...
 
 
 def lineage_of(node: ShapeIR) -> Lineage | None:
