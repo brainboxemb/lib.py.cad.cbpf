@@ -177,11 +177,16 @@ def validate_new_sheet_rule(
 ) -> None:
     """Reject editing an existing document rule in the standalone slice."""
     rules = response.get("rules")
-    if not isinstance(rules, list) or not all(
-        isinstance(rule, dict) and isinstance(rule.get("name"), str) for rule in rules
-    ):
+    if not isinstance(rules, list):
         raise _invalid("Invalid native sheet rule inventory.")
-    if any(rule["name"].casefold() == command.name.casefold() for rule in rules):
+    names: set[str] = set()
+    for entry in rules:
+        rule = entry.get("rule") if isinstance(entry, dict) else None
+        name = rule.get("name") if isinstance(rule, dict) else None
+        if not isinstance(name, str) or not name or name.casefold() in names:
+            raise _invalid("Invalid native sheet rule inventory.")
+        names.add(name.casefold())
+    if command.name.casefold() in names:
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION",
             "A native sheet rule with this name already exists.",
