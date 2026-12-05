@@ -93,3 +93,5 @@ B2b/B3a run 47559402855 stopped at two formatting differences after lint passed,
 ## B3b checkpoint
 
 Move the complete Boolean lowering family (applied extrude/revolve/loft, detached multi-region cut, composed primitive cut span, observed-support attachment, ordered join/combination) and its private history helpers. Replace both identical exclusion lists with positive PrimitiveIR/AttachmentIR/AlignmentIR eligibility, equivalent over ShapeIR's validated exhaustive geometry union. Registered primitive translator still owns capability rejection. Keep exact copied-tool independence, parent position and explicit composed-cut centers. Context exposes only real required dependencies; one shared copy/span store remains. Source-only test gate before native.
+
+Review the extracted Boolean file against the original before pushing: all six historical-cap receiver operation types imported explicitly; remove the old helper completely. No duplicate history owner.

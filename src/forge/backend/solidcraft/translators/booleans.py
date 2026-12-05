@@ -21,12 +21,18 @@ from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
     BodyMoveIR,
+    BodyPatternIR,
+    BodyRenameIR,
     BooleanIR,
+    EdgeModifierIR,
     Face,
+    HoleIR,
+    PlasticIR,
     PrimitiveIR,
     Reference,
     ScalarXYZ,
     ShapeIR,
+    ShellIR,
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -119,9 +125,7 @@ def plan_boolean(
             or geometry.operation != "join"
             or position != (0, 0, 0)
         ):
-            raise planning_error(
-                "Composite attachment requires its exact join receiver."
-            )
+            raise planning_error("Composite attachment requires its exact join receiver.")
         left = context.realize(geometry.left, position)
         right = context.attach(geometry.right, left)
         return context.emit(PlannedCommand(CombineCommand("join"), left, right))
@@ -159,9 +163,7 @@ def plan_boolean(
         extrusion = translate(right_geometry)
         command = replace(extrusion.command, operation=geometry.operation)
         return context.emit(
-            PlannedCommand(
-                command, left, extrusion=extrusion, expected_name=shape.name
-            )
+            PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
         )
     if (
         geometry.operation == "cut"

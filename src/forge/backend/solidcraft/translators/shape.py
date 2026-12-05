@@ -64,7 +64,7 @@ from forge.ir.shape import (
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces, Plane
+from forge.shared.geometry import Faces
 from forge.shared.geometry.frame import Frame
 
 
@@ -677,21 +677,3 @@ def _primitive_position(
         return _position(shape, parent)
     px, py, pz = shape.primitive_center_coordinates()
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
-
-
-def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
-    """Find an exact historical receiver before any later rigid transformation."""
-    while current is not owner:
-        if current.position != (0, 0, 0):
-            return False
-        geometry = current.geometry
-        if isinstance(geometry, BooleanIR) and geometry.operation in {"join", "cut"}:
-            current = geometry.left
-        elif isinstance(
-            geometry,
-            (HoleIR, PlasticIR, ShellIR, EdgeModifierIR, BodyPatternIR, BodyRenameIR),
-        ):
-            current = geometry.source
-        else:
-            return False
-    return True
