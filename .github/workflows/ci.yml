@@ -35,6 +35,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Verify repository merge governance
+        run: python3 -m unittest discover -s .github/merge-policy -p 'test_*.py'
       - id: changes
         uses: ./.github/actions/software-changes
       - uses: ./.github/actions/qualify
