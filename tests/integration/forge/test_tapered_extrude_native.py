@@ -1,6 +1,8 @@
 """Native single-sided tapered extrusion proof (#450)."""
 
+import json
 import math
+from dataclasses import asdict
 
 import pytest
 
@@ -153,23 +155,40 @@ def _verify_box(forge, backend, query, height, inset, transition):
 
 
 @pytest.mark.verifies("VER-TAPERED-BOX-NATIVE", id="TEST-TAPERED-BOX-EXAMPLE")
-def test_tapered_box_documented_example(native_case, forge_session):
+def test_tapered_box_documented_example(
+    native_case, forge_session, snapshot_examples
+):
     """Given: The documented bottom-anchored tapered box.
-    When: Execute its literal public construction.
+    When: Execute the public example and capture actual native evidence.
     Then: The exact closed body has independent bounds and volume.
     """
-    shape = TaperedBox(
-        60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="DraftBox"
-    )
     output, command = native_case("tapered_box")
     with forge_session(output, command) as (forge, backend):
-        result = forge.execute(ModelIR((shape.to_ir(),)))
+        model = forge.load_file_model(snapshot_examples / "tapered_box" / "model.py")
+        result = forge.execute(model)
+        assert not result.simulated
         assert result.created_bodies == ("DraftBox",)
         (body,) = forge.measure()
         assert body.closed
         assert body.minimum == pytest.approx((-30, -20, 0))
         assert body.maximum == pytest.approx((30, 20, 10))
         assert body.volume_mm3 == pytest.approx(12000 + 5 * (2400 - 500 + 100 / 3))
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+        (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+        (output / "execution.json").write_text(
+            json.dumps({**asdict(result), "status": "passed"}, indent=2)
+        )
+        (output / "verification.json").write_text(
+            json.dumps(
+                {
+                    "result": "passed",
+                    "execution_id": result.execution_id,
+                    "bodies": [asdict(body)],
+                },
+                indent=2,
+            )
+        )
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-NATIVE", id="TEST-EXTRUDE-TAPER-CIRCLE")
