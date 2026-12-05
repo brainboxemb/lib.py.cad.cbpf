@@ -89,3 +89,7 @@ Exact B1/B2a source checkpoint 618fa9b4 / 47559142650 GREEN: 1367 unit, 69 integ
 Extract the existing pure body response validator verbatim into results.py; backend retains the exact private alias and valid/invalid behavior. Add explicit response matrix for new, combine, mirror-dependent removal and move, preserving document-level body list scope; corrupted lists, missing/foreign effects, collisions and dependent mirror mismatch reject. No schema expansion, stricter feature-ID rule or query change. This is independent of remaining Boolean lowering; integrate after the current source checkpoint.
 
 B2b/B3a run 47559402855 stopped at two formatting differences after lint passed, no CAD. Correct exact formatter feedback. Combine independent C1 pure extraction and response matrix in the next source checkpoint, then proceed to Boolean lowering and atomic transition work.
+
+## B3b checkpoint
+
+Move the complete Boolean lowering family (applied extrude/revolve/loft, detached multi-region cut, composed primitive cut span, observed-support attachment, ordered join/combination) and its private history helpers. Replace both identical exclusion lists with positive PrimitiveIR/AttachmentIR/AlignmentIR eligibility, equivalent over ShapeIR's validated exhaustive geometry union. Registered primitive translator still owns capability rejection. Keep exact copied-tool independence, parent position and explicit composed-cut centers. Context exposes only real required dependencies; one shared copy/span store remains. Source-only test gate before native.

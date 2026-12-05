@@ -4,13 +4,14 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.core.references import local_owner_orientation
-from forge.backend.solidcraft.commands import CombineCommand, MoveCommand
+from forge.backend.solidcraft.commands import MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.presentation import presentation_owners
+from forge.backend.solidcraft.translators.booleans import plan_boolean
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from forge.backend.solidcraft.translators.loft import translate_loft
 from forge.backend.solidcraft.translators.modifiers import plan_modifier
@@ -40,7 +41,7 @@ from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
 from forge.ir.operations.history import material_dependencies
 from forge.ir.presentation import MaterialIR
-from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR
+from forge.ir.primitives3d import BoxIR
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import add_scalar
 from forge.ir.shape import (
@@ -57,7 +58,6 @@ from forge.ir.shape import (
     Face,
     HoleIR,
     PlasticIR,
-    Reference,
     ScalarXYZ,
     ShapeIR,
     ShellIR,
@@ -477,249 +477,13 @@ class ShapeTranslator:
                 f"No solid translator for {type(geometry).__name__}.",
                 "backend_translation",
             )
-        right_geometry = geometry.right.geometry
-        if geometry.operation == "cut" and id(shape) in copies.direct_pattern_sources:
-            tool = geometry.right
-            while isinstance(tool.geometry, BodyMoveIR):
-                tool = tool.geometry.source
-            if isinstance(tool.geometry, BooleanIR):
-                leaves = _composed_cut_leaves(geometry.right, position, copies)
-                if leaves is None or len(leaves) < 2 or shape.feature_name is not None:
-                    raise _copy_error(
-                        "Patterned composite cuts require an unnamed union of "
-                        "placed cylinder or cone tools."
-                    )
-                target = self._realize(geometry.left, position, commands, copies)
-                indices = []
-                for leaf, center in leaves:
-                    primitive = leaf.primitive_geometry()
-                    translator = self._primitive_translator(primitive)
-                    commands.append(
-                        PlannedCommand(
-                            translator.translate(primitive, center, "cut", None),
-                            target,
-                        )
-                    )
-                    target = len(commands) - 1
-                    indices.append(target)
-                copies.applied_results[id(shape)] = tuple(indices)
-                return target
-        if isinstance(right_geometry, RevolveIR):
-            if (
-                geometry.operation not in {"join", "cut"}
-                or position != (0, 0, 0)
-                or geometry.right.position != (0, 0, 0)
-                or geometry.right.name is not None
-                or id(geometry.right) in copies.dependencies
-            ):
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Direct revolve requires an unshifted unnamed join or cut tool.",
-                    "backend_translation",
-                )
-            left = self._realize(geometry.left, position, commands, copies)
-            revolution = translate_revolve(right_geometry)
-            revolve_command = replace(revolution.command, operation=geometry.operation)
-            commands.append(
-                PlannedCommand(
-                    revolve_command,
-                    left,
-                    revolution=revolution,
-                    expected_name=shape.name,
-                )
-            )
-            return len(commands) - 1
-        if isinstance(right_geometry, LoftIR):
-            if (
-                geometry.operation not in {"join", "cut"}
-                or position != (0, 0, 0)
-                or geometry.right.position != (0, 0, 0)
-                or geometry.right.name is not None
-                or id(geometry.right) in copies.dependencies
-            ):
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Direct loft requires an unshifted unnamed join or cut tool.",
-                    "backend_translation",
-                )
-            left = self._realize(geometry.left, position, commands, copies)
-            loft = translate_loft(right_geometry)
-            loft_command = replace(loft.command, operation=geometry.operation)
-            commands.append(
-                PlannedCommand(
-                    loft_command,
-                    left,
-                    loft=loft,
-                    expected_name=shape.name,
-                )
-            )
-            return len(commands) - 1
-        if (
-            isinstance(right_geometry, AttachmentIR)
-            and right_geometry.requires_observed_support
-        ):
-            if (
-                right_geometry.target.owner is not geometry.left
-                or geometry.operation != "join"
-                or position != (0, 0, 0)
-            ):
-                raise _copy_error(
-                    "Composite attachment requires its exact join receiver."
-                )
-            left = self._realize(geometry.left, position, commands, copies)
-            right = self._native_attachment(geometry.right, left, commands, copies)
-            commands.append(PlannedCommand(CombineCommand("join"), left, right))
-            return len(commands) - 1
-        if (
-            isinstance(right_geometry, ExtrudeIR)
-            and isinstance(right_geometry.source, SketchIR)
-            and isinstance(right_geometry.source.plane, (Face, Reference))
-            and (
-                right_geometry.through_all
-                or isinstance(right_geometry.source.plane, Face)
-                or right_geometry.source.plane.is_extrusion_datum
-            )
-        ):
-            plane = right_geometry.source.plane
-            historical_cap = (
-                isinstance(plane, Reference)
-                and plane.is_extrusion_datum
-                and not right_geometry.through_all
-                and _has_material_owner(geometry.left, plane.owner)
-            )
-            if (
-                (plane.owner is not geometry.left and not historical_cap)
-                or geometry.operation not in {"join", "cut"}
-                or position != (0, 0, 0)
-                or geometry.right.position != (0, 0, 0)
-                or geometry.right.name is not None
-                or id(geometry.right) in copies.dependencies
-            ):
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Face extrusion requires the exact unshifted Boolean source.",
-                    "backend_translation",
-                )
-            left = self._realize(geometry.left, position, commands, copies)
-            extrusion = self._extrude.translate(right_geometry)
-            command = replace(extrusion.command, operation=geometry.operation)
-            commands.append(
-                PlannedCommand(
-                    command, left, extrusion=extrusion, expected_name=shape.name
-                )
-            )
-            return len(commands) - 1
-        if (
-            geometry.operation == "cut"
-            and isinstance(right_geometry, ExtrudeIR)
-            and isinstance(right_geometry.source, SketchIR)
-            and isinstance(right_geometry.source.plane, Plane)
-            and len(right_geometry.source.entities) > 1
-            and not right_geometry.source.patterns
-            and not right_geometry.through_all
-            and position == (0, 0, 0)
-            and geometry.right.position == (0, 0, 0)
-            and geometry.right.name is None
-            and geometry.right.feature_name is None
-            and geometry.right.operation_name is None
-            and geometry.right.material is None
-            and geometry.right.appearance is None
-            and id(geometry.right) not in copies.dependencies
-        ):
-            # A detached multi-region tool need not create separate bodies.
-            # Bind its native extrusion directly to the material receiver.
-            left = self._realize(geometry.left, position, commands, copies)
-            extrusion = self._extrude.translate(right_geometry)
-            command = replace(extrusion.command, operation="cut")
-            commands.append(
-                PlannedCommand(
-                    command, left, extrusion=extrusion, expected_name=shape.name
-                )
-            )
-            return len(commands) - 1
-        # A union can use its completed right subtree as the native target.
-        # This preserves the authored grouping without a temporary primitive body.
-        if (
-            geometry.operation == "join"
-            and shape.name is None
-            and id(geometry.left) not in copies.dependencies
-            and not isinstance(
-                geometry.left.geometry,
-                (
-                    BooleanIR,
-                    BodyMoveIR,
-                    BodyMirrorIR,
-                    BodyCopyIR,
-                    BodyRenameIR,
-                    BodyPatternIR,
-                    EdgeModifierIR,
-                    ShellIR,
-                    HoleIR,
-                    PlasticIR,
-                    BodyRotateIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                ),
-            )
-            and isinstance(geometry.right.geometry, BooleanIR)
-        ):
-            right = self._realize(geometry.right, position, commands, copies)
-            return self._apply(geometry.left, position, "join", right, commands, copies)
-        left = self._realize(geometry.left, position, commands, copies)
-        return self._apply(
-            geometry.right, position, geometry.operation, left, commands, copies
-        )
-
-    def _apply(
-        self,
-        shape: ShapeIR,
-        parent: tuple[float, float, float],
-        operation: str,
-        target: int,
-        commands: list[PlannedCommand],
-        copies: "_CopyPlan",
-    ) -> int:
-        """Apply a primitive directly or realize a composite tool then combine.
-
-        The returned index identifies the operation's observed result.
-        """
-        geometry = shape.geometry
-        if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
-            raise _copy_error("Composite attachment needs its exact live support.")
-        if id(shape) not in copies.dependencies and not isinstance(
+        return plan_boolean(
+            shape,
             geometry,
-            (
-                BooleanIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                ShellIR,
-                HoleIR,
-                PlasticIR,
-                BodyRotateIR,
-                ExtrudeIR,
-                RevolveIR,
-                LoftIR,
-            ),
-        ):
-            primitive = shape.primitive_geometry()
-            translator = self._primitive_translator(primitive)
-            commands.append(
-                PlannedCommand(
-                    translator.translate(
-                        primitive, _primitive_position(shape, parent), operation, None
-                    ),
-                    target,
-                )
-            )
-        else:
-            tool = self._realize(shape, parent, commands, copies)
-            commands.append(PlannedCommand(CombineCommand(operation), target, tool))
-        return len(commands) - 1
+            position,
+            _PlanContext(self, commands, copies),
+            self._extrude.translate,
+        )
 
     def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:
         """Select a registered translator or fail before executing commands."""
@@ -800,41 +564,37 @@ class _PlanContext:
     def mirror_source_name(self, name: str) -> str:
         return self.copies.mirror_source_name(name, len(self.commands))
 
+    def is_copy_dependency(self, node: ShapeIR) -> bool:
+        return id(node) in self.copies.dependencies
 
-def _composed_cut_leaves(
-    shape: ShapeIR, offset: ScalarXYZ, copies: _CopyPlan
-) -> list[tuple[ShapeIR, ScalarXYZ]] | None:
-    """Distribute relative moves over an unnamed primitive union only."""
-    if (
-        id(shape) in copies.dependencies
-        or shape.name is not None
-        or shape.feature_name is not None
-        or shape.operation_name is not None
-        or shape.material is not None
-        or shape.appearance is not None
-    ):
-        return None
-    geometry = shape.geometry
-    x, y, z = offset
-    if isinstance(geometry, (CylinderIR, ConeIR)):
-        px, py, pz = shape.primitive_center_coordinates()
-        return [(shape, (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz)))]
-    px, py, pz = shape.position
-    offset = (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
-    if isinstance(geometry, BodyMoveIR):
-        dx, dy, dz = geometry.offset
-        x, y, z = offset
-        return _composed_cut_leaves(
-            geometry.source,
-            (add_scalar(x, dx), add_scalar(y, dy), add_scalar(z, dz)),
-            copies,
+    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
+        return id(node) in self.copies.direct_pattern_sources
+
+    def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
+        self.copies.applied_results[id(node)] = indices
+
+    def attach(self, shape: ShapeIR, support: int) -> int:
+        return self.translator._native_attachment(
+            shape, support, self.commands, self.copies
         )
-    if isinstance(geometry, BooleanIR) and geometry.operation == "join":
-        left = _composed_cut_leaves(geometry.left, offset, copies)
-        right = _composed_cut_leaves(geometry.right, offset, copies)
-        if left is not None and right is not None:
-            return left + right
-    return None
+
+    def apply_primitive(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        operation: str,
+        target: int,
+        *,
+        center: ScalarXYZ | None = None,
+    ) -> int:
+        primitive = shape.primitive_geometry()
+        translator = self.translator._primitive_translator(primitive)
+        position = _primitive_position(shape, parent) if center is None else center
+        return self.emit(
+            PlannedCommand(
+                translator.translate(primitive, position, operation, None), target
+            )
+        )
 
 
 def _component_presentation(

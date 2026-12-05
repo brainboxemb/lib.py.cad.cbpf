@@ -9,7 +9,7 @@ from forge.backend.solidcraft.translators.extrude import ExtrudePlan
 from forge.backend.solidcraft.translators.loft import LoftPlan
 from forge.backend.solidcraft.translators.revolve import RevolvePlan
 from forge.ir.presentation import MaterialIR
-from forge.ir.shape import Face, ShapeIR, ShellIR
+from forge.ir.shape import Face, ScalarXYZ, ShapeIR, ShellIR
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
@@ -101,6 +101,34 @@ class PlanContext(Protocol):
 
     def mirror_source_name(self, name: str) -> str:
         """Reserve a deterministic temporary mirror source name."""
+        ...
+
+    def is_copy_dependency(self, node: ShapeIR) -> bool:
+        """Whether the exact operand must remain independently realizable."""
+        ...
+
+    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
+        """Whether an authored applied operation demands an exact native span."""
+        ...
+
+    def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
+        """Record the existing ordered native feature span for an applied node."""
+        ...
+
+    def attach(self, shape: ShapeIR, support: int) -> int:
+        """Realize the existing observed-support attachment."""
+        ...
+
+    def apply_primitive(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        operation: str,
+        target: int,
+        *,
+        center: ScalarXYZ | None = None,
+    ) -> int:
+        """Emit one registered native primitive tool on its exact receiver."""
         ...
 
 
