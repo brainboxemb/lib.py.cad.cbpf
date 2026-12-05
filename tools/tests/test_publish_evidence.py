@@ -147,5 +147,74 @@ def test_publish_rejects_invalid_evidence(checkout, defect):
     assert not _git(origin, "branch", "--list", "build/dev")
 
 
+
+def test_frozen_maintenance_preserves_accepted_evidence(checkout):
+    origin, seed, repo, previous = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "step.txt").write_text("step0002\n")
+    (seed / "pyproject.toml").touch()
+    (seed / "ci.yml").write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "active_step": "step0002",
+                "steps": {
+                    "step0002": ["static", "unit", "integration", "docs", "backend"]
+                },
+            }
+        )
+    )
+    _git(seed, "add", ".")
+    _git(seed, "commit", "-m", "accepted root")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    accepted = _git(repo, "rev-parse", "HEAD")
+
+    def prepare(source):
+        _prepare(repo, source)
+        summary_path = repo / "build/summary.json"
+        summary = json.loads(summary_path.read_text())
+        row = summary["steps"][0]
+        row["gates"] = dict.fromkeys(
+            ("static", "unit", "integration", "docs", "backend"), "passed"
+        )
+        row["native_scope"] = "primary"
+        summary_path.write_text(json.dumps(summary))
+        (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
+
+    prepare(accepted)
+    evidence = publish(repo, "dev", accepted)
+    snapshot = _git(
+        seed, "commit-tree", f"{accepted}^{{tree}}",
+        "-p", previous, "-p", accepted, "-m", "Archive step0002",
+    )
+    _git(seed, "tag", "snapshot/step0002", snapshot)
+    _git(seed, "push", "origin", "refs/tags/snapshot/step0002")
+
+    assert publish(repo, "dev", accepted) == ""
+    (seed / "docs").mkdir()
+    (seed / "docs/README.md").write_text("new organization")
+    _git(seed, "add", ".")
+    _git(seed, "commit", "-m", "maintenance")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    maintenance = _git(repo, "rev-parse", "HEAD")
+    prepare(maintenance)
+    assert publish(repo, "dev", maintenance) == ""
+    assert _git(origin, "rev-parse", "build/dev") == evidence
+    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+
+    (seed / "source.txt").write_text("product changed")
+    _git(seed, "commit", "-am", "unsafe change")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    prepare(_git(repo, "rev-parse", "HEAD"))
+    with pytest.raises(ValueError, match="requires a new step"):
+        publish(repo, "dev", _git(repo, "rev-parse", "HEAD"))
+    assert _git(origin, "rev-parse", "build/dev") == evidence
+    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+
+
 def _git(repo: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
