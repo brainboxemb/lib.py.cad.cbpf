@@ -9,6 +9,7 @@ from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-JOINEDGE-NATIVE-FILLET", id="TEST-JOINEDGE-NATIVE-FILLET")
 def test_mirrored_join_roots_survive_later_joins_and_saved_edit(
     native_case, forge_session, native_query
 ):
