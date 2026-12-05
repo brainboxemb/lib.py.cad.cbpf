@@ -4,7 +4,15 @@ import math
 
 import pytest
 
-from forge import Anchor, Circle2D, Direction, Parameter, Rectangle2D, Sketch, TaperedBox
+from forge import (
+    Anchor,
+    Circle2D,
+    Direction,
+    Parameter,
+    Rectangle2D,
+    Sketch,
+    TaperedBox,
+)
 from forge.ir import ModelIR
 
 
