@@ -38,9 +38,7 @@ first.copy().at(x=40)
         commands = [item.to_dict() for item in backend.last_commands]
         for kind, original in (("sketch.create", "Profile"), ("solid.fillet", "Round")):
             labels = [
-                item["params"]["name"]
-                for item in commands
-                if item["command"] == kind
+                item["params"]["name"] for item in commands if item["command"] == kind
             ]
             assert labels == [original, f"{original} (2)"]
         _verify_owner_geometry(forge, 5)

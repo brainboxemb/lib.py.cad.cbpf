@@ -1811,7 +1811,9 @@ class SolidCraftBackend(Backend):
                     or removed != [target]
                     or created
                 ):
-                    raise SolidCraftBackend._invalid("Invalid dependent mirror removal.")
+                    raise SolidCraftBackend._invalid(
+                        "Invalid dependent mirror removal."
+                    )
                 changed_allowed.add(dependent)
             if (
                 not set(changed) <= changed_allowed

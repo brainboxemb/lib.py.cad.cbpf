@@ -186,9 +186,12 @@ def test_exact_dependent_mirror_remove_observation():
         "removed_bodies": ["Source"],
         "bodies": ["Mirror", "Other"],
     }
-    assert SolidCraftBackend._result_bodies(
-        response, "Source", None, live, False, dependent="Mirror"
-    ) == ()
+    assert (
+        SolidCraftBackend._result_bodies(
+            response, "Source", None, live, False, dependent="Mirror"
+        )
+        == ()
+    )
     with pytest.raises(ForgeError):
         SolidCraftBackend._result_bodies(response, "Source", None, live, False)
     for changes in (
