@@ -66,6 +66,7 @@ from forge.frontend.primitives3d.plastic import (
     Rest,
     SnapFit,
 )
+from forge.ir.component import OccurrenceDatum
 from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
@@ -138,6 +139,7 @@ __all__ = [
     "Material",
     "Parameter",
     "Occurrence",
+    "OccurrenceDatum",
     "Plane",
     "Polygon2D",
     "Rectangle2D",
