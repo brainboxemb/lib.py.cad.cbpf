@@ -381,9 +381,7 @@ class Assembly(Component):
     Use an explicit named Assembly scope or @assembly for group placement.
     """
 
-    def __init__(
-        self, name: str, *, occurrence_name: str | None = None
-    ) -> None:
+    def __init__(self, name: str, *, occurrence_name: str | None = None) -> None:
         """Create a named assembly authoring scope.
 
         Args:
@@ -554,7 +552,9 @@ def _component_factory(
         )
 
     @wraps(cls, updated=())
-    def factory(*args: object, name: str | None = None, **kwargs: object) -> _ComponentT:
+    def factory(
+        *args: object, name: str | None = None, **kwargs: object
+    ) -> _ComponentT:
         part = owner_type(definition_name or cls.__name__, occurrence_name=name)
         with part:
             instance = instantiate_component(
@@ -589,7 +589,9 @@ def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
     return result
 
 
-def _assembly_members(operand: Component | Occurrence) -> tuple[Component | Occurrence, ...]:
+def _assembly_members(
+    operand: Component | Occurrence,
+) -> tuple[Component | Occurrence, ...]:
     if isinstance(operand, Assembly) and operand._members is not None:
         return operand._members
     return (operand,)
