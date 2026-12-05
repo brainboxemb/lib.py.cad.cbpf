@@ -30,8 +30,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S99 | Assembly execution planning and ownership (#487) | Accepted #491 at `2b337058`; permanent 47551523473 and archive succeeded; `snapshot/step0099` verified. |
 | S100 | Explicit component instances and immutable material/appearance variants (#489); bounded shell lineage (#493); telemetry investigation (#494) | Accepted #496 at `a9668ebd`; permanent 47557561044 and archive green, `snapshot/step0100` b17d4678. #494 native telemetry contract remains independent. |
 | S101 | Backend operation ownership and response contracts (M2, #477 / #506) | Accepted #508, af9402ea, permanent 47562251321 and archive passed; snapshot/step0101 at 56bb5f62 (exact tree verified). |
-| S102 | Neutral geometry and parameter ownership (M3, #477 / #509) | Maintainer-approved; candidate #510 / Change 0212. | 
-| Later M4 | Remaining architecture ownership cleanup | Separate proposal; scope and numbered milestone not yet approved. |
+| S102 | Neutral geometry and parameter ownership (M3, #477 / #509) | Accepted #510, 8acccfc6, permanent 47565522405 and archive passed; snapshot/step0102 3820a44b exact tree verified. | 
+| S103 candidate | Remaining bounded architecture ownership cleanup (M4, #477 / #511) | Working allocation following continuation request; final acceptance pending. |
 | Later sheet-metal 1 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
 | Later sheet-metal 2 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
 | Later sheet-metal 3 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
