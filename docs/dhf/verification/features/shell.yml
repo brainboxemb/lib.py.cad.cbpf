@@ -77,3 +77,9 @@ verifications:
     method: Construct the neutral shell-relative edge pair.
     criteria:
       - Exact pair is retained and invalid cardinal-only usage raises ForgeError.
+  - id: VER-SHELL-ADDITIVE-LINEAGE
+    verifies: [BKS-SC-SHELL-ADDITIVE-LINEAGE, SPEC-SHELL-FACE-ATTACHMENT]
+    owner: integration.forge
+    method: "Pattern annular posts on a shelled tray, then cut a port on the exact outer-front face; inspect exterior/rim lineage and reject split inner-floor lineage."
+    criteria:
+      - "Port cut and four posts retain independently calculated material volume, exact shell plane and closed bounds across wall, pitch and height edits and reopen."

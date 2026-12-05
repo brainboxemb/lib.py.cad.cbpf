@@ -88,20 +88,31 @@ class ComponentIR:
 
 @dataclass(frozen=True)
 class OccurrenceIR:
-    """Linked copy referring to an earlier definition or occurrence."""
+    """Linked occurrence with copy-time inheritance or fresh identity pose."""
 
     source: ComponentIR | OccurrenceIR
     name: str | None = None
+    inherit_pose: bool = True
 
     def __post_init__(self) -> None:
-        """Normalize an optional semantic label."""
+        """Normalize the label and validate the linked placement policy."""
         object.__setattr__(self, "name", occurrence_label(self.name))
+        if type(self.inherit_pose) is not bool or (
+            not self.inherit_pose and not isinstance(self.source, ComponentIR)
+        ):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_SOURCE",
+                "A fresh instance must reference its completed definition.",
+                "model_definition",
+            )
 
     def to_dict(self, source_index: int) -> dict[str, object]:
         """Serialize a model-local source reference, not a native ID."""
         result: dict[str, object] = {"type": "occurrence", "source": source_index}
         if self.name is not None:
             result["name"] = self.name
+        if not self.inherit_pose:
+            result["inherit_pose"] = False
         return result
 
 

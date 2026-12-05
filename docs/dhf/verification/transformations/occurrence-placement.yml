@@ -41,3 +41,21 @@ verifications:
     method: "Build two small box definitions, one mirrored, and two linked copies in three authoring orders."
     criteria:
       - "All definitions and mirror commands precede linked copies, which precede captured moves; both definitions retain their bodies and all four occurrences have independent expected bounds and volume."
+  - id: VER-OCCURRENCE-INSTANCE-REUSE
+    verifies: [SPEC-OCCURRENCE-INSTANCE]
+    owner: unit.frontend
+    method: "Instantiate equivalent and distinct arguments after placing the first component and compare ordinary calls and copies."
+    criteria:
+      - "Equivalent explicit instances share exact definition identity; fresh pose intent differs from copy and ordinary calls create independent definitions."
+  - id: VER-OCCURRENCE-INSTANCE-NATIVE
+    verifies: [SPEC-OCCURRENCE-INSTANCE, BKS-SC-OCCURRENCE-INSTANCE, SPEC-PRES-IMMUTABLE-FACTORY]
+    owner: integration.forge
+    method: "Instantiate a mirrored offset box twice, copy the rotated first occurrence and instantiate a distinct blue variant; save, reopen and edit shared height."
+    criteria:
+      - "Four closed physical bodies occupy independently derived bounds and volumes with exact shared and separate definition memberships, RGB and material."
+  - id: VER-OCCURRENCE-INSTANCE-EDITABLE
+    verifies: [SPEC-OCCURRENCE-INSTANCE, BKS-SC-OCCURRENCE-INSTANCE, SPEC-OCCURRENCE-EDITABLE-TRANSLATION]
+    owner: integration.forge
+    method: "Instantiate after an editable first pose; change height and spacing singly and atomically, reverse, restore and reopen."
+    criteria:
+      - "Independent native parameter values, three shared-definition placements, exact transforms and measured geometry remain correct; native telemetry is recorded unmodified."

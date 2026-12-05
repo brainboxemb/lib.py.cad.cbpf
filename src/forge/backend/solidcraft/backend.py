@@ -532,13 +532,13 @@ class SolidCraftBackend(Backend):
         symbolic: set[int] = set()
         for obj in model.objects:
             if isinstance(obj, OccurrenceIR):
-                if id(obj.source) in symbolic:
+                if obj.inherit_pose and id(obj.source) in symbolic:
                     raise ForgeError(
                         "SYMBOLIC_OCCURRENCE_COPY_DEFERRED",
                         "Copy before applying an editable occurrence placement.",
                         "backend_translation",
                     )
-                if id(obj.source) in placed:
+                if obj.inherit_pose and id(obj.source) in placed:
                     placed.add(id(obj))
             elif isinstance(obj, PlacementIR):
                 key = id(obj.target)
