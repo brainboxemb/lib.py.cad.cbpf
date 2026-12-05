@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.forge.DEV/dev/history/site.webmanifest" rel="manifest" />
 <title>Sketch profile selection – Forge history</title>
   <meta name="description" content="Select initial grid positions.
-Snapshot step0097 · passed
+Snapshot step0097 · passed (stale)
 API reference · Expected behavior · Verification evidence
 profile_grid_select from forge import Box, Circle2D, Faces, Sketch, cadmath width_cm = 70 margin_mm = 40 pitch_mm = 76 ny_count = 7 nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) &#43; 1 hole_mm = 20 plate = Box(width_cm, 540, 15) with Sketch(&#34;Hole grid&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm) grid = sketch.rectangular_pattern( seed, count=(nx_count, ny_count), spacing=pitch_mm, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)])) Native model · Geometry verification · Saved-edit trace" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/history/step0097/specifications/sketch/profile-selection/" itemprop="url" />
 
@@ -20,7 +20,7 @@ profile_grid_select from forge import Box, Circle2D, Faces, Sketch, cadmath widt
   content="
     
       Select initial grid positions.
-Snapshot step0097 · passed
+Snapshot step0097 · passed (stale)
 API reference · Expected behavior · Verification evidence
 profile_grid_select
     
@@ -66,14 +66,14 @@ Native model · Geometry verification · Saved-edit trace
 
 	<meta itemprop="name" content="Sketch profile selection">
 	<meta itemprop="description" content="Select initial grid positions.
-Snapshot step0097 · passed
+Snapshot step0097 · passed (stale)
 API reference · Expected behavior · Verification evidence
 profile_grid_select from forge import Box, Circle2D, Faces, Sketch, cadmath width_cm = 70 margin_mm = 40 pitch_mm = 76 ny_count = 7 nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) &#43; 1 hole_mm = 20 plate = Box(width_cm, 540, 15) with Sketch(&#34;Hole grid&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm) grid = sketch.rectangular_pattern( seed, count=(nx_count, ny_count), spacing=pitch_mm, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)])) Native model · Geometry verification · Saved-edit trace">
-	<meta itemprop="wordCount" content="2025">
+	<meta itemprop="wordCount" content="2028">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Sketch profile selection">
 	<meta name="twitter:description" content="Select initial grid positions.
-Snapshot step0097 · passed
+Snapshot step0097 · passed (stale)
 API reference · Expected behavior · Verification evidence
 profile_grid_select from forge import Box, Circle2D, Faces, Sketch, cadmath width_cm = 70 margin_mm = 40 pitch_mm = 76 ny_count = 7 nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) &#43; 1 hole_mm = 20 plate = Box(width_cm, 540, 15) with Sketch(&#34;Hole grid&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm) grid = sketch.rectangular_pattern( seed, count=(nx_count, ny_count), spacing=pitch_mm, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)])) Native model · Geometry verification · Saved-edit trace">
 
@@ -271,7 +271,7 @@ profile_grid_select from forge import Box, Circle2D, Faces, Sketch, cadmath widt
         <a href="/lib.py.cad.forge.DEV/dev/history/step0097/specifications/">Specifications</a>
     </nav>
           <p>Select initial grid positions.</p>
-<p>Snapshot <strong>step0097</strong> · passed</p>
+<p>Snapshot <strong>step0097</strong> · passed (stale)</p>
 <p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
 <h2 data-hextra-search-id="profile_grid_select">profile_grid_select<span class="hx:absolute hx:-mt-20" id="profile_grid_select"></span>
     <a href="#profile_grid_select" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
@@ -343,7 +343,7 @@ profile_grid_select from forge import Box, Circle2D, Faces, Sketch, cadmath widt
 <h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
     <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0097</strong></p>
 <p>Qualified source: <code>9956a0bac933980c0505c434eaac86f4c48a7cd4</code></p>
-<p>Qualification: <strong>passed</strong></p>
+<p>Qualification: <strong>passed (stale)</strong></p>
 <h3 data-hextra-search-id="sketch">Sketch<span class="hx:absolute hx:-mt-20" id="sketch"></span>
     <a href="#sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="sketch-select">select<span class="hx:absolute hx:-mt-20" id="sketch-select"></span>
     <a href="#sketch-select" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.</p>
@@ -997,7 +997,7 @@ profile_grid_select from forge import Box, Circle2D, Faces, Sketch, cadmath widt
 
 <h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
     <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>8 verification obligations</strong> · 4 functional specifications · 2 backend specifications</p>
-<p>Snapshot: <strong>step0097</strong> · Qualification: <strong>passed</strong></p>
+<p>Snapshot: <strong>step0097</strong> · Qualification: <strong>passed (stale)</strong></p>
 <p>Qualified source: <code>9956a0bac933980c0505c434eaac86f4c48a7cd4</code></p>
 <p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
 <p>Native runtime: solidcraft-cli 0.54.1.</p>

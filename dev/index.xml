@@ -243,7 +243,8 @@
       <description>
         
         
-        &lt;h1 data-hextra-search-id=&#34;architecture&#34;&gt;Architecture&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/architecture/README.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
+&lt;h1 data-hextra-search-id=&#34;architecture&#34;&gt;Architecture&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;system-context&#34;&gt;System context&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;system-context&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#system-context&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
 
@@ -318,7 +319,7 @@
 &lt;h2 data-hextra-search-id=&#34;runtime-interaction&#34;&gt;Runtime interaction&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;runtime-interaction&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#runtime-interaction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A Python script can create model intent alone. IR is an in-memory representation; JSON is optional evidence, not the execution protocol. When execution is requested, Forge invokes the configured backend and consumes its result. A separate orchestrator is not needed for S2/S3. Later, queries (e.g. faces) may feed subsequent execution. Backend-specific handles stay in execution state; do not leak them into neutral IR. Report failures and unsupported operations explicitly. S2 uses synchronous library calls and a persistent native session; S3 additionally supports in-process simulated execution.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;incremental-snapshots&#34;&gt;Incremental snapshots&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;incremental-snapshots&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#incremental-snapshots&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Since Step0083 (Change 0106), the active development checkout contains one root source, tests, examples and package configuration. Stable main adopts that layout only through reviewed promotion. &lt;code&gt;step.txt&lt;/code&gt; identifies the milestone. Historical snapshots live as immutable commits on &lt;code&gt;archive/steps&lt;/code&gt; with tags &lt;code&gt;snapshot/stepXXXX&lt;/code&gt;; legacy step trees are indexed in &lt;code&gt;docs/history/snapshots.json&lt;/code&gt;. Use isolated installs/test processes and never import another snapshot. Common development tools must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require a new documented change. Normal qualification runs only the active package; historical maintenance is explicit. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.&lt;/p&gt;
+    &lt;a href=&#34;#incremental-snapshots&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Since Step0083 (Change 0106), the active development checkout contains one root source, tests, examples and package configuration. Stable main adopts that layout only through reviewed promotion. &lt;code&gt;step.txt&lt;/code&gt; identifies the milestone. Historical snapshots live as immutable commits on &lt;code&gt;archive/steps&lt;/code&gt; with tags &lt;code&gt;snapshot/stepXXXX&lt;/code&gt;; legacy step trees are indexed in &lt;code&gt;docs/dhf/history/snapshots.json&lt;/code&gt;. Use isolated installs/test processes and never import another snapshot. Common development tools must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require a new documented change. Normal qualification runs only the active package; historical maintenance is explicit. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.&lt;/p&gt;
 &lt;p&gt;S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/&lt;!-- raw HTML omitted --&gt;/ only when implemented. Each active checkout has one src/forge package and one pyproject.toml; these boundaries are logical, not separately distributed installations.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;design-review-per-step&#34;&gt;Design review per step&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;design-review-per-step&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#design-review-per-step&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.&lt;/p&gt;
@@ -377,18 +378,18 @@ schema; the SolidCraft translator maps the centered definition to its
 corner-based command. Explicit anchor selection is deferred until a
 concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s5-shape-composition-approved-direction&#34;&gt;S5 Shape composition (approved direction)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-shape-composition-approved-direction&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;design/shape-ir-backend.md&#34;&gt;three end-to-end use cases&lt;/a&gt; and
-&lt;a href=&#34;changes/0016-shape-composition.md&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
+    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/history/design/shape-ir-backend.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;three end-to-end use cases&lt;/a&gt; and
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/changes/0016-shape-composition.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
 will use common immutable ShapeIR with geometry and position, with
 Boolean payloads retaining the operand tree. The S4 section above
 records the earlier snapshot, not the S5 architecture.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s5-connector-substitution-change-0018&#34;&gt;S5 connector substitution (change 0018)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-connector-substitution-change-0018&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s5-connector-substitution-change-0018&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
-See &lt;a href=&#34;changes/0018-connector-substitution.md&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
+See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/changes/0018-connector-substitution.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
 StubBackend is historical, not the current testing architecture.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s6-ordered-boolean-execution&#34;&gt;S6 ordered Boolean execution&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s6-ordered-boolean-execution&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;changes/0020-ordered-booleans.md&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
+    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/changes/0020-ordered-booleans.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
 with cut/intersect, preserve the dependency tree, and bind typed native
 commands to earlier observed results. Composite tools can be realized
 before native combine; no new public geometry layer.&lt;/p&gt;
@@ -398,13 +399,13 @@ open questions and review triggers. Carry unresolved design items into
 subsequent snapshots by issue reference. A temporary qualification boundary
 must not silently become a permanent API or IR invariant.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;next-modeling-cases-and-catalog-scale-decision&#34;&gt;Next modeling cases and catalog-scale decision&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;next-modeling-cases-and-catalog-scale-decision&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#next-modeling-cases-and-catalog-scale-decision&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;design/modeling-next-use-cases.md&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
+    &lt;a href=&#34;#next-modeling-cases-and-catalog-scale-decision&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/notes/proposals/modeling-next-use-cases.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
 Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
 not current implementation tasks.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;proposed-s7-heterogeneous-primitives&#34;&gt;Proposed S7 heterogeneous primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;proposed-s7-heterogeneous-primitives&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#proposed-s7-heterogeneous-primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;changes/0023-heterogeneous-primitives.md&#34;&gt;change 0023&lt;/a&gt; for the next
+    &lt;a href=&#34;#proposed-s7-heterogeneous-primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/changes/0023-heterogeneous-primitives.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0023&lt;/a&gt; for the next
 use-case design. Common ShapeIR and ordered Boolean execution remain;
 primitive-specific typed payloads and native commands are extended only.
 This section records a proposal, not accepted API signatures.&lt;/p&gt;
@@ -563,7 +564,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
         
         
         &lt;p&gt;Assign a physical material to the final body.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;material-and-independent-appearance&#34;&gt;Material and independent appearance&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;material-and-independent-appearance&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#material-and-independent-appearance&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -637,7 +638,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;body-operations&#34;&gt;Body operations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;body-operations&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#body-operations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;body-with-material&#34;&gt;with_material&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;body-with-material&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#body-with-material&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Define a design-owned material with fixed density and optional default color. Apply after geometry. Explicit body appearance overrides the material color.&lt;/p&gt;
@@ -1281,7 +1282,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;25 verification obligations&lt;/strong&gt; · 8 functional specifications · 5 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -2321,7 +2322,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
         
         
         &lt;p&gt;Reflect a shape across a named plane.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;mirror-an-asymmetric-body&#34;&gt;Mirror an asymmetric body&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;mirror-an-asymmetric-body&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#mirror-an-asymmetric-body&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -2372,7 +2373,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;transformations&#34;&gt;Transformations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;transformations&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#transformations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;transformations-mirror&#34;&gt;mirror&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;transformations-mirror&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#transformations-mirror&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Reflect one body across a plane through its owning component&amp;rsquo;s origin. The source remains in native feature history but not in final geometry. Component and occurrence placements are not reflected.&lt;/p&gt;
@@ -2493,7 +2494,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;9 verification obligations&lt;/strong&gt; · 3 functional specifications · 1 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -2892,7 +2893,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
         
         
         &lt;p&gt;Create a rectangular solid with a selectable local origin.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;simple-box&#34;&gt;Simple box&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;simple-box&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#simple-box&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -2941,7 +2942,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;primitives-3d&#34;&gt;Primitives 3D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-3d&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives-3d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;primitives3d-box&#34;&gt;Box&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives3d-box&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives3d-box&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Create a rectangular solid with length along X, width along Y and height along Z. All dimensions are in millimeters.&lt;/p&gt;
@@ -3130,7 +3131,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;4 verification obligations&lt;/strong&gt; · 3 functional specifications · 1 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -3516,7 +3517,7 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
         
         &lt;h1 data-hextra-search-id=&#34;modeling-cheatsheet&#34;&gt;Modeling cheatsheet&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;primitives-2d&#34;&gt;Primitives 2D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-2d&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives-2d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
@@ -7263,7 +7264,8 @@ This section records a proposal, not accepted API signatures.&lt;/p&gt;
       <description>
         
         
-        &lt;h1 data-hextra-search-id=&#34;design-impact-analysis&#34;&gt;Design impact analysis&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/risks/design-impact.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
+&lt;h1 data-hextra-search-id=&#34;design-impact-analysis&#34;&gt;Design impact analysis&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -7406,7 +7408,7 @@ REQ-010: parent-local placement and linked parent reuse require independent
 world-geometry proof. REQ-002/008: keep scoped identities neutral, observe
 native parent and occurrence IDs, validate ownership/activation. REQ-015:
 MitCAD design-policy insertion fallback requires explicit future handling.
-See &lt;a href=&#34;changes/0042-nested-components.md&#34;&gt;change 0042&lt;/a&gt; for approved semantics, limitations and acceptance. S19 candidate
+See change 0042 (historical reference; original record unavailable in the active tree and inspected S19–S22 archives) for approved semantics, limitations and acceptance. S19 candidate
 qualified and merged to dev.&lt;/p&gt;
 &lt;p&gt;S19 naming: explicit semantic occurrence labels support scoped child lookup; native names stay backend-owned. S21 body naming/copy uses a separate native history proof; Sketch name already exists, clipboard entity copy is not equivalent.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;proposed-change-0043--native-shape-mirroring-s20&#34;&gt;Proposed change 0043 — Native Shape mirroring (S20)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;proposed-change-0043--native-shape-mirroring-s20&#34;&gt;&lt;/span&gt;
@@ -7414,7 +7416,7 @@ qualified and merged to dev.&lt;/p&gt;
 the consumed source leaves one final body. REQ-002/008/027: typed neutral
 intent, observed mirror/source IDs, independent connector verification.
 REQ-016: no reflection through occurrence placement. REQ-015: compare
-MitCAD body mirror but do not claim qualification. See &lt;a href=&#34;changes/0043-shape-mirroring.md&#34;&gt;change 0043&lt;/a&gt;.
+MitCAD body mirror but do not claim qualification. See change 0043 (historical reference; original record unavailable in the active tree and inspected S19–S22 archives).
 Explicit result/source-retention semantics pending approval.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s90-configuration-review-change-0134&#34;&gt;S90 configuration review (Change 0134)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s90-configuration-review-change-0134&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s90-configuration-review-change-0134&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;REQ-017 obtains named row/drive behavior; REQ-013/014 share parameter and
@@ -7447,7 +7449,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
         
         
         &lt;p&gt;The development plan is a live, non-normative work record. It coordinates work order; it is not an accepted contract.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/9956a0bac933980c0505c434eaac86f4c48a7cd4/docs/plan.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Open current development plan&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/notes/plan.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Open current development plan&lt;/a&gt;&lt;/p&gt;
 
       </description>
     </item>
@@ -8125,7 +8127,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
         
         
         &lt;p&gt;Extrude an authored planar source into a solid.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;extrude_positive&#34;&gt;extrude_positive&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;extrude_positive&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#extrude_positive&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -8196,7 +8198,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;features&#34;&gt;Features&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;features-extrude&#34;&gt;extrude&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features-extrude&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features-extrude&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Create a solid Shape from the original planar intent. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. No public coordinate-based region pick. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion.&lt;/p&gt;
@@ -8994,7 +8996,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;14 verification obligations&lt;/strong&gt; · 8 functional specifications · 6 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -9820,7 +9822,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
         
         
         &lt;p&gt;Compose two placed holes into an ordered, reusable drilling intent.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;copy-rotate-and-place-a-hole-composition&#34;&gt;Copy, rotate and place a hole composition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;copy-rotate-and-place-a-hole-composition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#copy-rotate-and-place-a-hole-composition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -9882,7 +9884,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;primitives-3d&#34;&gt;Primitives 3D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-3d&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives-3d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;primitives3d-hole-compose&#34;&gt;Composition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives3d-hole-compose&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives3d-hole-compose&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.&lt;/p&gt;
@@ -10496,7 +10498,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;8 verification obligations&lt;/strong&gt; · 5 functional specifications · 1 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -10860,7 +10862,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
         
         
         &lt;p&gt;Create an independent Polygon2D or Path2D contour.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;independent-rounded-contours&#34;&gt;Independent rounded contours&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;independent-rounded-contours&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#independent-rounded-contours&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -10923,7 +10925,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;shape-2d&#34;&gt;Shape 2D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;shape-2d&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#shape-2d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;shape2d-copy&#34;&gt;copy&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;shape2d-copy&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#shape2d-copy&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Creates a new independent authored contour, preserving semantic names, exact arcs, corner radii and symbolic dimensions. Inside an active Sketch, the result is registered as a distinct entity; later movement or reflection of either handle does not change the other. Outside a Sketch, returns a separate planar value. A closed or foreign Sketch cannot be modified.&lt;/p&gt;
@@ -11158,7 +11160,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;4 verification obligations&lt;/strong&gt; · 4 functional specifications · 1 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -11356,7 +11358,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
         
         
         &lt;p&gt;Connect two completed closed sketch sections with one native solid loft.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;circular-frustum&#34;&gt;Circular frustum&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;circular-frustum&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#circular-frustum&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -11411,7 +11413,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;features&#34;&gt;Features&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;features-loft&#34;&gt;Loft&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features-loft&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features-loft&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Pass two distinct completed sketches from the same owner, on parallel principal planes at distinct signed normal offsets. Each must define a single closed region. Authored section order and symbolic offsets remain editable. An unnamed untransformed tool can join or cut an exact receiver using + or -. No rails, open sections or sampled extrusions.&lt;/p&gt;
@@ -11549,7 +11551,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;6 verification obligations&lt;/strong&gt; · 3 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -12414,7 +12416,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Attach native editable configurations to a final body.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;size-table&#34;&gt;Size table&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;size-table&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#size-table&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;forge-size-example&#34;&gt;
@@ -12491,7 +12493,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;body-operations&#34;&gt;Body operations&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;body-operations&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#body-operations&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;body-configure&#34;&gt;configure&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;body-configure&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#body-configure&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.&lt;/p&gt;
@@ -13321,7 +13323,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;16 verification obligations&lt;/strong&gt; · 5 functional specifications · 3 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -14011,7 +14013,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
       <description>
         
         
-        &lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+        &lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;expected-behavior&#34;&gt;Expected behavior&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;expected-behavior&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#expected-behavior&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
@@ -14051,7 +14053,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;geometry&#34;&gt;Geometry&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;geometry&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#geometry&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;geometry-edges&#34;&gt;Edges&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;geometry-edges&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#geometry-edges&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;&lt;strong&gt;Type:&lt;/strong&gt; Value object&lt;/p&gt;
@@ -14504,7 +14506,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;14 verification obligations&lt;/strong&gt; · 5 functional specifications · 4 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -15122,7 +15124,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Create a native screw boss.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;create-a-native-screw-boss&#34;&gt;Create a native screw boss.&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;create-a-native-screw-boss&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#create-a-native-screw-boss&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -15179,7 +15181,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;features&#34;&gt;Features&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;features-boss&#34;&gt;Boss&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features-boss&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features-boss&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Target-dependent native feature. Apply a placed feature with + to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.&lt;/p&gt;
@@ -15922,7 +15924,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;8 verification obligations&lt;/strong&gt; · 5 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -16405,7 +16407,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Collect ordered 2D geometry on a plane, datum or native face.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;face-attached-through-cut&#34;&gt;Face-attached through cut&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;face-attached-through-cut&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#face-attached-through-cut&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -16472,7 +16474,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;sketch-sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch-sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane. A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP) supplies an actual native support. Face sketch coordinates use the native attachment frame. No implicit modification or Boolean. For finite standard-plane extrusions, the normal-axis cap datums retain the authored scalar extent: XY top/bottom, XZ front/back, YZ right/left. A historical cap remains owned by the original extrusion when a later finite join or cut modifies the exact same material history. It does not select a current outer face. Single unpatterned rectangle, rounded rectangle and circle extrusions also retain exact side extrema. Literal rigid rotation carries the authored cardinal frame with the body. For extrusion-derived unions of supported operands with matching support normals, the current datum uses the exact symbolic outer support of both operands. Arbitrary contour sides, symbolic angular bases and general cut extrema remain unsupported. Entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y). Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames are supported for sketch and finite extrusion; revolve, loft and path patterns are deferred.&lt;/p&gt;
@@ -16677,7 +16679,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;6 verification obligations&lt;/strong&gt; · 6 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -17217,7 +17219,8 @@ expectations for a new model. A successful command alone is not validation.&lt;/
       <description>
         
         
-        &lt;h1 data-hextra-search-id=&#34;requirements-and-phases&#34;&gt;Requirements and phases&lt;/h1&gt;&lt;p&gt;Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in &lt;a href=&#34;design-impact.md&#34;&gt;design-impact.md&lt;/a&gt;.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/requirements/README.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
+&lt;h1 data-hextra-search-id=&#34;requirements-and-phases&#34;&gt;Requirements and phases&lt;/h1&gt;&lt;p&gt;Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/a617a3a440c2aba3826c56410fc0444f79761639/docs/dhf/risks/design-impact.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;design-impact.md&lt;/a&gt;.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -17424,7 +17427,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Revolve one closed sketch profile around a coplanar axis.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;turned-cylinder&#34;&gt;Turned cylinder&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;turned-cylinder&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#turned-cylinder&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -17482,7 +17485,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;features&#34;&gt;Features&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;features-revolve&#34;&gt;revolve&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features-revolve&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features-revolve&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Create an exact native editable solid. A completed standalone Sketch must contain one closed profile. A shifted plane requires an explicit AxisLine with matching symbolic normal coordinate. Positive angle up to 360 degrees; sym splits the total sweep. Apply an unnamed untransformed tool with + or - for one native join or cut on the receiver. The existing pattern source can select a direct applied revolve cut or join.&lt;/p&gt;
@@ -17631,7 +17634,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;6 verification obligations&lt;/strong&gt; · 4 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -17919,7 +17922,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Create a centered circle independently or in the active sketch.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;plate-sketch&#34;&gt;Plate sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;plate-sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#plate-sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -17979,7 +17982,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;primitives-2d&#34;&gt;Primitives 2D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-2d&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives-2d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;primitives2d-circle&#34;&gt;Circle2D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives2d-circle&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives2d-circle&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Create a centered circle independently or in the active sketch. Sketch coordinates are local to the selected plane. Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit. Supply exactly one of d (diameter) or r (radius). Both preserve symbolic dependencies. No solid is produced. Coordinates, dimensions and corner radii accept symbolic scalars.&lt;/p&gt;
@@ -18840,7 +18843,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;5 verification obligations&lt;/strong&gt; · 4 functional specifications · 1 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -19164,7 +19167,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Create an inward shell with exact selected open faces.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;open-tray&#34;&gt;Open tray&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;open-tray&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#open-tray&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -19227,7 +19230,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;features&#34;&gt;Features&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;features-shell&#34;&gt;shell&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features-shell&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features-shell&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Remove one or more distinct cardinal faces and retain a constant native inward wall thickness. Openings must resolve to unique actual planar faces.&lt;/p&gt;
@@ -20066,7 +20069,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;12 verification obligations&lt;/strong&gt; · 6 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -20616,7 +20619,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Create a simple blind or through-all hole.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;hole_simple&#34;&gt;hole_simple&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;hole_simple&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#hole_simple&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -20685,7 +20688,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;primitives-3d&#34;&gt;Primitives 3D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-3d&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives-3d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;primitives3d-hole&#34;&gt;Hole&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives3d-hole&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives3d-hole&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Create a simple blind or through-all hole. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.&lt;/p&gt;
@@ -21611,7 +21614,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;22 verification obligations&lt;/strong&gt; · 7 functional specifications · 5 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -22556,7 +22559,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Create an associative row of sketch geometry.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;linear-holes&#34;&gt;Linear holes&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;linear-holes&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#linear-holes&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -22637,7 +22640,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;sketch-linear-pattern&#34;&gt;linear_pattern&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-linear-pattern&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch-linear-pattern&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count includes the original. Count and pitch may be symbolic. Direction is local to the sketch, independent of its world plane. Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits arbitrary nonzero in-plane directions. Alignment locates the original. For a two-direction grid use rectangular_pattern instead.&lt;/p&gt;
@@ -23277,7 +23280,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;21 verification obligations&lt;/strong&gt; · 7 functional specifications · 3 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -24143,7 +24146,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Select initial grid positions.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;profile_grid_select&#34;&gt;profile_grid_select&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;profile_grid_select&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#profile_grid_select&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -24215,7 +24218,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;sketch-select&#34;&gt;select&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-select&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch-select&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.&lt;/p&gt;
@@ -24869,7 +24872,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;8 verification obligations&lt;/strong&gt; · 4 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -25256,7 +25259,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Create a native linear body or feature pattern.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;linear-pattern&#34;&gt;linear pattern&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;linear-pattern&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#linear-pattern&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -25323,7 +25326,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;features&#34;&gt;Features&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;features-shape-linear-pattern&#34;&gt;linear_pattern&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;features-shape-linear-pattern&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#features-shape-linear-pattern&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Counts include the original. Omit the source to copy the whole body (distinct terminal bodies). Pass the exact previously applied Hole or cut tool as the first argument to repeat that native operation. A named feature context is not required. The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body or multiple-source histories and per-instance suppression are not qualified.&lt;/p&gt;
@@ -26206,7 +26209,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;24 verification obligations&lt;/strong&gt; · 6 functional specifications · 3 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -27157,7 +27160,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Create a native round hollow section.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;tube-example&#34;&gt;Tube example&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;tube-example&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#tube-example&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -27214,7 +27217,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;primitives-3d&#34;&gt;Primitives 3D&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives-3d&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives-3d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;primitives3d-tube&#34;&gt;Tube&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;primitives3d-tube&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#primitives3d-tube&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.&lt;/p&gt;
@@ -27613,7 +27616,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;6 verification obligations&lt;/strong&gt; · 5 functional specifications · 1 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -27890,7 +27893,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         
         &lt;p&gt;Set the absolute origin; preserve orientation unless explicitly supplied.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;ordered-occurrence-placement&#34;&gt;Ordered occurrence placement&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ordered-occurrence-placement&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#ordered-occurrence-placement&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -27942,7 +27945,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;components&#34;&gt;Components&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;components&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#components&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;components-at-component&#34;&gt;at&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;components-at-component&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#components-at-component&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.&lt;/p&gt;
@@ -28514,7 +28517,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;2 verification obligations&lt;/strong&gt; · 1 functional specifications · 1 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -28715,7 +28718,7 @@ expectations for a new model. A successful command alone is not validation.&lt;/
         
         &lt;h1 data-hextra-search-id=&#34;verification-matrix&#34;&gt;Verification matrix&lt;/h1&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;A declaration is not proof of completeness or assertion adequacy.
 Counts are concrete pytest cases, not unique logical tests or requirements.
 Cases linked to multiple verification IDs appear in multiple rows.&lt;/p&gt;

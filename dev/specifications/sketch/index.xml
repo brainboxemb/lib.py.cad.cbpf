@@ -24,7 +24,7 @@
         
         
         &lt;p&gt;Collect ordered 2D geometry on a plane, datum or native face.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;face-attached-through-cut&#34;&gt;Face-attached through cut&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;face-attached-through-cut&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#face-attached-through-cut&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -91,7 +91,7 @@
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;sketch-sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch-sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane. A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP) supplies an actual native support. Face sketch coordinates use the native attachment frame. No implicit modification or Boolean. For finite standard-plane extrusions, the normal-axis cap datums retain the authored scalar extent: XY top/bottom, XZ front/back, YZ right/left. A historical cap remains owned by the original extrusion when a later finite join or cut modifies the exact same material history. It does not select a current outer face. Single unpatterned rectangle, rounded rectangle and circle extrusions also retain exact side extrema. Literal rigid rotation carries the authored cardinal frame with the body. For extrusion-derived unions of supported operands with matching support normals, the current datum uses the exact symbolic outer support of both operands. Arbitrary contour sides, symbolic angular bases and general cut extrema remain unsupported. Entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y). Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames are supported for sketch and finite extrusion; revolve, loft and path patterns are deferred.&lt;/p&gt;
@@ -296,7 +296,7 @@
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;6 verification obligations&lt;/strong&gt; · 6 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -655,7 +655,7 @@
         
         
         &lt;p&gt;Create an associative row of sketch geometry.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;linear-holes&#34;&gt;Linear holes&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;linear-holes&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#linear-holes&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -736,7 +736,7 @@
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;sketch-linear-pattern&#34;&gt;linear_pattern&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-linear-pattern&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch-linear-pattern&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count includes the original. Count and pitch may be symbolic. Direction is local to the sketch, independent of its world plane. Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits arbitrary nonzero in-plane directions. Alignment locates the original. For a two-direction grid use rectangular_pattern instead.&lt;/p&gt;
@@ -1376,7 +1376,7 @@
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;21 verification obligations&lt;/strong&gt; · 7 functional specifications · 3 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
@@ -2242,7 +2242,7 @@
         
         
         &lt;p&gt;Select initial grid positions.&lt;/p&gt;
-&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed&lt;/p&gt;
+&lt;p&gt;Snapshot &lt;strong&gt;step0097&lt;/strong&gt; · passed (stale)&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;../../../api/&#34;&gt;API reference&lt;/a&gt; · &lt;a href=&#34;#expected-behavior&#34;&gt;Expected behavior&lt;/a&gt; · &lt;a href=&#34;#verification-evidence&#34;&gt;Verification evidence&lt;/a&gt;&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;profile_grid_select&#34;&gt;profile_grid_select&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;profile_grid_select&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#profile_grid_select&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -2314,7 +2314,7 @@
 &lt;h2 data-hextra-search-id=&#34;api-definition&#34;&gt;API definition&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;api-definition&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#api-definition&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 data-hextra-search-id=&#34;sketch&#34;&gt;Sketch&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4 data-hextra-search-id=&#34;sketch-select&#34;&gt;select&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;sketch-select&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#sketch-select&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.&lt;/p&gt;
@@ -2968,7 +2968,7 @@
 
 &lt;h2 data-hextra-search-id=&#34;verification-evidence&#34;&gt;Verification evidence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;verification-evidence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#verification-evidence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;8 verification obligations&lt;/strong&gt; · 4 functional specifications · 2 backend specifications&lt;/p&gt;
-&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Snapshot: &lt;strong&gt;step0097&lt;/strong&gt; · Qualification: &lt;strong&gt;passed (stale)&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Qualified source: &lt;code&gt;9956a0bac933980c0505c434eaac86f4c48a7cd4&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.&lt;/p&gt;
 &lt;p&gt;Native runtime: solidcraft-cli 0.54.1.&lt;/p&gt;
