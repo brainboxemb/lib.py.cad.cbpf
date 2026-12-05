@@ -1,0 +1,52 @@
+# Change 0195 — S97 static assemblies and associative positioning
+
+Status: maintainer-directed static-first slice, #412; design #468 accepted as
+documentation at 970050d9bc83789338ad2458719c7d80055ef9f5. Baseline S96 source 4b84ba1b,
+archive 224c361d. Production parity reference 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+See [placement and assembly contract](../design/s97-placement-and-assembly-contract.md).
+
+## Contract and checkpoints
+
+1. Reuse Component/Occurrence ownership and existing ComponentIR. Named
+   Assembly("Frame") uses an explicit authoring scope containing component
+   occurrences only. @assembly creates a named reusable assembly using the
+   existing component factory binding. Build may return None, a single local
+   occurrence, or the complete local composition. Component + Occurrence +
+   Assembly creates a document selection of independent sibling occurrences.
+   Unnamed sums flatten without native folders; preserve original authoring
+   chronology including placement/copy actions. Named subassemblies stay
+   nested and support existing placement/copy methods. A bare unnamed sum is
+   not a native occurrence; name a group before placing or copying it.
+   Reject duplicate/cross-owner members or missing copy sources; no implicit
+   material union, joint, or grounding.
+2. Extend exact selected local/imported root parameter binding to @assembly,
+   keeping nested defaults and ordinary Python imports unchanged.
+3. Qualify linked copies and editable independent native poses, group and
+   child paths, parent-relative rotations. Preserve existing symbolic
+   expressions and definition identity.
+4. Add geometric align/on on accessible member datums, no mechanical joint;
+   qualify bounded reference combinations and explicit unsupported diagnostics.
+5. Native HUB75-like enclosure with repeated bracket definitions, nested
+   panels, saved parameter edits and measured transforms. No native joints.
+6. Publish qualified matrix, API/examples and accepted evidence.
+
+Shape.attach and Shape Boolean operators remain unchanged. Actual component
+attach, rigid/as-built/revolute, motion and limits are a later delivery.
+No public Placement and no new solver. Consumer migration independent.
+Exact constructor/group selection semantics above are bounded design choices
+for this candidate, subject to acceptance review; do not extend silently.
+
+## Governance dependency #470
+
+Carry main-owned local policy files from 5f4cc27b and only the primary job's
+governance test/live metadata steps into this next software snapshot. Keep
+the active dev archive/publish CI intact. Main is already independent of
+tool.cad.ci, verified by real docs-only merges #472 and #468.
+No new evidence or snapshot is published for S96 by this change.
+
+## Evidence order
+
+Cheap static/API/unit/integration checks first; focused native cases after
+authoring/placement semantics are stable. Final full ci.yml at exact head,
+then shared owner command (now Forge-owned /merge) and permanent qualification,
+archive before proceeding. No Pages/Extended dependency for modeling acceptance.
