@@ -32,6 +32,8 @@ def observe_native_case(output: Path) -> Iterator[list[dict[str, str]]]:
                 except OSError:
                     continue
                 digest = hashlib.sha256(data).hexdigest()
+                if before.get(path) == "":
+                    continue
                 if digest != before.get(path) and _is_trace(data):
                     artifacts.append(
                         {
@@ -51,9 +53,7 @@ def record_native_workspace(workspace: Path) -> None:
     if not workspace.is_relative_to(output / "examples"):
         raise ValueError("Native artifact workspace outside evidence root")
     if workspace not in workspaces:
-        workspaces[workspace] = {
-            path: _digest(path) for path in _json_files(workspace)
-        }
+        workspaces[workspace] = {path: _digest(path) for path in _json_files(workspace)}
 
 
 def retained_case_artifacts(

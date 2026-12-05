@@ -149,8 +149,10 @@ def collect_results(
             if native
             else {}
         )
-        wanted = {junit_identity(item["nodeid"]) for item in data["nodes"]}
-        wanted.update(junit_identity(node) for node in artifacts)
+        nodes = {item["nodeid"] for item in data["nodes"]} | artifacts.keys()
+        wanted = {junit_identity(node) for node in nodes}
+        if len(wanted) != len(nodes):
+            raise ValueError("Ambiguous native artifact or collection identity")
         outcomes = _junit_results(report, wanted)
         if native and data.get("native_scope") != native_scope:
             raise ValueError("Verification native scope mismatch")
@@ -186,7 +188,7 @@ def collect_results(
                 "report": report.relative_to(output).as_posix(),
                 "native": native,
             }
-            if node in artifacts:
+            if node in artifacts and identity in outcomes:
                 cases[node]["artifacts"] = artifacts[node]
         for node, links in artifacts.items():
             if node.partition("[")[0] in indexed:

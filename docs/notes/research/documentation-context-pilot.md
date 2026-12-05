@@ -335,3 +335,11 @@ existing pytest case lifecycle and requested native workspace. It does not
 retroactively link historical traces or invent TEST/VER obligations. New
 native execution is still required to prove the actual runtime evidence
 path end to end.
+
+The existing frozen-maintenance publisher now explicitly recognizes the
+new agent preview workflow as infrastructure; its original rejection of
+product changes remains tested. Only a separate agent subtree publication
+may update build/dev for this maintenance delivery. The trace capture
+observes JSON files directly within registered native case workspaces;
+unregistered workspaces, nested files, unchanged/replaced traces or
+missing matching JUnit identities are not asserted as case evidence.
