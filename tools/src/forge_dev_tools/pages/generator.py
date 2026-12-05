@@ -181,15 +181,15 @@ class SiteGenerator:
                 )
             else:
                 for name in ("reference", "concepts"):
-                    path = f"{latest}/docs/{name}.md"
-                    if path in evidence:
+                    document = f"{latest}/docs/{name}.md"
+                    if document in evidence:
                         label = (
                             "Developer Reference"
                             if name == "reference"
                             else "Developer Concepts"
                         )
                         text = self._evidence_links(
-                            self._source.read(build, path), latest, build, evidence
+                            self._source.read(build, document), latest, build, evidence
                         )
                         _page(folder / name / "index.md", label, text)
                         lines.append(f"- [{label}]({name}/)")
