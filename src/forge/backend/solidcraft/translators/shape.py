@@ -515,7 +515,9 @@ class ShapeTranslator:
                         feature_indices[0] != source
                         or seed.tool is not None
                         or seed.target is None
-                        or not isinstance(seed.command, (CylinderCommand, ExtrudeCommand))
+                        or not isinstance(
+                            seed.command, (CylinderCommand, ExtrudeCommand)
+                        )
                         or seed.command.operation != "join"
                     ):
                         raise _unqualified_pattern()
