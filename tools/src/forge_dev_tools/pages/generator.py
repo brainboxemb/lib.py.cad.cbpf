@@ -164,6 +164,8 @@ class SiteGenerator:
             lines[2:2] = [
                 f"Latest published qualification: **[{latest}](history/{latest}/)**",
                 "",
+                f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
+                "",
             ]
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
@@ -206,12 +208,12 @@ class SiteGenerator:
                 if path is None:
                     continue
                 title = name.replace("-", " ").title()
-                if path.startswith("docs/notes/"):
+                if name == "plan":
                     # Retain the public navigation without publishing working notes.
                     text = (
                         "The development plan is a live, non-normative work record. "
                         "It coordinates work order; it is not an accepted contract.\n\n"
-                        f"[Open current working plan]({self._link(revision, path)})"
+                        f"[Open current development plan]({self._link(revision, path)})"
                     )
                     title = "Development plan"
                 else:

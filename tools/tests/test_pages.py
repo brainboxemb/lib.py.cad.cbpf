@@ -577,6 +577,58 @@ def test_accepted_root_history_and_current_plan(tmp_path: Path) -> None:
         assert "old plan" not in page
 
 
+def test_history_content_is_independent_of_current_search_source(
+    tmp_path: Path, monkeypatch
+) -> None:
+    head, build = "a" * 40, "b" * 40
+    source_files = {"step0005/README.md", "step0006/README.md"}
+    artifacts = {
+        "step0005/manifest.json": json.dumps({"source_sha": head, "result": "passed"}),
+        "step0005/docs/reference.md": "Qualified current reference.",
+        "step0005/docs/concepts.md": "Qualified current concepts.",
+        "step0006/manifest.json": json.dumps({"source_sha": head, "result": "failed"}),
+        "step0006/docs/reference.md": "Failed candidate reference.",
+        "step0005/tests/unit.xml": '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase name="old_case"/></testsuite>',
+    }
+    reader = GitSource(tmp_path)
+    def revision(ref: str) -> str | None:
+        if ref.endswith("/pr"):
+            return None
+        return build if "/build/" in ref else head
+
+    monkeypatch.setattr(reader, "revision", revision)
+    monkeypatch.setattr(
+        reader, "files", lambda ref: list(artifacts) if ref == build else list(source_files)
+    )
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    current = tmp_path / "current"
+    archive = tmp_path / "archive"
+    generator.generate(current, archive)
+    for lane, folder in (("main", current), ("dev", current / "dev")):
+        landing = (folder / "_index.md").read_text()
+        assert "history/step0005/" in landing
+        assert "history/step0006/" not in landing
+        assert "## Development steps" not in landing
+        assert not (folder / "steps").exists()
+        assert not (folder / "history").exists()
+        assert "Qualified current reference." in (
+            folder / "reference/index.md"
+        ).read_text()
+        assert "Failed candidate reference." not in "\n".join(
+            path.read_text() for path in folder.glob("reference/*.md")
+        )
+        overview = (archive / lane / "_index.md").read_text()
+        assert overview.index("step0006") < overview.index("step0005")
+        assert "failed" in overview and "passed" in overview
+        assert "old_case" in (archive / lane / "step0005/_index.md").read_text()
+        assert "Failed candidate reference." in (
+            archive / lane / "step0006/reference/index.md"
+        ).read_text()
+    assert (current / "pr/_index.md").is_file()
+    assert not (archive / "pr").exists()
+
+
 def test_dhf_project_guides_link_controlled_sources_without_publishing_notes(
     tmp_path: Path,
 ) -> None:
