@@ -92,9 +92,7 @@ def test_native_applications_use_authored_keys_not_dimensions():
     """
     base = ShapeIR(BoxIR(20, 20, 4))
     drill_key, boss_key = object(), object()
-    hole = ShapeIR(
-        HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
-    )
+    hole = ShapeIR(HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key))
     boss = ShapeIR(PlasticIR(hole, BossIR(6, 3), (5, 0, 2), authored_source=boss_key))
     repeated = ShapeIR(
         HoleIR(boss, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)

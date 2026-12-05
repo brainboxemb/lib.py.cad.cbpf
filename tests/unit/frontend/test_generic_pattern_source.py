@@ -62,7 +62,9 @@ def test_legacy_named_direct_and_body_selectors_keep_wire_format():
     with feature("Bore") as named:
         applied = base - tool
     direct = applied.linear_pattern(tool, count=2, spacing=12).to_ir().geometry
-    labeled = applied.linear_pattern(feature=named, count=2, spacing=12).to_ir().geometry
+    labeled = (
+        applied.linear_pattern(feature=named, count=2, spacing=12).to_ir().geometry
+    )
     body = applied.linear_pattern(count=2, spacing=80).to_ir().geometry
 
     assert direct.feature_source() is applied.to_ir()
