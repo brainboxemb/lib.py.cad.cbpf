@@ -41,3 +41,15 @@ verifications:
     method: "Observe an independently placed component occurrence and reflect an owned body."
     criteria:
       - "Occurrence placement stays unchanged and reflected local geometry is measured. No mapped existing test proves this independently."
+  - id: VER-BMIRROR-DEPENDENT-RESULT
+    verifies: [BKS-SC-BMIRROR-HISTORY]
+    owner: unit.legacy
+    method: "Validate a native remove observation with an exact surviving dependent mirror."
+    criteria:
+      - "Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies."
+  - id: VER-BMIRROR-DEPENDENT-NATIVE
+    verifies: [SPEC-BMIRROR-HISTORY, BKS-SC-BMIRROR-HISTORY]
+    owner: integration.forge
+    method: "Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness."
+    criteria:
+      - "The original source is removed, mirrored identity remains live, unrelated body is unchanged and independent volume and bounds agree after saved edits."

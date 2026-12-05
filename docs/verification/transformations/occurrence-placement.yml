@@ -1,0 +1,13 @@
+verifications:
+  - id: VER-OCCURRENCE-EDITABLE-IR
+    verifies: [SPEC-OCCURRENCE-EDITABLE-TRANSLATION]
+    owner: unit.legacy
+    method: "Inspect typed placement intent and its initial numeric rigid pose."
+    criteria:
+      - "Parameter is retained with length unit and initial position is exact."
+  - id: VER-OCCURRENCE-EDITABLE-NATIVE
+    verifies: [SPEC-OCCURRENCE-EDITABLE-TRANSLATION, BKS-SC-OCCURRENCE-EDITABLE-TRANSLATION]
+    owner: integration.forge
+    method: "Place a linked occurrence using a length parameter, save, reopen, edit and restore."
+    criteria:
+      - "The native matrix retains its expression, and the original and linked occurrences preserve their shared definition and independent bounds."

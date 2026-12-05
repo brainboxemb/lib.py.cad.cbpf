@@ -11,6 +11,7 @@ from forge import (
     Direction,
     Faces,
     ForgeError,
+    Loft,
     Parameter,
     Plane,
     Rectangle2D,
@@ -363,3 +364,53 @@ def test_standalone_extrusion_datum_remains_associative(
             assert plane["x_dir"] == pytest.approx((1, 0, 0))
             assert plane["y_dir"] == pytest.approx((0, 0, 1))
         assert fresh.measure() == ()
+
+
+@pytest.mark.verifies("VER-LOFT-COMPOSITE-DATUM", id="TEST-LOFT-COMPOSITE-DATUM")
+def test_box_loft_current_top_saved_edit(native_case, native_query, forge_session):
+    """Given: A box joined to an independently editable rectangular loft.
+    When: Cut on the current top, save, reopen, change loft height and restore.
+    Then: The exact authored cap and one closed body follow the edited height.
+    """
+    output, command = native_case("box_loft_current_top")
+    height = Parameter("loft_height_mm", 10)
+    base = Box(60, 40, 5, anchor="bottom")
+    with Sketch("Lower section", offset=5) as lower:
+        Rectangle2D(60, 40)
+    with Sketch("Upper section", offset=5 + height) as upper:
+        Rectangle2D(40, 20)
+    joined = base + Loft([lower, upper])
+    with Sketch("Current top", plane=joined.top) as cut:
+        Circle2D(d=4)
+    body = joined - cut.extrude(2, dir=Direction.NEGATIVE)
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(ModelIR((body.to_ir(),)))
+        assert len(result.created_bodies) == 1
+        identity = result.created_sketches[-1]
+        _verify_box_loft_top(forge, backend, native_query, identity, 10)
+        forge.save(output / "model.sc")
+
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        for value in (14, 10):
+            changed = native_query(
+                backend,
+                "parameters.change",
+                {"name": "loft_height_mm", "expression": value},
+            )
+            assert changed["errors"] == []
+            _verify_box_loft_top(fresh, backend, native_query, identity, value)
+
+
+def _verify_box_loft_top(forge, backend, query, identity, height):
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.maximum == pytest.approx((30, 20, 5 + height))
+    assert body.minimum == pytest.approx((-30, -20, 0))
+    assert body.volume_mm3 == pytest.approx(
+        12000 + height * (2400 - 1000 + 400 / 3) - 8 * math.pi
+    )
+    plane = query(backend, "sketch.inspect", {"sketch": identity})["plane"]
+    assert plane["origin"] == pytest.approx((0, 0, 5 + height))
+    assert plane["x_dir"] == pytest.approx((1, 0, 0))
+    assert plane["y_dir"] == pytest.approx((0, 1, 0))

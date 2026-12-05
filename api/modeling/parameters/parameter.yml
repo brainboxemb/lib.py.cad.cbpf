@@ -22,13 +22,17 @@ description: |
   A numeric declaration uses its declared unit, whereas arithmetic literals
   in dimensional expressions are canonical mm or degrees. num() returns the
   canonical value. Unitless scaling factors use an empty unit.
-  A local plain function explicitly selected by model = function(...) has
-  its public numeric arguments bound once, including defaults and overrides.
+  A plain Python model function explicitly selected by model = function(...)
+  has its public numeric arguments bound once, including defaults and
+  overrides. Local functions, direct imports, aliases and qualified module
+  calls use the same binding, including supported presentation chains.
+  Forge library primitives retain their existing argument semantics.
   Symbolic arguments retain their existing identity or expression rather than
-  creating named dependent declarations. Ordinary helper calls, local
-  assignments and bare calls stay Python.
-  An explicitly selected local @component class also exposes its public
-  numeric constructor inputs or class fields. Ordinary child calls retain
+  creating named dependent declarations. Helper calls outside the selected
+  root, local assignments, bare calls and imported module assignments stay
+  ordinary Python; no special import syntax is needed.
+  An explicitly selected local or imported @component class also exposes its
+  public numeric constructor inputs or class fields. Ordinary child calls retain
   literal defaults and passed symbolic inputs; use an explicit named
   Parameter for an independent child-local dimension.
 usage:

@@ -6,6 +6,8 @@ summary: Translate the same occurrence in parent axes, in mm.
 description: |
   Translate the same occurrence in parent axes, in mm.
   The component definition remains unchanged; returns the same handle.
+  Editable length expressions require the first placement of an identity occurrence.
+  Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
 usage:
   - description: Place linked occurrences independently.
     code: |
@@ -22,9 +24,9 @@ usage:
       right.at(x=120, rotation=(0, 0, 0))
       bracket.at(x=-120)
 parameters:
-  - {name: x, type: float, default: 0, unit: mm, description: X coordinate.}
-  - {name: y, type: float, default: 0, unit: mm, description: Y coordinate.}
-  - {name: z, type: float, default: 0, unit: mm, description: Z coordinate.}
+  - {name: x, type: Scalar, default: 0, unit: mm, description: X coordinate.}
+  - {name: y, type: Scalar, default: 0, unit: mm, description: Y coordinate.}
+  - {name: z, type: Scalar, default: 0, unit: mm, description: Z coordinate.}
 returns: Component
 return_description: The same placement handle.
 examples:

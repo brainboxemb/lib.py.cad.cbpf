@@ -4,7 +4,7 @@ method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.pr
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
 decorators: [forge.component]
 function_modules: [forge.cadmath]
-functions: [forge.Material, forge.Boss, forge.Lip, forge.Rest, forge.SnapFit, forge.Loft, forge.Tube, forge.RectTube, forge.OvalTube, forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
+functions: [forge.Material, forge.Boss, forge.Lip, forge.Rest, forge.SnapFit, forge.Loft, forge.Tube, forge.RectTube, forge.OvalTube, forge.TaperedBox, forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
   - forge.Text2D
   - forge.SlotArcCenter2D
@@ -68,6 +68,12 @@ operations:
     value_return: Shape
     evidence: forge.OvalTube
     evidence_case: tube_oval
+    stub: not verified
+  primitives3d.tapered-box:
+    symbols: [forge.TaperedBox]
+    value_return: Shape
+    evidence: forge.TaperedBox
+    evidence_case: tapered_box
     stub: not verified
   primitives3d.box:
     symbols: [forge.Box.__init__]
