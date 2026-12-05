@@ -18,11 +18,13 @@ runs:
       shell: bash
       env:
         PYTHONPATH: tools/src
-      run: python -m forge_dev_tools.pages --root . --out build/site/content
-    - name: Render all evidence lanes
+      run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
+    - name: Render independent current and history roots
       shell: bash
+      env:
+        PYTHONPATH: tools/src
       run: |
-        hugo --source site --contentDir "$GITHUB_WORKSPACE/build/site/content" --destination "$GITHUB_WORKSPACE/build/site/public"
+        python -m forge_dev_tools.pages.site_build --site site --build build/site --repo .
         test -f build/site/public/index.html
         test -f build/site/public/dev/index.html
         test -f build/site/public/pr/index.html
