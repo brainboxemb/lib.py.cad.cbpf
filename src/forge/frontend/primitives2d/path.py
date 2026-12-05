@@ -16,6 +16,7 @@ from forge.frontend.primitives2d.path_elements import (
     _invalid,
     _point,
 )
+from forge.ir.parameter import same_scalar_expression
 from forge.ir.scalar import ScalarIR
 from forge.ir.sketch import (
     ArcThroughSegmentIR,
@@ -66,7 +67,10 @@ def _normalize(elements: Sequence[PathElement]) -> ContourIR:
         points.append(segment.end)
         radii.append(None)
     if _initial_point(points[-1]) == _initial_point(points[0]):
-        if points[-1] != points[0]:
+        if not all(
+            same_scalar_expression(a, b)
+            for a, b in zip(points[-1], points[0], strict=True)
+        ):
             raise _invalid(
                 "Symbolic coincident endpoints require identical expressions."
             )

@@ -541,7 +541,6 @@ def test_layer_dependencies() -> None:
             "typing",
             "forge.ir.component",
             "forge.ir.coordinates",
-            "forge.ir.scalar",
             "forge.ir.shape",
             "forge.shared.diagnostics",
             "forge.shared.geometry.frame",
@@ -706,6 +705,7 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives2d.contour",
             "forge.frontend.primitives2d.path_elements",
             "forge.ir.sketch",
+            "forge.ir.parameter",
         },
         "frontend/primitives2d/path_elements.py": {
             "forge.frontend.parameters",

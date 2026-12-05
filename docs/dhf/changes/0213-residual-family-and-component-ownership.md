@@ -13,3 +13,7 @@ E3: shared ordered occurrence root conversion and selected membership, preserve 
 ## Verification and impact
 
 REQ-001/002/003/010/011/013/014/017/024/027: no public API or serialized IR field changes, no native capability expansion, no production Forge modification. Source-first, existing test identities and assertions retained, independent tests for each proven residual gap; current-head/current-base full primary, governed squash, permanent qualification, archive. No new runner or consumer dependency. #494, #483, independent docs #505 and sheet-metal remain separate.
+
+## Source evidence and intentional invalid-input correction
+
+E1 checkpoint 47566572730 passed lint, format, types and architecture, then reproduced a real symbolic closure gap: test_symbolic_coincident_closure_preserves_exact_parameter_identity failed (DID NOT RAISE; 1228 prior tests passed). Two different same-name/value ParameterIR declarations compared structurally equal and the final one was dropped. Reuse the S102 exact expression/declaration comparator from its neutral parameter owner, preserving the prior literal and same-declaration closure behavior. Add explicit positive proof. E2/E3 implementation was prepared independently during this source run; do not weaken the regression to make it green. Earlier source runs 47566330835 and 47566492047 stopped at imports/format, corrected before the diagnostic probe. No native run yet.

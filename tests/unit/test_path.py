@@ -149,3 +149,21 @@ def test_symbolic_coincident_closure_preserves_exact_parameter_identity():
                 Close(),
             ]
         )
+
+
+def test_symbolic_explicit_closure_accepts_same_declaration():
+    """An explicitly repeated endpoint may retain the same editable declaration."""
+    x = Parameter("x_mm", 0)
+    path = Path2D(
+        [
+            Start(x, 0),
+            LineTo(10, 0),
+            LineTo(10, 10),
+            LineTo(0, 10),
+            LineTo(x, 0),
+            Close(),
+        ]
+    )
+    contour = path.to_ir()
+    assert contour.vertices[0].point[0] is x.ir
+    assert len(contour.vertices) == len(contour.segments) == 4
