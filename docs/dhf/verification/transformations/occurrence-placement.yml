@@ -35,3 +35,9 @@ verifications:
     method: "Copy a placed/rotated mirrored occurrence, copy its copy, then move the earlier occurrences; save and reopen."
     criteria:
       - "All three share one definition; independent copy-time positions and rotations persist, and only authored moves appear in placement results."
+  - id: VER-OCCURRENCE-COPY-ORDER
+    verifies: [BKS-SC-OCCURRENCE-REALIZATION-ORDER, SPEC-OCCURRENCE-OWNERSHIP]
+    owner: integration.forge
+    method: "Build two small box definitions, one mirrored, and two linked copies in three authoring orders."
+    criteria:
+      - "All definitions and mirror commands precede linked copies, which precede captured moves; both definitions retain their bodies and all four occurrences have independent expected bounds and volume."

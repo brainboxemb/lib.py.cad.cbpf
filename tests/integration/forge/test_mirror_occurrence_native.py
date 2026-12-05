@@ -347,6 +347,7 @@ def _verify_copy_pose(forge, backend, query, part, first, second):
         assert body.maximum == pytest.approx(maximum)
 
 
+@pytest.mark.verifies("VER-OCCURRENCE-COPY-ORDER", id="TEST-OCCURRENCE-COPY-ORDER")
 @pytest.mark.parametrize("order", ["before-definition", "before-copy", "after-copy"])
 def test_unrelated_copy_order_preserves_mirrored_definition(
     order, native_case, forge_session, native_query
@@ -380,6 +381,12 @@ with Assembly("Display"):
         result = forge.execute(forge.load_model(source, filename="copy_order.py"))
         parts = {item.name: item for item in result.created_components}
         assert len(result.created_occurrences) == 2
+        commands = [item.to_dict()["command"] for item in backend.last_commands]
+        first_copy = commands.index("occurrence.copy")
+        first_move = commands.index("occurrence.move")
+        assert "component.create" not in commands[first_copy:]
+        assert "solid.mirror" not in commands[first_copy:]
+        assert "occurrence.copy" not in commands[first_move:]
         tree = native_query(backend, "component.list", {})
         nodes = {item["id"]: item for item in tree["components"]}
         assert nodes[parts["Display"].component]["bodies"] == []
