@@ -1,0 +1,62 @@
+# Forge infrastructure modules
+
+Each independently owned Python distribution has its own ci.yml,
+pyproject.toml, src and tests. The product Forge package is not part of
+these development modules. The six former forge-dev-tools distributions
+share a PEP 420 namespace to preserve existing fixture/CLI import names
+without forwarding modules or duplicate files.
+
+| Module | Responsibility |
+| --- | --- |
+| common | Pure snapshot layout, evidence and identity contracts |
+| verification | Test inventory, scope, traceability and collection |
+| documentation | API and specification extraction, examples and rendering |
+| build | Qualification runner, model selection, runtime, native execution and evidence publication |
+| archive | Immutable snapshot policy, verification and maintenance |
+| pages | Qualified website and PR output; no CAD execution |
+| ci | Software change classification |
+| merge-policy | Owner-authorized integration policy (separate trusted workflow) |
+
+Install the qualification packages together from the repository root in a
+fresh virtual environment (the paths also work in PowerShell):
+
+~~~sh
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+python -m forge_dev_tools --branch dev --active-step
+~~~
+
+For website rendering install only its dependency closure:
+
+~~~sh
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/archive ./modules/pages
+~~~
+
+The CI classifier and trusted merge policy are separately installed/tested. Individual module tests live with their owners; cross-module
+reader/evidence tests belong to pages. The existing public product package
+and test contracts remain unchanged. Old archived source checkouts retain
+their own original tools layout.
+
+The relocation map is in `test-relocation.json`; this records ownership
+and maps original tooling test paths to their new paths without changing
+the test assertions. Current and history Hugo projects live under site/.
+
+## Independent tests (no CAD runtime)
+
+The Independent Python modules workflow runs each distribution in a clean
+virtual environment with its own dependency closure. PR jobs run in parallel;
+manual dispatch selects exactly one module or all. The workflow retains
+separate test evidence for each owner. This is supplementary feedback, not a
+substitute for the full primary qualification or accepted snapshot evidence.
+
+For example, from the repository root in a fresh virtual environment:
+
+~~~sh
+python -m pip install ./modules/common ./modules/documentation[test]
+python -m pytest modules/documentation/tests
+~~~
+
+Pages additionally installs verification and archive, but never build or Forge.
+Tests that exercise a build integration (including the existing qualification
+scope/model-collection plugin tests) belong to build, not verification.
+The owner-only merge policy is invoked from the trusted default-branch source;
+its standard-library tests also remain in the primary qualification gate.

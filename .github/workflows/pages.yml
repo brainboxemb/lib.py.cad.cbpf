@@ -6,6 +6,11 @@ on:
     paths:
       - "site/**"
       - "tools/src/forge_dev_tools/pages/**"
+      - "modules/common/**"
+      - "modules/verification/**"
+      - "modules/documentation/**"
+      - "modules/archive/**"
+      - "modules/pages/**"
       - "tools/src/forge_dev_tools/modeling_render.py"
       - "tools/tests/test_pages.py"
       - ".github/actions/render-pages/**"
@@ -21,6 +26,11 @@ on:
     paths:
       - "site/**"
       - "tools/src/forge_dev_tools/pages/**"
+      - "modules/common/**"
+      - "modules/verification/**"
+      - "modules/documentation/**"
+      - "modules/archive/**"
+      - "modules/pages/**"
       - "tools/src/forge_dev_tools/modeling_render.py"
       - ".github/actions/render-pages/**"
       - ".github/workflows/pages.yml"
@@ -63,8 +73,6 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/render-pages
       - name: Publish generated gh-pages branch
-        env:
-          PYTHONPATH: tools/src
         run: python -m forge_dev_tools.pages.publish --repo . --site build/site/public
       - name: Request Pages hosting refresh if enabled
         env:

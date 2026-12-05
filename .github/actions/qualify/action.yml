@@ -21,12 +21,15 @@ runs:
         python-version: "3.12"
         cache: pip
         cache-dependency-path: |
-          tools/pyproject.toml
-          pyproject.toml
-          step*/pyproject.toml
+          **/pyproject.toml
     - name: Install shared tools
       shell: bash
-      run: python -m pip install ./tools
+      run: |
+        if [[ -d modules/build ]]; then
+          python -m pip install ./modules/{common,verification,documentation,build,archive,pages}
+        else
+          python -m pip install ./tools
+        fi
     - name: Run selected checks
       shell: bash
       env:

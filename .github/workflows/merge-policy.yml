@@ -35,7 +35,8 @@ jobs:
       - name: Apply Forge merge policy
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 .github/merge-policy/merge.py
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -m forge_dev_merge_policy.merge
 
   qualification:
     needs: merge

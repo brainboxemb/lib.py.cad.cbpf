@@ -48,7 +48,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - name: Verify repository merge governance
-        run: python3 -m unittest discover -s .github/merge-policy -p 'test_*.py'
+        env:
+          PYTHONPATH: modules/merge-policy/src
+        run: python3 -m unittest discover -s modules/merge-policy/tests -p 'test_*.py'
       - name: Verify live merge-policy metadata for governance changes
         if: github.event_name == 'pull_request'
         env:
@@ -56,10 +58,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet HEAD^1 HEAD -- .github/merge-policy .github/workflows/merge-policy.yml .github/workflows/ci.yml; then
+          if git diff --quiet HEAD^1 HEAD -- .github/merge-policy modules/merge-policy .github/workflows/merge-policy.yml .github/workflows/ci.yml; then
             exit 0
           fi
-          PYTHONPATH=.github/merge-policy python3 -c 'from merge import verify_live_context; verify_live_context()'
+          PYTHONPATH=modules/merge-policy/src python3 -c 'from forge_dev_merge_policy.merge import verify_live_context; verify_live_context()'
       - id: changes
         uses: ./.github/actions/software-changes
       - uses: ./.github/actions/qualify

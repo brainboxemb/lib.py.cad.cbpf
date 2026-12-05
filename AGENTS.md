@@ -19,6 +19,19 @@ Engineering text is English; user interaction follows the user's language.
 - Work on issue branches and PRs into dev; promote dev to main after review. Current governance, plans, handoff and accepted development state belong on dev (or the explicitly selected working track). Main is the stable release lane and points agents to the active track; do not maintain a second live plan on main. Never invent merge automation before policy exists.
 - Reuse shared CI/template ownership; do not modify production Forge or external repositories without a separate approved change.
 
+## Python infrastructure module ownership
+
+Maintainer-directed 2026-12-05 (#479, Change 0197): organize repository
+infrastructure as independently owned `modules/<id>/{ci.yml,pyproject.toml,src,tests}`
+items, matching Production Forge and the CAD project. Keep the product package
+`src/forge`, API, examples and product tests at root. Workflow YAML only
+bootstraps the owning module; do not put implementation or duplicate tests
+in .github. Explicit module dependencies, no hidden CAD dependency in Pages,
+public/high-level definitions first. Keep current and history Hugo roots
+separate. Migrate incrementally with preserved test contracts and historical
+checkout compatibility; don't invent empty modules or combine this with an
+unapproved product architecture change.
+
 ## Production parity and execution efficiency
 
 Maintainer-approved 2026-12-03. For planned restoration of an existing
