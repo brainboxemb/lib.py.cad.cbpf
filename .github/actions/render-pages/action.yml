@@ -14,22 +14,26 @@ runs:
       with:
         hugo-version: "0.169.0"
         extended: true
+    - name: Install Pages and its documentation dependencies
+      shell: bash
+      run: |
+        if [[ -d modules/pages ]]; then
+          python -m pip install ./modules/{common,verification,documentation,archive,pages}
+        else
+          python -m pip install ./tools
+        fi
     - name: Generate Markdown
       shell: bash
-      env:
-        PYTHONPATH: tools/src
       run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
     - name: Generate candidate specification preview
       if: github.event_name == 'pull_request'
       env:
         GH_TOKEN: ${{ github.token }}
         PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        PYTHONPATH: tools/src
       shell: bash
       run: |
         set -euo pipefail
         if [[ ! -d docs/dhf/specifications && ! -d docs/specifications ]]; then exit 0; fi
-        python -m pip install ./tools
         evidence="$RUNNER_TEMP/forge-specification-preview-evidence"
         mkdir -p "$evidence"
         args=()
@@ -45,8 +49,6 @@ runs:
           --repository "$GITHUB_REPOSITORY" "${args[@]}"
     - name: Render independent current and history roots
       shell: bash
-      env:
-        PYTHONPATH: tools/src
       run: |
         python -m forge_dev_tools.pages.site_build --site site --build build/site --repo .
         test -f build/site/public/index.html

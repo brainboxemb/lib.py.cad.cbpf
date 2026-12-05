@@ -17,7 +17,7 @@ repository root; the import is `forge`. Pre-S83 commit pins that use
 `#subdirectory=stepXXXX` remain valid. Historical snapshot tags themselves
 contain the snapshot at their root; Step0000 is tooling documentation only.
 
-Run development checks with `python -m pip install ./tools` and
+Run development checks with `python -m pip install ./modules/*/` and
 `python -m forge_dev_tools --branch dev --active-step`. Use the separate
 Historical snapshot maintenance workflow for an explicit `verify`,
 `qualify` or `publish` request. Qualification creates new diagnostic
@@ -27,3 +27,5 @@ legacy corpus without CAD. Current API contracts run during normal CI.
 
 See [test ownership](docs/dhf/architecture/testing.md) and
 [maintenance](docs/dhf/changes/0107-maintenance-and-ownership.md).
+
+Development tooling is organized in [independent modules](modules/README.md).
