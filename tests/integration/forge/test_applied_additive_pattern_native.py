@@ -60,7 +60,7 @@ def test_applied_additive_pattern_native(
     kind, native_case, native_query, forge_session
 ):
     """Given: A direct additive seed selected by its authored operand.
-    When: Execute its rectangular pattern, reopen and edit three parameters.
+    When: Execute its rectangular pattern, reopen and independently edit dimensions.
     Then: Retain one closed receiver, exact feature history and four stations.
     """
     output, command = native_case(f"applied_additive_{kind}")
@@ -160,7 +160,11 @@ def _verify(forge, backend, query, kind, height, px, py, wall=2):
         base_volume = 12000
         x0, y0 = -20, -10
     area = (
-        math.pi * (9 - 1.25**2) if annulus else math.pi * 9 if kind == "cylinder" else 24
+        math.pi * (9 - 1.25**2)
+        if annulus
+        else math.pi * 9
+        if kind == "cylinder"
+        else 24
     )
     assert body.volume_mm3 == pytest.approx(
         base_volume + 4 * area * height, abs=1e-4, rel=0
