@@ -21,19 +21,6 @@ on:
       - "docs/dhf/requirements/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - "tools/src/forge_dev_tools/pages/**"
-      - "modules/common/**"
-      - "modules/verification/**"
-      - "modules/documentation/**"
-      - "modules/archive/**"
-      - "modules/pages/**"
-      - "tools/src/forge_dev_tools/modeling_render.py"
-      - ".github/actions/render-pages/**"
-      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
@@ -90,7 +77,8 @@ jobs:
           path: build/site/public/
 
   render-preview:
-    if: github.event_name == 'pull_request'
+    # Permanent publication is owned by the trusted main workflow.
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref_name == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -111,29 +99,3 @@ jobs:
           name: pages-preview
           path: build/site/public/
 
-  publish:
-    if: github.event_name != 'pull_request' && (github.ref_name == 'main' || github.ref_name == 'dev')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pages: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-          fetch-tags: false
-      - name: Fetch exact Pages inputs
-        env:
-          PYTHONPATH: modules/pages/src
-        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
-      - uses: ./.github/actions/render-pages
-      - name: Publish generated gh-pages branch
-        run: python -m forge_dev_tools.pages.publish --repo . --site build/site/public
-      - name: Request Pages hosting refresh if enabled
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
-            echo "::warning::Hosting refresh unavailable. The gh-pages branch is published; enable branch-based Pages or check Pages permissions."
-          fi
