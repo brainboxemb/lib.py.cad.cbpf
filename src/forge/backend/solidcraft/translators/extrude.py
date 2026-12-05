@@ -10,6 +10,7 @@ from forge.backend.solidcraft.translators.datum import (
     plan_extrusion_datum,
 )
 from forge.backend.solidcraft.translators.parameters import native_scalar
+from forge.backend.solidcraft.translators.primitives2d.text import require_text_sketch
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.profile_selection import (
@@ -17,7 +18,7 @@ from forge.ir.profile_selection import (
     PointProfileSelectionIR,
 )
 from forge.ir.scalar import ScalarIR, add_scalar
-from forge.ir.shape import Face, Reference
+from forge.ir.shape import Reference
 from forge.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
@@ -26,7 +27,6 @@ from forge.ir.sketch import (
     Rectangle2DIR,
     SketchEntityIR,
     SketchIR,
-    Text2DIR,
 )
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
@@ -60,20 +60,16 @@ class ExtrudeTranslator:
             sketch = SketchIR(name, Plane.XY, entities)
         if not sketch.entities:
             raise _unsupported()
-        if any(isinstance(entity, Text2DIR) for entity in sketch.entities) and (
-            len(sketch.entities) != 1
-            or sketch.patterns
-            or not isinstance(sketch.plane, Face)
-            or intent.through_all
-            or intent.profiles is not None
-            or intent.direction is Direction.BOTH
-            or isinstance(intent.distance, tuple)
-        ):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Text requires finite attached extrusion of one text entity.",
-                "backend_translation",
-            )
+        require_text_sketch(
+            sketch,
+            "Text requires finite attached extrusion of one text entity.",
+            unsupported_extent=(
+                intent.through_all
+                or intent.profiles is not None
+                or intent.direction is Direction.BOTH
+                or isinstance(intent.distance, tuple)
+            ),
+        )
         if intent.through_all:
             command = ExtrudeCommand(None, "negative", through_all=True)
         elif isinstance(intent.distance, ScalarIR):

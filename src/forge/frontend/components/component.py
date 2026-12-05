@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 from functools import wraps
@@ -39,7 +39,6 @@ from forge.ir.component import (
     ComponentIR,
     OccurrenceDatum,
     OccurrenceIR,
-    OwnerObject,
     PlacementIR,
     RelativePlacementIR,
     definition_of,
@@ -228,8 +227,6 @@ class Component:
         child: OccurrenceDatum | None = None,
     ) -> Component:
         """Place a local bottom datum on another occurrence, without a joint."""
-        if child is None:
-            child = self.datum(Anchor.BOTTOM)
         _relative_place(self, "on", target, child, x, y)
         return self
 
@@ -375,8 +372,6 @@ class Occurrence:
         child: OccurrenceDatum | None = None,
     ) -> Occurrence:
         """Place a local bottom datum on another occurrence, without a joint."""
-        if child is None:
-            child = self.datum(Anchor.BOTTOM)
         _relative_place(self, "on", target, child, x, y)
         return self
 
@@ -625,6 +620,40 @@ class ComponentFactory(Protocol[_FactoryT]):
         ...
 
 
+def ordered_occurrence_roots(
+    roots: Iterable[object],
+    *,
+    selected: tuple[Component | Occurrence, ...] | None = None,
+) -> tuple[ComponentIR | OccurrenceIR | PlacementIR, ...]:
+    """Read completed occurrence roots and their actions in authored order."""
+    ordered = tuple(roots)
+    chosen: dict[int, ComponentIR | OccurrenceIR] = {}
+    if selected is not None:
+        handles = {id(obj): obj for obj in ordered}
+        for member in selected:
+            if handles.get(id(member)) is not member:
+                raise ForgeError(
+                    "INVALID_ASSEMBLY_MEMBER",
+                    "Select assembly members in the active design root.",
+                    "model_load",
+                )
+            chosen[id(member)] = member.to_ir()
+    targets = {id(intent) for intent in chosen.values()}
+    objects: list[ComponentIR | OccurrenceIR | PlacementIR] = []
+    for obj in ordered:
+        if isinstance(obj, PlacementIR):
+            if selected is None or id(obj.target) in targets:
+                objects.append(obj)
+        elif selected is not None:
+            if id(obj) in chosen:
+                objects.append(chosen[id(obj)])
+        elif isinstance(obj, Component) and obj._intent is not None:
+            objects.append(obj._intent)
+        elif isinstance(obj, Occurrence):
+            objects.append(obj.to_ir())
+    return tuple(objects)
+
+
 def _component_factory(
     cls: type, definition_name: str | None, owner_type: type[_ComponentT]
 ) -> ComponentFactory[_ComponentT]:
@@ -747,10 +776,12 @@ def _relative_place(
     receiver: Component | Occurrence,
     mode: str,
     support: OccurrenceDatum,
-    child: OccurrenceDatum,
+    child: OccurrenceDatum | None,
     x: Scalar = 0,
     y: Scalar = 0,
 ) -> None:
+    if mode == "on" and child is None:
+        child = receiver.datum(Anchor.BOTTOM)
     if active_sketch() is not None:
         raise ForgeError(
             "INVALID_PLACEMENT_TARGET",
@@ -759,7 +790,10 @@ def _relative_place(
         )
     require_copy_source(receiver)
     relative = RelativePlacementIR(
-        mode, support, child, (dimension_value(x), dimension_value(y))
+        mode,
+        support,
+        cast(OccurrenceDatum, child),
+        (dimension_value(x), dimension_value(y)),
     )
     if relative.child.path[0] is not receiver.to_ir():
         raise ForgeError(
@@ -767,15 +801,7 @@ def _relative_place(
             "Child datum must belong to the receiving occurrence.",
             "model_definition",
         )
-    objects: list[OwnerObject] = []
-    for obj in active_owner_roots():
-        if isinstance(obj, Component) and obj._intent is not None:
-            objects.append(obj._intent)
-        elif isinstance(obj, Occurrence):
-            objects.append(obj.to_ir())
-        elif isinstance(obj, PlacementIR):
-            objects.append(obj)
-    action = resolve_relative(relative, tuple(objects))
+    action = resolve_relative(relative, ordered_occurrence_roots(active_owner_roots()))
     register_placement(receiver, action)
 
 

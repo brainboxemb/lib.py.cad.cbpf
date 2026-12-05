@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, fields
 from dataclasses import field as dataclass_field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar, Literal, cast
 
 from forge.ir.coordinates import ScalarValue, coordinate
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
@@ -24,14 +24,20 @@ if TYPE_CHECKING:
 class BossIR:
     """A cylindrical support with an optional blind screw bore."""
 
-    diameter: ScalarValue
-    height: ScalarValue
-    hole_diameter: ScalarValue | None = None
-    direction: XYZ | None = None
+    kind: ClassVar[Literal["boss"]] = "boss"
+
+    diameter: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    height: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    hole_diameter: ScalarValue | None = dataclass_field(
+        default=None, metadata={"plastic_role": "optional_dimension"}
+    )
+    direction: XYZ | None = dataclass_field(
+        default=None, metadata={"plastic_role": "optional_vector"}
+    )
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
-        _validate(self, ("diameter", "height", "hole_diameter"), ("direction",))
+        _validate(self)
         if self.hole_diameter is not None and scalar_value(
             self.hole_diameter
         ) >= scalar_value(self.diameter):
@@ -42,48 +48,58 @@ class BossIR:
 class LipIR:
     """A band on a shelled opening rim."""
 
-    width: ScalarValue
-    height: ScalarValue
+    kind: ClassVar[Literal["lip"]] = "lip"
+
+    width: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    height: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
-        _validate(self, ("width", "height"), ())
+        _validate(self)
 
 
 @dataclass(frozen=True)
 class RestIR:
     """A round or elongated plastic support."""
 
-    width: ScalarValue
-    height: ScalarValue
-    length: ScalarValue | None = None
-    along: XYZ | None = None
-    direction: XYZ | None = None
+    kind: ClassVar[Literal["rest"]] = "rest"
+
+    width: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    height: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    length: ScalarValue | None = dataclass_field(
+        default=None, metadata={"plastic_role": "optional_dimension"}
+    )
+    along: XYZ | None = dataclass_field(
+        default=None, metadata={"plastic_role": "optional_vector"}
+    )
+    direction: XYZ | None = dataclass_field(
+        default=None, metadata={"plastic_role": "optional_vector"}
+    )
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
-        _validate(self, ("width", "height", "length"), ("along", "direction"))
+        _validate(self)
 
 
 @dataclass(frozen=True)
 class SnapFitIR:
     """A cantilever and its hook, with editable dimensions."""
 
-    length: ScalarValue
-    thickness: ScalarValue
-    width: ScalarValue
-    catch_depth: ScalarValue
-    catch_length: ScalarValue
-    hook: XYZ
-    direction: XYZ | None = None
+    kind: ClassVar[Literal["snapfit"]] = "snapfit"
+
+    length: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    thickness: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    width: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    catch_depth: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    catch_length: ScalarValue = dataclass_field(metadata={"plastic_role": "dimension"})
+    hook: XYZ = dataclass_field(metadata={"plastic_role": "vector"})
+    direction: XYZ | None = dataclass_field(
+        default=None, metadata={"plastic_role": "optional_vector"}
+    )
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
-        _validate(
-            self,
-            ("length", "thickness", "width", "catch_depth", "catch_length"),
-            ("hook", "direction"),
-        )
+        _validate(self)
         if scalar_value(self.catch_length) >= scalar_value(self.length):
             raise _invalid("Catch length must be shorter than the arm.")
         if self.direction is not None and abs(dot(self.direction, self.hook)) > 1e-7:
@@ -137,17 +153,15 @@ class PlasticIR(SourceOperationIR):
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored geometry without native identities."""
-        spec: dict[str, object] = {}
-        for field in fields(self.feature):
-            value = getattr(self.feature, field.name)
-            if value is not None:
-                spec[field.name] = (
-                    list(value) if isinstance(value, tuple) else dimension_dict(value)
-                )
+        dimensions, vectors = plastic_arguments(self.feature)
+        spec: dict[str, object] = {
+            name: dimension_dict(value) for name, value in dimensions
+        }
+        spec.update((name, list(value)) for name, value in vectors)
         result: dict[str, object] = {
             "type": "plastic",
             "source": self.source.to_dict(),
-            "kind": type(self.feature).__name__.removesuffix("IR").lower(),
+            "kind": self.feature.kind,
             "feature": spec,
             "position": list(self.position),
         }
@@ -156,24 +170,37 @@ class PlasticIR(SourceOperationIR):
         return result
 
 
-def _validate(
-    feature: PlasticSpec, dimensions: tuple[str, ...], vectors: tuple[str, ...]
-) -> None:
-    for name in dimensions:
-        value = getattr(feature, name)
-        if value is None and (
-            name == "hole_diameter"
-            or (name == "length" and isinstance(feature, RestIR))
-        ):
+def plastic_arguments(
+    feature: PlasticSpec,
+) -> tuple[tuple[tuple[str, ScalarValue], ...], tuple[tuple[str, XYZ], ...]]:
+    """Read the exact typed spec fields, omitting only absent optional values."""
+    dimensions: list[tuple[str, ScalarValue]] = []
+    vectors: list[tuple[str, XYZ]] = []
+    for field in fields(feature):
+        role = field.metadata["plastic_role"]
+        value = getattr(feature, field.name)
+        if value is None:
             continue
-        object.__setattr__(feature, name, positive_scalar_dimension(value, name))
-    for name in vectors:
+        if role in ("dimension", "optional_dimension"):
+            dimensions.append((field.name, cast(ScalarValue, value)))
+        else:
+            vectors.append((field.name, cast(XYZ, value)))
+    return tuple(dimensions), tuple(vectors)
+
+
+def _validate(feature: PlasticSpec) -> None:
+    for field in fields(feature):
+        name = field.name
+        role = field.metadata["plastic_role"]
         value = getattr(feature, name)
-        if value is None and name != "hook":
+        if value is None and role in ("optional_dimension", "optional_vector"):
             continue
-        if not isinstance(value, tuple) or len(value) != 3:
-            raise _invalid(f"Expected a nonzero XYZ {name} vector.")
-        object.__setattr__(feature, name, Vector(*value).unit_vector())
+        if role in ("dimension", "optional_dimension"):
+            object.__setattr__(feature, name, positive_scalar_dimension(value, name))
+        else:
+            if not isinstance(value, tuple) or len(value) != 3:
+                raise _invalid(f"Expected a nonzero XYZ {name} vector.")
+            object.__setattr__(feature, name, Vector(*value).unit_vector())
 
 
 def _invalid(message: str) -> ForgeError:
