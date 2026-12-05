@@ -137,7 +137,10 @@ def _blank(depth):
 
 
 def _edit(backend, query, name, value):
-    response = query(backend, "parameters.change", {"name": name, "expression": value})
+    unit = "deg" if name.endswith("_deg") else "mm"
+    response = query(
+        backend, "parameters.change", {"name": name, "expression": f"{value} {unit}"}
+    )
     assert response["errors"] == [], name
 
 
