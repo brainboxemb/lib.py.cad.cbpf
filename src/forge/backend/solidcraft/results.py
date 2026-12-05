@@ -55,7 +55,8 @@ def validate_transition(
     join_required: bool = False,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
-    observed = None
+    observed: BodyResponse | None = None
+    identities: tuple[str, ...]
     if isinstance(command, RenameBodyCommand):
         if (
             response.get("body") != target

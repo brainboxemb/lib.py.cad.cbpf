@@ -121,6 +121,7 @@ def test_result_bodies_reject_invalid_combine_effect(patch, message):
     assert caught.value.phase == "backend_execution"
 
 
+@pytest.mark.verifies("VER-BMIRROR-PURE-RESULT", id="TEST-BMIRROR-PURE-RESULT")
 def test_dependent_mirror_removal_cannot_change_an_unrelated_body():
     """Given: A known mirrored survivor and a response changing a third body.
     When: Validate removal of the mirrored source.
@@ -240,6 +241,7 @@ def test_rename_response_has_its_own_exact_identity_contract():
         ((0,), [], ("Target",)),
     ],
 )
+@pytest.mark.verifies("VER-SOLPAT-RESULT-EFFECT", id="TEST-SOLPAT-RESULT-EFFECT")
 def test_pattern_result_cardinality_is_defined_by_its_actual_source_mode(
     feature_sources, created, expected
 ):

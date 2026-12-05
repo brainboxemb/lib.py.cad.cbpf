@@ -1,5 +1,7 @@
 """Preserve the exact typed plan boundary during native lowering extraction."""
 
+import pytest
+
 from forge.backend.solidcraft.commands import BoxCommand, MoveCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import RenameBodyCommand
@@ -19,6 +21,7 @@ def test_moved_plan_values_preserve_class_identity():
     assert shape.PlannedCommand is plan.PlannedCommand
 
 
+@pytest.mark.verifies("VER-BMIRROR-EXACT-PLAN", id="TEST-BMIRROR-EXACT-PLAN")
 def test_named_mirror_plan_preserves_exact_source_and_survivor():
     """Given: A named moved box and its named reflected result.
     When: Plan the native reflection followed by a relative move.

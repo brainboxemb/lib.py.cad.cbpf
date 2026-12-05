@@ -155,3 +155,9 @@ verifications:
     method: "Repeat a direct cylinder, rectangle extrusion, plate annulus and rounded shell inner-floor annulus; reopen and independently edit height and both pitches, plus shell wall thickness."
     criteria:
       - "One native target-bound join and one pattern use the exact observed seed name, not body copies or combine; one closed receiver has exact independent volume, bounds and four stations including blind annular bores; saved edits regenerate and restore."
+  - id: VER-SOLPAT-RESULT-EFFECT
+    verifies: [BKS-SC-SOLPAT-BODY, BKS-SC-SOLPAT-FEATURE]
+    owner: unit.backend
+    method: "Validate independent native observations for a three-count body or feature pattern."
+    criteria:
+      - "Body mode retains the receiver plus two new identities; feature mode retains one receiver; wrong cardinality is rejected in both modes."
