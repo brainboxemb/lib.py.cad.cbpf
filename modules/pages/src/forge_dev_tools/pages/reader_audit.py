@@ -72,7 +72,7 @@ def expected_matrix(
         )
         families.append((family, targets))
     observed = data.get("verification")
-    rows = []
+    rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
     for record in specs["verifications"]:
         identifier = record["id"]
         linked = [
