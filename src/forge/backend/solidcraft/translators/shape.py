@@ -16,7 +16,7 @@ from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.named_edges import NamedPick, plan_named_member
 from forge.backend.solidcraft.pattern_alignment import native_alignment
-from forge.backend.solidcraft.presentation import presentation_shapes
+from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.loft import LoftPlan, translate_loft
 from forge.backend.solidcraft.translators.parameters import native_scalar
@@ -32,6 +32,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
 from forge.backend.solidcraft.translators.revolve import RevolvePlan, translate_revolve
+from forge.ir.component import ComponentIR
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
@@ -144,7 +145,7 @@ class ShapeTranslator:
         return self.plan_model(model)[0]
 
     def plan_model(
-        self, model: ModelIR
+        self, model: ModelIR, *, owner: ComponentIR | None = None
     ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
         """Return ordered commands and the final result index of each root."""
         commands: list[PlannedCommand] = []
@@ -210,7 +211,11 @@ class ShapeTranslator:
                     )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
-        expected = {id(shape) for shape in presentation_shapes(model)}
+        expected = {
+            id(shape)
+            for shape in presentation_owners(model)
+            if isinstance(shape, ShapeIR)
+        }
         assigned = {
             step.presentation_owner
             for step in commands
@@ -220,6 +225,10 @@ class ShapeTranslator:
             raise _copy_error(
                 "Presentation must belong to an exact final body or copy source."
             )
+        if owner is not None and (
+            owner.material is not None or owner.appearance is not None
+        ):
+            _component_presentation(commands, roots, owner)
         return commands, tuple(roots)
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
@@ -1075,6 +1084,30 @@ def _composed_cut_leaves(
         if left is not None and right is not None:
             return left + right
     return None
+
+
+def _component_presentation(
+    commands: list[PlannedCommand], roots: list[int], owner: ComponentIR
+) -> None:
+    """Resolve explicit inherited annotations before applying owner defaults."""
+    explicit: list[tuple[MaterialIR | None, str | None]] = []
+    for index, step in enumerate(commands):
+        inherited = explicit[step.target] if step.target is not None else (None, None)
+        material = step.material or inherited[0]
+        appearance = step.appearance or inherited[1]
+        explicit.append((material, appearance))
+        if index not in roots:
+            continue
+        if (
+            isinstance(step.command, PatternCommand)
+            and not step.command.feature_sources
+        ):
+            raise _copy_error("Component presentation requires single-body roots.")
+        commands[index] = replace(
+            step,
+            material=material or owner.material,
+            appearance=appearance or owner.appearance,
+        )
 
 
 def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:

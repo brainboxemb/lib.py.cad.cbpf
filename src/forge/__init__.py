@@ -43,6 +43,7 @@ from forge.frontend.components.component import ChildReference, Occurrence, comp
 from forge.frontend.features.feature import Feature, feature
 from forge.frontend.loft import Loft
 from forge.frontend.parameters import Parameter, half, midpoint, num
+from forge.frontend.presentation import Material
 from forge.frontend.primitives3d import (
     CounterboreHole,
     CountersinkHole,
@@ -126,6 +127,7 @@ __all__ = [
     "Faces",
     "ForgeError",
     "Feature",
+    "Material",
     "Parameter",
     "Occurrence",
     "Plane",

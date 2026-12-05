@@ -73,7 +73,7 @@ from forge.backend.solidcraft.named_edges import (
 from forge.backend.solidcraft.presentation import (
     PresentationCommand,
     apply_presentation,
-    presentation_shapes,
+    presentation_owners,
     validate_existing_material,
 )
 from forge.backend.solidcraft.session import SolidCraftSession
@@ -311,6 +311,7 @@ class SolidCraftBackend(Backend):
         parent: int = 0,
         direct_bodies: list[str] | None = None,
         configuration_names: dict[int, tuple[int, str]] | None = None,
+        owner: ComponentIR | None = None,
     ) -> ExecutionResult:
         """Realize root scopes separately and bind observed native component IDs."""
         session = self._require_session()
@@ -415,6 +416,7 @@ class SolidCraftBackend(Backend):
                     component_id,
                     child_bodies,
                     configuration_names,
+                    component,
                 )
                 local = nested.created_bodies
                 owned = tuple(child_bodies)
@@ -425,7 +427,7 @@ class SolidCraftBackend(Backend):
                 placements.extend(nested.placements)
             else:
                 local, local_sketches, local_features = self._execute_solids(
-                    group, configuration_names=configuration_names
+                    group, configuration_names=configuration_names, owner=owner
                 )
                 owned = local
                 if direct_bodies is not None:
@@ -468,7 +470,9 @@ class SolidCraftBackend(Backend):
             tuple(placements),
         )
 
-    def _validate_owner_plans(self, model: ModelIR) -> None:
+    def _validate_owner_plans(
+        self, model: ModelIR, owner: ComponentIR | None = None
+    ) -> None:
         """Validate every solid/planar group before native edits."""
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
         groups: list[ModelIR] = []
@@ -478,18 +482,18 @@ class SolidCraftBackend(Backend):
                     groups.append(ModelIR(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
-                    self._validate_owner_plans(ModelIR(obj.objects))
+                    self._validate_owner_plans(ModelIR(obj.objects), obj)
             else:
                 roots.append(obj)
         if roots:
             groups.append(ModelIR(tuple(roots)))
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
-            self._shape_translator.plan_model(group)
+            self._shape_translator.plan_model(group, owner=owner)
 
     def _validate_materials(self, model: ModelIR) -> None:
         """Reject conflicting authored material definitions before native edits."""
-        annotated = tuple(presentation_shapes(model))
+        annotated = tuple(presentation_owners(model))
         if not annotated:
             return
         definitions: dict[str, MaterialIR] = {}
@@ -607,10 +611,11 @@ class SolidCraftBackend(Backend):
         model: ModelIR,
         *,
         configuration_names: dict[int, tuple[int, str]] | None = None,
+        owner: ComponentIR | None = None,
     ) -> tuple[tuple[str, ...], tuple[int, ...], tuple[int, ...]]:
         """Execute one local solid plan using existing body identity binding."""
         session = self._require_session()
-        plan, roots = self._shape_translator.plan_model(model)
+        plan, roots = self._shape_translator.plan_model(model, owner=owner)
         self._shell_faces.clear()
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
