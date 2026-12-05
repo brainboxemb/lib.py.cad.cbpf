@@ -154,3 +154,25 @@ policy. The first implementation slice:
 No new merge gate, new milestone, duplicated command framework, or
 change to accepted evidence. Compare the candidate orientation paths,
 test results, and remaining gaps before extending the next slice.
+
+### D5.2 — Experiment and exact native reproduction (operational pilot)
+
+D5.1 source-route is now demonstrated against S103 candidate merge
+c4b90a632e72cfb3834bcaa17a0b0e30a9a29f86 (run 47568934764):
+setup succeeded, 49 Box cases passed, a seeded shared zero-dimension
+regression failed exactly six cases, all 49 passed after restoring the
+bytes, static/unit and docs preflight passed. No product files changed.
+
+Extend the approved operational pilot with two narrowly scoped actions:
+inspect a real model's neutral intent through the existing python -m
+forge CLI, and reproduce one exact native pytest node in an explicitly
+new developer evidence directory. Reuse build/runtime preparation,
+qualification scope, existing fixtures, trace observation and exact JUnit
+identity. A source-only collection guard must reject a whole module or a
+parameterized group before pulling CAD. Exclude retired/unmapped modules.
+Allow dirty development intent but record it explicitly; all outputs
+are exploratory and never accepted qualification. No change to product
+CLI, test assertions, main runner or accepted evidence. Separate native
+pilot from the source-only guide checks; a Markdown-only edit must not
+need CAD to validate its content. Verify actual Box native result,
+runtime launch, trace digest and source identity, or report the gap.
