@@ -23,6 +23,7 @@ class ComponentIR:
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
+    assembly: bool = False
 
     def __post_init__(self) -> None:
         """Validate the limited first component contract."""
@@ -45,6 +46,19 @@ class ComponentIR:
                 "model_definition",
             )
 
+        if type(self.assembly) is not bool or (
+            self.assembly
+            and not all(
+                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+                for obj in self.objects
+            )
+        ):
+            raise ForgeError(
+                "INVALID_ASSEMBLY_MEMBER",
+                "Named assemblies contain independent occurrences only.",
+                "model_definition",
+            )
+
         if self.material is not None and not isinstance(self.material, MaterialIR):
             raise ForgeError(
                 "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
@@ -60,6 +74,8 @@ class ComponentIR:
             "name": self.name,
             "objects": owner_dict(self.objects),
         }
+        if self.assembly:
+            result["assembly"] = True
         if self.occurrence_name is not None:
             result["occurrence_name"] = self.occurrence_name
         if self.material is not None:
