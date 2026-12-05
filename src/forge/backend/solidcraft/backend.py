@@ -1136,7 +1136,10 @@ class SolidCraftBackend(Backend):
             if expected is not None and identities != (expected,):
                 if native_owner is None:
                     raise self._invalid("Native body did not preserve requested name.")
-                if isinstance(command, (MirrorCommand, CopyBodyCommand)) or target is None:
+                if (
+                    isinstance(command, (MirrorCommand, CopyBodyCommand))
+                    or target is None
+                ):
                     if len(identities) != 1:
                         raise self._invalid("Expected one observed named body.")
                     self._verify_native_body_owner(native_owner, identities[0])
