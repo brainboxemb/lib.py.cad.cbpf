@@ -241,6 +241,90 @@ user can debug a backend dependency when its source mapping is unknown.
 The human must be able to inspect and run the same workflow without
 depending on an agent's explanation.
 
+### 6.4 Concrete common entry point and human page design (pilot review)
+
+The working prototype and measured results are documented in
+[the pilot report](../research/documentation-context-pilot.md).
+The human and agent flows should use the same normalized source data,
+not different maintained documentation sets.
+
+Proposed developer navigation (Current, separate from model-author
+documentation and immutable Development History):
+
+    Development
+      Start a change
+        How to change an API or fix behavior
+        How to choose verification and run qualification
+      Understand a feature
+        Task / design intent / constraints
+        API and implementation source links
+        Functional / backend behavior and verification
+      Review a change
+        Issue, approved delta and exact source diff
+        Impact and qualification, remaining gaps
+      Investigate a failure
+        Test node, obligation, expected versus actual
+        Exact run, runtime, logs and available traces
+        Reproduction prerequisites and command
+      Architecture and design decisions
+
+These are task entry points, not another hierarchy of normative records.
+The feature view begins with purpose and constraints, not a table of
+SPEC/BKS/VER IDs. IDs and exact source paths remain accessible in the
+details. The reviewer sees the same contract changes and evidence the
+agent used; the human must not need to ask the agent to explain which
+source it chose. Use the existing Hugo Current site and shared design
+system; do not create a second website or a separate documentation
+database. Exact accepted evidence belongs to its qualified revision.
+
+Example human task: "Change Box dimension validation". The developer
+starts with the Box task view or a generated context query. The current
+SPEC-BOX-DIMENSIONS, VER-BOX-API-DIMENSIONS and test_invalid_dimensions
+are directly linked. If native anchor expressions are unchanged, the
+backend placement obligation is reviewed but need not be edited. The
+existing change records why, the code/contract diff records what, and
+qualification records the outcome. A reviewer can independently follow
+the exact same paths. This is a walkthrough of the task, not authorization
+to change Box.
+
+Example debugging task: start from TEST-BOX-NATIVE-GEOMETRY. The actual
+S100 audit followed the logical test, exact node ID, VER, SPEC, JUnit
+report and recorded SolidCraft measure response. The expected and
+observed values matched. The normalized test record does not expose
+the actual session trace location: a developer had to discover it via
+the fixture/workspace. This is a concrete improvement target for the
+human debugging flow. A link to a guessed trace is worse than an
+explicit unavailable state.
+
+### 6.5 Generated-output-first agent flow
+
+Test both of these starting surfaces using the same semantic inputs:
+
+- Direct source query on the active checkout (already prototyped);
+  it resolves exact paths/lines and does not require existing build
+  evidence.
+- A generated task index and selected context output from an exact
+  revision. The index needs only operation/family identity, concise
+  purpose, location of the generated reading view and source revision.
+  It is a navigation aid, not a second API inventory to maintain.
+  The selected view links to the real source, not to another generated
+  copy. If the task involves a different or dirty checkout, regenerate
+  current source context; never apply stale generated guidance blindly.
+
+The first pilot measured roughly 1–1.6 s for a source query on CI.
+Repeated queries currently rescan the canonical inventory; an optional
+generated index/bundle may avoid this for clean revisions. Evaluate
+that against direct query rather than introducing a cache/service by
+default. Dirty source must not be hidden behind a cached clean index.
+
+The first format measurements support grouped Markdown for a readable
+task view and compact JSON for tool consumption as a hypothesis. YAML
+and compact JSON have similar full-context byte counts here, and
+grouped Markdown is competitive for larger contexts. Progressive
+scope and disclosure produce the more significant reduction. No
+independent model/tokenizer benchmark or human participant comparison
+has yet established a final winner.
+
 ## 7. Integrate with the actual change workflow
 
 1. **Orient:** classify request (behavior, API, backend, internal
