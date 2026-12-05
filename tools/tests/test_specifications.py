@@ -64,6 +64,9 @@ def test_configuration_reader_starts_with_exact_example(tmp_path: Path) -> None:
     guide = (tmp_path / "modeling-guide/index.md").read_text(encoding="utf-8")
     assert "Create two sizes of the same plate" in guide
     assert "../specifications/features/configuration/" in guide
+    card = next(line for line in guide.splitlines() if "forge-route " in line)
+    assert "\\n" not in card
+    assert "not a second body." in card
     assert "model.configure(" not in guide
     assert "TEST-" not in guide
     assert "SPEC-" not in guide

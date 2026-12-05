@@ -913,9 +913,10 @@ def _modeling_guide(folder: Path, data: dict[str, Any]) -> bool:
         ):
             continue
         target = f"../specifications/{family['key']}/"
+        overview = " ".join(guide["overview"].split())
         args = " ".join(
             json.dumps(value, ensure_ascii=False)
-            for value in (target, guide["example_title"], guide["overview"])
+            for value in (target, guide["example_title"], overview)
         )
         cards.extend([f"{{{{< forge-route {args} >}}}}", ""])
     if not cards:

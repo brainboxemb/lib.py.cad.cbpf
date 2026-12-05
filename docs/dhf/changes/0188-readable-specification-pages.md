@@ -115,3 +115,19 @@ for candidate specification and Modeling Guide pages, checking internal
 page paths, fragments and duplicate IDs. Keep this check at Pages rendering,
 not as an additional CAD execution gate. Existing VER and SPEC anchors and
 exact source links remain unchanged.
+
+## Latest navigation visual review
+
+Run 47513987342 produced source-only candidate artifact 15929678924.
+An independent HTML audit of the candidate landing, guide and 26
+specification pages found zero broken local links or duplicate IDs,
+including 192 backend-fragment references (all page links, including
+the navigation shell, were counted). Offline Chromium rendering of
+the original generated HTML and compiled CSS at 1440 px and 390 px,
+in light and dark styling, showed one H1 and no document overflow.
+The Modeling Guide card revealed a literal escaped newline from the
+multiline YAML overview. Normalize whitespace in the card description
+only; preserve the authored overview and full family page. Add a
+regression to the existing Configuration reader test. Offline review
+does not exercise the theme scripts or live browser navigation; review
+the exact successful candidate with native PNGs separately.

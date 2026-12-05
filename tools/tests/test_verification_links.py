@@ -124,9 +124,7 @@ def test_real_pytest_sidecar_matches_pass_fail_skip_and_parameter_ids(
 
 
 @pytest.mark.parametrize("layer", ["unit", "backend"])
-def test_real_pytest_collection_uses_dhf_authority(
-    tmp_path: Path, layer: str
-) -> None:
+def test_real_pytest_collection_uses_dhf_authority(tmp_path: Path, layer: str) -> None:
     """Retain exact marked evidence after relocating the formal sources."""
     _source(tmp_path, "import pytest\n" + MARK + "\ndef test_case(): pass\n")
     (tmp_path / "pyproject.toml").write_text(

@@ -147,3 +147,12 @@ for candidate specifications and Modeling Guide (artifact 15929678924).
 That verifies the previously missing anchors at this candidate; it
 does not replace the failed primary evidence join or a visual review
 of the latest navigation.
+
+The first correction run 47516029817 passed 246 tooling cases (both
+new DHF cases included), 9 unchanged skips, all unit and integration
+tests, and the collection join for the available non-native evidence.
+Ruff identified one test signature formatting difference; the native
+runtime was correctly blocked by the cheap format gate, causing the
+dependent evidence-only API assertion to fail. Apply the exact Ruff
+diff; no native execution or successful full qualification is claimed
+for this run.
