@@ -4,16 +4,12 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.core.references import local_owner_orientation
-from forge.backend.solidcraft.commands import (
-    CombineCommand,
-    MoveCommand,
-)
+from forge.backend.solidcraft.commands import CombineCommand, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
-from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.naming import CopyBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
-from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from forge.backend.solidcraft.translators.loft import translate_loft
@@ -37,8 +33,8 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
 from forge.backend.solidcraft.translators.revolve import translate_revolve
+from forge.backend.solidcraft.translators.transforms import plan_transform
 from forge.ir.component import ComponentIR
-from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
 from forge.ir.model import ModelIR
@@ -46,7 +42,7 @@ from forge.ir.operations.history import material_dependencies
 from forge.ir.presentation import MaterialIR
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR
 from forge.ir.revolve import RevolveIR
-from forge.ir.scalar import ScalarIR, add_scalar
+from forge.ir.scalar import add_scalar
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -70,7 +66,6 @@ from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces, Plane
 from forge.shared.geometry.frame import Frame
-from forge.shared.geometry.rotation import about_point
 
 
 class ShapeTranslator:
@@ -420,71 +415,12 @@ class ShapeTranslator:
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
             )
-        if isinstance(geometry, BodyRotateIR):
-            source = self._realize(geometry.source, (0, 0, 0), commands, copies)
-            pivot = geometry.source.origin_coordinates()
-            if any(isinstance(value, ScalarIR) for value in (*geometry.angles, *pivot)):
-                native_pivot = (
-                    native_scalar(pivot[0]),
-                    native_scalar(pivot[1]),
-                    native_scalar(pivot[2]),
-                )
-                result = source
-                axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-                for axis, angle in zip(axes, geometry.angles, strict=True):
-                    if angle != 0:
-                        rotation = RotateCommand(
-                            None,
-                            axis=axis,
-                            angle=native_scalar(angle, "deg"),
-                            origin=native_pivot,
-                        )
-                        commands.append(PlannedCommand(rotation, result))
-                        result = len(commands) - 1
-            else:
-                x, y, z = geometry.angles
-                matrix = about_point(
-                    (literal_dimension(x), literal_dimension(y), literal_dimension(z)),
-                    (
-                        literal_dimension(pivot[0]),
-                        literal_dimension(pivot[1]),
-                        literal_dimension(pivot[2]),
-                    ),
-                )
-                commands.append(PlannedCommand(RotateCommand(matrix), source))
-                result = len(commands) - 1
-            if position != (0, 0, 0):
-                commands.append(PlannedCommand(MoveCommand(position, None), result))
-                result = len(commands) - 1
-            return result
-        if isinstance(geometry, BodyRenameIR):
-            source = self._realize(geometry.source, position, commands, copies)
-            if geometry.source.name == geometry.name:
-                return source
-            commands.append(PlannedCommand(RenameBodyCommand(geometry.name), source))
-            return len(commands) - 1
-        if isinstance(geometry, BodyMirrorIR):
-            source = self._realize(geometry.source, (0, 0, 0), commands, copies)
-            if shape.name is not None:
-                # A removed body's name remains reserved by its history.
-                # Rename the source before reflecting it, then create the
-                # native mirror directly under the released authored name.
-                temporary = copies.mirror_source_name(shape.name, len(commands))
-                commands.append(PlannedCommand(RenameBodyCommand(temporary), source))
-                source = len(commands) - 1
-            commands.append(
-                PlannedCommand(
-                    MirrorCommand(geometry.plane, result_name=shape.name),
-                    source,
-                    expected_name=shape.name,
-                )
+        if isinstance(
+            geometry, (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR)
+        ):
+            return plan_transform(
+                shape, geometry, position, _PlanContext(self, commands, copies)
             )
-            mirrored = len(commands) - 1
-            commands.append(PlannedCommand(RemoveCommand(), source))
-            if position != (0, 0, 0):
-                commands.append(PlannedCommand(MoveCommand(position, None), mirrored))
-                return len(commands) - 1
-            return mirrored
         if isinstance(geometry, (PlasticIR, HoleIR, ShellIR, EdgeModifierIR)):
             return plan_modifier(
                 shape,
@@ -493,14 +429,6 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
-        if isinstance(geometry, BodyMoveIR):
-            source = self._realize(geometry.source, position, commands, copies)
-            dx, dy, dz = geometry.offset
-            move = MoveCommand(
-                (native_scalar(dx), native_scalar(dy), native_scalar(dz)), None
-            )
-            commands.append(PlannedCommand(move, source))
-            return len(commands) - 1
         if isinstance(geometry, RevolveIR):
             revolution = translate_revolve(geometry)
             revolve_command = replace(revolution.command, body_name=shape.name)
@@ -870,6 +798,9 @@ class _PlanContext:
 
     def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
         return self.copies.applied_results.get(id(node), ())
+
+    def mirror_source_name(self, name: str) -> str:
+        return self.copies.mirror_source_name(name, len(self.commands))
 
 
 def _composed_cut_leaves(

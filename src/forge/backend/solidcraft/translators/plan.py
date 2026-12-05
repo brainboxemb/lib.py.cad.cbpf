@@ -99,6 +99,10 @@ class PlanContext(Protocol):
         """Get the demanded ordered native feature span of an applied operation."""
         ...
 
+    def mirror_source_name(self, name: str) -> str:
+        """Reserve a deterministic temporary mirror source name."""
+        ...
+
 
 def planning_error(message: str) -> ForgeError:
     """Preserve the existing owner/copy planning diagnostic."""

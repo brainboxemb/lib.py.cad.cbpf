@@ -91,9 +91,7 @@ def plan_modifier(
             PlannedCommand(
                 ShellCommand(
                     native_scalar(geometry.thickness),
-                    tuple(
-                        Face(geometry.source, face) for face in geometry.open_faces
-                    ),
+                    tuple(Face(geometry.source, face) for face in geometry.open_faces),
                 ),
                 source,
                 expected_name=shape.name,
@@ -117,17 +115,13 @@ def plan_modifier(
             "backend_translation",
         )
     named_members = tuple(
-        plan_named_member(
-            geometry.source, member, position, translate
-        )
+        plan_named_member(geometry.source, member, position, translate)
         for member in members
     )
     groups = tuple(group for group, _ in named_members)
     picks = tuple(dict.fromkeys(pick for group in groups for pick in group))
     source = context.realize(geometry.source, position)
-    provenance, transforms = (
-        _named_origin(context, source) if picks else (None, ())
-    )
+    provenance, transforms = _named_origin(context, source) if picks else (None, ())
     return context.emit(
         PlannedCommand(
             EdgeModifierCommand(
@@ -157,9 +151,7 @@ def plan_modifier(
                 _face_pair(context, source, member.names, operations)
                 if operations
                 else None
-                for member, (_, operations) in zip(
-                    members, named_members, strict=True
-                )
+                for member, (_, operations) in zip(members, named_members, strict=True)
             ),
             named_source=provenance,
             named_transforms=transforms,

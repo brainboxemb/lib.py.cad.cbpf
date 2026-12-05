@@ -77,3 +77,7 @@ Extract native pattern lowering, including source ancestry, exact immediate addi
 ## B2b checkpoint
 
 Move native plastic, hole, shell and edge-modifier lowering together with their exact named/join edge provenance and hole option helpers. The family uses the same PlanContext, plus the existing injected extrusion translator for contour provenance; no raw mutable command list or copy state crosses the boundary. Preserve all exact metadata, diagnostics and original order. B1/B2a first gate 47559056193 stopped at three Ruff formatting differences (lint passed); apply those exact corrections before source qualification. No native run for these moves alone.
+
+## B3a checkpoint
+
+Move rigid transform and rename/mirror/remove lowering to its own owner. Extend PlanContext only for deterministic historical mirror source name reservation, reusing the existing copy plan. Preserve numeric matrix versus symbolic axis-angle behavior, adjacent exact mirror/remove and post-mirror move, and all metadata. No new geometry behavior. Source-only checkpoint with B2b.
