@@ -9,7 +9,7 @@ from enum import Enum
 from types import FunctionType
 from typing import Any
 
-from forge.frontend.parameters import Expression, Parameter, bind_parameter
+from forge.frontend.parameters import Expression, Parameter, bind_root_value
 from forge.shared.diagnostics import ForgeError
 
 Declaration = Callable[[Parameter], None]
@@ -61,14 +61,14 @@ def instantiate_component(
         values = _field_arguments(cls, args, kwargs)
         instance = cls()
         for name, value in values.items():
-            setattr(instance, name, _bind_value(name, value, declare))
+            setattr(instance, name, bind_root_value(name, value, declare))
         return instance
 
     if declare is None:
         return cls(*args, **kwargs)
     bound = _constructor_arguments(cls, args, kwargs)
     for name, value in bound.arguments.items():
-        bound.arguments[name] = _bind_value(name, value, declare)
+        bound.arguments[name] = bind_root_value(name, value, declare)
     return cls(*bound.args, **bound.kwargs)
 
 
@@ -183,12 +183,3 @@ def _class_fields(cls: type) -> dict[str, object]:
             else:
                 values.pop(name, None)
     return values
-
-
-def _bind_value(name: str, value: object, declare: Declaration | None) -> object:
-    if declare is None or name.startswith("_") or name.isupper():
-        return value
-    result = value if isinstance(value, Expression) else bind_parameter(name, value)
-    if isinstance(result, Parameter):
-        declare(result)
-    return result

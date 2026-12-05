@@ -9,6 +9,7 @@ from forge import (
     Left,
     LineBy,
     LineTo,
+    Parameter,
     Path2D,
     Polygon2D,
     Right,
@@ -129,3 +130,46 @@ def test_absolute_arc_matches_relative():
 def test_invalid_path(elements):
     with pytest.raises(ForgeError):
         Path2D(elements)
+
+
+def test_symbolic_coincident_closure_preserves_exact_parameter_identity():
+    """Given: Distinct equal-valued declarations at coincident endpoints.
+    When: Normalize the authored closed path.
+    Then: Reject the inconsistent symbolic closure.
+    """
+    start = Parameter("x_mm", 0)
+    end = Parameter("x_mm", 0)
+    assert start.ir is not end.ir
+    assert start.ir == end.ir
+    with pytest.raises(ForgeError, match="Symbolic coincident endpoints"):
+        Path2D(
+            [
+                Start(start, 0),
+                LineTo(10, 0),
+                LineTo(10, 10),
+                LineTo(0, 10),
+                LineTo(end, 0),
+                Close(),
+            ]
+        )
+
+
+def test_symbolic_explicit_closure_accepts_same_declaration():
+    """Given: The exact same editable declaration at coincident endpoints.
+    When: Normalize the authored closed path.
+    Then: Preserve declaration identity and four segments.
+    """
+    x = Parameter("x_mm", 0)
+    path = Path2D(
+        [
+            Start(x, 0),
+            LineTo(10, 0),
+            LineTo(10, 10),
+            LineTo(0, 10),
+            LineTo(x, 0),
+            Close(),
+        ]
+    )
+    contour = path.to_ir()
+    assert contour.vertices[0].point[0] is x.ir
+    assert len(contour.vertices) == len(contour.segments) == 4

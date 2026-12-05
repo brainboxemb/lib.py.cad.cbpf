@@ -13,7 +13,6 @@ from forge.ir.component import (
     definition_of,
 )
 from forge.ir.coordinates import (
-    ScalarValue,
     ScalarXYZ,
     add_xyz,
     project_xyz,
@@ -22,15 +21,8 @@ from forge.ir.coordinates import (
     scale_xyz,
     subtract_xyz,
 )
-from forge.ir.parameter import DimensionedLiteralIR, ParameterIR
+from forge.ir.parameter import same_scalar_expression
 from forge.ir.pose import Pose
-from forge.ir.scalar import (
-    BinaryIR,
-    FunctionIR,
-    LiteralIR,
-    NegateIR,
-    ScalarIR,
-)
 from forge.ir.shape import BodyMoveIR, BodyRenameIR, BodyRotateIR, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.frame import XYZ, Frame, dot
@@ -85,7 +77,8 @@ def validate_relative_snapshot(
     assert action.relative is not None
     expected = resolve_relative(action.relative, objects)
     if action.target is not expected.target or not all(
-        _same_scalar(a, b) for a, b in zip(action.xyz, expected.xyz, strict=True)
+        same_scalar_expression(a, b)
+        for a, b in zip(action.xyz, expected.xyz, strict=True)
     ):
         raise _invalid("Relative datum snapshot has inconsistent coordinates.")
     if action.rotation is None or expected.rotation is None:
@@ -100,31 +93,6 @@ def validate_relative_snapshot(
             for a, b in zip(actual, wanted, strict=True)
         ):
             raise _invalid("Relative datum snapshot has inconsistent rotation.")
-
-
-def _same_scalar(a: ScalarValue, b: ScalarValue) -> bool:
-    if isinstance(a, ParameterIR) or isinstance(b, ParameterIR):
-        return a is b
-    if isinstance(a, BinaryIR) and isinstance(b, BinaryIR):
-        return (
-            a.operator == b.operator
-            and _same_scalar(a.left, b.left)
-            and _same_scalar(a.right, b.right)
-        )
-    if isinstance(a, NegateIR) and isinstance(b, NegateIR):
-        return _same_scalar(a.operand, b.operand)
-    if isinstance(a, FunctionIR) and isinstance(b, FunctionIR):
-        return (
-            a.name == b.name
-            and len(a.arguments) == len(b.arguments)
-            and all(
-                _same_scalar(x, y)
-                for x, y in zip(a.arguments, b.arguments, strict=True)
-            )
-        )
-    if isinstance(a, (LiteralIR, DimensionedLiteralIR)):
-        return type(a) is type(b) and a == b
-    return not isinstance(a, ScalarIR) and not isinstance(b, ScalarIR) and a == b
 
 
 def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, Pose]:
