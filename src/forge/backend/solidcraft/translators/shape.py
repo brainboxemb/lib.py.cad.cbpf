@@ -9,17 +9,15 @@ from forge.backend.solidcraft.commands import (
     MoveCommand,
 )
 from forge.backend.solidcraft.commands.align import AlignCommand
-from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
-from forge.backend.solidcraft.commands.shell import ShellCommand
-from forge.backend.solidcraft.named_edges import plan_named_member
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from forge.backend.solidcraft.translators.loft import translate_loft
+from forge.backend.solidcraft.translators.modifiers import plan_modifier
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.patterns import plan_pattern
 from forge.backend.solidcraft.translators.plan import (
@@ -28,7 +26,6 @@ from forge.backend.solidcraft.translators.plan import (
 from forge.backend.solidcraft.translators.plan import JoinEdgePlan as JoinEdgePlan
 from forge.backend.solidcraft.translators.plan import PlannedCommand as PlannedCommand
 from forge.backend.solidcraft.translators.plan import planning_error as _copy_error
-from forge.backend.solidcraft.translators.plastic import translate_plastic
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
 from forge.backend.solidcraft.translators.primitives3d.cylinder import (
@@ -60,13 +57,9 @@ from forge.ir.shape import (
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
-    CounterboreIR,
-    CountersinkIR,
-    Depth,
     EdgeModifierIR,
     Face,
     HoleIR,
-    HoleThreadIR,
     PlasticIR,
     Reference,
     ScalarXYZ,
@@ -75,9 +68,9 @@ from forge.ir.shape import (
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Edges, Faces, Plane
+from forge.shared.geometry import Faces, Plane
 from forge.shared.geometry.frame import Frame
-from forge.shared.geometry.rotation import Matrix4, about_point
+from forge.shared.geometry.rotation import about_point
 
 
 class ShapeTranslator:
@@ -492,141 +485,14 @@ class ShapeTranslator:
                 commands.append(PlannedCommand(MoveCommand(position, None), mirrored))
                 return len(commands) - 1
             return mirrored
-        if isinstance(geometry, PlasticIR):
-            if position != (0, 0, 0):
-                raise _copy_error("Plastic features require an unshifted receiver.")
-            source = self._realize(geometry.source, position, commands, copies)
-            commands.append(
-                PlannedCommand(
-                    translate_plastic(geometry, geometry.position),
-                    source,
-                    expected_name=shape.name,
-                    plastic_face=geometry.face,
-                )
+        if isinstance(geometry, (PlasticIR, HoleIR, ShellIR, EdgeModifierIR)):
+            return plan_modifier(
+                shape,
+                geometry,
+                position,
+                _PlanContext(self, commands, copies),
+                self._extrude.translate,
             )
-            return len(commands) - 1
-        if isinstance(geometry, HoleIR):
-            if geometry.face is not None and position != (0, 0, 0):
-                raise _copy_error("Attached holes require an unshifted receiver.")
-            source = self._realize(geometry.source, position, commands, copies)
-            x, y, z = geometry.entry
-            px, py, pz = position
-            commands.append(
-                PlannedCommand(
-                    HoleCommand(
-                        (
-                            native_scalar(add_scalar(x, px)),
-                            native_scalar(add_scalar(y, py)),
-                            native_scalar(add_scalar(z, pz)),
-                        ),
-                        geometry.direction,
-                        None
-                        if geometry.diameter is None
-                        else native_scalar(geometry.diameter),
-                        None
-                        if isinstance(geometry.depth, Depth)
-                        else native_scalar(geometry.depth),
-                        options=_hole_options(geometry),
-                    ),
-                    source,
-                    expected_name=shape.name,
-                    hole_face=geometry.face,
-                )
-            )
-            return len(commands) - 1
-        if isinstance(geometry, ShellIR):
-            source = self._realize(geometry.source, position, commands, copies)
-            commands.append(
-                PlannedCommand(
-                    ShellCommand(
-                        native_scalar(geometry.thickness),
-                        tuple(
-                            Face(geometry.source, face) for face in geometry.open_faces
-                        ),
-                    ),
-                    source,
-                    expected_name=shape.name,
-                    shell=geometry,
-                )
-            )
-            return len(commands) - 1
-        if isinstance(geometry, EdgeModifierIR):
-            if geometry.flip:
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Chamfer flip is not qualified on SolidCraft 0.50.0 (#184).",
-                    "backend_translation",
-                )
-            members = geometry.edges.constituents()
-            if geometry.edges.kind == "union" and any(
-                member.kind == "points" for member in members
-            ):
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Compose semantic edge selections, not fixed point picks.",
-                    "backend_translation",
-                )
-            named_members = tuple(
-                plan_named_member(
-                    geometry.source, member, position, self._extrude.translate
-                )
-                for member in members
-            )
-            groups = tuple(group for group, _ in named_members)
-            picks = tuple(dict.fromkeys(pick for group in groups for pick in group))
-            source = self._realize(geometry.source, position, commands, copies)
-            provenance, transforms = (
-                _named_origin(commands, source) if picks else (None, ())
-            )
-            commands.append(
-                PlannedCommand(
-                    EdgeModifierCommand(
-                        native_scalar(geometry.size),
-                        geometry.edges,
-                        kind=geometry.kind,
-                        distance2=(
-                            None
-                            if geometry.distance2 is None
-                            else native_scalar(geometry.distance2)
-                        ),
-                        flip=geometry.flip,
-                        tangent_chain=geometry.tangent_chain,
-                        name=shape.operation_name,
-                    ),
-                    source,
-                    expected_name=shape.name,
-                    named_picks=picks,
-                    named_groups=groups,
-                    operation_sources=tuple(
-                        _operation_source(commands, source, str(member.names[0]))
-                        if member.kind == "operation"
-                        else None
-                        for member in members
-                    ),
-                    face_pairs=tuple(
-                        _face_pair(commands, source, member.names, operations)
-                        if operations
-                        else None
-                        for member, (_, operations) in zip(
-                            members, named_members, strict=True
-                        )
-                    ),
-                    named_source=provenance,
-                    named_transforms=transforms,
-                    edge_owner=geometry.source,
-                    join_edges=(
-                        tuple(
-                            _join_edge_plan(commands, source, geometry.source, member)
-                            if member.kind == "join_between"
-                            else None
-                            for member in members
-                        )
-                        if any(member.kind == "join_between" for member in members)
-                        else ()
-                    ),
-                )
-            )
-            return len(commands) - 1
         if isinstance(geometry, BodyMoveIR):
             source = self._realize(geometry.source, position, commands, copies)
             dx, dy, dz = geometry.offset
@@ -1079,110 +945,6 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
     )
 
 
-def _join_edge_plan(
-    commands: list[PlannedCommand], source: int, owner: ShapeIR, selection: Edges
-) -> JoinEdgePlan:
-    """Map the authored join ordinal to independently realized native bodies."""
-    selected = owner.join_edge_index(selection)
-    joins: list[int] = []
-    for _ in owner.join_operands()[1:]:
-        step = commands[source]
-        if (
-            not isinstance(step.command, CombineCommand)
-            or step.command.operation != "join"
-            or step.target is None
-            or step.tool is None
-        ):
-            raise _named_history_error(
-                "Join edge provenance requires separately realized join operands."
-            )
-        joins.append(source)
-        source = step.target
-    joins.reverse()
-    return JoinEdgePlan(tuple(joins), joins[selected], selection.faces)
-
-
-def _operation_source(commands: list[PlannedCommand], source: int, name: str) -> int:
-    """Bind the exact earlier operation on this receiver's command history."""
-    matches: list[int] = []
-    while True:
-        step = commands[source]
-        command = step.command
-        if isinstance(command, EdgeModifierCommand) and command.name == name:
-            matches.append(source)
-        if (
-            not isinstance(
-                command,
-                (
-                    EdgeModifierCommand,
-                    HoleCommand,
-                    MoveCommand,
-                    RotateCommand,
-                    RenameBodyCommand,
-                ),
-            )
-            and getattr(command, "operation", None) != "cut"
-        ):
-            break
-        if step.target is None:
-            break
-        source = step.target
-    if len(matches) != 1:
-        raise _named_history_error("Expected one exact named operation on receiver.")
-    return matches[0]
-
-
-def _face_pair(
-    commands: list[PlannedCommand],
-    source: int,
-    names: tuple[object, ...],
-    operations: tuple[str, ...],
-) -> tuple[int | str, int | str]:
-    """Bind operation operands to prior command indices and keep profile names."""
-    first, second = names
-    if not isinstance(first, str) or not isinstance(second, str):
-        raise _named_history_error("Expected exact face provenance names.")
-    return (
-        _operation_source(commands, source, first) if first in operations else first,
-        _operation_source(commands, source, second) if second in operations else second,
-    )
-
-
-def _named_origin(
-    commands: list[PlannedCommand], source: int
-) -> tuple[int, tuple[Matrix4, ...]]:
-    """Trace exact target history and retain only supported rigid transforms."""
-    transforms: list[Matrix4] = []
-    while True:
-        step = commands[source]
-        command = step.command
-        if step.extrusion is not None and step.target is None:
-            return source, tuple(reversed(transforms))
-        if isinstance(command, MoveCommand):
-            x, y, z = command.offset
-            if not all(isinstance(value, (int, float)) for value in (x, y, z)):
-                raise _named_history_error("Symbolic body moves are not qualified.")
-            assert isinstance(x, (int, float))
-            assert isinstance(y, (int, float))
-            assert isinstance(z, (int, float))
-            transforms.append(((1, 0, 0, x), (0, 1, 0, y), (0, 0, 1, z), (0, 0, 0, 1)))
-        elif isinstance(command, RotateCommand):
-            if command.matrix is None:
-                raise _named_history_error("Symbolic body rotations are not qualified.")
-            transforms.append(command.matrix)
-        elif not isinstance(
-            command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
-        ) and (getattr(command, "operation", None) != "cut"):
-            raise _named_history_error("Unsupported named material history.")
-        if step.target is None:
-            raise _named_history_error("Missing observed extrusion source.")
-        source = step.target
-
-
-def _named_history_error(message: str) -> ForgeError:
-    return ForgeError("BACKEND_UNSUPPORTED_OPERATION", message, "backend_translation")
-
-
 def _available(index: int, commands: list[PlannedCommand]) -> bool:
     return not any(
         step.tool == index
@@ -1226,34 +988,6 @@ def _primitive_position(
         return _position(shape, parent)
     px, py, pz = shape.primitive_center_coordinates()
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
-
-
-def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:
-    options = geometry.options
-    params: dict[str, object] = {}
-    if isinstance(options, CounterboreIR):
-        params.update(
-            type="counterbore",
-            cb_diameter=native_scalar(options.diameter),
-            cb_depth=native_scalar(options.depth),
-        )
-    elif isinstance(options, CountersinkIR):
-        params.update(
-            type="countersink",
-            cs_diameter=native_scalar(options.diameter),
-            cs_angle=native_scalar(options.angle, "deg"),
-        )
-    elif isinstance(options, HoleThreadIR):
-        params.update(thread=options.thread, hand=options.hand, modeled=options.modeled)
-        if options.depth is not None:
-            params["thread_depth"] = native_scalar(options.depth)
-        if options.ease_out is not None:
-            params["ease_out"] = (
-                options.ease_out
-                if isinstance(options.ease_out, str)
-                else native_scalar(options.ease_out)
-            )
-    return tuple(params.items())
 
 
 def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:

@@ -73,3 +73,7 @@ Move the three immutable plan DTOs verbatim into translators/plan.py, preserve e
 ## B2a checkpoint
 
 Extract native pattern lowering, including source ancestry, exact immediate additive seed constraints, parameter mapping and feature/body cardinality. A narrow PlanContext exposes only realize/emit/step/feature_indices over existing coordinator state. No second memoization store. Preserve the existing diagnostic and shared shell eligibility owner. Plan output is still one existing integer operation index; avoid introducing a redundant PlannedResult until a family actually needs it. Source-only gate covers existing independent pattern contracts and old DTO import identity.
+
+## B2b checkpoint
+
+Move native plastic, hole, shell and edge-modifier lowering together with their exact named/join edge provenance and hole option helpers. The family uses the same PlanContext, plus the existing injected extrusion translator for contour provenance; no raw mutable command list or copy state crosses the boundary. Preserve all exact metadata, diagnostics and original order. B1/B2a first gate 47559056193 stopped at three Ruff formatting differences (lint passed); apply those exact corrections before source qualification. No native run for these moves alone.
