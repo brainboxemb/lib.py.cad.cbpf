@@ -1,7 +1,6 @@
 """Reproduce one exact native pytest node without touching qualification output."""
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -13,6 +12,12 @@ from typing import Any
 
 import pytest
 
+from forge_dev_tools.developer_evidence import (
+    require_root,
+    source_identity,
+    validate_output,
+)
+from forge_dev_tools.developer_trace import write_trace_index
 from forge_dev_tools.junit_identity import junit_identity
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.qualification_scope import load_scope
@@ -37,11 +42,10 @@ def main() -> None:
 def reproduce(root: Path, node: str, output: Path) -> dict[str, Any]:
     """Collect first, then execute only the selected case with the pinned runtime."""
     root, output = root.resolve(), output.resolve()
-    if Path(_git(root, "rev-parse", "--show-toplevel")).resolve() != root:
-        raise ValueError("Use the active source checkout root")
+    require_root(root)
     scope = _scope(root, node)
-    _validate_output(root, output)
-    identity = _identity(root)
+    validate_output(root, output)
+    identity = source_identity(root)
     source = identity["sha"]
     step = step_name(root)
     output.mkdir(parents=True)
@@ -97,6 +101,11 @@ def reproduce(root: Path, node: str, output: Path) -> dict[str, Any]:
             result["artifacts"] = retained_case_artifacts(
                 report, output, source_sha=source, step=step, native_scope=scope
             ).get(node, [])
+            result["trace_indexes"] = []
+            for i, artifact in enumerate(result["artifacts"]):
+                index = output / f"trace-index-{i + 1}.json"
+                write_trace_index(output, output / artifact["path"], index)
+                result["trace_indexes"].append(index.name)
             batch_path = output / "runtime-batch.json"
             batch = json.loads(batch_path.read_text()) if batch_path.is_file() else {}
             result["observed_cli_launches"] = batch.get("observed_cli_launches", 0)
@@ -104,7 +113,7 @@ def reproduce(root: Path, node: str, output: Path) -> dict[str, Any]:
                 result["result"] = "runtime_unverified"
             if report.is_file():
                 result["report"] = report.relative_to(output).as_posix()
-        if _identity(root) != identity:
+        if source_identity(root) != identity:
             result["source_clean"] = False
             result["result"] = "source_changed"
     finally:
@@ -144,25 +153,6 @@ def _scope(root: Path, node: str) -> str:
         if path.name in inventory[scope]:
             return scope
     raise ValueError("Retired native tests cannot use this reproduction route")
-
-
-def _validate_output(root: Path, output: Path) -> None:
-    if output.exists():
-        raise ValueError("Reproduction output must not already exist")
-    if output.is_relative_to(root) and not output.is_relative_to(
-        root / "build/developer"
-    ):
-        raise ValueError("Use build/developer/ or an external evidence directory")
-
-
-def _identity(root: Path) -> dict[str, str]:
-    return {
-        "sha": _git(root, "rev-parse", "HEAD"),
-        "status": _git(root, "status", "--porcelain"),
-        "diff": hashlib.sha256(
-            subprocess.check_output(["git", "diff", "--binary", "HEAD"], cwd=root)
-        ).hexdigest(),
-    }
 
 
 def _environment(
@@ -223,10 +213,6 @@ def _outcome(report: Path, code: int, node: str) -> dict[str, Any]:
             status = {"error": "error", "failure": "failed", "skipped": "skipped"}[tag]
             break
     return {"result": status, "case_count": 1, "case_seconds": case.get("time")}
-
-
-def _git(root: Path, *args: str) -> str:
-    return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
 
 
 if __name__ == "__main__":

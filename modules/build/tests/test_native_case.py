@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.native_case import _outcome, _scope, _validate_output
+from forge_dev_tools.developer_evidence import validate_output
+from forge_dev_tools.native_case import _outcome, _scope
 
 ROOT = Path(__file__).resolve().parents[3]
 BOX = "tests/integration/backend/solidcraft/test_adapter_box.py"
@@ -23,10 +24,10 @@ def test_scope_and_output_guard(tmp_path):
         with pytest.raises(ValueError):
             _scope(ROOT, node)
     with pytest.raises(ValueError):
-        _validate_output(ROOT, ROOT / "build/step0103")
+        validate_output(ROOT, ROOT / "build/step0103")
     with pytest.raises(ValueError):
-        _validate_output(ROOT, tmp_path)
-    _validate_output(ROOT, tmp_path / "new")
+        validate_output(ROOT, tmp_path)
+    validate_output(ROOT, tmp_path / "new")
 
 
 def test_exact_parameter_case_collection(tmp_path):

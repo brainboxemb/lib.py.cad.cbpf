@@ -117,6 +117,38 @@ not native geometry. Inspect dimensions, parameter dependencies, anchor
 and root identity before starting the runtime. Never execute an untrusted
 Python model as part of this workflow.
 
+## Probe an arbitrary trusted model
+
+Use the existing model CLI for a quick IR-only read. To retain exact input,
+IR and exploratory diagnostics in a new directory, run:
+
+```sh
+python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/box-intent
+```
+
+For native execution and independent measurement, use the same probe with
+the configured runtime (Docker required):
+
+```sh
+python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/box-probe --native --save --screenshot
+```
+
+Read probe.json first: mode, result, stage, source and model identity, actual
+runtime launches and artifact digests. ir.json is authored intent;
+execution.json identifies observed execution; measurements.json reports
+native geometry. Start with trace-index.json for actual tool names, commands,
+small argument objects, response positions and error previews. It indexes
+session.json (the complete protocol trace) without duplicating screenshots or
+large payloads. Reply presence does not establish geometric success. Native stderr and error.log/diagnostic.json
+explain failures when available. The optional design and image are in
+examples/model/model.sc and model.png. Omit --save and --screenshot if not
+needed. Source-only runs never start CAD, and an invalid model fails before
+runtime setup. Each run uses a new evidence directory; trusted Python is
+not sandboxed. Model bytes are retained, but dirty imports are not a full
+reproducibility closure. Completed means the requested observation
+succeeded, not that any specification is verified. For a regression,
+record independent expected values in a test and use the exact test route.
+
 ## Reproduce one native test
 
 After setup, with Docker available, select an exact node from the
@@ -131,7 +163,8 @@ for parameterized cases; the runner refuses expanded selections,
 unmapped/retired tests and existing output. It verifies the configured
 runtime, then uses the existing native test fixture and records the
 actual execution and trace. Inspect reproduction.json, case.log,
-tests/backend.xml, runtime.json and any listed artifact paths. The
+tests/backend.xml, runtime.json, the listed trace-index files and their raw
+artifact paths. The
 result remains exploratory even if clean and passed. A dirty checkout
 is allowed but marked; no native pass is claimed without an observed
 CLI launch. This pilot is separate from full qualification.
@@ -145,7 +178,7 @@ the operational pilot. The others are not yet independently demonstrated.
 | --- | --- | --- |
 | Add feature | Modeling guide, architecture, approved change and public contract | Design approval, independent test and qualification |
 | Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
-| Experiment / probe | Existing example, runtime config, test architecture | Isolated exploratory result; not acceptance |
+| Experiment / probe | Trusted model and model-probe command above | Inspect intent, commands and measurement; not acceptance |
 | Add or modify test | [Test architecture](testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
 | Debug native failure | Exact test node, matching report and available trace | Use the exact native reproduction route above; inspect report and trace |
 | Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
