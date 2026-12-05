@@ -1,7 +1,7 @@
 # Change 0211 — Developer documentation context pilot
 
 Status: maintainer authorized a bounded design experiment on 2026-12-05
-(PR #505, #374, #479); final design/adoption not approved. See
+(PR #505, #374, #479); D4 output-first delivery approved; final qualification/adoption pending. See
 [design proposal](../../notes/proposals/documentation-system-design.md).
 
 ## Scope
@@ -55,3 +55,32 @@ accepted outcomes. Keep all generated output out of source authority.
 
 No changes to existing test identities or accepted evidence. Context is
 advisory; it never waives qualification or claims completeness.
+
+## D4 — Output-first delivery (maintainer approved 2026-12-05)
+
+The maintainer selected the build branch as the normal reading surface:
+read AGENTS.md on the active source track, open `build/dev:agent/index.md`,
+then follow topic and exact source references. The query tool is an
+optional current-checkout diagnostic, not a prerequisite for reading.
+
+Implementation checkpoints:
+
+1. Generate a browsable Markdown bundle from the existing context model in
+   one source inventory pass. Include a topic index, grouped API navigation,
+   architecture and task guidance, and reverse links from declared test IDs.
+   Pin every source link to the source SHA. No extra authored registry.
+2. Build and test a standalone PR preview with documentation dependencies
+   only. No CAD or Hugo prerequisite. Verify that every generated local
+   link resolves and stale or dirty source cannot be published.
+3. Publish only the generated `agent/` subtree on the existing build/dev
+   branch, after permanent qualification/archive (or a Markdown-only
+   delivery). Preserve historical evidence and snapshot identities. Use
+   exact source and target leases; PR previews never write build refs.
+   Source-only context is not a qualification result.
+4. Evaluate the human developer Hugo navigation and per-case evidence
+   links separately, using the same normalized model. A generated agent
+   bundle is not a completed human workflow or an agent benchmark.
+
+Keep PR #505 draft until actual generation, module checks, and publication
+behavior have been verified. No changes to product behavior or accepted
+step evidence.
