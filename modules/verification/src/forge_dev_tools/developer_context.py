@@ -29,11 +29,14 @@ def main() -> None:
         required=True,
         help="API ID, family, symbol, SPEC/BKS/VER/TEST ID or node ID",
     )
-    parser.add_argument("--format", choices=("md", "json", "yaml"), default="md")
+    parser.add_argument(
+        "--format", choices=("md", "json", "json-compact", "yaml"), default="md"
+    )
+    parser.add_argument("--view", choices=("index", "full"), default="full")
     parser.add_argument("--evidence", type=Path, help="Optional retained step evidence")
     args = parser.parse_args()
     context = source_context(args.root.resolve(), args.id, evidence=args.evidence)
-    print(render_context(context, args.format), end="")
+    print(render_context(project_context(context, args.view), args.format), end="")
 
 
 def source_context(
@@ -174,16 +177,55 @@ def select_context(
     }
 
 
+def project_context(context: dict[str, Any], view: str) -> dict[str, Any]:
+    """Offer a discovery index before spending context on detailed contracts."""
+    if view == "full":
+        return context
+    if view != "index":
+        raise ValueError(f"Unknown context view: {view}")
+    fields = {
+        "specifications": ("id", "source", "refines"),
+        "backends": ("id", "source", "backend", "realizes"),
+        "verifications": ("id", "source", "owner", "verifies"),
+        "tests": ("id", "source", "line", "function", "verifies"),
+        "requirements": ("id", "source", "line", "statement"),
+    }
+    result = {
+        **context,
+        "view": "index; use --view full for statements, criteria and observed cases",
+    }
+    for key, names in fields.items():
+        result[key] = [
+            {name: row[name] for name in names if name in row}
+            for row in context[key]
+        ]
+    evidence = context["evidence"]
+    result["evidence"] = {
+        key: value for key, value in evidence.items() if key != "tests"
+    }
+    if "tests" in evidence:
+        result["evidence"]["case_counts"] = {
+            row["id"]: len(row["cases"]) for row in evidence["tests"]
+        }
+    return result
+
+
 def render_context(context: dict[str, Any], format_name: str) -> str:
     """Project one semantic context into equivalent human or structured formats."""
     if format_name == "json":
         return json.dumps(context, ensure_ascii=False, indent=2) + "\n"
+    if format_name == "json-compact":
+        return json.dumps(context, ensure_ascii=False, separators=(",", ":")) + "\n"
     if format_name == "yaml":
         return yaml.safe_dump(context, allow_unicode=True, sort_keys=False)
     if format_name != "md":
         raise ValueError(f"Unknown context format: {format_name}")
     lines = ["# Developer context", "", f"Query: `{context['query']}`", ""]
-    for key, value in context.items():
+    # Put freshness and view limits before the reading plan.
+    keys = ("revision", "view", "seeds")
+    ordered = {key: context[key] for key in keys if key in context}
+    ordered.update(context)
+    for key, value in ordered.items():
         if key == "query":
             continue
         lines.extend([f"## {key.replace('_', ' ').title()}", ""])
