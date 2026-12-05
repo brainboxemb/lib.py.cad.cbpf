@@ -85,7 +85,46 @@ def root_component_call(tree: ast.Module, path: Path | str) -> ast.Call | None:
         if isinstance(node, ast.ClassDef)
         and any(_component_decorator(item) for item in node.decorator_list)
     }
-    return _root_call(tree, path, classes)
+    return _root_call(tree, path, classes, component=True)
+
+
+def imported_component_calls(
+    tree: ast.Module,
+) -> tuple[tuple[ast.Call, int, bool], ...]:
+    """Find explicit imported-name roots; decoration is checked at runtime."""
+    imports = {
+        alias.asname or alias.name
+        for node in tree.body
+        if isinstance(node, ast.ImportFrom)
+        for alias in node.names
+        if alias.name != "*"
+    }
+    writes = module_writes(tree)
+    candidates: list[tuple[ast.Call, int, bool]] = []
+    for node in parameter_candidates(tree):
+        target = node.targets[0] if isinstance(node, ast.Assign) else node.target
+        if not isinstance(target, ast.Name) or target.id != "model":
+            continue
+        call = _component_base_call(node.value)
+        if (
+            call is not None
+            and isinstance(call.func, ast.Name)
+            and call.func.id in imports
+        ):
+            ambiguous = len(writes["model"]) != 1 or len(writes[call.func.id]) != 1
+            candidates.append((call, node.lineno, ambiguous))
+    return tuple(candidates)
+
+
+def _component_base_call(value: ast.expr | None) -> ast.Call | None:
+    """Unwrap only documented presentation methods on the explicit receiver."""
+    while (
+        isinstance(value, ast.Call)
+        and isinstance(value.func, ast.Attribute)
+        and value.func.attr in ("with_material", "with_appearance")
+    ):
+        value = value.func.value
+    return value if isinstance(value, ast.Call) else None
 
 
 def module_writes(tree: ast.Module) -> dict[str, list[int]]:
@@ -115,12 +154,16 @@ def module_writes(tree: ast.Module) -> dict[str, list[int]]:
 
 
 def _root_call(
-    tree: ast.Module, path: Path | str, definitions: dict[str, int]
+    tree: ast.Module,
+    path: Path | str,
+    definitions: dict[str, int],
+    *,
+    component: bool = False,
 ) -> ast.Call | None:
     writes = module_writes(tree)
     for node in parameter_candidates(tree):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
-        call = node.value
+        call = _component_base_call(node.value) if component else node.value
         if (
             not isinstance(target, ast.Name)
             or target.id != "model"
