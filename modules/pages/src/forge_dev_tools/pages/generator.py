@@ -28,7 +28,11 @@ class SiteGenerator:
         self._repo = f"https://github.com/{repository}/blob"
 
     def generate(
-        self, output: Path, history: Path | None = None, *, data_root: Path | None = None
+        self,
+        output: Path,
+        history: Path | None = None,
+        *,
+        data_root: Path | None = None,
     ) -> None:
         """Generate current and independent per-lane history content roots."""
         history = history if history is not None else output.parent / "history-content"

@@ -35,9 +35,11 @@ This pilot retains the original family detail pages.</p>
   {{ range $data.specifications.verifications }}
     {{ if intersect .verifies $targets }}{{ $verifications = $verifications | append . }}{{ end }}
   {{ end }}
-  {{ range (union (union $family.specifications $backends) $verifications) }}
-    {{ if in ($seen.Get "ids") .id }}{{ errorf "Duplicate chapter record %s" .id }}{{ end }}
-    {{ $seen.Add "ids" (slice .id) }}
+  {{ range (slice $family.specifications $backends $verifications) }}
+    {{ range . }}
+      {{ if in ($seen.Get "ids") .id }}{{ errorf "Duplicate chapter record %s" .id }}{{ end }}
+      {{ $seen.Add "ids" (slice .id) }}
+    {{ end }}
   {{ end }}
   {{ partial "forge/specification-family.html" (dict "data" $data "family" $family "backends" $backends "verifications" $verifications) }}
 {{ end }}

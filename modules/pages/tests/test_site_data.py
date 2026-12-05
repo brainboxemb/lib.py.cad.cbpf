@@ -32,7 +32,9 @@ def test_authored_adapter_and_data_are_staged_for_current_only(tmp_path: Path) -
     authored = project / "content/_content.gotmpl"
     authored.parent.mkdir(parents=True)
     authored.write_text("authored adapter")
-    write_modeling_data(tmp_path / "data", "candidate", {"specifications": {"schema": 1}})
+    write_modeling_data(
+        tmp_path / "data", "candidate", {"specifications": {"schema": 1}}
+    )
     _stage_current_inputs(project, tmp_path / "content", tmp_path / "data")
     assert (tmp_path / "content/_content.gotmpl").read_text() == "authored adapter"
     assert (project / "data/forge/modeling/candidate.json").is_file()
