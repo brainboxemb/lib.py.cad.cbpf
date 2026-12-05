@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from forge_dev_tools.junit_identity import junit_identity
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_roots
 
@@ -145,17 +146,6 @@ def verify_junit(root: ET.Element, expected: set[str]) -> None:
         raise RuntimeError("Native JUnit inventory mismatch")
 
 
-def junit_identity(node: str) -> str:
-    """Normalize a pytest node ID to its exact xunit2 identity."""
-    path, name = node.split("::", 1)
-    member, bracket, params = name.partition("[")
-    parts = member.split("::")
-    classname = path.removesuffix(".py").replace("/", ".")
-    if len(parts) > 1:
-        classname += "." + ".".join(parts[:-1])
-    return f"{classname}::{parts[-1]}{bracket}{params}"
-
-
 def _pytest(
     step: Path, output: Path, paths: list[str] | None, *, collect_only: bool = False
 ) -> None:
@@ -193,7 +183,9 @@ def _plan(output: Path) -> dict[str, Any]:
 
 def _weights(step: Path) -> dict[str, float]:
     root = step if (step / "step.txt").is_file() else step.parent
-    path = root / "tools/native-test-weights.json"
+    path = root / "modules/build/native-test-weights.json"
+    if not path.is_file():
+        path = root / "tools/native-test-weights.json"
     if not path.is_file():
         return {}
     raw = json.loads(path.read_text())

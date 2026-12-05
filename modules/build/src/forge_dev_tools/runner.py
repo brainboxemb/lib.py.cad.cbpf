@@ -201,6 +201,10 @@ def run_step(
             ),
         }
         env.pop("FORGE_NATIVE_SHARD", None)
+        if (root / "modules/build").is_dir():
+            env["MYPYPATH"] = os.pathsep.join(
+                (str(step / "src"), *map(str, _tool_sources(root)))
+            )
         checks = _checks(
             root,
             step,
@@ -331,7 +335,7 @@ def _checks(
             str(step / "tests"),
             str(step / "examples"),
         )
-        paths += (str(root / "tools/src"), str(root / "tools/tests"))
+        paths += tuple(map(str, (*_tool_sources(root), *_tool_tests(root))))
         checks.extend(
             [
                 Check("lint", "static", (host, "-m", "ruff", "check", *paths)),
@@ -391,7 +395,7 @@ def _checks(
                 Check(
                     "dev_install",
                     "setup",
-                    (python, "-m", "pip", "install", str(step), str(root / "tools")),
+                    (python, "-m", "pip", "install", str(step), *map(str, _tool_packages(root))),
                     ("dev_env",),
                 ),
                 Check(
@@ -412,7 +416,14 @@ def _checks(
                 Check(
                     "types",
                     "static",
-                    (python, "-m", "mypy", str(step / "src"), str(root / "tools/src")),
+                    (
+                        python,
+                        "-m",
+                        "mypy",
+                        *(("--explicit-package-bases",) if (root / "modules/build").is_dir() else ()),
+                        str(step / "src"),
+                        *map(str, _tool_sources(root)),
+                    ),
                     ("dev_install",),
                 ),
                 Check(
@@ -435,8 +446,8 @@ def _checks(
                         "-m",
                         "pytest",
                         *stop,
-                        str(root / "tools/tests"),
-                        f"--ignore={root / 'tools/tests/test_api_contracts.py'}",
+                        *map(str, _tool_tests(root)),
+                        f"--ignore={_api_test_path(root)}",
                         f"--junitxml={tests / 'tooling.xml'}",
                     ),
                 ),
@@ -647,6 +658,30 @@ def _checks(
     return checks
 
 
+def _tool_packages(root: Path) -> tuple[Path, ...]:
+    """Resolve the current owners; retain the explicit legacy checkout layout."""
+    if not (root / "modules/build").is_dir():
+        return (root / "tools",)
+    return tuple(
+        root / "modules" / name
+        for name in ("common", "verification", "documentation", "build", "archive", "pages")
+    )
+
+
+def _tool_sources(root: Path) -> tuple[Path, ...]:
+    return tuple(package / "src" for package in _tool_packages(root))
+
+
+def _tool_tests(root: Path) -> tuple[Path, ...]:
+    return tuple(package / "tests" for package in _tool_packages(root))
+
+
+def _api_test_path(root: Path) -> Path:
+    if (root / "modules/build").is_dir():
+        return root / "modules/documentation/tests/test_api_contracts.py"
+    return root / "tools/tests/test_api_contracts.py"
+
+
 def _api_checks(
     root: Path,
     step: Path,
@@ -654,7 +689,7 @@ def _api_checks(
     stop: tuple[str, ...],
 ) -> list[Check]:
     """Validate only the selected snapshot; history is separate maintenance."""
-    module = root / "tools/tests/test_api_contracts.py"
+    module = _api_test_path(root)
     command = (sys.executable, "-m", "pytest", *stop)
     checks = []
 

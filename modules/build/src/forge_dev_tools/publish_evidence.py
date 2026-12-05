@@ -157,6 +157,11 @@ def _verify_frozen_maintenance(
         ".github/actions/software-changes/action.yml",
         ".github/actions/software-changes/classify.py",
         ".github/actions/software-changes/test_classify.py",
+        ".github/actions/qualify/action.yml",
+        ".github/workflows/archive.yml",
+        ".github/workflows/extended-models.yml",
+        ".github/workflows/maintenance.yml",
+        ".github/workflows/pr-output.yml",
     }
     rejected = [
         path

@@ -10,8 +10,8 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.junit_identity import junit_identity
 from forge_dev_tools.layout import step_name
-from forge_dev_tools.native_parallel import junit_identity
 
 
 def marker_links(
