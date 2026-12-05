@@ -22,6 +22,10 @@ from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.verification_links import declarations
 
 
+class UnmappedContext(ValueError):
+    """No known declaration for the requested identifier or source."""
+
+
 def main() -> None:
     """Read current contracts, without a native build or product import."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -29,7 +33,7 @@ def main() -> None:
     parser.add_argument(
         "--id",
         required=True,
-        help="API ID, family, symbol, SPEC/BKS/VER/TEST ID or node ID",
+        help="API ID, family, symbol, source path or SPEC/BKS/VER/TEST/node ID",
     )
     parser.add_argument(
         "--format", choices=("md", "json", "json-compact", "yaml"), default="md"
@@ -60,7 +64,27 @@ def source_context(
     specs = specs or {"families": [], "backends": [], "verifications": []}
     tests = declarations(root, {row["id"] for row in specs["verifications"]})
     api = _api_records(root, operations, geometry)
-    result = select_context(query, api, specs, tests)
+    try:
+        result = select_context(query, api, specs, tests)
+    except UnmappedContext:
+        path = Path(query)
+        target = (root / path).resolve()
+        if path.is_absolute() or ".." in path.parts or not target.is_relative_to(root):
+            raise
+        if not target.is_file():
+            raise
+        result = {
+            "query": query,
+            "seeds": [],
+            "unmapped_source": path.as_posix(),
+            "api": [],
+            "families": [],
+            "specifications": [],
+            "backends": [],
+            "verifications": [],
+            "tests": [],
+            "warnings": ["No explicit mapping for this source; impact remains unknown."],
+        }
     result["revision"] = identity
     result["requirements"] = _requirements(root, result["specifications"])
     _source_lines(root, result)
@@ -81,19 +105,31 @@ def select_context(
     api_seeds = {
         row["id"]
         for row in api
-        if query == row["id"]
-        or any(query == item["symbol"] for item in row["implementation"])
+        if query in (row["id"], row.get("source"))
+        or any(
+            query in (item["symbol"], item.get("source"))
+            for item in row["implementation"]
+        )
     }
-    family_seeds = {row["key"] for row in specs["families"] if query == row["key"]}
+    if len(api_seeds) > 1:
+        raise ValueError(
+            "Ambiguous public source; choose an API ID: " + ", ".join(sorted(api_seeds))
+        )
+    family_seeds = {
+        row["key"]
+        for row in specs["families"]
+        if query in (row["key"], row["source"])
+    }
+    node = query.partition("[")[0] if "::" in query else query
     test_seeds = {
         row["id"]
         for row in tests
-        if query in (row["id"], f"{row['source']}::{row['function']}")
+        if node in (row["id"], row["source"], f"{row['source']}::{row['function']}")
     }
     direct = {
         row["id"]
         for row in specs["verifications"]
-        if query == row["id"]
+        if query in (row["id"], row.get("source"))
         or any(
             test["id"] in test_seeds and row["id"] in test["verifies"] for test in tests
         )
@@ -103,9 +139,13 @@ def select_context(
         for family in specs["families"]
         for row in family["specifications"]
         if query == row["id"]
-    } | {row["id"] for row in specs["backends"] if query == row["id"]}
+    } | {
+        row["id"]
+        for row in specs["backends"]
+        if query in (row["id"], row.get("source"))
+    }
     if not (api_seeds or family_seeds or test_seeds or direct or contract_seeds):
-        raise ValueError(f"No mapped context for {query}; impact is unknown")
+        raise UnmappedContext(f"No mapped context for {query}; impact is unknown")
     direct_targets = contract_seeds | {
         target
         for row in specs["verifications"]
@@ -400,6 +440,7 @@ def _reading(root: Path) -> list[dict[str, str]]:
     docs = documentation_root(root)
     entries = [
         (root / "AGENTS.md", "Development and approval rules"),
+        (root / "api-bindings.yml", "Canonical API-to-public-symbol bindings"),
         (docs / "architecture/README.md", "Architecture and ownership boundaries"),
         (docs / "architecture/testing.md", "Test ownership and independent proof"),
         (
