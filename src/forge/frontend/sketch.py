@@ -507,6 +507,7 @@ class SketchChain:
         ):
             raise _scope_error("Chain editing requires its active unfinished Sketch.")
 
+
 @dataclass(frozen=True, eq=False)
 class OpenSketchChain:
     """An exact completed chain owned by one standalone sketch."""

@@ -42,7 +42,9 @@ class ExtrudeIR:
             )
         if isinstance(self.source, SketchIR) and self.source.open_chain is not None:
             raise ForgeError(
-                "INVALID_EXTRUDE", "Open chain is not a closed profile.", "model_definition"
+                "INVALID_EXTRUDE",
+                "Open chain is not a closed profile.",
+                "model_definition",
             )
         if self.profiles is not None:
             if not isinstance(self.source, SketchIR) or not isinstance(
