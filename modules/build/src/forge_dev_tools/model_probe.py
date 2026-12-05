@@ -108,8 +108,8 @@ def _execute(
     # Import the product only in a prepared developer environment. Tool-only
     # installation, documentation generation and catalog discovery stay CAD-free.
     import forge
-    from forge import Forge
     from forge.backend.solidcraft import SolidCraftBackend
+    from forge.forge import Forge
     from forge.shared.diagnostics import ForgeError
 
     if not forge.__file__ or Path(forge.__file__).resolve().parent != root / "src/forge":
@@ -125,9 +125,7 @@ def _execute(
         workspace = output / "examples/model"
         workspace.mkdir(parents=True)
         with native_batch(root, output):
-            backend = SolidCraftBackend(
-                native_command(workspace), workspace=workspace
-            )
+            backend = SolidCraftBackend(native_command(workspace), workspace=workspace)
             application.configure_backend(backend)
             try:
                 result["stage"] = "execute"
