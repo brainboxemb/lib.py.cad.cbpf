@@ -1,43 +1,54 @@
-# Change 0201 — Solid Modeling specification chapter pilot
+# Change 0201 — Hugo-native specification chapter and Pages architecture pilot
 
-Maintainer direction 2026-12-05: API reference reads well in separate
-pages; a functional specification should instead read as a coherent
-technical handbook. Approved continuation of #374 and #479 after module
-ownership. REQ-005/018/021/023/025: presentation only, no normative or
-verification schema changes.
+Maintainer approved 2026-12-05, following the cross-repository architecture
+review in #479. REQ-005/018/021/023/025. This supersedes the earlier
+Python family-renderer extension proposal. Do not extend generator.py with
+another Python presentation engine.
 
-## Pilot and ordered implementation
+## Reference and ownership
 
-1. Use the actual S97 normalized families: Box, round primitive dimensions,
-   Tube, finite extrusion, Loft, Revolve, named Boolean join-edge provenance.
-   Order them as a modeling workflow, not filesystem order. Introduce the
-   chapter with the relationship between primitive/profile creation,
-   solid-forming operations and combining bodies. Do not copy normative
-   statements or API signatures into authored prose.
-2. Current and candidate specification preview get one Solid Modeling
-   chapter with contents and explicit family section anchors. Reuse
-   canonical primary examples, formal behavior clauses, backend contracts,
-   verification criteria and observed evidence from the existing family
-   renderer. Keep detailed API signatures in the separate API reference.
-   Preserve stable SPEC/BKS/VER anchors. Prefix repeated generic section
-   headings. The seven S97 families have disjoint record identities;
-   reject unexpected duplicate IDs rather than emit ambiguous anchors.
-3. Preserve existing family URLs/fragments as compatibility detail pages,
-   linked to/from the chapter; remove pilot families from normal current
-   navigation/search to avoid duplicate reading results. Verification
-   matrix links go to chapter VER anchors; guide cards target chapter
-   sections when applicable. Nonpilot families remain in their current
-   presentation until pilot review.
-4. Historical step and shared historical/PR evidence views stay on the
-   original family rendering. A stable lane missing any pilot family
-   keeps the original view; never fabricate specification content.
-5. Test actual source-only generation, completeness of all 32 SPEC,
-   17 BKS and 55 VER IDs (S97 baseline), unique anchors, legacy detail
-   URLs, matrix/guide links, no CAD. Render actual Hugo, check local
-   links and search routes, and compare historical HTML byte identities
-   with the already-qualified full-fetch baseline. Full primary and
-   frozen snapshot guard still required for integration.
+CAD exp 96aece2f uses native Hugo content adapters, module mounts and layouts.
+Production Forge dev 912d0a44 uses a hybrid data/Markdown preparation pipeline
+with native model layouts. Shared meta #1 and docs/hugo-pages-styling.md select
+Hugo/Hextra and prohibit duplicated Python HTML generators. DEV retains
+its separate current and history roots; Hextra is the shared shell.
 
-This pilot is not a new modeling step, no API or YAML contract edits, no
-replacement of accepted test evidence. Chapter ordering is a presentation
-choice; review it before expanding across the other domains.
+- Documentation/verification modules: canonical structured contracts and
+  observed evidence, including Markdown exports for non-website consumers.
+- Pages Python: exact Git input selection, provenance validation, data staging,
+  integrity checks and publication. No new HTML, Markdown table or shortcode
+  string construction for migrated pages.
+- Current Hugo content adapter: page creation, routes and chapter selection.
+- Hugo templates/partials: chapter structure, examples, behavior, backends,
+  verification and reader navigation. Author chapter ordering and introduction
+  in site/current/data, not in the Python package. Preserve Hextra shell.
+- History and shared PR evidence retain their qualified existing presentation
+  in this bounded pilot. No migration of historical content or product source.
+
+## Ordered implementation
+
+1. Export existing enriched modeling/specification/verification data from
+   current lanes and source-only/exact-evidence candidate previews into a
+   staged JSON data directory. No duplicate semantic source and no CAD.
+2. Stage repository-owned current content adapters and data with Hugo; do
+   not modify source site files. Render one complete Solid Modeling chapter
+   through a native content adapter and Hextra-compatible shortcode/partials.
+   Seven S97 families: Box, round primitive dimensions, Tube, finite
+   extrusion, Loft, Revolve, Boolean join-edge provenance.
+3. First pilot retains existing family URLs, matrix, search and API
+   presentation; chapter is an additional explicitly linked review page,
+   excluded from search until compatibility routes are migrated. Older
+   lanes lacking any pilot family do not get an invented chapter. Candidate
+   is never accepted evidence; use existing diagnostic labels and exact links.
+4. Test JSON handoff separately, actual Hugo build, all SPEC/BKS/VER
+   identities and anchors, local links, exact source/evidence and unchanged
+   history HTML. Review pilot before moving legacy routes/matrix/guide to
+   the chapter or migrating other page types. No historical renderer change.
+5. Subsequent slices migrate remaining current specification presentation,
+   API/guide, landing and history data/presentation where justified. Remove
+   superseded Python rendering only once equivalent routes and evidence
+   are qualified. No broad rewrite or second frontend framework.
+
+The initial pilot is a deliberate coexistence boundary, not the final
+information architecture. Full primary and snapshot guard still required
+before merging any executable change.

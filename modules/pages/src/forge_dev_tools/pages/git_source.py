@@ -34,7 +34,14 @@ class GitSource:
         if self.revision(expected) == expected:
             return expected
         result = subprocess.run(
-            ["git", "fetch", "--no-tags", "origin", f"refs/pull/{number}/merge"],
+            [
+                "git",
+                "fetch",
+                "--depth=1",
+                "--no-tags",
+                "origin",
+                f"refs/pull/{number}/merge",
+            ],
             cwd=self._root,
             capture_output=True,
             text=True,
