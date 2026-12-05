@@ -29,6 +29,14 @@ See [placement and assembly contract](../design/s97-placement-and-assembly-contr
 5. Native HUB75-like enclosure with repeated bracket definitions, nested
    panels, saved parameter edits and measured transforms. No native joints.
 6. Publish qualified matrix, API/examples and accepted evidence.
+7. #473 — component-local body labels and observed native identities (maintainer
+   added 2026-12-05). Keep authored names owner-local in IR; SolidCraft owns
+   physical names. Resolve downstream operations using BodyExecution handles,
+   not authored labels. Preserve strict creation/cardinality, owner and live
+   identity validation. Cover creation, rename/copy/mirror and subsequent
+   modifications with repeated names across distinct definitions; linked copies
+   remain linked. Preserve standalone naming behavior where no collision exists.
+   Qualify minimal native reproduction and saved edits independently of HUB75.
 
 Shape.attach and Shape Boolean operators remain unchanged. Actual component
 attach, rigid/as-built/revolute, motion and limits are a later delivery.
