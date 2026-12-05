@@ -112,7 +112,9 @@ def _verify_dependent_mirror(forge, height):
     assert other.maximum == pytest.approx((21.5, 1.5, 1))
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-EDITABLE-NATIVE", id="TEST-OCCURRENCE-EDITABLE-NATIVE")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-EDITABLE-NATIVE", id="TEST-OCCURRENCE-EDITABLE-NATIVE"
+)
 def test_first_editable_occurrence_placement(native_case, forge_session, native_query):
     """Given: A component and a linked copy at independent identity poses.
     When: Place one using a parameter, save, reopen and edit it.
