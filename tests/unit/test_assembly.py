@@ -173,3 +173,96 @@ def test_imported_assembly_roots_share_native_parameter_binding(monkeypatch, roo
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "fixtures"))
     model = Forge().load_model(root)
     assert {p.name: p.evaluate() for p in model.parameters} == {"span_mm": 40}
+
+
+def test_symbolic_relative_alignment_keeps_semantic_paths():
+    source = """
+from forge import Anchor, Assembly, Box, Component, Parameter
+height = Parameter("height_mm", 10)
+with Assembly("Fixture") as model:
+    with Assembly("BaseGroup") as group:
+        with Component("Base"):
+            Box(60, 40, height)
+    with Component("Part") as part:
+        Box(20, 10, 6)
+    part.align(group.child("Base").datum(Anchor.TOP), part.datum(Anchor.BOTTOM))
+"""
+    model = Forge().load_model(source)
+    (group,) = model.objects
+    action = group.objects[-1]
+    assert action.xyz[2].evaluate() == pytest.approx(8)
+    assert {p.name: p.evaluate() for p in model.parameters} == {"height_mm": 10}
+    result = model.to_dict()["objects"][0]["objects"][-1]
+    assert result["relative"] == {
+        "mode": "align",
+        "support": {"path": [0, 0], "body": 0, "anchor": "top"},
+        "child": {"path": [1], "body": 0, "anchor": "bottom"},
+    }
+
+
+def test_literal_alignment_preserves_tangential_pose():
+    source = """
+from forge import Anchor, Box, Component
+with Component("Base") as base:
+    Box(60, 40, 10)
+with Component("Part") as part:
+    Box(20, 10, 6)
+part.at(x=50, y=8, rotation=(0, 0, 90))
+part.align(base.datum(Anchor.TOP), part.datum(Anchor.BOTTOM))
+model = base + part
+"""
+    model = Forge().load_model(source).to_dict()
+    action = model["objects"][-1]
+    assert action["xyz"] == pytest.approx([50, 8, 8])
+    assert "rotation" not in action
+
+
+def test_on_side_mates_frames_with_local_offsets():
+    source = """
+from forge import Anchor, Box, Component
+with Component("Base") as base:
+    Box(60, 40, 10)
+with Component("Part") as part:
+    Box(20, 10, 6)
+part.on(base.datum(Anchor.RIGHT), x=8, y=4)
+model = base + part
+"""
+    model = Forge().load_model(source).to_dict()
+    action = model["objects"][-1]
+    assert action["xyz"] == pytest.approx([33, 8, 4])
+    assert action["relative"]["mode"] == "on"
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "part.align(base.datum(Anchor.RIGHT), part.datum(Anchor.BOTTOM))",
+        "part.align(base.datum(Anchor.TOP), base.datum(Anchor.BOTTOM))",
+        "part.datum(Anchor.CENTER)",
+        "part.datum(Anchor.TOP, body='Missing')",
+        "part.on(base.datum(Anchor.TOP)); model = part",
+    ],
+)
+def test_invalid_relative_placement_does_not_guess(tail):
+    source = """
+from forge import Anchor, Box, Component
+with Component("Base") as base:
+    Box(60, 40, 10)
+with Component("Part") as part:
+    Box(20, 10, 6)
+"""
+    with pytest.raises(ForgeError, match="datum|Datum|support|Support|Alignment"):
+        Forge().load_model(source + tail)
+
+
+def test_multibody_datum_requires_explicit_local_body_name():
+    source = """
+from forge import Anchor, Box, Component
+with Component("Base") as base:
+    Box(60, 40, 10, name="First")
+    Box(20, 10, 6, name="Second")
+base.datum(Anchor.TOP, body="Second")
+base.datum(Anchor.TOP)
+"""
+    with pytest.raises(ForgeError, match="found 2"):
+        Forge().load_model(source)
