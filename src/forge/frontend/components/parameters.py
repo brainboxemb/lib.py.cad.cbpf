@@ -154,7 +154,8 @@ def _constructor_arguments(
     ):
         raise ForgeError(
             "ROOT_VARIADIC_ARGUMENTS",
-            "A parameterized component root or instance needs named constructor arguments.",
+            "A parameterized component root or instance needs named "
+            "constructor arguments.",
             "model_definition",
         )
     try:

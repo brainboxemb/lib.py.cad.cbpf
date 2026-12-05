@@ -22,6 +22,7 @@ from forge.frontend.authoring import (
     require_final_configuration,
 )
 from forge.frontend.components.parameters import (
+    Declaration,
     instance_arguments,
     instantiate_component,
     mark_component_factory,
@@ -656,13 +657,11 @@ def _definition_variant(
         args: tuple[object, ...],
         kwargs: dict[str, object],
         name: str | None,
-        selected: object,
+        declare: Declaration | None,
     ) -> _ComponentT:
         part = owner_type(definition_name or cls.__name__, occurrence_name=name)
         with part:
-            model = instantiate_component(
-                cls, args, kwargs, take_root_binding(selected)
-            )
+            model = instantiate_component(cls, args, kwargs, declare)
             part._validate_build_result(model.build())
         if material is not None:
             part.with_material(material)
@@ -674,7 +673,7 @@ def _definition_variant(
     def factory(
         *args: object, name: str | None = None, **kwargs: object
     ) -> _ComponentT:
-        return build(args, kwargs, name, factory)
+        return build(args, kwargs, name, take_root_binding(factory))
 
     def instance(
         *args: object, name: str | None = None, **kwargs: object
@@ -686,7 +685,8 @@ def _definition_variant(
                 "model_definition",
             )
         key = (identity, material, appearance, *instance_arguments(cls, args, kwargs))
-        source = find_definition(key)
+        declare = take_root_binding(instance)
+        source = find_definition(key) if declare is None else None
         if source is not None:
             assert isinstance(source, Component)
             require_copy_source(source)
@@ -694,9 +694,10 @@ def _definition_variant(
             register(result)
             return result
         with atomic_registration():
-            part = build(args, kwargs, name, instance)
+            part = build(args, kwargs, name, declare)
             part.to_ir()
-            remember_definition(key, part)
+            if declare is None:
+                remember_definition(key, part)
         return part
 
     def with_material(material: MaterialIR) -> ComponentFactory[_ComponentT]:

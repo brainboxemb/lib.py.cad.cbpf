@@ -115,6 +115,38 @@ def imported_root_calls(
     return tuple(candidates)
 
 
+def explicit_instance_root_calls(
+    tree: ast.Module,
+) -> tuple[tuple[ast.Call, int, bool], ...]:
+    """Find explicit instance roots; verify callable identity at runtime."""
+    writes = module_writes(tree)
+    candidates: list[tuple[ast.Call, int, bool]] = []
+    for node in parameter_candidates(tree):
+        target = node.targets[0] if isinstance(node, ast.Assign) else node.target
+        call = _root_base_call(node.value)
+        if (
+            not isinstance(target, ast.Name)
+            or target.id != "model"
+            or call is None
+            or not isinstance(call.func, ast.Attribute)
+            or call.func.attr != "instance"
+        ):
+            continue
+        receiver = call.func.value
+        while isinstance(receiver, ast.Call) and isinstance(
+            receiver.func, ast.Attribute
+        ):
+            if receiver.func.attr not in ("with_material", "with_appearance"):
+                break
+            receiver = receiver.func.value
+        name = _import_base_name(receiver)
+        ambiguous = len(writes["model"]) != 1 or (
+            name is not None and len(writes.get(name, [])) > 1
+        )
+        candidates.append((call, node.lineno, ambiguous))
+    return tuple(candidates)
+
+
 def module_writes(tree: ast.Module) -> dict[str, list[int]]:
     """Locate writes in the module scope, including control-flow targets."""
     writes: dict[str, list[int]] = {}
