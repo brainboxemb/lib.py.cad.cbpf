@@ -108,6 +108,36 @@ jobs:
           PYTHONPATH: modules/pages/src
         run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - uses: ./.github/actions/render-pages
+      - name: Compare legacy family content with the accepted evidence lanes
+        shell: bash
+        run: |
+          set -euo pipefail
+          reference=build/accepted-family-reference
+          mkdir -p "$reference/content"
+          cp -R modules/pages/tests/fixtures/current-content/. "$reference/content/"
+          lanes=()
+          for lane in main dev; do
+            data="build/site/data/forge/modeling/$lane.json"
+            [[ -f "$data" ]] || continue
+            prefix=""
+            [[ "$lane" != dev ]] || prefix=dev/
+            python -m forge_dev_tools.pages.family_reference \
+              --data "$data" --out "$reference/content/$prefix"
+            lanes+=("$lane")
+          done
+          if [[ ${#lanes[@]} -eq 0 ]]; then
+            echo "No qualified specification data available for comparison"
+            exit 0
+          fi
+          python -m forge_dev_tools.pages.site_build --site site --build "$reference" --current-only
+          for lane in "${lanes[@]}"; do
+            prefix=""
+            [[ "$lane" != dev ]] || prefix=dev/
+            python -m forge_dev_tools.pages.family_compatibility \
+              --baseline "$reference/public/${prefix}specifications" \
+              --candidate "build/site/public/${prefix}specifications" \
+              --data "build/site/data/forge/modeling/$lane.json"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
