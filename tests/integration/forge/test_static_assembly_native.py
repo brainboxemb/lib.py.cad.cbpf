@@ -10,7 +10,10 @@ import pytest
 def test_documented_assembly(
     case, native_case, forge_session, native_query, snapshot_examples
 ):
-    """The documented named group contains two placements of one definition."""
+    """Given: A documented named assembly with two linked plates.
+    When: Execute the example, save and reopen the native design.
+    Then: The shared definition and independent positions remain intact.
+    """
     output, command = native_case(case)
     with forge_session(output, command) as (forge, backend):
         model = forge.load_file_model(snapshot_examples / case / "model.py")
@@ -55,7 +58,10 @@ def test_documented_assembly(
 
 
 def test_nested_assembly_saved_placement(native_case, forge_session, native_query):
-    """A nested group preserves local linked poses and an editable parent pose."""
+    """Given: A nested group with linked plates and an editable parent position.
+    When: Save, reopen and change the parent position parameter.
+    Then: Both plates move together and retain their local positions.
+    """
     source = """
 from forge import Box, component, assembly
 @component
