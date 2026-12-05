@@ -60,3 +60,10 @@ usage:
       from forge import Box, Edges, Faces
       tray = Box(95, 66, 24).shell(2, open=Faces.TOP)
       model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))
+
+  - description: Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
+    code: |
+      from forge import Edges, Faces, Rectangle2D
+      base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name="Base")
+      lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name="Lip").move(z=2)
+      model = (base + lip).fillet(0.8, edges=Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK)))

@@ -25,8 +25,8 @@ class PROutput:
         self.repository = repository
         self.root = root
 
-    def publish(self) -> None:
-        """Resolve the live claim and atomically replace its evidence."""
+    def publish(self) -> bool:
+        """Resolve the live claim and report whether evidence was pushed."""
         claim = self.claim()
         with tempfile.TemporaryDirectory(prefix="forge-pr-") as directory:
             output = Path(directory) / "evidence"
@@ -39,7 +39,7 @@ class PROutput:
             )
             if self.claim() != claim:
                 raise RuntimeError("PR claim or tested revision changed; retry.")
-            self.replace(output, claim)
+            return self.replace(output, claim)
 
     def claim(self) -> dict[str, Any]:
         """Resolve the current exclusive label owner and live merge revision."""
@@ -110,8 +110,8 @@ class PROutput:
             }
         return {"status": "waiting", "conclusion": "unavailable"}
 
-    def replace(self, output: Path, claim: dict[str, Any]) -> None:
-        """Replace only build/pr, preserving main and dev evidence."""
+    def replace(self, output: Path, claim: dict[str, Any]) -> bool:
+        """Replace only build/pr; return False for an identical tree."""
         target = f"refs/heads/{BRANCH}"
         existing = self._git(self.root, "ls-remote", "--heads", "origin", target)
         with tempfile.TemporaryDirectory(prefix="forge-pr-publish-") as directory:
@@ -149,11 +149,12 @@ class PROutput:
                 )
                 self._git(work, "add", "-A")
                 if not self._git(work, "diff", "--cached", "--name-only"):
-                    return
+                    return False
                 self._git(work, "commit", "-m", "build: refresh shared PR output")
                 if self.claim() != claim:
                     raise RuntimeError("PR claim changed before publication.")
                 self._git(work, "push", "origin", f"HEAD:{target}")
+                return True
             finally:
                 subprocess.run(
                     ["git", "worktree", "remove", "--force", str(work)],
@@ -246,7 +247,12 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
 
 def main() -> None:
     """Run from the trusted default-branch workflow."""
-    PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd()).publish()
+    changed = PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd()).publish()
+    result = "true" if changed else "false"
+    print(f"PR evidence changed: {result}")
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with Path(output).open("a", encoding="utf-8") as stream:
+            stream.write(f"changed={result}\n")
 
 
 if __name__ == "__main__":

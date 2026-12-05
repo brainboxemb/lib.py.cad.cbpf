@@ -10,6 +10,7 @@ import pytest
 @pytest.mark.parametrize(
     "kind", ["linear", "rectangular", "circular", "feature", "path"]
 )
+@pytest.mark.verifies("VER-SOLPAT-NATIVE-EXAMPLES", id="TEST-SOLPAT-NATIVE-EXAMPLES")
 def test_shape_pattern(
     kind, native_case, native_query, forge_session, snapshot_examples
 ):

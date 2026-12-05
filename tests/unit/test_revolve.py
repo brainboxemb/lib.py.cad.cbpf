@@ -10,6 +10,7 @@ from forge.ir.model import ModelIR
 from forge.ir.revolve import RevolveIR
 
 
+@pytest.mark.verifies("VER-REVOLVE-INTENT", id="TEST-REVOLVE-INTENT")
 def test_shifted_symbolic_revolve_preserves_units_and_roots():
     offset = Parameter("offset_mm", 5)
     angle = Parameter("angle_deg", 90)
@@ -35,6 +36,7 @@ def test_shifted_symbolic_revolve_preserves_units_and_roots():
     assert command["params"]["angle"] == "angle_deg"
 
 
+@pytest.mark.verifies("VER-REVOLVE-INVALID", id="TEST-REVOLVE-INVALID")
 def test_revolve_rejects_non_coplanar_and_ambiguous_intent():
     with Sketch(offset=5) as sketch:
         Rectangle2D(10, 4).move(x=5, y=2)
@@ -52,6 +54,7 @@ def test_revolve_rejects_non_coplanar_and_ambiguous_intent():
 
 
 @pytest.mark.parametrize("join", [False, True])
+@pytest.mark.verifies("VER-REVOLVE-APPLIED-PLAN", id="TEST-REVOLVE-APPLIED-PLAN")
 def test_direct_revolve_pattern_plans_one_applied_feature(join):
     body = Box(80, 10, 80, name="Base")
     with Sketch() as sketch:

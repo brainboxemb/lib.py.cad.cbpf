@@ -9,6 +9,7 @@ from forge.backend.solidcraft.translators.sketch import SketchTranslator
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-FRAME-INTENT", id="TEST-FRAME-INTENT")
 def test_explicit_origin_and_rotation():
     """Preserve authored symbolic origin and independent right-handed axes."""
     elevation = Parameter("elevation_mm", 8)
@@ -39,6 +40,7 @@ def test_explicit_origin_and_rotation():
     ("plane", "expected"),
     [(Plane.XY, (0, 0, -7)), (Plane.XZ, (0, 7, 0)), (Plane.YZ, (-7, 0, 0))],
 )
+@pytest.mark.verifies("VER-FRAME-LEGACY-OFFSET", id="TEST-FRAME-LEGACY-OFFSET")
 def test_legacy_negative_offset(plane, expected):
     with Sketch(plane=plane, offset=-7) as sketch:
         Rectangle2D(2, 3)
@@ -59,6 +61,7 @@ def test_legacy_negative_offset(plane, expected):
         {"rotation": (0, 0, 45), "offset": 1},
     ],
 )
+@pytest.mark.verifies("VER-FRAME-INVALID", id="TEST-FRAME-INVALID")
 def test_invalid_explicit_frame(kwargs):
     with pytest.raises(ForgeError):
         Sketch(**kwargs)

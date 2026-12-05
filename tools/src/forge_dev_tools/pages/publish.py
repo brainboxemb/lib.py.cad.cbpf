@@ -86,9 +86,15 @@ def _require_fresh(repo: Path, expected: dict[str, str]) -> None:
     for line in output.splitlines():
         sha, ref = line.split()
         actual[ref.removeprefix("refs/heads/")] = sha
-    if any(actual.get(ref, "") != sha for ref, sha in expected.items()):
+    moved = [
+        f"{ref}: {sha or 'absent'} -> {actual.get(ref) or 'absent'}"
+        for ref, sha in expected.items()
+        if actual.get(ref, "") != sha
+    ]
+    if moved:
         raise RuntimeError(
-            "Source or evidence moved during Pages generation; rerun Pages."
+            "Source or evidence moved during Pages generation; rerun Pages. "
+            + "; ".join(moved)
         )
 
 

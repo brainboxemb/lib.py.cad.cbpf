@@ -4,6 +4,7 @@ from forge import Circle2D, ForgeError, Rectangle2D, Sketch
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 
 
+@pytest.mark.verifies("VER-PROFSEL-POINT-WIRE", id="TEST-PROFSEL-POINT-WIRE")
 def test_point_selection():
     with Sketch() as sketch:
         Rectangle2D(60, 40)
@@ -17,6 +18,7 @@ def test_point_selection():
 @pytest.mark.parametrize(
     "points", [[], [(0, 0), (0, 0)], [(float("nan"), 0)], [(True, 0)]]
 )
+@pytest.mark.verifies("VER-PROFSEL-INVALID-POINTS", id="TEST-PROFSEL-INVALID-POINTS")
 def test_invalid_points(points):
     with Sketch() as sketch:
         Circle2D(d=8)
@@ -24,6 +26,7 @@ def test_invalid_points(points):
         sketch.extrude(10, profiles=points)
 
 
+@pytest.mark.verifies("VER-PROFSEL-GRID-INTENT", id="TEST-PROFSEL-GRID-INTENT")
 def test_pattern_subset_and_complement():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
@@ -36,6 +39,7 @@ def test_pattern_subset_and_complement():
     )
 
 
+@pytest.mark.verifies("VER-PROFSEL-FOREIGN-GRID", id="TEST-PROFSEL-FOREIGN-GRID")
 def test_other_sketch_is_rejected():
     with Sketch():
         seed = Circle2D(d=8)

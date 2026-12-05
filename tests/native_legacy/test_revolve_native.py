@@ -14,6 +14,7 @@ from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies("VER-SC-REVOLVE-EXAMPLE", id="TEST-SC-REVOLVE-EXAMPLE")
 def test_revolve_documented_example():
     output, command = _runtime("revolve_cylinder")
     folder = Path(__file__).resolve().parents[2] / "examples" / "revolve_cylinder"
@@ -47,6 +48,7 @@ def test_revolve_documented_example():
 
 
 @pytest.mark.parametrize("sym", [False, True])
+@pytest.mark.verifies("VER-SC-REVOLVE-SAVED-EDIT", id="TEST-SC-REVOLVE-SAVED-EDIT")
 def test_shifted_revolve_saved_angle(sym):
     output, command = _runtime(f"revolve_partial_{sym}")
     offset = Parameter("offset_mm", 5)
