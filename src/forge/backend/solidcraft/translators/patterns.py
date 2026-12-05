@@ -41,9 +41,7 @@ def plan_pattern(
         if not feature_indices or not set(feature_indices) <= ancestors:
             if geometry.feature is not None:
                 raise planning_error("Missing named feature in source history.")
-            raise planning_error(
-                "Missing exact applied operation in native history."
-            )
+            raise planning_error("Missing exact applied operation in native history.")
         if geometry.operation_ref is not None:
             if len(feature_indices) != 1:
                 raise _unqualified_pattern()
@@ -52,16 +50,12 @@ def plan_pattern(
                 feature_indices[0] != source
                 or seed.tool is not None
                 or seed.target is None
-                or not isinstance(
-                    seed.command, (CylinderCommand, ExtrudeCommand)
-                )
+                or not isinstance(seed.command, (CylinderCommand, ExtrudeCommand))
                 or seed.command.operation != "join"
             ):
                 raise _unqualified_pattern()
         if len(feature_indices) > 1 and geometry.kind != "rectangular":
-            raise planning_error(
-                "Composed cut patterns require a rectangular pattern."
-            )
+            raise planning_error("Composed cut patterns require a rectangular pattern.")
     params: dict[str, object] = {
         "alignment": native_alignment(geometry.alignment[0]),
         "reversed": geometry.reversed[0],
