@@ -25,10 +25,11 @@ class SiteGenerator:
         self._source = source
         self._repo = f"https://github.com/{repository}/blob"
 
-    def generate(self, output: Path) -> None:
-        """Write each site lane using its own source and evidence revisions."""
+    def generate(self, output: Path, history: Path | None = None) -> None:
+        """Generate current and independent per-lane history content roots."""
+        history = history if history is not None else output.parent / "history-content"
         for lane, folder in (("main", output), ("dev", output / "dev")):
-            self._lane(lane, folder)
+            self._lane(lane, folder, history / lane)
         self._pr_lane(output / "pr")
 
     def _pr_lane(self, folder: Path) -> None:
@@ -109,7 +110,7 @@ class SiteGenerator:
             folder / "steps/_index.md", "PR steps", "Candidate qualification evidence."
         )
 
-    def _lane(self, lane: str, folder: Path) -> None:
+    def _lane(self, lane: str, folder: Path, history: Path) -> None:
         head = self._source.revision(f"refs/remotes/origin/{lane}")
         build = self._source.revision(f"refs/remotes/origin/build/{lane}")
         source_files = set(self._source.files(head)) if head else set()
@@ -127,7 +128,7 @@ class SiteGenerator:
             step_ids.update(self._archive_index(head, source_files))
         steps = sorted(step_ids)
         lines = [
-            "# Forge development evidence",
+            "# Forge documentation",
             "",
             f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
             "",
@@ -143,24 +144,27 @@ class SiteGenerator:
             lines.extend([f"Latest source step: **{steps[-1]}**", ""])
         if not build:
             lines.extend(["**No qualified build is published for this lane yet.**", ""])
-        lines.extend(
-            [
-                "## Development steps",
-                "",
-                "| Step | Qualification | Passed | Failed/errors | Skipped |",
-                "| --- | --- | ---: | ---: | ---: |",
-            ]
-        )
-        latest = next(
-            (
-                step
-                for step in reversed(steps)
-                if f"{step}/docs/modeling.json" in evidence
-            ),
-            None,
-        )
+        lines.extend(["[Development history](history/)", ""])
+        latest = None
+        if build:
+            for step in reversed(steps):
+                manifest_path = f"{step}/manifest.json"
+                if manifest_path not in evidence:
+                    continue
+                manifest = json.loads(self._source.read(build, manifest_path))
+                gates = manifest.get("gates", {})
+                status = manifest.get("result") or (
+                    "passed" if gates and all(v == "passed" for v in gates.values())
+                    else "unavailable"
+                )
+                if status == "passed":
+                    latest = step
+                    break
         if latest and build:
-            lines[2:2] = [f"Latest published API: **[{latest}](steps/{latest}/)**", ""]
+            lines[2:2] = [
+                f"Latest published qualification: **[{latest}](history/{latest}/)**",
+                "",
+            ]
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
                 walkthroughs = _modeling_pages(folder, data)
@@ -172,11 +176,20 @@ class SiteGenerator:
                     authoring=has_guide,
                     specifications=bool(data.get("specifications")),
                 )
-        for step in steps:
-            result = self._step(step, head, build, source_files, evidence, folder)
-            lines.append(f"| [{step}](steps/{step}/) | {result} |")
-        if not steps:
-            lines.extend(["", "No development steps have been published."])
+            else:
+                for name in ("reference", "concepts"):
+                    path = f"{latest}/docs/{name}.md"
+                    if path in evidence:
+                        label = (
+                            "Developer Reference" if name == "reference"
+                            else "Developer Concepts"
+                        )
+                        text = self._evidence_links(
+                            self._source.read(build, path), latest, build, evidence
+                        )
+                        _page(folder / name / "index.md", label, text)
+                        lines.append(f"- [{label}]({name}/)")
+        self._history_lane(lane, history, steps, head, build, source_files, evidence)
         lines.extend(["", "## Project documentation", ""])
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
@@ -215,11 +228,35 @@ class SiteGenerator:
             "Stable" if lane == "main" else "Development",
             "\n".join(lines),
         )
-        _page(
-            folder / "steps/_index.md",
-            "Development steps",
-            "Select a step from the sidebar.",
-        )
+    def _history_lane(
+        self,
+        lane: str,
+        folder: Path,
+        steps: list[str],
+        head: str | None,
+        build: str | None,
+        source_files: set[str],
+        evidence: set[str],
+    ) -> None:
+        """Render the independent history overview and exact step pages."""
+        lines = [
+            "[Return to current documentation](../)",
+            "",
+            f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
+            "",
+            f"Evidence revision: `{build or 'Unavailable'}`",
+            "",
+            "| Step | Qualification | Passed | Failed/errors | Skipped |",
+            "| --- | --- | ---: | ---: | ---: |",
+        ]
+        for step in reversed(steps):
+            result = self._step(
+                step, head, build, source_files, evidence, folder, section=""
+            )
+            lines.append(f"| [{step}]({step}/) | {result} |")
+        if not steps:
+            lines.extend(["", "No development steps have been published."])
+        _page(folder / "_index.md", "Development history", "\n".join(lines))
 
     def _step(
         self,
@@ -231,9 +268,11 @@ class SiteGenerator:
         folder: Path,
         *,
         candidate: bool = False,
+        section: str = "steps",
     ) -> str:
+        step_folder = folder / section / step
         manifest_path = f"{step}/manifest.json"
-        lines: list[str] = []
+        lines: list[str] = ["[History overview](../)", ""] if not section else []
         manifest: dict[str, Any] = {}
         qualified = None
         if build and manifest_path in evidence:
@@ -305,11 +344,11 @@ class SiteGenerator:
                 build, step, evidence, head=head, candidate=candidate
             )
             if data is not None:
-                walkthroughs = _modeling_pages(folder / "steps" / step, data)
+                walkthroughs = _modeling_pages(step_folder, data)
                 if walkthroughs:
                     lines.append("- [Modeling Guide](modeling-guide/)")
                 if not candidate and self._authoring_page(
-                    folder / "steps" / step, step, source
+                    step_folder, step, source
                 ):
                     lines.append("- [Model Authoring Guide](model-authoring/)")
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
@@ -325,29 +364,9 @@ class SiteGenerator:
                     if candidate:
                         text = _code(text, "text")
                     else:
-                        for artifact in (
-                            "ir.json",
-                            "execution.json",
-                            "verification.json",
-                        ):
-                            text = text.replace(
-                                f"../examples/single_box/{artifact}",
-                                self._link(
-                                    build, f"{step}/examples/single_box/{artifact}"
-                                ),
-                            )
-                        text = text.replace(
-                            "../examples/stub_single_box/execution.json",
-                            self._link(
-                                build, f"{step}/examples/stub_single_box/execution.json"
-                            ),
-                        )
-                        text = text.replace(
-                            "../examples/join/ir.json",
-                            self._link(build, f"{step}/examples/join/ir.json"),
-                        )
+                        text = self._evidence_links(text, step, build, evidence)
                     _page(
-                        folder / "steps" / step / name / "index.md",
+                        step_folder / name / "index.md",
                         "Developer Reference"
                         if name == "reference"
                         else "Developer Concepts",
@@ -427,7 +446,7 @@ class SiteGenerator:
             lines.append("Tooling documentation; no standalone CAD qualification.")
         else:
             lines.append("No qualified evidence is available for this step.")
-        _page(folder / "steps" / step / "_index.md", step, "\n".join(lines))
+        _page(step_folder / "_index.md", step, "\n".join(lines))
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         return f"{status} | {totals}"
 
@@ -738,6 +757,48 @@ class SiteGenerator:
             return f"]({self._link(revision, resolved)}{anchor})"
 
         return re.sub(r"\]\(([^)#\s]+)(#[^)]*)?\)", link, text)
+
+    def _evidence_links(
+        self, text: str, step: str, build: str, evidence: set[str]
+    ) -> str:
+        """Resolve generated example links against this exact build inventory."""
+        lines = []
+        fence: str | None = None
+        for line in text.splitlines(keepends=True):
+            content = line.rstrip("\r\n")
+            ending = line[len(content) :]
+            mark = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", content)
+            if mark:
+                token, suffix = mark.groups()
+                if fence is None:
+                    fence = token
+                elif (
+                    token[0] == fence[0]
+                    and len(token) >= len(fence)
+                    and not suffix.strip()
+                ):
+                    fence = None
+                lines.append(line)
+                continue
+            match = (
+                re.fullmatch(r"\[([^\]\n]+)\]\(\.\./examples/([^\s)]+)\)", content)
+                if fence is None
+                else None
+            )
+            if match is None:
+                lines.append(line)
+                continue
+            label, target = match.groups()
+            path = f"{step}/examples/{target}"
+            if (
+                re.fullmatch(r"[A-Za-z0-9_./-]+", target)
+                and all(part not in ("", ".", "..") for part in target.split("/"))
+                and path in evidence
+            ):
+                lines.append(f"[{label}]({self._link(build, path)}){ending}")
+            else:
+                lines.append(f"{label} — evidence unavailable.{ending}")
+        return "".join(lines)
 
     def _link(self, revision: str, path: str) -> str:
         return f"{self._repo}/{revision}/{quote(path, safe='/')}"
