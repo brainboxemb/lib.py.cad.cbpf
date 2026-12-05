@@ -27,8 +27,18 @@ See [placement and assembly contract](../design/s97-placement-and-assembly-contr
 3. Qualify linked copies and editable independent native poses, group and
    child paths, parent-relative rotations. Preserve existing symbolic
    expressions and definition identity.
-4. Add geometric align/on on accessible member datums, no mechanical joint;
-   qualify bounded reference combinations and explicit unsupported diagnostics.
+4. Add geometric align/on on accessible member datums, no mechanical joint.
+   Bounded candidate: `part.datum(Anchor.TOP)` identifies one direct final
+   body (require `body=` if ambiguous), and `group.child(name).datum(...)`
+   resolves a nested occurrence path. `receiver.align(target, child)` retains
+   its orientation and tangential coordinates. `receiver.on(target, x=..., y=...,
+   child=...)` mates a local bottom datum (explicit child datum for a group).
+   Keep the semantic support/child paths in placement IR and derive typed
+   absolute translation from authored primitive or extrusion datums and
+   ordered poses. Reuse existing native occurrence.move; no joint or topology
+   guess. First symbolic placement remains the qualified initial boundary;
+   fixed literal poses can compose. Reject foreign, ambiguous, unsupported
+   composite and stale/omitted support references rather than freeze them.
 5. Minimal generic native assembly fixtures: repeated component definitions,
    nested groups, saved parameter edits and measured transforms. No native
    joints. Actual HUB75 model qualification is exclusively consumer-owned
