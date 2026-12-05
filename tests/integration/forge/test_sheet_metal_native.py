@@ -27,9 +27,7 @@ def test_sheet_blank_saved_edit(native_case, forge_session, native_query):
             c["params"] for c in commands if c["command"] == "sheet.manage_rules"
         ]
         assert rule["thickness"] == "thickness_mm"
-        (flange,) = [
-            c["params"] for c in commands if c["command"] == "sheet.flange"
-        ]
+        (flange,) = [c["params"] for c in commands if c["command"] == "sheet.flange"]
         assert flange["type"] == "base"
         assert flange["rule"] == "Forge Sheet"
         assert not any(c["command"] == "solid.extrude" for c in commands)
@@ -71,9 +69,7 @@ def test_sheet_contour_saved_edit(native_case, forge_session, native_query):
         assert len(result.created_bodies) == 1
         name = result.created_bodies[0]
         commands = [c.to_dict() for c in backend.last_commands]
-        (flange,) = [
-            c["params"] for c in commands if c["command"] == "sheet.flange"
-        ]
+        (flange,) = [c["params"] for c in commands if c["command"] == "sheet.flange"]
         assert flange["type"] == "contour"
         assert flange["distance"] == "width_mm"
         assert len(set(flange["curves"])) == 3

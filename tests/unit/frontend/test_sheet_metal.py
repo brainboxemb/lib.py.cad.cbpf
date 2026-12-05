@@ -13,11 +13,11 @@ def test_sheet_base_replaces_sketch_root():
     Then: Exactly one sheet root remains, with the original sketch intent.
     """
     model = Forge().load_model(
-        'from forge import Rectangle2D, Sketch\n'
-        'thickness_mm = 2\n'
+        "from forge import Rectangle2D, Sketch\n"
+        "thickness_mm = 2\n"
         'with Sketch("Blank") as sketch:\n'
-        '    Rectangle2D(80, 40)\n'
-        'model = sketch.sheet_metal(thickness=thickness_mm, bend_radius=2)\n'
+        "    Rectangle2D(80, 40)\n"
+        "model = sketch.sheet_metal(thickness=thickness_mm, bend_radius=2)\n"
     )
     (root,) = model.objects
     assert isinstance(root.geometry, SheetBaseIR)
