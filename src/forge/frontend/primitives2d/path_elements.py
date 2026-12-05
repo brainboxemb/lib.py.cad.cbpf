@@ -74,6 +74,7 @@ class LineTo:
         radius = dimension_value(self.radius) if self.radius is not None else None
         return NormalizedSegment(_point((self.x, self.y)), self.name, radius=radius)
 
+
 class LineBy:
     """Draw a line by a relative XY displacement."""
 
@@ -102,6 +103,7 @@ class LineBy:
         radius = dimension_value(self.radius) if self.radius is not None else None
         end = _add(current, _point((self.dx, self.dy)))
         return NormalizedSegment(end, self.name, radius=radius)
+
 
 class Right(LineBy):
     """Draw a relative line right along a sketch axis."""
@@ -196,6 +198,7 @@ class ArcTo:
         end, through = _point(self.end), _point(self.through)
         return NormalizedSegment(end, self.name, through)
 
+
 class ArcBy:
     """Draw an exact circular arc through relative coordinates."""
 
@@ -220,6 +223,7 @@ class ArcBy:
     def _normalize_from(self, current: Point) -> NormalizedSegment:
         end, through = _point(self.end), _point(self.through)
         return NormalizedSegment(_add(current, end), self.name, _add(current, through))
+
 
 class Close:
     """Close the path with a straight segment if necessary."""
