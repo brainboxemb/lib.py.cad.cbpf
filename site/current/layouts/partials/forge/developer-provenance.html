@@ -1,3 +1,9 @@
 <p><strong>Source-only developer context</strong> — <code>{{ .source_sha }}</code> ({{ .step }}). Declarations are not test results.</p>
 {{ if .stale }}<p><strong>Stale source:</strong> the current lane is <code>{{ .source_head }}</code>. Read the current source before making a change.</p>{{ end }}
 {{ if .candidate }}<p><strong>Candidate preview — not an accepted release.</strong></p>{{ end }}
+
+{{ with .accepted_baseline }}
+<p><strong>Published qualification baseline</strong> — {{ .step }} · <code>{{ .source_sha }}</code>.
+{{ if eq .relationship "historical-only" }}Historical evidence only; not qualification of the developer source above.{{ else }}Same source revision; individual results still require matching test identity.{{ end }}
+<a href="{{ .manifest_link }}">Manifest</a> · <a href="{{ .verification_link }}">Observed verification</a>{{ with .index_link }} · <a href="{{ . }}">Selective test evidence index</a>{{ end }}.</p>
+{{ end }}

@@ -72,8 +72,19 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
         ],
     }
     for lane in ("dev", "candidate"):
+        developer = {
+            **data,
+            "accepted_baseline": {
+                "step": "step0101",
+                "source_sha": "b" * 40,
+                "relationship": "historical-only",
+                "manifest_link": "https://example.invalid/baseline/manifest.json",
+                "verification_link": "https://example.invalid/baseline/verification.json",
+                "index_link": "https://example.invalid/baseline/index.json",
+            },
+        }
         for kind, value in (
-            ("developer", data),
+            ("developer", developer),
             (
                 "modeling",
                 {
@@ -102,6 +113,9 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
         assert f"https://example.invalid/trace/{name}.json" not in stale
     assert "https://example.invalid/trace/wrong-line.json" not in exact
     assert "No matching observed cases" in stale
+    assert "Historical evidence only; not qualification" in stale
+    assert "https://example.invalid/baseline/manifest.json" in stale
+    assert "https://example.invalid/baseline/index.json" in stale
 
 
 def _definition(name: str, logical: str | None, line: int) -> dict[str, Any]:
