@@ -106,12 +106,12 @@ jobs:
         shell: bash
         run: |
           renderer=main
-          if [[ -f step.txt ]]; then renderer="$GITHUB_REF_NAME"; fi
+          if [[ -f step.txt && -n "${{ steps.publish.outputs.evidence_sha }}" ]]; then renderer="$GITHUB_REF_NAME"; fi
           if ! gh workflow run pages.yml --ref "$renderer" --repo "$GITHUB_REPOSITORY"; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi
       - name: Request independent extended model qualification
-        if: steps.changes.outputs.software == 'true'
+        if: steps.publish.outputs.evidence_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
           EVIDENCE_SHA: ${{ steps.publish.outputs.evidence_sha }}
