@@ -40,6 +40,7 @@ collections:
     - test_independent_bodies.py
     - test_session_notifications_native.py
   primitives:
+    - test_mirror_occurrence_native.py
     - test_solidcraft.py
     - test_faces_native.py
     - test_body_copy_native.py
@@ -60,6 +61,7 @@ collections:
     - test_rounded_contour_native.py
     - test_radius_constraints_probe.py
   patterns:
+    - test_profile_identity_native.py
     - test_imported_constants_native.py
     - test_composed_cut_pattern_native.py
     - test_direct_hole_pattern_native.py
@@ -153,6 +155,8 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_mirror_occurrence_native.py: [primitives]
+  tests/integration/forge/test_profile_identity_native.py: [patterns]
   tests/integration/forge/test_boolean_join_edges_native.py: [edge-lineage, edges]
   tests/integration/forge/test_component_presentation_native.py: [presentation]
   tests/integration/backend/solidcraft/test_construction_plane_native.py: [signed-extrusion]
