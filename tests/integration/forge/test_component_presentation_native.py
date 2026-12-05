@@ -6,7 +6,8 @@ from dataclasses import asdict
 
 import pytest
 
-from forge import ForgeError
+from forge import Box, ForgeError
+from forge.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-PRES-COMPONENT-NATIVE", id="TEST-PRES-COMPONENT-NATIVE")
@@ -135,6 +136,45 @@ with Component("Part", material=petg, appearance="#202020"):
             look = native_query(backend, "appearance.list", {"body": name})
             assert look["body"]["appearance"]["color"].upper() == "#112233"
         assert len(backend.measure()) == 2
+
+
+@pytest.mark.verifies("VER-PRES-EXISTING-CONFLICT", id="TEST-PRES-EXISTING-CONFLICT")
+def test_existing_document_material_conflict(native_case, forge_session, native_query):
+    """Given: A native user material and a native built-in material.
+    When: Author incompatible or reserved-name definitions in the same document.
+    Then: Reject before geometry and preserve the original definitions.
+    """
+    output, command = native_case("existing_material_conflicts")
+    with forge_session(output, command) as (forge, backend):
+        native_query(
+            backend,
+            "material.create",
+            {
+                "name": "Existing prototype",
+                "density_g_cm3": 1.27,
+                "color": "#30343B",
+            },
+        )
+        for name, authored_name, density, user in (
+            ("Existing prototype", "EXISTING PROTOTYPE", 2.0, True),
+            ("Steel", "steel", 7.85, False),
+        ):
+            original = native_query(backend, "material.inspect", {"material": name})
+            assert original.get("user", False) is user
+            body = Box(10, 10, 5).with_material(
+                authored_name, density_g_cm3=density
+            )
+            with pytest.raises(ForgeError) as caught:
+                forge.execute(ModelIR((body.to_ir(),)))
+            assert caught.value.code == "MATERIAL_CONFLICT"
+            assert backend.measure() == ()
+            assert [item.to_dict()["command"] for item in backend.last_commands] == [
+                "material.list",
+                "material.inspect",
+            ]
+            assert native_query(
+                backend, "material.inspect", {"material": name}
+            ) == original
 
 
 def _verify(backend, query, height):
