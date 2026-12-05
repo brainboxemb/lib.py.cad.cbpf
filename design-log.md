@@ -1,19 +1,13 @@
-# Step0098 — generic applied operations and backend core (M1)
+# Step0099 — document-wide assembly realization (#487)
 
-Change [0198](docs/dhf/changes/0198-generic-operations-and-backend-core.md), issues #475 and #477. Accepted S97: 9956a0ba, snapshot ed524849. Production comparison pin: 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
+Controlled [Change 0202](docs/dhf/changes/0202-assembly-execution-planning.md), PR #491. Accepted baseline S98: 3ae10e9d; snapshot b0564bcb. S99 is a candidate until governed merge and permanent qualification.
 
-## Active decisions
+## Decisions and production comparison
 
-- Backend core owns generic contracts, execution/transport and reference services; stable compatibility imports retain identical class objects. No runtime protocol change.
-- One authored operand and receiver-lineage contract separates source identity, applied operation and observed native feature identity. Keep legacy source_step ordering and named selectors. No public new feature type or required feature() context.
-- Immediate rectangular repetition of direct cylinder joins and exact face-attached extrusion joins uses one native feature on one receiving body. Existing qualified cut/Hole/revolve modes are preserved. Distinct body patterns remain terminal.
-- Native plastic Boss repetition is unsupported in SolidCraft 0.54.1; do not emulate. Other new source/receiver/mode combinations are not qualified. #483 body-pattern composition is separate.
-- Current DHF specification/BKS/VER sources and TEST markers describe the changed contract; no Hugo implementation changes. Adopt accepted module and Pages infrastructure from dev.
+Production Forge v0.27.0, pinned 1d9881646f95a57124f08dee5126a8f66c441a10, cadlib/src/scpf/assembly.py, creates definitions and linked copies before later placement; numeric copies may receive direct translation. Preserve DEV's established Component/Occurrence construction, copy-time parent-local position/rotation, relative and absolute placements, and qualified symbolic first placement. No public signature or IR wire change. Extend DEV's internal realization to three document-wide phases: all definitions, dependency-ordered linked copies, captured placements. Neutral planning preserves authored pose and source identity; native binding stays adapter-owned. Verify observed definition body membership and parent/occurrence identity before and after placements. No geometry substitute or mirror-specific exception. No change to production Forge.
 
-## Production comparison
+Deferred: explicit factory instance(), immutable material/appearance variants (#489), additional editable copy semantics, joints, sheet metal. Current Mitcad support is unchanged. The new planner is not proof of unqualified backend capabilities.
 
-The pinned production API and S95 inventory are the compatibility baseline (see [inventory](docs/notes/research/production-parity-inventory-s95.md) and reviewed audit #477). Preserve existing model syntax, backend exports, exact applied cutter/Hole and named selection, parameter expressions and current qualified native behavior. Extend the DEV direct selector to applied additive extrusion/cylinder without exposing native feature identifiers; no existing public argument removed. The optional neutral operation_ref is additive inspection data, not a native ID or protocol change. This is a bounded extension, not blanket production parity: arbitrary feature histories, other new pattern modes, native Boss repetition, patterned-body composition (#483) and mechanical joints remain deferred. No production repository changes.
+## Evidence and risk
 
-## Qualification
-
-Focused checkpoint 8c4f1d8d, run 47544311683 passed all four additive fixtures (including rounded shell floor annulus with wall/pitch/height edits), 1341 unit, 68 integration, 265 tooling (9 skipped), 5 architecture and 139 native tests. Full reconciled S98 candidate qualification required before /merge, permanent evidence and immutable archive.
+Compact native box/mirror/copy matrix, nested sketch mirror/extrude and rotated copy-of-copy verify actual native identity, volume, bounds, saved reopen and applicable parameter edits. Focused a446f415 / 47550342614 green (102 native). Independent catalog diagnostic 47550441446 green with original interleaved code across all four HUB75 variants; consumer migration and publishing independent. No full catalog in Forge CI. Required full S99 primary gate and permanent archive remain pending.

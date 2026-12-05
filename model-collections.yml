@@ -170,6 +170,8 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/forge/backend/core/assembly.py: [s97-assemblies, parameters]
+  src/forge/backend/solidcraft/assembly_ownership.py: [s97-assemblies]
   tests/integration/forge/test_applied_additive_pattern_native.py: [patterns]
   tests/integration/forge/test_static_assembly_native.py: [s97-assemblies]
   tests/integration/forge/test_owner_local_body_names_native.py: [s97-assemblies, primitives]
