@@ -1,6 +1,6 @@
 # Forge developer context
 
-Source revision: `f09b4415f82984d3e4c24fb845670ff3774d5137` (step0103)
+Source revision: `bdb0dee2df6ff91f3e87652470b1935eb7d3dcfd` (step0103)
 
 Agents: start with [index.json](index.json).
 New to Forge? Read [fundamentals](fundamentals/index.md), then [architecture](architecture/index.md).
@@ -11,3 +11,5 @@ Use the [development workflow](workflows/index.md) and [architecture](architectu
 
 Generated source context is not qualification evidence.
 Edit the authoritative source, never this bundle.
+
+[Published baseline evidence](evidence/index.json) — compare source identities before interpreting results.

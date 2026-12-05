@@ -7,11 +7,11 @@ Native topology, documents and runtime handles belong to the backend.
 
 ## Learn from one executable example
 
-Read [parametric bottom box](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/examples/parametric_bottom_box/model.py).
+Read [parametric bottom box](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/bdb0dee2df6ff91f3e87652470b1935eb7d3dcfd/examples/parametric_bottom_box/model.py).
 It declares three independent dimensions, constructs a Box, and places
 its bottom datum at the origin. A script need not assign a variable
 called model: the loader collects the final unconsumed roots.
-The [model authoring guide](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/model-authoring.md) explains
+The [model authoring guide](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/bdb0dee2df6ff91f3e87652470b1935eb7d3dcfd/model-authoring.md) explains
 selection of explicit roots, functions, components and instances.
 
 | Concept | Meaning for a developer |
@@ -35,8 +35,8 @@ selection of explicit roots, functions, components and instances.
   their respective boundaries. Avoid proving the translator with its own
   output as the expected value.
 
-Next read the [architecture orientation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/architecture/orientation.md) for ownership and
-dependency direction, then the [developer workflow](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/docs/dhf/architecture/development.md).
+Next read the [architecture orientation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/bdb0dee2df6ff91f3e87652470b1935eb7d3dcfd/docs/dhf/architecture/orientation.md) for ownership and
+dependency direction, then the [developer workflow](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/bdb0dee2df6ff91f3e87652470b1935eb7d3dcfd/docs/dhf/architecture/development.md).
 This orientation is not a second public API specification; use the
-current [model authoring guide](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/f09b4415f82984d3e4c24fb845670ff3774d5137/model-authoring.md),
-[API](https://github.com/brainboxemb/lib.py.cad.forge.DEV/tree/f09b4415f82984d3e4c24fb845670ff3774d5137/api) and relevant formal contracts for exact behavior.
+current [model authoring guide](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/bdb0dee2df6ff91f3e87652470b1935eb7d3dcfd/model-authoring.md),
+[API](https://github.com/brainboxemb/lib.py.cad.forge.DEV/tree/bdb0dee2df6ff91f3e87652470b1935eb7d3dcfd/api) and relevant formal contracts for exact behavior.
