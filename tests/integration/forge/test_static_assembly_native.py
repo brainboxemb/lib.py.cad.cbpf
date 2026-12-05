@@ -24,10 +24,15 @@ def test_documented_assembly(
         assert linked.parent == group.component
         assert linked.component == part.component
         assert group.bodies == ()
+        assert group.grounded is False
         tree = native_query(backend, "component.list", {})
         nodes = {node["id"]: node for node in tree["components"]}
         assert nodes[part.component]["parent"] == group.component
         assert nodes[group.component]["parent"] == 0
+        assert all(
+            occurrence["grounded"] is False
+            for occurrence in nodes[group.component]["occurrences"]
+        )
         assert len(nodes[part.component]["bodies"]) == 1
         assert len(nodes[part.component]["occurrences"]) == 2
         _verify_bodies(forge, 80)
@@ -94,6 +99,8 @@ model = Fixture()
         result = forge.execute(model)
         by_name = {part.name: part for part in result.created_components}
         assert by_name["Pair"].parent == by_name["Fixture"].component
+        assert by_name["Pair"].grounded is False
+        assert by_name["Fixture"].grounded is False
         assert by_name["Plate"].parent == by_name["Pair"].component
         assert result.created_occurrences[0].component == by_name["Plate"].component
         _verify_bodies(forge, 80, offset=120)
