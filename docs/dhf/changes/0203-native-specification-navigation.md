@@ -108,3 +108,13 @@ staged. Unassigned/incomplete older families remain reachable on the native
 index. Preserve existing legacy rendering for callers without staged native
 data (including history and shared PR). Add an independently checked native
 navigation/route audit and retain the current-only no-CAD CI path.
+
+First current-only Hugo build at 3c074261 completed rendering (1.976 s).
+The independent audit incorrectly required a nonempty search index when
+only the deliberately search-excluded source-only candidate was staged.
+Require search for actual current lanes, but keep the candidate-only fixture
+valid without an index. The parallel Pages module install encountered a
+PyPI download timeout; no test result was obtained in that run. Static
+qualification caught formatting before CAD. #488 then squash-merged as
+0f1e449e, exactly the pilot tree already in this draft's ancestry. Retain
+that accepted commit in the branch ancestry without changing pilot content.

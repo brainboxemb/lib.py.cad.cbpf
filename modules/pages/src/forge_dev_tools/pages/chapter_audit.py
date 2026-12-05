@@ -49,7 +49,9 @@ def read_chapters(path: Path) -> list[dict[str, Any]]:
             or not isinstance(keys, list)
             or not keys
         ):
-            raise ValueError(f"Invalid or duplicate specification chapter: {identifier}")
+            raise ValueError(
+                f"Invalid or duplicate specification chapter: {identifier}"
+            )
         identifiers.add(identifier)
         for key in keys:
             if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)+", key) or key in families:
@@ -70,7 +72,11 @@ def audit_chapters(
                 urlsplit(key).path
                 for key in json.loads(index.read_text(encoding="utf-8"))
             )
-        if not search:
+        has_current_data = any(
+            (data / "forge/modeling" / f"{lane}.json").is_file()
+            for lane in ("main", "dev")
+        )
+        if has_current_data and not search:
             raise ValueError("Current search index missing or empty")
     for lane, prefix in _ROUTES.items():
         source = data / "forge/modeling" / f"{lane}.json"
@@ -89,8 +95,12 @@ def audit_chapters(
             )
             if expected is None:
                 if page.exists():
-                    raise ValueError(f"Unexpected chapter without complete data: {lane}")
+                    raise ValueError(
+                        f"Unexpected chapter without complete data: {lane}"
+                    )
                 continue
+            if payload is None:
+                raise ValueError(f"Missing chapter payload: {lane}")
             available.append(chapter["id"])
             _audit_chapter(lane, page, payload, keys, expected)
         if payload is not None:
@@ -119,9 +129,7 @@ def _audit_navigation(
         )
 
 
-def _audit_search(
-    search: set[str], root: str, lane: str, available: list[str]
-) -> None:
+def _audit_search(search: set[str], root: str, lane: str, available: list[str]) -> None:
     actual = {route for route in search if route.startswith(root)}
     expected = {root, root + "verification-matrix/"}
     expected.update(root + identifier + "/" for identifier in available)

@@ -126,6 +126,8 @@ def test_chapter_metadata_rejects_duplicate_family_and_reserved_route(
     config.write_text(json.dumps({"chapters": [first, second]}))
     with pytest.raises(ValueError, match="duplicate chapter family"):
         read_chapters(config)
-    config.write_text(json.dumps({"chapters": [{**first, "id": "verification-matrix"}]}))
+    config.write_text(
+        json.dumps({"chapters": [{**first, "id": "verification-matrix"}]})
+    )
     with pytest.raises(ValueError, match="Invalid or duplicate specification chapter"):
         read_chapters(config)
