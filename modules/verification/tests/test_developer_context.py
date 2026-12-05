@@ -49,9 +49,7 @@ def test_current_checkout_pilot(
     elapsed = perf_counter() - started
     assert family in {row["key"] for row in context["families"]}
     assert implementation in {
-        item.get("source")
-        for row in context["api"]
-        for item in row["implementation"]
+        item.get("source") for row in context["api"] for item in row["implementation"]
     }
     # The counts are an S100 pilot baseline, not a perpetual product constraint.
     actual = tuple(
