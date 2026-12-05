@@ -67,7 +67,13 @@ def publish(
                 )
                 _require_fresh(repo, expected)
                 _git(
-                    repo, "worktree", "add", "--no-checkout", "--detach", str(work), previous
+                    repo,
+                    "worktree",
+                    "add",
+                    "--no-checkout",
+                    "--detach",
+                    str(work),
+                    previous,
                 )
                 _git(work, "read-tree", "--empty")
             else:
