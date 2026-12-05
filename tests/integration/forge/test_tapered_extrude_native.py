@@ -155,9 +155,7 @@ def _verify_box(forge, backend, query, height, inset, transition):
 
 
 @pytest.mark.verifies("VER-TAPERED-BOX-NATIVE", id="TEST-TAPERED-BOX-EXAMPLE")
-def test_tapered_box_documented_example(
-    native_case, forge_session, snapshot_examples
-):
+def test_tapered_box_documented_example(native_case, forge_session, snapshot_examples):
     """Given: The documented bottom-anchored tapered box.
     When: Execute the public example and capture actual native evidence.
     Then: The exact closed body has independent bounds and volume.
