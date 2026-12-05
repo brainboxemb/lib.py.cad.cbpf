@@ -6,6 +6,12 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/coordinates.py": {
+            "math",
+            "forge.frontend.parameters",
+            "forge.ir.primitives2d.profile",
+            "forge.ir.scalar",
+        },
         "ir/primitives2d/open_chain.py": {
             "dataclasses",
             "forge.ir.dimensions",
@@ -680,9 +686,10 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.plane",
             "forge.ir.sketch",
             "forge.ir.sheet_metal",
-            "forge.frontend.primitives2d.path_elements",
             "forge.ir.primitives2d.contour",
             "forge.ir.primitives2d.open_chain",
+            "forge.frontend.coordinates",
+            "forge.ir.primitives2d.profile",
         },
         "frontend/primitives2d/__init__.py": {
             "forge.frontend.primitives2d.text",
@@ -738,14 +745,15 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives2d.path_elements",
             "forge.ir.sketch",
             "forge.ir.parameter",
+            "forge.frontend.coordinates",
+            "forge.ir.primitives2d.profile",
         },
         "frontend/primitives2d/path_elements.py": {
             "forge.frontend.parameters",
             "forge.ir.dimensions",
-            "math",
             "dataclasses",
             "forge.ir.scalar",
-            "forge.shared.diagnostics",
+            "forge.frontend.coordinates",
         },
         "frontend/primitives2d/polygon.py": {
             "forge.frontend.parameters",

@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 
+from forge.frontend.coordinates import point2d
 from forge.frontend.parameters import dimension_value
 from forge.frontend.primitives2d.contour import Contour2D, allocate_names
 from forge.frontend.primitives2d.path_elements import (
@@ -12,11 +13,9 @@ from forge.frontend.primitives2d.path_elements import (
     LineTo,
     NormalizedSegment,
     Start,
-    _initial_point,
-    _invalid,
-    _point,
 )
 from forge.ir.parameter import same_scalar_expression
+from forge.ir.primitives2d.profile import invalid_contour, numeric_point
 from forge.ir.scalar import ScalarIR
 from forge.ir.sketch import (
     ArcThroughSegmentIR,
@@ -42,40 +41,40 @@ class Path2D(Contour2D):
 
 def _normalize(elements: Sequence[PathElement]) -> ContourIR:
     if len(elements) < 3:
-        raise _invalid("Path requires Start, segments and Close.")
+        raise invalid_contour("Path requires Start, segments and Close.")
     start, close = elements[0], elements[-1]
     if not isinstance(start, Start) or not isinstance(close, Close):
-        raise _invalid("Path requires Start, segments and Close.")
-    points = [_point((start.x, start.y))]
+        raise invalid_contour("Path requires Start, segments and Close.")
+    points = [point2d((start.x, start.y))]
     radii: list[float | ScalarIR | None] = [
         dimension_value(start.radius) if start.radius is not None else None
     ]
     segments: list[NormalizedSegment] = []
     for element in elements[1:-1]:
         if not isinstance(element, (LineTo, LineBy, ArcTo, ArcBy)):
-            raise _invalid("Only line and arc elements may occur inside a path.")
+            raise invalid_contour("Only line and arc elements may occur inside a path.")
         if (
             isinstance(element, (LineTo, LineBy))
             and element.radius is not None
             and radii[-1] is not None
         ):
-            raise _invalid("Corner radius is already specified.")
+            raise invalid_contour("Corner radius is already specified.")
         segment = element._normalize_from(points[-1])
         if segment.radius is not None:
             radii[-1] = segment.radius
         segments.append(segment)
         points.append(segment.end)
         radii.append(None)
-    if _initial_point(points[-1]) == _initial_point(points[0]):
+    if numeric_point(points[-1]) == numeric_point(points[0]):
         if not all(
             same_scalar_expression(a, b)
             for a, b in zip(points[-1], points[0], strict=True)
         ):
-            raise _invalid(
+            raise invalid_contour(
                 "Symbolic coincident endpoints require identical expressions."
             )
         if close.name is not None or close.radius is not None:
-            raise _invalid("An already closed path has no closing line.")
+            raise invalid_contour("An already closed path has no closing line.")
         points.pop()
         radii.pop()
     else:

@@ -9,12 +9,13 @@ from typing import TYPE_CHECKING
 
 from forge.frontend.authoring import register, require_owned
 from forge.frontend.axis_line import AxisLine
+from forge.frontend.coordinates import Point, point2d
 from forge.frontend.parameters import Scalar, dimension_value
-from forge.frontend.primitives2d.path_elements import Point, _point
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.primitives2d.contour import LineSegmentIR
 from forge.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from forge.ir.primitives2d.profile import numeric_point
 from forge.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
@@ -465,14 +466,16 @@ class SketchChain:
     def __init__(self, owner: Sketch, start: tuple[Scalar, Scalar]) -> None:
         """Start the chain at an authored sketch-local point."""
         self._owner = owner
-        self._points: list[Point] = [_point(start)]
+        self._points: list[Point] = [point2d(start)]
         self._segments: list[LineSegmentIR | TangentArcSegmentIR] = []
         self._intent: OpenChainIR | None = None
 
     def line_to(self, end: tuple[Scalar, Scalar]) -> SketchChain:
         """Append a straight segment to an absolute sketch-local point."""
         self._require_active()
-        point = _point(end)
+        point = point2d(end)
+        if numeric_point(point) == numeric_point(self._points[-1]):
+            raise _scope_error("Open chain line must have nonzero length.")
         self._segments.append(LineSegmentIR(f"line{len(self._segments) + 1}"))
         self._points.append(point)
         return self
@@ -480,7 +483,7 @@ class SketchChain:
     def tangent_arc_to(self, end: tuple[Scalar, Scalar]) -> SketchChain:
         """Append a tangent arc after a line, with a fixed numeric endpoint."""
         self._require_active()
-        point = _point(end)
+        point = point2d(end)
         if (
             not self._segments
             or not isinstance(self._segments[-1], LineSegmentIR)
@@ -489,6 +492,8 @@ class SketchChain:
             raise _scope_error(
                 "Tangent arc requires a preceding line and fixed endpoint."
             )
+        if numeric_point(point) == numeric_point(self._points[-1]):
+            raise _scope_error("Open chain arc must have nonzero length.")
         self._segments.append(TangentArcSegmentIR(f"arc{len(self._segments) + 1}"))
         self._points.append(point)
         return self
