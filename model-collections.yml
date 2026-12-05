@@ -1,5 +1,7 @@
 schema: 1
 collections:
+  detached-multi-profile-cut:
+    - test_detached_multi_profile_cut_native.py
   configurations:
     - test_configuration_native.py
     - test_native_configuration.py
@@ -153,6 +155,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_detached_multi_profile_cut_native.py: [detached-multi-profile-cut, sketch]
   tests/integration/forge/test_boolean_join_edges_native.py: [edge-lineage, edges]
   tests/integration/forge/test_component_presentation_native.py: [presentation]
   tests/integration/backend/solidcraft/test_construction_plane_native.py: [signed-extrusion]
