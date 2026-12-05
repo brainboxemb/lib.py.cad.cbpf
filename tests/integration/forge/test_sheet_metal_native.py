@@ -101,7 +101,12 @@ def test_sheet_contour_saved_edit(native_case, forge_session, native_query):
 @pytest.mark.parametrize("case", ["sheet_blank", "sheet_contour"])
 @pytest.mark.verifies("VER-SC-SHEET-EXAMPLE", id="TEST-SC-SHEET-EXAMPLE")
 def test_documented_sheet_example(
-    case, native_case, forge_session, native_query, snapshot_examples, write_model_evidence
+    case,
+    native_case,
+    forge_session,
+    native_query,
+    snapshot_examples,
+    write_model_evidence,
 ):
     """Given: The canonical executable blank or contour example.
     When: Load and execute its actual source.

@@ -651,9 +651,7 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
     if isinstance(value, ShapeIR):
         if isinstance(value.geometry, (SheetBaseIR, SheetContourFlangeIR)):
             return True
-        return any(
-            _contains_sheet(node, seen) for node in material_dependencies(value)
-        )
+        return any(_contains_sheet(node, seen) for node in material_dependencies(value))
     if isinstance(value, ComponentIR):
         return any(_contains_sheet(node, seen) for node in value.objects)
     if isinstance(value, SketchIR) and isinstance(value.plane, (Face, Reference)):
