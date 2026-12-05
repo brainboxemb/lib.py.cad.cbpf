@@ -21,6 +21,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.vector",
         },
         "frontend/primitives3d/plastic.py": {
+            "forge.frontend.authoring",
+            "forge.frontend.operations",
+            "forge.ir.operations.history",
             "__future__",
             "dataclasses",
             "forge.frontend.parameters",
@@ -172,6 +175,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.logging",
         },
         "frontend/primitives3d/hole.py": {
+            "forge.frontend.authoring",
+            "forge.frontend.operations",
+            "forge.ir.operations.history",
             "forge.frontend.transformations.rotation",
             "forge.ir.scalar",
             "forge.shared.geometry.rotation",
@@ -456,6 +462,14 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives3d",
             "forge.frontend.sketch",
         },
+        "frontend/operations.py": {
+            "__future__",
+            "dataclasses",
+            "typing",
+            "forge.ir.operations.history",
+            "forge.ir.shape",
+        },
+        "ir/operations/history.py": {"enum"},
         "frontend/authoring.py": {
             "collections.abc",
             "contextlib",
@@ -748,6 +762,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.frontend.operations",
+            "forge.ir.operations.history",
+            "forge.ir.operations.origin",
             "forge.frontend.configuration",
             "forge.ir.configuration",
             "forge.frontend.primitives3d.plastic",

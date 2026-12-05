@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, field, fields
 from typing import TYPE_CHECKING
 
 from forge.ir.coordinates import ScalarValue, coordinate
@@ -99,6 +99,7 @@ class PlasticIR(SourceOperationIR):
     feature: PlasticSpec
     position: XYZ
     face: Face | None = None
+    authored_source: object | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""

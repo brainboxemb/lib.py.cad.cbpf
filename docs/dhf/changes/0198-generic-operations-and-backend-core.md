@@ -21,3 +21,13 @@ The branch initially retains S97's step marker for exploratory source feedback o
 ## Baseline reconciliation — 2026-12-05
 
 Merged approved DHF integration #469 into this isolated candidate from dev a617a3a440c2aba3826c56410fc0444f79761639. No production source overlaps between L0 and #469. Move the branch-local change record to the controlled DHF location and use 0198 because documentation integration has already allocated 0196; leave 0197 available to the independent infrastructure track. S97 accepted snapshot/evidence remain unchanged. Actual milestone number not allocated. Updated architecture design #477 head cc5b8808 remains the reviewed design source. Initial contracts-only run 47535428115 passed (1281 unit, 68 integration, 228 tooling, 3 architecture; 54.1 s, no native). Repeat cheap checks on reconciled tree.
+
+## L0/A0 and native feasibility checkpoints
+
+L0 85678e723c9e0204b4cd0f7425fd1e2a7d920347, run 47537401614: 1282 unit, 68 integration, 257 tooling (9 skipped), 5 architecture; 69.7 s, no CAD. Six backend service/contract modules moved to core; legacy paths re-export identical objects. A0 4c1a3adeed780afddaaaf555eac49d84e4c4782e, run 47537884745: 1283 unit, 68 integration, 257 tooling, 5 architecture; 67.5 s, no CAD. Structural direct-revolve eligibility replaces a native-named IR predicate; legacy cut-first indices are unchanged.
+
+F0 isolated diagnostic #480, head 677617a8773057b83ce1b52623541004a744f100, run 47537912442, artifact 15940645440: 77 passed, 1 failed, 398 deselected, 86.5 s. Native cylinder and attached extrusion pattern cases passed geometry and save/reopen/height/pitch edits. SolidCraft CLI 0.54.1 explicitly rejected the native Boss feature with "Boss1 cannot be patterned or mirrored yet". Mandatory Boss acceptance is blocked; no engine pin changes, substitutions, loops, skips or weakened gate. Independent A1 authoring improvements can be prepared without claiming A2 support. Maintainer decision or engine support is required before accepting M1.
+
+## A1a implementation detail
+
+Use an internal operand preparation contract and an explicit private relation check before ownership/configuration preflight. This extra private method preserves prior unsupported-operator behavior and diagnostics without adding family-specific dispatch to Shape. Prepare immutable receiver snapshots and validate all steps before one atomic authoring commit. Placed operations retain non-root identity tokens, including composition/copy transformations; their owner is checked on application. Named feature capture is prepared before the commit and restored on failure. Public signatures and serialized source_step semantics remain unchanged. Source tokens are not serialized.

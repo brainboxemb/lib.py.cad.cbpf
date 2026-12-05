@@ -7,13 +7,16 @@ from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING, Literal, overload
 
 from forge.frontend.authoring import (
+    atomic_registration,
     register,
+    require_application,
     require_body_copy_source,
     require_final_configuration,
     require_owned,
+    track_owned,
 )
 from forge.frontend.configuration import configuration
-from forge.frontend.features.feature import Feature, capture_feature
+from forge.frontend.features.feature import Feature, capture_feature, prepare_capture
 from forge.frontend.named_references import (
     NamedReferences,
     SegmentReference,
@@ -21,12 +24,15 @@ from forge.frontend.named_references import (
     segments,
     vertices,
 )
+from forge.frontend.operations import Application, Operand
 from forge.frontend.parameters import Parameter, Scalar, dimension_value
 from forge.frontend.primitives3d.hole import Hole, PlacedHole
 from forge.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
 from forge.frontend.provenance import contours
 from forge.frontend.transformations.rotation import rotation_arguments
 from forge.ir.configuration import Cell, ConfigurationIR, invalid_configuration
+from forge.ir.operations.history import Relation
+from forge.ir.operations.origin import SourceOperationIR
 from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.shape import (
     AlignmentIR,
@@ -102,69 +108,21 @@ class Shape:
         self, other: Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature
     ) -> Shape:
         """Join a shape or apply a placed native feature."""
-        if isinstance(other, PlasticFeature):
-            raise ForgeError(
-                "INVALID_PLASTIC_FEATURE",
-                "Place the feature first.",
-                "model_definition",
-            )
-        if isinstance(other, PlacedPlasticFeature):
-            require_owned(self)
-            result = Shape(ShapeIR(other.to_ir(self.to_ir()), name=self.name))
-            register(result, self)
-            return result
-        if isinstance(other, Hole):
-            raise ForgeError(
-                "INVALID_HOLE", "Place the hole first.", "model_definition"
-            )
-        if isinstance(other, PlacedHole):
-            require_owned(self)
-            result = self
-            for member in other._application_members():
-                previous = result
-                result = Shape(
-                    ShapeIR(member.to_ir(previous.to_ir()), name=previous.name)
-                )
-                register(result, previous)
-            return result
-        if not isinstance(other, Shape):
-            return NotImplemented
-        require_owned(self, other)
-        result = Shape(ShapeIR(BooleanIR(self.to_ir(), other.to_ir()), name=self.name))
-        register(result, self, other)
-        return result
+        return self._apply_operand(other, Relation.JOIN)
 
     def __or__(self, other: Shape) -> Shape:
         """Form a Boolean union of two shapes."""
         if not isinstance(other, Shape):
             return NotImplemented
-        return self + other
+        return self._apply_operand(other, Relation.JOIN)
 
     def __sub__(self, other: Shape) -> Shape:
         """Subtract a solid shape; apply native holes using + instead."""
-        if isinstance(other, (Hole, PlacedHole)):
-            raise ForgeError(
-                "INVALID_HOLE", "Apply placed holes using +, not -.", "model_definition"
-            )
-        if not isinstance(other, Shape):
-            return NotImplemented
-        require_owned(self, other)
-        result = Shape(
-            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "cut"), name=self.name)
-        )
-        register(result, self, other)
-        return result
+        return self._apply_operand(other, Relation.CUT)
 
     def __and__(self, other: Shape) -> Shape:
         """Keep the geometry shared by both shapes."""
-        if not isinstance(other, Shape):
-            return NotImplemented
-        require_owned(self, other)
-        result = Shape(
-            ShapeIR(BooleanIR(self.to_ir(), other.to_ir(), "intersect"), name=self.name)
-        )
-        register(result, self, other)
-        return result
+        return self._apply_operand(other, Relation.INTERSECT)
 
     def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape:
         """Return a new Shape at a relative XYZ displacement in mm.
@@ -769,6 +727,84 @@ class Shape:
                 names.extend(name for name in matches if name not in names)
             selection = replace(selection, names=tuple(names))
         return selection
+
+    def _accepts_relation(self, relation: Relation) -> bool:
+        return relation in {Relation.JOIN, Relation.CUT, Relation.INTERSECT}
+
+    def _source_key(self) -> object:
+        return self.to_ir()
+
+    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+        require_application(self)
+        operation: Literal["join", "cut", "intersect"]
+        if relation is Relation.JOIN:
+            operation = "join"
+        elif relation is Relation.CUT:
+            operation = "cut"
+        else:
+            assert relation is Relation.INTERSECT
+            operation = "intersect"
+        intent = ShapeIR(
+            BooleanIR(receiver, self.to_ir(), operation), name=receiver.name
+        )
+        return Application((intent,), (self,))
+
+    def _apply_operand(self, other: object, relation: Relation) -> Shape:
+        if not isinstance(other, Operand) or not other._accepts_relation(relation):
+            return NotImplemented
+        require_application(self)
+        application = other._apply_to(self.to_ir(), relation)
+        if (
+            not isinstance(application, Application)
+            or not isinstance(application.steps, tuple)
+            or not application.steps
+            or not all(isinstance(step, ShapeIR) for step in application.steps)
+            or not isinstance(application.consumed, tuple)
+            or not all(isinstance(root, Shape) for root in application.consumed)
+        ):
+            raise ForgeError(
+                "INVALID_FEATURE", "Invalid prepared application.", "model_definition"
+            )
+        require_application(*application.consumed)
+        previous = self.to_ir()
+        for intent in application.steps:
+            geometry = intent.geometry
+            receiver = (
+                geometry.left
+                if isinstance(geometry, BooleanIR)
+                else geometry.source
+                if isinstance(geometry, SourceOperationIR)
+                else None
+            )
+            if receiver is not previous:
+                raise ForgeError(
+                    "INVALID_FEATURE", "Invalid applied receiver chain.", "model_definition"
+                )
+            previous = intent
+        intents, scope = prepare_capture(application.steps)
+        results = []
+        for intent in intents:
+            result = Shape.__new__(Shape)
+            result._configuration = None
+            result._intent = intent
+            results.append(result)
+        final = results[-1]
+        prior_capture = scope._intent if scope is not None else None
+        try:
+            with atomic_registration():
+                for intermediate in results[:-1]:
+                    track_owned(intermediate)
+                    track_owned(intermediate.to_ir())
+                register(
+                    final, self, *application.consumed, intent=final.to_ir()
+                )
+                if scope is not None:
+                    scope._intent = final.to_ir()
+        except BaseException:
+            if scope is not None:
+                scope._intent = prior_capture
+            raise
+        return final
 
     def _pattern_source(
         self, source: Shape | PlacedHole | None, feature: Feature | None

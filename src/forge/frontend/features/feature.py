@@ -96,17 +96,29 @@ def feature_reference(objects: tuple[object, ...], name: str) -> Feature:
 
 def capture_feature(intent: ShapeIR) -> ShapeIR:
     """Attach the active semantic label to the exact authored operation."""
+    (prepared,), scope = prepare_capture((intent,))
+    if scope is not None:
+        scope._intent = prepared
+    return prepared
+
+
+def prepare_capture(
+    intents: tuple[ShapeIR, ...],
+) -> tuple[tuple[ShapeIR, ...], Feature | None]:
+    """Validate a complete application without mutating the active Feature."""
     scope = _ACTIVE.get()
     if scope is None:
-        return intent
-    if scope._intent is not None or (
-        not isinstance(intent.geometry, HoleIR)
-        and (
-            not isinstance(intent.geometry, BooleanIR)
-            or (
-                intent.geometry.operation != "cut"
-                and not intent.geometry.is_direct_revolve_join()
-            )
+        return intents, None
+    if len(intents) != 1 or scope._intent is not None:
+        raise _invalid(
+            "Feature context requires one cut or native revolve join; author helpers outside."
+        )
+    (intent,) = intents
+    if not isinstance(intent.geometry, HoleIR) and (
+        not isinstance(intent.geometry, BooleanIR)
+        or (
+            intent.geometry.operation != "cut"
+            and not intent.geometry.is_direct_revolve_join()
         )
     ):
         raise _invalid(
@@ -115,8 +127,7 @@ def capture_feature(intent: ShapeIR) -> ShapeIR:
     result = replace(
         intent, feature_name=scope._name, feature_suppressed=scope._suppressed
     )
-    scope._intent = result
-    return result
+    return (result,), scope
 
 
 def _invalid(message: str) -> ForgeError:
