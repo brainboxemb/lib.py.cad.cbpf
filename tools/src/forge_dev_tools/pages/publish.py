@@ -17,9 +17,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--site", type=Path, required=True)
-    parser.add_argument("--expected-refs-json", type=json.loads)
+    parser.add_argument("--expected-refs-json")
     args = parser.parse_args()
-    publish(args.repo.resolve(), args.site.resolve(), args.expected_refs_json)
+    expected = None
+    if args.expected_refs_json is not None:
+        expected = json.loads(args.expected_refs_json)
+        _validate_refs(expected)
+    publish(args.repo.resolve(), args.site.resolve(), expected)
 
 
 def publish(
