@@ -117,7 +117,9 @@ class OccurrenceDatum:
         """Require an exact, existing member and a single-axis selector."""
         if (
             not self.path
-            or not all(isinstance(item, (ComponentIR, OccurrenceIR)) for item in self.path)
+            or not all(
+                isinstance(item, (ComponentIR, OccurrenceIR)) for item in self.path
+            )
             or not isinstance(self.anchor, Anchor)
             or sum(map(abs, self.anchor.vector)) != 1
         ):
@@ -161,7 +163,9 @@ class RelativePlacementIR:
             or len(self.offset) != 2
             or (self.mode == "align" and self.offset != (0, 0))
         ):
-            raise _invalid_datum("Relative placement requires distinct occurrence roots.")
+            raise _invalid_datum(
+                "Relative placement requires distinct occurrence roots."
+            )
         x, y, _ = scalar_coordinates(*self.offset, 0)
         object.__setattr__(self, "offset", (x, y))
 
@@ -293,7 +297,9 @@ def validate_owner(
             and obj.relative is not None
             and id(obj.relative.support.path[0]) not in seen
         ):
-            raise _invalid_datum("Relative support must be an earlier root in the same owner.")
+            raise _invalid_datum(
+                "Relative support must be an earlier root in the same owner."
+            )
         if isinstance(obj, OccurrenceIR) and (
             not isinstance(obj.source, (ComponentIR, OccurrenceIR))
             or id(obj.source) not in seen
