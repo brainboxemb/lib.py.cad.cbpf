@@ -5,9 +5,12 @@ summary: Declare a class as a component factory.
 description: |
   Decorate a class with build(). Calling the decorated class authors a fresh Component.
   Return None for independent roots or the single locally authored final Shape.
-  An explicitly selected local model = Plate(...) root exposes reachable
-  public numeric constructor arguments or plain class fields. Ordinary child
-  calls keep numeric inputs fixed; existing symbolic inputs stay symbolic.
+  An explicitly selected model = Plate(...) root exposes reachable public
+  numeric constructor arguments or plain class fields, including when Plate
+  is imported using from module import Plate (optionally with an alias).
+  The same root binding applies through with_material and with_appearance
+  chains. Ordinary imported helpers and child calls keep numeric inputs
+  fixed; existing symbolic inputs stay symbolic.
   Inherited class fields are resolved without changing the class. Explicit
   Parameter inputs can publish independent child dimensions.
   Ordinary Python Enum members are create-time choices, including IntEnum.
