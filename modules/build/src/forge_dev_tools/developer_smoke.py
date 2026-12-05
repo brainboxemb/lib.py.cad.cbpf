@@ -90,6 +90,11 @@ def _run_route(
     cheap = _command(guide, "Cheap layer checks")
     docs = _command(guide, "Source-only documentation check")
     _execute(checkout, output, python, "setup", setup, stages)
+    model = _command(guide, "Experiment and inspect a model without CAD")
+    _execute(checkout, output, python, "model", model, stages)
+    intent = json.loads((output / "model.log").read_text())
+    if not isinstance(intent, dict) or not intent:
+        raise RuntimeError("Model CLI did not return neutral intent JSON")
     baseline = _run_test(checkout, output, python, targeted, "baseline", stages)
     validator = checkout / _VALIDATOR
     original = validator.read_bytes()

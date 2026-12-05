@@ -1,0 +1,40 @@
+name: Native reproduction pilot
+
+# Explicit tool-change preview, independent of documentation-only verification.
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - "modules/build/src/forge_dev_tools/native_case.py"
+      - "modules/build/tests/test_native_case.py"
+      - ".github/workflows/native-reproduction-pilot.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-reproduction-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-case:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install existing developer packages
+        run: python -m pip install -e . ./modules/{common,verification,documentation,build,archive,pages}
+      - name: Reproduce exact native Box node
+        run: python -m forge_dev_tools.native_case tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry --out build/developer/native-box
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-reproduction-pilot
+          path: build/developer/native-box/
+          if-no-files-found: error

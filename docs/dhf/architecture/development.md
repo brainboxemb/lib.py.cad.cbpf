@@ -81,8 +81,9 @@ before another invocation. A focused pass is exploratory feedback.
 python -m forge_dev_tools --layer docs
 ```
 
-Expected: source contract generation and contract checks pass without
-SolidCraft. This is not a native evidence validation.
+Expected: source contract generation passes without SolidCraft. The
+static layer separately runs active API-contract tests. This is not a
+native evidence validation.
 
 ### Verify and review
 
@@ -102,9 +103,42 @@ evidence identifies the source, runtime and execution scope. Report
 unknown impacts and unexecuted checks. Do not merge until the applicable
 [development policy](development-policy.md) permits it.
 
+## Experiment and inspect a model without CAD
+
+Run a trusted local model through the existing public CLI:
+
+```sh
+python -m forge examples/parametric_bottom_box/model.py --error-format json
+```
+
+Standard output is neutral model IR JSON; structured diagnostics use
+standard error and a nonzero exit code. This verifies authoring/intent,
+not native geometry. Inspect dimensions, parameter dependencies, anchor
+and root identity before starting the runtime. Never execute an untrusted
+Python model as part of this workflow.
+
+## Reproduce one native test
+
+After setup, with Docker available, select an exact node from the
+generated test record or a matching JUnit report:
+
+```sh
+python -m forge_dev_tools.native_case tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry --out build/developer/native-box
+```
+
+Use a new output directory for each run. Quote node IDs with brackets
+for parameterized cases; the runner refuses expanded selections,
+unmapped/retired tests and existing output. It verifies the configured
+runtime, then uses the existing native test fixture and records the
+actual execution and trace. Inspect reproduction.json, case.log,
+tests/backend.xml, runtime.json and any listed artifact paths. The
+result remains exploratory even if clean and passed. A dirty checkout
+is allowed but marked; no native pass is claimed without an observed
+CLI launch. This pilot is separate from full qualification.
+
 ## Other task entry points
 
-These use the existing authorities; only the modify/fix route above is
+These use the existing authorities; the modify/fix and native reproduction routes above are
 the operational pilot. The others are not yet independently demonstrated.
 
 | Task | Start with | Completion / limit |
@@ -113,7 +147,7 @@ the operational pilot. The others are not yet independently demonstrated.
 | Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
 | Experiment / probe | Existing example, runtime config, test architecture | Isolated exploratory result; not acceptance |
 | Add or modify test | [Test architecture](testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
-| Debug native failure | Exact test node, matching report and available trace | Reproduce and inspect; dedicated single-native-node command is not yet documented |
+| Debug native failure | Exact test node, matching report and available trace | Use the exact native reproduction route above; inspect report and trace |
 | Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
 
 For generated reference and case lookup, open agent/index.json on
