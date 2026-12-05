@@ -34,21 +34,25 @@ def _evidence():
             "source_clean": True,
             "exploratory": False,
             "native_scope": "primary",
-            "tests": [{
-                "id": "TEST-BOX-NATIVE-GEOMETRY",
-                "source": "tests/test_box.py",
-                "function": "test_box",
-                "line": 9,
-                "cases": [{
-                    "nodeid": "tests/test_box.py::test_box",
-                    "status": "passed",
-                    "report": "tests/backend.xml",
-                    "artifacts": [
-                        {"path": "examples/missing.json", "sha256": "c" * 64},
-                        {"path": "../other/trace.json", "sha256": "d" * 64},
+            "tests": [
+                {
+                    "id": "TEST-BOX-NATIVE-GEOMETRY",
+                    "source": "tests/test_box.py",
+                    "function": "test_box",
+                    "line": 9,
+                    "cases": [
+                        {
+                            "nodeid": "tests/test_box.py::test_box",
+                            "status": "passed",
+                            "report": "tests/backend.xml",
+                            "artifacts": [
+                                {"path": "examples/missing.json", "sha256": "c" * 64},
+                                {"path": "../other/trace.json", "sha256": "d" * 64},
+                            ],
+                        }
                     ],
-                }],
-            }],
+                }
+            ],
         },
         REPORT: {},
     }
