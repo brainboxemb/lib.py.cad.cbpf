@@ -172,12 +172,13 @@ def validate_transition(
     return ValidatedTransition(identities, consumed, feature, owner_check)
 
 
-def validate_new_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> None:
+def validate_new_sheet_rule(
+    command: SheetRuleCommand, response: dict[str, Any]
+) -> None:
     """Reject editing an existing document rule in the standalone slice."""
     rules = response.get("rules")
     if not isinstance(rules, list) or not all(
-        isinstance(rule, dict) and isinstance(rule.get("name"), str)
-        for rule in rules
+        isinstance(rule, dict) and isinstance(rule.get("name"), str) for rule in rules
     ):
         raise _invalid("Invalid native sheet rule inventory.")
     if any(rule["name"].casefold() == command.name.casefold() for rule in rules):

@@ -56,9 +56,9 @@ from forge.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
-    Reference,
     HoleIR,
     PlasticIR,
+    Reference,
     ScalarXYZ,
     ShapeIR,
     ShellIR,
@@ -102,7 +102,9 @@ class ShapeTranslator:
             or model.configuration is not None
             or model.objects[0].position != (0, 0, 0)
         ):
-            raise _copy_error("Sheet creation currently requires one standalone sheet root.")
+            raise _copy_error(
+                "Sheet creation currently requires one standalone sheet root."
+            )
 
     def plan_model(
         self, model: ModelIR, *, owner: ComponentIR | None = None
@@ -649,7 +651,9 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
     if isinstance(value, ShapeIR):
         if isinstance(value.geometry, (SheetBaseIR, SheetContourFlangeIR)):
             return True
-        return any(_contains_sheet(node, seen) for node in material_dependencies(value))
+        return any(
+            _contains_sheet(node, seen) for node in material_dependencies(value)
+        )
     if isinstance(value, ComponentIR):
         return any(_contains_sheet(node, seen) for node in value.objects)
     if isinstance(value, SketchIR) and isinstance(value.plane, (Face, Reference)):
