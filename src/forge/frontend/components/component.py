@@ -19,6 +19,7 @@ from forge.frontend.authoring import (
 )
 from forge.frontend.components.parameters import (
     instantiate_component,
+    mark_component_factory,
     take_root_binding,
 )
 from forge.frontend.configuration import configuration
@@ -446,6 +447,7 @@ def _component_factory(
                 )
         return part
 
+    mark_component_factory(factory)
     return factory
 
 
