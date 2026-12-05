@@ -31,7 +31,7 @@ In frontend/operations.py use an internal runtime-checkable Protocol and frozen 
 
 ~~~python
 class Operand(Protocol):
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application: ...
+    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application | NotImplementedType: ...
     def _source_key(self) -> object: ...
 
 @dataclass(frozen=True)
@@ -40,10 +40,10 @@ class Application:
     consumed: tuple[object, ...] = ()
 ~~~
 
-Relation is the neutral enum in ir/operations/history.py with JOIN, CUT, INTERSECT, MODIFIER, TRANSFORM, PATTERN, COPY, MIRROR, ATTACH, ALIGN (values are lowercase names). Public operator input may use only JOIN/CUT/INTERSECT. Operand is internal; do not export it from forge/__init__.py. Protocol acceptance is not permission to load unknown external code: all application results must satisfy the typed IR invariants and exact receiver chain. The implementation uses one contract check, not a list of concrete operand classes. For an unrelated object return NotImplemented from binary operators as before.
+Import NotImplementedType from types. Relation is the neutral enum in ir/operations/history.py with JOIN, CUT, INTERSECT, MODIFIER, TRANSFORM, PATTERN, COPY, MIRROR, ATTACH, ALIGN (values are lowercase names). Public operator input may use only JOIN/CUT/INTERSECT. Operand is internal; do not export it from forge/__init__.py. Protocol acceptance is not permission to load unknown external code: all application results must satisfy the typed IR invariants and exact receiver chain. The implementation uses one contract check, not a list of concrete operand classes. For an unrelated object return NotImplemented from binary operators as before.
 
 - Shape._source_key returns self.to_ir() by identity. Shape._apply_to constructs one ShapeIR(BooleanIR(receiver,self.to_ir(),relation.value), name=receiver.name) and consumed=(self,). Require exact owner of both operands. Never register the resulting frontend Shape inside _apply_to.
-- Unplaced Hole and PlasticFeature implement the protocol methods only to raise the existing INVALID_HOLE or INVALID_PLASTIC_FEATURE, model_definition, “Place ... first”. They are not patternable.
+- Unplaced Hole and PlasticFeature implement the protocol methods to preserve operator-specific diagnostics or NotImplemented as specified in A1.2a; _source_key rejects unplaced pattern sources with INVALID_FEATURE. They are not patternable.
 - PlacedHole._source_key returns existing _identity; reject composed source selection with INVALID_FEATURE as today. For JOIN only, expand existing _application_members into steps, each HoleIR referencing immediately preceding ShapeIR. No consumed standalone roots. CUT retains INVALID_HOLE; INTERSECT returns NotImplemented; do not reinterpret + as native join. The neutral Hole operation relation is CUT.
 - PlacedPlasticFeature adds _identity: object = field(default_factory=object, compare=False, repr=False) and passes it into PlasticIR.authored_source (new trailing field with same dataclass flags). Only JOIN is valid; other relations return NotImplemented per A1.2a; return one step, no consumed standalone roots. The native operation relation is JOIN for additive plastic features. Existing exact face and placement validation stays in PlasticIR.
 - New operations implement the same contract; not necessarily inherit Shape.

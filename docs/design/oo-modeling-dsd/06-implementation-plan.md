@@ -11,7 +11,7 @@ A successful structural move alone is not the final result. Each milestone must 
 
 ## 2. First reconcile S97, freeze one baseline
 
-The S96-to-S97 source diff was inspected: 10 production files changed, including frontend/authoring.py, frontend/components/component.py, ir/component.py, new ir/assembly_placement.py, model_compiler.py, model_parser.py, backend/solidcraft/backend.py and commands/component.py, plus exports. A–E originally used S96. These files are a required architect reconciliation before assigning affected work; the L audit already uses S97. Do not treat this partial delta review as complete behavioral reconciliation.
+The S96-to-S97 source diff was inspected: 10 production files changed, including frontend/authoring.py, frontend/components/component.py, ir/component.py, new ir/assembly_placement.py, model_compiler.py, model_parser.py, backend/solidcraft/backend.py and commands/component.py, plus exports. A–E originally used S96. The independent S97 review and R1–R6 dispositions now explicitly specify the relevant corrected contracts; refresh these files on the actual current baseline before assigning affected work. Do not treat design review as executable qualification.
 
 Preflight deliverables, no native run:
 - Record accepted base SHA, snapshot evidence, currently open PRs and active test-track paths. Read AGENTS.md and approved modeling roadmap. Resolve the real location of requirements, verification metadata, API bindings and tests at that SHA.
