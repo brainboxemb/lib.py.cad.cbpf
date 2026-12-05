@@ -674,7 +674,8 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Missing independent join operands.")
                 target_faces = self._payload(
                     session.call(
-                        "execute", {"command": "model.faces", "params": {"body": target}}
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
                     )
                 )["faces"]
                 tool_faces = self._payload(
@@ -1058,7 +1059,8 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Join must preserve the original receiver.")
                 current_faces = self._payload(
                     session.call(
-                        "execute", {"command": "model.faces", "params": {"body": target}}
+                        "execute",
+                        {"command": "model.faces", "params": {"body": target}},
                     )
                 )["faces"]
                 current_edges: list[dict[str, Any]] = []

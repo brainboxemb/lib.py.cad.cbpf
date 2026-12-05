@@ -176,9 +176,7 @@ class Edges:
                 and isinstance(self.names, tuple)
                 and len(self.names) == 2
                 and all(
-                    isinstance(name, str)
-                    and bool(name)
-                    and name == name.strip()
+                    isinstance(name, str) and bool(name) and name == name.strip()
                     for name in self.names
                 )
                 and self.names[0] != self.names[1]
