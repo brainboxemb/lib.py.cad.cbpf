@@ -7,7 +7,9 @@ import pytest
 
 
 @pytest.mark.parametrize("case", ["assembly_context", "assembly_decorator"])
-def test_documented_assembly(\n    case, native_case, forge_session, native_query, snapshot_examples\n):
+def test_documented_assembly(
+    case, native_case, forge_session, native_query, snapshot_examples
+):
     """The documented named group contains two placements of one definition."""
     output, command = native_case(case)
     with forge_session(output, command) as (forge, backend):
