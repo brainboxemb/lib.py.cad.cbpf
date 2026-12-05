@@ -1,0 +1,51 @@
+chapters:
+  - id: solid-modeling
+    title: Solid Modeling
+    intro: >
+      Start with a solid primitive or a planar profile. Form solids by extrusion,
+      loft or revolution, then combine bodies and resolve the resulting join edges.
+    families:
+      - primitives3d/box
+      - primitives3d/round-dimensions
+      - primitives3d/tube-family
+      - features/finite-extrusion
+      - features/loft
+      - features/revolve
+      - features/boolean-join-edges
+  - id: sketch-modeling
+    title: Sketch Modeling
+    intro: >
+      Establish the construction plane, select and transform contours,
+      and repeat sketch geometry before creating a solid.
+    families:
+      - sketch/construction-plane
+      - sketch/profile-selection
+      - shape2d/contour-transformations
+      - sketch/patterns
+  - id: solid-features
+    title: Features
+    intro: >
+      Add or remove local geometry using hole families, shell and plastic
+      features, then repeat complete solid bodies or applied features.
+    families:
+      - primitives3d/single-hole
+      - primitives3d/hole-composition
+      - features/shell
+      - features/plastic
+      - features/solid-patterns
+  - id: solid-transformations
+    title: Transformations
+    intro: >
+      Mirror solid geometry and position assembly occurrences with typed
+      transformations, keeping their identities and ownership explicit.
+    families:
+      - transformations/mirror
+      - transformations/occurrence-placement
+  - id: configuration-and-presentation
+    title: Configuration and Presentation
+    intro: >
+      Define model variants and assign material or appearance without
+      changing the meaning of the underlying geometry.
+    families:
+      - features/configuration
+      - features/presentation

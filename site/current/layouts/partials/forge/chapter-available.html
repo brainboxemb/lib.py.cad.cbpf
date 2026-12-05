@@ -1,0 +1,7 @@
+{{- $available := true -}}
+{{- range $key := .chapter.families -}}
+  {{- if ne (len (where $.data.specifications.families "key" $key)) 1 -}}
+    {{- $available = false -}}
+  {{- end -}}
+{{- end -}}
+{{- return $available -}}

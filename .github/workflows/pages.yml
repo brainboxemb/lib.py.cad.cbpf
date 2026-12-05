@@ -77,7 +77,8 @@ jobs:
           python -m forge_dev_tools.pages.site_build --site site --build build/site --current-only
           python -m forge_dev_tools.pages.chapter_audit \
             --data build/site/data --public build/site/public \
-            --chapter site/current/data/forge/solid_modeling.yml
+            --chapters site/current/data/forge/specification_chapters.yml \
+            --base-path "/${GITHUB_REPOSITORY#*/}/"
           test -f build/site/public/candidate-specification-preview/specifications/solid-modeling/index.html
           python -m forge_dev_tools.pages.link_audit \
             --root build/site/public \

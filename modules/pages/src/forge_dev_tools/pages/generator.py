@@ -186,7 +186,9 @@ class SiteGenerator:
             if data is not None:
                 if data_root is not None:
                     write_modeling_data(data_root, lane, data)
-                walkthroughs = _modeling_pages(folder, data)
+                walkthroughs = _modeling_pages(
+                    folder, data, native_specifications=data_root is not None
+                )
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None
                 has_guide = self._authoring_page(folder, latest, guide_source)
@@ -875,11 +877,13 @@ def _source_prefix(step: str, files: set[str]) -> str:
     return prefix if any(path.startswith(prefix) for path in files) else ""
 
 
-def _modeling_pages(folder: Path, data: dict[str, Any]) -> bool:
+def _modeling_pages(
+    folder: Path, data: dict[str, Any], *, native_specifications: bool = False
+) -> bool:
     data = _modeling_presentation(data)
     walkthroughs = False
     if data.get("specifications"):
-        _specification_pages(folder, data)
+        _specification_pages(folder, data, native=native_specifications)
         walkthroughs = _modeling_guide(folder, data)
     categories: dict[str, list[dict[str, Any]]] = {}
     titles = {}
@@ -1051,7 +1055,9 @@ def _modeling_guide(folder: Path, data: dict[str, Any]) -> bool:
     return True
 
 
-def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
+def _specification_pages(
+    folder: Path, data: dict[str, Any], *, native: bool = False
+) -> None:
     """Present specifications and current API together, without claiming proof."""
     specs = data["specifications"]
     root = folder / "specifications"
@@ -1113,8 +1119,18 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         )
         for item in verifications:
             family_links.setdefault(item["id"], []).append((key, family["title"]))
-        _page(root / key / "index.md", family["title"], "\n".join(lines))
+        _page(
+            root / key / "index.md",
+            family["title"],
+            "\n".join(lines),
+            exclude_sidebar=native,
+            exclude_search=native,
+        )
     for key, children in navigation.items():
+        if native and not key:
+            # The current Hugo adapter owns the index; retain legacy detail routes.
+            (root / "_index.md").unlink(missing_ok=True)
+            continue
         title = (
             category_titles.get(key, key.rsplit("/", 1)[-1].title())
             if key
@@ -1127,7 +1143,13 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         ]
         if not key:
             lines.extend(["", "[Verification matrix](verification-matrix/)"])
-        _page(root / key / "_index.md", title, "\n".join(lines))
+        _page(
+            root / key / "_index.md",
+            title,
+            "\n".join(lines),
+            exclude_sidebar=native,
+            exclude_search=native,
+        )
     _verification_matrix(root, data, family_links)
 
 
@@ -1648,11 +1670,19 @@ def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
     return {**data, "operations": grouped}
 
 
-def _page(path: Path, title: str, body: str, *, exclude_sidebar: bool = False) -> None:
+def _page(
+    path: Path,
+    title: str,
+    body: str,
+    *,
+    exclude_sidebar: bool = False,
+    exclude_search: bool = False,
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     sidebar = "sidebar:\n  exclude: true\n" if exclude_sidebar else ""
+    search = "excludeSearch: true\n" if exclude_search else ""
     path.write_text(
-        f"---\ntitle: {json.dumps(title)}\n{sidebar}---\n\n{body}\n",
+        f"---\ntitle: {json.dumps(title)}\n{sidebar}{search}---\n\n{body}\n",
         encoding="utf-8",
     )
 

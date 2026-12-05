@@ -1,0 +1,34 @@
+{{ $data := index hugo.Data.forge.modeling .Page.Params.chapterLane }}
+{{ $chapters := hugo.Data.forge.specification_chapters.chapters }}
+<p>Read the functional contracts in modeling workflow order. Each chapter combines the expected behavior, canonical examples, backend contracts and verification evidence. Exact signatures remain in the <a href="../api/">API reference</a>.</p>
+{{ if eq .Page.Params.chapterLane "candidate" }}<p><strong>Candidate preview — not an accepted release.</strong></p>{{ end }}
+{{ $covered := slice }}
+<h2 id="chapters">Chapters</h2>
+<div class="forge-routes">
+{{ range $chapter := $chapters }}
+  {{ if partial "forge/chapter-available.html" (dict "data" $data "chapter" $chapter) }}
+    {{ $covered = union $covered $chapter.families }}
+    <a class="forge-route" href="{{ $chapter.id }}/">
+      <span class="forge-route-title">{{ $chapter.title }}</span>
+      <span class="forge-route-description">{{ $chapter.intro }}</span>
+    </a>
+  {{ end }}
+{{ end }}
+</div>
+{{ if not $covered }}<p>No complete chapter is available for this revision; read the family references below.</p>{{ end }}
+{{ $fallback := slice }}
+{{ range $family := $data.specifications.families }}
+  {{ if not (in $covered $family.key) }}{{ $fallback = $fallback | append $family }}{{ end }}
+{{ end }}
+{{ with $fallback }}
+<h2 id="additional-families">Additional family references</h2>
+<ul>{{ range . }}<li><a href="{{ .key }}/">{{ .title }}</a></li>{{ end }}</ul>
+{{ end }}
+<h2 id="verification">Verification</h2>
+<p><a href="verification-matrix/">Verification matrix</a> — all obligations and the revision-bound test results.</p>
+<details class="forge-details">
+  <summary>Detailed family references (compatibility)</summary>
+  <div class="forge-details-body">
+    <ul>{{ range $data.specifications.families }}<li><a href="{{ .key }}/">{{ .title }}</a></li>{{ end }}</ul>
+  </div>
+</details>
