@@ -151,3 +151,58 @@ def _verify_imported_root(forge, backend, query, length, height):
     assert properties["mass_kg"] == pytest.approx(volume * 1.27 / 1e6)
     appearance = query(backend, "appearance.list", {"body": properties["name"]})
     assert appearance["body"]["appearance"]["color"].upper() == "#112233"
+
+
+@pytest.mark.parametrize("qualified", [False, True], ids=["direct", "qualified"])
+def test_imported_function_root_saved_edits(
+    native_case, forge_session, native_query, monkeypatch, qualified
+):
+    """Given: A model function imported by name or via a normal module.
+    When: Save, reopen and edit its numeric default arguments natively.
+    Then: The same two input names, units and dependent dimensions survive.
+    """
+    monkeypatch.syspath_prepend(str(FIXTURES))
+    if qualified:
+        source = (
+            "import imported_component_geometry as geometry\n"
+            "model = geometry.imported_box()\n"
+        )
+    else:
+        source = (
+            "from imported_component_geometry import imported_box\n"
+            "model = imported_box()\n"
+        )
+    output, command = native_case(f"imported_function_root_{qualified}")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="imported_function.py")
+        forge.execute(model)
+        _verify_function_root(forge, backend, native_query, 10, 5)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_function_root(fresh, backend, native_query, 10, 5)
+        for name, value, length, height in (
+            ("length_mm", 12, 12, 5),
+            ("height_mm", 7, 12, 7),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_function_root(fresh, backend, native_query, length, height)
+
+
+def _verify_function_root(forge, backend, query, length, height):
+    table = query(backend, "parameters.list", {"filter": "user"})
+    assert table["cycles"] == []
+    assert {row["name"]: row["unit"] for row in table["parameters"]} == {
+        "length_mm": "mm",
+        "height_mm": "mm",
+    }
+    (body,) = forge.measure()
+    assert body.closed
+    assert body.volume_mm3 == pytest.approx(length**2 * height)
+    assert tuple(
+        hi - lo for lo, hi in zip(body.minimum, body.maximum, strict=True)
+    ) == pytest.approx((length, length / 2, height * 2))
