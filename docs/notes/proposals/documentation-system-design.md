@@ -416,8 +416,10 @@ layout, workflow ratchet and broad adoption still require review.
 
 ## D4 delivery decision (maintainer-approved)
 
-The normal agent entry point is the generated Markdown bundle at
-`build/dev:agent/index.md`, discovered through the active source AGENTS.md.
+The D4 reading surface initially used Markdown; the implemented D4.5
+reference is now JSON-first at `build/dev:agent/index.json`, discovered
+through the active source AGENTS.md. Markdown is retained for rationale and
+workflow guidance. See Change 0211 and the pilot report for measurements.
 PRs create a read-only candidate artifact at their exact head SHA. Permanent
 dev publication occurs after qualification/archive, or on Markdown-only
 delivery, and replaces only agent/. The existing build evidence is not
@@ -425,3 +427,102 @@ rewritten. The initial bundle covers public operation topics, declared test
 reverse navigation and canonical architecture/workflow links. Source-only
 context and observed evidence remain separate. Human Hugo navigation and
 per-case artifacts are a following checkpoint, not an implied result.
+
+
+## D5 proposal — Operational developer workflow (review, 2026-12-05)
+
+Status: proposed refinement for maintainer review; no new implementation
+authorization implied. The maintainer asked for fundamentals, architecture
+and a path from a task to actual development, experiment, test and
+verification. Claude reviewed the preceding design description without
+access to the repository. Accept the core observation: the implemented D4
+reference is useful but does not yet prove an operational developer journey.
+
+### Review disposition against the actual S102 repository
+
+| Review point | Disposition and decision |
+| --- | --- |
+| Short AGENTS entry | Accept objective, correct baseline. AGENTS.md already contains approved governance, autonomy, escalation, branch and test rules; it is too long and its first route is API-centric. Refactor only after auditing every existing obligation; do not silently delete governance. |
+| Setup, test and verify commands first | Accept. modules/README.md, the module packages, build runner, CI and pinned runtime configuration already provide setup and layer qualification. Reuse these rather than create a parallel scripts/ framework. Establish and exercise a precise clean-checkout command path, including targeted native reproduction where missing. |
+| Fast feedback | Accept. Existing independent module checks, static/unit/docs layers, model collections and batched runtime execution are the baseline. Individual native-node reproduction and isolated exploratory evidence remain open. |
+| Definition of done and verify/review | Accept. Attach evidence and verification checkpoints to every modifying task, proportionate to the approved change. A separate verify/review entry remains useful for an auditor or an explicitly requested review. No bypass of exact-head acceptance. |
+| Dependency boundaries and rationale | Accept. The canonical architecture and current design-log.md already own the boundaries and decisions. Produce a concise orientation, not a second architecture authority or ADR registry. |
+| Human escalation and handoff | Accept, reuse existing sources. AGENTS already distinguishes approved implementation, routine production parity and material changes requiring approval. Plan, handoff, live issue/PR and step report already exist. Link the relevant portions instead of maintaining another handoff system. |
+| Authored versus generated | Accept distinction. Keep maintained rationale and operational guidance on dev in existing documentation ownership (DHF for controlled rules, notes for working research). Build/dev is a generated reading surface, including copies/projections of reviewed authored knowledge when useful. Never manually edit build output. No extra docs/agent hierarchy unless ownership review proves needed. |
+| Markdown versus JSON | Accept Markdown for authored explanations and procedures; keep D4.5 structured reference JSON. The choice is based on information type, not a claim that one serialization always wins. |
+| Workflow list mismatch and linear process | Accept. Use one task map, explicit aliases, shared completion rules and optional task-specific routes. A small bugfix does not need to read every architecture chapter or redo a system design. |
+| CI for working paths and commands | Accept existing checks as a baseline, add only verified missing workflow smoke coverage to the owning module after approval. Do not equate static link audits with executable commands. |
+| Independent agent and human trials | Accept. The cited external study was supplied by the reviewer and has not been independently evaluated here; it does not establish a Forge-specific outcome. Treat benefit as a hypothesis. |
+
+### Reader journey and content authority
+
+Start: AGENTS.md (short mandatory rules and dispatch). For a new agent,
+read a compact fundamentals orientation based on model-authoring.md,
+then the architecture overview based on docs/dhf/architecture/README.md
+and the current design log. Explain only the specialist concepts and
+constraints that are hard to infer from code, including model authoring,
+parameter/units semantics, shape/instance identity, neutral intent,
+execution ownership and backend/runtime separation. Point to one real
+qualified example rather than enumerate APIs. Known returning agents
+may skip already understood material, but must check source identity,
+current task and applicable rules.
+
+Next select the task: add/modify feature, fix bug, refactor, experiment,
+add/modify test, debug test, verify or review. API-first remains a route
+for a user-visible question, not the only developer entry. Internal
+architecture and failed-node entry points must work without guessing an
+API ID. Each route states purpose, required context, actual commands and
+prerequisites, expected output/evidence, stop conditions and escalation.
+All modifying routes share a completion checklist: approved delta,
+preserved behavior, correct test ownership, appropriate cheap feedback,
+reviewed diff and exact qualification as required by policy. Experiments
+remain exploratory, never automatically promoted to accepted evidence.
+
+Generated JSON feature/test records remain the D4.5 lookup layer.
+Hugo should expose the same workflow and evidence to a human developer.
+Do not require a tool, whole-catalog read or CAD execution just to orient.
+
+### Operational first slice (before further reference expansion)
+
+1. Audit and simplify the root guidance, retaining approved rules in
+   existing canonical documents. Establish one orientation and task map.
+2. Use actual package installation and runner contracts in a fresh Python
+   3.12 environment. Existing supported commands include the documented
+   module install in modules/README.md; explicit focused layers
+   (for S102, `python -m forge_dev_tools --step step0102 --layer static --layer unit --run-strategy fail-fast`);
+   docs-only (`--step step0102 --layer docs`); and
+   `python -m forge_dev_tools --active-step` for current full local
+   qualification. Docker/pinned runtime is required only for native
+   execution. These were inspected in runner.py/selection.py, not newly
+   executed in this review. A focused runner replaces its local
+   build/<step> evidence directory; use an isolated checkout or preserve
+   needed diagnostic output. Local and focused passes do not authorize a
+   merge or accepted publication.
+3. Prove a single complete modify/fix route using a bounded Box dimension
+   validation task in a disposable, pinned checkout. Independent expected
+   behavior comes from existing Box SPEC/VER and frontend/IR tests.
+   Include a deliberately seeded regression in the disposable copy
+   if needed; no production behavior change or new feature implied.
+   Exercise discovery, targeted pytest, cheap layer checks, diff review,
+   and acceptance decision. Also walk TEST-BOX-NATIVE-GEOMETRY from exact
+   evidence to source and actual wire trace; if a supported individual
+   native runner is missing, add it within build ownership only after
+   approval and preserve separate exploratory output.
+4. Only after this route works, compare 5–10 representative tasks with
+   and without the new guidance, using the same pinned revision,
+   environment, model/tool access, time/task budget and acceptance rubric.
+   Repeat independent sessions when available. Record correctness,
+   questions/corrections, time, reads, actual tokens when available and
+   compliance/evidence. Include architecture/refactor, native debugging,
+   test authoring and a human audit. No fictitious independent sessions,
+   benchmark results or permanent benchmark gate.
+5. Expand or simplify the remaining routes based on findings, not page
+   count. Keep permanent D4 publication and trusted main renderer promotion
+   as separate review/acceptance decisions.
+
+D4 status at review: the exact S102 PR candidate 1c664d94 passed agent
+preview, independent modules, Pages and full read-only qualification
+(run 47566848893; 1,419 unit tests, 69 source integration tests, backend
+134.9 s). This is not a permanent build/dev publication. The remaining
+D5 work is an operational usability gap, not an observed D4 geometry
+failure.
