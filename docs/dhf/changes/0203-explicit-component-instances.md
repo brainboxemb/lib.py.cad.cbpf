@@ -1,0 +1,43 @@
+# Change 0203 — Explicit component instances and immutable definition variants (#489)
+
+Status: proposed S100 design, maintainer-requested 2026-12-05. S99 #491 squash 2b3370586b79c9652eacb8a42074c186b431c8ee; permanent qualification 47551523473 is in progress. This document may be prepared while CI runs; do not implement dependent product changes until the accepted S99 archive is verified. Reconcile concurrent documentation changes before final qualification.
+
+## Public contract
+
+```python
+@component
+class Coupler:
+    width_mm = 10
+
+    def build(self):
+        return Box(self.width_mm, 6, 4)
+
+RedCoupler = Coupler.with_material(Material("PETG", density_g_cm3=1.27)).with_appearance("Red")
+BlueCoupler = Coupler.with_appearance("#0000FF")
+
+left = RedCoupler.instance(name="Left").at(x=-40)
+right = RedCoupler.instance(name="Right").at(x=40)
+other = BlueCoupler.instance().at(y=50)
+linked = left.copy().move(y=20)
+```
+
+The example is intentionally a small independent box concept, not a catalog model. Explicit instance() shares one compatible authored definition within the current owner. Every new instance starts at parent-local identity, regardless of earlier placement, rotation or editable translation. copy() still inherits the source's logical pose at copy time. Subsequent independent placement is unchanged. The first instance creates exactly one physical occurrence, never an unused seed. Calling the decorated factory normally continues to create an independent definition/first occurrence, as today. Separate parameter values and definition presentation variants use separate definitions. Nested owner scopes and independent model loads do not accidentally alias.
+
+with_material() and with_appearance() on the decorated factory return new immutable, callable definition variants; neither constructs geometry nor mutates the original factory. Constructor parameters named material/appearance remain passed through unchanged. Existing completed Component handle methods retain their same-handle/pre-exposure semantics. Body-specific presentation overrides defaults; assembly child defaults remain independent. Variant-level color input accepts existing #RRGGBB and a documented finite named RGB palette (at least Red/Blue as requested); normalize before IR construction. Do not silently relax the legacy opaque-hex contract on other receivers or claim all CSS strings are supported. Confirm the final palette in API/tests. Material values use the existing Material contract.
+
+## Production comparison and scope
+
+Production Forge v0.27.0 1d9881646 and build123d comparison establish the linked-copy/copy-time-pose precedent, not a native fresh-instance API proof. Preserve DEV S99 public calls, placements, old serialization and root parameter binding. This is an additive API extension. Native sharing between *different* material/appearance variants is not promised; realize separate definitions with the existing presentation mechanisms. No change to production Forge or runtime. No joint implementation, no global definition cache, no arbitrary symbolic-copy expansion. Mitcad capability must remain explicit rather than silently mis-realize identity semantics.
+
+## Implementation plan and acceptance checkpoints
+
+1. **Neutral semantics first.** Optional identity-vs-inherit policy on OccurrenceIR; default legacy copy and unchanged JSON for existing models. Fresh source references its completed first definition. Apply policy in both logical pose folds (backend/core/assembly.py, ir/assembly_placement.py), and only inherit placed/symbolic restrictions for actual copies in SolidCraft preflight. Existing three-phase native realization remains; native copy from identity seeds creates a fresh occurrence before placement. Prove copy-of-copy, fresh-after-rotated-source, fresh after editable source, datum paths and unchanged legacy JSON in cheap tests. Do not fabricate a reset move.
+2. **Factory and scope.** Preserve genuine marked FunctionType decorated callable and signature/wrapped metadata; expose typed factory interface without requiring users to import it. Attach explicit instance/variant operations to the factory closure. Owner-local registry in AuthoringScope, keyed by original factory identity, normalized material/appearance, canonical bound arguments (constructor defaults or inherited fields, using the same binding logic as instantiation). Exclude occurrence name; exact literal types and symbolic expression/binding identity are significant. Do not call arbitrary equality/hash for user objects; reject unsupported mutable/unkeyable instance parameters explicitly or document non-reuse before qualification. Without an active model owner, build independently; no global cache. Cache only a completed sealed first definition. Failed builds leave no cached entry or registered incomplete roots. Later occurrence creation uses exact source reference and existing owner validation. Variant creation itself has no model roots. First explicit instance and linked occurrence retain the existing shared placement API, no synthetic first occurrence.
+3. **Root binding and compatibility.** The current loader marks genuine factory functions (frontend/components/parameters.py), and parser rewrites explicit local/imported model root calls. Preserve ordinary factory and function-root selection, imported root behavior and editable constructor/default fields. Mark instance callable explicitly; extend runtime-checked root binding for direct model=Factory.instance(...), model=Variant.instance(...) and direct variant chains. Evaluate the user expression once; only recognize genuine marked callables, not arbitrary objects with an instance method. Keep existing ambiguity/rebinding checks. Test local and imported aliases, ordinary constructors, nested child defaults, exact parameter identity, and failure atomicity. No opportunistic broader Python preprocessing.
+4. **Presentation and compact tests.** Source tests for immutable chaining, canonical parameter keys, owner-local reuse, independent colors/materials, ordinary calls unchanged, shared definition identity and distinct labels. Small native fixture: mirrored offset box with a height parameter, two fresh instances after a rotated/moved first, a linked copy inheriting pose, and independent presentation variant. Inspect actual native component/occurrence memberships, transforms, volume/bounds, material density and RGB, save/reopen and independent dimension edits. Add a separate small symbolic placement fixture only if the combined case cannot prove it clearly. No consumer assembly in Forge CI.
+5. **Qualification.** Cheap lint/format/types/unit/integration/API first, then focused assembly/presentation/parameter native collection; full exact-head primary and permanent qualification. Update canonical API, SPEC/BKS/VER/TEST traceability and step report. No claim that S99 copy tests already qualify the new instance() API. Keep S99 frozen.
+
+## Design risk
+
+The decorated class is currently replaced by a function, and root discovery uses identity rather than arbitrary attributes copied by wrappers. A callable-class redesign would disturb that contract; preserve the real factory function and test detection. Existing ComponentIR includes its first occurrence, so avoid a second physical occurrence merely to normalize handle type. The registry must be owner-scoped, not globally shared across sibling assemblies or script executions. Existing native material and naming rules apply. Owner identity and measured geometry, not only native response IDs, are acceptance criteria.
+
