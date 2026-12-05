@@ -18,12 +18,12 @@ usage:
       sheet = blank.sheet_metal(thickness=2, bend_radius=2)
       model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
 parameters:
-  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...]", kind: keyword-only, description: Fixed XYZ edge picks.}
-  - {name: height, type: Scalar, kind: keyword-only, unit: mm, description: Positive flange height.}
-  - {name: angle, type: Scalar, kind: keyword-only, default: 90, unit: deg, description: Bend angle.}
-  - {name: height_from, type: "str | None", kind: keyword-only, default: null, description: Outer, inner or tangent.}
-  - {name: position, type: "str | None", kind: keyword-only, default: null, description: Inside, outside, middle, material_outside or tangent.}
-  - {name: flip, type: bool, kind: keyword-only, default: false, description: Reverse bend direction.}
+  - {name: edges, type: "list[XYZ] | tuple[XYZ, ...]", kind: keyword-only, description: "Fixed XYZ edge picks."}
+  - {name: height, type: Scalar, kind: keyword-only, unit: mm, description: "Positive flange height."}
+  - {name: angle, type: Scalar, kind: keyword-only, default: 90, unit: deg, description: "Bend angle."}
+  - {name: height_from, type: "str | None", kind: keyword-only, default: null, description: "Outer, inner or tangent."}
+  - {name: position, type: "str | None", kind: keyword-only, default: null, description: "Inside, outside, middle, material_outside or tangent."}
+  - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse bend direction."}
 returns: Shape
 return_description: The sheet with its native edge flange history.
 examples:

@@ -21,8 +21,8 @@ usage:
           line = sketch.line(start=(20, -20), end=(20, 20))
       model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 parameters:
-  - {name: start, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Initial local XY point in mm.}
-  - {name: end, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Final local XY point in mm.}
+  - {name: start, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: "Initial local XY point in mm."}
+  - {name: end, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: "Final local XY point in mm."}
 returns: OpenSketchChain
 return_description: The exact finished owner-local line.
 examples:

@@ -21,11 +21,11 @@ usage:
           line = sketch.line(start=(20, -20), end=(20, 20))
       model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 parameters:
-  - {name: line, type: "OpenSketchChain | tuple[FixedPoint, FixedPoint] | list[FixedPoint]", kind: keyword-only, description: Exact sketch line or two fixed points.}
-  - {name: angle, type: Scalar, kind: keyword-only, default: 90, unit: deg, description: Nonzero signed bend angle below 180 degrees.}
-  - {name: fixed, type: "FixedPoint | None", kind: keyword-only, default: null, description: Fixed-side XY or XYZ point.}
-  - {name: position, type: str, kind: keyword-only, default: centerline, description: Centerline, start, end or mould.}
-  - {name: flip, type: bool, kind: keyword-only, default: false, description: Reverse bend direction.}
+  - {name: line, type: "OpenSketchChain | tuple[FixedPoint, FixedPoint] | list[FixedPoint]", kind: keyword-only, description: "Exact sketch line or two fixed points."}
+  - {name: angle, type: Scalar, kind: keyword-only, default: 90, unit: deg, description: "Nonzero signed bend angle below 180 degrees."}
+  - {name: fixed, type: "FixedPoint | None", kind: keyword-only, default: null, description: "Fixed-side XY or XYZ point."}
+  - {name: position, type: str, kind: keyword-only, default: centerline, description: "Centerline, start, end or mould."}
+  - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse bend direction."}
 returns: Shape
 return_description: The sheet with its native fold history.
 examples:
