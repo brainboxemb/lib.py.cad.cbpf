@@ -211,3 +211,107 @@ def _verify_editable(forge, backend, query, part, copies, height, spacing):
         assert body.minimum == pytest.approx((x - 5, y - 3, -height / 2))
         assert body.maximum == pytest.approx((x + 5, y + 3, height / 2))
         assert body.volume_mm3 == pytest.approx(60 * height)
+
+
+def test_path_cut_and_linked_placement_parameter_telemetry(
+    native_case, forge_session, native_query
+):
+    """Given: One scalar driving a detached path pocket and linked detail poses.
+    When: Edit and restore that scalar using native parameter changes.
+    Then: Prove actual pocket geometry and occurrence transforms independently.
+    """
+    source = """
+from forge import (
+    Anchor, Assembly, Box, Close, Component, Direction, LineTo, Parameter,
+    Path2D, Plane, Sketch, Start, component,
+)
+
+rail = Parameter("rail_mm", 5)
+
+@component
+class Detail:
+    def build(self):
+        return Box(2, 2, 2)
+
+with Assembly("Fixture"):
+    with Component("Housing"):
+        body = Box(40, 30, 8, anchor=Anchor.BOTTOM, name="Housing")
+        with Sketch("Pocket", plane=Plane.XY, offset=8) as pocket:
+            half = 20 - rail
+            Path2D([
+                Start(-half, -5), LineTo(half, -5),
+                LineTo(half, 5), LineTo(-half, 5), Close(),
+            ])
+        body = body - pocket.extrude(4, dir=Direction.NEGATIVE)
+    Detail.instance().at(x=16-rail, y=-20, z=4)
+    Detail.instance().at(x=16-rail, y=20, z=4)
+"""
+    output, command = native_case("path_cut_placement_telemetry")
+    telemetry = []
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(forge.load_model(source, filename="rail.py"))
+        parts = {item.name: item for item in result.created_components}
+        (linked,) = result.created_occurrences
+        _verify_rail(forge, backend, native_query, parts, linked, 5)
+        for rail in (6, 5):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "rail_mm", "expression": rail},
+            )
+            assert edit["errors"] == []
+            _verify_rail(forge, backend, native_query, parts, linked, rail)
+            telemetry.append({"rail_mm": rail, "response": edit})
+            forge.save(output / f"rail-{rail}.sc")
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(output / "rail-6.sc")})
+        _verify_rail(fresh, backend, native_query, parts, linked, 6)
+    (output / "parameter-change-telemetry.json").write_text(
+        json.dumps(telemetry, indent=2)
+    )
+    print("PATH CUT PLACEMENT TELEMETRY " + json.dumps(telemetry))
+
+
+def _verify_rail(forge, backend, query, parts, linked, rail):
+    table = query(backend, "parameters.list", {"filter": "user"})
+    (row,) = table["parameters"]
+    assert row["name"] == "rail_mm" and row["value"] == pytest.approx(rail)
+    assert table["cycles"] == []
+    nodes = {
+        item["id"]: item for item in query(backend, "component.list", {})["components"]
+    }
+    group, housing, detail = (parts[name] for name in ("Fixture", "Housing", "Detail"))
+    assert nodes[group.component]["bodies"] == []
+    assert nodes[housing.component]["bodies"] == list(housing.bodies)
+    definition = nodes[detail.component]
+    assert definition["bodies"] == list(detail.bodies)
+    actual = {item["id"]: item["transform"][3] for item in definition["occurrences"]}
+    assert set(actual) == {detail.occurrence, linked.occurrence}
+    assert actual[detail.occurrence] == pytest.approx((16 - rail, -20, 4, 1))
+    assert actual[linked.occurrence] == pytest.approx((16 - rail, 20, 4, 1))
+    measured = sorted(forge.measure(), key=lambda item: item.volume_mm3)
+    assert len(measured) == 3 and all(body.closed for body in measured)
+    assert [body.volume_mm3 for body in measured] == pytest.approx(
+        [8, 8, 40 * 30 * 8 - 2 * (20 - rail) * 10 * 4]
+    )
+    for body, y in zip(
+        sorted(measured[:2], key=lambda item: item.minimum[1]), (-20, 20), strict=True
+    ):
+        assert body.minimum == pytest.approx((15 - rail, y - 1, 3))
+        assert body.maximum == pytest.approx((17 - rail, y + 1, 5))
+    assert measured[-1].minimum == pytest.approx((-20, -15, 0))
+    assert measured[-1].maximum == pytest.approx((20, 15, 8))
+    hits = query(
+        backend,
+        "view.pick",
+        {
+            "bodies": [housing.bodies[0]],
+            "clouds": False,
+            "rays": [
+                {"origin": [x, 0, 20], "dir": [0, 0, -1]} for x in (0, 14.5, 19)
+            ],
+        },
+    )["hits"]
+    assert [hit["point"][2] for hit in hits] == pytest.approx(
+        [4, 4 if rail == 5 else 8, 8]
+    )
