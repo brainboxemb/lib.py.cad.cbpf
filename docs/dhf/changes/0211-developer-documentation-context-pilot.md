@@ -124,3 +124,33 @@ Validate generated links, source parity, coverage, and representative read
 paths. Compare actual JSON/Markdown bytes and read counts; no independent
 agent or tokenizer performance claim without measurement. Existing frozen
 step and exact evidence rules remain unchanged.
+
+## D5.1 — Operational entry and first executable route
+
+Maintainer approved continuation after the operational-workflow review
+on 2026-12-05. Preserve the existing D4.5 reference and all acceptance
+policy. The first implementation slice:
+
+- Shorten AGENTS.md to a dispatch and mandatory guardrails. Move the
+  existing detailed governance verbatim (relative links adjusted) to
+  the controlled development-policy document. Preserve all prior
+  approvals, escalation, merge and parallel-track constraints.
+- Author compact domain orientation and one modify/fix workflow under
+  existing DHF architecture ownership. Refer to canonical model-authoring,
+  architecture, test ownership and module instructions. Publish a
+  revision-pinned projection for agent and human reading; do not
+  duplicate authored guidance in Python or invent a second registry.
+- Validate a clean-checkout setup, targeted Box dimension test and
+  source-only docs/qualification command using the actual build module
+  and product package. In a disposable checkout, seed an invalid zero
+  acceptance at the shared IR dimension boundary, show the existing
+  tests detect it, restore exactly and prove the same tests pass.
+  Retain logs and expected/observed results as exploratory pilot
+  evidence, never accepted qualification. No product/test edits in PR.
+- Map the remaining task types as incomplete, rather than inventing
+  executable workflows. A native single-case runner and independent
+  agent benchmark are separate subsequent checkpoints.
+
+No new merge gate, new milestone, duplicated command framework, or
+change to accepted evidence. Compare the candidate orientation paths,
+test results, and remaining gaps before extending the next slice.
