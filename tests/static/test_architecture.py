@@ -707,6 +707,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "frontend/primitives3d/__init__.py": {
+            "forge.frontend.primitives3d.tapered_box",
             "forge.frontend.primitives3d.tube",
             "forge.frontend.primitives3d.box",
             "forge.frontend.primitives3d.cylinder",
@@ -747,6 +748,17 @@ def test_layer_dependencies() -> None:
             "forge.frontend.parameters",
             "forge.frontend.primitives3d.shape",
             "forge.ir",
+            "forge.shared.geometry",
+        },
+        "frontend/primitives3d/tapered_box.py": {
+            "forge.cadmath",
+            "forge.frontend.parameters",
+            "forge.frontend.primitives2d.rectangle",
+            "forge.frontend.primitives3d.shape",
+            "forge.frontend.sketch",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
             "forge.shared.geometry",
         },
         "frontend/primitives3d/tube.py": {

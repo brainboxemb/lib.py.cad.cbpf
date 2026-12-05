@@ -70,3 +70,15 @@ verifications:
     method: "Execute independent components with the same local sketch and fillet labels, plus one linked occurrence; reopen and edit shared height."
     criteria:
       - "Two physical sketches and two named operations have distinct identities and unique timeline labels; three measured bodies preserve independent positions and exact volume."
+  - id: VER-TAPERED-BOX-PLAN
+    verifies: [SPEC-TAPERED-BOX]
+    owner: unit.frontend
+    method: "Inspect anchored lower sketches, attached upper intent and invalid dimensions."
+    criteria:
+      - "Bounds datum remains at the origin; symbolic angle and exact receiver survive; invalid dimensions fail."
+  - id: VER-TAPERED-BOX-NATIVE
+    verifies: [SPEC-TAPERED-BOX, BKS-SC-TAPERED-BOX]
+    owner: integration.forge
+    method: "Execute a top corner anchored tapered box, save, reopen and edit height and inset."
+    criteria:
+      - "One closed body, two native extrusions, exact independent bounds, volume and top area after edits."

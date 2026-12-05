@@ -12,3 +12,6 @@ specifications:
   - id: BKS-SC-EXTRUDE-OWNER-LABEL
     realizes: [SPEC-EXTRUDE-OWNER-LABEL]
     statement: "Inspect the native timeline namespace at the first explicit feature name in each component-model owner group. Reserve unique physical sketch and named modifier labels, preserving the original when free and resolving a collision with a deterministic suffix. Bind actual native identities; do not rename neutral sketches or operation selectors."
+  - id: BKS-SC-TAPERED-BOX
+    realizes: [SPEC-TAPERED-BOX, SPEC-EXTRUDE-TAPER]
+    statement: "Construct a straight rectangular lower extrusion and a native tapered extrusion joined to the exact receiver via its authored top datum. Preserve symbolic angle and height; no loft or independent tool."

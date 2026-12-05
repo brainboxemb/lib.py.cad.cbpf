@@ -2,9 +2,21 @@
 
 import pytest
 
-from forge import Circle2D, Direction, ForgeError, Parameter, Rectangle2D, Sketch
+from forge import (
+    Anchor,
+    Circle2D,
+    Direction,
+    ForgeError,
+    Parameter,
+    Rectangle2D,
+    Sketch,
+    TaperedBox,
+)
 from forge.ir import ModelIR
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.scalar import scalar_value
+from forge.ir.shape import BooleanIR, Reference
+from forge.ir.sketch import SketchIR
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-PLAN")
@@ -65,3 +77,42 @@ def test_taper_length_parameter_is_rejected():
     shape = Circle2D(d=20).extrude(10, taper_deg=Parameter("length_mm", 5))
     with pytest.raises(ForgeError, match="requires 'deg'"):
         ModelIR((shape.to_ir(),))
+
+
+@pytest.mark.verifies("VER-TAPERED-BOX-PLAN", id="TEST-TAPERED-BOX-PLAN")
+@pytest.mark.parametrize(
+    ("anchor", "origin"),
+    [
+        (Anchor.BOTTOM, (0, 0, 0)),
+        (Anchor.CENTER, (0, 0, -10)),
+        (Anchor.FRONT_TOP_RIGHT, (-30, 20, -20)),
+    ],
+)
+def test_tapered_box_authored_anchor(anchor, origin):
+    height = Parameter("height_mm", 20)
+    inset = Parameter("inset_mm", 2)
+    result = TaperedBox(60, 40, height, from_z=5, inset=inset, anchor=anchor)
+    intent = result.to_ir()
+    assert intent.origin_position() == (0, 0, 0)
+    join = intent.geometry
+    assert isinstance(join, BooleanIR)
+    lower = join.left.geometry
+    upper = join.right.geometry
+    assert isinstance(lower, ExtrudeIR) and isinstance(upper, ExtrudeIR)
+    assert isinstance(lower.source, SketchIR)
+    assert lower.source.origin is not None
+    assert tuple(map(scalar_value, lower.source.origin)) == origin
+    assert isinstance(upper.source, SketchIR)
+    assert isinstance(upper.source.plane, Reference)
+    assert upper.source.plane.owner is join.left
+    assert scalar_value(upper.distance) == 15
+    assert scalar_value(upper.taper_deg) == pytest.approx(-7.59464336859)
+    model = ModelIR((intent,))
+    assert {p.name for p in model.parameters} == {"height_mm", "inset_mm"}
+
+
+@pytest.mark.verifies("VER-TAPERED-BOX-PLAN", id="TEST-TAPERED-BOX-INVALID")
+@pytest.mark.parametrize(("from_z", "inset"), [(0, 2), (20, 2), (5, 0), (5, 20)])
+def test_tapered_box_invalid_dimensions(from_z, inset):
+    with pytest.raises(ForgeError):
+        TaperedBox(60, 40, 20, from_z=from_z, inset=inset)

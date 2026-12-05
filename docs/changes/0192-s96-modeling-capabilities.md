@@ -70,3 +70,10 @@ unchanged. Generated names within the same group are not a new public naming
 contract. The native regression uses two independent definitions and a copy.
 Taper frontend and neutral backend translation tests are separated according
 to the existing test ownership contract (pre-repair CI 47512080823).
+
+## Implementation checkpoint — TaperedBox
+
+Compose the straight lower rectangle extrusion and exact-receiver native upper
+join through its authored top datum. The lower sketch origin follows the full
+outer anchor, avoiding a measured face pick or numeric body repositioning.
+The upper angle is the retained negative atan of inset over remaining height.

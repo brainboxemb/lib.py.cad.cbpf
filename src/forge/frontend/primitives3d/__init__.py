@@ -12,6 +12,7 @@ from forge.frontend.primitives3d.hole import (
 )
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.primitives3d.sphere import Sphere
+from forge.frontend.primitives3d.tapered_box import TaperedBox
 from forge.frontend.primitives3d.torus import Torus
 from forge.frontend.primitives3d.tube import OvalTube, RectTube, Tube
 
@@ -25,6 +26,7 @@ __all__ = [
     "PlacedHole",
     "Shape",
     "Sphere",
+    "TaperedBox",
     "ThreadedHole",
     "Torus",
     "Tube",
