@@ -9,6 +9,7 @@ import yaml
 
 from forge_dev_tools.developer_context import (
     _evidence,
+    project_context,
     render_context,
     select_context,
     source_context,
@@ -64,16 +65,34 @@ def test_current_checkout_pilot(
     for key in ("families", "specifications", "backends", "verifications", "tests"):
         for row in context[key]:
             assert (ROOT / row["source"]).is_file()
-    md, js, ym = (render_context(context, fmt) for fmt in ("md", "json", "yaml"))
-    assert json.loads(js) == yaml.safe_load(ym) == context
+    md, js, compact, ym = (
+        render_context(context, fmt) for fmt in ("md", "json", "json-compact", "yaml")
+    )
+    assert json.loads(js) == json.loads(compact) == yaml.safe_load(ym) == context
+    index = project_context(context, "index")
+    index_md = render_context(index, "md")
+    index_json = render_context(index, "json-compact")
     for key in ("specifications", "backends", "verifications", "tests"):
+        assert [row["id"] for row in index[key]] == [
+            row["id"] for row in context[key]
+        ]
         for row in context[key]:
             assert row["id"] in md and row["source"] in md
+            assert row["id"] in index_md and row["source"] in index_md
+            if key != "tests":
+                line = (ROOT / row["source"]).read_text(encoding="utf-8").splitlines()
+                assert row["id"] in line[row["line"] - 1]
+    assert len(index_md) < len(md)
     with capsys.disabled():
         print(
             f"Context pilot {query}: {actual}, source extraction {elapsed:.3f}s, "
-            f"MD={len(md.encode())} JSON={len(js.encode())} YAML={len(ym.encode())} bytes"
+            f"MD={len(md.encode())} JSON={len(js.encode())} "
+            f"compact JSON={len(compact.encode())} YAML={len(ym.encode())} bytes; "
+            f"index MD={len(index_md.encode())} "
+            f"index compact JSON={len(index_json.encode())} bytes"
         )
+        if query == "primitives3d.box":
+            print("Example index for review:\n" + index_md)
 
 
 def test_reverse_test_and_contract_navigation() -> None:
@@ -95,6 +114,23 @@ def test_unmapped_operation_and_unknown_target_are_not_no_impact() -> None:
     assert any("impact remains unknown" in item for item in context["warnings"])
     with pytest.raises(ValueError, match="impact is unknown"):
         source_context(ROOT, "not-a-known-operation")
+
+
+def test_markdown_links_use_exact_clean_revision() -> None:
+    context = {
+        "query": "box",
+        "revision": {
+            "repository_url": "https://github.com/example/repo",
+            "source_sha": "a" * 40,
+            "dirty": False,
+        },
+        "api": [{"id": "box", "source": "api/box.yml", "line": 7}],
+    }
+    md = render_context(context, "md", links=True)
+    assert "/blob/" + "a" * 40 + "/api/box.yml#L7" in md
+    assert "/blob/" not in render_context(context, "md")
+    context["revision"]["dirty"] = True
+    assert "/blob/" not in render_context(context, "md", links=True)
 
 
 def test_shared_verification_does_not_expand_transitively() -> None:
