@@ -1,0 +1,20 @@
+# Change 0212 — M3 neutral geometry and parameter ownership (#509)
+
+Maintainer approved Step0102 on 2026-12-05. Baseline S101 af9402ea, permanent qualification 47562251321 and archive succeeded. Tag snapshot/step0101 at 56bb5f62207cb65bb3c36807495e4f7d261041ac has exactly the accepted source tree 6a6398728a4651ad9e762d986bf729c753fcbd4d. Detailed design: #477, 08-s101-reconciliation.md at ad884c96. No change to public API, serialized IR, native capability or production Forge.
+
+## Ordered work and evidence
+
+1. D1a: consolidate symbolic Pose and coordinate math. Preserve existing cardinal snapping, rotation semantics, fresh/inherited pose chronology and native editable guards. Evaluate at matrix boundary; preserve exact parameter identities. Test composition, authored move and numeric matrix. Then validate direct relative snapshots against previously validated roots, including expression structure and declaration identity.
+2. D1b: establish shared authored cardinal support calculations for the already qualified primitive/extrusion histories. Preserve direct literal-only reference behavior, occurrence symbolic behavior, existing diagnostics and eligibility vs successful resolution. Retain native observed-face policy, no new topology support.
+3. D2: place exact count/angle metadata on existing geometry fields. Traverse generic dataclasses and tuples by identity and role, detect cycles and invalid metadata, preserve scalar dependency order and existing conflict diagnostics. Independent synthetic and real geometry tests.
+4. Qualify cheap source layers first, then current-head full primary; governed squash, permanent qualification and immutable archive. Do not waive gates or change native command fixtures. Record actual acceptance and retrospective in step report.
+
+Dependencies: S101 accepted, #509 approved. #505/#504 documentation/test work remains independent; refresh dev before acceptance. No #494 telemetry fix, no M4 or sheet-metal work in this change.
+
+## Design impact
+
+REQ-001/002/003/010/011/013/017: shared neutral symbolic pose and exact field-owned units without backend imports or new serialization. Preserve reference literal/symbolic boundaries and distinct numeric policies; do not infer native topology from bounds. Direct semantic snapshots must match their authored references, not just initial numeric values. Production comparison uses pinned v0.27.0 1d9881646 and source 538faa7e as historical context, with accepted S101 as the preservation oracle. No new parity claim.
+
+## Acceptance
+
+One Pose owner, shared qualified datum math, no concrete geometry dependencies in parameter traversal, exact parameter identity and existing native/observed contracts. All existing tests and unique assertions retained (internal pose tests additionally assert preserved expressions and the former numerical matrix). Full source/native and permanent/archive gates required.
