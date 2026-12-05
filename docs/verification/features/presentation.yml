@@ -133,7 +133,7 @@ verifications:
       - "Exactly Seed and Copied exist with equal 500 mm3 volumes, distinct requested density/material and common explicit RGB."
   - id: VER-PRES-NAME-BOUNDS
     verifies: [SPEC-PRES-VALUE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Try empty, non-string and overlong material names and inspect accepted boundary values."
     criteria:
       - "Invalid names are rejected and accepted names are normalized within the declared bounds."
