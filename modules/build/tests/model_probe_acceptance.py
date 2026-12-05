@@ -53,3 +53,34 @@ def test_native_probe_observations():
     for artifact in result["artifacts"]:
         data = (OUT / artifact["path"]).read_bytes()
         assert hashlib.sha256(data).hexdigest() == artifact["sha256"]
+
+
+def test_native_probe_failure_retains_actual_evidence():
+    output = ROOT / "build/developer/impossible-shell"
+    result = json.loads((output / "probe.json").read_text())
+    assert result["result"] == "failed"
+    assert result["stage"] == "execute"
+    assert result["exploratory"] is True
+    assert result["observed_cli_launches"] == 1
+    assert (output / "ir.json").is_file()
+    assert (output / "runtime.json").is_file()
+    assert not (output / "execution.json").exists()
+    assert not (output / "measurements.json").exists()
+    diagnostic = json.loads((output / "diagnostic.json").read_text())
+    assert diagnostic["phase"] == "backend_execution"
+    assert diagnostic["code"].startswith("BACKEND_")
+    trace = json.loads((output / "session.json").read_text())
+    index = json.loads((output / "trace-index.json").read_text())
+    assert trace
+    assert index["exchanges"]
+    assert (
+        index["trace_sha256"]
+        == hashlib.sha256((output / "session.json").read_bytes()).hexdigest()
+    )
+    assert any(row["command"] == "solid.box" for row in index["exchanges"])
+    assert not any(row["tool"] == "measure" for row in index["exchanges"])
+    assert (output / "error.log").is_file()
+    assert (output / "native-stderr.log").is_file()
+    for artifact in result["artifacts"]:
+        data = (output / artifact["path"]).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == artifact["sha256"]
