@@ -15,3 +15,6 @@ specifications:
   - id: SPEC-EXTRUDE-TAPER
     refines: [REQ-002, REQ-010, REQ-014]
     statement: "Finite single-direction rectangle or circle extrusion accepts a signed angular expression taper_deg. Positive expands from the sketch plane; negative contracts. Literal zero retains the previous straight IR and commands. Symbolic zero remains editable. Unqualified multi-region, patterned, through-all, symmetric and interval taper are rejected."
+  - id: SPEC-EXTRUDE-OWNER-LABEL
+    refines: [REQ-014, REQ-016]
+    statement: "Independent component definitions may reuse local sketch and named edge operation labels. Authored labels and owner-local semantic identities remain unchanged; linked occurrences share their source definition."

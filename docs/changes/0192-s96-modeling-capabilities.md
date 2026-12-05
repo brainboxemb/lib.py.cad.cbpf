@@ -59,3 +59,14 @@ for the same source. Bind only the prior observed live result as the allowed
 dependent change; retain the exact source-removal guard and all unrelated
 identity checks. No new planning metadata or global guard relaxation. A cheap
 response test and a nested component saved-edit regression cover the contract.
+
+## Implementation checkpoint — owner-local physical labels
+
+Use existing sketch and named modifier command names. Read the native global
+timeline namespace on the first explicit label in each component-model group,
+and refresh on collision. Only the outgoing physical label is disambiguated;
+the neutral authored identity and existing native-ID feature binding remain
+unchanged. Generated names within the same group are not a new public naming
+contract. The native regression uses two independent definitions and a copy.
+Taper frontend and neutral backend translation tests are separated according
+to the existing test ownership contract (pre-repair CI 47512080823).

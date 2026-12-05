@@ -9,3 +9,6 @@ specifications:
   - id: BKS-SC-EXTRUDE-TAPER
     realizes: [SPEC-EXTRUDE-TAPER]
     statement: "Lower the angular dependency directly to native solid.extrude taper. Preserve authored extent and exact receiver for an applied join; no Loft, numerical angle snapshot or extra topology approximation."
+  - id: BKS-SC-EXTRUDE-OWNER-LABEL
+    realizes: [SPEC-EXTRUDE-OWNER-LABEL]
+    statement: "Inspect the native timeline namespace at the first explicit feature name in each component-model owner group. Reserve unique physical sketch and named modifier labels, preserving the original when free and resolving a collision with a deterministic suffix. Bind actual native identities; do not rename neutral sketches or operation selectors."

@@ -1,5 +1,9 @@
 schema: 1
 collections:
+  s96-modeling:
+    - test_owner_local_feature_names_native.py
+    - test_mirror_occurrence_native.py
+    - test_tapered_extrude_native.py
   tapered-extrude:
     - test_tapered_extrude_native.py
   detached-multi-profile-cut:
@@ -159,6 +163,7 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_owner_local_feature_names_native.py: [s96-modeling, sketch, edges]
   tests/integration/forge/test_tapered_extrude_native.py: [tapered-extrude, sketch]
   tests/integration/forge/test_detached_multi_profile_cut_native.py: [detached-multi-profile-cut, sketch]
   tests/integration/forge/test_mirror_occurrence_native.py: [primitives]

@@ -3,7 +3,6 @@
 import pytest
 
 from forge import Circle2D, Direction, ForgeError, Parameter, Rectangle2D, Sketch
-from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from forge.ir import ModelIR
 from forge.ir.extrude import ExtrudeIR
 
@@ -27,22 +26,13 @@ def test_taper_angular_dependency(explicit):
     geometry = shape.to_ir().geometry
     assert isinstance(geometry, ExtrudeIR)
     assert geometry.to_dict()["taper_deg"] == angle.ir.to_dict()
-    command = ExtrudeTranslator().translate(geometry).command.bind_sketch(1, ())
-    assert command.to_dict()["params"]["taper"] == "draft_deg"
-    assert command.direction == "negative"
+    assert geometry.direction is Direction.NEGATIVE
 
     straight = Rectangle2D(60, 40).extrude(10).to_ir().geometry
     zero = Rectangle2D(60, 40).extrude(10, taper_deg=0).to_ir().geometry
     assert isinstance(straight, ExtrudeIR) and isinstance(zero, ExtrudeIR)
     assert straight.to_dict() == zero.to_dict()
     assert "taper_deg" not in straight.to_dict()
-    assert (
-        "taper"
-        not in ExtrudeTranslator()
-        .translate(zero)
-        .command.bind_sketch(1, ())
-        .to_dict()["params"]
-    )
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-INVALID")
