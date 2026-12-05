@@ -9,9 +9,13 @@ from typing import TYPE_CHECKING
 
 from forge.frontend.authoring import register, require_owned
 from forge.frontend.axis_line import AxisLine
+from forge.frontend.coordinates import Point, point2d
 from forge.frontend.parameters import Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.ir.extrude import ExtrudeIR
+from forge.ir.primitives2d.contour import LineSegmentIR
+from forge.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from forge.ir.primitives2d.profile import numeric_point
 from forge.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
@@ -20,6 +24,7 @@ from forge.ir.profile_selection import (
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
+from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
 from forge.ir.sketch import SketchEntityIR, SketchIR
 from forge.ir.sketch_pattern import (
     CircularPatternIR,
@@ -84,6 +89,7 @@ class Sketch:
         self._entities: list[SketchEntityIR] = []
         self._patterns: list[SketchOperationIR] = []
         self._intent: SketchIR | None = None
+        self._chain: SketchChain | None = None
         self._token: Token[Sketch | None] | None = None
         self._used = False
 
@@ -107,6 +113,13 @@ class Sketch:
         assert self._token is not None
         try:
             if exc_type is None:
+                chain = None
+                if self._chain is not None:
+                    chain = self._chain._intent
+                    if chain is None:
+                        raise _scope_error(
+                            "Finish the open chain before leaving Sketch."
+                        )
                 self._intent = SketchIR(
                     self._name,
                     self._plane,
@@ -115,6 +128,7 @@ class Sketch:
                     self._offset,
                     self._origin,
                     self._rotation,
+                    open_chain=chain,
                 )
                 register(self)
         finally:
@@ -130,6 +144,52 @@ class Sketch:
         if self._intent is None:
             raise _scope_error("Complete the Sketch context first.")
         return self._intent
+
+    def chain(self, *, start: tuple[Scalar, Scalar]) -> SketchChain:
+        """Start one connected open chain within this standalone sketch."""
+        if (
+            _ACTIVE.get() is not self
+            or self._chain is not None
+            or self._entities
+            or self._patterns
+            or not isinstance(self._plane, Plane)
+            or self._origin is not None
+            or self._rotation is not None
+        ):
+            raise _scope_error("Chain requires an active empty standalone Sketch.")
+        self._chain = SketchChain(self, start)
+        return self._chain
+
+    def sheet_metal(
+        self,
+        *,
+        thickness: Scalar,
+        bend_radius: Scalar,
+        k_factor: Scalar = 0.5,
+        rule_name: str = "Forge Sheet",
+    ) -> Shape:
+        """Create a native sheet from one completed standalone XY blank.
+
+        Args:
+            thickness: Positive sheet thickness in mm.
+            bend_radius: Positive default inside bend radius in mm.
+            k_factor: Neutral-axis ratio strictly between zero and one.
+            rule_name: Explicit native sheet rule name.
+
+        Returns:
+            The authored native sheet body.
+        """
+        require_owned(self)
+        blank = self.to_ir()
+        rule = SheetRuleIR(
+            rule_name,
+            dimension_value(thickness),
+            dimension_value(bend_radius),
+            dimension_value(k_factor),
+        )
+        result = Shape(ShapeIR(SheetBaseIR(blank, rule)))
+        register(result, self)
+        return result
 
     def extrude(
         self,
@@ -366,6 +426,8 @@ class Sketch:
         return SketchPattern(self, len(self._patterns) - 1)
 
     def _append(self, entity: SketchEntityIR) -> int:
+        if self._chain is not None:
+            raise _scope_error("Cannot mix an open chain with closed entities.")
         self._entities.append(entity)
         return len(self._entities) - 1
 
@@ -396,6 +458,99 @@ class Sketch:
             entity, position=(add_scalar(px, x), add_scalar(py, y))
         )
         return self._entities[index]
+
+
+class SketchChain:
+    """Owner-local builder for one connected open sketch chain."""
+
+    def __init__(self, owner: Sketch, start: tuple[Scalar, Scalar]) -> None:
+        """Start the chain at an authored sketch-local point."""
+        self._owner = owner
+        self._points: list[Point] = [point2d(start)]
+        self._segments: list[LineSegmentIR | TangentArcSegmentIR] = []
+        self._intent: OpenChainIR | None = None
+
+    def line_to(self, end: tuple[Scalar, Scalar]) -> SketchChain:
+        """Append a straight segment to an absolute sketch-local point."""
+        self._require_active()
+        point = point2d(end)
+        if numeric_point(point) == numeric_point(self._points[-1]):
+            raise _scope_error("Open chain line must have nonzero length.")
+        self._segments.append(LineSegmentIR(f"line{len(self._segments) + 1}"))
+        self._points.append(point)
+        return self
+
+    def tangent_arc_to(self, end: tuple[Scalar, Scalar]) -> SketchChain:
+        """Append a tangent arc after a line, with a fixed numeric endpoint."""
+        self._require_active()
+        point = point2d(end)
+        if (
+            not self._segments
+            or not isinstance(self._segments[-1], LineSegmentIR)
+            or any(isinstance(value, ScalarIR) for value in point)
+        ):
+            raise _scope_error(
+                "Tangent arc requires a preceding line and fixed endpoint."
+            )
+        if numeric_point(point) == numeric_point(self._points[-1]):
+            raise _scope_error("Open chain arc must have nonzero length.")
+        self._segments.append(TangentArcSegmentIR(f"arc{len(self._segments) + 1}"))
+        self._points.append(point)
+        return self
+
+    def finish(self) -> OpenSketchChain:
+        """Freeze this chain without inventing a closing segment."""
+        self._require_active()
+        self._intent = OpenChainIR(tuple(self._points), tuple(self._segments))
+        return OpenSketchChain(self._owner, self._intent)
+
+    def _require_active(self) -> None:
+        if (
+            _ACTIVE.get() is not self._owner
+            or self._owner._chain is not self
+            or self._intent is not None
+        ):
+            raise _scope_error("Chain editing requires its active unfinished Sketch.")
+
+
+@dataclass(frozen=True, eq=False)
+class OpenSketchChain:
+    """An exact completed chain owned by one standalone sketch."""
+
+    _owner: Sketch
+    _intent: OpenChainIR
+
+    def contour_flange(
+        self,
+        *,
+        distance: Scalar,
+        thickness: Scalar,
+        bend_radius: Scalar,
+        k_factor: Scalar = 0.5,
+        rule_name: str = "Forge Sheet",
+        flip: bool = False,
+        reverse: bool = False,
+    ) -> Shape:
+        """Create a native sheet along the open chain."""
+        require_owned(self._owner)
+        sketch = self._owner.to_ir()
+        if sketch.open_chain is not self._intent:
+            raise _scope_error("Contour flange requires the exact completed chain.")
+        rule = SheetRuleIR(
+            rule_name,
+            dimension_value(thickness),
+            dimension_value(bend_radius),
+            dimension_value(k_factor),
+        )
+        result = Shape(
+            ShapeIR(
+                SheetContourFlangeIR(
+                    sketch, rule, dimension_value(distance), flip, reverse
+                )
+            )
+        )
+        register(result, self._owner)
+        return result
 
 
 @dataclass(frozen=True, eq=False)

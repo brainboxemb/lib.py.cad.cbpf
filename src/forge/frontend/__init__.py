@@ -41,7 +41,13 @@ from forge.frontend.primitives3d import (
     Torus,
     Tube,
 )
-from forge.frontend.sketch import Sketch, SketchPattern, SketchProfileSelection
+from forge.frontend.sketch import (
+    OpenSketchChain,
+    Sketch,
+    SketchChain,
+    SketchPattern,
+    SketchProfileSelection,
+)
 
 __all__ = [
     "ArcBy",
@@ -77,6 +83,8 @@ __all__ = [
     "SlotOverall2D",
     "Text2D",
     "Sketch",
+    "SketchChain",
+    "OpenSketchChain",
     "SketchPattern",
     "SketchProfileSelection",
     "Sphere",

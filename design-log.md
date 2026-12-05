@@ -1,5 +1,3 @@
-# Step0103 — M4 residual family and component ownership
+# Step0104 — native sheet rule, base and contour parity
 
-Candidate #511 / Change 0213, working milestone after accepted S102. S102 exact qualified and archived tree independently verified. Detailed design #477, 09-s102-reconciliation.md at 489a88f7.
-
-Only residual proven ownership changes in existing Path, text sketch eligibility, plastic/Hole option families and occurrence root/parameter binding. Preserve API, IR serialization, geometry, native command mapping and observed identity. No generic framework or production Forge change. Source-first, full primary and permanent/archive gates pending.
+Candidate #413 / Change 0214, standing production parity approval. Accepted base S103 34a58bbc, snapshot/step0103 4b14c5f7 exact tree verified. Production pin 538faa7e. Preserve existing production closed sheet and open chain/contour signatures; DEV typed IR and native planning/execution remain authoritative. No new sheet API beyond parity; closed profile and open chain are distinct. Temporary boundary: prove standalone single sheet/rule first, no implicit rule mutation across roots. Fold/edge/hem/path/perforation and formed/flat export separate. Focused native verification passed: standalone base and open contour, saved thickness/width/height edits, measured geometry and canonical executable examples. Full primary and permanent archive pending. General bend allowance and optional flip/reverse variants remain unqualified.
