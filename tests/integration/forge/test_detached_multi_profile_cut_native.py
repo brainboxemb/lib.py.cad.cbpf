@@ -6,9 +6,7 @@ from forge import Anchor, Box, Direction, Parameter, Plane, Rectangle2D, Sketch
 from forge.ir import ModelIR
 
 
-@pytest.mark.verifies(
-    "VER-EXTRUDE-DETACHED-NATIVE", id="TEST-EXTRUDE-DETACHED-NATIVE"
-)
+@pytest.mark.verifies("VER-EXTRUDE-DETACHED-NATIVE", id="TEST-EXTRUDE-DETACHED-NATIVE")
 def test_detached_multi_profile_cut_saved_edit(
     native_case, forge_session, native_query
 ):
