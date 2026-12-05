@@ -1,0 +1,373 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_rotate",
+        "source": {
+          "geometry": {
+            "type": "box",
+            "length": {
+              "type": "parameter",
+              "name": "limited_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "function",
+                "name": "min",
+                "arguments": [
+                  {
+                    "type": "parameter",
+                    "name": "width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 60.0
+                    }
+                  },
+                  {
+                    "type": "literal",
+                    "value": 50.0
+                  },
+                  {
+                    "type": "literal",
+                    "value": 70.0
+                  }
+                ]
+              }
+            },
+            "width": {
+              "type": "parameter",
+              "name": "large_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "function",
+                "name": "max",
+                "arguments": [
+                  {
+                    "type": "function",
+                    "name": "abs",
+                    "arguments": [
+                      {
+                        "type": "parameter",
+                        "name": "signed_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": -8.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                ]
+              }
+            },
+            "height": {
+              "type": "binary",
+              "operator": "*",
+              "left": {
+                "type": "binary",
+                "operator": "/",
+                "left": {
+                  "type": "binary",
+                  "operator": "*",
+                  "left": {
+                    "type": "parameter",
+                    "name": "thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 10.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "root_ratio",
+                    "unit": "",
+                    "expression": {
+                      "type": "function",
+                      "name": "sqrt",
+                      "arguments": [
+                        {
+                          "type": "parameter",
+                          "name": "scale_ratio",
+                          "unit": "",
+                          "expression": {
+                            "type": "literal",
+                            "value": 4.0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "right": {
+                  "type": "parameter",
+                  "name": "rounded_ratio",
+                  "unit": "",
+                  "expression": {
+                    "type": "function",
+                    "name": "round",
+                    "arguments": [
+                      {
+                        "type": "parameter",
+                        "name": "scale_ratio",
+                        "unit": "",
+                        "expression": {
+                          "type": "literal",
+                          "value": 4.0
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "right": {
+                "type": "parameter",
+                "name": "floored_ratio",
+                "unit": "",
+                "expression": {
+                  "type": "function",
+                  "name": "floor",
+                  "arguments": [
+                    {
+                      "type": "parameter",
+                      "name": "scale_ratio",
+                      "unit": "",
+                      "expression": {
+                        "type": "literal",
+                        "value": 4.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "angles": [
+          0.0,
+          0.0,
+          {
+            "type": "parameter",
+            "name": "angle_deg",
+            "unit": "deg",
+            "expression": {
+              "type": "function",
+              "name": "atan",
+              "arguments": [
+                {
+                  "type": "parameter",
+                  "name": "rise_ratio",
+                  "unit": "",
+                  "expression": {
+                    "type": "literal",
+                    "value": 1.0
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 60.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "limited_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "function",
+        "name": "min",
+        "arguments": [
+          {
+            "type": "parameter",
+            "name": "width_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 60.0
+            }
+          },
+          {
+            "type": "literal",
+            "value": 50.0
+          },
+          {
+            "type": "literal",
+            "value": 70.0
+          }
+        ]
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "signed_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": -8.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "large_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "function",
+        "name": "max",
+        "arguments": [
+          {
+            "type": "function",
+            "name": "abs",
+            "arguments": [
+              {
+                "type": "parameter",
+                "name": "signed_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": -8.0
+                }
+              }
+            ]
+          },
+          {
+            "type": "literal",
+            "value": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "scale_ratio",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 4.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "root_ratio",
+      "unit": "",
+      "expression": {
+        "type": "function",
+        "name": "sqrt",
+        "arguments": [
+          {
+            "type": "parameter",
+            "name": "scale_ratio",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 4.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rounded_ratio",
+      "unit": "",
+      "expression": {
+        "type": "function",
+        "name": "round",
+        "arguments": [
+          {
+            "type": "parameter",
+            "name": "scale_ratio",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 4.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "floored_ratio",
+      "unit": "",
+      "expression": {
+        "type": "function",
+        "name": "floor",
+        "arguments": [
+          {
+            "type": "parameter",
+            "name": "scale_ratio",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 4.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rise_ratio",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 1.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "angle_deg",
+      "unit": "deg",
+      "expression": {
+        "type": "function",
+        "name": "atan",
+        "arguments": [
+          {
+            "type": "parameter",
+            "name": "rise_ratio",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 1.0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
