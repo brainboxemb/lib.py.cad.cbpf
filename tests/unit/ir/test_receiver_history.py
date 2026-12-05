@@ -95,9 +95,7 @@ def test_native_applications_use_authored_keys_not_dimensions():
     hole = ShapeIR(
         HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
     )
-    boss = ShapeIR(
-        PlasticIR(hole, BossIR(6, 3), (5, 0, 2), authored_source=boss_key)
-    )
+    boss = ShapeIR(PlasticIR(hole, BossIR(6, 3), (5, 0, 2), authored_source=boss_key))
     repeated = ShapeIR(
         HoleIR(boss, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
     )
@@ -220,3 +218,27 @@ def test_receiver_walk_rejects_cycles_by_identity():
     object.__setattr__(geometry, "source", moved)
     with pytest.raises(ForgeError, match="Cyclic receiver history"):
         tuple(receiver_history(moved))
+
+
+@pytest.mark.parametrize(
+    "selectors",
+    [
+        {"operation_ref": True},
+        {"operation_ref": -1},
+        {"operation_ref": 1},
+        {"operation_ref": 0, "source_step": 0},
+        {"operation_ref": 0, "feature": "Bore"},
+    ],
+)
+def test_invalid_or_multiple_operation_selectors(selectors):
+    """Given: An applied cut with a receiver-spine source.
+    When: Construct an invalid offset or multiple selectors directly in IR.
+    Then: Reject the inconsistent authored intent before backend use.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    with pytest.raises(ForgeError) as caught:
+        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), **selectors)
+    assert caught.value.code == "INVALID_FEATURE"
+    assert caught.value.phase == "model_definition"

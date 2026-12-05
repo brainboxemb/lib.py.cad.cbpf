@@ -462,6 +462,12 @@ class ShapeTranslator:
             return len(commands) - 1
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
+            if geometry.operation_ref is not None:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Native lowering for this applied pattern source is not qualified.",
+                    "backend_translation",
+                )
             if parent != (0, 0, 0) or shape.position != (0, 0, 0):
                 raise _copy_error("Pattern requires an unshifted owner-local source.")
             source = self._realize(geometry.source, parent, commands, copies)

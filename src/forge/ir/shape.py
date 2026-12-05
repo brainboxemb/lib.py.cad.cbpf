@@ -24,6 +24,7 @@ from forge.ir.operations.history import (
     Continuity,
     Lineage,
     Relation,
+    at_history_offset,
     legacy_pattern_history,
 )
 from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
@@ -844,7 +845,7 @@ class BodyRotateIR(SourceOperationIR):
 
 @dataclass(frozen=True)
 class BodyPatternIR(SourceOperationIR):
-    """Repeat one body or one exact applied cut in its history."""
+    """Repeat one body or one exact applied operation in its history."""
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
@@ -858,12 +859,21 @@ class BodyPatternIR(SourceOperationIR):
     feature: str | None = None
     path: SketchIR | None = None
     source_step: int | None = None
+    operation_ref: int | None = None
+
+    @property
+    def has_feature_source(self) -> bool:
+        """Distinguish a feature selector from a whole-body pattern."""
+        return any(
+            value is not None
+            for value in (self.feature, self.source_step, self.operation_ref)
+        )
 
     def lineage(self) -> Lineage:
         """Distinguish a feature repetition from a whole-body repetition."""
         continuity = (
             Continuity.SAME
-            if self.feature is not None or self.source_step is not None
+            if self.has_feature_source
             else Continuity.BOUNDARY
         )
         return Lineage(self.source, relation=Relation.PATTERN, continuity=continuity)
@@ -929,11 +939,19 @@ class BodyPatternIR(SourceOperationIR):
             raise ForgeError(
                 "INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition"
             )
-        if self.feature is not None or self.source_step is not None:
+        if self.has_feature_source:
             self.feature_source()
 
     def feature_source(self) -> ShapeIR:
-        """Resolve the exact cut using a neutral history index or legacy label."""
+        """Resolve one exact operation from a legacy selector or spine offset."""
+        if self.operation_ref is not None:
+            if self.feature is not None or self.source_step is not None:
+                raise ForgeError(
+                    "INVALID_FEATURE",
+                    "Expected one applied operation selector.",
+                    "model_definition",
+                )
+            return at_history_offset(self.source, self.operation_ref)
         cuts = self.source.pattern_history()
         if self.source_step is not None:
             if (
@@ -969,6 +987,8 @@ class BodyPatternIR(SourceOperationIR):
         }
         if self.source_step is not None:
             result["source_step"] = self.source_step
+        if self.operation_ref is not None:
+            result["operation_ref"] = self.operation_ref
         if self.path is not None:
             result["path"] = self.path.to_dict()
         return result

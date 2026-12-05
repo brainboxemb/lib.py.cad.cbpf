@@ -31,7 +31,7 @@ from forge.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFea
 from forge.frontend.provenance import contours
 from forge.frontend.transformations.rotation import rotation_arguments
 from forge.ir.configuration import Cell, ConfigurationIR, invalid_configuration
-from forge.ir.operations.history import Relation
+from forge.ir.operations.history import Relation, history_offset, resolve_applied
 from forge.ir.operations.origin import SourceOperationIR
 from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.shape import (
@@ -44,7 +44,6 @@ from forge.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
-    HoleIR,
     Reference,
     ShapeIR,
     ShellIR,
@@ -435,7 +434,7 @@ class Shape:
 
     def linear_pattern(
         self,
-        source: Shape | PlacedHole | None = None,
+        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
         *,
         count: Scalar,
         spacing: Scalar,
@@ -444,7 +443,8 @@ class Shape:
         reversed: bool = False,
         feature: Feature | None = None,
     ) -> Shape:
-        """Repeat the body or an applied cut along one owner-local direction."""
+        """Repeat the body or an applied operation along one local direction."""
+        name, step, operation_ref = self._pattern_source(source, feature)
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -454,14 +454,15 @@ class Shape:
                 direction.unit_vector(),
                 alignment=(alignment,),
                 reversed=(reversed,),
-                feature=None if feature is None else feature._reference(self._intent),
-                source_step=self._pattern_source(source, feature),
+                feature=name,
+                source_step=step,
+                operation_ref=operation_ref,
             )
         )
 
     def rectangular_pattern(
         self,
-        source: Shape | PlacedHole | None = None,
+        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
         *,
         count: tuple[Scalar, Scalar],
         spacing: Scalar | tuple[Scalar, Scalar],
@@ -470,7 +471,7 @@ class Shape:
         reversed: bool | tuple[bool, bool] = False,
         feature: Feature | None = None,
     ) -> Shape:
-        """Repeat the body or an applied cut on two axes of an owner-local plane."""
+        """Repeat the body or an applied operation on two local plane axes."""
         if (
             not isinstance(count, tuple)
             or len(count) != 2
@@ -490,6 +491,7 @@ class Shape:
             Plane.YZ: (Axis.Y, Axis.Z),
         }
         first, second = axes[plane]
+        name, step, operation_ref = self._pattern_source(source, feature)
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -500,14 +502,15 @@ class Shape:
                 second.unit_vector(),
                 alignment=align,
                 reversed=reverse,
-                feature=None if feature is None else feature._reference(self._intent),
-                source_step=self._pattern_source(source, feature),
+                feature=name,
+                source_step=step,
+                operation_ref=operation_ref,
             )
         )
 
     def circular_pattern(
         self,
-        source: Shape | PlacedHole | None = None,
+        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
         *,
         count: Scalar,
         angle: Scalar = 360,
@@ -516,7 +519,8 @@ class Shape:
         reversed: bool = False,
         feature: Feature | None = None,
     ) -> Shape:
-        """Repeat the body or an applied cut around an axis through the owner origin."""
+        """Repeat the body or an applied operation around the owner origin."""
+        name, step, operation_ref = self._pattern_source(source, feature)
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -527,21 +531,22 @@ class Shape:
                 angle=dimension_value(angle),
                 alignment=(alignment,),
                 reversed=(reversed,),
-                feature=None if feature is None else feature._reference(self._intent),
-                source_step=self._pattern_source(source, feature),
+                feature=name,
+                source_step=step,
+                operation_ref=operation_ref,
             )
         )
 
     def path_pattern(
         self,
-        source: Shape | PlacedHole | None = None,
+        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
         *,
         path: Sketch,
         count: Scalar,
         spacing: Scalar,
         feature: Feature | None = None,
     ) -> Shape:
-        """Repeat a body or named cut along one completed contour sketch.
+        """Repeat a body or applied operation along one completed contour sketch.
 
         The original is included. Spacing is measured along the path.
         The initial contract retains identical orientation and uses a
@@ -556,14 +561,16 @@ class Shape:
                 "model_definition",
             )
         require_owned(self, path)
+        name, step, operation_ref = self._pattern_source(source, feature)
         intent = BodyPatternIR(
             self._intent,
             "path",
             (dimension_value(count),),
             (dimension_value(spacing),),
             (1, 0, 0),
-            feature=None if feature is None else feature._reference(self._intent),
-            source_step=self._pattern_source(source, feature),
+            feature=name,
+            source_step=step,
+            operation_ref=operation_ref,
             path=path.to_ir(),
         )
         result = Shape(ShapeIR(intent))
@@ -807,41 +814,27 @@ class Shape:
         return final
 
     def _pattern_source(
-        self, source: Shape | PlacedHole | None, feature: Feature | None
-    ) -> int | None:
-        """Bind an exact authored operand to one cut of this receiver."""
+        self,
+        source: Shape | PlacedHole | PlacedPlasticFeature | None,
+        feature: Feature | None,
+    ) -> tuple[str | None, int | None, int | None]:
+        """Bind exactly one authored source, preserving legacy selectors."""
         if source is None:
-            return None
-        if feature is not None or not isinstance(source, (Shape, PlacedHole)):
+            name = None if feature is None else feature._reference(self._intent)
+            return name, None, None
+        if feature is not None or not isinstance(source, Operand):
             raise ForgeError(
                 "INVALID_FEATURE",
                 "Pass one applied source, or a named feature, not both.",
                 "model_definition",
             )
-        if isinstance(source, Shape):
-            require_owned(self, source)
-        matches = []
-        for index, cut in enumerate(self._intent.pattern_history()):
-            geometry = cut.geometry
-            if isinstance(source, PlacedHole):
-                matched = (
-                    isinstance(geometry, HoleIR)
-                    and geometry.authored_source is source._identity
-                )
-            else:
-                intent = source.to_ir()
-                matched = cut is intent or (
-                    isinstance(geometry, BooleanIR) and geometry.right is intent
-                )
-            if matched:
-                matches.append(index)
-        if len(matches) != 1:
-            raise ForgeError(
-                "INVALID_FEATURE",
-                "Pattern source must identify exactly one applied cut or native revolve join.",
-                "model_definition",
-            )
-        return matches[0]
+        key = source._source_key()
+        require_owned(self, key)
+        target = resolve_applied(self._intent, key)
+        for index, operation in enumerate(self._intent.pattern_history()):
+            if operation is target:
+                return None, index, None
+        return None, None, history_offset(self._intent, target)
 
     def _pattern(self, intent: BodyPatternIR) -> Shape:
         require_owned(self)

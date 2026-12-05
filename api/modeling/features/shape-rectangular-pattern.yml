@@ -14,6 +14,9 @@ description: |
   The source must be in the current Hole/Boolean history; arbitrary modifier, copied-body
   or independently selected multiple-source histories and per-instance suppression
   are not qualified.
+  The neutral source selector can identify other authored applied operations, but
+  new source/receiver combinations require separate native qualification. SolidCraft
+  0.54.1 does not support native Boss patterns; no geometric substitute is performed.
 usage:
   - description: Repeat an applied native hole directly, without a feature context.
     code: |
@@ -48,7 +51,7 @@ usage:
           count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
       )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | None", default: null, description: Exact applied Hole or cut tool or cut result; omit for body pattern.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Exact applied operand or operation result; omit for body pattern. Native capability limits apply.}
   - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Counts along plane letters.}
   - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared or paired pitches.}
   - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Owner-local grid plane.}

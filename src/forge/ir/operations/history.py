@@ -91,8 +91,13 @@ def resolve_applied(receiver: ShapeIR, source_key: object) -> ShapeIR:
     matches = []
     for node in receiver_history(receiver):
         lineage = lineage_of(node)
-        if lineage is not None and _eligible(lineage) and (
-            node is source_key or any(key is source_key for key in lineage.source_keys)
+        if (
+            lineage is not None
+            and _eligible(lineage)
+            and (
+                node is source_key
+                or any(key is source_key for key in lineage.source_keys)
+            )
         ):
             matches.append(node)
     if len(matches) != 1:
