@@ -230,7 +230,7 @@ def _api_records(
             {
                 "id": identifier,
                 "source": _api_path(identifier),
-                "summary": entry["description"],
+                "summary": entry.get("description", entry["usage"][0]["description"]),
                 "implementation": [_binding(root, package, symbol)],
                 "examples": [],
             }
