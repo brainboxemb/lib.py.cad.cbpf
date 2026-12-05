@@ -1,7 +1,7 @@
 explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
-method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.Hole, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
-result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
+method_owners: [forge.OccurrenceDatum, forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.Hole, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
+result_types: [forge.OccurrenceDatum, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
 decorators: [forge.component, forge.assembly]
 function_modules: [forge.cadmath]
 functions: [forge.Material, forge.Boss, forge.Lip, forge.Rest, forge.SnapFit, forge.Loft, forge.Tube, forge.RectTube, forge.OvalTube, forge.TaperedBox, forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
@@ -252,6 +252,48 @@ operations:
     return_type: forge.Component
     evidence: forge.component
     evidence_case: component_decorator
+  components.datum-component:
+    symbols: [forge.Component.datum]
+    owner: forge.Component
+    return_type: forge.OccurrenceDatum
+    evidence: forge.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.align-component:
+    symbols: [forge.Component.align]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.on-component:
+    symbols: [forge.Component.on]
+    owner: forge.Component
+    return_type: forge.Component
+    evidence: forge.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.datum-occurrence:
+    symbols: [forge.Occurrence.datum]
+    owner: forge.Occurrence
+    return_type: forge.OccurrenceDatum
+    evidence: forge.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.align-occurrence:
+    symbols: [forge.Occurrence.align]
+    owner: forge.Occurrence
+    return_type: forge.Occurrence
+    evidence: forge.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.on-occurrence:
+    symbols: [forge.Occurrence.on]
+    owner: forge.Occurrence
+    return_type: forge.Occurrence
+    evidence: forge.OccurrenceDatum
+    evidence_case: assembly_alignment
+  components.datum-child:
+    symbols: [forge.ChildReference.datum]
+    owner: forge.ChildReference
+    return_type: forge.OccurrenceDatum
+    evidence: forge.OccurrenceDatum
+    evidence_case: assembly_alignment
   components.compose:
     symbols: [forge.Component.__add__, forge.Occurrence.__add__]
     owner: forge.Component
