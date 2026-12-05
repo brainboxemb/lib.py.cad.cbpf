@@ -20,7 +20,7 @@ from forge.backend import (
 from forge.backend.core.assembly import AssemblyPlan, plan_assembly
 from forge.backend.core.execution import BodyExecution
 from forge.backend.solidcraft.assembly_ownership import verify_assembly_ownership
-from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.commands import CombineCommand, Command
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
@@ -33,11 +33,10 @@ from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
 from forge.backend.solidcraft.commands.loft import LoftCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
-from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.naming import RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
-from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
@@ -79,6 +78,12 @@ from forge.backend.solidcraft.presentation import (
     apply_presentation,
     presentation_owners,
     validate_existing_material,
+)
+from forge.backend.solidcraft.results import (
+    feature_identity,
+    result_bodies,
+    validate_transition,
+    verify_body_owner,
 )
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.shell_faces import (
@@ -1002,9 +1007,16 @@ class SolidCraftBackend(Backend):
                 )["faces"]
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
+            shell_observation: tuple[int, ShellFaceNames] | None = None
+            generated_observation: frozenset[str] | None = None
+            named_binding: tuple[int, str] | None = None
+            configuration_key: int | None = None
+            operation_features: list[int] = []
             if step.shell is not None and shell_before is not None:
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0 or target is None:
+                identity = feature_identity(
+                    response, "Missing native shell feature identity."
+                )
+                if target is None:
                     raise self._invalid("Missing native shell feature identity.")
                 shell_after = self._payload(
                     session.call(
@@ -1012,26 +1024,29 @@ class SolidCraftBackend(Backend):
                         {"command": "model.faces", "params": {"body": target}},
                     )
                 )
-                self._shell_faces[id(step.shell)] = observe_shell_faces(
-                    step.shell, target, shell_before, shell_after, identity
+                shell_observation = (
+                    id(step.shell),
+                    observe_shell_faces(
+                        step.shell, target, shell_before, shell_after, identity
+                    ),
                 )
             if before_faces is not None:
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0:
-                    raise self._invalid("Missing named native operation identity.")
+                identity = feature_identity(
+                    response, "Missing named native operation identity."
+                )
                 after_faces = self._payload(
                     session.call(
                         "execute",
                         {"command": "model.faces", "params": {"body": target}},
                     )
                 )["faces"]
-                operation_faces[index] = generated_faces(
+                generated_observation = generated_faces(
                     before_faces, after_faces, identity
                 )
             if step.named_feature is not None or step.pattern_source:
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0:
-                    raise self._invalid("Missing named native feature identity.")
+                identity = feature_identity(
+                    response, "Missing named native feature identity."
+                )
                 observed = self._payload(
                     session.call(
                         "execute",
@@ -1044,139 +1059,52 @@ class SolidCraftBackend(Backend):
                 name = observed.get("name")
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
-                execution.record_feature(index, name)
-                if step.feature_suppressed:
-                    suppressed_features.append(identity)
+                named_binding = (identity, name)
                 if configuration_names is not None and step.feature_target is not None:
-                    key = id(step.feature_target)
-                    if key in configuration_names:
+                    configuration_key = id(step.feature_target)
+                    if configuration_key in configuration_names:
                         raise self._invalid("Repeated authored feature realization.")
-                    configuration_names[key] = (identity, name)
                 if (
                     step.extrusion is None
                     and step.revolution is None
                     and step.loft is None
                 ):
-                    features.append(identity)
+                    operation_features.append(identity)
             if (
                 step.extrusion is not None
                 or step.revolution is not None
                 or step.loft is not None
             ):
-                feature = response.get("feature")
-                if type(feature) is not int or feature < 0:
-                    raise self._invalid("Invalid sketch-based feature identity.")
-                features.append(feature)
-            identities: tuple[str, ...]
-            if isinstance(command, RenameBodyCommand):
-                if (
-                    response.get("body") != target
-                    or response.get("name") != command.name
-                    or (command.name in live and command.name != target)
-                    or command.name in self._completed_body_names
-                ):
-                    raise self._invalid("Invalid body rename identity.")
-                identities = (command.name,)
-            elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
-                identities = self._result_bodies(response, None, None, live, False)
-                if isinstance(command, CopyBodyCommand) and (
-                    command.name is not None
-                    and identities != (command.name,)
-                    and native_owner is None
-                ):
-                    raise self._invalid("Native copy did not preserve requested name.")
-            else:
-                dependent = None
-                if (
-                    isinstance(command, RemoveCommand)
-                    and index > 0
-                    and isinstance(plan[index - 1].command, MirrorCommand)
-                    and plan[index - 1].target == step.target
-                ):
-                    # Native removal can rebuild the immediately preceding mirror.
-                    # Only that exact observed surviving body may be reported changed.
-                    dependent = execution.operand(index - 1)
-                identities = self._result_bodies(
-                    response,
-                    target,
-                    tool,
-                    live,
-                    isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
-                    dependent=dependent,
+                operation_features.append(
+                    feature_identity(response, "Invalid sketch-based feature identity.")
                 )
-            if isinstance(command, AlignCommand):
-                if (
-                    identities != (target,)
-                    or response.get("changed_bodies") != [target]
-                    or response.get("created_bodies") != []
-                    or response.get("removed_bodies") != []
-                ):
-                    raise self._invalid("Alignment must preserve both live bodies.")
-                feature = response.get("feature")
-                if type(feature) is not int or feature < 0:
-                    raise self._invalid("Missing native alignment feature identity.")
-                features.append(feature)
-            if isinstance(command, HoleCommand):
-                if identities != (target,) or response.get("changed_bodies") != [
-                    target
-                ]:
-                    raise self._invalid("Hole must retain exactly one target body.")
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0:
-                    raise self._invalid("Missing native hole feature identity.")
-                if step.named_feature is None:
-                    features.append(identity)
-            if isinstance(command, (EdgeModifierCommand, PlasticCommand, ShellCommand)):
-                if identities != (target,) or response.get("changed_bodies") != [
-                    target
-                ]:
-                    raise self._invalid("Modifier must retain exactly one target body.")
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0:
-                    raise self._invalid("Missing native modifier feature identity.")
-                features.append(identity)
-            if isinstance(command, PatternCommand):
-                if (
-                    len(identities) != (1 if command.feature_sources else command.count)
-                    or target not in identities
-                ):
-                    raise self._invalid(
-                        "Native pattern cardinality or identity mismatch."
-                    )
-                identity = response.get("feature")
-                if type(identity) is not int:
-                    raise self._invalid("Missing native pattern feature identity.")
-                features.append(identity)
+            dependent = None
             if (
-                isinstance(command, (ExtrudeCommand, RevolveCommand, LoftCommand))
-                and command.operation != "new"
-                and identities != (target,)
+                isinstance(command, RemoveCommand)
+                and index > 0
+                and isinstance(plan[index - 1].command, MirrorCommand)
+                and plan[index - 1].target == step.target
             ):
-                raise self._invalid(
-                    "Applied sketch feature must preserve its source body."
-                )
-            # BodyExecution binds plan-local operation indices to observed native
-            # identities. Authored labels in another component are not identities.
-            if set(identities).intersection(self._completed_body_names):
-                raise self._invalid("Operation returned a body owned by another group.")
-            expected = step.expected_name
-            if isinstance(command, CopyBodyCommand):
-                expected = command.name
-            if expected is not None and identities != (expected,):
-                if native_owner is None:
-                    raise self._invalid("Native body did not preserve requested name.")
-                if (
-                    isinstance(command, (MirrorCommand, CopyBodyCommand))
-                    or target is None
-                ):
-                    if len(identities) != 1:
-                        raise self._invalid("Expected one observed named body.")
-                    self._verify_native_body_owner(native_owner, identities[0])
-                elif identities != (target,):
-                    raise self._invalid("Named operation lost its observed target.")
+                # Removal may rebuild only the immediately preceding mirror.
+                dependent = execution.operand(index - 1)
+            transition = validate_transition(
+                command,
+                response,
+                target=target,
+                tool=tool,
+                live=live,
+                completed=self._completed_body_names,
+                expected_name=step.expected_name,
+                native_owner=native_owner,
+                dependent=dependent,
+                named_feature=step.named_feature is not None,
+                join_required=bool(join_requests),
+            )
+            identities = transition.identities
+            if transition.owner_check is not None:
+                assert native_owner is not None
+                self._verify_native_body_owner(native_owner, transition.owner_check)
             if join_requests:
-                if identities != (target,):
-                    raise self._invalid("Join must preserve the original receiver.")
                 current_faces = self._payload(
                     session.call(
                         "execute",
@@ -1197,28 +1125,25 @@ class SolidCraftBackend(Backend):
                     validate_join_result(
                         join_observed[request], current_edges, current_faces
                     )
-            if isinstance(command, RemoveCommand) and (
-                identities or response["removed_bodies"] != [target]
-            ):
-                raise self._invalid("Remove must consume exactly the mirrored source.")
-            if isinstance(
-                command, (MirrorCommand, RemoveCommand, CopyBodyCommand, RotateCommand)
-            ):
-                feature = response.get("feature")
-                if type(feature) is not int or feature < 0:
-                    raise self._invalid("Invalid native history feature identity.")
-                features.append(feature)
-            consumed = tuple(
-                handle
-                for handle in (
-                    None
-                    if isinstance(command, (MirrorCommand, CopyBodyCommand))
-                    else target,
-                    tool,
-                )
-                if handle is not None
+            if transition.feature is not None:
+                operation_features.append(transition.feature)
+            execution.record(
+                identities,
+                consumed=transition.consumed,
+                feature=None if named_binding is None else named_binding[1],
             )
-            execution.record(identities, consumed=consumed)
+            if shell_observation is not None:
+                shell_id, shell_names = shell_observation
+                self._shell_faces[shell_id] = shell_names
+            if generated_observation is not None:
+                operation_faces[index] = generated_observation
+            if named_binding is not None:
+                if step.feature_suppressed:
+                    suppressed_features.append(named_binding[0])
+                if configuration_key is not None:
+                    assert configuration_names is not None
+                    configuration_names[configuration_key] = named_binding
+            features.extend(operation_features)
             if step.material is not None or step.appearance is not None:
                 if len(identities) != 1:
                     raise self._invalid("Presentation requires one observed body.")
@@ -1448,18 +1373,7 @@ class SolidCraftBackend(Backend):
                 "execute", {"command": "component.list", "params": {}}
             )
         )
-        components = result.get("components")
-        if not isinstance(components, list):
-            raise self._invalid("Missing native component ownership.")
-        owners = [
-            entry.get("id")
-            for entry in components
-            if isinstance(entry, dict)
-            and isinstance(entry.get("bodies"), list)
-            and body in entry["bodies"]
-        ]
-        if owners != [owner]:
-            raise self._invalid("Observed body does not belong to its component.")
+        verify_body_owner(result, owner, body)
 
     def _physical_feature_name(self, authored: str) -> str:
         """Reserve a native label without changing owner-local authored intent."""
@@ -1917,73 +1831,7 @@ class SolidCraftBackend(Backend):
         # This distinction permits mirror-of-mirror without duplicating seeds.
         return tuple(ids) if bound.kind == "sketch.mirror" else instances
 
-    @staticmethod
-    def _result_bodies(
-        response: dict[str, Any],
-        target: str | None,
-        tool: str | None,
-        live: Set[str],
-        move: bool,
-        *,
-        dependent: str | None = None,
-    ) -> tuple[str, ...]:
-        created = response.get("created_bodies")
-        changed = response.get("changed_bodies")
-        removed = response.get("removed_bodies")
-        bodies = response.get("bodies")
-        if (
-            not isinstance(created, list)
-            or not isinstance(changed, list)
-            or not isinstance(removed, list)
-            or not isinstance(bodies, list)
-            or not all(
-                all(isinstance(name, str) and name for name in names)
-                and len(set(names)) == len(names)
-                for names in (created, changed, removed, bodies)
-            )
-        ):
-            raise SolidCraftBackend._invalid("Missing body identity lists.")
-        if target is None:
-            if len(created) != 1 or changed or removed:
-                raise SolidCraftBackend._invalid("Expected exactly one new body.")
-            result = tuple(created)
-        else:
-            allowed = {target} if tool is None else {target, tool}
-            changed_allowed = {target}
-            if dependent is not None:
-                if (
-                    dependent == target
-                    or dependent not in live
-                    or tool is not None
-                    or move
-                    or removed != [target]
-                    or created
-                ):
-                    raise SolidCraftBackend._invalid(
-                        "Invalid dependent mirror removal."
-                    )
-                changed_allowed.add(dependent)
-            if (
-                not set(changed) <= changed_allowed
-                or not set(removed) <= allowed
-                or (tool is not None and tool not in removed)
-                or set(changed).intersection(removed)
-            ):
-                raise SolidCraftBackend._invalid(
-                    "Operation did not consume only its tool and update its target."
-                )
-            retained = () if target in removed else (target,)
-            result = (*retained, *created)
-            if move and (created or target in removed):
-                raise SolidCraftBackend._invalid("Move must preserve body identity.")
-        if (
-            set(created).intersection(live)
-            or not set(result) <= set(bodies)
-            or set(removed).intersection(bodies)
-            or not (live - set(removed)) <= set(bodies)
-        ):
-            raise SolidCraftBackend._invalid("Inconsistent observed body identities.")
-        return result
+    _result_bodies = staticmethod(result_bodies)
 
     def _require_session(self) -> SolidCraftSession | EmbeddedConnector:
         if not self._active or self._session is None:

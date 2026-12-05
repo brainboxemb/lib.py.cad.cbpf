@@ -172,6 +172,11 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/forge/backend/solidcraft/translators/sketch_features.py: [sketch, revolve, loft, tapered-extrude]
+  src/forge/backend/solidcraft/translators/booleans.py: [primitives, patterns, composed-cut-pattern, revolve, loft, tapered-extrude]
+  src/forge/backend/solidcraft/translators/transforms.py: [primitives, s97-assemblies, s96-modeling, placement-parity]
+  src/forge/backend/solidcraft/translators/modifiers.py: [holes, shell, plastic, edge-lineage, edges]
+  src/forge/backend/solidcraft/translators/patterns.py: [patterns, composed-cut-pattern, shell]
   tests/integration/forge/test_component_instances_native.py: [s97-assemblies, presentation, parameters]
   src/forge/backend/solidcraft/pattern_sources.py: [shell, patterns]
   src/forge/backend/core/assembly.py: [s97-assemblies, parameters]
