@@ -21,11 +21,23 @@ def main() -> None:
     parser.add_argument("--site", type=Path, default=Path("site"))
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--repo", type=Path)
+    parser.add_argument("--current-only", action="store_true")
     args = parser.parse_args()
-    render(args.site.resolve(), args.build.resolve(), repo=args.repo)
+    render(
+        args.site.resolve(),
+        args.build.resolve(),
+        repo=args.repo,
+        current_only=args.current_only,
+    )
 
 
-def render(site: Path, build: Path, *, repo: Path | None = None) -> None:
+def render(
+    site: Path,
+    build: Path,
+    *,
+    repo: Path | None = None,
+    current_only: bool = False,
+) -> None:
     """Render the current documentation and each independent history lane."""
     content = build / "content"
     history = build / "history-content"
@@ -46,6 +58,8 @@ def render(site: Path, build: Path, *, repo: Path | None = None) -> None:
         for command in (["hugo", "version"], ["go", "version"])
     )
     _hugo(current_project, content, output, base)
+    if current_only:
+        return
     for lane, route in (("main", "history"), ("dev", "dev/history")):
         destination = output / route
         if destination.exists():
