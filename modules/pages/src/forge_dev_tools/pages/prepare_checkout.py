@@ -38,13 +38,7 @@ def prepare_checkout(repo: Path) -> None:
         else ref
         for ref in refs
     }
-    _fetch(
-        repo,
-        [
-            f"+{ref}:{destinations[ref]}"
-            for ref in sorted(refs)
-        ],
-    )
+    _fetch(repo, [f"+{ref}:{destinations[ref]}" for ref in sorted(refs)])
     for ref, sha in refs.items():
         if _git(repo, "rev-parse", destinations[ref]) != sha:
             raise RuntimeError(f"Pages input moved during fetch: {ref}")
@@ -68,13 +62,17 @@ def prepare_checkout(repo: Path) -> None:
 
 def _advertised_refs(repo: Path) -> dict[str, str]:
     patterns = [f"refs/heads/{name}" for name in _BRANCHES]
-    output = _git(repo, "ls-remote", "--refs", "origin", *patterns, "refs/tags/snapshot/*")
+    output = _git(
+        repo, "ls-remote", "--refs", "origin", *patterns, "refs/tags/snapshot/*"
+    )
     refs = {}
     for line in output.splitlines():
         sha, ref = line.split()
         if not _SHA.fullmatch(sha):
             raise ValueError(f"Invalid advertised object ID: {sha}")
-        if ref not in patterns and not re.fullmatch(r"refs/tags/snapshot/step[0-9]{4}", ref):
+        if ref not in patterns and not re.fullmatch(
+            r"refs/tags/snapshot/step[0-9]{4}", ref
+        ):
             continue
         refs[ref] = sha
     for name in ("main", "dev"):
@@ -123,7 +121,9 @@ def _optional_candidate(reader: GitSource, repo: Path) -> None:
         try:
             _fetch(repo, [sha])
         except subprocess.CalledProcessError:
-            print("Published PR source unavailable by exact SHA; existing stale policy applies")
+            print(
+                "Published PR source unavailable by exact SHA; existing stale policy applies"
+            )
 
 
 def _fetch(repo: Path, refspecs: list[str]) -> None:

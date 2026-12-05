@@ -51,9 +51,9 @@ def _repositories(tmp_path: Path) -> tuple[Path, Path, str, str, str]:
     _git(repo, "init", "-q", "-b", "main")
     _git(repo, "config", "user.name", "Test")
     _git(repo, "config", "user.email", "test@example.invalid")
-    snapshot = _commit(repo, "step.txt", "step0000")
+    snapshot = _commit(repo, "step.txt", "step0001")
     _git(repo, "tag", "snapshot/step0001", snapshot)
-    qualified = _commit(repo, "step.txt", "step0001")
+    qualified = _commit(repo, "qualified.txt", "exact old source")
     _commit(repo, "step.txt", "step0002")
     _commit(
         repo,
@@ -75,8 +75,15 @@ def _repositories(tmp_path: Path) -> tuple[Path, Path, str, str, str]:
     _git(repo, "remote", "add", "origin", remote.as_uri())
     checkout = tmp_path / "checkout"
     _git(
-        tmp_path, "clone", "-q", "--depth=1", "--no-tags", "--branch", "dev",
-        remote.as_uri(), str(checkout),
+        tmp_path,
+        "clone",
+        "-q",
+        "--depth=1",
+        "--no-tags",
+        "--branch",
+        "dev",
+        remote.as_uri(),
+        str(checkout),
     )
     return repo, checkout, qualified, snapshot, unrelated
 

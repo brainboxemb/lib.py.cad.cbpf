@@ -35,7 +35,11 @@ class GitSource:
             return expected
         result = subprocess.run(
             [
-                "git", "fetch", "--depth=1", "--no-tags", "origin",
+                "git",
+                "fetch",
+                "--depth=1",
+                "--no-tags",
+                "origin",
                 f"refs/pull/{number}/merge",
             ],
             cwd=self._root,
