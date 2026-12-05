@@ -1,0 +1,117 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "extrude",
+        "source": {
+          "type": "contour",
+          "vertices": [
+            {
+              "point": [
+                0,
+                0
+              ],
+              "name": "a"
+            },
+            {
+              "point": [
+                {
+                  "type": "parameter",
+                  "name": "width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 60.0
+                  }
+                },
+                0
+              ],
+              "name": "b",
+              "radius": {
+                "type": "parameter",
+                "name": "radius_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 5.0
+                }
+              }
+            },
+            {
+              "point": [
+                {
+                  "type": "parameter",
+                  "name": "width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 60.0
+                  }
+                },
+                20
+              ],
+              "name": "c"
+            },
+            {
+              "point": [
+                0,
+                20
+              ],
+              "name": "d"
+            }
+          ],
+          "segments": [
+            {
+              "type": "line",
+              "name": "a"
+            },
+            {
+              "type": "line",
+              "name": "b"
+            },
+            {
+              "type": "line",
+              "name": "c"
+            },
+            {
+              "type": "line",
+              "name": "d"
+            }
+          ],
+          "position": [
+            0,
+            0
+          ]
+        },
+        "distance": 10,
+        "direction": null
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 60.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.0
+      }
+    }
+  ]
+}
