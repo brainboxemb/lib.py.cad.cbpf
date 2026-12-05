@@ -113,9 +113,7 @@ class _Content(HTMLParser):
                 self.content_regions += 1
         if not self._depth:
             return
-        if tag == "details" and "forge-record" in (
-            values.get("class") or ""
-        ).split():
+        if tag == "details" and "forge-record" in (values.get("class") or "").split():
             self._record = True
             self._record_id = None
             self._summary = []
@@ -125,9 +123,7 @@ class _Content(HTMLParser):
             if self._record and identifier.startswith("ver-"):
                 self._record_id = identifier
         if self._record:
-            if tag == "span" and "forge-status" in (
-                values.get("class") or ""
-            ).split():
+            if tag == "span" and "forge-status" in (values.get("class") or "").split():
                 self._status = True
             elif tag == "tr":
                 self._row = []
