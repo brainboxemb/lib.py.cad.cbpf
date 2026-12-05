@@ -45,7 +45,7 @@
     {{ range $tests }}
       <p>{{ with .source_link }}<a href="{{ . }}">{{ end }}<code>{{ .id }}</code>{{ if .source_link }}</a>{{ end }}</p>
       {{ with .cases }}
-      <ul>{{ range . }}<li><code>{{ .nodeid }}</code> — {{ .status }}{{ with .report_link }} · <a href="{{ . }}">Report</a>{{ end }}</li>{{ end }}</ul>
+      <ul>{{ range . }}<li>{{ partial "forge/developer-case.html" . }}</li>{{ end }}</ul>
       {{ else }}<p>Not collected.</p>{{ end }}
     {{ end }}
   </div>

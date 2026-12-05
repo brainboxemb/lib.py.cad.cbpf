@@ -8,6 +8,7 @@ from unittest.mock import Mock
 import pytest
 
 from forge_dev_tools.native_batch import native_batch, native_command
+from forge_dev_tools.verification_artifacts import observe_native_case
 
 _IMAGE_ID = "sha256:" + "a" * 64
 _IMAGE = "ghcr.io/brainboxemb/cad-solidcraft:v0.3.10"
@@ -174,3 +175,14 @@ def test_requires_explicit_session(workspace):
     _, _, case = workspace
     with pytest.raises(RuntimeError, match="requires the session"):
         native_command(case)
+
+
+def test_native_command_registers_actual_case_workspace(workspace):
+    step, output, case = workspace
+    with observe_native_case(output) as artifacts:
+        with native_batch(step, output, mode="isolated"):
+            native_command(case)
+            (case / "wire.json").write_text(
+                '[{"request": {"jsonrpc": "2.0", "method": "measure"}}]'
+            )
+    assert [row["path"] for row in artifacts] == ["examples/first/wire.json"]

@@ -12,6 +12,7 @@ import yaml
 
 from forge_dev_tools.junit_identity import junit_identity
 from forge_dev_tools.layout import step_name
+from forge_dev_tools.verification_artifacts import retained_case_artifacts
 
 
 def marker_links(
@@ -113,6 +114,7 @@ def collect_results(
     if len(indexed) != len(tests) or len({row["id"] for row in tests}) != len(tests):
         raise ValueError("Ambiguous logical test declaration")
     cases: dict[str, dict[str, Any]] = {}
+    diagnostics: dict[str, dict[str, Any]] = {}
     identities: set[tuple[str, str]] = set()
     runtime = _runtime(step, output)
     scope = step_name(step)
@@ -135,9 +137,23 @@ def collect_results(
         report = path.with_name(
             path.name.replace(".verification-collection.json", ".xml")
         )
-        wanted = {junit_identity(item["nodeid"]) for item in data["nodes"]}
-        outcomes = _junit_results(report, wanted)
         native = report.name == "backend.xml"
+        artifacts = (
+            retained_case_artifacts(
+                report,
+                output,
+                source_sha=source_sha,
+                step=scope,
+                native_scope=native_scope,
+            )
+            if native
+            else {}
+        )
+        nodes = {item["nodeid"] for item in data["nodes"]} | artifacts.keys()
+        wanted = {junit_identity(node) for node in nodes}
+        if len(wanted) != len(nodes):
+            raise ValueError("Ambiguous native artifact or collection identity")
+        outcomes = _junit_results(report, wanted)
         if native and data.get("native_scope") != native_scope:
             raise ValueError("Verification native scope mismatch")
         if native and path in workers:
@@ -172,6 +188,26 @@ def collect_results(
                 "report": report.relative_to(output).as_posix(),
                 "native": native,
             }
+            if node in artifacts and identity in outcomes:
+                cases[node]["artifacts"] = artifacts[node]
+        for node, links in artifacts.items():
+            if node.partition("[")[0] in indexed:
+                continue
+            identity = junit_identity(node)
+            if identity not in outcomes:
+                continue
+            if node in diagnostics:
+                raise ValueError(f"Duplicate diagnostic case: {node}")
+            status = outcomes[identity]
+            if status == "passed" and runtime is None:
+                status = "runtime_unverified"
+            diagnostics[node] = {
+                "nodeid": node,
+                "status": status,
+                "report": report.relative_to(output).as_posix(),
+                "native": True,
+                "artifacts": links,
+            }
 
     selection = output / "tests/model-selection.json"
     if selection.is_file():
@@ -205,6 +241,7 @@ def collect_results(
         "exploratory": exploratory,
         "native_scope": native_scope,
         "runtime": runtime,
+        **({"diagnostic_cases": list(diagnostics.values())} if diagnostics else {}),
         "tests": [
             {
                 **row,

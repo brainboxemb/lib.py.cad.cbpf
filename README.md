@@ -2,6 +2,7 @@
 
 An independent, incremental experiment to understand and rebuild a Python CAD library. It is not a replacement for the production Forge repository.
 
+Library developers start with the [developer workflow](docs/dhf/architecture/development.md), and new developers read the [fundamentals](docs/dhf/architecture/fundamentals.md) first.
 Start with the [documentation map](docs/README.md). It distinguishes controlled DHF documentation from working notes. The public API remains canonical at [api/](api/).
 
 The repository contains one active Python package in `src/forge`, with tests, examples, API contracts and runtime configuration at the root. Install with `python -m pip install .`. The current milestone is recorded in `step.txt`.

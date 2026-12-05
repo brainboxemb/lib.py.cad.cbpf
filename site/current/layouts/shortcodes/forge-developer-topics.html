@@ -1,0 +1,11 @@
+{{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
+{{ partial "forge/developer-provenance.html" $data }}
+<p><a href="../">Developer workflow</a></p>
+{{ range $group, $ids := $data.groups }}
+  <details class="forge-details"><summary>{{ $group }} ({{ len $ids }} topics)</summary>
+  <div class="forge-details-body"><ul>
+    {{ range $id := $ids }}{{ $topic := index $data.topics $id }}
+    <li><a href="{{ $topic.slug }}/">{{ $id }}</a> — {{ $topic.summary }}</li>
+    {{ end }}
+  </ul></div></details>
+{{ end }}

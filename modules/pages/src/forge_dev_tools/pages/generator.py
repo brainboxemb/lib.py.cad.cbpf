@@ -15,7 +15,7 @@ from forge_dev_tools.modeling_render import (
     render_reference,
 )
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.site_data import write_modeling_data
+from forge_dev_tools.pages.site_data import write_developer_data, write_modeling_data
 from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
 
 
@@ -39,6 +39,8 @@ class SiteGenerator:
         if data_root is not None:
             for lane in ("main", "dev", "candidate"):
                 write_modeling_data(data_root, lane, {})
+            for lane in ("dev", "candidate"):
+                write_developer_data(data_root, lane, {})
         for lane, folder in (("main", output), ("dev", output / "dev")):
             self._lane(lane, folder, history / lane, data_root=data_root)
         self._pr_lane(output / "pr")
@@ -211,6 +213,27 @@ class SiteGenerator:
                         )
                         _page(folder / name / "index.md", label, text)
                         lines.append(f"- [{label}]({name}/)")
+        if (
+            lane == "dev"
+            and data_root is not None
+            and build
+            and "agent/developer-data.json" in evidence
+        ):
+            developer = json.loads(
+                self._source.read(build, "agent/developer-data.json")
+            )
+            bundle = json.loads(self._source.read(build, "agent/manifest.json"))
+            if (
+                developer.get("source_sha") != bundle.get("source_sha")
+                or len(developer["topics"]) != bundle.get("topics")
+                or len(developer["tests"]) != bundle.get("declared_tests")
+            ):
+                raise ValueError("Developer bundle identity differs")
+            write_developer_data(data_root, lane, developer, head=head, build=build)
+            lines[2:2] = [
+                "[Developer workflow](developer/) — change, review and debug the library.",
+                "",
+            ]
         if latest is None:
             lines.extend(["[Development history](history/)", ""])
         self._history_lane(lane, history, steps, head, build, source_files, evidence)
@@ -675,9 +698,9 @@ class SiteGenerator:
                                 + f"#L{int(test['line'])}"
                             )
                         for case in test["cases"]:
-                            report = f"{step}/{case.get('report', '')}"
-                            if report in evidence:
-                                case["report_link"] = self._link(build, report)
+                            self._case_evidence_links(case, step, build, evidence)
+                    for case in observed.get("diagnostic_cases", []):
+                        self._case_evidence_links(case, step, build, evidence)
                     data["verification"] = observed
         for op in data["operations"]:
             links = {}
@@ -717,6 +740,17 @@ class SiteGenerator:
                         for name in variants
                     ]
         return data
+
+    def _case_evidence_links(
+        self, case: dict[str, Any], step: str, build: str, evidence: set[str]
+    ) -> None:
+        report = f"{step}/{case.get('report', '')}"
+        if report in evidence:
+            case["report_link"] = self._link(build, report)
+        for artifact in case.get("artifacts", []):
+            path = f"{step}/{artifact['path']}"
+            if path in evidence:
+                artifact["link"] = self._link(build, path)
 
     def _matches_step(
         self, step: str, qualified: str | None, head: str | None, candidate: bool
