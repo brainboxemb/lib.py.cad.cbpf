@@ -1127,9 +1127,9 @@ def _specification_pages(
             exclude_search=native,
         )
     for key, children in navigation.items():
-        if native and not key:
-            # The current Hugo adapter owns the index; retain legacy detail routes.
-            (root / "_index.md").unlink(missing_ok=True)
+        if native:
+            # Current section routes belong to the native Hugo adapter.
+            (root / key / "_index.md").unlink(missing_ok=True)
             continue
         title = (
             category_titles.get(key, key.rsplit("/", 1)[-1].title())
