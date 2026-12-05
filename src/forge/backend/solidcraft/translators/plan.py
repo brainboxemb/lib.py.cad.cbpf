@@ -8,6 +8,7 @@ from forge.backend.solidcraft.named_edges import NamedPick
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan
 from forge.backend.solidcraft.translators.loft import LoftPlan
 from forge.backend.solidcraft.translators.revolve import RevolvePlan
+from forge.backend.solidcraft.translators.sheet_metal import SheetPlan
 from forge.ir.presentation import MaterialIR
 from forge.ir.shape import Face, ScalarXYZ, ShapeIR, ShellIR
 from forge.ir.sketch import SketchIR
@@ -65,6 +66,7 @@ class PlannedCommand:
     shell: ShellIR | None = None
     edge_owner: ShapeIR | None = None
     join_edges: tuple[JoinEdgePlan | None, ...] = ()
+    sheet: SheetPlan | None = None
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.

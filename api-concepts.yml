@@ -181,6 +181,20 @@ symbols:
   forge.ir.SphereIR:
     concept: inspection.sphere-ir
     group: IR inspection
+  forge.SketchChain:
+    concept: sketch.chain
+    group: Sketch
+    example: examples/sheet_contour/model.py
+    ir_evidence: ../examples/sheet_contour/ir.json
+    execution_evidence: ../examples/sheet_contour/execution.json
+    verification_evidence: ../examples/sheet_contour/verification.json
+  forge.OpenSketchChain:
+    concept: features.contour-flange
+    group: Features
+    example: examples/sheet_contour/model.py
+    ir_evidence: ../examples/sheet_contour/ir.json
+    execution_evidence: ../examples/sheet_contour/execution.json
+    verification_evidence: ../examples/sheet_contour/verification.json
   forge.Sketch:
     concept: sketch.sketch
     group: Sketch
