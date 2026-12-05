@@ -24,12 +24,13 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S93 | Component material and appearance (#314) | Accepted #434 at `3f3ba428`; permanent qualification 47446822978; immutable `snapshot/step0093` |
 | S94 | Generated face and edge references (#317, #294, #302, #349) | Accepted #443 at `20199281`, including test consolidation #442; permanent qualification 47452535471; immutable `snapshot/step0094`. Bounded named-operand join edge selection; actual MFT consumer and remaining face/datum cases stay separate. |
 | S95 | Production API parity audit (#423); first bounded detached multi-profile cut repair (#440) | Accepted #457 at `1597f3dd`, permanent qualification/archive 47510112745, immutable `snapshot/step0095`. See [S95 parity inventory](design/production-parity-inventory-s95.md). Actual four-bay consumer and broader gaps remain open. |
-| S96 | Consumer-driven modeling capability package (#435, #436, #349, #210, #450) | One numbered step: component-local names, mirror/remove identity, composite cardinal datums, associative occurrence placement, native tapered Extrude and dedicated TaperedBox. Incremental Forge qualification; consumer adoption independent. |
-| S97 | Assembly ownership, semantic attachments and native joints (#412) | Restore production parity incrementally; existing Component/Occurrence is the foundation |
+| S96 | Consumer-driven modeling capability package (#435, #436, #349, #210, #450, #464) | Accepted #461 at `4b84ba1b`; permanent primary evidence `cd5630f9`, immutable `snapshot/step0096` at `224c361d`. 1256 unit, 68 integration and 445 primary native tests in exact-head qualification; actual consumer adoption independent. |
+| S97 | Static assembly ownership, + composition, nested subassemblies and associative positioning (#412) | Consumer-first joint-free slice. Reuse existing Component/Occurrence. See [positioning and assembly contract](design/s97-placement-and-assembly-contract.md). Carry #470 local policy into this next software snapshot. |
 | S98 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
 | S99 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
 | S100 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
 | S101 | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
+| Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
 | Later | Remaining requirements | See open issues |
 
 CI Change 0103 continues with shared support dependency selection (#360,
@@ -38,6 +39,15 @@ qualification. Keep build.yml branch-local, final qualification in ci.yml,
 and work through independent packages during CI. Consumer #380 merged on exp with qualified S/M/L edits; exp subsequently
 qualified the S83 root layout (47327918934). #349 remains open for generic
 datum coverage, not the Center Coupler blocker. #344 is superseded, not a future step.
+
+## Immediate governance correction (#470)
+
+Main #471 at 5f4cc27b owns the active merge workflow and script; no external
+tool.cad.ci dependency. Offline governance tests and actual GitHub primary-job
+metadata passed. Live docs-only squash #472 at d25e1ec6 succeeded without
+republishing S96. Required merge gate: exact primary qualify-read-only success,
+not Pages or Extended. Carry local policy source and test step into S97 before
+promotion; do not make a separate software merge over frozen S96 evidence.
 
 ## Non-blocking investigations and remaining production parity
 
@@ -84,14 +94,18 @@ parity extension. #294 remains open for actual MFT consumer qualification;
 group the six modeling work items in S96, not six numbered snapshots.
 Maintainer follow-up includes #464 and consistent explicit function/component
 root imports as the seventh internal checkpoint.
-S97–S101 ordering unchanged. Knowledge #339 / design PR #459 is a
+S97 is split: static assembly composition and positioning first, mechanical
+joints later. Sheet-metal milestone numbering S98–S101 is unchanged pending
+review of joint-phase scheduling. Knowledge #339 / design PR #459 is a
 parallel workstream, subject to its own review, not a CAD delivery gate.
 
 DEV S90 already supports nested Component/@component, linked occurrences,
 explicit placement/move/rotate, child feature references and configuration.
-Production Assembly/@assembly, semantic attach, assembly-owned anchors and
-native joint relationships remain distinct gaps (#412). Restore them without
-rebuilding the existing component architecture. Treat drawing/exploded/BOM
+Production Assembly/@assembly, semantic attachment, assembly-owned anchors and
+native joint relationships remain distinct gaps (#412). Restore the joint-free
+assembly and positioning subset first, preserving the existing Shape.attach
+and Boolean behavior. Native occurrence joints are a later delivery. Reuse the
+existing component architecture. Treat drawing/exploded/BOM
 parity as separate scope. Sheet-metal modeling (#413) is a separate capability
 from material/appearance (#314); native sheet rules, base, bends and continuation
 features, formed/flat state and manufacturing evidence must be explicitly
