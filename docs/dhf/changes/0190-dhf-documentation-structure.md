@@ -126,3 +126,24 @@ qualification. Add a regression for live documentation-map relative links
 (excluding deliberately historical records and informal research notes), and
 assert the actual rendered Modeling Guide card exists rather than accepting
 an empty HTML navigation. This also requests a real combined cheap run.
+
+## Verification collection source ownership regression
+
+Full primary run 47514204092 completed all native worker tests and
+composition checks but failed the final evidence join: selected native
+verification cases lacked collection evidence. The pytest collection
+plugin still tested the former docs/specifications directory directly,
+so the relocated DHF layout silently disabled the sidecars for every
+marked test. Resolve the same canonical documentation root as the
+runner, preserving the legacy layout and mixed-authority rejection.
+Do not weaken the selected-case guard, infer passes, or substitute
+historic evidence. Add real pytest subprocess regressions for unit and
+backend collection with a DHF-only source tree, keeping the existing
+legacy test IDs. Run cheap gates first, then repeat full primary
+qualification at the corrected head.
+
+The independent Pages run 47513987342 passed the rendered-link audit
+for candidate specifications and Modeling Guide (artifact 15929678924).
+That verifies the previously missing anchors at this candidate; it
+does not replace the failed primary evidence join or a visual review
+of the latest navigation.
