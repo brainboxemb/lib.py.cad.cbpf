@@ -104,6 +104,11 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "backend/transport.py": {"forge.backend.core.transport"},
+        "backend/core/assembly.py": {
+            "dataclasses",
+            "forge.ir.component",
+            "forge.ir.pose",
+        },
         "backend/core/transport.py": {
             "__future__",
             "abc",
@@ -1265,6 +1270,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.core.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.backend.core.assembly",
             "forge.ir.parameter_units",
             "forge.backend.solidcraft.configuration",
             "forge.backend.solidcraft.commands.plastic",

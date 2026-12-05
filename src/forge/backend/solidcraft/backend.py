@@ -17,6 +17,7 @@ from forge.backend import (
     OccurrenceResult,
     PlacementResult,
 )
+from forge.backend.core.assembly import plan_assembly_placements
 from forge.backend.core.execution import BodyExecution
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
@@ -327,16 +328,20 @@ class SolidCraftBackend(Backend):
         direct_bodies: list[str] | None = None,
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
+        native_occurrences: dict[int, int] | None = None,
     ) -> ExecutionResult:
-        """Realize root scopes separately and bind observed native component IDs."""
+        """Realize definitions and copies before applying document-wide placements."""
         session = self._require_session()
+        root = native_occurrences is None
+        plan = plan_assembly_placements(model.objects) if root else ()
+        if native_occurrences is None:
+            native_occurrences = {}
         bodies: list[str] = []
         sketches: list[int | str] = []
         features: list[int | str] = []
         components: list[ComponentResult] = []
         occurrences: list[OccurrenceResult] = []
         placed: dict[int, tuple[int, int]] = {}
-        poses: dict[int, Pose] = {}
         placements: list[PlacementResult] = []
         # Validate all solid plans before making any native edit.
         groups: list[
@@ -362,16 +367,6 @@ class SolidCraftBackend(Backend):
             self._validate_owner_plans(model)
         for component, group in groups:
             if isinstance(component, PlacementIR):
-                key = id(component.target)
-                pose = poses[key].apply(component)
-                occurrence = placed[key][1]
-                translation = None
-                if resolve_parameters(component.xyz):
-                    x, y, z = (native_scalar(value) for value in component.xyz)
-                    translation = (x, y, z)
-                observed_pose = self._place_occurrence(occurrence, pose, translation)
-                placements.append(PlacementResult(occurrence, observed_pose))
-                poses[key] = pose
                 continue
             if isinstance(component, OccurrenceIR):
                 source_component, source_occurrence = placed[id(component.source)]
@@ -389,7 +384,7 @@ class SolidCraftBackend(Backend):
                     raise self._invalid("Invalid linked occurrence identity.")
                 assert isinstance(new_id, int)
                 placed[id(component)] = (source_component, new_id)
-                poses[id(component)] = poses[id(component.source)]
+                native_occurrences[id(component)] = new_id
                 occurrences.append(
                     OccurrenceResult(
                         source_component,
@@ -441,6 +436,7 @@ class SolidCraftBackend(Backend):
                     child_bodies,
                     configuration_names,
                     component,
+                    native_occurrences,
                 )
                 local = nested.created_bodies
                 owned = tuple(child_bodies)
@@ -448,7 +444,6 @@ class SolidCraftBackend(Backend):
                 local_features = nested.created_features
                 components.extend(nested.created_components)
                 occurrences.extend(nested.created_occurrences)
-                placements.extend(nested.placements)
             else:
                 local, local_sketches, local_features = self._execute_solids(
                     group,
@@ -480,12 +475,25 @@ class SolidCraftBackend(Backend):
                     )
                 )
                 placed[id(component)] = (component_id, occurrence_id)
-                poses[id(component)] = Pose()
+                native_occurrences[id(component)] = occurrence_id
                 activate = ActivateComponentCommand(parent)
                 self._last_commands += (activate,)
                 active = self._payload(session.call("execute", activate.to_dict()))
                 if type(active.get("active")) is not int or active["active"] != parent:
                     raise self._invalid("Native parent activation failed.")
+        if root:
+            for intent in plan:
+                occurrence = native_occurrences[id(intent.target)]
+                translation = None
+                action = intent.action
+                if action is not None and resolve_parameters(action.xyz):
+                    x, y, z = (native_scalar(value) for value in action.xyz)
+                    translation = (x, y, z)
+                observed_pose = self._place_occurrence(
+                    occurrence, intent.pose, translation
+                )
+                if action is not None:
+                    placements.append(PlacementResult(occurrence, observed_pose))
         return ExecutionResult(
             execution_id,
             "solidcraft",
