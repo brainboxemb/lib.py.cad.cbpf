@@ -172,9 +172,7 @@ def validate_transition(
     return ValidatedTransition(identities, consumed, feature, owner_check)
 
 
-def validate_sheet_rule(
-    command: SheetRuleCommand, response: dict[str, Any]
-) -> None:
+def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> None:
     """Check the rule's observed identity and evaluated dimensions before use."""
     rule, values = response.get("rule"), response.get("values")
     if (

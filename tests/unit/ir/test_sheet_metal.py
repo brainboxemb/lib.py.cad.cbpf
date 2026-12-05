@@ -52,9 +52,7 @@ def test_sheet_rule_rejects_invalid_k_factor(factor):
         SketchIR("Empty", Plane.XY, ()),
         SketchIR("Side", Plane.XZ, (Rectangle2DIR(80, 40),)),
         SketchIR("Offset", Plane.XY, (Rectangle2DIR(80, 40),), offset=2),
-        SketchIR(
-            "Multiple", Plane.XY, (Rectangle2DIR(80, 40), Rectangle2DIR(10, 10))
-        ),
+        SketchIR("Multiple", Plane.XY, (Rectangle2DIR(80, 40), Rectangle2DIR(10, 10))),
     ],
 )
 def test_sheet_base_rejects_unqualified_sketch(blank):
