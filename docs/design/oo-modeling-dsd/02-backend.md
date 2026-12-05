@@ -125,6 +125,20 @@ Functions in results.py:
 
 Do not require every command to return feature ID if baseline does not; demanded named/pattern source always requires one. Document exact native response exception if baseline uses different body list scope (document may contain other component bodies). Validate live owner bodies are accounted for; do not require global list equality with owner-local set or assume all global bodies belong to this operation. Preserve strict rejection of unexplained identities and no new tolerance. For split behavior, use baseline contract; do not tighten or loosen silently. ResultContract may be constructed by a small explicit adapter-local mapping per command family in results.py during migration; once stable, move invariant effect declarations to command owners if this reduces duplicated knowledge. No mandatory command inheritance migration.
 
+### C2a Review R4 — S97 native owner evidence (normative)
+
+Accepted review: the pure validator cannot issue component.list. The accepted S97 behavior is the mandatory baseline, including #473. Keep authored label, requested physical command name, observed physical result and native owner distinct. Extend validation input with completed-group names and optional native owner. The pure result returns a proposed transition plus an optional required owner-check request (owner, observed body); it is not permission to record state.
+
+| Case | Exact S97 policy |
+| --- | --- |
+| Standalone explicitly named NEW/COPY/MIRROR | Exact expected physical result, otherwise reject; never use component fallback |
+| Component NEW/COPY/MIRROR with requested name mismatch | Exactly one observed result, no collision with completed groups/live foreign bodies; request owner evidence |
+| Component applied named operation with mismatch | Result must be the exact existing target; no owner query solely for name mismatch |
+| RENAME | Native response body must equal old target and response name exactly the command physical name; reject live/completed collision; no fallback owner query |
+| Any result | Reject identities intersecting _completed_body_names, before local record |
+
+Executor performs existing _verify_native_body_owner only for the required check. Normalize component.list observations in the SolidCraft adapter; require the sole matching body membership to identify exactly the expected native owner. Missing/ambiguous/wrong-owner evidence rejects. Pure validation of owner evidence can be a separate function; it cannot invent evidence. Only after body transition, demanded feature identity and owner evidence pass may BodyExecution record local state. No new query for matching names, standalone, rename or unchanged applied operations. Keep existing session poison/trace behavior and accepted physical-name reservation. The four accepted extrude/copy/mirror/rename regressions remain mandatory; add pure scripted cases for wrong/absent/duplicate owner membership, completed-group collision, standalone mismatch, valid fallback, and exact query count. Do not use raw native names as logical authored identity.
+
 ### C3. Preparation and commit algorithm
 
 1. Resolve exact live target/tool and demanded feature handles from BodyExecution. Failure before native call must not change state.

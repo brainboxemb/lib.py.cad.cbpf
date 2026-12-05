@@ -65,6 +65,14 @@ These gates apply at a coherent acceptance milestone, not at each individual wor
 5. Full exact-head required qualification, review evidence, then repository /merge policy only. Permanent qualification and immutable snapshot acceptance before dependent step. Pages/Extended and consumer catalog remain independent of primary Forge merge; do not create new external blockers.
 6. After A accepted, CAD #452 uses exact accepted upstream snapshot; independently qualify Pi against existing restored STEP blob f4da31253e08aed2ce2bd698beef67992d97cc4b and all existing saved edits. Update native history contract to one Boss + one pattern only. Do not touch lower edge or other geometry.
 
+## V3a Review R6 — separate Step Report and source-first gate
+
+Accepted review. Each numbered Change defines the approved intended work, design impact and planned acceptance; the separate Step Report records the actual result, deviations, tests and evidence after implementation. Do not put only actual results into Change or treat a green report as approval of a design deviation. Use the authoritative Step Report location/schema after DHF documentation integration; if not yet defined, stop before assigning the milestone and let the documentation owner settle it. Do not create a competing documentation tree.
+
+Before native startup at F2/F3 and final readiness, require source-only API inventory, signatures/bindings, examples/IR fixtures, static rules and targeted/unit checks. S97 run 47532102641 is reviewer-cited evidence of the cost of late inventory failure. Keep final evidence-only validation (native results/trace links, qualification manifest) separate; it cannot replace source-only preflight. Compare actual command and native query counts with comparable baseline, not just wall time. No 899-isinstance reduction target. Maintain existing full ready/permanent primary gates and independent publication/consumer lanes. The proposed plan requests existing gates; no CI implementation changed here.
+
+Add the R1–R5 negative/positive cases from the affected DSD sections to the existing test owners; group native cases with the already planned checkpoints, not a separate full test per review item.
+
 ## V4. Handoff report template
 
 For each assigned package record: approved change, base/head SHA, requirement/test mapping, actual files and public contracts changed, exact cheap/native test counts, CI run IDs, source/native identity traces, independent geometry and edit observations, serialization compatibility, planned/native command and query counts, failed attempts and corrective action, explicit unsupported combinations, decisions requiring architect, final merge/snapshot evidence. If a capability cannot be demonstrated, do not mark passed. No background work or fabricated runtime measurements.

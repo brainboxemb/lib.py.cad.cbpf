@@ -17,7 +17,7 @@ Read [external architecture evidence and decisions](05-external-evidence.md) and
 | 3 | [D/E — reference, unit and family ownership](03-geometry.md) | D1/D2 and bounded E1/E2/E3 | A accepted; B/C before changes to shared native code |
 | 4 | [Verification and delivery](04-verification.md) | Acceptance instructions for each package | Applies throughout |
 
-D2 can proceed independently after A with no backend edits. E3 root/compiler design is frozen only after the actual S97 accepted source is available: the boundary contract here is normative, exact impacted code must be reconciled by the architect before assigning E3. No new step numbers or parallel overlapping work. Each package can be independently qualified; do not make an all-or-nothing rewrite.
+D2 can proceed independently after A with no backend edits. E3 now has a concrete S97-based design in 03-geometry; reconcile actual current source and obtain approval before assignment. No new step numbers or parallel overlapping work. Each package can be independently qualified; do not make an all-or-nothing rewrite.
 
 ## Architect-to-developer rules
 
@@ -40,6 +40,21 @@ backend/solidcraft/backend.py -> planner, results, existing BodyExecution/sessio
 ~~~
 
 New files are justified only for the cohesive responsibilities in the individual specifications. Type-check-only references or local imports may be used for existing IR cycles, not to evade layer policy. The existing top-level Forge lifecycle, connectors, backend public interface, public component/occurrence contracts, and parameter syntax remain unchanged.
+
+## Review disposition — 2026-12-05
+
+Source: [Independent architecture design review against accepted S97](https://github.com/brainboxemb/lib.py.cad.forge.DEV/pull/477#issuecomment-7440032922), reviewed revision 9f2a509b, S97 9956a0bac. The reviewer cites permanent run 47533050875 and archived snapshot ed524849; this response is source/design review, not independent rerun of qualification. All six findings accepted; no item rejected. The following record is part of the DSD, not just a PR conversation. "Addressed" means design text corrected, not code implemented or reviewer sign-off.
+
+| ID | Review feedback | Architect assessment | Action in design | Remaining gate |
+| --- | --- | --- | --- | --- |
+| R1 | History continuity is not feature eligibility; exact identity and legacy selectors | Agree; previous broad wording could permit unsupported seeds | 01-operations A1.4a explicit every-family eligibility/continuity/native matrix, ambiguity and legacy compatibility | F0 and qualified new native cases |
+| R2 | Multi-step application can mutate roots/feature capture before failure | Agree; real risk confirmed in Shape constructor, register and capture_feature | 01-operations A1.2a exact preflight, prepared capture, single commit/rollback and operator compatibility matrix; caught-error tests | Implementation proof |
+| R3 | S97 duplicates rigid pose computation; relative placement provenance must agree with resolved action | Agree; _Pose and Pose duplicate action rules | 03-geometry D1a single existing Pose owner, symbolic composition, direct IR consistency and nested/linked/edit cases | Verify baseline and saved edits |
+| R4 | S97 owner-local native name fallback needs observed evidence before recording | Agree; pure response validator cannot query native membership | 02-backend C2a exact standalone/component/rename policies, separate owner evidence and local commit, no extra queries | Scripted and native regressions |
+| R5 | Residual Component/Occurrence/root conversion duplication | Agree narrowly; existing helpers already cover much behavior | 03-geometry E3 concrete shared ordered-root helper, thin wrappers preserved, no universal base | Approval and current-baseline refresh |
+| R6 | Step Report separate, source gates first, incremental tests, coordinate DHF/Stepdown | Agree; late source failures waste native runs; no cosmetic target | 04-verification V3a and 06-plan §2a, explicit prerequisites and report | Documentation owner confirms canonical paths; design approval |
+
+Review response status: six of six comments addressed in design, awaiting reviewer acceptance. F0 feasibility, baseline refresh, DHF/Stepdown coordination and normal approval remain open. No implementation authorized.
 
 ## Readiness gates
 
