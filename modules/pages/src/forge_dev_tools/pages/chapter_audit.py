@@ -2,10 +2,12 @@
 
 import argparse
 import json
+import re
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -22,59 +24,157 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--public", type=Path, required=True)
-    parser.add_argument("--chapter", type=Path, required=True)
+    parser.add_argument("--chapters", type=Path, required=True)
+    parser.add_argument("--base-path")
     args = parser.parse_args()
-    audit_chapters(args.data, args.public, args.chapter)
+    audit_chapters(args.data, args.public, args.chapters, base_path=args.base_path)
 
 
-def audit_chapters(data: Path, public: Path, chapter: Path) -> None:
-    """Require all authored IDs once and no unqualified chapter routes."""
-    keys = yaml.safe_load(chapter.read_text(encoding="utf-8"))["families"]
+def read_chapters(path: Path) -> list[dict[str, Any]]:
+    """Validate the authored navigation without depending on Hugo."""
+    chapters = yaml.safe_load(path.read_text(encoding="utf-8"))["chapters"]
+    if not isinstance(chapters, list) or not chapters:
+        raise ValueError("No specification chapters")
+    identifiers: set[str] = set()
+    families: set[str] = set()
+    for chapter in chapters:
+        identifier = chapter["id"]
+        keys = chapter["families"]
+        if (
+            not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier)
+            or identifier == "verification-matrix"
+            or identifier in identifiers
+            or not chapter.get("title")
+            or not chapter.get("intro")
+            or not isinstance(keys, list)
+            or not keys
+        ):
+            raise ValueError(f"Invalid or duplicate specification chapter: {identifier}")
+        identifiers.add(identifier)
+        for key in keys:
+            if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)+", key) or key in families:
+                raise ValueError(f"Invalid or duplicate chapter family: {key}")
+            families.add(key)
+    return chapters
+
+
+def audit_chapters(
+    data: Path, public: Path, config: Path, *, base_path: str | None = None
+) -> None:
+    """Audit the native chapter routes, examples, compatibility and search."""
+    chapters = read_chapters(config)
+    search: set[str] = set()
+    if base_path is not None:
+        for index in public.glob("*search-data*.json"):
+            search.update(
+                urlsplit(key).path
+                for key in json.loads(index.read_text(encoding="utf-8"))
+            )
+        if not search:
+            raise ValueError("Current search index missing or empty")
     for lane, prefix in _ROUTES.items():
         source = data / "forge/modeling" / f"{lane}.json"
-        page = public / prefix / "specifications/solid-modeling/index.html"
-        expected = None
-        if source.is_file():
-            payload = json.loads(source.read_text(encoding="utf-8"))
-            expected = expected_records(payload["specifications"], keys)
-        if expected is None:
-            if page.exists():
-                raise ValueError(f"Unexpected chapter without complete data: {lane}")
-            continue
-        parser = _Anchors()
-        text = page.read_text(encoding="utf-8")
-        parser.feed(text)
-        actual = {
-            identifier: count
-            for identifier, count in parser.ids.items()
-            if identifier.startswith(_PREFIXES)
-        }
-        wanted = {identifier.lower(): 1 for identifier in expected}
-        if actual != wanted:
-            raise ValueError(
-                f"Chapter records differ in {lane}: missing "
-                f"{sorted(wanted.keys() - actual.keys())}, extra "
-                f"{sorted(actual.keys() - wanted.keys())}, duplicates "
-                f"{sorted(key for key, count in actual.items() if count != 1)}"
+        payload = (
+            json.loads(source.read_text(encoding="utf-8")) if source.is_file() else None
+        )
+        root = public / prefix / "specifications"
+        available = []
+        for chapter in chapters:
+            keys = chapter["families"]
+            page = root / chapter["id"] / "index.html"
+            expected = (
+                expected_records(payload["specifications"], keys)
+                if payload is not None
+                else None
             )
-        if "Source revision:" not in text or "Qualified source:" in text:
-            raise ValueError(f"Incorrect chapter provenance label: {lane}")
-        if lane == "candidate" and "not an accepted release" not in text:
-            raise ValueError("Missing candidate release warning")
-        if parser.record_headings:
-            raise ValueError(
-                f"Controlled record IDs in navigation headings: {parser.record_headings}"
-            )
-        expected_examples = primary_examples(payload, keys)
-        actual_examples = {
-            key: "".join(parts).rstrip("\n") for key, parts in parser.examples.items()
-        }
-        if actual_examples != expected_examples:
-            raise ValueError(f"Canonical chapter examples differ: {lane}")
-        for field in ("step", "source_sha", "qualification"):
-            if payload[field] not in text:
-                raise ValueError(f"Missing chapter provenance {field}: {lane}")
-        print(f"Native chapter {lane}: {len(wanted)} exact controlled record anchors")
+            if expected is None:
+                if page.exists():
+                    raise ValueError(f"Unexpected chapter without complete data: {lane}")
+                continue
+            available.append(chapter["id"])
+            _audit_chapter(lane, page, payload, keys, expected)
+        if payload is not None:
+            _audit_navigation(root, payload, available)
+            if base_path is not None:
+                _audit_search(
+                    search, base_path + prefix + "specifications/", lane, available
+                )
+
+
+def _audit_navigation(
+    root: Path, payload: dict[str, Any], available: list[str]
+) -> None:
+    parser = _Anchors()
+    parser.feed((root / "index.html").read_text(encoding="utf-8"))
+    required = {identifier + "/" for identifier in available}
+    required.add("verification-matrix/")
+    for family in payload["specifications"]["families"]:
+        key = family["key"]
+        required.add(key + "/")
+        if not (root / key / "index.html").is_file():
+            raise ValueError(f"Missing compatibility family: {key}")
+    if not required.issubset(parser.links):
+        raise ValueError(
+            f"Missing specification index links: {sorted(required - parser.links)}"
+        )
+
+
+def _audit_search(
+    search: set[str], root: str, lane: str, available: list[str]
+) -> None:
+    actual = {route for route in search if route.startswith(root)}
+    expected = {root, root + "verification-matrix/"}
+    expected.update(root + identifier + "/" for identifier in available)
+    if lane == "candidate":
+        expected = set()
+    if actual != expected:
+        raise ValueError(
+            f"Specification search routes differ in {lane}: "
+            f"missing {sorted(expected - actual)}, extra {sorted(actual - expected)}"
+        )
+
+
+def _audit_chapter(
+    lane: str,
+    page: Path,
+    payload: dict[str, Any],
+    keys: list[str],
+    expected: set[str],
+) -> None:
+    parser = _Anchors()
+    text = page.read_text(encoding="utf-8")
+    parser.feed(text)
+    actual = {
+        identifier: count
+        for identifier, count in parser.ids.items()
+        if identifier.startswith(_PREFIXES)
+    }
+    wanted = {identifier.lower(): 1 for identifier in expected}
+    if actual != wanted:
+        raise ValueError(
+            f"Chapter records differ in {lane}: missing "
+            f"{sorted(wanted.keys() - actual.keys())}, extra "
+            f"{sorted(actual.keys() - wanted.keys())}, duplicates "
+            f"{sorted(key for key, count in actual.items() if count != 1)}"
+        )
+    if "Source revision:" not in text or "Qualified source:" in text:
+        raise ValueError(f"Incorrect chapter provenance label: {lane}")
+    if lane == "candidate" and "not an accepted release" not in text:
+        raise ValueError("Missing candidate release warning")
+    if parser.record_headings:
+        raise ValueError(
+            f"Controlled record IDs in navigation headings: {parser.record_headings}"
+        )
+    expected_examples = primary_examples(payload, keys)
+    actual_examples = {
+        key: "".join(parts).rstrip("\n") for key, parts in parser.examples.items()
+    }
+    if actual_examples != expected_examples:
+        raise ValueError(f"Canonical chapter examples differ: {lane}")
+    for field in ("step", "source_sha", "qualification"):
+        if payload[field] not in text:
+            raise ValueError(f"Missing chapter provenance {field}: {lane}")
+    print(f"Native chapter {lane}: {len(wanted)} exact controlled record anchors")
 
 
 def expected_records(specs: dict[str, Any], keys: list[str]) -> set[str] | None:
@@ -129,6 +229,7 @@ class _Anchors(HTMLParser):
         """Collect HTML anchor identities."""
         super().__init__()
         self.ids: Counter[str] = Counter()
+        self.links: set[str] = set()
         self.record_headings: list[str] = []
         self.examples: dict[str, list[str]] = {}
         self._family: str | None = None
@@ -137,6 +238,8 @@ class _Anchors(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         """Count each rendered anchor."""
         attributes = dict(attrs)
+        if tag == "a" and (href := attributes.get("href")):
+            self.links.add(href)
         if (
             tag == "section"
             and "forge-specification-family" in (attributes.get("class") or "").split()

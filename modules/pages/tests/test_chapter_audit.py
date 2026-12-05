@@ -9,6 +9,7 @@ from forge_dev_tools.pages.chapter_audit import (
     audit_chapters,
     expected_records,
     primary_examples,
+    read_chapters,
 )
 
 SPECS = {
@@ -68,10 +69,22 @@ def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -
         )
     )
     chapter = tmp_path / "chapter.yml"
-    chapter.write_text("families: [primitives3d/box]\n")
+    chapter.write_text(
+        "chapters:\n- id: solid-modeling\n  title: Solid Modeling\n"
+        "  intro: Test\n  families: [primitives3d/box]\n"
+    )
     public = tmp_path / "public"
     page = public / "dev/specifications/solid-modeling/index.html"
     page.parent.mkdir(parents=True)
+    root = page.parent.parent
+    (root / "index.html").write_text(
+        '<a href="solid-modeling/">Chapter</a>'
+        '<a href="primitives3d/box/">Family</a>'
+        '<a href="verification-matrix/">Matrix</a>'
+    )
+    family = root / "primitives3d/box/index.html"
+    family.parent.mkdir(parents=True)
+    family.write_text("compatibility")
     text = "step0097 passed Source revision: " + "a" * 40
     text += "".join(
         f'<div id="{identifier}"></div>'
@@ -91,6 +104,28 @@ def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -
     with pytest.raises(ValueError, match="Controlled record IDs"):
         audit_chapters(tmp_path / "data", public, chapter)
     page.write_text(text)
+    family.unlink()
+    with pytest.raises(ValueError, match="Missing compatibility family"):
+        audit_chapters(tmp_path / "data", public, chapter)
     data.unlink()
     with pytest.raises(ValueError, match="Unexpected chapter"):
         audit_chapters(tmp_path / "data", public, chapter)
+
+
+def test_chapter_metadata_rejects_duplicate_family_and_reserved_route(
+    tmp_path: Path,
+) -> None:
+    config = tmp_path / "chapters.yml"
+    first = {
+        "id": "solid-modeling",
+        "title": "Solid Modeling",
+        "intro": "Intro",
+        "families": ["primitives3d/box"],
+    }
+    second = {**first, "id": "second"}
+    config.write_text(json.dumps({"chapters": [first, second]}))
+    with pytest.raises(ValueError, match="duplicate chapter family"):
+        read_chapters(config)
+    config.write_text(json.dumps({"chapters": [{**first, "id": "verification-matrix"}]}))
+    with pytest.raises(ValueError, match="Invalid or duplicate specification chapter"):
+        read_chapters(config)
