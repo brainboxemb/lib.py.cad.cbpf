@@ -25,3 +25,22 @@ when valid neutral intent cannot be realized by the real CAD backend.
   primary qualification and repository merge policy.
 - Report actual findings and limitations. No independent agent benchmark
   is implied by a scripted failure reproduction.
+
+## Observed native failure
+
+Actual native run 47575301987, artifact 15956376036, exact merge revision
+7e33bb865132cd899addaca2f56aac7b4db6e72b. Both successful native Box and
+impossible Shell pilot assertions passed. The Shell probe loaded neutral
+intent, launched one real SolidCraft session and returned code 1 after
+1.072 s on an already available image. It did not emit successful
+execution or measurement. Diagnostic: BACKEND_COMMAND_FAILED, operation
+solid.shell, request ID 4. SolidCraft reported that the 40 mm wall leaves
+no room inside the body. Raw reply isError=true. The compact wire index
+correctly reports tool_error and the same error text; no projection
+implementation change is needed.
+
+Downloaded evidence independently checked: 12/12 artifact digests;
+three observed tool calls (box, model.faces, shell), 9,031-byte raw trace
+and 1,816-byte index. Added exact diagnostic/request/reply identity
+assertions based on the observed protocol. Rerun on the final compatible
+candidate; no product tests weakened or added.

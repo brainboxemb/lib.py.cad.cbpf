@@ -68,7 +68,8 @@ def test_native_probe_failure_retains_actual_evidence():
     assert not (output / "measurements.json").exists()
     diagnostic = json.loads((output / "diagnostic.json").read_text())
     assert diagnostic["phase"] == "backend_execution"
-    assert diagnostic["code"].startswith("BACKEND_")
+    assert diagnostic["code"] == "BACKEND_COMMAND_FAILED"
+    assert diagnostic["details"]["operation"] == "solid.shell"
     trace = json.loads((output / "session.json").read_text())
     index = json.loads((output / "trace-index.json").read_text())
     assert trace
@@ -78,6 +79,14 @@ def test_native_probe_failure_retains_actual_evidence():
         == hashlib.sha256((output / "session.json").read_bytes()).hexdigest()
     )
     assert any(row["command"] == "solid.box" for row in index["exchanges"])
+    shell = next(row for row in index["exchanges"] if row["command"] == "solid.shell")
+    assert shell["reply"] == "tool_error"
+    assert shell["id"] == diagnostic["details"]["request_id"]
+    response = trace[shell["response_index"]]["response"]
+    assert response["id"] == shell["id"]
+    assert response["result"] == diagnostic["details"]["native_response"]
+    assert response["result"]["isError"] is True
+    assert shell["error_preview"] == response["result"]["content"][0]["text"]
     assert not any(row["tool"] == "measure" for row in index["exchanges"])
     assert (output / "error.log").is_file()
     assert (output / "native-stderr.log").is_file()
