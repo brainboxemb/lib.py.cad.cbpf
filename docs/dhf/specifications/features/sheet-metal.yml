@@ -1,0 +1,23 @@
+title: Native sheet creation
+api:
+  - features.sheet-metal
+  - sketch.chain
+  - sketch.chain-line-to
+  - sketch.chain-tangent-arc-to
+  - sketch.chain-finish
+  - features.contour-flange
+specifications:
+  - id: SPEC-SHEET-BLANK
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Consume one completed standalone closed XY sketch as a sheet blank.
+      The thickness and default inside radius are positive length expressions;
+      the K-factor is a unitless expression strictly between zero and one.
+  - id: SPEC-SHEET-CONTOUR
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Author one open connected chain with straight segments and tangent
+      arcs after a straight segment. A tangent arc endpoint is fixed numeric.
+      Create a contour flange along the completed chain with positive distance,
+      explicit rule and optional flip or reverse. Do not close the chain
+      or replace the sheet with an ordinary solid extrusion.

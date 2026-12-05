@@ -1,0 +1,18 @@
+verifications:
+  - id: VER-SC-SHEET-BLANK-EDIT
+    verifies: [SPEC-SHEET-BLANK, BKS-SC-SHEET-NATIVE]
+    owner: integration.forge
+    method: Save, reopen, edit and restore one rectangular sheet blank.
+    criteria:
+      - Native rule and base flange are used rather than solid extrusion.
+      - Actual thickness, closed body volume, independent bounds and flat size match.
+      - Flat pattern reports the explicit rule and K-factor and no bends.
+  - id: VER-SC-SHEET-CONTOUR-EDIT
+    verifies: [SPEC-SHEET-CONTOUR, BKS-SC-SHEET-NATIVE]
+    owner: integration.forge
+    method: Save and reopen the production line, tangent arc and line contour.
+    criteria:
+      - The exact three observed curves and explicit named rule are consumed.
+      - Width and height edits give independent geometric volume changes.
+      - Actual thickness and measured inside bend radius agree with authored geometry.
+      - Flat inspection confirms rule and thickness; bend allowance remains unqualified.

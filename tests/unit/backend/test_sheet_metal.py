@@ -4,12 +4,15 @@ import pytest
 
 from forge.backend.solidcraft.results import validate_sheet_rule, validate_transition
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.backend.solidcraft.translators.sketch import SketchTranslator
 from forge.ir.model import ModelIR
 from forge.ir.parameter import ParameterIR
+from forge.ir.primitives2d.contour import LineSegmentIR
+from forge.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from forge.ir.primitives3d import BoxIR
 from forge.ir.scalar import LiteralIR
 from forge.ir.shape import ShapeIR
-from forge.ir.sheet_metal import SheetBaseIR, SheetRuleIR
+from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
 from forge.ir.sketch import Rectangle2DIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Plane
@@ -102,3 +105,45 @@ def test_native_sheet_rule_and_body_contracts_reject_wrong_observations():
     assert transition.feature == 11
     with pytest.raises(ForgeError, match="sheet feature identity"):
         validate_transition(command, {**observed, "feature": True}, **args)
+
+
+def test_contour_plan_binds_ordered_observed_native_curves():
+    """Given: A line, tangent arc and editable final straight segment.
+    When: Bind the native line and completed sketch with observed identities.
+    Then: Preserve the exact chain, distance expression and explicit rule.
+    """
+    height = ParameterIR("end_height_mm", LiteralIR(30))
+    width = ParameterIR("width_mm", LiteralIR(50))
+    chain = OpenChainIR(
+        ((0, 0), (35, 0), (40, 5), (40, height)),
+        (LineSegmentIR("a"), TangentArcSegmentIR("b"), LineSegmentIR("c")),
+    )
+    sketch = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
+    sheet = SheetContourFlangeIR(sketch, SheetRuleIR("Rule", 2.5, 2.5), width)
+    (step,) = ShapeTranslator().translate(ModelIR((ShapeIR(sheet),)))
+    assert step.sheet.sketch is sketch
+    _, line, arc, end, _ = SketchTranslator().translate(sketch)
+    assert line.to_dict()["params"]["points"] == [[0, 0], [35, 0]]
+    assert arc.bind_curves({"a": "actual-line"}).to_dict() == {
+        "command": "sketch.arc.tangent",
+        "params": {
+            "start": "actual-line.end",
+            "curve": "actual-line",
+            "end": [40, 5],
+        },
+    }
+    assert end.to_dict()["params"]["points"] == [[40, 5], [40, "end_height_mm"]]
+    with pytest.raises(KeyError):
+        arc.bind_curves({})
+    with pytest.raises(ValueError):
+        step.command.bind_sketch(19, ("a", "a"))
+    assert step.command.bind_sketch(19, ("c7", "a9", "l11")).to_dict() == {
+        "command": "sheet.flange",
+        "params": {
+            "type": "contour",
+            "sketch": 19,
+            "rule": "Rule",
+            "distance": "width_mm",
+            "curves": ["c7", "a9", "l11"],
+        },
+    }
