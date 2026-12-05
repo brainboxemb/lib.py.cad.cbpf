@@ -1,0 +1,24 @@
+{{/* Current chapter pages are created by Hugo, not by Python. */}}
+{{ $chapter := hugo.Data.forge.solid_modeling }}
+{{ range $lane, $data := hugo.Data.forge.modeling }}
+  {{ $prefix := "" }}
+  {{ if eq $lane "dev" }}{{ $prefix = "dev/" }}
+  {{ else if eq $lane "candidate" }}{{ $prefix = "candidate-specification-preview/" }}
+  {{ else if ne $lane "main" }}{{ errorf "Unknown modeling lane %s" $lane }}
+  {{ end }}
+  {{ $available := true }}
+  {{ range $key := $chapter.families }}
+    {{ if ne (len (where $data.specifications.families "key" $key)) 1 }}
+      {{ $available = false }}
+    {{ end }}
+  {{ end }}
+  {{ if $available }}
+    {{ $.AddPage (dict
+      "kind" "page"
+      "path" (printf "%sspecifications/solid-modeling" $prefix)
+      "title" $chapter.title
+      "content" (dict "mediaType" "text/markdown" "value" "{{< forge-solid-modeling >}}")
+      "params" (dict "chapterLane" $lane "excludeSearch" true)
+    ) }}
+  {{ end }}
+{{ end }}

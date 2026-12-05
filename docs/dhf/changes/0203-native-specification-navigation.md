@@ -1,10 +1,10 @@
-# Change 0202 — Native Hugo specification navigation and compatibility
+# Change 0203 — Native Hugo specification navigation and compatibility
 
 Design preparation 2026-12-05 for #374/#479. Maintainer-approved direction:
 read specifications as coherent chapters, use native Hugo content adapters,
 layouts and partials (CAD project reference), and retain exact traceability.
 Dependency: accepted #488 / Change 0201, including its current-head qualification.
-This is design only until that dependency is accepted. No product API or
+This was prepared as design only. Concurrent S99 promotion occupies Change 0202; this independent draft is rebased onto the exact pilot candidate. It must not be merged before Change 0201 and S99 acceptance. No product API or
 modeling milestone changes.
 
 ## Actual inventory and information architecture
@@ -95,3 +95,16 @@ new pattern contract and associated backend/verification records:
 Zero duplicate controlled identities within each chapter, same two
 cross-chapter shared VERs, and zero unassigned verification declarations.
 Counts are an acceptance baseline, not a hard-coded rendering constraint.
+
+## Implementation boundary
+
+S99 was promoted concurrently while #488 was requalifying. Prepare the five
+chapter navigation slice on a separate draft branch, without modifying #488
+or the modeling branch. The candidate must remain blocked until the pilot
+has been integrated and the S99 evidence frozen. Use a single native section
+and chapter adapter; legacy family/category routes remain direct detail links
+with all their anchors, but leave normal search/sidebar when native data is
+staged. Unassigned/incomplete older families remain reachable on the native
+index. Preserve existing legacy rendering for callers without staged native
+data (including history and shared PR). Add an independently checked native
+navigation/route audit and retain the current-only no-CAD CI path.

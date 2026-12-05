@@ -197,37 +197,9 @@
       "params": {
         "name": "execute",
         "arguments": {
-          "command": "occurrence.move",
+          "command": "component.activate",
           "params": {
-            "occurrence": 43,
-            "to_matrix": [
-              [
-                1,
-                0,
-                0,
-                -25
-              ],
-              [
-                0,
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                1,
-                5
-              ],
-              [
-                0,
-                0,
-                0,
-                1
-              ]
-            ],
-            "capture": true,
-            "move_grounded": true
+            "component": 0
           }
         }
       }
@@ -239,7 +211,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\"occurrence\":43,\"pending\":false,\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[-25,0,5,1]]}"
+            "text": "{\"active\":0}"
           }
         ]
       }
@@ -281,6 +253,116 @@
       "params": {
         "name": "execute",
         "arguments": {
+          "command": "occurrence.copy",
+          "params": {
+            "occurrence": 31
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"component\":17,\"occurrence\":61}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"components\":[{\"id\":0,\"bodies\":[],\"children\":[{\"id\":31},{\"id\":61}]},{\"id\":17,\"parent\":0,\"bodies\":[\"FrameBox\"],\"children\":[{\"id\":43},{\"id\":57}],\"occurrences\":[{\"id\":31},{\"id\":61}]},{\"id\":29,\"parent\":17,\"bodies\":[\"BracketBox\"],\"children\":[],\"occurrences\":[{\"id\":43},{\"id\":57}]}]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.move",
+          "params": {
+            "occurrence": 43,
+            "to_matrix": [
+              [
+                1,
+                0,
+                0,
+                -25
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "capture": true,
+            "move_grounded": true
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"occurrence\":43,\"pending\":false,\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[-25,0,5,1]]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
           "command": "occurrence.move",
           "params": {
             "occurrence": 57,
@@ -318,7 +400,7 @@
     },
     "response": {
       "jsonrpc": "2.0",
-      "id": 9,
+      "id": 12,
       "result": {
         "content": [
           {
@@ -332,35 +414,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 10,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "component.activate",
-          "params": {
-            "component": 0
-          }
-        }
-      }
-    },
-    "response": {
-      "jsonrpc": "2.0",
-      "id": 10,
-      "result": {
-        "content": [
-          {
-            "type": "text",
-            "text": "{\"active\":0}"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 11,
+      "id": 13,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -402,7 +456,7 @@
     },
     "response": {
       "jsonrpc": "2.0",
-      "id": 11,
+      "id": 13,
       "result": {
         "content": [
           {
@@ -416,7 +470,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 14,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -458,7 +512,7 @@
     },
     "response": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 14,
       "result": {
         "content": [
           {
@@ -472,35 +526,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 13,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "occurrence.copy",
-          "params": {
-            "occurrence": 31
-          }
-        }
-      }
-    },
-    "response": {
-      "jsonrpc": "2.0",
-      "id": 13,
-      "result": {
-        "content": [
-          {
-            "type": "text",
-            "text": "{\"component\":17,\"occurrence\":61}"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 14,
+      "id": 15,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -542,12 +568,38 @@
     },
     "response": {
       "jsonrpc": "2.0",
-      "id": 14,
+      "id": 15,
       "result": {
         "content": [
           {
             "type": "text",
             "text": "{\"occurrence\":61,\"pending\":false,\"transform\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[-100,0,0,1]]}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"components\":[{\"id\":0,\"bodies\":[],\"children\":[{\"id\":31},{\"id\":61}]},{\"id\":17,\"parent\":0,\"bodies\":[\"FrameBox\"],\"children\":[{\"id\":43},{\"id\":57}],\"occurrences\":[{\"id\":31},{\"id\":61}]},{\"id\":29,\"parent\":17,\"bodies\":[\"BracketBox\"],\"children\":[],\"occurrences\":[{\"id\":43},{\"id\":57}]}]}"
           }
         ]
       }

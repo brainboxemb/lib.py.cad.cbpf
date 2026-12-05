@@ -178,3 +178,7 @@ capability checks remain backend-owned. Generic backend contracts and services
 live in backend/core; stable compatibility imports re-export the same objects.
 No adapter-specific state enters frontend or IR, and no new public feature class
 or CAD command framework is introduced. See [Change 0198](../changes/0198-generic-operations-and-backend-core.md).
+
+## S99 assembly realization order
+
+The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See [Change 0202](../changes/0202-assembly-execution-planning.md).

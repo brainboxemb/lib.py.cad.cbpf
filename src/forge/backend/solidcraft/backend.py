@@ -17,7 +17,9 @@ from forge.backend import (
     OccurrenceResult,
     PlacementResult,
 )
+from forge.backend.core.assembly import AssemblyPlan, plan_assembly
 from forge.backend.core.execution import BodyExecution
+from forge.backend.solidcraft.assembly_ownership import verify_assembly_ownership
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.component import (
@@ -327,16 +329,19 @@ class SolidCraftBackend(Backend):
         direct_bodies: list[str] | None = None,
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
+        native_instances: dict[int, tuple[int, int]] | None = None,
     ) -> ExecutionResult:
-        """Realize root scopes separately and bind observed native component IDs."""
+        """Realize all definitions before any linked copies or captured placements."""
         session = self._require_session()
+        root = native_instances is None
+        plan = plan_assembly(model.objects) if root else None
+        if native_instances is None:
+            native_instances = {}
         bodies: list[str] = []
         sketches: list[int | str] = []
         features: list[int | str] = []
         components: list[ComponentResult] = []
         occurrences: list[OccurrenceResult] = []
-        placed: dict[int, tuple[int, int]] = {}
-        poses: dict[int, Pose] = {}
         placements: list[PlacementResult] = []
         # Validate all solid plans before making any native edit.
         groups: list[
@@ -361,44 +366,7 @@ class SolidCraftBackend(Backend):
         if parent == 0:
             self._validate_owner_plans(model)
         for component, group in groups:
-            if isinstance(component, PlacementIR):
-                key = id(component.target)
-                pose = poses[key].apply(component)
-                occurrence = placed[key][1]
-                translation = None
-                if resolve_parameters(component.xyz):
-                    x, y, z = (native_scalar(value) for value in component.xyz)
-                    translation = (x, y, z)
-                observed_pose = self._place_occurrence(occurrence, pose, translation)
-                placements.append(PlacementResult(occurrence, observed_pose))
-                poses[key] = pose
-                continue
-            if isinstance(component, OccurrenceIR):
-                source_component, source_occurrence = placed[id(component.source)]
-                copy = CopyOccurrenceCommand(source_occurrence)
-                self._last_commands += (copy,)
-                observed = self._payload(session.call("execute", copy.to_dict()))
-                new_id = observed.get("occurrence")
-                if (
-                    type(observed.get("component")) is not int
-                    or observed["component"] != source_component
-                    or type(new_id) is not int
-                    or new_id <= 0
-                    or any(new_id == item[1] for item in placed.values())
-                ):
-                    raise self._invalid("Invalid linked occurrence identity.")
-                assert isinstance(new_id, int)
-                placed[id(component)] = (source_component, new_id)
-                poses[id(component)] = poses[id(component.source)]
-                occurrences.append(
-                    OccurrenceResult(
-                        source_component,
-                        new_id,
-                        source_occurrence,
-                        parent,
-                        component.name,
-                    )
-                )
+            if isinstance(component, (OccurrenceIR, PlacementIR)):
                 continue
             assert group is not None
             if component is not None:
@@ -425,7 +393,7 @@ class SolidCraftBackend(Backend):
                     or (component.assembly and grounded is not False)
                     or any(
                         item[0] == component_id or item[1] == occurrence_id
-                        for item in placed.values()
+                        for item in native_instances.values()
                     )
                 ):
                     raise self._invalid(
@@ -433,6 +401,8 @@ class SolidCraftBackend(Backend):
                     )
             if component is not None:
                 assert isinstance(component_id, int)
+                assert isinstance(occurrence_id, int)
+                native_instances[id(component)] = (component_id, occurrence_id)
                 child_bodies: list[str] = []
                 nested = self._execute_components(
                     group,
@@ -441,14 +411,13 @@ class SolidCraftBackend(Backend):
                     child_bodies,
                     configuration_names,
                     component,
+                    native_instances,
                 )
                 local = nested.created_bodies
                 owned = tuple(child_bodies)
                 local_sketches = nested.created_sketches
                 local_features = nested.created_features
                 components.extend(nested.created_components)
-                occurrences.extend(nested.created_occurrences)
-                placements.extend(nested.placements)
             else:
                 local, local_sketches, local_features = self._execute_solids(
                     group,
@@ -479,13 +448,29 @@ class SolidCraftBackend(Backend):
                         component.occurrence_name,
                     )
                 )
-                placed[id(component)] = (component_id, occurrence_id)
-                poses[id(component)] = Pose()
                 activate = ActivateComponentCommand(parent)
                 self._last_commands += (activate,)
                 active = self._payload(session.call("execute", activate.to_dict()))
                 if type(active.get("active")) is not int or active["active"] != parent:
                     raise self._invalid("Native parent activation failed.")
+        if plan is not None:
+            occurrences = self._realize_assembly_copies(plan, native_instances)
+            if occurrences:
+                self._verify_assembly_ownership(components, occurrences)
+            for intent in plan.placements:
+                occurrence = native_instances[id(intent.target)][1]
+                translation = None
+                action = intent.action
+                if action is not None and resolve_parameters(action.xyz):
+                    x, y, z = (native_scalar(value) for value in action.xyz)
+                    translation = (x, y, z)
+                observed_pose = self._place_occurrence(
+                    occurrence, intent.pose, translation
+                )
+                if action is not None:
+                    placements.append(PlacementResult(occurrence, observed_pose))
+            if occurrences and plan.placements:
+                self._verify_assembly_ownership(components, occurrences)
         return ExecutionResult(
             execution_id,
             "solidcraft",
@@ -497,6 +482,45 @@ class SolidCraftBackend(Backend):
             tuple(occurrences),
             tuple(placements),
         )
+
+    def _realize_assembly_copies(
+        self,
+        plan: AssemblyPlan,
+        native_instances: dict[int, tuple[int, int]],
+    ) -> list[OccurrenceResult]:
+        """Bind linked copies in dependency order after all definitions exist."""
+        session = self._require_session()
+        occurrences: list[OccurrenceResult] = []
+        for intent in plan.copies:
+            target = intent.target
+            source_component, source_occurrence = native_instances[id(target.source)]
+            parent = (
+                0 if intent.owner is None else native_instances[id(intent.owner)][0]
+            )
+            copy = CopyOccurrenceCommand(source_occurrence)
+            self._last_commands += (copy,)
+            observed = self._payload(session.call("execute", copy.to_dict()))
+            new_id = observed.get("occurrence")
+            if (
+                type(observed.get("component")) is not int
+                or observed["component"] != source_component
+                or type(new_id) is not int
+                or new_id <= 0
+                or any(new_id == item[1] for item in native_instances.values())
+            ):
+                raise self._invalid("Invalid linked occurrence identity.")
+            assert isinstance(new_id, int)
+            native_instances[id(target)] = (source_component, new_id)
+            occurrences.append(
+                OccurrenceResult(
+                    source_component,
+                    new_id,
+                    source_occurrence,
+                    parent,
+                    target.name,
+                )
+            )
+        return occurrences
 
     def _validate_owner_plans(
         self, model: ModelIR, owner: ComponentIR | None = None
@@ -1403,6 +1427,18 @@ class SolidCraftBackend(Backend):
             physical = authored[: 128 - len(suffix)].rstrip() + suffix
             number += 1
         return physical
+
+    def _verify_assembly_ownership(
+        self,
+        components: list[ComponentResult],
+        copies: list[OccurrenceResult],
+    ) -> None:
+        snapshot = self._payload(
+            self._require_session().call(
+                "execute", {"command": "component.list", "params": {}}
+            )
+        )
+        verify_assembly_ownership(snapshot, components, copies)
 
     def _verify_native_body_owner(self, owner: int, body: str) -> None:
         # A fallback name is valid only when SolidCraft reports the new body

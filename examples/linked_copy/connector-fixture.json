@@ -177,5 +177,31 @@
         ]
       }
     }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"components\":[{\"id\":0,\"bodies\":[],\"children\":[{\"id\":31},{\"id\":42},{\"id\":58}]},{\"id\":17,\"parent\":0,\"bodies\":[\"LocalBox\"],\"children\":[],\"occurrences\":[{\"id\":31},{\"id\":42},{\"id\":58}]}]}"
+          }
+        ]
+      }
+    }
   }
 ]
