@@ -13,6 +13,7 @@ from typing import Any
 
 import pytest
 
+from forge_dev_tools.junit_identity import junit_identity
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_modules
@@ -63,23 +64,35 @@ def reproduce(root: Path, node: str, output: Path) -> dict[str, Any]:
     report = output / "tests/backend.xml"
     try:
         command = [
-            "-m", "pytest", "-q", "-p", "forge_dev_tools.native_case",
-            "-p", "forge_dev_tools.verification_collection", node,
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "forge_dev_tools.native_case",
+            "-p",
+            "forge_dev_tools.verification_collection",
+            node,
         ]
         if _run(root, output, env, "collection", [*command, "--collect-only"]):
             result["result"] = "collection_failed"
         elif _run(
-            root, output, env, "runtime",
+            root,
+            output,
+            env,
+            "runtime",
             ["-m", "forge_dev_tools.runtime", str(root), str(output)],
         ):
             result["result"] = "runtime_failed"
         else:
             code = _run(
-                root, output, env, "case",
+                root,
+                output,
+                env,
+                "case",
                 [*command, f"--junitxml={report}"],
             )
             result["pytest_returncode"] = code
-            result.update(_outcome(report, code))
+            result.update(_outcome(report, code, node))
             result["runtime"] = json.loads((output / "runtime.json").read_text())
             result["artifacts"] = retained_case_artifacts(
                 report, output, source_sha=source, step=step, native_scope=scope
@@ -116,7 +129,9 @@ def _scope(root: Path, node: str) -> str:
     relative, separator, member = node.partition("::")
     path = root / relative
     if (
-        not separator or not member or Path(relative).is_absolute()
+        not separator
+        or not member
+        or Path(relative).is_absolute()
         or not path.resolve().is_relative_to(root)
         or path.resolve().relative_to(root).as_posix() != relative
     ):
@@ -182,19 +197,26 @@ def _run(
 ) -> int:
     with (output / f"{label}.log").open("w", encoding="utf-8") as log:
         process = subprocess.run(
-            [sys.executable, *args], cwd=root, env=env,
-            stdout=log, stderr=subprocess.STDOUT, check=False,
+            [sys.executable, *args],
+            cwd=root,
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=False,
         )
     return process.returncode
 
 
-def _outcome(report: Path, code: int) -> dict[str, Any]:
+def _outcome(report: Path, code: int, node: str) -> dict[str, Any]:
     if not report.is_file():
         return {"result": "report_missing"}
     cases = list(ET.parse(report).iter("testcase"))
     if len(cases) != 1:
         return {"result": "case_count_mismatch", "case_count": len(cases)}
     case = cases[0]
+    identity = f"{case.get('classname', '')}::{case.get('name', '')}"
+    if identity != junit_identity(node):
+        return {"result": "case_identity_mismatch", "observed_identity": identity}
     status = "passed" if code == 0 else "failed"
     for tag in ("error", "failure", "skipped"):
         if case.find(tag) is not None:

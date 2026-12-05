@@ -93,8 +93,12 @@ def _run_route(
     model = _command(guide, "Experiment and inspect a model without CAD")
     _execute(checkout, output, python, "model", model, stages)
     intent = json.loads((output / "model.log").read_text())
-    if not isinstance(intent, dict) or not intent:
-        raise RuntimeError("Model CLI did not return neutral intent JSON")
+    expected = json.loads(
+        (checkout / "examples/parametric_bottom_box/expected-ir.yml").read_text()
+    )
+    if intent != expected:
+        raise RuntimeError("Model CLI intent differs from the authored example oracle")
+    stages["model"]["matches_expected_ir"] = True
     baseline = _run_test(checkout, output, python, targeted, "baseline", stages)
     validator = checkout / _VALIDATOR
     original = validator.read_bytes()

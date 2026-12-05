@@ -424,3 +424,47 @@ diagnostic cases; it must not be published with candidate artifacts.
 Three Ruff formatting differences blocked the full S102 candidate and
 thus its native-dependent API evidence gate; apply the exact formatter
 feedback and rerun. No product test assertions or gates relaxed.
+
+## D5 operational pilot — S103
+
+AGENTS.md now has 2,197 characters versus 15,651 before the split.
+The complete prior policy body beginning at the shared engineering
+conventions was checked byte-for-byte after reversing only the relative
+link adjustments. No governance section was dropped. Fundamentals,
+architecture orientation and the operational workflow are authored once
+under DHF; agent Markdown and Hugo consume the same pinned guide text.
+Artifact 15952889023 (c497d3ca) confirmed the three generated guides and
+their exact equality with the Hugo data. Guide sizes: 3,186, 5,004 and
+7,031 bytes respectively; root index 1,883 bytes.
+
+[Source workflow pilot 47568934764](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47568934764)
+passed in a fresh disposable worktree and Python 3.12 venv, merge revision
+c4b90a632e72cfb3834bcaa17a0b0e30a9a29f86. Artifact 15952523954 inspected:
+setup 18.544 s; 49 Box cases passed (0.661 s), exactly six expected
+DID NOT RAISE failures after seeding acceptance of zero (0.355 s), all
+49 passed after restoring original bytes (0.311 s). Static/unit
+qualification 85.603 s; source-only docs preflight 1.933 s. Total 110.695 s.
+Both manifests are exploratory and exact-source. Docs-only scope currently
+runs api_preflight, not a separate observed native documentation test.
+No product source/test changes. The first run failed Ruff formatting;
+the rerun passed without relaxing checks.
+
+[Native reproduction pilot 47569462758](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47569462758)
+passed for exactly TEST-BOX-NATIVE-GEOMETRY at clean merge revision
+b937a79ff760530c7b5681e6fe0e3999bc01aefb. Artifact 15952999795 inspected:
+one collected/executed node, one observed CLI launch, SolidCraft 0.54.1
+(image v0.3.11), 0.444 s reported testcase, 14.879 s total reproduction
+including collection and runtime setup. Exact retained session digest
+matches. The actual measure response reports 1 closed body, volume
+24,000 mm³, bounds min (-30,-20,-5), max (30,20,5). This is exploratory
+single-case evidence, not step qualification. Separate source-only
+model inspection also returned the expected three named dimensions and
+bottom anchor, without CAD. That follow-up source-route run stopped on
+two Ruff formatting differences in the native tool/tests; apply exact
+format feedback and check the existing example IR oracle directly.
+
+D5 remains a scripted operational walkthrough, not an independent agent
+benchmark or general test/probe suite. Native case selection validates
+the existing active inventory and excludes retired modules; the full
+qualification gate is unchanged. Current source and native previews
+are independent. No permanent publication or merge is implied.
