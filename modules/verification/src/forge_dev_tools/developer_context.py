@@ -146,6 +146,7 @@ def select_context(
         row["id"]
         for row in specs["verifications"]
         if query in (row["id"], row.get("source"))
+        or (scope == "direct" and api_seeds.intersection(row["verifies"]))
         or any(
             test["id"] in test_seeds and row["id"] in test["verifies"] for test in tests
         )
