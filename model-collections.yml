@@ -1,6 +1,7 @@
 schema: 1
 collections:
   s97-assemblies:
+    - test_component_instances_native.py
     - test_static_assembly_native.py
     - test_owner_local_body_names_native.py
     - test_mirror_occurrence_native.py
@@ -154,6 +155,7 @@ collections:
     - test_named_operations_native.py
     - test_tangent_chain_native.py
   presentation:
+    - test_component_instances_native.py
     - test_component_presentation_native.py
     - test_presentation_native.py
   shell:
@@ -170,6 +172,8 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  tests/integration/forge/test_component_instances_native.py: [s97-assemblies, presentation, parameters]
+  src/forge/backend/solidcraft/pattern_sources.py: [shell, patterns]
   src/forge/backend/core/assembly.py: [s97-assemblies, parameters]
   src/forge/backend/solidcraft/assembly_ownership.py: [s97-assemblies]
   tests/integration/forge/test_applied_additive_pattern_native.py: [patterns]

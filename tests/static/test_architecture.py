@@ -501,6 +501,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/components/parameters.py": {
+            "dataclasses",
             "types",
             "enum",
             "inspect",
@@ -568,7 +569,14 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry.frame",
         },
+        "backend/solidcraft/pattern_sources.py": {
+            "forge.ir.extrude",
+            "forge.ir.primitives3d",
+            "forge.ir.shape",
+            "forge.ir.sketch",
+        },
         "backend/solidcraft/shell_faces.py": {
+            "forge.backend.solidcraft.pattern_sources",
             "forge.ir.operations.history",
             "math",
             "typing",
@@ -1384,6 +1392,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.pattern_sources",
             "forge.backend.solidcraft.commands.extrude",
             "forge.ir.operations.history",
             "forge.ir.component",

@@ -13,6 +13,7 @@ from forge.frontend.components.parameters import (
 from forge.frontend.parameters import Parameter, bind_parameter, track_num_reads
 from forge.ir.model import ModelIR
 from forge.model_parser import (
+    explicit_instance_root_calls,
     imported_root_calls,
     module_writes,
     parse_model_bytes,
@@ -23,6 +24,7 @@ from forge.model_preprocessor import (
     BINDING_NAME,
     COMPONENT_ROOT_BINDING_NAME,
     IMPORTED_ROOT_BINDING_NAME,
+    INSTANCE_ROOT_BINDING_NAME,
     ROOT_BINDING_NAME,
     preprocess_model,
 )
@@ -82,6 +84,7 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
     root = root_function_call(tree, filename)
     component_root = root_component_call(tree, filename)
     imported_roots = imported_root_calls(tree)
+    instance_roots = explicit_instance_root_calls(tree)
 
     def bind(name: str, value: object) -> object:
         result = bind_parameter(name, value)
@@ -136,6 +139,18 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
             return bind_component_root(factory, *args, **kwargs)
         return bind_root(factory, *args, **kwargs)
 
+    def bind_instance_root(
+        factory: Callable[..., object],
+        line: int,
+        ambiguous: bool,
+        /,
+        *args: object,
+        **kwargs: object,
+    ) -> object:
+        if not is_component_factory(factory):
+            return factory(*args, **kwargs)
+        return bind_imported_root(factory, line, ambiguous, *args, **kwargs)
+
     namespace: dict[str, object] = {
         "__name__": "<run_path>",
         "__file__": filename,
@@ -144,9 +159,12 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
         ROOT_BINDING_NAME: bind_root,
         COMPONENT_ROOT_BINDING_NAME: bind_component_root,
         IMPORTED_ROOT_BINDING_NAME: bind_imported_root,
+        INSTANCE_ROOT_BINDING_NAME: bind_instance_root,
     }
     code = compile(
-        preprocess_model(tree, root, component_root, imported_roots), filename, "exec"
+        preprocess_model(tree, root, component_root, imported_roots, instance_roots),
+        filename,
+        "exec",
     )
     with track_num_reads() as reads:
         exec(code, namespace)
@@ -161,4 +179,5 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
     namespace.pop(ROOT_BINDING_NAME, None)
     namespace.pop(COMPONENT_ROOT_BINDING_NAME, None)
     namespace.pop(IMPORTED_ROOT_BINDING_NAME, None)
+    namespace.pop(INSTANCE_ROOT_BINDING_NAME, None)
     return LoadedSource(namespace, declarations, reads)

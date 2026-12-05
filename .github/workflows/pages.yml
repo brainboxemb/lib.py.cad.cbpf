@@ -21,19 +21,6 @@ on:
       - "docs/dhf/requirements/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - "tools/src/forge_dev_tools/pages/**"
-      - "modules/common/**"
-      - "modules/verification/**"
-      - "modules/documentation/**"
-      - "modules/archive/**"
-      - "modules/pages/**"
-      - "tools/src/forge_dev_tools/modeling_render.py"
-      - ".github/actions/render-pages/**"
-      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
@@ -43,8 +30,69 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  render-preview:
+  verify-current-templates:
     if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      - name: Install only documentation and Pages dependencies
+        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Build current templates from source only (no history or CAD)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/site/content
+          cp -R modules/pages/tests/fixtures/current-content/. build/site/content/
+          python -m forge_dev_tools.pages.specification_preview --root . \
+            --out build/site/content/candidate-specification-preview \
+            --data-out build/site/data --repository "$GITHUB_REPOSITORY"
+          python -m forge_dev_tools.pages.site_build --site site --build build/site --current-only
+          python -m forge_dev_tools.pages.chapter_audit \
+            --data build/site/data --public build/site/public \
+            --chapters site/current/data/forge/specification_chapters.yml \
+            --base-path "/${GITHUB_REPOSITORY#*/}/"
+          test -f build/site/public/candidate-specification-preview/specifications/solid-modeling/index.html
+          python -m forge_dev_tools.pages.link_audit \
+            --root build/site/public \
+            --subtree candidate-specification-preview/specifications \
+            --base-path "/${GITHUB_REPOSITORY#*/}/"
+      - name: Compare legacy and native family routes using the same source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/family-reference/content
+          cp -R modules/pages/tests/fixtures/current-content/. build/family-reference/content/
+          python -m forge_dev_tools.pages.specification_preview --root . \
+            --out build/family-reference/content/candidate-specification-preview \
+            --repository "$GITHUB_REPOSITORY"
+          python -m forge_dev_tools.pages.site_build --site site --build build/family-reference --current-only
+          python -m forge_dev_tools.pages.family_compatibility \
+            --baseline build/family-reference/public/candidate-specification-preview/specifications \
+            --candidate build/site/public/candidate-specification-preview/specifications \
+            --data build/site/data/forge/modeling/candidate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: current-template-preview
+          path: build/site/public/
+
+  render-preview:
+    # Permanent publication is owned by the trusted main workflow.
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref_name == 'dev')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -60,34 +108,38 @@ jobs:
           PYTHONPATH: modules/pages/src
         run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - uses: ./.github/actions/render-pages
+      - name: Compare legacy family content with the accepted evidence lanes
+        shell: bash
+        run: |
+          set -euo pipefail
+          reference=build/accepted-family-reference
+          mkdir -p "$reference/content"
+          cp -R modules/pages/tests/fixtures/current-content/. "$reference/content/"
+          lanes=()
+          for lane in main dev; do
+            data="build/site/data/forge/modeling/$lane.json"
+            [[ -f "$data" ]] || continue
+            prefix=""
+            [[ "$lane" != dev ]] || prefix=dev/
+            python -m forge_dev_tools.pages.family_reference \
+              --data "$data" --out "$reference/content/$prefix"
+            lanes+=("$lane")
+          done
+          if [[ ${#lanes[@]} -eq 0 ]]; then
+            echo "No qualified specification data available for comparison"
+            exit 0
+          fi
+          python -m forge_dev_tools.pages.site_build --site site --build "$reference" --current-only
+          for lane in "${lanes[@]}"; do
+            prefix=""
+            [[ "$lane" != dev ]] || prefix=dev/
+            python -m forge_dev_tools.pages.family_compatibility \
+              --baseline "$reference/public/${prefix}specifications" \
+              --candidate "build/site/public/${prefix}specifications" \
+              --data "build/site/data/forge/modeling/$lane.json"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
           path: build/site/public/
 
-  publish:
-    if: github.event_name != 'pull_request' && (github.ref_name == 'main' || github.ref_name == 'dev')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pages: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-          fetch-tags: false
-      - name: Fetch exact Pages inputs
-        env:
-          PYTHONPATH: modules/pages/src
-        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
-      - uses: ./.github/actions/render-pages
-      - name: Publish generated gh-pages branch
-        run: python -m forge_dev_tools.pages.publish --repo . --site build/site/public
-      - name: Request Pages hosting refresh if enabled
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
-            echo "::warning::Hosting refresh unavailable. The gh-pages branch is published; enable branch-based Pages or check Pages permissions."
-          fi

@@ -10,3 +10,6 @@ specifications:
   - id: SPEC-OCCURRENCE-OWNERSHIP
     refines: [REQ-009, REQ-016]
     statement: "A linked occurrence references the same component definition, retaining its exact owned bodies and distinct parent-local occurrence identity throughout realization and placement."
+  - id: SPEC-OCCURRENCE-INSTANCE
+    refines: [REQ-010, REQ-016]
+    statement: "Explicit factory instantiation reuses a compatible completed definition within one authoring owner; every fresh occurrence starts at identity regardless of an earlier occurrence's pose, while copy retains its source pose."

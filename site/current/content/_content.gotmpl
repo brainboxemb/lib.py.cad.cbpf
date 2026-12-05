@@ -1,0 +1,57 @@
+{{/* Own current specification routes in native Hugo; historical detail stays unchanged. */}}
+{{ $chapters := hugo.Data.forge.specification_chapters.chapters }}
+{{ $seen := newScratch }}
+{{ $seen.Set "ids" (slice) }}
+{{ $seen.Set "families" (slice) }}
+{{ range $chapter := $chapters }}
+  {{ if or (not (findRE "^[a-z0-9]+(-[a-z0-9]+)*$" $chapter.id)) (eq $chapter.id "verification-matrix") (in ($seen.Get "ids") $chapter.id) (not $chapter.families) }}
+    {{ errorf "Invalid or duplicate specification chapter: %s" $chapter.id }}
+  {{ end }}
+  {{ $seen.Add "ids" (slice $chapter.id) }}
+  {{ range $key := $chapter.families }}
+    {{ if or (not (findRE "^[a-z0-9-]+(/[a-z0-9-]+)+$" $key)) (in ($seen.Get "families") $key) }}
+      {{ errorf "Invalid or duplicate chapter family: %s" $key }}
+    {{ end }}
+    {{ $seen.Add "families" (slice $key) }}
+  {{ end }}
+{{ end }}
+{{ range $lane, $data := hugo.Data.forge.modeling }}
+  {{ $prefix := "" }}
+  {{ if eq $lane "dev" }}{{ $prefix = "dev/" }}
+  {{ else if eq $lane "candidate" }}{{ $prefix = "candidate-specification-preview/" }}
+  {{ else if ne $lane "main" }}{{ errorf "Unknown modeling lane %s" $lane }}
+  {{ end }}
+  {{ $root := printf "%sspecifications" $prefix }}
+  {{ $candidate := eq $lane "candidate" }}
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" $root
+    "title" "Specifications"
+    "content" (dict "mediaType" "text/markdown" "value" "{{< forge-specification-index >}}")
+    "params" (dict "chapterLane" $lane "excludeSearch" $candidate)
+  ) }}
+  {{ $categories := partial "forge/specification-categories.html" $data }}
+  {{ range $key, $children := $categories.children }}
+    {{ $parts := split $key "/" }}
+    {{ $name := index $parts (sub (len $parts) 1) }}
+    {{ $.AddPage (dict
+      "kind" "section"
+      "path" (printf "%s/%s" $root $key)
+      "title" (default (title $name) (index $categories.titles $key))
+      "content" (dict "mediaType" "text/markdown" "value" "{{< forge-specification-category >}}")
+      "params" (dict "chapterLane" $lane "categoryKey" $key "sidebar" (dict "exclude" true) "excludeSearch" true)
+    ) }}
+  {{ end }}
+  {{ range $i, $chapter := $chapters }}
+    {{ if partial "forge/chapter-available.html" (dict "data" $data "chapter" $chapter) }}
+      {{ $.AddPage (dict
+        "kind" "page"
+        "path" (printf "%s/%s" $root $chapter.id)
+        "title" $chapter.title
+        "weight" (add $i 1)
+        "content" (dict "mediaType" "text/markdown" "value" "{{< forge-specification-chapter >}}")
+        "params" (dict "chapterLane" $lane "chapterID" $chapter.id "excludeSearch" $candidate)
+      ) }}
+    {{ end }}
+  {{ end }}
+{{ end }}

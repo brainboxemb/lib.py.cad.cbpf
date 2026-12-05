@@ -12,6 +12,7 @@ from urllib.parse import quote
 from forge_dev_tools.documentation import generate
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.pages.generator import _modeling_pages, _page, _reader_routes
+from forge_dev_tools.pages.site_data import write_modeling_data
 from forge_dev_tools.verification_links import declarations
 
 
@@ -23,6 +24,7 @@ def render_preview(
     *,
     evidence: Path | None = None,
     run_id: int | None = None,
+    data_root: Path | None = None,
 ) -> None:
     """Reuse the normal family renderer without publishing a permanent lane."""
     observed = _exact_evidence(evidence, step_name(step), source_sha)
@@ -61,7 +63,11 @@ def render_preview(
             and manifest["result"] == "passed"
         ):
             _copy_size_previews(op, evidence, output)
-    walkthroughs = _modeling_pages(output, data)
+    if data_root is not None:
+        write_modeling_data(data_root, "candidate", data)
+    walkthroughs = _modeling_pages(
+        output, data, native_specifications=data_root is not None
+    )
     lines = [
         status,
         "",
@@ -107,6 +113,7 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--run-id", type=int)
+    parser.add_argument("--data-out", type=Path)
     args = parser.parse_args()
     step = args.root.resolve()
     source = subprocess.check_output(
@@ -119,6 +126,7 @@ def main() -> None:
         args.repository,
         evidence=args.evidence,
         run_id=args.run_id,
+        data_root=args.data_out,
     )
 
 
