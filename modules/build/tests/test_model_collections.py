@@ -221,7 +221,7 @@ def test_layered_shared_support_changes_escalate(
 
 def test_active_root_model_collections_cover_native_inventory():
     """Detect unmapped native modules before requesting a focused CAD run."""
-    root = Path(__file__).resolve().parents[2]
+    root = Path(__file__).resolve().parents[3]
     if not (root / "step.txt").is_file():
         pytest.skip("Active-root collection check is not a historical gate")
     groups, _ = load_config(root)

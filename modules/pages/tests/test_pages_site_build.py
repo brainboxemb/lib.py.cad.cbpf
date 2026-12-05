@@ -8,7 +8,7 @@ import pytest
 
 from forge_dev_tools.pages import site_build
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def test_stage_distinct_hugo_roots(tmp_path: Path) -> None:

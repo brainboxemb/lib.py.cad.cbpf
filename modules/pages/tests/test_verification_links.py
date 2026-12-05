@@ -13,7 +13,7 @@ from forge_dev_tools.pages.generator import _verification_cases
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.verification_links import collect_results, declarations
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 SHA = "a" * 40
 VER = "VER-BOX"
 MARK = '@pytest.mark.verifies("VER-BOX", id="TEST-BOX")'

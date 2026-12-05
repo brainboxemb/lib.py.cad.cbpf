@@ -15,7 +15,7 @@ from forge_dev_tools.pages.specification_preview import render_preview
 from forge_dev_tools.specifications import generate_specifications, load_specifications
 from forge_dev_tools.verification_links import declarations
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
