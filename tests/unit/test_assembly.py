@@ -19,26 +19,36 @@ class Board:
 
 
 def test_named_context_contains_independent_occurrences():
-    model = Forge().load_model(
-        PART + """
+    model = (
+        Forge()
+        .load_model(
+            PART
+            + """
 with Assembly("Frame") as model:
     first = Board()
     second = first.copy(name="Second")
     second.at(x=20)
 """
-    ).to_dict()
+        )
+        .to_dict()
+    )
     (frame,) = model["objects"]
     assert frame["name"] == "Frame"
     assert [obj["type"] for obj in frame["objects"]] == [
-        "component", "occurrence", "placement",
+        "component",
+        "occurrence",
+        "placement",
     ]
     assert frame["objects"][1]["source"] == 0
     assert frame["objects"][2]["target"] == 1
 
 
 def test_addition_selects_members_without_spurious_native_groups():
-    model = Forge().load_model(
-        PART + """
+    model = (
+        Forge()
+        .load_model(
+            PART
+            + """
 unused = Board(name="Unused")
 first = Board(name="First")
 second = first.copy(name="Second")
@@ -47,9 +57,15 @@ third.at(x=30)
 first.at(x=10)
 model = first + second + third
 """
-    ).to_dict()
+        )
+        .to_dict()
+    )
     assert [obj["type"] for obj in model["objects"]] == [
-        "component", "occurrence", "occurrence", "placement", "placement",
+        "component",
+        "occurrence",
+        "occurrence",
+        "placement",
+        "placement",
     ]
     assert model["objects"][0]["occurrence_name"] == "First"
     assert model["objects"][1]["source"] == 0
@@ -60,7 +76,8 @@ model = first + second + third
 
 def test_decorated_assembly_root_binds_only_parent_dimensions():
     model = Forge().load_model(
-        PART + """
+        PART
+        + """
 @assembly
 class Frame:
     span_mm = 40
@@ -79,13 +96,19 @@ model = Frame()
     (frame,) = model.to_dict()["objects"]
     assert frame["name"] == "Frame"
     assert [obj["type"] for obj in frame["objects"]] == [
-        "component", "occurrence", "placement", "placement",
+        "component",
+        "occurrence",
+        "placement",
+        "placement",
     ]
 
 
 def test_named_subassembly_remains_nested_and_linked():
-    model = Forge().load_model(
-        PART + """
+    model = (
+        Forge()
+        .load_model(
+            PART
+            + """
 @assembly
 class Panels:
     def build(self):
@@ -101,7 +124,9 @@ class Display:
 
 model = Display()
 """
-    ).to_dict()
+        )
+        .to_dict()
+    )
     (display,) = model["objects"]
     panels, copy, pose = display["objects"]
     assert display["name"] == "Display"
