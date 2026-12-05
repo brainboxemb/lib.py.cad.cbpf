@@ -1,0 +1,104 @@
+{
+  "execution_id": "1490877c-7922-49e5-bc79-e2444ddea9a7",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "FixtureBody"
+  ],
+  "simulated": true,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "status": "passed",
+  "connector": "stub",
+  "fixture": "examples/cylinder_x/connector-fixture.json",
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "forge-dev",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {
+            "command": "solid.cylinder",
+            "params": {
+              "diameter": 10.0,
+              "height": 20.0,
+              "base": [
+                -10.0,
+                0.0,
+                0.0
+              ],
+              "axis": "X",
+              "operation": "new",
+              "body_name": "Cylinder"
+            }
+          }
+        }
+      }
+    },
+    {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"created_bodies\":[\"FixtureBody\"],\"changed_bodies\":[],\"removed_bodies\":[],\"bodies\":[\"FixtureBody\"]}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "translated_commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 10.0,
+        "height": 20.0,
+        "base": [
+          -10.0,
+          0.0,
+          0.0
+        ],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    }
+  ]
+}
