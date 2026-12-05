@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "ir_object_index": 0,
+  "execution_id": "719756d7-b8a1-4b19-b1d3-e646bbeedaa3",
+  "simulated": false,
+  "translated_commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 30.0,
+        "height": 10.0,
+        "base": [
+          0.0,
+          0.0,
+          -5.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "radius": 10.0,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "operation": "intersect",
+        "targets": [
+          "Cylinder"
+        ]
+      }
+    }
+  ],
+  "command_types": [
+    "CylinderCommand",
+    "SphereCommand"
+  ],
+  "session_evidence": "session.json"
+}

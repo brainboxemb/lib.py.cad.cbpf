@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "step": "step0100",
+  "source_sha": "a9668ebd386b1858b1803d767fb71b290a026807",
+  "native_scope": "primary",
+  "nodes": [
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry",
+      "id": "TEST-BOX-NATIVE-GEOMETRY",
+      "verifies": [
+        "VER-BOX-NATIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[rect]",
+      "id": "TEST-SC-SHELL-NATIVE-WALL-EDIT",
+      "verifies": [
+        "VER-SC-SHELL-NATIVE-WALL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[round]",
+      "id": "TEST-SC-SHELL-NATIVE-WALL-EDIT",
+      "verifies": [
+        "VER-SC-SHELL-NATIVE-WALL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_impossible_thickness",
+      "id": "TEST-SC-SHELL-IMPOSSIBLE",
+      "verifies": [
+        "VER-SC-SHELL-IMPOSSIBLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_presentation_native.py::test_component_presentation",
+      "id": "TEST-PRES-COMPONENT-NATIVE",
+      "verifies": [
+        "VER-PRES-COMPONENT-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits",
+      "id": "TEST-PRES-COMPONENT-CONFLICT",
+      "verifies": [
+        "VER-PRES-COMPONENT-CONFLICT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override",
+      "id": "TEST-PRES-COMPONENT-COPY",
+      "verifies": [
+        "VER-PRES-COMPONENT-COPY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict",
+      "id": "TEST-PRES-EXISTING-CONFLICT",
+      "verifies": [
+        "VER-PRES-EXISTING-CONFLICT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_configuration_native.py::test_public_configuration_saved_rows_and_drive",
+      "id": "TEST-CONFIG-PUBLIC-ROWS-DRIVE",
+      "verifies": [
+        "VER-CONFIG-PUBLIC-ROWS-DRIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_configuration_native.py::test_public_initial_suppression_of_native_hole",
+      "id": "TEST-CONFIG-PUBLIC-INITIAL-SUPPRESSION",
+      "verifies": [
+        "VER-CONFIG-PUBLIC-INITIAL-SUPPRESSION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_configuration_native.py::test_component_configuration_targets_independent_child_definition",
+      "id": "TEST-CONFIG-PUBLIC-INDEPENDENT-CHILD",
+      "verifies": [
+        "VER-CONFIG-PUBLIC-INDEPENDENT-CHILD"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_configuration_native.py::test_public_free_installed_clamp_ring",
+      "id": "TEST-CONFIG-PUBLIC-BINARY-CLAMP",
+      "verifies": [
+        "VER-CONFIG-PUBLIC-BINARY-CLAMP"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition",
+      "id": "TEST-CONFIG-PUBLIC-LINKED-DEFINITION",
+      "verifies": [
+        "VER-CONFIG-PUBLIC-LINKED-DEFINITION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_configuration_native.py::test_public_configured_body_example",
+      "id": "TEST-CONFIG-PUBLIC-SIZE-EXAMPLE",
+      "verifies": [
+        "VER-CONFIG-PUBLIC-SIZE-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences",
+      "id": "TEST-BMIRROR-OCCURRENCE-PLACEMENT",
+      "verifies": [
+        "VER-BMIRROR-OCCURRENCE-PLACEMENT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance",
+      "id": "TEST-BMIRROR-DEPENDENT-NATIVE",
+      "verifies": [
+        "VER-BMIRROR-DEPENDENT-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement",
+      "id": "TEST-OCCURRENCE-EDITABLE-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-EDITABLE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy",
+      "id": "TEST-OCCURRENCE-DEFERRED-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-DEFERRED-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose",
+      "id": "TEST-OCCURRENCE-COPY-INHERITED-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-INHERITED-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-definition]",
+      "id": "TEST-OCCURRENCE-COPY-ORDER",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-ORDER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-copy]",
+      "id": "TEST-OCCURRENCE-COPY-ORDER",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-ORDER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[after-copy]",
+      "id": "TEST-OCCURRENCE-COPY-ORDER",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-ORDER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_profile_identity_native.py::test_fixed_grid_profiles_survive_growth_and_characterize_deletion",
+      "id": "TEST-PROFSEL-NATIVE-IDENTITIES",
+      "verifies": [
+        "VER-PROFSEL-NATIVE-IDENTITIES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_outer_rim_edge",
+      "id": "TEST-SHELL-NATIVE-RIM",
+      "verifies": [
+        "VER-SHELL-NATIVE-RIM"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[False]",
+      "id": "TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+      "verifies": [
+        "VER-SHELL-NATIVE-FACE-SELECT",
+        "VER-SHELL-NATIVE-ATTACHED-CUTS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[True]",
+      "id": "TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+      "verifies": [
+        "VER-SHELL-NATIVE-FACE-SELECT",
+        "VER-SHELL-NATIVE-ATTACHED-CUTS"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box",
+      "id": "TEST-SC-BOX-ANCHOR-EDIT",
+      "verifies": [
+        "VER-SC-BOX-ANCHOR-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_sketch_linear_alignment_and_source_identity",
+      "id": "TEST-SKPAT-NATIVE-LINEAR-ALIGNMENT",
+      "verifies": [
+        "VER-SKPAT-NATIVE-LINEAR-ALIGNMENT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_sketch_circular_and_rectangular_alignment",
+      "id": "TEST-SKPAT-NATIVE-ANGULAR-GRID",
+      "verifies": [
+        "VER-SKPAT-NATIVE-ANGULAR-GRID"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_mixed_patterns_and_double_mirror",
+      "id": "TEST-SKPAT-NATIVE-MIXED-MIRROR",
+      "verifies": [
+        "VER-SKPAT-NATIVE-MIXED-MIRROR"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_pattern_alignment_native.py::test_solid_alignment_matrix",
+      "id": "TEST-SOLPAT-NATIVE-LINEAR-ALIGNMENT",
+      "verifies": [
+        "VER-SOLPAT-NATIVE-LINEAR-ALIGNMENT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_revolve_native.py::test_revolve_documented_example",
+      "id": "TEST-SC-REVOLVE-EXAMPLE",
+      "verifies": [
+        "VER-SC-REVOLVE-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_revolve_native.py::test_shifted_revolve_saved_angle[False]",
+      "id": "TEST-SC-REVOLVE-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-REVOLVE-SAVED-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_revolve_native.py::test_shifted_revolve_saved_angle[True]",
+      "id": "TEST-SC-REVOLVE-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-REVOLVE-SAVED-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xy-mirror_xy/model.py-6000-minimum6-maximum6-3]",
+      "id": "TEST-SC-BMIRROR-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SC-BMIRROR-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xz-mirror_xz/model.py-6000-minimum7-maximum7-3]",
+      "id": "TEST-SC-BMIRROR-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SC-BMIRROR-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_move-mirror_move/model.py-6000-minimum8-maximum8-4]",
+      "id": "TEST-SC-BMIRROR-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SC-BMIRROR-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4]",
+      "id": "TEST-SC-BMIRROR-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SC-BMIRROR-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_hole_probe-mirror_hole_probe/model.py-23497.345175425635-minimum10-maximum10-5]",
+      "id": "TEST-SC-BMIRROR-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SC-BMIRROR-NATIVE-EXAMPLES"
+      ]
+    }
+  ]
+}
