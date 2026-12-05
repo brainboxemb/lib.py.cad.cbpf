@@ -9,7 +9,8 @@ current issue, approved delta and test owner before editing.
 ## Setup
 
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
-activated virtual environment. Docker and the pinned runtime in
+activated virtual environment (create it with python -m venv .venv, then
+activate it for your shell). Docker and the pinned runtime in
 [runtime.yml](../../../runtime.yml) are needed only for native execution.
 Install the existing product and tooling distributions in one command:
 
@@ -66,7 +67,9 @@ passing afterward. Do not change the expected result to make CI green.
 python -m forge_dev_tools --layer static --layer unit --run-strategy fail-fast
 ```
 
-The existing runner selects the active root step from ci.yml, creates
+Run from a named branch; for a detached checkout pass --branch with the
+selected worktrack explicitly. The existing runner selects the active root
+step from ci.yml, creates
 isolated package environments and records the actual check results.
 Use its logs and JUnit reports under build/<step>/ for diagnosis.
 It replaces that local step directory; retain diagnostics separately

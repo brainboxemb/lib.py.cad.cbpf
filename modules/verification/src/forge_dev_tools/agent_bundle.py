@@ -329,6 +329,7 @@ def _guides(root: Path, source: str) -> dict[str, dict[str, str]]:
 
 def _pin_guide_links(root: Path, path: Path, source: str, text: str) -> str:
     """Reject missing authored links; resolve them at the exact source SHA."""
+
     def pin(match: re.Match[str]) -> str:
         target = match.group(1)
         if "://" in target or target.startswith("#"):

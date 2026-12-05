@@ -158,6 +158,7 @@ def _verify_frozen_maintenance(
         ".github/workflows/module-checks.yml",
         ".github/workflows/pages.yml",
         ".github/workflows/agent-docs.yml",
+        ".github/workflows/developer-workflow-pilot.yml",
         ".github/actions/render-pages/action.yml",
         ".github/actions/software-changes/action.yml",
         ".github/actions/software-changes/classify.py",
