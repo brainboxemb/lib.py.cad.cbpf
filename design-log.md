@@ -16,4 +16,4 @@ The pinned production API and S95 inventory are the compatibility baseline (see 
 
 ## Qualification
 
-Focused checkpoint 8c4f1d8d, run 47544311683 passed all four additive fixtures (including rounded shell floor annulus with wall/pitch/height edits), 1341 unit, 68 integration, 265 tooling (9 skipped), 5 architecture and 139 native tests. Full reconciled S98 candidate qualification required before /merge, permanent evidence and immutable archive.
+Focused checkpoint 8c4f1d8d, run 47544311683 passed all four additive fixtures (including rounded shell floor annulus with wall/pitch/height edits), 1341 unit, 68 integration, 265 tooling (9 skipped), 5 architecture and 139 native tests. Full successor #490 / 47547381723 passed; governed squash to dev at 3ae10e9d. Permanent run 47548010284 passed (1341 unit, 68 integration, 265 tooling, 5 architecture and 460 native passes, 193.3 s), published evidence 7ac1be7a, immutable snapshot/step0098 at b0564bcb. Extended 47548411178 passed (3 tests). See [Step0098 report](docs/notes/step-reports/step0098.md). Next #487 and #489 remain separate.
