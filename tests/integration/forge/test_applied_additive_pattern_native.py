@@ -38,7 +38,9 @@ plate = plate.rectangular_pattern(
 
 
 @pytest.mark.parametrize("kind", ["cylinder", "extrude", "annulus"])
-def test_applied_additive_pattern_native(kind, native_case, native_query, forge_session):
+def test_applied_additive_pattern_native(
+    kind, native_case, native_query, forge_session
+):
     """Given: A direct additive seed selected by its authored operand.
     When: Execute its rectangular pattern, reopen and edit three parameters.
     Then: Retain one closed receiver, exact feature history and four stations.
