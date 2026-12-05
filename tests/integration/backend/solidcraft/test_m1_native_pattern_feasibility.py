@@ -190,9 +190,7 @@ def _verify(backend, query, kind, wall, height, px, py):
         {
             "bodies": [body.name],
             "clouds": False,
-            "rays": [
-                {"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points
-            ],
+            "rays": [{"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points],
         },
     )["hits"]
     assert len(hits) == 8
