@@ -32,7 +32,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
-from forge.backend.solidcraft.translators.sheet_metal import translate_sheet_base
+from forge.backend.solidcraft.translators.sheet_metal import translate_sheet_creation
 from forge.backend.solidcraft.translators.sketch_features import plan_sketch_feature
 from forge.backend.solidcraft.translators.transforms import plan_transform
 from forge.ir.component import ComponentIR
@@ -56,6 +56,7 @@ from forge.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
+    Reference,
     HoleIR,
     PlasticIR,
     ScalarXYZ,
@@ -63,6 +64,7 @@ from forge.ir.shape import (
     ShellIR,
 )
 from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
+from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 from forge.shared.geometry.frame import Frame
@@ -87,10 +89,26 @@ class ShapeTranslator:
         """Plan independent solid roots in declaration order."""
         return self.plan_model(model)[0]
 
+    def validate_sheet_scope(self, model: ModelIR) -> None:
+        """Reject unqualified sheet compositions before native side effects."""
+        if not any(_contains_sheet(obj, set()) for obj in model.objects):
+            return
+        if (
+            len(model.objects) != 1
+            or not isinstance(model.objects[0], ShapeIR)
+            or not isinstance(
+                model.objects[0].geometry, (SheetBaseIR, SheetContourFlangeIR)
+            )
+            or model.configuration is not None
+            or model.objects[0].position != (0, 0, 0)
+        ):
+            raise _copy_error("Sheet creation currently requires one standalone sheet root.")
+
     def plan_model(
         self, model: ModelIR, *, owner: ComponentIR | None = None
     ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
         """Return ordered commands and the final result index of each root."""
+        self.validate_sheet_scope(model)
         commands: list[PlannedCommand] = []
         roots: list[int] = []
         copies = _CopyPlan()
@@ -445,7 +463,7 @@ class ShapeTranslator:
                     "Sheet creation currently requires unshifted geometry.",
                     "backend_translation",
                 )
-            sheet = translate_sheet_base(geometry, shape.name)
+            sheet = translate_sheet_creation(geometry, shape.name)
             commands.append(
                 PlannedCommand(sheet.command, expected_name=shape.name, sheet=sheet)
             )
@@ -622,6 +640,21 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
         appearance=shape.appearance,
         presentation_owner=id(shape),
     )
+
+
+def _contains_sheet(value: object, seen: set[int]) -> bool:
+    if id(value) in seen:
+        return False
+    seen.add(id(value))
+    if isinstance(value, ShapeIR):
+        if isinstance(value.geometry, (SheetBaseIR, SheetContourFlangeIR)):
+            return True
+        return any(_contains_sheet(node, seen) for node in material_dependencies(value))
+    if isinstance(value, ComponentIR):
+        return any(_contains_sheet(node, seen) for node in value.objects)
+    if isinstance(value, SketchIR) and isinstance(value.plane, (Face, Reference)):
+        return _contains_sheet(value.plane.owner, seen)
+    return False
 
 
 def _available(index: int, commands: list[PlannedCommand]) -> bool:

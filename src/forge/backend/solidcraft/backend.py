@@ -83,6 +83,7 @@ from forge.backend.solidcraft.presentation import (
 from forge.backend.solidcraft.results import (
     feature_identity,
     result_bodies,
+    validate_new_sheet_rule,
     validate_sheet_rule,
     validate_transition,
     verify_body_owner,
@@ -224,6 +225,7 @@ class SolidCraftBackend(Backend):
         self._completed_body_names.clear()
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
+            self._shape_translator.validate_sheet_scope(model)
             self._validate_materials(model)
             if model.parameters:
                 self._declare_parameters(model)
@@ -827,6 +829,10 @@ class SolidCraftBackend(Backend):
                 if not isinstance(command, SheetFlangeCommand):
                     raise self._invalid("Expected a sheet flange command.")
                 rule = step.sheet.rule
+                existing = self._payload(
+                    session.call("execute", {"command": "sheet.rules", "params": {}})
+                )
+                validate_new_sheet_rule(rule, existing)
                 self._last_commands += (rule,)
                 response = self._payload(session.call("execute", rule.to_dict()))
                 validate_sheet_rule(rule, response)

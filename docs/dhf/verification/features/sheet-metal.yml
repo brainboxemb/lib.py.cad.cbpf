@@ -16,3 +16,11 @@ verifications:
       - Width and height edits give independent geometric volume changes.
       - Actual thickness and measured inside bend radius agree with authored geometry.
       - Flat inspection confirms rule and thickness; bend allowance remains unqualified.
+  - id: VER-SC-SHEET-EXAMPLE
+    verifies: [features.sheet-metal, features.contour-flange, SPEC-SHEET-BLANK, SPEC-SHEET-CONTOUR]
+    owner: integration.forge
+    method: Execute each canonical public sheet example against the native runtime.
+    criteria:
+      - Actual neutral intent equals committed expected IR.
+      - Native sheet geometry and rule observations satisfy the same independent measurements.
+      - Retain the example source, IR, execution ID, measured verification and preview evidence.

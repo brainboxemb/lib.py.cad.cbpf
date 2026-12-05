@@ -1,6 +1,7 @@
 """Native sheet creation and saved-document edit evidence."""
 
 import pytest
+import yaml
 
 from forge import Parameter, Plane, Rectangle2D, Sketch
 from forge.ir import ModelIR
@@ -16,7 +17,7 @@ def test_sheet_blank_saved_edit(native_case, forge_session, native_query):
     with Sketch("Blank") as blank:
         Rectangle2D(80, 40)
     shape = blank.sheet_metal(thickness=thickness, bend_radius=2, k_factor=0.44)
-    output, command = native_case("sheet_blank")
+    output, command = native_case("sheet_blank_saved_edit")
     design = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((shape.to_ir(),)))
@@ -62,7 +63,7 @@ def test_sheet_contour_saved_edit(native_case, forge_session, native_query):
     shape = contour.contour_flange(
         distance=width, thickness=2.5, bend_radius=2.5, k_factor=0.44
     )
-    output, command = native_case("sheet_contour")
+    output, command = native_case("sheet_contour_saved_edit")
     design = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((shape.to_ir(),)))
@@ -95,6 +96,34 @@ def test_sheet_contour_saved_edit(native_case, forge_session, native_query):
             assert _verify_contour(forge, backend, native_query, name, width) == (
                 pytest.approx(expected, rel=1e-6)
             )
+
+
+@pytest.mark.parametrize("case", ["sheet_blank", "sheet_contour"])
+@pytest.mark.verifies("VER-SC-SHEET-EXAMPLE", id="TEST-SC-SHEET-EXAMPLE")
+def test_documented_sheet_example(
+    case, native_case, forge_session, native_query, snapshot_examples, write_model_evidence
+):
+    """Given: The canonical executable blank or contour example.
+    When: Load and execute its actual source.
+    Then: Expected authored IR, native sheet geometry and evidence agree.
+    """
+    output, command = native_case(case)
+    example = snapshot_examples / case
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(example / "model.py")
+        assert model.to_dict() == yaml.safe_load(
+            (example / "expected-ir.yml").read_text()
+        )
+        result = forge.execute(model)
+        (name,) = result.created_bodies
+        if case == "sheet_blank":
+            _verify_blank(forge, backend, native_query, name, 2)
+        else:
+            _verify_contour(forge, backend, native_query, name, 50)
+        (body,) = forge.measure()
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+        write_model_evidence(output, model, result, body, backend)
 
 
 def _verify_blank(forge, backend, query, name, thickness):

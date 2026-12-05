@@ -2,7 +2,11 @@
 
 import pytest
 
-from forge.backend.solidcraft.results import validate_sheet_rule, validate_transition
+from forge.backend.solidcraft.results import (
+    validate_new_sheet_rule,
+    validate_sheet_rule,
+    validate_transition,
+)
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
 from forge.backend.solidcraft.translators.sketch import SketchTranslator
 from forge.ir.model import ModelIR
@@ -147,3 +151,19 @@ def test_contour_plan_binds_ordered_observed_native_curves():
             "curves": ["c7", "a9", "l11"],
         },
     }
+
+
+def test_sheet_rule_collision_does_not_authorize_native_rule_edit():
+    """Given: A proposed rule name and a document's observed rule inventory.
+    When: Validate a free name, a colliding name and malformed observations.
+    Then: Permit only new rule creation, never an implicit existing-rule edit.
+    """
+    blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
+    rule = step.sheet.rule
+    validate_new_sheet_rule(rule, {"rules": [{"name": "Other"}]})
+    with pytest.raises(ForgeError, match="already exists"):
+        validate_new_sheet_rule(rule, {"rules": [{"name": "rule"}]})
+    with pytest.raises(ForgeError, match="rule inventory"):
+        validate_new_sheet_rule(rule, {"rules": [{}]})

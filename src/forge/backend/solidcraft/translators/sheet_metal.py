@@ -21,7 +21,7 @@ class SheetPlan:
     command: SheetFlangeCommand
 
 
-def translate_sheet_base(
+def translate_sheet_creation(
     intent: SheetBaseIR | SheetContourFlangeIR, name: str | None = None
 ) -> SheetPlan:
     """Keep scalar expressions and the exact sketch and rule identities."""
