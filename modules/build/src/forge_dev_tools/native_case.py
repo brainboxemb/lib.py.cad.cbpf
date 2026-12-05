@@ -17,6 +17,7 @@ from forge_dev_tools.developer_evidence import (
     source_identity,
     validate_output,
 )
+from forge_dev_tools.developer_trace import write_trace_index
 from forge_dev_tools.junit_identity import junit_identity
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.qualification_scope import load_scope
@@ -100,6 +101,11 @@ def reproduce(root: Path, node: str, output: Path) -> dict[str, Any]:
             result["artifacts"] = retained_case_artifacts(
                 report, output, source_sha=source, step=step, native_scope=scope
             ).get(node, [])
+            result["trace_indexes"] = []
+            for i, artifact in enumerate(result["artifacts"]):
+                index = output / f"trace-index-{i + 1}.json"
+                write_trace_index(output, output / artifact["path"], index)
+                result["trace_indexes"].append(index.name)
             batch_path = output / "runtime-batch.json"
             batch = json.loads(batch_path.read_text()) if batch_path.is_file() else {}
             result["observed_cli_launches"] = batch.get("observed_cli_launches", 0)

@@ -30,6 +30,16 @@ def test_native_probe_observations():
     requests = [item["request"] for item in trace if "request" in item]
     assert any("solid.box" in json.dumps(request) for request in requests)
     assert any("measure" in json.dumps(request) for request in requests)
+    index = json.loads((OUT / "trace-index.json").read_text())
+    box = next(row for row in index["exchanges"] if row["command"] == "solid.box")
+    assert box["reply"] == "received"
+    assert trace[box["request_index"]]["request"]["id"] == box["id"]
+    assert trace[box["response_index"]]["response"]["id"] == box["id"]
+    assert index["trace_sha256"] == hashlib.sha256(
+        (OUT / "session.json").read_bytes()
+    ).hexdigest()
+    image = next(row for row in index["exchanges"] if row["tool"] == "screenshot")
+    assert image["content_types"] == ["image"]
     assert (OUT / "examples/model/model.sc").stat().st_size > 0
     assert (
         (OUT / "examples/model/model.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

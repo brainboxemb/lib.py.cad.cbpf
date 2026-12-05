@@ -15,6 +15,7 @@ from forge_dev_tools.developer_evidence import (
     source_identity,
     validate_output,
 )
+from forge_dev_tools.developer_trace import write_trace_index
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.native_batch import native_batch, native_command
 from forge_dev_tools.runtime import prepare
@@ -153,6 +154,9 @@ def _execute(
                 # The adapter retains actual protocol exchanges after close.
                 # A partially failed realization still yields diagnostic evidence.
                 _write_json(output / "session.json", backend.trace)
+                write_trace_index(
+                    output, output / "session.json", output / "trace-index.json"
+                )
                 (output / "native-stderr.log").write_text(
                     backend.stderr, encoding="utf-8"
                 )

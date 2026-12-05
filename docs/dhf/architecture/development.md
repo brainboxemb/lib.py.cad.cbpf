@@ -136,8 +136,10 @@ python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --
 Read probe.json first: mode, result, stage, source and model identity, actual
 runtime launches and artifact digests. ir.json is authored intent;
 execution.json identifies observed execution; measurements.json reports
-native geometry; session.json is the actual protocol trace, including
-execute and measure exchanges. Native stderr and error.log/diagnostic.json
+native geometry. Start with trace-index.json for actual tool names, commands,
+small argument objects, response positions and error previews. It indexes
+session.json (the complete protocol trace) without duplicating screenshots or
+large payloads. Reply presence does not establish geometric success. Native stderr and error.log/diagnostic.json
 explain failures when available. The optional design and image are in
 examples/model/model.sc and model.png. Omit --save and --screenshot if not
 needed. Source-only runs never start CAD, and an invalid model fails before
@@ -161,7 +163,8 @@ for parameterized cases; the runner refuses expanded selections,
 unmapped/retired tests and existing output. It verifies the configured
 runtime, then uses the existing native test fixture and records the
 actual execution and trace. Inspect reproduction.json, case.log,
-tests/backend.xml, runtime.json and any listed artifact paths. The
+tests/backend.xml, runtime.json, the listed trace-index files and their raw
+artifact paths. The
 result remains exploratory even if clean and passed. A dirty checkout
 is allowed but marked; no native pass is claimed without an observed
 CLI launch. This pilot is separate from full qualification.
