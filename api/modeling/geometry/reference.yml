@@ -24,3 +24,16 @@ usage:
       with Sketch("Marks", plane=base.front) as sketch:
           Circle2D(d=4).move(x=15)
       model = body - sketch.extrude(2, dir=Direction.NEGATIVE)
+  - description: Use the current axial cap of a box joined to a two-section loft.
+    code: |
+      from forge import Box, Circle2D, Direction, Loft, Rectangle2D, Sketch
+
+      body = Box(60, 40, 5, anchor="bottom")
+      with Sketch("Lower section", offset=5) as lower:
+          Rectangle2D(60, 40)
+      with Sketch("Upper section", offset=15) as upper:
+          Rectangle2D(40, 20)
+      body = body + Loft([lower, upper])
+      with Sketch("Current top", plane=body.top) as cut:
+          Circle2D(d=4)
+      model = body - cut.extrude(2, dir=Direction.NEGATIVE)

@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from forge.ir.coordinates import ScalarXYZ, scalar_coordinates
+from forge.ir.dimensions import dimension_dict
 from forge.ir.presentation import MaterialIR, rgb_color
+from forge.ir.scalar import ScalarIR
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
@@ -91,7 +94,7 @@ class PlacementIR:
 
     target: ComponentIR | OccurrenceIR
     operation: str
-    xyz: tuple[float, float, float]
+    xyz: ScalarXYZ
     rotation: tuple[float, float, float] | None = None
 
     def __post_init__(self) -> None:
@@ -105,12 +108,28 @@ class PlacementIR:
                 "INVALID_PLACEMENT", "Invalid placement action.", "model_definition"
             )
         for values in (self.xyz, self.rotation):
-            if values is not None:
-                if not isinstance(values, tuple) or len(values) != 3:
-                    raise ForgeError(
-                        "INVALID_PLACEMENT", "Expected XYZ tuple.", "model_definition"
-                    )
-                Vector(*values)
+            if values is not None and (
+                not isinstance(values, tuple) or len(values) != 3
+            ):
+                raise ForgeError(
+                    "INVALID_PLACEMENT", "Expected XYZ tuple.", "model_definition"
+                )
+        if self.operation == "rotate":
+            x, y, z = self.xyz
+            if any(isinstance(value, ScalarIR) for value in self.xyz):
+                raise ForgeError(
+                    "INVALID_PLACEMENT",
+                    "Occurrence rotation requires literal degrees.",
+                    "model_definition",
+                )
+            assert not isinstance(x, ScalarIR)
+            assert not isinstance(y, ScalarIR)
+            assert not isinstance(z, ScalarIR)
+            Vector(x, y, z)
+        else:
+            scalar_coordinates(*self.xyz)
+        if self.rotation is not None:
+            Vector(*self.rotation)
 
     def to_dict(self, target_index: int) -> dict[str, object]:
         """Serialize target reference and ordered operation."""
@@ -118,7 +137,7 @@ class PlacementIR:
             "type": "placement",
             "target": target_index,
             "operation": self.operation,
-            "xyz": list(self.xyz),
+            "xyz": [dimension_dict(value) for value in self.xyz],
         }
         if self.rotation is not None:
             result["rotation"] = list(self.rotation)

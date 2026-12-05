@@ -306,3 +306,29 @@ non-build payload (head 1a7f72ef; full run 47504513568, 1207 unit and
 verification mappings. Full combined exact-head acceptance remains
 required; the catalog four-bay housing proof stays independent.
 #435, #436, #349, #210 and #450 are not solved by this change.
+
+## Step0096 — seven consumer-driven modeling checkpoints
+
+Change 0192, maintainer-approved 2026-12-05; production comparison pinned
+at 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Preserve semantic feature names,
+exact native body/feature identity, neutral symbolic dimensions and existing
+public component/shape conventions. Extend native label disambiguation (#435),
+dependent mirror survivor identity (#436), bounded Box+Loft axial cap
+references (#349), first identity-origin symbolic occurrence placement (#210),
+finite one-sided rectangle/circle draft and TaperedBox (#450). The latter is
+implemented by two native extrusions, not a loft or generic Shape.taper.
+Loft side/oblique datums and later symbolic placement/copy remain deferred;
+no consumer migration or production changes in this step.
+
+Production source_loader.py recognizes imported decorated factories at runtime;
+model_factories.py reflects ordinary class fields and function signatures.
+S96 restores equivalent DEV root parameter intent without importing production
+source execution or introducing forge_imports(). The explicit model assignment
+selects a plain function or decorated component root, local or imported by
+name or through a module. Preserve symbol identity, fixed child defaults,
+normal Python module assignments, and non-root helper calls. Forge library
+functions keep their existing primitive semantics; no generic callable or
+module preprocessing. Constructor material sugar #314 remains separate.
+The S96 first complete candidate 8d1d55dd passed run 47518599223 (442 native,
+1246 unit, 68 integration, 228 tooling, 3 architecture and API validation);
+final root consistency extension requires a fresh exact-head qualification.

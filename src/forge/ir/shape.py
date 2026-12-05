@@ -997,20 +997,9 @@ class Reference:
     @property
     def is_extrusion_datum(self) -> bool:
         """Identify a cardinal datum on the supported extrusion history."""
-        owner = self.owner
-        while isinstance(
-            owner.geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR, BooleanIR)
-        ):
-            if isinstance(owner.geometry, BooleanIR):
-                if owner.geometry.operation != "join":
-                    return False
-                owner = owner.geometry.left
-            else:
-                owner = owner.geometry.source
-        return isinstance(owner.geometry, ExtrudeIR) and self.name not in {
-            "origin",
-            "center",
-        }
+        return self.name not in {"origin", "center"} and _has_extrusion_datum(
+            self.owner
+        )
 
     def extrusion_datum(self) -> tuple[ScalarXYZ, Frame]:
         """Resolve an authored extrusion datum with its scalar dependencies."""
@@ -1469,6 +1458,18 @@ def _negative_coordinates(a: ScalarXYZ) -> ScalarXYZ:
     )
 
 
+def _has_extrusion_datum(owner: ShapeIR) -> bool:
+    """Find an authored extrusion or loft datum anywhere in a join history."""
+    geometry = owner.geometry
+    if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
+        return _has_extrusion_datum(geometry.source)
+    if isinstance(geometry, BooleanIR):
+        return geometry.operation == "join" and (
+            _has_extrusion_datum(geometry.left) or _has_extrusion_datum(geometry.right)
+        )
+    return isinstance(geometry, (ExtrudeIR, LoftIR))
+
+
 def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
     """Resolve the authored frame through supported rigid body history."""
     geometry = owner.geometry
@@ -1507,16 +1508,7 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
             )
         a = _project_coordinates(left, basis.z)
         b = _project_coordinates(right, basis.z)
-        if isinstance(a, ScalarIR) or isinstance(b, ScalarIR):
-            support: ScalarValue = FunctionIR(
-                "max",
-                (
-                    a if isinstance(a, ScalarIR) else LiteralIR(a),
-                    b if isinstance(b, ScalarIR) else LiteralIR(b),
-                ),
-            )
-        else:
-            support = max(a, b)
+        support = _maximum_scalar(a, b)
         delta = add_scalar(support, scale_scalar(a, -1))
         origin = _sum_coordinates(left, _scale_vector(delta, basis.z))
         return _sum_coordinates(origin, owner.position), basis
@@ -1534,6 +1526,21 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
             owner.primitive_center_coordinates(),
             _scale_vector(scale_scalar(size, 0.5), normal),
         )
+        return point, basis
+    if isinstance(geometry, LoftIR):
+        first, second = geometry.sections
+        axis = first.standard_basis().z
+        projection = dot(normal, axis)
+        if abs(projection) != 1:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Loft datum requires a normal parallel to its section axis.",
+                "model_definition",
+            )
+        a = scale_scalar(first.offset, projection)
+        b = scale_scalar(second.offset, projection)
+        support = _maximum_scalar(a, b)
+        point = _sum_coordinates(owner.position, _scale_vector(support, normal))
         return point, basis
     if not isinstance(geometry, ExtrudeIR) or geometry.through_all:
         raise ForgeError(
@@ -1576,6 +1583,19 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
     return point, basis
 
 
+def _maximum_scalar(a: ScalarValue, b: ScalarValue) -> ScalarValue:
+    """Preserve the editable maximum of two authored support distances."""
+    if isinstance(a, ScalarIR) or isinstance(b, ScalarIR):
+        return FunctionIR(
+            "max",
+            (
+                a if isinstance(a, ScalarIR) else LiteralIR(a),
+                b if isinstance(b, ScalarIR) else LiteralIR(b),
+            ),
+        )
+    return max(a, b)
+
+
 def _extrusion_interval(geometry: ExtrudeIR) -> tuple[ScalarValue, ScalarValue]:
     """Retain the signed authored extrusion interval."""
     distance = geometry.distance
@@ -1595,6 +1615,8 @@ def _profile_side_extent(
     geometry: ExtrudeIR, sketch_frame: Frame, normal: XYZ
 ) -> ScalarValue:
     """Resolve only exact side extrema of a single supported profile."""
+    if geometry.taper_deg != 0:
+        raise _unsupported_side_datum()
     source = geometry.source
     profile: object
     if isinstance(source, SketchIR):

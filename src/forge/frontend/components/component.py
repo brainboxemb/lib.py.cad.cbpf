@@ -19,11 +19,12 @@ from forge.frontend.authoring import (
 )
 from forge.frontend.components.parameters import (
     instantiate_component,
+    mark_component_factory,
     take_root_binding,
 )
 from forge.frontend.configuration import configuration
 from forge.frontend.features.feature import Feature, feature_reference
-from forge.frontend.parameters import Parameter
+from forge.frontend.parameters import Parameter, Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
 from forge.frontend.transformations.rotation import rotation_arguments
@@ -201,7 +202,7 @@ class Component:
         """Find a named direct child without changing its placement."""
         return ChildReference((self.to_ir(),)).child(name)
 
-    def move(self, x: float = 0, y: float = 0, z: float = 0) -> Component:
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Component:
         """Translate this placement in parent axes, in mm."""
         _place(self, "move", (x, y, z))
         return self
@@ -242,9 +243,9 @@ class Component:
 
     def at(
         self,
-        x: float = 0,
-        y: float = 0,
-        z: float = 0,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        z: Scalar = 0,
         *,
         rotation: tuple[float, float, float] | None = None,
     ) -> Component:
@@ -294,7 +295,7 @@ class Occurrence:
         """Find a named direct child in this occurrence path."""
         return ChildReference((self._intent,)).child(name)
 
-    def move(self, x: float = 0, y: float = 0, z: float = 0) -> Occurrence:
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Occurrence:
         """Translate this placement in parent axes, in mm."""
         _place(self, "move", (x, y, z))
         return self
@@ -335,9 +336,9 @@ class Occurrence:
 
     def at(
         self,
-        x: float = 0,
-        y: float = 0,
-        z: float = 0,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        z: Scalar = 0,
         *,
         rotation: tuple[float, float, float] | None = None,
     ) -> Occurrence:
@@ -446,6 +447,7 @@ def _component_factory(
                 )
         return part
 
+    mark_component_factory(factory)
     return factory
 
 
@@ -469,7 +471,7 @@ def _copy_occurrence(
 def _place(
     target: Component | Occurrence,
     operation: str,
-    xyz: tuple[float, float, float],
+    xyz: tuple[Scalar, Scalar, Scalar],
     rotation: tuple[float, float, float] | None = None,
 ) -> None:
     if active_sketch() is not None:
@@ -478,7 +480,7 @@ def _place(
             "Place occurrences outside a Sketch.",
             "model_definition",
         )
-    position = Vector(*xyz)
+    x, y, z = (dimension_value(value) for value in xyz)
     orientation = None
     if rotation is not None:
         if not isinstance(rotation, tuple) or len(rotation) != 3:
@@ -489,7 +491,5 @@ def _place(
             )
         vector = Vector(*rotation)
         orientation = (vector.x, vector.y, vector.z)
-    action = PlacementIR(
-        target.to_ir(), operation, (position.x, position.y, position.z), orientation
-    )
+    action = PlacementIR(target.to_ir(), operation, (x, y, z), orientation)
     register_placement(target, action)
