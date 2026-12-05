@@ -60,9 +60,10 @@ Current Markdown contains no historical step pages. Legacy HTML routes
 under /steps/ and /dev/steps/ redirect to the corresponding history routes,
 preserving query strings and fragments when JavaScript is enabled. Both
 history outputs and current content are validated before the existing
-atomic publisher is allowed to replace gh-pages. The first implementation
-renders both history lanes on each Pages invocation; independent reuse is a
-follow-up after exact content/theme provenance and build costs are measured.
+atomic publisher is allowed to replace gh-pages. History lanes can be reused independently from the resolved published
+`origin/gh-pages` commit when the exact generated content, project, runtime,
+base URL and renderer match the lane manifest. No shared Actions cache or
+PR output is used as publication input.
 
 History navigation is step-local. The step roots are excluded from
 Hextra's global sidebar tree, not from the site; the overview table
@@ -70,3 +71,9 @@ and compact step navigation are the entry points. Historical RSS is
 disabled because it repeated archived documentation and test tables.
 The legacy compatibility routes cover HTML documents and anchors, not
 retired RSS feed URLs.
+
+Pass `--repo .` to enable published-output reuse. Missing or incompatible
+manifests, incomplete HTML or output digest mismatches trigger a fresh lane
+render. Current is always rebuilt, redirects regenerated, and the publication
+freshness guard remains authoritative. A new accepted evidence revision can
+invalidate the entire history lane; no per-step cache is assumed.
