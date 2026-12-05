@@ -73,3 +73,35 @@ Cheap static/API/unit/integration checks first; focused native cases after
 authoring/placement semantics are stable. Final full ci.yml at exact head,
 then shared owner command (now Forge-owned /merge) and permanent qualification,
 archive before proceeding. No Pages/Extended dependency for modeling acceptance.
+
+
+## Maintainer delivery order — 2026-12-05
+
+Finish S97 first for consumer adoption, including #473 and complete independent
+Forge qualification/archive. Then integrate the existing DHF/documentation
+candidate (#469), then Python source organization and Stepdown cleanup, then
+the architectural work from audit #477. Do not expand S97 into that refactor.
+Consumer HUB75 qualification remains separate. No native joints in S97.
+
+## Current evidence and remaining work
+
+- Exact candidate 49ff60f7, run 47529464711 attempt 2: 1271 unit, 68 integration,
+  228 tooling, 93 native (376 deselected). All four #473 cases and three
+  assembly native cases passed. Focused only, not acceptance.
+- Candidate fd906adc, run 47529939468: same focused counts, explicit ungrounded
+  named group verified. Existing Component default preserved.
+- Candidate 4c9bf0e7, run 47530642977: relative placement implementation
+  present but not accepted. 1279 unit passed, one diagnostic assertion failed;
+  two architecture checks, formatting and API name serialization failed.
+  Native placement proof not reached.
+- Repair these exact cheap gates before further native work. Then qualify
+  generic saved-edit align/on fixtures, including explicit support path,
+  same-owner identity, fixed rotation and editable first placement.
+  Keep native names distinct from semantic references; do not extend support
+  beyond demonstrated cases. The new datum spelling is a candidate, not an
+  approved permanent API. No new public contract beyond the static slice
+  without review. The duplicate symbolic pose implementation is a known
+  architecture concern; do not add further parallel abstractions.
+- Remove focused selection and run the complete exact-head primary suite and
+  API evidence validation. Merge via /merge only when ready and qualified;
+  confirm permanent evidence and immutable archive before consumer handoff.
