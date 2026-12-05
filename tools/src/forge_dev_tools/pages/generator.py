@@ -908,26 +908,33 @@ def _specification_pages(folder: Path, data: dict[str, Any]) -> None:
         if not key:
             lines.extend(["", "[Verification matrix](verification-matrix/)"])
         _page(root / key / "_index.md", title, "\n".join(lines))
-    _verification_matrix(
-        root, specs["verifications"], data.get("verification"), family_links
-    )
+    _verification_matrix(root, data, family_links)
 
 
 def _verification_matrix(
     root: Path,
-    verifications: list[dict[str, Any]],
-    observed: dict[str, Any] | None,
+    data: dict[str, Any],
     family_links: dict[str, list[tuple[str, str]]],
 ) -> None:
-    """Summarize declared links and actual outcomes without claiming coverage."""
+    """Summarize revision-bound declarations and observed outcomes."""
+    verifications = data["specifications"]["verifications"]
+    observed = data.get("verification")
     lines = [
         "# Verification matrix",
+        "",
+        f"Snapshot: **{_cell(data['step'])}**",
+        "",
+        f"Qualified source: `{_cell(data.get('source_sha', 'Unavailable'))}`",
+        "",
+        f"Qualification: **{_cell(data.get('qualification', 'unavailable'))}**",
         "",
         "A declaration is not proof of completeness or assertion adequacy.",
         "Counts are concrete pytest cases, not unique logical tests or requirements.",
         "Cases linked to multiple verification IDs appear in multiple rows.",
         "",
     ]
+    if data.get("verification_warning"):
+        lines.extend([_cell(data["verification_warning"]), ""])
     if observed is None:
         lines.extend(["No revision-bound test evidence available.", ""])
     elif observed["exploratory"] or not observed["source_clean"]:

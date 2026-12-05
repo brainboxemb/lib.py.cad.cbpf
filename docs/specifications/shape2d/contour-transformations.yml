@@ -1,0 +1,11 @@
+title: Independent contour copy and mirror
+api: [shape2d.copy, shape2d.mirror]
+specifications:
+  - id: SPEC-CMIRROR-INDEPENDENT
+    statement: Copy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original.
+  - id: SPEC-CMIRROR-REFLECT
+    statement: Axis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently.
+  - id: SPEC-CMIRROR-OWNER
+    statement: Modify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes.
+  - id: SPEC-CMIRROR-NATIVE
+    statement: Independent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern.

@@ -1,0 +1,43 @@
+verifications:
+  - id: VER-BMIRROR-INTENT
+    verifies: [SPEC-BMIRROR-PLANE, SPEC-BMIRROR-OWNER]
+    owner: unit.legacy
+    method: "Reflect a translated Box across each named plane."
+    criteria:
+      - "The neutral mirror intent, three independently expected origins, unchanged source and later move IR agree."
+  - id: VER-BMIRROR-ROOT
+    verifies: [SPEC-BMIRROR-OWNER]
+    owner: unit.legacy
+    method: "Author a Box and mirror it in root collection."
+    criteria:
+      - "Only the reflected root remains."
+  - id: VER-BMIRROR-INVALID-PLANE
+    verifies: [SPEC-BMIRROR-PLANE]
+    owner: unit.legacy
+    method: "Request a string instead of a named Plane."
+    criteria:
+      - "ForgeError names the named-plane requirement."
+  - id: VER-BMIRROR-FOREIGN-OWNER
+    verifies: [SPEC-BMIRROR-OWNER]
+    owner: unit.legacy
+    method: "Try to mirror a body from another component."
+    criteria:
+      - "ForgeError names the same-component requirement."
+  - id: VER-SC-BMIRROR-INVALID-RESULT
+    verifies: [BKS-SC-BMIRROR-HISTORY]
+    owner: unit.legacy
+    method: "Execute four modified scripted native response fixtures."
+    criteria:
+      - "ForgeError is raised for invalid created or removed body identities. This is simulated connector evidence, not native execution."
+  - id: VER-SC-BMIRROR-NATIVE-EXAMPLES
+    verifies: [SPEC-BMIRROR-PLANE, SPEC-BMIRROR-HISTORY, BKS-SC-BMIRROR-HISTORY]
+    owner: native.legacy
+    method: "Execute the five retained native mirror examples, including asymmetric hole and downstream probe."
+    criteria:
+      - "One closed body, exact independent bounds and volume, returned body identity and expected native mirror/remove command sequence agree. Two created native feature identities and exact command trace are retained."
+  - id: VER-BMIRROR-OCCURRENCE-PLACEMENT
+    verifies: [SPEC-BMIRROR-PLANE]
+    owner: integration.forge
+    method: "Observe an independently placed component occurrence and reflect an owned body."
+    criteria:
+      - "Occurrence placement stays unchanged and reflected local geometry is measured. No mapped existing test proves this independently."

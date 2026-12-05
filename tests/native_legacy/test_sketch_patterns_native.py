@@ -25,6 +25,9 @@ STEP = Path(__file__).resolve().parents[2]
         ("mirror", 2, 8, 100 * 80 * 10, 10),
     ],
 )
+@pytest.mark.verifies(
+    "VER-SKPAT-NATIVE-SAVED-EXAMPLES", id="TEST-SKPAT-NATIVE-SAVED-EXAMPLES"
+)
 def test_native_pattern(case, count, diameter, volume, height):
     name = f"sketch_pattern_{case}"
     folder = STEP / "examples" / name
@@ -131,6 +134,9 @@ def _centers(backend, sketch, count, diameter):
     }
 
 
+@pytest.mark.verifies(
+    "VER-SKPAT-NATIVE-SUPPRESSION", id="TEST-SKPAT-NATIVE-SUPPRESSION"
+)
 def test_native_rectangular_suppression():
     output, command = _runtime("sketch_pattern_suppression")
     script = output / "model.py"
@@ -193,6 +199,9 @@ def _suppressed(backend, sketch):
     }
 
 
+@pytest.mark.verifies(
+    "VER-SKPAT-NATIVE-UNEQUAL-PITCH", id="TEST-SKPAT-NATIVE-UNEQUAL-PITCH"
+)
 def test_native_rectangular_unequal_pitches():
     output, command = _runtime("sketch_pattern_unequal_pitches")
     script = output / "model.py"
@@ -216,6 +225,7 @@ def test_native_rectangular_unequal_pitches():
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
+@pytest.mark.verifies("VER-SKPAT-NATIVE-QUADRANTS", id="TEST-SKPAT-NATIVE-QUADRANTS")
 def test_mirror_result_contains_only_reflected_copies():
     """Prove four unique quadrants, not a duplicate fifth mirrored source."""
     output, command = _runtime("mirror_of_mirror")

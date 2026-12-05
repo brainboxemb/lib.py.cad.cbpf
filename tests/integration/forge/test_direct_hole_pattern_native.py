@@ -9,6 +9,9 @@ from forge.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("kind", ["linear", "circular", "path"])
+@pytest.mark.verifies(
+    "VER-SOLPAT-NATIVE-DIRECT-HOLE", id="TEST-SOLPAT-NATIVE-DIRECT-HOLE"
+)
 def test_direct_hole_pattern_native(kind, native_case, native_query, forge_session):
     """Given: A plate with one explicitly applied single Hole.
     When: Apply the linear, circular or path feature pattern.

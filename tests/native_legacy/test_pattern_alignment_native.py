@@ -13,6 +13,9 @@ from forge.forge import Forge
 from forge.ir.model import ModelIR
 
 
+@pytest.mark.verifies(
+    "VER-SKPAT-NATIVE-LINEAR-ALIGNMENT", id="TEST-SKPAT-NATIVE-LINEAR-ALIGNMENT"
+)
 def test_sketch_linear_alignment_and_source_identity():
     output, command = _runtime("sketch_alignment_matrix")
     rows = (
@@ -62,6 +65,9 @@ def test_sketch_linear_alignment_and_source_identity():
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
+@pytest.mark.verifies(
+    "VER-SKPAT-NATIVE-ANGULAR-GRID", id="TEST-SKPAT-NATIVE-ANGULAR-GRID"
+)
 def test_sketch_circular_and_rectangular_alignment():
     output, command = _runtime("sketch_circular_grid_alignment")
     rows = (
@@ -127,6 +133,9 @@ def test_sketch_circular_and_rectangular_alignment():
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
+@pytest.mark.verifies(
+    "VER-SKPAT-NATIVE-MIXED-MIRROR", id="TEST-SKPAT-NATIVE-MIXED-MIRROR"
+)
 def test_mixed_patterns_and_double_mirror():
     output, command = _runtime("mixed_pattern_double_mirror")
     with Sketch("Guide patterns") as sketch:
@@ -180,6 +189,9 @@ def test_mixed_patterns_and_double_mirror():
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-NATIVE-LINEAR-ALIGNMENT", id="TEST-SOLPAT-NATIVE-LINEAR-ALIGNMENT"
+)
 def test_solid_alignment_matrix():
     output, command = _runtime("solid_alignment_matrix")
     rows = (
