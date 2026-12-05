@@ -1,0 +1,22 @@
+id: components.on-occurrence
+name: on
+form: method
+receiver: occurrence
+summary: Mate a local bottom datum geometrically without a joint.
+description: |
+  Place the receiver's local bottom on the target datum, with optional offsets in the target tangent plane. A named assembly may supply an explicit member bottom datum using child=. The operation changes placement only; no native joint or material union is created. Editable translation uses the bounded first-placement contract.
+usage:
+  - description: Select or position an exact component occurrence datum.
+    code: |
+      linked.on(base.datum(Anchor.TOP), x=8, y=4)
+parameters:
+  - {name: target, type: OccurrenceDatum, description: Datum on another root in the current owner.}
+  - {name: x, type: Scalar, kind: keyword-only, default: 0, description: Offset along target local X.}
+  - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Offset along target local Y.}
+  - {name: child, type: "OccurrenceDatum | None", kind: keyword-only, default: null, description: Explicit receiving bottom datum or default single-body bottom.}
+returns: Occurrence
+return_description: The same placed occurrence handle.
+examples:
+  - name: Nested assembly placement
+    file: examples/assembly_alignment/model.py
+    expected_file: examples/assembly_alignment/expected-ir.yml
