@@ -7,10 +7,11 @@ description: |
   Return None for independent roots or the single locally authored final Shape.
   An explicitly selected model = Plate(...) root exposes reachable public
   numeric constructor arguments or plain class fields, including when Plate
-  is imported using from module import Plate (optionally with an alias).
-  The same root binding applies through with_material and with_appearance
-  chains. Ordinary imported helpers and child calls keep numeric inputs
-  fixed; existing symbolic inputs stay symbolic.
+  is imported using from module import Plate or import module followed by
+  model = module.Plate() (including import aliases). The same root binding
+  applies through with_material and with_appearance chains. Helper and child
+  calls outside the selected root keep numeric inputs fixed; existing
+  symbolic inputs stay symbolic.
   Inherited class fields are resolved without changing the class. Explicit
   Parameter inputs can publish independent child dimensions.
   Ordinary Python Enum members are create-time choices, including IntEnum.
