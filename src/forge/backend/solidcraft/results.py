@@ -1,9 +1,159 @@
 """Pure SolidCraft native response contracts; no session or ledger state."""
 
 from collections.abc import Set
+from dataclasses import dataclass
 from typing import Any
 
+from forge.backend.solidcraft.commands import Command, MoveCommand
+from forge.backend.solidcraft.commands.align import AlignCommand
+from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
+from forge.backend.solidcraft.commands.hole import HoleCommand
+from forge.backend.solidcraft.commands.loft import LoftCommand
+from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.commands.plastic import PlasticCommand
+from forge.backend.solidcraft.commands.revolve import RevolveCommand
+from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.shared.diagnostics import ForgeError
+
+
+@dataclass(frozen=True)
+class ValidatedTransition:
+    """Proposed local result, pending any required native owner observation."""
+
+    identities: tuple[str, ...]
+    consumed: tuple[str, ...]
+    feature: int | None
+    owner_check: str | None
+
+
+def validate_transition(
+    command: Command,
+    response: dict[str, Any],
+    *,
+    target: str | None,
+    tool: str | None,
+    live: Set[str],
+    completed: Set[str],
+    expected_name: str | None,
+    native_owner: int | None,
+    dependent: str | None = None,
+    named_feature: bool = False,
+    join_required: bool = False,
+) -> ValidatedTransition:
+    """Validate native body/feature effects without queries or ledger mutation."""
+    if isinstance(command, RenameBodyCommand):
+        if (
+            response.get("body") != target
+            or response.get("name") != command.name
+            or (command.name in live and command.name != target)
+            or command.name in completed
+        ):
+            raise _invalid("Invalid body rename identity.")
+        identities = (command.name,)
+    elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
+        identities = result_bodies(response, None, None, live, False)
+        if isinstance(command, CopyBodyCommand) and (
+            command.name is not None
+            and identities != (command.name,)
+            and native_owner is None
+        ):
+            raise _invalid("Native copy did not preserve requested name.")
+    else:
+        identities = result_bodies(
+            response,
+            target,
+            tool,
+            live,
+            isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
+            dependent=dependent,
+        )
+
+    feature: int | None = None
+    if isinstance(command, AlignCommand):
+        if (
+            identities != (target,)
+            or response.get("changed_bodies") != [target]
+            or response.get("created_bodies") != []
+            or response.get("removed_bodies") != []
+        ):
+            raise _invalid("Alignment must preserve both live bodies.")
+        feature = feature_identity(
+            response, "Missing native alignment feature identity."
+        )
+    if isinstance(command, HoleCommand):
+        if identities != (target,) or response.get("changed_bodies") != [target]:
+            raise _invalid("Hole must retain exactly one target body.")
+        identity = feature_identity(response, "Missing native hole feature identity.")
+        if not named_feature:
+            feature = identity
+    if isinstance(command, (EdgeModifierCommand, PlasticCommand, ShellCommand)):
+        if identities != (target,) or response.get("changed_bodies") != [target]:
+            raise _invalid("Modifier must retain exactly one target body.")
+        feature = feature_identity(
+            response, "Missing native modifier feature identity."
+        )
+    if isinstance(command, PatternCommand):
+        if (
+            len(identities) != (1 if command.feature_sources else command.count)
+            or target not in identities
+        ):
+            raise _invalid("Native pattern cardinality or identity mismatch.")
+        # Preserve the accepted legacy pattern response domain exactly.
+        feature = feature_identity(
+            response, "Missing native pattern feature identity.", nonnegative=False
+        )
+    if (
+        isinstance(command, (ExtrudeCommand, RevolveCommand, LoftCommand))
+        and command.operation != "new"
+        and identities != (target,)
+    ):
+        raise _invalid("Applied sketch feature must preserve its source body.")
+    if set(identities).intersection(completed):
+        raise _invalid("Operation returned a body owned by another group.")
+    expected = command.name if isinstance(command, CopyBodyCommand) else expected_name
+    owner_check = None
+    if expected is not None and identities != (expected,):
+        if native_owner is None:
+            raise _invalid("Native body did not preserve requested name.")
+        if isinstance(command, (MirrorCommand, CopyBodyCommand)) or target is None:
+            if len(identities) != 1:
+                raise _invalid("Expected one observed named body.")
+            owner_check = identities[0]
+        elif identities != (target,):
+            raise _invalid("Named operation lost its observed target.")
+    if join_required and identities != (target,):
+        raise _invalid("Join must preserve the original receiver.")
+    if isinstance(command, RemoveCommand) and (
+        identities or response["removed_bodies"] != [target]
+    ):
+        raise _invalid("Remove must consume exactly the mirrored source.")
+    if isinstance(
+        command, (MirrorCommand, RemoveCommand, CopyBodyCommand, RotateCommand)
+    ):
+        feature = feature_identity(response, "Invalid native history feature identity.")
+    consumed = tuple(
+        handle
+        for handle in (
+            None if isinstance(command, (MirrorCommand, CopyBodyCommand)) else target,
+            tool,
+        )
+        if handle is not None
+    )
+    return ValidatedTransition(identities, consumed, feature, owner_check)
+
+
+def feature_identity(
+    response: dict[str, Any], message: str, *, nonnegative: bool = True
+) -> int:
+    """Validate a feature handle against the operation's accepted domain."""
+    identity = response.get("feature")
+    if type(identity) is not int or (nonnegative and identity < 0):
+        raise _invalid(message)
+    return identity
 
 
 def result_bodies(
