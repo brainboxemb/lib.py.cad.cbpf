@@ -56,9 +56,7 @@ def test_observed_tree_matches_realized_definition_and_copy():
     verify_assembly_ownership(snapshot, components, copies)
 
 
-@pytest.mark.verifies(
-    "VER-OCCURRENCE-OWNERSHIP", id="TEST-OCCURRENCE-OWNERSHIP"
-)
+@pytest.mark.verifies("VER-OCCURRENCE-OWNERSHIP", id="TEST-OCCURRENCE-OWNERSHIP")
 @pytest.mark.parametrize(
     "defect", ["reparent", "duplicate-body", "lost-copy", "parent"]
 )

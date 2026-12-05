@@ -32,9 +32,8 @@ def verify_assembly_ownership(
             owners.setdefault(body, []).append(identity)
 
     definitions = {part.component: {part.occurrence} for part in components}
-    all_ids = [part.occurrence for part in components] + [
-        copy.occurrence for copy in copies
-    ]
+    all_ids = [part.occurrence for part in components]
+    all_ids.extend(copy.occurrence for copy in copies)
     if len(definitions) != len(components) or len(set(all_ids)) != len(all_ids):
         raise _invalid("Duplicate realized component or occurrence identity.")
     children: dict[int, set[int]] = {}

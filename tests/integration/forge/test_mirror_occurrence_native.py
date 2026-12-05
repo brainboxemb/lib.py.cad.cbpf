@@ -324,9 +324,7 @@ def _verify_copy_pose(forge, backend, query, part, first, second):
         item for item in tree["components"] if item["id"] == part.component
     )
     assert definition["bodies"] == list(part.bodies)
-    actual = {
-        item["id"]: item["transform"] for item in definition["occurrences"]
-    }
+    actual = {item["id"]: item["transform"] for item in definition["occurrences"]}
     assert set(actual) == {part.occurrence, first.occurrence, second.occurrence}
     for identity, x, y in (
         (part.occurrence, 40, 0),
