@@ -1535,9 +1535,9 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
         return add_xyz(origin, owner.position), basis
     basis = Frame().cardinal(normal)
     if isinstance(geometry, BoxIR):
-        support = _primitive_cardinal_datum(owner, normal, snap=False)
-        assert support is not None
-        return support
+        primitive_support = _primitive_cardinal_datum(owner, normal, snap=False)
+        assert primitive_support is not None
+        return primitive_support
     if isinstance(geometry, LoftIR):
         support = geometry.support_extent(normal)
         point = add_xyz(owner.position, scale_xyz(support, normal, snap=False))
