@@ -14,7 +14,7 @@ pitch_y_mm = 20
 plate = Box(100, 60, 2, anchor=Anchor.BOTTOM, name="Plate")
 """
 _TRAY = """
-from forge import Anchor, Box, Circle2D, Edges, Faces, Sketch
+from forge import Anchor, Box, Circle2D, Edges, Faces, Rectangle2D, Sketch
 
 height_mm = 4
 pitch_x_mm = 58
@@ -141,7 +141,7 @@ def _feature(backend, command):
     return identity
 
 
-def _verify(forge, backend, query, kind, height, px, py, wall=2):
+def _verify(forge, backend, query, kind, height, px, py, wall=2, port=False):
     (body,) = forge.measure()
     assert body.closed
     tray = kind == "tray-annulus"
@@ -153,6 +153,8 @@ def _verify(forge, backend, query, kind, height, px, py, wall=2):
         outer = 95 * 66 - (4 - math.pi) * 25
         inner = (95 - 2 * wall) * (66 - 2 * wall) - (4 - math.pi) * (5 - wall) ** 2
         base_volume = 24 * outer - (24 - wall) * inner
+        if port:
+            base_volume -= 40 * wall
         x0, y0 = -39, -24.5
     else:
         assert body.name == "Plate"
@@ -189,3 +191,52 @@ def _verify(forge, backend, query, kind, height, px, py, wall=2):
     )["hits"]
     assert len(hits) == len(points)
     assert [hit["point"][2] for hit in hits] == pytest.approx(heights * 4)
+
+
+def test_shell_face_after_applied_additive_pattern(
+    native_case, native_query, forge_session
+):
+    """Given: A rounded tray with four attached annular posts.
+    When: Cut a rectangular port using the surviving exact outer-front face.
+    Then: Preserve the post geometry and native editable shell/port dependency.
+    """
+    source = _TRAY + _SEEDS["tray-annulus"] + _PATTERN + """
+with Sketch("Port", plane=plate.face(Faces.OUTER_FRONT)) as port:
+    Rectangle2D(10, 4).move(x=-31.3, y=9.5)
+plate = plate - port.extrude(-wall_mm)
+"""
+    output, command = native_case("shell_face_after_additive_pattern")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(forge.load_model(source, filename="tray_port.py"))
+        assert result.created_bodies == ("Tray",)
+        commands = [item.to_dict() for item in backend.last_commands]
+        cuts = [
+            item
+            for item in commands
+            if item["command"] == "solid.extrude"
+            and item["params"]["operation"] == "cut"
+        ]
+        assert len(cuts) == 1
+        assert cuts[0]["params"]["targets"] == ["Tray"]
+        _verify(forge, backend, native_query, "tray-annulus", 4, 58, 49, port=True)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify(fresh, backend, native_query, "tray-annulus", 4, 58, 49, port=True)
+        for name, value, expected in (
+            ("wall_mm", 3, (4, 58, 49, 3)),
+            ("height_mm", 5, (5, 58, 49, 3)),
+            ("pitch_x_mm", 56, (5, 56, 49, 3)),
+            ("pitch_x_mm", 58, (5, 58, 49, 3)),
+            ("height_mm", 4, (4, 58, 49, 3)),
+            ("wall_mm", 2, (4, 58, 49, 2)),
+        ):
+            change = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert change["errors"] == []
+            _verify(
+                fresh, backend, native_query, "tray-annulus", *expected, port=True
+            )
+        fresh.save(output / "restored.sc")

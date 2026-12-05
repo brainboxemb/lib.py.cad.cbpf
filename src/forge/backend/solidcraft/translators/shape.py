@@ -22,6 +22,7 @@ from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.named_edges import NamedPick, plan_named_member
 from forge.backend.solidcraft.pattern_alignment import native_alignment
+from forge.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
 from forge.backend.solidcraft.translators.loft import LoftPlan, translate_loft
@@ -1135,27 +1136,8 @@ def _unqualified_pattern() -> ForgeError:
 
 def _validate_additive_pattern(pattern: BodyPatternIR) -> None:
     """Bound new selectors to immediate native rectangular additive features."""
-    selected = pattern.feature_source()
-    applied = selected.geometry
-    if (
-        pattern.kind != "rectangular"
-        or selected is not pattern.source
-        or not isinstance(applied, BooleanIR)
-        or applied.operation != "join"
-    ):
+    if not is_immediate_additive_pattern(pattern):
         raise _unqualified_pattern()
-    tool = applied.right.geometry
-    if isinstance(tool, CylinderIR):
-        return
-    if (
-        isinstance(tool, ExtrudeIR)
-        and not tool.through_all
-        and isinstance(tool.source, SketchIR)
-        and isinstance(tool.source.plane, Face)
-        and tool.source.plane.owner is applied.left
-    ):
-        return
-    raise _unqualified_pattern()
 
 
 def _composed_cut_leaves(

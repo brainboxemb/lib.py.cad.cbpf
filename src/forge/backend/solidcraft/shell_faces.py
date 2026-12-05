@@ -4,6 +4,7 @@ import math
 from typing import Any
 
 from forge.backend.solidcraft.faces import select_face
+from forge.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
 from forge.ir.operations.history import Continuity, Relation, lineage_of
 from forge.ir.scalar import scalar_value
 from forge.ir.shape import BodyPatternIR, BodyRotateIR, Face, ShapeIR, ShellIR
@@ -101,10 +102,12 @@ def _shell_source(owner: ShapeIR) -> ShellIR | None:
         lineage = lineage_of(owner)
         if lineage is None or lineage.continuity is Continuity.BOUNDARY:
             return None
-        # Retain the native shell support policy: rotation and newly authored,
-        # unqualified pattern selectors do not imply observed face continuity.
+        # A qualified receiver-preserving join pattern may retain shell lineage.
+        # The current native face observation must still prove a unique match.
         if isinstance(geometry, BodyRotateIR) or (
-            isinstance(geometry, BodyPatternIR) and geometry.operation_ref is not None
+            isinstance(geometry, BodyPatternIR)
+            and geometry.operation_ref is not None
+            and not is_immediate_additive_pattern(geometry)
         ):
             return None
         if lineage.relation not in (

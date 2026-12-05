@@ -13,6 +13,7 @@ def test_instances_share_canonical_arguments_but_not_placement():
     When: Instantiate and copy the definition.
     Then: Share only compatible definitions with independent pose intent.
     """
+
     @component
     class Part:
         width_mm = 10
@@ -42,6 +43,7 @@ def test_variants_are_immutable_and_normalized():
     When: Instantiate equivalent Red variants, Blue and the original.
     Then: Only equivalent presentation shares one definition.
     """
+
     @component
     class Part:
         def build(self):
@@ -69,6 +71,7 @@ def test_registry_is_owner_local_and_preserves_symbolic_identity():
     When: Instantiate the same factory.
     Then: Never alias across owners or distinct symbolic declarations.
     """
+
     @component
     class Part:
         def __init__(self, width_mm=10):
