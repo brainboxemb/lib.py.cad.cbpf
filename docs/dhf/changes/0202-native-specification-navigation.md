@@ -74,3 +74,24 @@ existing routes and fragments, not merely unique controlled identifiers.
 
 No new public feature, no YAML specification schema change, no fabricated
 test evidence, no production Forge or CAD repository modification.
+
+## S98 baseline reconciliation (2026-12-05)
+
+Accepted source 3ae10e9d; permanent evidence artifact 15943969105, snapshot
+b0564bcb and build/dev 7ac1be7a. Independently parse the actual normalized
+specifications.json, rather than estimating from source YAML counts.
+All 20 family keys remain assigned. The S98 features chapter gains the
+new pattern contract and associated backend/verification records:
+
+| Chapter | SPEC | BKS | VER |
+| --- | ---: | ---: | ---: |
+| Solid Modeling | 32 | 17 | 55 |
+| Sketch Modeling | 21 | 8 | 39 |
+| Features | 30 | 14 | 77 |
+| Transformations | 4 | 2 | 11 |
+| Configuration and Presentation | 13 | 8 | 41 |
+| Unique union | 100 | 49 | 221 |
+
+Zero duplicate controlled identities within each chapter, same two
+cross-chapter shared VERs, and zero unassigned verification declarations.
+Counts are an acceptance baseline, not a hard-coded rendering constraint.
