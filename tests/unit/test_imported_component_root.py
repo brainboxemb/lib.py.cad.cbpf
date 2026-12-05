@@ -99,3 +99,87 @@ def test_imported_root_rebinding_is_rejected(suffix):
             "model = ImportedPart()\n" + suffix
         )
     assert error.value.code == "AMBIGUOUS_MODEL_ROOT"
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "from imported_component_geometry import imported_box\n"
+        "model = imported_box()",
+        "from imported_component_geometry import imported_box as part\n"
+        "model = part()",
+        "import imported_component_geometry as geometry\n"
+        "model = geometry.imported_box()",
+        "import imported_component_geometry\n"
+        "model = imported_component_geometry.imported_box().with_appearance('#112233')",
+    ],
+)
+def test_imported_function_root_parameters(source):
+    local = Forge().load_model(
+        "from forge import Box\n"
+        "def part(length_mm=10, height_mm=5):\n"
+        "    return Box(length_mm, length_mm / 2, height_mm * 2)\n"
+        "model = part()\n"
+    )
+    model = Forge().load_model(source)
+    assert model.parameters == local.parameters
+    assert {p.name: (p.unit, p.evaluate()) for p in model.parameters} == {
+        "length_mm": ("mm", 10),
+        "height_mm": ("mm", 5),
+    }
+
+
+def test_qualified_component_root_parameters():
+    model = Forge().load_model(
+        "import imported_component_geometry as geometry\n"
+        "model = geometry.ImportedPart().with_appearance('#112233')\n"
+    )
+    assert {p.name: p.evaluate() for p in model.parameters} == {
+        "length_mm": 10,
+        "height_mm": 5,
+    }
+
+
+def test_imported_function_helper_is_not_a_root():
+    model = Forge().load_model(
+        "from imported_component_geometry import imported_box\n"
+        "def root():\n"
+        "    return imported_box()\n"
+        "model = root()\n"
+    )
+    assert not model.parameters
+
+
+def test_forge_primitive_function_is_not_a_model_signature():
+    model = Forge().load_model(
+        "from forge import TaperedBox\n"
+        "model = TaperedBox(60, 40, 20, from_z=5, inset=2)\n"
+    )
+    assert not model.parameters
+
+
+def test_imported_function_root_preserves_symbolic_argument():
+    model = Forge().load_model(
+        "from imported_component_geometry import imported_box\n"
+        "size_mm = 12\n"
+        "model = imported_box(size_mm, 7)\n"
+    )
+    assert {p.name: p.evaluate() for p in model.parameters} == {
+        "size_mm": 12,
+        "height_mm": 7,
+    }
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "from imported_component_geometry import imported_box\n"
+        "model = imported_box()\nmodel = imported_box()\n",
+        "import imported_component_geometry as geometry\n"
+        "model = geometry.imported_box()\ngeometry = None\n",
+    ],
+)
+def test_imported_function_root_rebinding_is_rejected(source):
+    with pytest.raises(ForgeError) as error:
+        Forge().load_model(source)
+    assert error.value.code == "AMBIGUOUS_MODEL_ROOT"
