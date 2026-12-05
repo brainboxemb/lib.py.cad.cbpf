@@ -189,12 +189,21 @@ def test_component_fallback_checks_exact_native_owner(monkeypatch):
         def call(self, name, arguments):
             assert name == "execute"
             assert arguments == {"command": "component.list", "params": {}}
-            return {"content": [{"type": "text", "text": json.dumps({
-                "components": [
-                    {"id": 1, "bodies": ["Corner"]},
-                    {"id": 2, "bodies": ["Body8"]},
-                ],
-            })}]}
+            return {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": json.dumps(
+                            {
+                                "components": [
+                                    {"id": 1, "bodies": ["Corner"]},
+                                    {"id": 2, "bodies": ["Body8"]},
+                                ],
+                            }
+                        ),
+                    }
+                ]
+            }
 
     monkeypatch.setattr(backend, "_require_session", Session)
     backend._verify_native_body_owner(2, "Body8")
