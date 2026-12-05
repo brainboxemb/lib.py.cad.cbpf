@@ -1,13 +1,19 @@
-# Step0099 — document-wide assembly realization (#487)
+# Step0100 — explicit instances and immutable definition variants
 
-Controlled [Change 0202](docs/dhf/changes/0202-assembly-execution-planning.md), PR #491. Accepted baseline S98: 3ae10e9d; snapshot b0564bcb. S99 is a candidate until governed merge and permanent qualification.
+Status: candidate. Controlled [Change 0204](docs/dhf/changes/0204-explicit-component-instances.md), #489 / #496; consumer follow-ups #493 and #494. Accepted S99 baseline 2b337058, permanent 47551523473 and snapshot/step0099 verified. Current doc-track baseline 894c84ee includes Changes 0201, 0203, 0205 and 0206.
 
 ## Decisions and production comparison
 
-Production Forge v0.27.0, pinned 1d9881646f95a57124f08dee5126a8f66c441a10, cadlib/src/scpf/assembly.py, creates definitions and linked copies before later placement; numeric copies may receive direct translation. Preserve DEV's established Component/Occurrence construction, copy-time parent-local position/rotation, relative and absolute placements, and qualified symbolic first placement. No public signature or IR wire change. Extend DEV's internal realization to three document-wide phases: all definitions, dependency-ordered linked copies, captured placements. Neutral planning preserves authored pose and source identity; native binding stays adapter-owned. Verify observed definition body membership and parent/occurrence identity before and after placements. No geometry substitute or mirror-specific exception. No change to production Forge.
+Production Forge v0.27.0 1d9881646f95a57124f08dee5126a8f66c441a10, cadlib/src/scpf/assembly.py, supplies the precedent for shared definitions, linked occurrences and copy-time pose. The S99 backend realizes all definitions, copies and captured placements separately. S100 extends the public decorated callable with explicit instance() and immutable factory presentation variants, while preserving ordinary independent constructor calls and copy inheritance. No production API/implementation changes; no claim that production has the new API. No new native instancing primitive is required. Fresh links use an optional neutral IR pose policy; old copy JSON remains identical.
 
-Deferred: explicit factory instance(), immutable material/appearance variants (#489), additional editable copy semantics, joints, sheet metal. Current Mitcad support is unchanged. The new planner is not proof of unqualified backend capabilities.
+Reuse is confined to the active authoring owner; exact factory identity, canonical bound immutable constructor values and normalized presentation are significant. Distinct symbolic bindings are not merged by numeric equality. No process-global registry; unsupported mutable or variadic instance arguments are rejected, ordinary calls retain their behavior. A selected standalone editable root builds independently of earlier fixed instances. Direct explicit instance roots (including imported variant aliases) use the existing automatic parameter binding after genuine callable identity validation. No hidden seed occurrence. Factory colors accept Red/Blue and #RRGGBB; existing handle color rules unchanged. Different presentation variants are separate definitions, not an asserted native shared BRep across colors.
 
-## Evidence and risk
+#493: reuse the existing qualified applied additive pattern predicate for shell history continuity; exact current native face observation remains mandatory, with ambiguity rejected. No blanket permission for other patterns or arbitrary face picks. #494: investigate actual native telemetry with tiny independent probes; no synthetic counts or relaxation of consumer checks.
 
-Compact native box/mirror/copy matrix, nested sketch mirror/extrude and rotated copy-of-copy verify actual native identity, volume, bounds, saved reopen and applicable parameter edits. Focused a446f415 / 47550342614 green (102 native). Independent catalog diagnostic 47550441446 green with original interleaved code across all four HUB75 variants; consumer migration and publishing independent. No full catalog in Forge CI. Required full S99 primary gate and permanent archive remain pending.
+## Deferred / limits
+
+Explicit joint semantics, sheet metal and broader symbolic copy history remain separate. Mitcad assembly capability is not broadened. No native telemetry reporting change without upstream contract evidence. Actual consumer migration and publishing remain independently owned.
+
+## Qualification
+
+Source 267b0dcf / 47556053530 passed 1362 unit, 69 integration, 272 tooling (9 skipped), 5 architecture and API/docs checks, 80.6 s. Exact focused native and final full primary evidence remain required; do not treat candidate as accepted or modify S99 archive.
