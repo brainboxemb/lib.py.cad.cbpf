@@ -702,7 +702,12 @@ class Shape:
                 "model_definition",
             )
         intent = SheetFoldIR(
-            self._intent, (line[0], line[1]), dimension_value(angle), fixed, position, flip
+            self._intent,
+            (line[0], line[1]),
+            dimension_value(angle),
+            fixed,
+            position,
+            flip,
         )
         result = Shape(ShapeIR(intent, name=self.name))
         register(result, self)

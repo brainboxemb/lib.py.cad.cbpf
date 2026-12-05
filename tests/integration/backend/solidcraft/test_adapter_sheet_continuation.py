@@ -101,9 +101,7 @@ def test_adapter_edge_flange_saved_edits(native_case, native_session, native_que
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
         assert not any(c["command"] == "solid.extrude" for c in commands)
-        base, edge = [
-            c["params"] for c in commands if c["command"] == "sheet.flange"
-        ]
+        base, edge = [c["params"] for c in commands if c["command"] == "sheet.flange"]
         assert base["rule"] == "Sheet Rule"
         assert edge == {
             "type": "edge",
@@ -139,9 +137,7 @@ def _blank(depth):
 
 
 def _edit(backend, query, name, value):
-    response = query(
-        backend, "parameters.change", {"name": name, "expression": value}
-    )
+    response = query(backend, "parameters.change", {"name": name, "expression": value})
     assert response["errors"] == [], name
 
 

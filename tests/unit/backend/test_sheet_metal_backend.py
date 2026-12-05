@@ -208,8 +208,13 @@ def test_fold_plan_binds_actual_receiver_and_line():
     assert command.to_dict() == {
         "command": "sheet.fold",
         "params": {
-            "body": "actual-sheet", "angle": "angle_deg", "position": "centerline",
-            "flip": False, "fixed": [-30, 0, 0], "sketch": 17, "curve": "curve9",
+            "body": "actual-sheet",
+            "angle": "angle_deg",
+            "position": "centerline",
+            "flip": False,
+            "fixed": [-30, 0, 0],
+            "sketch": 17,
+            "curve": "curve9",
         },
     }
 
@@ -232,13 +237,17 @@ def test_edge_flange_plan_preserves_exact_receiver_and_defaults():
     assert [step.target for step in plan] == [None, 0, 1]
     assert sum(step.sheet is not None for step in plan) == 1
     assert plan[1].command.bind("sheet", None).to_dict()["params"]["points"] == [
-        [20, -20, 0], [20, 20, 0]
+        [20, -20, 0],
+        [20, 20, 0],
     ]
     assert plan[2].command.bind("sheet", None).to_dict() == {
         "command": "sheet.flange",
         "params": {
-            "type": "edge", "body": "sheet", "edges": [[20, 0, 20]],
-            "height": "height_mm", "angle": 90,
+            "type": "edge",
+            "body": "sheet",
+            "edges": [[20, 0, 20]],
+            "height": "height_mm",
+            "angle": 90,
         },
     }
     negative = ShapeIR(SheetEdgeFlangeIR(sheet, ((40, 0, 2),), 20, -90))
@@ -258,7 +267,9 @@ def test_sheet_continuation_requires_exact_changed_body():
         )
     )
     folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
-    command = ShapeTranslator().translate(ModelIR((folded,)))[1].command.bind("Sheet", None)
+    command = (
+        ShapeTranslator().translate(ModelIR((folded,)))[1].command.bind("Sheet", None)
+    )
     observed = {
         "bodies": ["Sheet"],
         "created_bodies": [],
@@ -267,8 +278,12 @@ def test_sheet_continuation_requires_exact_changed_body():
         "feature": 11,
     }
     args = {
-        "target": "Sheet", "tool": None, "live": {"Sheet"}, "completed": set(),
-        "expected_name": None, "native_owner": None,
+        "target": "Sheet",
+        "tool": None,
+        "live": {"Sheet"},
+        "completed": set(),
+        "expected_name": None,
+        "native_owner": None,
     }
     transition = validate_transition(command, observed, **args)
     assert transition.identities == ("Sheet",)

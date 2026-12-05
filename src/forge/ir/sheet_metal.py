@@ -205,7 +205,12 @@ class SheetEdgeFlangeIR(SourceOperationIR):
         if self.height_from not in (None, "outer", "inner", "tangent"):
             raise _invalid("Expected outer, inner or tangent flange height origin.")
         if self.position not in (
-            None, "inside", "outside", "middle", "material_outside", "tangent"
+            None,
+            "inside",
+            "outside",
+            "middle",
+            "material_outside",
+            "tangent",
         ):
             raise _invalid("Invalid sheet flange position.")
         if not isinstance(self.flip, bool):
@@ -239,7 +244,11 @@ def _fixed_point(point: object, *, xyz: bool = False) -> XYZ:
     if not isinstance(point, (list, tuple)) or len(point) not in (
         (3,) if xyz else (2, 3)
     ):
-        raise _invalid("Expected a fixed XYZ point." if xyz else "Expected a fixed XY or XYZ point.")
+        raise _invalid(
+            "Expected a fixed XYZ point."
+            if xyz
+            else "Expected a fixed XY or XYZ point."
+        )
     try:
         return (
             coordinate(point[0], "x"),
@@ -252,7 +261,9 @@ def _fixed_point(point: object, *, xyz: bool = False) -> XYZ:
 
 def _angle(value: ScalarValue) -> ScalarValue:
     try:
-        initial = coordinate(scalar_value(value) if isinstance(value, ScalarIR) else value, "angle")
+        initial = coordinate(
+            scalar_value(value) if isinstance(value, ScalarIR) else value, "angle"
+        )
     except ForgeError as error:
         raise _invalid("Expected a finite sheet angle.") from error
     if initial == 0 or abs(initial) >= 180:

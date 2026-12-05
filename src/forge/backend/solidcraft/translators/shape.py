@@ -190,7 +190,9 @@ class ShapeTranslator:
             or commands[0].tool is not None
             or any(
                 step.sheet is not None
-                or not isinstance(step.command, (SheetFoldCommand, SheetEdgeFlangeCommand))
+                or not isinstance(
+                    step.command, (SheetFoldCommand, SheetEdgeFlangeCommand)
+                )
                 or step.target != index - 1
                 or step.tool is not None
                 for index, step in enumerate(commands[1:], 1)

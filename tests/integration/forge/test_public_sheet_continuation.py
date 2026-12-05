@@ -11,7 +11,11 @@ import yaml
     "VER-SC-SHEET-CONTINUATION-EXAMPLE", id="TEST-SC-SHEET-CONTINUATION-EXAMPLE"
 )
 def test_documented_sheet_continuation(
-    case, native_case, forge_session, native_query, snapshot_examples,
+    case,
+    native_case,
+    forge_session,
+    native_query,
+    snapshot_examples,
     write_model_evidence,
 ):
     """Given: A canonical fold or flange example and independently authored IR.
