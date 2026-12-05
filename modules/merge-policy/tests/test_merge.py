@@ -1,18 +1,13 @@
 """Offline behavioral tests for the repository-owned merge gate."""
 
 from copy import deepcopy
-import importlib.util
 import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location(
-    "forge_merge_policy", Path(__file__).with_name("merge.py")
-)
-policy = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(policy)
+from forge_dev_merge_policy import merge as policy
 
 REPO = "owner/forge"
 BASE = "a" * 40
