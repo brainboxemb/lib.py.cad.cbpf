@@ -56,6 +56,8 @@ For each source/mode in A, document current evidence: frontend structural succes
 
 ## V3. Regression and delivery gates
 
+These gates apply at a coherent acceptance milestone, not at each individual work unit. See [implementation plan](06-implementation-plan.md) for exact focused checkpoints, existing collection names, source-only feedback and the proposed M1–M4 grouping. Do not run full native or historical suites per local edit; existing required ready/permanent qualification remains unchanged.
+
 1. Before coding: accepted base SHA, reviewed DSD, approved numbered change and design-impact record; capture existing example IR and normalized plans from exact baseline. Check active PRs and test ownership. Record production parity baseline 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 2. Work only on approved issue branch. Use existing pyproject ruff formatting/lint and mypy settings, static architecture gate, targeted pytest unit and source tests. Do not alter style gates to allow violations. Static import allowlists are explicit; update only for reviewed new dependencies, preserve layer checks.
 3. Run focused native acceptance only after cheap gates pass; use existing build.yml/layer mechanism and native fixtures. Add primary inventory only for new accepted tests, no duplicate basenames. Use existing CI run configuration from accepted base, not copied stale step0096 config.

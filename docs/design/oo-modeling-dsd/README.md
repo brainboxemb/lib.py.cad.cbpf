@@ -7,6 +7,8 @@ Read the [audit](../oo-modeling-architecture-audit-20261205.md) for evidence and
 
 ## Implementation packages
 
+Read [external architecture evidence and decisions](05-external-evidence.md) and [implementation plan with focused test checkpoints](06-implementation-plan.md) before assigning any work. The latter is normative for sequencing and test scope: micro-changes use cheap targeted tests; native feedback is grouped, and full required qualification is reserved for coherent ready/permanent milestone boundaries. It does not relax existing CI gates. Its proposed M1–M4 grouping supersedes illustrative sequencing in L/A–E, subject to approval.
+
 | Order | Specification | Work | Prerequisite |
 | --- | --- | --- | --- |
 | 0 | [L — package layout and backend boundary](00-package-structure.md) | Explicit backend/core, domain mapping and staged moves | Design approval; L0 before A, L1 alongside later extraction |
