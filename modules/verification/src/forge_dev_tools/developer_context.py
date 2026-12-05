@@ -25,7 +25,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument(
-        "--id", required=True, help="API ID, family, symbol, SPEC/BKS/VER/TEST ID or node ID"
+        "--id",
+        required=True,
+        help="API ID, family, symbol, SPEC/BKS/VER/TEST ID or node ID",
     )
     parser.add_argument("--format", choices=("md", "json", "yaml"), default="md")
     parser.add_argument("--evidence", type=Path, help="Optional retained step evidence")
@@ -79,8 +81,7 @@ def select_context(
         for row in specs["verifications"]
         if query == row["id"]
         or any(
-            test["id"] in test_seeds and row["id"] in test["verifies"]
-            for test in tests
+            test["id"] in test_seeds and row["id"] in test["verifies"] for test in tests
         )
     }
     contract_seeds = {
@@ -152,7 +153,9 @@ def select_context(
         )
     return {
         "query": query,
-        "seeds": sorted(api_seeds | family_seeds | test_seeds | direct | contract_seeds),
+        "seeds": sorted(
+            api_seeds | family_seeds | test_seeds | direct | contract_seeds
+        ),
         "api": [row for row in api if row["id"] in api_ids],
         "families": [
             {
@@ -267,7 +270,9 @@ def _identity(root: Path) -> dict[str, Any]:
 def _requirements(root: Path, clauses: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ids = {identifier for row in clauses for identifier in row.get("refines", [])}
     docs = documentation_root(root)
-    path = docs / ("requirements/README.md" if docs.name == "dhf" else "requirements.md")
+    path = docs / (
+        "requirements/README.md" if docs.name == "dhf" else "requirements.md"
+    )
     if not path.is_file():
         return []
     rows = []
@@ -324,7 +329,11 @@ def _evidence(
         or manifest.get("step") != revision["step"]
         or report.get("step") != revision["step"]
     ):
-        return {"state": "stale", "source_sha": sha, "reason": "Not exact clean checkout"}
+        return {
+            "state": "stale",
+            "source_sha": sha,
+            "reason": "Not exact clean checkout",
+        }
     if report.get("schema") != 1:
         raise ValueError("Unsupported verification evidence schema")
     observed = {row["id"]: row for row in report["tests"]}
