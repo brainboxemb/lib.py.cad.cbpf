@@ -27,3 +27,24 @@ their own original tools layout.
 The relocation map is in `test-relocation.json`; this records ownership
 and maps original tooling test paths to their new paths without changing
 the test assertions. Current and history Hugo projects live under site/.
+
+## Independent tests (no CAD runtime)
+
+The Independent Python modules workflow runs each distribution in a clean
+virtual environment with its own dependency closure. PR jobs run in parallel;
+manual dispatch selects exactly one module or all. The workflow retains
+separate test evidence for each owner. This is supplementary feedback, not a
+substitute for the full primary qualification or accepted snapshot evidence.
+
+For example, from the repository root in a fresh virtual environment:
+
+~~~sh
+python -m pip install ./modules/common ./modules/documentation[test]
+python -m pytest modules/documentation/tests
+~~~
+
+Pages additionally installs verification and archive, but never build or Forge.
+Tests that exercise a build integration (including the existing qualification
+scope/model-collection plugin tests) belong to build, not verification.
+The owner-only merge policy is invoked from the trusted default-branch source;
+its standard-library tests also remain in the primary qualification gate.

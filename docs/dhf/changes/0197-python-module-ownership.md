@@ -59,3 +59,21 @@ archive/common dependencies. Workflows which check out an older immutable
 source retain their original tools bootstrap. Use explicit module source
 paths where no install is needed. Move native-test-weights.json to build.
 Current and history Hugo roots remain under site, outside Python modules.
+
+## Independent qualification checkpoints
+
+- Preserve the exact qualified dependency pins and first pass the focused
+  source-only primary qualification (static/unit/integration/docs).
+- Exercise each installed module in a fresh environment with only its
+  dependency closure; the independent read-only workflow exposes separate
+  results and manual single-module selection. Pages must not install build.
+  The existing qualification scope test exercises the build-owned model
+  collection plugin, so retain its complete test file under build ownership.
+- Relocate merge-policy implementation byte-for-byte; only the test import
+  and workflow bootstrap change. Keep the existing primary gate and trusted
+  default-branch checkout. Do not edit main as part of this dev candidate.
+- Check all prior JUnit cases with the relocation map, independently render
+  Pages, then run full primary once on the final candidate and verify the
+  immutable S97 snapshot and build/dev evidence refs after policy integration.
+- The chapter-oriented specification presentation is a subsequent work
+  package. Preserve existing specification IDs and source files in this change.
