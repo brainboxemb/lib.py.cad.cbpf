@@ -1,6 +1,6 @@
 # Proposal — Documentation as a development system
 
-Status: **maintainer authorized D1–D3 exploration, 2026-12-05; final design/adoption not approved**. Related:
+Status: **maintainer authorized D1–D3 exploration and D4 output-first delivery, 2026-12-05; final qualification pending**. Related:
 #374, #479, Changes 0188, 0190, 0201 and 0203. This proposal is not a
 second current contract, a new milestone or a request to change product
 code. The existing accepted documentation remains authoritative.
@@ -413,3 +413,15 @@ Do not expand the Hugo migration into a source-layout redesign before
 D0–D3. Independent previously approved presentation work can continue
 where it does not prejudge the authoring design. The maintainer's continuation authorizes the bounded D1–D3 pilot. Final
 layout, workflow ratchet and broad adoption still require review.
+
+## D4 delivery decision (maintainer-approved)
+
+The normal agent entry point is the generated Markdown bundle at
+`build/dev:agent/index.md`, discovered through the active source AGENTS.md.
+PRs create a read-only candidate artifact at their exact head SHA. Permanent
+dev publication occurs after qualification/archive, or on Markdown-only
+delivery, and replaces only agent/. The existing build evidence is not
+rewritten. The initial bundle covers public operation topics, declared test
+reverse navigation and canonical architecture/workflow links. Source-only
+context and observed evidence remain separate. Human Hugo navigation and
+per-case artifacts are a following checkpoint, not an implied result.

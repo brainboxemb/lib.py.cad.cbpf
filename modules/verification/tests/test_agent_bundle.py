@@ -68,9 +68,7 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
 
 
 def test_dirty_checkout_is_rejected_before_loading(tmp_path, monkeypatch):
-    monkeypatch.setattr(
-        agent_bundle, "checkout_identity", lambda _: {"dirty": True}
-    )
+    monkeypatch.setattr(agent_bundle, "checkout_identity", lambda _: {"dirty": True})
     with pytest.raises(ValueError, match="clean GitHub"):
         agent_bundle.build_bundle(ROOT, tmp_path / "agent")
     assert not (tmp_path / "agent").exists()

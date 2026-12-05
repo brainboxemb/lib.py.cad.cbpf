@@ -1,6 +1,21 @@
 # Agent guidance
 
-Read this file and README.md, docs/notes/plan.md, docs/notes/handoff.md, docs/dhf/requirements/README.md, docs/dhf/architecture/README.md and docs/dhf/risks/design-impact.md on the active development track before implementation. The default authoritative working track is dev; use exp or another named track only when explicitly selected. Inspect live issues and PRs. If an explicitly selected new track is not initialized, read its approved baseline proposal.
+Read this file first. The default authoritative working track is dev; use exp or another named track only when explicitly selected. Inspect live issues and PRs.
+
+For a feature, change, review or debug request on dev, start at the generated
+[developer documentation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/build/dev/agent/index.md).
+Read its source SHA before following the relevant topic. The generated view is
+read-only and source-only: it does not establish that a test passed. Work in
+the actual source checkout and read the linked authoritative files before
+editing. If the bundle is missing or stale, use the current source files;
+do not change branches or install a context tool just to read documentation.
+A local source-context query is optional for uncommitted changes.
+
+Read README.md, docs/notes/plan.md and docs/notes/handoff.md for active-track
+governance. Use the topic's links to the relevant requirements, architecture
+and design-impact records; read the current architecture and risk constraints
+before changes that affect them. If an explicitly selected new track is not
+initialized, read its approved baseline proposal.
 
 Follow [meta.cad.solidcraft](https://github.com/brainboxemb/meta.cad.solidcraft/tree/main):
 [Python coding style](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/python-coding-style.md),

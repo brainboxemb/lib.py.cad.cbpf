@@ -297,3 +297,16 @@ This demonstrates why a developer/debug entry point must not require formal trac
 ### Design checkpoint
 
 Keep one extracted context with task-sized views, avoid moving the canonical source hierarchy prematurely, and distinguish human navigation from machine serialization. A generated output-first task index/bundle, independently timed agent tasks, actual tokenizer counts, a human participant walkthrough and supported case-level debugging remain unproven. The current prototype has experimental rendering variants and repeats whole-inventory extraction; consolidate with the existing impact tooling and separate expensive benchmarks from ordinary regressions before adoption. Draft PR only; no product changes, new permanent gates, or accepted evidence modifications.
+
+## D4.1 output-first preview — verified run
+
+PR head `98e12d11e368e56cb3c022c856e55f2107f2d1c5`: independent [agent
+preview run 47562628411](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47562628411)
+succeeded at the exact candidate S100 source, generating 146 public topics
+and 235 declared test entries. Artifact 15950357854, 427,402 compressed bytes.
+The independent verification job on the S101 merge candidate reported 40
+passed in 23.86 s (run 47562628391). The primary static check rejected two
+formatting differences, corrected in the next commit; no gates relaxed.
+The PR source is synchronized with the observed S101 dev revision before
+further qualification. This preview is generated source context, not an
+agent performance benchmark or accepted native result.

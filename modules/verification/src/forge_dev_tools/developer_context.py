@@ -117,6 +117,36 @@ def context_from_inventory(
     return result
 
 
+def checkout_identity(root: Path) -> dict[str, Any]:
+    """Identify the exact source checkout and optional GitHub repository."""
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+    if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
+        raise ValueError("Context root must be the exact Git checkout root")
+    identity = {
+        "step": step_name(root),
+        "source_sha": git("rev-parse", "HEAD"),
+        "dirty": bool(git("status", "--porcelain", "--untracked-files=normal")),
+    }
+    origin = subprocess.run(
+        ["git", "remote", "get-url", "origin"],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    match = re.fullmatch(
+        r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+        r"([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+?)(?:\.git)?",
+        origin.stdout.strip(),
+    )
+    if origin.returncode == 0 and match:
+        identity["repository_url"] = "https://github.com/" + match.group(1)
+    return identity
+
+
 def select_context(
     query: str,
     api: list[dict[str, Any]],
@@ -447,35 +477,6 @@ def _binding(root: Path, package: Any, symbol: str) -> dict[str, Any]:
 
 def _api_path(identifier: str) -> str:
     return "api/modeling/" + identifier.replace(".", "/") + ".yml"
-
-
-def checkout_identity(root: Path) -> dict[str, Any]:
-    """Identify the exact source checkout and optional GitHub repository."""
-    def git(*args: str) -> str:
-        return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
-
-    if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
-        raise ValueError("Context root must be the exact Git checkout root")
-    identity = {
-        "step": step_name(root),
-        "source_sha": git("rev-parse", "HEAD"),
-        "dirty": bool(git("status", "--porcelain", "--untracked-files=normal")),
-    }
-    origin = subprocess.run(
-        ["git", "remote", "get-url", "origin"],
-        cwd=root,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    match = re.fullmatch(
-        r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
-        r"([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+?)(?:\.git)?",
-        origin.stdout.strip(),
-    )
-    if origin.returncode == 0 and match:
-        identity["repository_url"] = "https://github.com/" + match.group(1)
-    return identity
 
 
 def _source_lines(

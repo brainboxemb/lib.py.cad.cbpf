@@ -80,6 +80,7 @@ jobs:
       actions: write
     outputs:
       evidence_sha: ${{ steps.publish.outputs.evidence_sha }}
+      software: ${{ steps.changes.outputs.software }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -102,7 +103,7 @@ jobs:
           evidence_sha="$(python -m forge_dev_tools.publish_evidence)"
           echo "evidence_sha=$evidence_sha" >> "$GITHUB_OUTPUT"
       - name: Request independent Pages publication
-        if: steps.changes.outputs.software == 'true'
+        if: steps.changes.outputs.software == 'true' && github.ref_name != 'dev'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -140,3 +141,44 @@ jobs:
     with:
       source_sha: ${{ github.sha }}
       evidence_sha: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+
+  publish-agent:
+    needs: [qualify-and-publish, archive-accepted]
+    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.archive-accepted.result == 'success' || needs.archive-accepted.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install source-only dependencies
+        run: python -m pip install ./modules/{common,documentation,verification}
+      - name: Publish agent reading surface
+        run: python -m forge_dev_tools.publish_agent
+
+  request-dev-pages:
+    # Let agent publication settle before Pages pins build/dev. A failed
+    # agent job must not prevent the existing independent Pages delivery.
+    needs: [qualify-and-publish, publish-agent]
+    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.software == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Request independent Pages publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVIDENCE_SHA: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+        shell: bash
+        run: |
+          renderer=main
+          if [[ -n "$EVIDENCE_SHA" ]]; then renderer=dev; fi
+          if ! gh workflow run pages.yml --ref "$renderer" --repo "$GITHUB_REPOSITORY"; then
+            echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
+          fi
