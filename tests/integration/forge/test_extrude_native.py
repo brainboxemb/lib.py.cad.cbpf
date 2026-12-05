@@ -59,7 +59,9 @@ def test_native_extrusion(case, volume, minimum, maximum, native_case, native_qu
         with fresh:
             native_query(reopened, "doc.open", {"path": str(design.resolve())})
             after = fresh.measure()
-            after_sketch = native_query(reopened, "sketch.inspect", {"sketch": sketch_id})
+            after_sketch = native_query(
+                reopened, "sketch.inspect", {"sketch": sketch_id}
+            )
             after_history = native_query(
                 reopened, "document.inspect", {"timeline": "summary"}
             )
@@ -131,7 +133,6 @@ def _matches(bodies, volume, minimum, maximum):
         and bodies[0].minimum == pytest.approx(minimum, abs=1e-6)
         and bodies[0].maximum == pytest.approx(maximum, abs=1e-6)
     )
-
 
 
 def _write(path, value):
