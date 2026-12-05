@@ -24,7 +24,9 @@ def main() -> None:
     """Read current contracts, without a native build or product import."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
-    parser.add_argument("--id", required=True, help="API ID, family, symbol or TEST ID")
+    parser.add_argument(
+        "--id", required=True, help="API ID, family, symbol, SPEC/BKS/VER/TEST ID or node ID"
+    )
     parser.add_argument("--format", choices=("md", "json", "yaml"), default="md")
     parser.add_argument("--evidence", type=Path, help="Optional retained step evidence")
     args = parser.parse_args()
@@ -81,9 +83,15 @@ def select_context(
             for test in tests
         )
     }
-    if not (api_seeds or family_seeds or test_seeds or direct):
+    contract_seeds = {
+        row["id"]
+        for family in specs["families"]
+        for row in family["specifications"]
+        if query == row["id"]
+    } | {row["id"] for row in specs["backends"] if query == row["id"]}
+    if not (api_seeds or family_seeds or test_seeds or direct or contract_seeds):
         raise ValueError(f"No mapped context for {query}; impact is unknown")
-    direct_targets = {
+    direct_targets = contract_seeds | {
         target
         for row in specs["verifications"]
         if row["id"] in direct
@@ -139,10 +147,12 @@ def select_context(
     if missing := verification_ids - {
         identifier for row in selected_tests for identifier in row["verifies"]
     }:
-        warnings.append("Unmapped verification obligations: " + ", ".join(sorted(missing)))
+        warnings.append(
+            "Unmapped verification obligations: " + ", ".join(sorted(missing))
+        )
     return {
         "query": query,
-        "seeds": sorted(api_seeds | family_seeds | test_seeds | direct),
+        "seeds": sorted(api_seeds | family_seeds | test_seeds | direct | contract_seeds),
         "api": [row for row in api if row["id"] in api_ids],
         "families": [
             {
@@ -183,7 +193,10 @@ def _api_records(
     root: Path, operations: list[dict[str, Any]], geometry: dict[str, dict[str, Any]]
 ) -> list[dict[str, Any]]:
     package: Any = griffe.load(
-        "forge", search_paths=[root / "src"], allow_inspection=False, resolve_aliases=True
+        "forge",
+        search_paths=[root / "src"],
+        allow_inspection=False,
+        resolve_aliases=True,
     )
     bindings = yaml.safe_load((root / "api-bindings.yml").read_text(encoding="utf-8"))
     rows = []
@@ -197,7 +210,9 @@ def _api_records(
                 "summary": op.get("summary", op["description"]),
                 "implementation": [
                     _binding(root, package, symbol)
-                    for symbol in bindings["operations"].get(identifier, {}).get("symbols", [])
+                    for symbol in bindings["operations"]
+                    .get(identifier, {})
+                    .get("symbols", [])
                 ],
                 "examples": [
                     {
@@ -277,7 +292,10 @@ def _reading(root: Path) -> list[dict[str, str]]:
         (root / "AGENTS.md", "Development and approval rules"),
         (docs / "architecture/README.md", "Architecture and ownership boundaries"),
         (docs / "architecture/testing.md", "Test ownership and independent proof"),
-        (docs / "risks/design-impact.md", "Current design constraints and deferred decisions"),
+        (
+            docs / "risks/design-impact.md",
+            "Current design constraints and deferred decisions",
+        ),
     ]
     return [
         {"source": path.relative_to(root).as_posix(), "reason": reason}
@@ -290,7 +308,10 @@ def _evidence(
     directory: Path | None, revision: dict[str, Any], tests: list[dict[str, Any]]
 ) -> dict[str, Any]:
     if directory is None:
-        return {"state": "unavailable", "reason": "Source-only query; no observed results"}
+        return {
+            "state": "unavailable",
+            "reason": "Source-only query; no observed results",
+        }
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     report = json.loads(
         (directory / "tests/verification.json").read_text(encoding="utf-8")
@@ -304,13 +325,20 @@ def _evidence(
         or report.get("step") != revision["step"]
     ):
         return {"state": "stale", "source_sha": sha, "reason": "Not exact clean checkout"}
+    if report.get("schema") != 1:
+        raise ValueError("Unsupported verification evidence schema")
     observed = {row["id"]: row for row in report["tests"]}
+    if len(observed) != len(report["tests"]):
+        raise ValueError("Duplicate observed test identity")
     selected = []
     for test in tests:
         row = observed.get(test["id"])
         if row is None:
             continue
-        if any(row.get(key) != test[key] for key in ("source", "function", "verifies", "line")):
+        if any(
+            row.get(key) != test[key]
+            for key in ("source", "function", "verifies", "line")
+        ):
             raise ValueError(f"Evidence declaration differs: {test['id']}")
         selected.append({"id": row["id"], "cases": row["cases"]})
     diagnostic = (
@@ -347,10 +375,11 @@ def _markdown(value: Any, depth: int = 0) -> Iterable[str]:
                 identifier = item.get("id", item.get("key", item.get("symbol")))
                 if identifier:
                     yield f"{prefix}- **{identifier}**"
+                    identity_key = next(
+                        key for key in ("id", "key", "symbol") if key in item
+                    )
                     yield from _markdown(
-                        {key: val for key, val in item.items() if key != (
-                            "id" if "id" in item else "key" if "key" in item else "symbol"
-                        )},
+                        {key: val for key, val in item.items() if key != identity_key},
                         depth + 1,
                     )
                 else:
