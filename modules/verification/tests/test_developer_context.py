@@ -163,6 +163,20 @@ def test_source_and_parameterized_case_queries() -> None:
     assert any("unknown" in warning for warning in unmapped["warnings"])
 
 
+def test_unmarked_native_diagnostic_has_source_without_invented_contract() -> None:
+    node = (
+        "tests/integration/forge/test_component_instances_native.py"
+        "::test_path_cut_and_linked_placement_parameter_telemetry"
+    )
+    context = source_context(ROOT, node)
+    assert context["unmapped_test"]["test"] == node.split("::")[-1]
+    assert context["unmapped_test"]["line"] > 0
+    assert "Given:" in context["unmapped_test"]["contract"]
+    assert context["tests"] == context["verifications"] == []
+    assert any("Unmarked test" in warning for warning in context["warnings"])
+    assert context["evidence"]["state"] == "unavailable"
+
+
 def test_markdown_links_use_exact_clean_revision() -> None:
     context = {
         "query": "box",
