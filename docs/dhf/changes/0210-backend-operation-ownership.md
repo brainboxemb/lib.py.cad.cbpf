@@ -87,3 +87,5 @@ Exact B1/B2a source checkpoint 618fa9b4 / 47559142650 GREEN: 1367 unit, 69 integ
 ## C1 checkpoint (independent preparation)
 
 Extract the existing pure body response validator verbatim into results.py; backend retains the exact private alias and valid/invalid behavior. Add explicit response matrix for new, combine, mirror-dependent removal and move, preserving document-level body list scope; corrupted lists, missing/foreign effects, collisions and dependent mirror mismatch reject. No schema expansion, stricter feature-ID rule or query change. This is independent of remaining Boolean lowering; integrate after the current source checkpoint.
+
+B2b/B3a run 47559402855 stopped at two formatting differences after lint passed, no CAD. Correct exact formatter feedback. Combine independent C1 pure extraction and response matrix in the next source checkpoint, then proceed to Boolean lowering and atomic transition work.

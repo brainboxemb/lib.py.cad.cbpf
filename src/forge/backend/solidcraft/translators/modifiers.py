@@ -239,9 +239,7 @@ def _face_pair(
     )
 
 
-def _named_origin(
-    context: PlanContext, source: int
-) -> tuple[int, tuple[Matrix4, ...]]:
+def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4, ...]]:
     """Trace exact target history and retain only supported rigid transforms."""
     transforms: list[Matrix4] = []
     while True:

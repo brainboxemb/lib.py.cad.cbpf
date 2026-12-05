@@ -10,27 +10,59 @@ from forge.shared.diagnostics import ForgeError
     ("target", "tool", "live", "move", "dependent", "response", "expected"),
     [
         (
-            None, None, {"Existing"}, False, None,
-            {"created_bodies": ["New"], "changed_bodies": [], "removed_bodies": [],
-             "bodies": ["Existing", "New", "OtherOwner"]},
+            None,
+            None,
+            {"Existing"},
+            False,
+            None,
+            {
+                "created_bodies": ["New"],
+                "changed_bodies": [],
+                "removed_bodies": [],
+                "bodies": ["Existing", "New", "OtherOwner"],
+            },
             ("New",),
         ),
         (
-            "Target", "Tool", {"Target", "Tool"}, False, None,
-            {"created_bodies": [], "changed_bodies": ["Target"],
-             "removed_bodies": ["Tool"], "bodies": ["Target", "OtherOwner"]},
+            "Target",
+            "Tool",
+            {"Target", "Tool"},
+            False,
+            None,
+            {
+                "created_bodies": [],
+                "changed_bodies": ["Target"],
+                "removed_bodies": ["Tool"],
+                "bodies": ["Target", "OtherOwner"],
+            },
             ("Target",),
         ),
         (
-            "Source", None, {"Source", "Mirror"}, False, "Mirror",
-            {"created_bodies": [], "changed_bodies": ["Mirror"],
-             "removed_bodies": ["Source"], "bodies": ["Mirror", "OtherOwner"]},
+            "Source",
+            None,
+            {"Source", "Mirror"},
+            False,
+            "Mirror",
+            {
+                "created_bodies": [],
+                "changed_bodies": ["Mirror"],
+                "removed_bodies": ["Source"],
+                "bodies": ["Mirror", "OtherOwner"],
+            },
             (),
         ),
         (
-            "Target", None, {"Target"}, True, None,
-            {"created_bodies": [], "changed_bodies": ["Target"],
-             "removed_bodies": [], "bodies": ["Target", "OtherOwner"]},
+            "Target",
+            None,
+            {"Target"},
+            True,
+            None,
+            {
+                "created_bodies": [],
+                "changed_bodies": ["Target"],
+                "removed_bodies": [],
+                "bodies": ["Target", "OtherOwner"],
+            },
             ("Target",),
         ),
     ],
@@ -42,7 +74,9 @@ def test_result_bodies_accept_exact_effects(
     When: Validate it against the earlier owner-local handles.
     Then: Retain the expected result without treating other owners as live.
     """
-    assert result_bodies(response, target, tool, live, move, dependent=dependent) == expected
+    assert (
+        result_bodies(response, target, tool, live, move, dependent=dependent) == expected
+    )
 
 
 @pytest.mark.parametrize(
@@ -89,6 +123,10 @@ def test_dependent_mirror_removal_cannot_change_an_unrelated_body():
     }
     with pytest.raises(ForgeError, match="update its target"):
         result_bodies(
-            response, "Source", None, {"Source", "Mirror", "Alien"},
-            False, dependent="Mirror",
+            response,
+            "Source",
+            None,
+            {"Source", "Mirror", "Alien"},
+            False,
+            dependent="Mirror",
         )

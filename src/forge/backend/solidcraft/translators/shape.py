@@ -415,9 +415,7 @@ class ShapeTranslator:
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
             )
-        if isinstance(
-            geometry, (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR)
-        ):
+        if isinstance(geometry, (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR)):
             return plan_transform(
                 shape, geometry, position, _PlanContext(self, commands, copies)
             )
