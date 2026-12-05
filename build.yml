@@ -1,7 +1,5 @@
 schema: 1
 branch: step/0097-static-assemblies
 steps: [step0097]
-layers: [static, unit, integration, backend]
-run_strategy: continue-on-error
-model_collections: [s97-assemblies]
-risk_reason: "Exploratory S97 static ownership and native body identity #473; broad backend changes require complete primary qualification before merge."
+layers: [static, unit, integration, docs, backend]
+run_strategy: fail-fast
