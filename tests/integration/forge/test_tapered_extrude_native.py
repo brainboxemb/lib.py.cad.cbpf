@@ -66,18 +66,27 @@ def _verify(forge, backend, query, height, angle):
         and face["plane_normal"][2] == pytest.approx(1)
         and face["point"][2] == pytest.approx(height)
     ]
-    assert top["area_mm2"] == pytest.approx(
+    assert top["area"] == pytest.approx(
         (60 + 2 * delta) * (40 + 2 * delta), rel=1e-7
     )
 
 
 @pytest.mark.verifies("VER-TAPERED-BOX-NATIVE", id="TEST-TAPERED-BOX-NATIVE")
 def test_tapered_box_saved_edits(native_case, forge_session, native_query):
+    """Given: A top-corner anchored rectangular base with drafted upper walls.
+    When: Save, reopen and edit total height and top inset.
+    Then: The exact native join, volume and outer anchor remain associative.
+    """
     height = Parameter("height_mm", 20)
     inset = Parameter("inset_mm", 2)
     shape = TaperedBox(
-        60, 40, height, from_z=5, inset=inset,
-        anchor=Anchor.FRONT_TOP_RIGHT, name="DraftBox",
+        60,
+        40,
+        height,
+        from_z=5,
+        inset=inset,
+        anchor=Anchor.FRONT_TOP_RIGHT,
+        name="DraftBox",
     )
     output, command = native_case("tapered_box")
     design = output / "model.sc"
@@ -86,11 +95,15 @@ def test_tapered_box_saved_edits(native_case, forge_session, native_query):
         result = forge.execute(ModelIR((shape.to_ir(),)))
         assert result.created_bodies == ("DraftBox",)
         commands = [item.to_dict() for item in backend.last_commands]
-        extrusions = [item["params"] for item in commands if item["command"] == "solid.extrude"]
+        extrusions = [
+            item["params"] for item in commands if item["command"] == "solid.extrude"
+        ]
         assert len(extrusions) == 2
         assert "taper" not in extrusions[0]
         assert extrusions[1]["operation"] == "join"
-        assert not any(item["command"] in ("solid.loft", "solid.combine") for item in commands)
+        assert not any(
+            item["command"] in ("solid.loft", "solid.combine") for item in commands
+        )
         _verify_box(forge, backend, native_query, 20, 2)
         forge.save(design)
 
@@ -124,4 +137,4 @@ def _verify_box(forge, backend, query, height, inset):
         and face["plane_normal"][2] == pytest.approx(1)
         and face["point"][2] == pytest.approx(0, abs=1e-5)
     ]
-    assert top["area_mm2"] == pytest.approx((60 - 2 * inset) * (40 - 2 * inset))
+    assert top["area"] == pytest.approx((60 - 2 * inset) * (40 - 2 * inset))

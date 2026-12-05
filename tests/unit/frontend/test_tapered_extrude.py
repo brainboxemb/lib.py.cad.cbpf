@@ -89,6 +89,7 @@ def test_taper_length_parameter_is_rejected():
     ],
 )
 def test_tapered_box_authored_anchor(anchor, origin):
+    """Keep the exact receiver and symbolic dimensions at each anchor."""
     height = Parameter("height_mm", 20)
     inset = Parameter("inset_mm", 2)
     result = TaperedBox(60, 40, height, from_z=5, inset=inset, anchor=anchor)
@@ -114,5 +115,6 @@ def test_tapered_box_authored_anchor(anchor, origin):
 @pytest.mark.verifies("VER-TAPERED-BOX-PLAN", id="TEST-TAPERED-BOX-INVALID")
 @pytest.mark.parametrize(("from_z", "inset"), [(0, 2), (20, 2), (5, 0), (5, 20)])
 def test_tapered_box_invalid_dimensions(from_z, inset):
+    """Reject nonpositive and degenerate transition or inset dimensions."""
     with pytest.raises(ForgeError):
         TaperedBox(60, 40, 20, from_z=from_z, inset=inset)

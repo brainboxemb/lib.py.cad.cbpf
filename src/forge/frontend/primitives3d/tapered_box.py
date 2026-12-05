@@ -36,12 +36,12 @@ def TaperedBox(
     from forge.frontend.primitives2d.rectangle import Rectangle2D
     from forge.frontend.sketch import Sketch
 
-    l = _positive(length, "length")
+    x_size = _positive(length, "length")
     w = _positive(width, "width")
     h = _positive(height, "height")
     transition = _positive(from_z, "from_z")
     offset = _positive(inset, "inset")
-    if transition >= h or 2 * offset >= min(l, w):
+    if transition >= h or 2 * offset >= min(x_size, w):
         raise ForgeError(
             "INVALID_TAPERED_BOX",
             "Transition must be inside the height and inset below half either side.",
@@ -51,7 +51,9 @@ def TaperedBox(
         ax, ay, az = Anchor(anchor).vector
     except (TypeError, ValueError) as error:
         raise ForgeError(
-            "INVALID_TAPERED_BOX", "Expected an outer bounds Anchor.", "model_definition"
+            "INVALID_TAPERED_BOX",
+            "Expected an outer bounds Anchor.",
+            "model_definition",
         ) from error
     origin = (
         -ax * length / 2 if ax else 0,
