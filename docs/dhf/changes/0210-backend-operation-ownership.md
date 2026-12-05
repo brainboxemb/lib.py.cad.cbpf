@@ -115,3 +115,7 @@ C2/C3 independent pure tests cover component copy fallback vs standalone rejecti
 C2 normalization refinement: standard body effect lists are now captured once in immutable BodyResponse tuples, reused for typed effect checks. Rename keeps its distinct schema and demanded features retain operation-specific ID rules. Preserve the legacy result_bodies alias via the same normalized pure path. Add independent mutation-isolation proof. No added native requests.
 
 Combined source gate 47560323842 passed lint/format and stopped at two mypy assignments: inferred one-element rename tuple used by variable-length effects. Explicitly type identities as tuple[str, ...] and integrate the immutable normalized response refinement. Add canonical architecture/design-impact and existing-family VER/TEST links. No test gate weakened; source gate before native.
+
+## Final S101 preparation
+
+Allocate S101 to approved M2 and shift proposed sheet-metal/stabilization slots to S102–S105. Record S100 permanent/archive closeout on live dev only. Keep the existing 41 exact-wire solid examples and assembly fixtures unchanged. No collection restriction in the final primary gate, because broad planner and executor changes affect nearly all primary families; skip a redundant focused native run after complete source acceptance. Candidate remains unaccepted until full exact-head/current-base and governed permanent/archive gates.
