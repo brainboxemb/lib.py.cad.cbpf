@@ -67,3 +67,32 @@ def test_bundle_and_route_compatibility(tmp_path: Path) -> None:
         compare_families(before, after, ["../outside"])
     with pytest.raises(ValueError, match="duplicate family inventory"):
         compare_families(before, after, [KEY, KEY])
+
+
+def test_verification_summary_and_cases_cannot_change(tmp_path: Path) -> None:
+    before, after = tmp_path / "before", tmp_path / "after"
+    record = (
+        '<details class="forge-record"><summary>'
+        '<span class="forge-status forge-status-ok">1 passed</span></summary>'
+        '<div id="ver-box"><table><tr><td>test_box[1]</td>'
+        '<td><a href="report.xml">passed</a></td></tr></table></div></details>'
+    )
+    body = BODY.replace("</pre></div>", "</pre>" + record + "</div>")
+    _write(before, body)
+    _write(after, body)
+    assert compare_families(before, after, [KEY]) == []
+    _write(after, body.replace("1 passed", "1 failed"))
+    assert any(
+        "changed verification summary ver-box" in error
+        for error in compare_families(before, after, [KEY])
+    )
+    _write(after, body.replace(">passed</a>", ">failed</a>"))
+    assert any(
+        "changed verification cases ver-box" in error
+        for error in compare_families(before, after, [KEY])
+    )
+    _write(after, body.replace("test_box[1]", "test_box[2]"))
+    assert any(
+        "changed verification cases ver-box" in error
+        for error in compare_families(before, after, [KEY])
+    )
