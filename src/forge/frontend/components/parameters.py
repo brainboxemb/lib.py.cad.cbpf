@@ -5,6 +5,7 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from enum import Enum
+from types import FunctionType
 from typing import Any
 
 from forge.frontend.parameters import Expression, Parameter, bind_parameter
@@ -14,6 +15,19 @@ Declaration = Callable[[Parameter], None]
 _ROOT: ContextVar[tuple[object, Declaration] | None] = ContextVar(
     "component_root", default=None
 )
+
+
+def mark_component_factory(factory: object) -> None:
+    """Mark the exact decorated callable, not a wrapper copying its attributes."""
+    setattr(factory, "_forge_component_factory", factory)
+
+
+def is_component_factory(factory: object) -> bool:
+    """Recognize only a genuine component factory without invoking user code."""
+    return (
+        isinstance(factory, FunctionType)
+        and getattr(factory, "_forge_component_factory", None) is factory
+    )
 
 
 @contextmanager

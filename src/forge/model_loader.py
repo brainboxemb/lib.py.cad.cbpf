@@ -6,10 +6,14 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
-from forge.frontend.components.parameters import select_component_root
+from forge.frontend.components.parameters import (
+    is_component_factory,
+    select_component_root,
+)
 from forge.frontend.parameters import Parameter, bind_parameter, track_num_reads
 from forge.ir.model import ModelIR
 from forge.model_parser import (
+    imported_root_calls,
     module_writes,
     parse_model_bytes,
     root_component_call,
@@ -18,10 +22,15 @@ from forge.model_parser import (
 from forge.model_preprocessor import (
     BINDING_NAME,
     COMPONENT_ROOT_BINDING_NAME,
+    IMPORTED_ROOT_BINDING_NAME,
     ROOT_BINDING_NAME,
     preprocess_model,
 )
-from forge.root_parameter_binding import bind_root_arguments, register_declaration
+from forge.root_parameter_binding import (
+    bind_root_arguments,
+    is_imported_root_function,
+    register_declaration,
+)
 from forge.shared.diagnostics import ForgeError
 
 if TYPE_CHECKING:
@@ -72,6 +81,7 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
     module_declarations: dict[str, Parameter] = {}
     root = root_function_call(tree, filename)
     component_root = root_component_call(tree, filename)
+    imported_roots = imported_root_calls(tree)
 
     def bind(name: str, value: object) -> object:
         result = bind_parameter(name, value)
@@ -103,6 +113,29 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
         ):
             return factory(*args, **kwargs)
 
+    def bind_imported_root(
+        factory: Callable[..., object],
+        line: int,
+        ambiguous: bool,
+        /,
+        *args: object,
+        **kwargs: object,
+    ) -> object:
+        component = is_component_factory(factory)
+        if not component and not is_imported_root_function(factory):
+            return factory(*args, **kwargs)
+        if ambiguous:
+            error = ForgeError(
+                "AMBIGUOUS_MODEL_ROOT",
+                "The explicit model and its root declaration must not be rebound.",
+                "model_load",
+            )
+            error.locate(filename, line)
+            raise error
+        if component:
+            return bind_component_root(factory, *args, **kwargs)
+        return bind_root(factory, *args, **kwargs)
+
     namespace: dict[str, object] = {
         "__name__": "<run_path>",
         "__file__": filename,
@@ -110,8 +143,11 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
         BINDING_NAME: bind,
         ROOT_BINDING_NAME: bind_root,
         COMPONENT_ROOT_BINDING_NAME: bind_component_root,
+        IMPORTED_ROOT_BINDING_NAME: bind_imported_root,
     }
-    code = compile(preprocess_model(tree, root, component_root), filename, "exec")
+    code = compile(
+        preprocess_model(tree, root, component_root, imported_roots), filename, "exec"
+    )
     with track_num_reads() as reads:
         exec(code, namespace)
     for name, declaration in module_declarations.items():
@@ -124,4 +160,5 @@ def load_source_bytes(data: str | bytes, filename: str) -> LoadedSource:
     namespace.pop(BINDING_NAME, None)
     namespace.pop(ROOT_BINDING_NAME, None)
     namespace.pop(COMPONENT_ROOT_BINDING_NAME, None)
+    namespace.pop(IMPORTED_ROOT_BINDING_NAME, None)
     return LoadedSource(namespace, declarations, reads)

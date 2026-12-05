@@ -45,3 +45,46 @@ verifications:
     criteria:
       - "One closed body, one sketch and one targeted cut; no separate cutter or combine."
       - "Independent volume, bounds, both cavity wall and floor locations, and symbolic plane origin agree before and after each saved edit and restore."
+  - id: VER-EXTRUDE-TAPER-PLAN
+    verifies: [SPEC-EXTRUDE-TAPER]
+    owner: unit.frontend
+    method: "Author rectangle/circle taper and compare neutral serialization; reject invalid extent, shape and unit combinations."
+    criteria:
+      - "Default and literal zero retain previous intent."
+      - "Angular parameter including initial zero is retained with deg role and explicit negative direction."
+  - id: VER-EXTRUDE-TAPER-NATIVE
+    verifies: [SPEC-EXTRUDE-TAPER, BKS-SC-EXTRUDE-TAPER]
+    owner: integration.forge
+    method: "Execute a non-square rectangle draft and an explicit circle with initially zero editable taper in the negative direction; reopen, edit angle and height, and restore."
+    criteria:
+      - "One closed body, one native extrusion, expected independent volume, bounds and far-end face area after every edit."
+  - id: VER-EXTRUDE-TAPER-TRANSLATE
+    verifies: [BKS-SC-EXTRUDE-TAPER]
+    owner: unit.backend
+    method: "Translate neutral rectangle and explicit sketch extrusion IR with symbolic and literal taper."
+    criteria:
+      - "Angular parameter survives native translation, including initial zero; default literal zero omits taper. Explicit negative direction and nonzero literal angle map exactly."
+  - id: VER-EXTRUDE-OWNER-LABEL
+    verifies: [SPEC-EXTRUDE-OWNER-LABEL, BKS-SC-EXTRUDE-OWNER-LABEL]
+    owner: integration.forge
+    method: "Execute independent components with the same local sketch and fillet labels, plus one linked occurrence; reopen and edit shared height."
+    criteria:
+      - "Two physical sketches and two named operations have distinct identities and unique timeline labels; three measured bodies preserve independent positions and exact volume."
+  - id: VER-TAPERED-BOX-PLAN
+    verifies: [SPEC-TAPERED-BOX]
+    owner: unit.frontend
+    method: "Inspect anchored lower sketches, attached upper intent and invalid dimensions."
+    criteria:
+      - "Bounds datum remains at the origin; symbolic angle and exact receiver survive; invalid dimensions fail."
+  - id: VER-TAPERED-BOX-NATIVE
+    verifies: [SPEC-TAPERED-BOX, BKS-SC-TAPERED-BOX]
+    owner: integration.forge
+    method: "Execute a top corner anchored tapered box, save, reopen and edit height, inset and transition."
+    criteria:
+      - "One closed body, two native extrusions, exact independent bounds, volume and top area after edits."
+  - id: VER-LOFT-COMPOSITE-DATUM
+    verifies: [SPEC-LOFT-COMPOSITE-DATUM, BKS-SC-LOFT-COMPOSITE-DATUM]
+    owner: integration.forge
+    method: "Join a rectangular loft to a box and cut on the current top; save, reopen, edit loft height and restore."
+    criteria:
+      - "One closed body, independent bounds and volume, and current cap sketch frame follow every edit."

@@ -257,6 +257,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.command",
         },
         "ir/parameter_units.py": {
+            "forge.ir.extrude",
             "forge.ir.revolve",
             "forge.ir.primitives2d.slot",
             "forge.ir.primitives3d.hole",
@@ -466,6 +467,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/components/parameters.py": {
+            "types",
             "enum",
             "inspect",
             "collections.abc",
@@ -503,6 +505,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "ir/pose.py": {
+            "forge.ir.scalar",
             "dataclasses",
             "forge.ir.component",
             "forge.shared.geometry.rotation",
@@ -543,6 +546,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "forge.ir.coordinates",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
             "forge.ir.presentation",
             "forge.ir.sketch",
             "forge.shared.geometry.vector",
@@ -706,6 +712,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
         },
         "frontend/primitives3d/__init__.py": {
+            "forge.frontend.primitives3d.tapered_box",
             "forge.frontend.primitives3d.tube",
             "forge.frontend.primitives3d.box",
             "forge.frontend.primitives3d.cylinder",
@@ -746,6 +753,17 @@ def test_layer_dependencies() -> None:
             "forge.frontend.parameters",
             "forge.frontend.primitives3d.shape",
             "forge.ir",
+            "forge.shared.geometry",
+        },
+        "frontend/primitives3d/tapered_box.py": {
+            "forge.cadmath",
+            "forge.frontend.parameters",
+            "forge.frontend.primitives2d.rectangle",
+            "forge.frontend.primitives3d.shape",
+            "forge.frontend.sketch",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.shared.diagnostics",
             "forge.shared.geometry",
         },
         "frontend/primitives3d/tube.py": {
@@ -1184,6 +1202,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.transport",
         },
         "backend/solidcraft/backend.py": {
+            "forge.ir.parameter_units",
             "forge.backend.solidcraft.configuration",
             "forge.backend.solidcraft.commands.plastic",
             "forge.shared.geometry.faces",

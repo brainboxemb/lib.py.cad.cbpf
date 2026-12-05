@@ -94,9 +94,13 @@ from forge.backend.solidcraft.translators.datum import (
     CardinalDatumPlan,
     plan_extrusion_datum,
 )
-from forge.backend.solidcraft.translators.parameters import translate_parameters
+from forge.backend.solidcraft.translators.parameters import (
+    native_scalar,
+    translate_parameters,
+)
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from forge.ir.model import ModelIR
+from forge.ir.parameter_units import resolve_parameters
 from forge.ir.pose import Matrix4, Pose
 from forge.ir.presentation import MaterialIR
 from forge.ir.profile_selection import PatternProfileSelectionIR
@@ -137,6 +141,7 @@ class SolidCraftBackend(Backend):
         self._execution_sequence = 0
         self._last_commands: tuple[Command, ...] = ()
         self._shell_faces: dict[int, ShellFaceNames] = {}
+        self._component_feature_names: set[str] | None = None
 
     @property
     def trace(self) -> tuple[dict[str, Any], ...]:
@@ -205,6 +210,7 @@ class SolidCraftBackend(Backend):
 
             execution_id = str(uuid4())
         self._last_commands = ()
+        self._component_feature_names = None
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
             self._validate_materials(model)
@@ -223,6 +229,7 @@ class SolidCraftBackend(Backend):
                 isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
                 for obj in model.objects
             ):
+                self._component_feature_names = set()
                 result = self._execute_components(
                     model,
                     execution_id,
@@ -356,7 +363,11 @@ class SolidCraftBackend(Backend):
                 key = id(component.target)
                 pose = poses[key].apply(component)
                 occurrence = placed[key][1]
-                observed_pose = self._place_occurrence(occurrence, pose)
+                translation = None
+                if resolve_parameters(component.xyz):
+                    x, y, z = (native_scalar(value) for value in component.xyz)
+                    translation = (x, y, z)
+                observed_pose = self._place_occurrence(occurrence, pose, translation)
                 placements.append(PlacementResult(occurrence, observed_pose))
                 poses[key] = pose
                 continue
@@ -482,7 +493,30 @@ class SolidCraftBackend(Backend):
         """Validate every solid/planar group before native edits."""
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
         groups: list[ModelIR] = []
+        placed: set[int] = set()
+        symbolic: set[int] = set()
         for obj in model.objects:
+            if isinstance(obj, OccurrenceIR):
+                if id(obj.source) in symbolic:
+                    raise ForgeError(
+                        "SYMBOLIC_OCCURRENCE_COPY_DEFERRED",
+                        "Copy before applying an editable occurrence placement.",
+                        "backend_translation",
+                    )
+                if id(obj.source) in placed:
+                    placed.add(id(obj))
+            elif isinstance(obj, PlacementIR):
+                key = id(obj.target)
+                editable = bool(resolve_parameters(obj.xyz))
+                if key in symbolic or (editable and key in placed):
+                    raise ForgeError(
+                        "SYMBOLIC_OCCURRENCE_PLACEMENT_DEFERRED",
+                        "Editable translation requires a first identity placement.",
+                        "backend_translation",
+                    )
+                if editable:
+                    symbolic.add(key)
+                placed.add(key)
             if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR)):
                 if roots:
                     groups.append(ModelIR(tuple(roots)))
@@ -536,10 +570,15 @@ class SolidCraftBackend(Backend):
         self._last_commands += (command,)
         return self._payload(self._require_session().call("execute", command.to_dict()))
 
-    def _place_occurrence(self, occurrence: int, pose: Pose) -> Matrix4:
+    def _place_occurrence(
+        self,
+        occurrence: int,
+        pose: Pose,
+        translation: tuple[float | str, float | str, float | str] | None = None,
+    ) -> Matrix4:
         """Capture a rigid pose and validate the native column-major response."""
         matrix = pose.matrix()
-        command = PlaceOccurrenceCommand(occurrence, matrix)
+        command = PlaceOccurrenceCommand(occurrence, matrix, translation)
         self._last_commands += (command,)
         observed = self._payload(
             self._require_session().call("execute", command.to_dict())
@@ -623,6 +662,8 @@ class SolidCraftBackend(Backend):
         session = self._require_session()
         plan, roots = self._shape_translator.plan_model(model, owner=owner)
         self._shell_faces.clear()
+        if self._component_feature_names is not None:
+            self._component_feature_names.clear()
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         features: list[int] = []
@@ -906,6 +947,10 @@ class SolidCraftBackend(Backend):
                     names.append(opening.name)
                 command = command.bind_faces(tuple(names))
                 shell_before = response
+            if isinstance(command, EdgeModifierCommand) and command.name is not None:
+                command = replace(
+                    command, name=self._physical_feature_name(command.name)
+                )
             before_faces = None
             if index in operation_required:
                 before_faces = self._payload(
@@ -997,12 +1042,23 @@ class SolidCraftBackend(Backend):
                 ):
                     raise self._invalid("Native copy did not preserve requested name.")
             else:
+                dependent = None
+                if (
+                    isinstance(command, RemoveCommand)
+                    and index > 0
+                    and isinstance(plan[index - 1].command, MirrorCommand)
+                    and plan[index - 1].target == step.target
+                ):
+                    # Native removal can rebuild the immediately preceding mirror.
+                    # Only that exact observed surviving body may be reported changed.
+                    dependent = execution.operand(index - 1)
                 identities = self._result_bodies(
                     response,
                     target,
                     tool,
                     live,
                     isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
+                    dependent=dependent,
                 )
             if isinstance(command, AlignCommand):
                 if (
@@ -1293,10 +1349,50 @@ class SolidCraftBackend(Backend):
         )
         validate_entry(body, point, picks, topology)
 
+    def _physical_feature_name(self, authored: str) -> str:
+        """Reserve a native label without changing owner-local authored intent."""
+        names = self._component_feature_names
+        if names is None:
+            return authored
+        # The document has a global native timeline namespace. Refresh at
+        # each owner group, and on a collision to include intervening defaults.
+        if not names or authored.casefold() in names:
+            timeline = self._payload(
+                self._require_session().call(
+                    "execute",
+                    {
+                        "command": "document.inspect",
+                        "params": {
+                            "timeline": "summary",
+                            "bodies": False,
+                            "measure": False,
+                            "sketch_counts": False,
+                        },
+                    },
+                )
+            ).get("timeline")
+            if not isinstance(timeline, list):
+                raise self._invalid("Missing native feature namespace.")
+            for entry in timeline:
+                if not isinstance(entry, dict) or not isinstance(
+                    entry.get("name"), str
+                ):
+                    raise self._invalid("Invalid native feature name.")
+                names.add(entry["name"].casefold())
+        physical = authored
+        number = 2
+        while physical.casefold() in names:
+            suffix = f" ({number})"
+            physical = authored[: 128 - len(suffix)].rstrip() + suffix
+            number += 1
+        names.add(physical.casefold())
+        return physical
+
     def _create_hole_point(
         self, face: NativeFace, hole: HoleCommand, name: str
     ) -> tuple[int, str]:
         session = self._require_session()
+        name = self._physical_feature_name(name)
         create = SketchCreateCommand(
             name,
             {"face": list(face.point), "body": face.body, "index": face.index},
@@ -1351,13 +1447,17 @@ class SolidCraftBackend(Backend):
             datum = plan_extrusion_datum(sketch.plane)
         commands = self._sketch_translator.translate(sketch, face, datum)
         create, finish = commands[0], commands[-1]
+        if not isinstance(create, SketchCreateCommand):
+            raise self._invalid("Expected a sketch creation command.")
+        physical_name = self._physical_feature_name(create.name)
+        create = replace(create, name=physical_name)
         self._last_commands += (create,)
         created = self._payload(session.call("execute", create.to_dict()))
         identity = created.get("sketch")
         if (
             type(identity) is not int
             or identity < 0
-            or created.get("name") != sketch.name
+            or created.get("name") != physical_name
         ):
             raise self._invalid("Invalid sketch identity or name.")
         if face is not None and created.get("attachment") != "exact_face":
@@ -1712,6 +1812,8 @@ class SolidCraftBackend(Backend):
         tool: str | None,
         live: Set[str],
         move: bool,
+        *,
+        dependent: str | None = None,
     ) -> tuple[str, ...]:
         created = response.get("created_bodies")
         changed = response.get("changed_bodies")
@@ -1735,8 +1837,22 @@ class SolidCraftBackend(Backend):
             result = tuple(created)
         else:
             allowed = {target} if tool is None else {target, tool}
+            changed_allowed = {target}
+            if dependent is not None:
+                if (
+                    dependent == target
+                    or dependent not in live
+                    or tool is not None
+                    or move
+                    or removed != [target]
+                    or created
+                ):
+                    raise SolidCraftBackend._invalid(
+                        "Invalid dependent mirror removal."
+                    )
+                changed_allowed.add(dependent)
             if (
-                not set(changed) <= {target}
+                not set(changed) <= changed_allowed
                 or not set(removed) <= allowed
                 or (tool is not None and tool not in removed)
                 or set(changed).intersection(removed)
