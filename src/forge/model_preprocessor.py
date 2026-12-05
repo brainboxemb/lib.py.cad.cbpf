@@ -7,12 +7,14 @@ from forge.model_parser import dimensioned_constant_candidates, parameter_candid
 BINDING_NAME = "_forge_bind_parameter"
 ROOT_BINDING_NAME = "_forge_bind_root"
 COMPONENT_ROOT_BINDING_NAME = "_forge_bind_component_root"
+IMPORTED_COMPONENT_BINDING_NAME = "_forge_bind_imported_component_root"
 
 
 def preprocess_model(
     tree: ast.Module,
     root_call: ast.Call | None = None,
     component_call: ast.Call | None = None,
+    imported_calls: tuple[tuple[ast.Call, int, bool], ...] = (),
 ) -> ast.Module:
     """Wrap each candidate RHS once, retaining its original source location.
 
@@ -29,6 +31,18 @@ def preprocess_model(
                 ast.Name(id=binding, ctx=ast.Load()), function
             )
             selected.args.insert(0, function)
+    for selected, line, ambiguous in imported_calls:
+        if selected is root_call or selected is component_call:
+            continue
+        function = selected.func
+        selected.func = ast.copy_location(
+            ast.Name(id=IMPORTED_COMPONENT_BINDING_NAME, ctx=ast.Load()), function
+        )
+        selected.args[:0] = [
+            function,
+            ast.Constant(value=line),
+            ast.Constant(value=ambiguous),
+        ]
     for node in (*parameter_candidates(tree), *dimensioned_constant_candidates(tree)):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
         assert isinstance(target, ast.Name)
