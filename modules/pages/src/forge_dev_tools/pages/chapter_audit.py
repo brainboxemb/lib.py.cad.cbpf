@@ -67,8 +67,7 @@ def audit_chapters(data: Path, public: Path, chapter: Path) -> None:
             )
         expected_examples = primary_examples(payload, keys)
         actual_examples = {
-            key: "".join(parts).rstrip("\n")
-            for key, parts in parser.examples.items()
+            key: "".join(parts).rstrip("\n") for key, parts in parser.examples.items()
         }
         if actual_examples != expected_examples:
             raise ValueError(f"Canonical chapter examples differ: {lane}")
@@ -138,9 +137,10 @@ class _Anchors(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         """Count each rendered anchor."""
         attributes = dict(attrs)
-        if tag == "section" and "forge-specification-family" in (
-            attributes.get("class") or ""
-        ).split():
+        if (
+            tag == "section"
+            and "forge-specification-family" in (attributes.get("class") or "").split()
+        ):
             self._family = attributes.get("aria-labelledby")
         if tag == "pre" and self._family is not None:
             self.examples.setdefault(self._family, [])

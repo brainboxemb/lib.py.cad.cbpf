@@ -89,3 +89,15 @@ actual rendered Python code against canonical inputs. Use readable record
 titles with visible stable IDs in the detail panels, and show observed
 case outcome counts rather than equating a mapping with passed tests.
 This remains presentation only; existing family/API links stay available.
+
+Source-only current-template run 47547548066 at 495bf09f passed the
+anchor, canonical-code and local-link audit (Hugo 3.414 s). Artifact
+15944281547 CRC verified. Offline Chromium at 1440 and 390 px, light and
+dark, had no horizontal page overflow; each verification summary opened
+successfully. No technical record headings remain in the right-hand TOC;
+Tube and extrusion examples match canonical family order. Candidate badges
+say not collected or unmapped, never passed. External assets and site JS
+were excluded from this offline check. Restore compact human-readable
+owner labels from the existing family view in Hugo data; retain the exact
+owner ID inside each disclosure. Apply the exact Ruff diff before final
+qualification. No shared stylesheet change.
