@@ -426,17 +426,17 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.&lt;/p&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S93&lt;/td&gt;
 					&lt;td&gt;Component material and appearance (#314)&lt;/td&gt;
-					&lt;td&gt;Geometry-independent assignment; approved fluent contract, candidate implementation on step/0093-component-presentation (#420 design superseded by implementation PR)&lt;/td&gt;
+					&lt;td&gt;Accepted #434 at &lt;code&gt;3f3ba428&lt;/code&gt;; permanent qualification 47446822978; immutable &lt;code&gt;snapshot/step0093&lt;/code&gt;&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S94&lt;/td&gt;
 					&lt;td&gt;Generated face and edge references (#317, #294, #302, #349)&lt;/td&gt;
-					&lt;td&gt;Semantic provenance, scoped by consumer evidence&lt;/td&gt;
+					&lt;td&gt;Accepted #443 at &lt;code&gt;20199281&lt;/code&gt;, including test consolidation #442; permanent qualification 47452535471; immutable &lt;code&gt;snapshot/step0094&lt;/code&gt;. Bounded named-operand join edge selection; actual MFT consumer and remaining face/datum cases stay separate.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S95&lt;/td&gt;
 					&lt;td&gt;Production API parity audit (#423)&lt;/td&gt;
-					&lt;td&gt;Identify remaining actual migration blockers; pinned export comparison started&lt;/td&gt;
+					&lt;td&gt;Next: reconcile the pinned S92 inventory with accepted S93/S94 and current consumer evidence; prioritize actual migration blockers before proposing new APIs.&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;S96&lt;/td&gt;
@@ -498,7 +498,16 @@ gap. #422 corrected only archive policy and tests. Accepted repaired source
 5f39012dae5a2a3b0c40363d2e37064dd5903906. Verified exact source tree and
 S90 archive/source parent links; no S91 snapshot. 223 tooling, 1136 unit,
 68 integration, 421 native passed. Independent catalog/Extended/Pages
-remain separate. S93 approved fluent implementation is next.&lt;/p&gt;
+remain separate. S93 and S94 are accepted and archived. S94 permanent evidence
+is &lt;code&gt;8d2c2286088666e0aae9e5f70ebec8af024960ec&lt;/code&gt;, source
+&lt;code&gt;20199281e7d68dc9833647116fd748861955ae89&lt;/code&gt;, snapshot
+&lt;code&gt;bdf6d1c224e1d0eb5263f12c14cf2d28ff24a973&lt;/code&gt; (identical qualified source tree).
+Full PR qualification: 1181 unit, 68 integration and 425 native passes;
+442 native collected, 17 omitted including 14 retired. The consolidated
+132 TEST identities and 307 concrete verification links are preserved.
+S95 parity audit is next; #210, #435 and #440 are concrete consumer concerns,
+not implicit approval of implementation. #294 remains open for actual MFT
+consumer qualification; #302 and #349 retain their separate scopes.&lt;/p&gt;
 &lt;p&gt;DEV S90 already supports nested Component/@component, linked occurrences,
 explicit placement/move/rotate, child feature references and configuration.
 Production Assembly/@assembly, semantic attach, assembly-owned anchors and
