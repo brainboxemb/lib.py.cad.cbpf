@@ -40,7 +40,9 @@ def main() -> None:
     )
     parser.add_argument("--view", choices=("index", "full"), default="full")
     parser.add_argument(
-        "--links", action="store_true", help="Link Markdown sources to clean Git revision"
+        "--links",
+        action="store_true",
+        help="Link Markdown sources to clean Git revision",
     )
     parser.add_argument("--evidence", type=Path, help="Optional retained step evidence")
     args = parser.parse_args()
@@ -113,7 +115,8 @@ def select_context(
     }
     if len(api_seeds) > 1:
         raise ValueError(
-            "Ambiguous public source; choose an API ID: " + ", ".join(sorted(api_seeds))
+            "Ambiguous public source; choose an API ID: "
+            + ", ".join(sorted(api_seeds))
         )
     family_seeds = {
         row["key"]
@@ -247,8 +250,7 @@ def project_context(context: dict[str, Any], view: str) -> dict[str, Any]:
     }
     for key, names in fields.items():
         result[key] = [
-            {name: row[name] for name in names if name in row}
-            for row in context[key]
+            {name: row[name] for name in names if name in row} for row in context[key]
         ]
     evidence = context["evidence"]
     result["evidence"] = {
