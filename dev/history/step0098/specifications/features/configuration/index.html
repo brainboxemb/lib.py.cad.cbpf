@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.forge.DEV/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.forge.DEV/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.forge.DEV/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.forge.DEV/dev/history/site.webmanifest" rel="manifest" />
+<title>Model configurations – Forge history</title>
+  <meta name="description" content="Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body.
+Snapshot step0098 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/history/step0098/specifications/features/configuration/" itemprop="url" />
+
+<meta property="og:title" content="Model configurations">
+<meta
+  property="og:description"
+  content="
+    
+      Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body.
+Snapshot step0098 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create two sizes of the same plate
+    Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/history/step0098/specifications/features/configuration/"><meta property="article:section" content="step0098">
+
+
+
+
+	<meta itemprop="name" content="Model configurations">
+	<meta itemprop="description" content="Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body.
+Snapshot step0098 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row.">
+	<meta itemprop="wordCount" content="2993">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Model configurations">
+	<meta name="twitter:description" content="Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body.
+Snapshot step0098 · passed
+Modeling Guide · API reference · Expected behavior · Verification evidence
+Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row.">
+
+    <link rel="preload" href="/lib.py.cad.forge.DEV/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" as="style" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+    <link href="/lib.py.cad.forge.DEV/dev/history/css/compiled/main.min.e7254c4c7bdb5dc78f04bda93c50a415b87e56653403b18a2ce7211b0df20d8c.css" rel="stylesheet" integrity="sha256-5yVMTHvbXcePBL2pPFCkFbh&#43;VmU0A7GKLOchGw3yDYw=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.forge.DEV/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.forge.DEV/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">Forge history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.forge.DEV/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.forge.DEV/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.forge.DEV/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#create-two-sizes-of-the-same-plate">Create two sizes of the same plate
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Model configurations</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.forge.DEV/dev/history/">History overview</a>
+      <a href="/lib.py.cad.forge.DEV/dev/history/step0098/">step0098 overview</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0098/api/">API Reference</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0098/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0098/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0098/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0098/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0098/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.forge.DEV/dev/history/step0098/specifications/">Specifications</a>
+    </nav>
+          <p>Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body.</p>
+<p>Snapshot <strong>step0098</strong> · passed</p>
+<p><a href="../../../modeling-guide/">Modeling Guide</a> · <a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="create-two-sizes-of-the-same-plate">Create two sizes of the same plate<span class="hx:absolute hx:-mt-20" id="create-two-sizes-of-the-same-plate"></span>
+    <a href="#create-two-sizes-of-the-same-plate" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row.</p>
+<div class="forge-size-example">
+  <div class="forge-size-code"><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Parameter</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,),</span> <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,),</span> <span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,)}</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+</div>
+  <figure class="forge-size-figure">
+    <svg viewBox="0 0 272 220" role="img" aria-label="Two rectangular plate size variants, drawn at the same scale">
+      <text x="16" y="21" class="forge-diagram-label">Medium</text>
+      <rect x="16" y="31" width="192" height="48" rx="1" class="forge-diagram-fill"/>
+      <text x="16" y="96" class="forge-diagram-dimension">80 × 20 × 4 mm</text>
+      <text x="16" y="132" class="forge-diagram-label">Small</text>
+      <rect x="16" y="142" width="144" height="48" rx="1" class="forge-diagram-fill"/>
+      <text x="16" y="207" class="forge-diagram-dimension">60 × 20 × 4 mm</text>
+    </svg>
+    <figcaption>Expected dimensions from the example, top view at one common scale. Illustration, not a native CAD screenshot.</figcaption>
+  </figure>
+</div>
+
+<p>Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_body/model.sc" target="_blank" rel="noopener">Native model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_body/verification.json" target="_blank" rel="noopener">Geometry verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_body/restored.sc" target="_blank" rel="noopener">Reopened and restored model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_body/reopen-session.json" target="_blank" rel="noopener">Saved-edit trace</a></p>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-config-final-owner" class="forge-contract-anchor">Attach to the finished model</span></td>
+					<td>Attach one configuration to a completed final body or component. Refer to actual editable model parameters and exact completed history features. Reject unrelated or duplicate targets and subsequent geometry that would silently discard the configuration.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-config-rows" class="forge-contract-anchor">Switch named variants</span></td>
+					<td>Define ordered named rows with a declared active row and one cell per column. Parameter cells accept finite numbers in declared display units or nonempty native expression text; suppression cells are boolean. Selecting a row applies its parameter and suppression values.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-config-drive" class="forge-contract-anchor">Override a dimension independently</span></td>
+					<td>An independent checkbox overrides one configured parameter when enabled. Disabling the drive and activating a row restores that row&rsquo;s base value. The drive is independent of the named row and does not create alternate bodies.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-config-suppression" class="forge-contract-anchor">Turn a named cut off and on</span></td>
+					<td>Name one supported authored history cut; True means suppressed. An initially suppressed cut retains its history and can be restored. This contract does not cover arbitrary feature groups.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-config-definition" class="forge-contract-anchor">Configure reusable components</span></td>
+					<td>Resolve named features against their exact component definition. Linked occurrences share definition history; independent definitions may have the same local feature name without sharing suppression state.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0098</strong></p>
+<p>Qualified source: <code>3ae10e9d2c098ee1ea34cee33d9f3141cd362a55</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="body-operations">Body operations<span class="hx:absolute hx:-mt-20" id="body-operations"></span>
+    <a href="#body-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="body-configure">configure<span class="hx:absolute hx:-mt-20" id="body-configure"></span>
+    <a href="#body-configure" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">shape</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">drives</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Define a native size table.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Parameter</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,),</span> <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,),</span> <span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,)})</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>active</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Default named row.</td>
+			</tr>
+			<tr>
+					<td>columns</td>
+					<td>tuple[Parameter | Feature, &hellip;]</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Exact editable model parameters and completed named features.</td>
+			</tr>
+			<tr>
+					<td>rows</td>
+					<td>dict[str, tuple[Cell, &hellip;]]</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Ordered row values.</td>
+			</tr>
+			<tr>
+					<td>drives</td>
+					<td>dict[str, tuple[Parameter, Cell]] | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>Independent checkbox overrides.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Shape. The same final shape.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Size table</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Parameter</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,),</span> <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,),</span> <span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,)}</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_body/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_body/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_body/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/api-examples/body.configure/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h3 data-hextra-search-id="components">Components<span class="hx:absolute hx:-mt-20" id="components"></span>
+    <a href="#components" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="components-configure">configure<span class="hx:absolute hx:-mt-20" id="components-configure"></span>
+    <a href="#components-configure" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">component</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">drives</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Configure a reusable child feature from the final component.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)})</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>active</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Default named row.</td>
+			</tr>
+			<tr>
+					<td>columns</td>
+					<td>tuple[Parameter | Feature, &hellip;]</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Exact parameter and feature handles.</td>
+			</tr>
+			<tr>
+					<td>rows</td>
+					<td>dict[str, tuple[Cell, &hellip;]]</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Ordered row values.</td>
+			</tr>
+			<tr>
+					<td>drives</td>
+					<td>dict[str, tuple[Parameter, Cell]] | None</td>
+					<td>—</td>
+					<td>None</td>
+					<td>Independent checkbox overrides.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Component. Same completed component.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Configured child definition</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)},</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/api-examples/components.configure/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="components-feature-component">feature<span class="hx:absolute hx:-mt-20" id="components-feature-component"></span>
+    <a href="#components-feature-component" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">component</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Configure a reusable child feature from the final component.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)})</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>name</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Exact local authored feature name.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Feature. Exact named history reference.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Configured child definition</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)},</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/api-examples/components.feature-component/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="components-feature-occurrence">feature<span class="hx:absolute hx:-mt-20" id="components-feature-occurrence"></span>
+    <a href="#components-feature-occurrence" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">occurrence</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Configure a reusable child feature from the final component.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)})</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>name</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Exact local authored feature name.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Feature. Exact named history reference.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Configured child definition</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)},</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/api-examples/components.feature-occurrence/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h4 data-hextra-search-id="components-feature-reference">feature<span class="hx:absolute hx:-mt-20" id="components-feature-reference"></span>
+    <a href="#components-feature-reference" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">child_reference</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Configure a reusable child feature from the final component.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)})</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>name</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Exact local authored feature name.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Feature. Exact named history reference.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Configured child definition</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Assembly&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Coupler&#34;</span><span class="p">,</span> <span class="n">occurrence_name</span><span class="o">=</span><span class="s2">&#34;Left&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">left</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">right</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">pin</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">child</span><span class="p">(</span><span class="s2">&#34;Right&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">left</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="n">right</span><span class="o">.</span><span class="n">feature</span><span class="p">(</span><span class="s2">&#34;panel_pin&#34;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">active</span><span class="o">=</span><span class="s2">&#34;Medium&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="n">size_mm</span><span class="p">,</span> <span class="n">pin</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rows</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;Small&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Medium&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">&#34;Large&#34;</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="kc">False</span><span class="p">)},</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/configured_component/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/api-examples/components.feature-reference/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+<h3 data-hextra-search-id="features">Features<span class="hx:absolute hx:-mt-20" id="features"></span>
+    <a href="#features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="features-feature">feature<span class="hx:absolute hx:-mt-20" id="features-feature"></span>
+    <a href="#features-feature" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named cuts with feature(name). Exactly one cut is permitted.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">feature</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">suppressed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Give one applied cut a stable authored history label.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;installed&#34;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">body</span> <span class="o">=</span> <span class="n">body</span> <span class="o">-</span> <span class="n">cutter</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>name</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Required</td>
+					<td>Owner-local feature label.</td>
+			</tr>
+			<tr>
+					<td>suppressed</td>
+					<td>bool</td>
+					<td>—</td>
+					<td>False</td>
+					<td>Initial native suppression state for cuts.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Feature. Named history context.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Legacy named cut pattern</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">forge</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">feature</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">count_count</span> <span class="o">=</span> <span class="mi">4</span>
+</span></span><span class="line"><span class="cl"><span class="n">pitch_mm</span> <span class="o">=</span> <span class="mi">30</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cutter</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">60</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">feature</span><span class="p">(</span><span class="s2">&#34;hole&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">hole</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plate</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">cutter</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">linear_pattern</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">feature</span><span class="o">=</span><span class="n">hole</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">count_count</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="n">pitch_mm</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">Axis</span><span class="o">.</span><span class="n">X</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>not verified</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/shape_pattern_feature/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/shape_pattern_feature/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/examples/shape_pattern_feature/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/api-examples/features.feature/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+</ul>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Backend specification — how the contract is realized</summary>
+  <div class="forge-details-body">
+    <h4 data-hextra-search-id="bks-sc-config-binding">solidcraft · Bind exact parameters and features<span class="hx:absolute hx:-mt-20" id="bks-sc-config-binding"></span>
+    <a href="#bks-sc-config-binding" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Bind authored feature identity to observed native history before table creation. Validate column targets, row values, rule payloads and active state against native observations. Report BACKEND_CONFIGURATION_FAILED on an invalid observation, without claiming transaction rollback.</p>
+<p>Realizes: <a href="#spec-config-final-owner"><code>SPEC-CONFIG-FINAL-OWNER</code></a>, <a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a>, <a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a></p>
+<h4 data-hextra-search-id="bks-sc-config-table">solidcraft · Create and activate native configuration tables<span class="hx:absolute hx:-mt-20" id="bks-sc-config-table"></span>
+    <a href="#bks-sc-config-table" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Build a native table with parameter and suppression columns, initially disabled independent drive rules, and the declared active row. Saved documents retain rows and rule state and permit later activation without re-executing the authoring script.</p>
+<p>Realizes: <a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a></p>
+<h4 data-hextra-search-id="bks-sc-config-suppression">solidcraft · Preserve native feature suppression<span class="hx:absolute hx:-mt-20" id="bks-sc-config-suppression"></span>
+    <a href="#bks-sc-config-suppression" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Preserve the native timeline cut and observed feature identity. Apply suppression to the exact definition history and allow restoring or suppressing that feature in the saved document.</p>
+<p>Realizes: <a href="#spec-config-suppression"><code>SPEC-CONFIG-SUPPRESSION</code></a>, <a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a></p>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>16 verification obligations</strong> · 5 functional specifications · 3 backend specifications</p>
+<p>Snapshot: <strong>step0098</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>3ae10e9d2c098ee1ea34cee33d9f3141cd362a55</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.54.1.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Retain authored parameter and feature identities</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-frontend-identity">
+    <p>Construct a final body with a parameter and named cut directly.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Configuration returns the same body.</li>
+<li>Neutral columns retain the exact parameter and history object identities.</li>
+<li>ModelIR retains the attached configuration.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-FRONTEND-IDENTITY</code></p>
+<p>Verifies: <a href="#spec-config-final-owner"><code>SPEC-CONFIG-FINAL-OWNER</code></a>, <code>body.configure</code></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/unit/frontend/test_configuration.py#L14" target="_blank" rel="noopener">TEST-CONFIG-FRONTEND-IDENTITY</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_configuration.py::test_final_shape_configuration_uses_authored_handles</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Reject unrelated parameters</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-unrelated-parameter">
+    <p>Use a distinct same-named parameter declaration in the configuration.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>ModelIR construction raises INVALID_CONFIGURATION before backend execution.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-UNRELATED-PARAMETER</code></p>
+<p>Verifies: <a href="#spec-config-final-owner"><code>SPEC-CONFIG-FINAL-OWNER</code></a></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/unit/frontend/test_configuration.py#L42" target="_blank" rel="noopener">TEST-CONFIG-UNRELATED-PARAMETER</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_configuration.py::test_configuration_rejects_unrelated_parameter</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Preserve initially suppressed features</span>
+    <span class="forge-record-owner">Frontend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-frontend-suppression">
+    <p>Construct one initially suppressed named cut.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The exact cut remains the feature target.</li>
+<li>The neutral history retains and serializes the suppression flag.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-FRONTEND-SUPPRESSION</code></p>
+<p>Verifies: <a href="#spec-config-suppression"><code>SPEC-CONFIG-SUPPRESSION</code></a>, <code>features.feature</code></p>
+<p>Owner: unit.frontend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/unit/frontend/test_configuration.py#L60" target="_blank" rel="noopener">TEST-CONFIG-FRONTEND-SUPPRESSION</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Compile configuration rows and drive intent</span>
+    <span class="forge-record-owner">Source integration</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-source-intent">
+    <p>Compile the public table and drive example without a CAD runtime.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The neutral configuration serializes exact typed rows, ordered column identities, active row and independent drive.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-SOURCE-INTENT</code></p>
+<p>Verifies: <a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a>, <code>body.configure</code></p>
+<p>Owner: integration.source</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/source/test_configuration_source.py#L23" target="_blank" rel="noopener">TEST-CONFIG-SOURCE-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Reject invalid configuration declarations</span>
+    <span class="forge-record-owner">Source integration</span>
+    <span class="forge-status forge-status-ok">6 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-source-invalid">
+    <p>Compile six invalid row, column and drive variations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Missing active row, wrong suppression type, wrong cell count, scalar row, duplicate column and unrelated drive target each raise INVALID_CONFIGURATION.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-SOURCE-INVALID</code></p>
+<p>Verifies: <a href="#spec-config-final-owner"><code>SPEC-CONFIG-FINAL-OWNER</code></a>, <a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a></p>
+<p>Owner: integration.source</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/source/test_configuration_source.py#L54" target="_blank" rel="noopener">TEST-CONFIG-SOURCE-INVALID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0)]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0, 1)]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-60]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(installed, 1)-(Parameter(&lsquo;installed&rsquo;, 0, unit=&rsquo;&rsquo;), 1)]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(size_mm, installed, pin)-(size_mm, size_mm, pin)]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[active=&ldquo;Medium&rdquo;-active=&ldquo;Missing&rdquo;]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Resolve exact component definitions</span>
+    <span class="forge-record-owner">Source integration</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-source-definition">
+    <p>Resolve a linked occurrence&rsquo;s feature in compiled model intent.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The column serializes the exact owner-local definition path, not a native ID.</li>
+<li>The same feature through a second reference is rejected as a duplicate column.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-SOURCE-DEFINITION</code></p>
+<p>Verifies: <a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a>, <code>components.configure</code>, <code>components.feature-reference</code></p>
+<p>Owner: integration.source</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/source/test_configuration_source.py#L68" target="_blank" rel="noopener">TEST-CONFIG-SOURCE-DEFINITION</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Reject geometry that discards a configuration</span>
+    <span class="forge-record-owner">Source integration</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-source-final-owner">
+    <p>Compile a configured body followed by a consuming geometry operation.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The compiler rejects the operation with INVALID_CONFIGURATION instead of discarding the table.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-SOURCE-FINAL-OWNER</code></p>
+<p>Verifies: <a href="#spec-config-final-owner"><code>SPEC-CONFIG-FINAL-OWNER</code></a></p>
+<p>Owner: integration.source</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/source/test_configuration_source.py#L107" target="_blank" rel="noopener">TEST-CONFIG-SOURCE-FINAL-OWNER</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/integration.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Inspect native tables and saved state</span>
+    <span class="forge-record-owner">SolidCraft native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-sc-native-table">
+    <p>Execute direct native configuration commands and saved reopen phases.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The table contains the exact parameter and suppression column names and the three ordered rows.</li>
+<li>Active row and drive rule state persist across reopen.</li>
+<li>Independent bounds and volume agree for every tested row and drive state.</li>
+<li>The same native named cut remains inspectable after restore.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-SC-NATIVE-TABLE</code></p>
+<p>Verifies: <a href="#bks-sc-config-table"><code>BKS-SC-CONFIG-TABLE</code></a>, <a href="#bks-sc-config-suppression"><code>BKS-SC-CONFIG-SUPPRESSION</code></a></p>
+<p>Owner: integration.backend.solidcraft</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/backend/solidcraft/test_native_configuration.py#L12" target="_blank" rel="noopener">TEST-CONFIG-SC-NATIVE-TABLE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_configuration_combines_all_three_states</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Verify native clamp endpoints</span>
+    <span class="forge-record-owner">SolidCraft native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-sc-native-clamp">
+    <p>Drive the native four-arc clamp control between two binary endpoints.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Repeated activation matches without errors.</li>
+<li>Independent analytic closed-body volume and bounds agree at both endpoints.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-SC-NATIVE-CLAMP</code></p>
+<p>Verifies: <a href="#bks-sc-config-table"><code>BKS-SC-CONFIG-TABLE</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a></p>
+<p>Owner: integration.backend.solidcraft</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/backend/solidcraft/test_native_configuration.py#L156" target="_blank" rel="noopener">TEST-CONFIG-SC-NATIVE-CLAMP</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_installed_drive_on_actual_clamp_ring</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-1/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Apply saved rows and drive overrides</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-public-rows-drive">
+    <p>Build the configured body once and switch saved rows and drive state.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Initial active row is Medium with the drive disabled.</li>
+<li>Activation matches without errors and the independent closed-body bounds and cut volume agree.</li>
+<li>Disabling the drive restores row geometry.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-PUBLIC-ROWS-DRIVE</code></p>
+<p>Verifies: <a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a>, <a href="#bks-sc-config-table"><code>BKS-SC-CONFIG-TABLE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/forge/test_configuration_native.py#L14" target="_blank" rel="noopener">TEST-CONFIG-PUBLIC-ROWS-DRIVE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_configuration_native.py::test_public_configuration_saved_rows_and_drive</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Restore and suppress the same feature</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-public-initial-suppression">
+    <p>Save an initially suppressed face-relative Hole and restore then suppress it again.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The same native feature ID is returned on each suppression request.</li>
+<li>The response reports the requested state and no failing feature.</li>
+<li>Independent through-hole volume returns and disappears as requested.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-PUBLIC-INITIAL-SUPPRESSION</code></p>
+<p>Verifies: <a href="#spec-config-suppression"><code>SPEC-CONFIG-SUPPRESSION</code></a>, <a href="#bks-sc-config-suppression"><code>BKS-SC-CONFIG-SUPPRESSION</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/forge/test_configuration_native.py#L77" target="_blank" rel="noopener">TEST-CONFIG-PUBLIC-INITIAL-SUPPRESSION</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_configuration_native.py::test_public_initial_suppression_of_native_hole</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Configure independent child definitions</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-public-independent-child">
+    <p>Configure one of two independent children sharing a local feature label.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The two named closed bodies retain independent bounds.</li>
+<li>Only the selected RightPlate cut changes volume across saved row activations.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-PUBLIC-INDEPENDENT-CHILD</code></p>
+<p>Verifies: <a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a>, <a href="#bks-sc-config-binding"><code>BKS-SC-CONFIG-BINDING</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/forge/test_configuration_native.py#L118" target="_blank" rel="noopener">TEST-CONFIG-PUBLIC-INDEPENDENT-CHILD</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_configuration_native.py::test_component_configuration_targets_independent_child_definition</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Verify public clamp endpoints</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-public-binary-clamp">
+    <p>Activate the public four-arc clamp at its supported Free and Installed endpoints.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exactly one named clamp body is created.</li>
+<li>Independent analytic volume and bounds agree in both binary states.</li>
+<li>All four measured arc radii match the two lip radii and expected inner and outer radii.</li>
+<li>Repeated toggling restores the expected geometry without claiming continuous interpolation.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-PUBLIC-BINARY-CLAMP</code></p>
+<p>Verifies: <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a>, <a href="#bks-sc-config-table"><code>BKS-SC-CONFIG-TABLE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/forge/test_configuration_native.py#L180" target="_blank" rel="noopener">TEST-CONFIG-PUBLIC-BINARY-CLAMP</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_configuration_native.py::test_public_free_installed_clamp_ring</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Preserve linked component history</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-public-linked-definition">
+    <p>Activate saved rows through the linked component feature reference.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Both exact occurrence IDs belong to one definition and one created feature.</li>
+<li>The observed definition bodies and occurrence records remain unchanged across activation.</li>
+<li>The shared feature suppression and all returned body volumes match the row.</li>
+<li>The measurement may report one definition body or two occurrence bodies; no separate placement proof is claimed.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-PUBLIC-LINKED-DEFINITION</code></p>
+<p>Verifies: <a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a>, <a href="#bks-sc-config-suppression"><code>BKS-SC-CONFIG-SUPPRESSION</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/forge/test_configuration_native.py#L273" target="_blank" rel="noopener">TEST-CONFIG-PUBLIC-LINKED-DEFINITION</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Execute the documented size example</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-public-size-example">
+    <p>Execute the canonical configured body example and activate Small then restore Medium.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>One closed body has independent bounds and volume at both sizes.</li>
+<li>The saved row activation succeeds and matching execution/geometry evidence is retained.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-PUBLIC-SIZE-EXAMPLE</code></p>
+<p>Verifies: <code>body.configure</code>, <a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#bks-sc-config-table"><code>BKS-SC-CONFIG-TABLE</code></a></p>
+<p>Owner: integration.forge</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/integration/forge/test_configuration_native.py#L351" target="_blank" rel="noopener">TEST-CONFIG-PUBLIC-SIZE-EXAMPLE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/forge/test_configuration_native.py::test_public_configured_body_example</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Reject inconsistent native binding observations</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">8 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-config-sc-observed-binding">
+    <p>Apply neutral configuration to an exact scripted response sequence with one valid and seven altered observations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The valid sequence matches independent literal native command payloads including typed row expressions, rule and target IDs.</li>
+<li>Missing binding, wrong feature ID, wrong columns, activation errors, wrong row value, wrong rule expression and wrong target ID raise BACKEND_CONFIGURATION_FAILED in backend_execution.</li>
+<li>The adapter issues no further commands after detecting the mismatch; no rollback is asserted.</li>
+</ul>
+<p>Verification ID: <code>VER-CONFIG-SC-OBSERVED-BINDING</code></p>
+<p>Verifies: <a href="#bks-sc-config-binding"><code>BKS-SC-CONFIG-BINDING</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/3ae10e9d2c098ee1ea34cee33d9f3141cd362a55/tests/unit/backend/test_configuration_binding.py#L33" target="_blank" rel="noopener">TEST-CONFIG-SC-OBSERVED-BINDING</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[None-None-10]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[activation-Configuration activation failed-9]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[columns-Native table columns differ-3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[feature-id-did not resolve to the authored identity-1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[missing-binding-Missing native feature binding-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[row-value-Native configuration state differs-10]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[rule-value-Native configuration state differs-10]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[target-id-Native configuration state differs-10]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/7ac1be7a7320e7d67b4f7d02e0583df7c43437aa/step0098/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-config-final-owner"><code>SPEC-CONFIG-FINAL-OWNER</code></a></td>
+					<td>Attach to the finished model</td>
+					<td><code>REQ-014</code>, <code>REQ-017</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a></td>
+					<td>Switch named variants</td>
+					<td><code>REQ-013</code>, <code>REQ-017</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a></td>
+					<td>Override a dimension independently</td>
+					<td><code>REQ-013</code>, <code>REQ-017</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-config-suppression"><code>SPEC-CONFIG-SUPPRESSION</code></a></td>
+					<td>Turn a named cut off and on</td>
+					<td><code>REQ-014</code>, <code>REQ-017</code></td>
+			</tr>
+			<tr>
+					<td><a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a></td>
+					<td>Configure reusable components</td>
+					<td><code>REQ-016</code>, <code>REQ-017</code></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-config-binding"><code>BKS-SC-CONFIG-BINDING</code></a></td>
+					<td>Bind exact parameters and features</td>
+					<td><a href="#spec-config-final-owner"><code>SPEC-CONFIG-FINAL-OWNER</code></a>, <a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a>, <a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-config-table"><code>BKS-SC-CONFIG-TABLE</code></a></td>
+					<td>Create and activate native configuration tables</td>
+					<td><a href="#spec-config-rows"><code>SPEC-CONFIG-ROWS</code></a>, <a href="#spec-config-drive"><code>SPEC-CONFIG-DRIVE</code></a></td>
+			</tr>
+			<tr>
+					<td><a href="#bks-sc-config-suppression"><code>BKS-SC-CONFIG-SUPPRESSION</code></a></td>
+					<td>Preserve native feature suppression</td>
+					<td><a href="#spec-config-suppression"><code>SPEC-CONFIG-SUPPRESSION</code></a>, <a href="#spec-config-definition"><code>SPEC-CONFIG-DEFINITION</code></a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.forge.DEV/dev/history/js/main.min.5bb3a7b630ad49bd5daca7023a61a07309effbea9b837a04e6860ba7ca34546c.js" integrity="sha256-W7OntjCtSb1drKcCOmGgcwnv&#43;&#43;qbg3oE5oYLp8o0VGw="></script>
+
+  </body>
+</html>
