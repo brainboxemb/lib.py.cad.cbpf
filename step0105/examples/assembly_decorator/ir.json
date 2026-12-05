@@ -1,0 +1,46 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Frame",
+      "objects": [
+        {
+          "type": "component",
+          "name": "Plate",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": 60.0,
+                "width": 40.0,
+                "height": 10.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "occurrence",
+          "source": 0,
+          "name": "Right"
+        },
+        {
+          "type": "placement",
+          "target": 1,
+          "operation": "at",
+          "xyz": [
+            80,
+            0,
+            0
+          ]
+        }
+      ],
+      "assembly": true
+    }
+  ]
+}
