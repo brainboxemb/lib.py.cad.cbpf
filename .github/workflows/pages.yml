@@ -71,6 +71,20 @@ jobs:
             --root build/site/public \
             --subtree candidate-specification-preview/specifications \
             --base-path "/${GITHUB_REPOSITORY#*/}/"
+      - name: Compare legacy and native family routes using the same source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/family-reference/content
+          cp -R modules/pages/tests/fixtures/current-content/. build/family-reference/content/
+          python -m forge_dev_tools.pages.specification_preview --root . \
+            --out build/family-reference/content/candidate-specification-preview \
+            --repository "$GITHUB_REPOSITORY"
+          python -m forge_dev_tools.pages.site_build --site site --build build/family-reference --current-only
+          python -m forge_dev_tools.pages.family_compatibility \
+            --baseline build/family-reference/public/candidate-specification-preview/specifications \
+            --candidate build/site/public/candidate-specification-preview/specifications \
+            --data build/site/data/forge/modeling/candidate.json
       - uses: actions/upload-artifact@v4
         with:
           name: current-template-preview
@@ -94,6 +108,36 @@ jobs:
           PYTHONPATH: modules/pages/src
         run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - uses: ./.github/actions/render-pages
+      - name: Compare legacy family content with the accepted evidence lanes
+        shell: bash
+        run: |
+          set -euo pipefail
+          reference=build/accepted-family-reference
+          mkdir -p "$reference/content"
+          cp -R modules/pages/tests/fixtures/current-content/. "$reference/content/"
+          lanes=()
+          for lane in main dev; do
+            data="build/site/data/forge/modeling/$lane.json"
+            [[ -f "$data" ]] || continue
+            prefix=""
+            [[ "$lane" != dev ]] || prefix=dev/
+            python -m forge_dev_tools.pages.family_reference \
+              --data "$data" --out "$reference/content/$prefix"
+            lanes+=("$lane")
+          done
+          if [[ ${#lanes[@]} -eq 0 ]]; then
+            echo "No qualified specification data available for comparison"
+            exit 0
+          fi
+          python -m forge_dev_tools.pages.site_build --site site --build "$reference" --current-only
+          for lane in "${lanes[@]}"; do
+            prefix=""
+            [[ "$lane" != dev ]] || prefix=dev/
+            python -m forge_dev_tools.pages.family_compatibility \
+              --baseline "$reference/public/${prefix}specifications" \
+              --candidate "build/site/public/${prefix}specifications" \
+              --data "build/site/data/forge/modeling/$lane.json"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
