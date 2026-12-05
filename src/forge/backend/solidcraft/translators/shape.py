@@ -13,7 +13,6 @@ from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.booleans import plan_boolean
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from forge.backend.solidcraft.translators.loft import translate_loft
 from forge.backend.solidcraft.translators.modifiers import plan_modifier
 from forge.backend.solidcraft.translators.parameters import native_scalar
 from forge.backend.solidcraft.translators.patterns import plan_pattern
@@ -33,7 +32,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
-from forge.backend.solidcraft.translators.revolve import translate_revolve
+from forge.backend.solidcraft.translators.sketch_features import plan_sketch_feature
 from forge.backend.solidcraft.translators.transforms import plan_transform
 from forge.ir.component import ComponentIR
 from forge.ir.extrude import ExtrudeIR
@@ -62,7 +61,6 @@ from forge.ir.shape import (
     ShapeIR,
     ShellIR,
 )
-from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 from forge.shared.geometry.frame import Frame
@@ -427,50 +425,14 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
-        if isinstance(geometry, RevolveIR):
-            revolution = translate_revolve(geometry)
-            revolve_command = replace(revolution.command, body_name=shape.name)
-            commands.append(
-                PlannedCommand(
-                    revolve_command, revolution=revolution, expected_name=shape.name
-                )
+        if isinstance(geometry, (ExtrudeIR, RevolveIR, LoftIR)):
+            return plan_sketch_feature(
+                shape,
+                geometry,
+                position,
+                _PlanContext(self, commands, copies),
+                self._extrude.translate,
             )
-            if position != (0, 0, 0):
-                commands.append(
-                    PlannedCommand(MoveCommand(position, None), len(commands) - 1)
-                )
-            return len(commands) - 1
-        if isinstance(geometry, LoftIR):
-            loft = translate_loft(geometry)
-            loft_command = replace(loft.command, body_name=shape.name)
-            commands.append(
-                PlannedCommand(loft_command, loft=loft, expected_name=shape.name)
-            )
-            if position != (0, 0, 0):
-                commands.append(
-                    PlannedCommand(MoveCommand(position, None), len(commands) - 1)
-                )
-            return len(commands) - 1
-        if isinstance(geometry, ExtrudeIR):
-            if geometry.through_all or (
-                isinstance(geometry.source, SketchIR)
-                and isinstance(geometry.source.plane, Face)
-            ):
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Use a native face extrusion on its exact Boolean source.",
-                    "backend_translation",
-                )
-            extrusion = self._extrude.translate(geometry, f"Profile{len(commands) + 1}")
-            command = replace(extrusion.command, body_name=shape.name)
-            commands.append(
-                PlannedCommand(command, extrusion=extrusion, expected_name=shape.name)
-            )
-            if position != (0, 0, 0):
-                commands.append(
-                    PlannedCommand(MoveCommand(position, None), len(commands) - 1)
-                )
-            return len(commands) - 1
         if not isinstance(geometry, BooleanIR):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
@@ -550,6 +512,9 @@ class _PlanContext:
 
     def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
         return self.translator._realize(shape, parent, self.commands, self.copies)
+
+    def next_index(self) -> int:
+        return len(self.commands)
 
     def emit(self, step: PlannedCommand) -> int:
         self.commands.append(step)

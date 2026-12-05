@@ -87,6 +87,10 @@ class PlanContext(Protocol):
         """Realize the exact earlier operand using the shared copy scheduler."""
         ...
 
+    def next_index(self) -> int:
+        """Index reserved for the next emitted command."""
+        ...
+
     def emit(self, step: PlannedCommand) -> int:
         """Append one command and return its exact operation index."""
         ...
