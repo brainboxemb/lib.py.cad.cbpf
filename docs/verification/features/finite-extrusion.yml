@@ -1,0 +1,33 @@
+verifications:
+  - id: VER-EXTRUDE-EXTENT
+    verifies: [SPEC-EXTRUDE-EXTENT]
+    owner: unit.frontend
+    method: "Construct five scalar/directional/interval extents."
+    criteria:
+      - "ExtrudeIR preserves the rectangle and exact expected signed bounds."
+  - id: VER-EXTRUDE-SOURCE
+    verifies: [SPEC-EXTRUDE-SOURCE, SPEC-EXTRUDE-EXTENT]
+    owner: unit.frontend
+    method: "Compare two symmetric extent forms on one Boolean profile."
+    criteria:
+      - "Bounds match, intents differ and the Boolean source identity is exact."
+  - id: VER-EXTRUDE-SKETCH
+    verifies: [SPEC-EXTRUDE-SOURCE]
+    owner: unit.frontend
+    method: "Extrude an explicit named sketch."
+    criteria:
+      - "ExtrudeIR retains the exact SketchIR object."
+  - id: VER-EXTRUDE-INVALID
+    verifies: [SPEC-EXTRUDE-EXTENT]
+    owner: unit.frontend
+    method: "Construct seven invalid extent requests."
+    criteria:
+      - "Every request raises ForgeError with the expected nonzero diagnostic."
+  - id: VER-EXTRUDE-NATIVE
+    verifies: [SPEC-EXTRUDE-EXAMPLES, BKS-SC-EXTRUDE-FINITE]
+    owner: integration.forge
+    method: "Execute nine documented finite examples, inspect history and reopen the saved native file."
+    criteria:
+      - "One closed body matches independent analytic volume and exact bounds before and after reopening."
+      - "One native sketch and extrusion, exact returned body and sketch identities and two-item timeline; reopened sketch identity, name and world plane agree."
+      - "The interval case sends distances 30 and 10; native design, PNG and execution evidence are retained."
