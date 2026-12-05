@@ -37,7 +37,10 @@ from forge.backend.solidcraft.commands.naming import RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
-from forge.backend.solidcraft.commands.sheet_metal import SheetFlangeCommand, SheetFoldCommand
+from forge.backend.solidcraft.commands.sheet_metal import (
+    SheetFlangeCommand,
+    SheetFoldCommand,
+)
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,

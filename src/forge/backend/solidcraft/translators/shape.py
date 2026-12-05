@@ -5,15 +5,15 @@ from typing import Any
 
 from forge.backend.core.references import local_owner_orientation
 from forge.backend.solidcraft.commands import MoveCommand
-from forge.backend.solidcraft.commands.sheet_metal import (
-    SheetEdgeFlangeCommand,
-    SheetFoldCommand,
-)
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.commands.sheet_metal import (
+    SheetEdgeFlangeCommand,
+    SheetFoldCommand,
+)
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.booleans import plan_boolean
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator

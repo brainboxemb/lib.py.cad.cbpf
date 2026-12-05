@@ -9,7 +9,12 @@ from forge.ir.parameter import ParameterIR
 from forge.ir.primitives2d.contour import LineSegmentIR
 from forge.ir.primitives2d.open_chain import OpenChainIR
 from forge.ir.scalar import LiteralIR, scale_scalar
-from forge.ir.sheet_metal import SheetBaseIR, SheetEdgeFlangeIR, SheetFoldIR, SheetRuleIR
+from forge.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+    SheetRuleIR,
+)
 from forge.ir.sketch import Rectangle2DIR, SketchIR
 from forge.shared.geometry import Plane
 
