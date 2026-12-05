@@ -116,7 +116,9 @@ class Sketch:
                 if self._chain is not None:
                     chain = self._chain._intent
                     if chain is None:
-                        raise _scope_error("Finish the open chain before leaving Sketch.")
+                        raise _scope_error(
+                            "Finish the open chain before leaving Sketch."
+                        )
                 self._intent = SketchIR(
                     self._name,
                     self._plane,
@@ -461,14 +463,11 @@ class SketchChain:
     """Owner-local builder for one connected open sketch chain."""
 
     def __init__(self, owner: Sketch, start: tuple[Scalar, Scalar]) -> None:
+        """Start the chain at an authored sketch-local point."""
         self._owner = owner
         self._points: list[Point] = [_point(start)]
         self._segments: list[LineSegmentIR | TangentArcSegmentIR] = []
         self._intent: OpenChainIR | None = None
-
-    def _require_active(self) -> None:
-        if _ACTIVE.get() is not self._owner or self._owner._chain is not self or self._intent is not None:
-            raise _scope_error("Chain editing requires its active unfinished Sketch.")
 
     def line_to(self, end: tuple[Scalar, Scalar]) -> SketchChain:
         """Append a straight segment to an absolute sketch-local point."""
@@ -487,7 +486,9 @@ class SketchChain:
             or not isinstance(self._segments[-1], LineSegmentIR)
             or any(isinstance(value, ScalarIR) for value in point)
         ):
-            raise _scope_error("Tangent arc requires a preceding line and fixed endpoint.")
+            raise _scope_error(
+                "Tangent arc requires a preceding line and fixed endpoint."
+            )
         self._segments.append(TangentArcSegmentIR(f"arc{len(self._segments) + 1}"))
         self._points.append(point)
         return self
@@ -498,6 +499,13 @@ class SketchChain:
         self._intent = OpenChainIR(tuple(self._points), tuple(self._segments))
         return OpenSketchChain(self._owner, self._intent)
 
+    def _require_active(self) -> None:
+        if (
+            _ACTIVE.get() is not self._owner
+            or self._owner._chain is not self
+            or self._intent is not None
+        ):
+            raise _scope_error("Chain editing requires its active unfinished Sketch.")
 
 @dataclass(frozen=True, eq=False)
 class OpenSketchChain:
@@ -513,9 +521,9 @@ class OpenSketchChain:
         thickness: Scalar,
         bend_radius: Scalar,
         k_factor: Scalar = 0.5,
+        rule_name: str = "Forge Sheet",
         flip: bool = False,
         reverse: bool = False,
-        rule_name: str = "Forge Sheet",
     ) -> Shape:
         """Create a native sheet along the open chain."""
         require_owned(self._owner)
@@ -528,9 +536,13 @@ class OpenSketchChain:
             dimension_value(bend_radius),
             dimension_value(k_factor),
         )
-        result = Shape(ShapeIR(SheetContourFlangeIR(
-            sketch, rule, dimension_value(distance), flip, reverse
-        )))
+        result = Shape(
+            ShapeIR(
+                SheetContourFlangeIR(
+                    sketch, rule, dimension_value(distance), flip, reverse
+                )
+            )
+        )
         register(result, self._owner)
         return result
 

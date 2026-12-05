@@ -88,15 +88,19 @@ class SheetContourFlangeIR:
     reverse: bool = False
 
     def __post_init__(self) -> None:
+        """Validate the exact open contour and positive sweep distance."""
         if not isinstance(self.contour, SketchIR) or self.contour.open_chain is None:
             raise _invalid("Contour flange requires one open sketch chain.")
         if not isinstance(self.rule, SheetRuleIR):
             raise _invalid("Expected a typed sheet rule.")
-        object.__setattr__(self, "distance", positive_scalar_dimension(self.distance, "distance"))
+        object.__setattr__(
+            self, "distance", positive_scalar_dimension(self.distance, "distance")
+        )
         if not isinstance(self.flip, bool) or not isinstance(self.reverse, bool):
             raise _invalid("Expected boolean contour flange orientation.")
 
     def to_dict(self) -> dict[str, object]:
+        """Serialize native-independent contour flange intent."""
         return {
             "type": "sheet_contour_flange",
             "contour": self.contour.to_dict(),

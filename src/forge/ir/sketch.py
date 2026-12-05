@@ -150,7 +150,9 @@ class SketchIR:
             or self.rotation is not None
         ):
             raise ForgeError(
-                "INVALID_SKETCH", "Open chain requires a standalone unmixed sketch.", "model_definition"
+                "INVALID_SKETCH",
+                "Open chain requires a standalone unmixed sketch.",
+                "model_definition",
             )
 
         if not isinstance(self.patterns, tuple):

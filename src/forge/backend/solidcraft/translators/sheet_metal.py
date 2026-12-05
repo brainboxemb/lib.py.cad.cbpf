@@ -29,7 +29,11 @@ def translate_sheet_base(
     if isinstance(intent, SheetContourFlangeIR):
         sketch = intent.contour
         command = SheetFlangeCommand(
-            rule.name, name, distance=native_scalar(intent.distance), flip=intent.flip, reverse=intent.reverse
+            rule.name,
+            name,
+            distance=native_scalar(intent.distance),
+            flip=intent.flip,
+            reverse=intent.reverse,
         )
     else:
         sketch = intent.blank

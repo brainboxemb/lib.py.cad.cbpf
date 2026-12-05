@@ -835,12 +835,14 @@ class SolidCraftBackend(Backend):
                     step.sheet.sketch, require_single_profile=chain is None
                 )
                 sketches.append(sketch_id)
-                curves = ()
+                sheet_curves: tuple[str, ...] = ()
                 if chain is not None:
-                    if len(boundaries) != 1 or len(boundaries[0]) != len(chain.segments):
+                    if len(boundaries) != 1 or len(boundaries[0]) != len(
+                        chain.segments
+                    ):
                         raise self._invalid("Invalid observed open chain.")
-                    curves = boundaries[0]
-                command = command.bind_sketch(sketch_id, curves)
+                    sheet_curves = boundaries[0]
+                command = command.bind_sketch(sketch_id, sheet_curves)
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")
@@ -1705,7 +1707,9 @@ class SolidCraftBackend(Backend):
                     for curve in inspected["curves"]
                     if not curve.get("construction", False)
                 }
-                if observed != curves - construction or (not profiles and sketch.open_chain is None):
+                if observed != curves - construction or (
+                    not profiles and sketch.open_chain is None
+                ):
                     raise self._invalid(
                         "Sketch did not preserve observed normal curve identities."
                     )

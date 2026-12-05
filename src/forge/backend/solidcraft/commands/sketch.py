@@ -442,7 +442,10 @@ class SketchPolylineCommand(SketchEntityCommand):
 
     def to_dict(self) -> dict[str, object]:
         """Return a single native polyline request."""
-        params: dict[str, object] = {"points": [list(p) for p in self.points], "closed": self.closed}
+        params: dict[str, object] = {
+            "points": [list(p) for p in self.points],
+            "closed": self.closed,
+        }
         if self.connect is not None:
             params["connect"] = self.connect
         return {"command": "sketch.line", "params": params}
@@ -460,16 +463,20 @@ class SketchTangentArcCommand(SketchEntityCommand):
 
     @property
     def semantic_names(self) -> tuple[str, ...]:
+        """Return the authored tangent arc name."""
         return (self.name,)
 
     @property
     def continues_boundary(self) -> bool:
+        """Extend the observed open boundary."""
         return True
 
     def bind_curves(self, bindings: dict[str, str]) -> SketchTangentArcCommand:
+        """Resolve the actual native line identity."""
         return replace(self, curve=bindings[self.preceding])
 
     def to_dict(self) -> dict[str, object]:
+        """Serialize the native tangent arc with its observed endpoint."""
         if self.curve is None:
             raise ValueError("Tangent arc requires the observed preceding line.")
         return {

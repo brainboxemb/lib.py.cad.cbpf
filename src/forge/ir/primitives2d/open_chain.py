@@ -4,7 +4,12 @@ from dataclasses import dataclass
 
 from forge.ir.dimensions import dimension_dict
 from forge.ir.primitives2d.contour import LineSegmentIR
-from forge.ir.primitives2d.profile import invalid_contour, numeric_point, validate_label, validate_position
+from forge.ir.primitives2d.profile import (
+    invalid_contour,
+    numeric_point,
+    validate_label,
+    validate_position,
+)
 from forge.ir.scalar import ScalarIR
 
 
@@ -15,9 +20,11 @@ class TangentArcSegmentIR:
     name: str
 
     def __post_init__(self) -> None:
+        """Validate the semantic arc name."""
         validate_label(self.name)
 
     def to_dict(self) -> dict[str, object]:
+        """Retain tangent arc intent."""
         return {"type": "arc_tangent", "name": self.name}
 
 
@@ -29,12 +36,16 @@ class OpenChainIR:
     segments: tuple[LineSegmentIR | TangentArcSegmentIR, ...]
 
     def __post_init__(self) -> None:
+        """Validate open connectivity and the supported arc domain."""
         if (
             not isinstance(self.points, tuple)
             or not isinstance(self.segments, tuple)
             or not self.segments
             or len(self.points) != len(self.segments) + 1
-            or not all(isinstance(s, (LineSegmentIR, TangentArcSegmentIR)) for s in self.segments)
+            or not all(
+                isinstance(s, (LineSegmentIR, TangentArcSegmentIR))
+                for s in self.segments
+            )
         ):
             raise invalid_contour("Expected one connected open chain.")
         for point in self.points:
@@ -51,9 +62,12 @@ class OpenChainIR:
                 or not isinstance(self.segments[i - 1], LineSegmentIR)
                 or any(isinstance(v, ScalarIR) for v in self.points[i + 1])
             ):
-                raise invalid_contour("Tangent arc requires a preceding line and fixed endpoint.")
+                raise invalid_contour(
+                    "Tangent arc requires a preceding line and fixed endpoint."
+                )
 
     def to_dict(self) -> dict[str, object]:
+        """Serialize ordered authored points and segments."""
         return {
             "type": "open_chain",
             "points": [[dimension_dict(v) for v in point] for point in self.points],
