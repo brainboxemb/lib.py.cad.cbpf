@@ -1,6 +1,7 @@
 """Immutable native command plans and exact dependency metadata."""
 
 from dataclasses import dataclass
+from typing import Protocol
 
 from forge.backend.solidcraft.commands import Command
 from forge.backend.solidcraft.named_edges import NamedPick
@@ -10,6 +11,7 @@ from forge.backend.solidcraft.translators.revolve import RevolvePlan
 from forge.ir.presentation import MaterialIR
 from forge.ir.shape import Face, ShapeIR, ShellIR
 from forge.ir.sketch import SketchIR
+from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 from forge.shared.geometry.rotation import Matrix4
 
@@ -76,3 +78,28 @@ class PlannedCommand:
         target = results[self.target] if self.target is not None else None
         tool = results[self.tool] if self.tool is not None else None
         return self.command.bind(target, tool)
+
+
+class PlanContext(Protocol):
+    """Only the current plan dependencies needed by operation lowering."""
+
+    def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
+        """Realize the exact earlier operand using the shared copy scheduler."""
+        ...
+
+    def emit(self, step: PlannedCommand) -> int:
+        """Append one command and return its exact operation index."""
+        ...
+
+    def step(self, index: int) -> PlannedCommand:
+        """Inspect the immutable plan at an existing operation index."""
+        ...
+
+    def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
+        """Get the demanded ordered native feature span of an applied operation."""
+        ...
+
+
+def planning_error(message: str) -> ForgeError:
+    """Preserve the existing owner/copy planning diagnostic."""
+    return ForgeError("INVALID_BODY_COPY", message, "backend_translation")

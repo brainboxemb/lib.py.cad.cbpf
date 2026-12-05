@@ -69,3 +69,7 @@ Next action: B1 source-only implementation, then ordered M2 checkpoints. Refresh
 ## B1 checkpoint
 
 Move the three immutable plan DTOs verbatim into translators/plan.py, preserve exact shape-module class aliases. Existing plans, metadata, native lowering and command binding unchanged. Add identity test and explicit layer allowlist. No new mutable plan context until extraction proves its narrow required interface. Source-only gate.
+
+## B2a checkpoint
+
+Extract native pattern lowering, including source ancestry, exact immediate additive seed constraints, parameter mapping and feature/body cardinality. A narrow PlanContext exposes only realize/emit/step/feature_indices over existing coordinator state. No second memoization store. Preserve the existing diagnostic and shared shell eligibility owner. Plan output is still one existing integer operation index; avoid introducing a redundant PlannedResult until a family actually needs it. Source-only gate covers existing independent pattern contracts and old DTO import identity.

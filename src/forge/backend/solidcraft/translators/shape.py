@@ -1,18 +1,15 @@
 """Plan ordered solid Booleans and body moves without executing CAD."""
 
-import math
 from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.core.references import local_owner_orientation
 from forge.backend.solidcraft.commands import (
     CombineCommand,
-    CylinderCommand,
     MoveCommand,
 )
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
@@ -20,21 +17,17 @@ from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.named_edges import plan_named_member
-from forge.backend.solidcraft.pattern_alignment import native_alignment
-from forge.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
 from forge.backend.solidcraft.presentation import presentation_owners
 from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from forge.backend.solidcraft.translators.loft import translate_loft
 from forge.backend.solidcraft.translators.parameters import native_scalar
+from forge.backend.solidcraft.translators.patterns import plan_pattern
 from forge.backend.solidcraft.translators.plan import (
     AttachmentPlan as AttachmentPlan,
 )
-from forge.backend.solidcraft.translators.plan import (
-    JoinEdgePlan as JoinEdgePlan,
-)
-from forge.backend.solidcraft.translators.plan import (
-    PlannedCommand as PlannedCommand,
-)
+from forge.backend.solidcraft.translators.plan import JoinEdgePlan as JoinEdgePlan
+from forge.backend.solidcraft.translators.plan import PlannedCommand as PlannedCommand
+from forge.backend.solidcraft.translators.plan import planning_error as _copy_error
 from forge.backend.solidcraft.translators.plastic import translate_plastic
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
@@ -56,7 +49,7 @@ from forge.ir.operations.history import material_dependencies
 from forge.ir.presentation import MaterialIR
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR
 from forge.ir.revolve import RevolveIR
-from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
+from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -431,88 +424,9 @@ class ShapeTranslator:
             return len(commands) - 1
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
-            if geometry.operation_ref is not None:
-                _validate_additive_pattern(geometry)
-            if parent != (0, 0, 0) or shape.position != (0, 0, 0):
-                raise _copy_error("Pattern requires an unshifted owner-local source.")
-            source = self._realize(geometry.source, parent, commands, copies)
-            feature_indices: tuple[int, ...] = ()
-            if geometry.has_feature_source:
-                feature_indices = copies.applied_results.get(
-                    id(geometry.feature_source()), ()
-                )
-                ancestors: set[int] = set()
-                ancestor: int | None = source
-                while ancestor is not None:
-                    ancestors.add(ancestor)
-                    ancestor = commands[ancestor].target
-                if not feature_indices or not set(feature_indices) <= ancestors:
-                    if geometry.feature is not None:
-                        raise _copy_error("Missing named feature in source history.")
-                    raise _copy_error(
-                        "Missing exact applied operation in native history."
-                    )
-                if geometry.operation_ref is not None:
-                    if len(feature_indices) != 1:
-                        raise _unqualified_pattern()
-                    seed = commands[feature_indices[0]]
-                    if (
-                        feature_indices[0] != source
-                        or seed.tool is not None
-                        or seed.target is None
-                        or not isinstance(
-                            seed.command, (CylinderCommand, ExtrudeCommand)
-                        )
-                        or seed.command.operation != "join"
-                    ):
-                        raise _unqualified_pattern()
-                if len(feature_indices) > 1 and geometry.kind != "rectangular":
-                    raise _copy_error(
-                        "Composed cut patterns require a rectangular pattern."
-                    )
-            params: dict[str, object] = {
-                "alignment": native_alignment(geometry.alignment[0]),
-                "reversed": geometry.reversed[0],
-            }
-            if geometry.kind == "path":
-                params = {
-                    "count": native_scalar(geometry.counts[0], ""),
-                    "spacing": native_scalar(geometry.spacing[0]),
-                    "orientation": "identical",
-                }
-                kind = "path"
-            elif geometry.kind == "circular":
-                params.update(
-                    count=native_scalar(geometry.counts[0], ""),
-                    angle=native_scalar(geometry.angle, "deg"),
-                    axis={"dir": list(geometry.direction)},
-                )
-                kind = "circular"
-            else:
-                params.update(
-                    count1=native_scalar(geometry.counts[0], ""),
-                    spacing1=native_scalar(geometry.spacing[0]),
-                    dir1=list(geometry.direction),
-                )
-                kind = "rectangular"
-                if geometry.kind == "rectangular":
-                    assert geometry.direction2 is not None
-                    params.update(
-                        count2=native_scalar(geometry.counts[1], ""),
-                        spacing2=native_scalar(geometry.spacing[1]),
-                        dir2=list(geometry.direction2),
-                        alignment2=native_alignment(geometry.alignment[1]),
-                        reversed2=geometry.reversed[1],
-                    )
-            count = math.prod(int(scalar_value(v)) for v in geometry.counts)
-            commands.append(
-                PlannedCommand(
-                    PatternCommand(kind, params, count, feature_indices),
-                    source,
-                    pattern_path=geometry.path,
-                )
+            return plan_pattern(
+                shape, geometry, parent, _PlanContext(self, commands, copies)
             )
-            return len(commands) - 1
         if isinstance(geometry, BodyRotateIR):
             source = self._realize(geometry.source, (0, 0, 0), commands, copies)
             pivot = geometry.source.origin_coordinates()
@@ -1070,18 +984,26 @@ class _CopyPlan:
             index += 1
 
 
-def _unqualified_pattern() -> ForgeError:
-    return ForgeError(
-        "BACKEND_UNSUPPORTED_OPERATION",
-        "Native lowering for this applied pattern source is not qualified.",
-        "backend_translation",
-    )
+@dataclass
+class _PlanContext:
+    """Narrow operation-family access to the existing plan and copy state."""
 
+    translator: ShapeTranslator
+    commands: list[PlannedCommand]
+    copies: _CopyPlan
 
-def _validate_additive_pattern(pattern: BodyPatternIR) -> None:
-    """Bound new selectors to immediate native rectangular additive features."""
-    if not is_immediate_additive_pattern(pattern):
-        raise _unqualified_pattern()
+    def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
+        return self.translator._realize(shape, parent, self.commands, self.copies)
+
+    def emit(self, step: PlannedCommand) -> int:
+        self.commands.append(step)
+        return len(self.commands) - 1
+
+    def step(self, index: int) -> PlannedCommand:
+        return self.commands[index]
+
+    def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
+        return self.copies.applied_results.get(id(node), ())
 
 
 def _composed_cut_leaves(
@@ -1270,10 +1192,6 @@ def _available(index: int, commands: list[PlannedCommand]) -> bool:
         )
         for step in commands[index + 1 :]
     )
-
-
-def _copy_error(message: str) -> ForgeError:
-    return ForgeError("INVALID_BODY_COPY", message, "backend_translation")
 
 
 def _position(
