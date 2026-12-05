@@ -28,11 +28,11 @@
   {{ end }}
   </tbody></table>
   {{ with .backends }}
-  <details class="forge-record">
+  <details class="forge-details">
     <summary>Backend specification ({{ len . }})</summary>
-    <div class="forge-record-body">
+    <div class="forge-details-body">
     {{ range . }}
-      <h4 id="{{ lower .id }}"><code>{{ .id }}</code> · {{ .backend }}</h4>
+      <p class="forge-contract-anchor" id="{{ lower .id }}"><code>{{ .id }}</code> · {{ .backend }}</p>
       <p>{{ .statement }}</p>
       <p>Realizes: {{ range .realizes }}<code>{{ . }}</code> {{ end }}</p>
     {{ end }}

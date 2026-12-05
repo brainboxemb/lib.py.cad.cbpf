@@ -52,7 +52,7 @@ def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -
     public = tmp_path / "public"
     page = public / "dev/specifications/solid-modeling/index.html"
     page.parent.mkdir(parents=True)
-    text = "step0097 passed " + "a" * 40
+    text = "step0097 passed Source revision: " + "a" * 40
     text += "".join(
         f'<div id="{identifier}"></div>'
         for identifier in ("spec-box", "bks-sc-box", "ver-box", "ver-api")
@@ -61,6 +61,14 @@ def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -
     audit_chapters(tmp_path / "data", public, chapter)
     page.write_text(text.replace('id="ver-api"', 'id="ver-box"'))
     with pytest.raises(ValueError, match="Chapter records differ"):
+        audit_chapters(tmp_path / "data", public, chapter)
+    page.write_text(text.replace("Source revision:", "Qualified source:"))
+    with pytest.raises(ValueError, match="Incorrect chapter provenance"):
+        audit_chapters(tmp_path / "data", public, chapter)
+    page.write_text(
+        text.replace('<div id="bks-sc-box"></div>', '<h4 id="bks-sc-box"></h4>')
+    )
+    with pytest.raises(ValueError, match="Controlled record IDs"):
         audit_chapters(tmp_path / "data", public, chapter)
     page.write_text(text)
     data.unlink()

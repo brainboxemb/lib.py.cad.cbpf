@@ -65,3 +65,18 @@ candidate or pilot pages. This is a source-only proof, not permanent lane
 qualification. Focused primary caught two isort issues before CAD; fix these
 and prevent stale staged data on a repeated local generation. Synchronize
 with #485 and observe the actual independent Pages-only module selection.
+
+## Presentation review and correction
+
+Exact head f51917e0 passed the full primary (47545111711, 191.0 s),
+independent Pages and full render. Offline Chromium review of the actual
+rendered HTML and CSS at desktop/mobile light/dark identified technical
+backend identifiers in the right-hand contents, excessive initial
+provenance text, an ambiguous qualified-source label for candidates and
+verification summary styling inconsistent with the existing responsive
+record grid. Keep the chapter's reader navigation and original anchors;
+use existing disclosure and status styles, distinguish candidate source
+from accepted release, and retain every qualification field inside the
+source disclosure. Do not edit the shared history stylesheet. Extend the
+render audit to reject technical IDs in headings or misleading provenance.
+Repeat source-only Hugo and full preview checks at the corrected head.

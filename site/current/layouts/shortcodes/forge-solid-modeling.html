@@ -1,15 +1,22 @@
 {{ $data := index hugo.Data.forge.modeling .Page.Params.chapterLane }}
 {{ $chapter := hugo.Data.forge.solid_modeling }}
 <p>{{ $chapter.intro }}</p>
-<p><strong>{{ $data.step }}</strong> · {{ $data.qualification }}</p>
-<p>Qualified source: <code>{{ $data.source_sha }}</code></p>
-<p>Read the <a href="../../api/">API reference</a> for signatures or the
-<a href="../verification-matrix/">verification matrix</a> for all obligations.
-This pilot retains the original family detail pages.</p>
+<p>For signatures, see the <a href="../../api/">API reference</a>.
+The <a href="../verification-matrix/">verification matrix</a> lists all obligations.</p>
+{{ if eq .Page.Params.chapterLane "candidate" }}
+  <p><strong>Candidate preview — not an accepted release.</strong></p>
+{{ end }}
 {{ with $data.verification_warning }}<p><strong>{{ . }}</strong></p>{{ end }}
 {{ with $data.verification }}
   {{ if or .exploratory (not .source_clean) }}<p><strong>Diagnostic evidence only (focused or dirty source).</strong></p>{{ end }}
 {{ else }}<p>No revision-bound test evidence available.</p>{{ end }}
+<details class="forge-details">
+  <summary>Source and qualification · {{ $data.step }}</summary>
+  <div class="forge-details-body">
+    <p>{{ $data.qualification }}</p>
+    <p>Source revision: <code>{{ $data.source_sha }}</code></p>
+  </div>
+</details>
 <nav aria-label="Chapter contents">
   <h2 id="chapter-contents">Contents</h2>
   <ul>

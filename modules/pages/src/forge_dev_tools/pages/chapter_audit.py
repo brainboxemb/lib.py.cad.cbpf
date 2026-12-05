@@ -57,6 +57,14 @@ def audit_chapters(data: Path, public: Path, chapter: Path) -> None:
                 f"{sorted(actual.keys() - wanted.keys())}, duplicates "
                 f"{sorted(key for key, count in actual.items() if count != 1)}"
             )
+        if "Source revision:" not in text or "Qualified source:" in text:
+            raise ValueError(f"Incorrect chapter provenance label: {lane}")
+        if lane == "candidate" and "not an accepted release" not in text:
+            raise ValueError("Missing candidate release warning")
+        if parser.record_headings:
+            raise ValueError(
+                f"Controlled record IDs in navigation headings: {parser.record_headings}"
+            )
         for field in ("step", "source_sha", "qualification"):
             if payload[field] not in text:
                 raise ValueError(f"Missing chapter provenance {field}: {lane}")
@@ -95,11 +103,16 @@ class _Anchors(HTMLParser):
         """Collect HTML anchor identities."""
         super().__init__()
         self.ids: Counter[str] = Counter()
+        self.record_headings: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         """Count each rendered anchor."""
         if identifier := dict(attrs).get("id"):
             self.ids[identifier] += 1
+            if tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and identifier.startswith(
+                _PREFIXES
+            ):
+                self.record_headings.append(identifier)
 
 
 if __name__ == "__main__":

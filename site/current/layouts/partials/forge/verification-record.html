@@ -7,7 +7,7 @@
   <summary>
     <span class="forge-record-title">{{ $record.id }}</span>
     <span class="forge-record-owner">{{ $record.owner }}</span>
-    <span>{{ if not $.data.verification }}Mapping unavailable{{ else if not $tests }}Unmapped{{ else }}{{ len $tests }} logical tests{{ end }}</span>
+    <span class="forge-status {{ if $tests }}forge-status-unknown{{ else }}forge-status-pending{{ end }}">{{ if not $.data.verification }}Mapping unavailable{{ else if not $tests }}Unmapped{{ else }}{{ len $tests }} logical tests{{ end }}</span>
   </summary>
   <div class="forge-record-body">
     <p>{{ $record.method }}</p>
