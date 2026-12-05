@@ -60,6 +60,8 @@ runs:
             --subtree candidate-specification-preview/specifications \
             --base-path "/${GITHUB_REPOSITORY#*/}/"
           if [[ -d build/site/public/candidate-specification-preview/modeling-guide ]]; then
+            grep -Fq 'class="forge-route"' build/site/public/candidate-specification-preview/modeling-guide/index.html
+            grep -Fq 'href="modeling-guide/"' build/site/public/candidate-specification-preview/index.html
             python -m forge_dev_tools.pages.link_audit \
               --root build/site/public \
               --subtree candidate-specification-preview/modeling-guide \

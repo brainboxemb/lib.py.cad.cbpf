@@ -120,3 +120,9 @@ Fix their live relocation links and the S95 research-to-planning link. Two
 pre-existing risk references (0042 and 0043) are missing in the active and
 inspected archived trees; retain their reference numbers and explicitly mark
 the unavailable originals instead of creating speculative replacement records.
+
+The history-only synchronization run 47513888261 again skipped software
+qualification. Add a regression for live documentation-map relative links
+(excluding deliberately historical records and informal research notes), and
+assert the actual rendered Modeling Guide card exists rather than accepting
+an empty HTML navigation. This also requests a real combined cheap run.

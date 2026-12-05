@@ -1,6 +1,7 @@
 """Prove the controlled source relocation without changing contract semantics."""
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -90,3 +91,36 @@ def test_dhf_contract_changes_invalidate_retained_evidence(tmp_path: Path) -> No
         path.write_text(original)
         restored = commit("restored formal source")
         assert generator._matches_step("step0094", accepted, restored, False)
+
+
+def test_active_documentation_map_has_resolvable_relative_links() -> None:
+    docs = ROOT / "docs"
+    dhf = docs / "dhf"
+    paths = [
+        ROOT / "AGENTS.md",
+        ROOT / "README.md",
+        ROOT / "design-log.md",
+        ROOT / "model-authoring.md",
+        ROOT / "test-migration.md",
+        docs / "README.md",
+        dhf / "README.md",
+        dhf / "changes/README.md",
+        dhf / "history/README.md",
+        dhf / "verification/authoring.md",
+        docs / "notes/README.md",
+        docs / "notes/plan.md",
+        docs / "notes/handoff.md",
+        *sorted((dhf / "architecture").glob("*.md")),
+        *sorted((dhf / "requirements").glob("*.md")),
+        *sorted((dhf / "risks").glob("*.md")),
+    ]
+    broken = []
+    for path in paths:
+        for target in re.findall(
+            r"\]\(([^)#\s]+)(?:#[^)]*)?\)", path.read_text(encoding="utf-8")
+        ):
+            if ":" in target or target.startswith("/"):
+                continue
+            if not (path.parent / target).exists():
+                broken.append(f"{path.relative_to(ROOT)}: {target}")
+    assert not broken, broken
