@@ -150,10 +150,12 @@ def _verify_fold(backend, query, depth, x, angle):
     allowance = 3 * theta
     tangent = x - allowance / 2
     leg = 40 - x - allowance / 2
+    # The outer leg endpoint maximizes x; the inner endpoint is higher
+    # by the vertical projection of the 2 mm thickness at an acute angle.
     maximum = (
         tangent + 4 * math.sin(theta) + leg * math.cos(theta),
         depth / 2,
-        4 * (1 - math.cos(theta)) + leg * math.sin(theta),
+        4 * (1 - math.cos(theta)) + leg * math.sin(theta) + 2 * math.cos(theta),
     )
     _verify(
         backend,
@@ -178,7 +180,11 @@ def _verify_edge(backend, query, height, angle):
         developed,
         angle,
         (-40, -20, 0),
-        (40 + height * math.cos(theta), 20, height * math.sin(theta)),
+        (
+            40 + height * math.cos(theta),
+            20,
+            height * math.sin(theta) + 2 * math.cos(theta),
+        ),
     )
 
 

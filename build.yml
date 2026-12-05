@@ -1,5 +1,7 @@
 schema: 1
 branch: issue/413-step0105-sheet-fold-flange
 steps: [step0105]
-layers: [static, unit, integration, backend]
-run_strategy: continue-on-error
+layers: [backend]
+run_strategy: fail-fast
+model_collections: [sheet-metal, configurations]
+risk_reason: Recheck corrected sheet geometry expectations and coordinated Configuration preview evidence before full primary acceptance.
