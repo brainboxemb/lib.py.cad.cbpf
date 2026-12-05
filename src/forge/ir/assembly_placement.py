@@ -24,33 +24,6 @@ from forge.shared.geometry.rotation import Matrix3, multiply, rotation_matrix
 _IDENTITY: Matrix3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 
 
-@dataclass(frozen=True)
-class _Pose:
-    position: ScalarXYZ = (0, 0, 0)
-    rotation: Matrix3 = _IDENTITY
-
-    def apply(self, action: PlacementIR) -> "_Pose":
-        if action.operation == "move":
-            return _Pose(_add(self.position, action.xyz), self.rotation)
-        if action.operation == "rotate":
-            x, y, z = (scalar_value(value) for value in action.xyz)
-            return _Pose(
-                self.position, multiply(rotation_matrix((x, y, z)), self.rotation)
-            )
-        return _Pose(
-            action.xyz,
-            self.rotation
-            if action.rotation is None
-            else rotation_matrix(action.rotation),
-        )
-
-    def compose(self, child: "_Pose") -> "_Pose":
-        return _Pose(
-            _add(self.position, _rotate(self.rotation, child.position)),
-            multiply(self.rotation, child.rotation),
-        )
-
-
 def resolve_relative(
     relative: RelativePlacementIR, objects: tuple[OwnerObject, ...]
 ) -> PlacementIR:
@@ -89,9 +62,34 @@ def resolve_relative(
     rotation = multiply(delta_rotation, root_pose.rotation)
     lever = _subtract(child_point, root_pose.position)
     position = _subtract(desired, _rotate(delta_rotation, lever))
-    return PlacementIR(
-        root, "at", position, _euler(rotation), relative=relative
-    )
+    return PlacementIR(root, "at", position, _euler(rotation), relative=relative)
+
+
+@dataclass(frozen=True)
+class _Pose:
+    position: ScalarXYZ = (0, 0, 0)
+    rotation: Matrix3 = _IDENTITY
+
+    def apply(self, action: PlacementIR) -> "_Pose":
+        if action.operation == "move":
+            return _Pose(_add(self.position, action.xyz), self.rotation)
+        if action.operation == "rotate":
+            x, y, z = (scalar_value(value) for value in action.xyz)
+            return _Pose(
+                self.position, multiply(rotation_matrix((x, y, z)), self.rotation)
+            )
+        return _Pose(
+            action.xyz,
+            self.rotation
+            if action.rotation is None
+            else rotation_matrix(action.rotation),
+        )
+
+    def compose(self, child: "_Pose") -> "_Pose":
+        return _Pose(
+            _add(self.position, _rotate(self.rotation, child.position)),
+            multiply(self.rotation, child.rotation),
+        )
 
 
 def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, _Pose]:
@@ -143,7 +141,9 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
     elif isinstance(geometry, SphereIR):
         size = scale_scalar(geometry.radius, 2)
     else:
-        raise _invalid("Datum requires supported authored primitive or extrusion geometry.")
+        raise _invalid(
+            "Datum requires supported authored primitive or extrusion geometry."
+        )
     basis = reference.orientation_frame()
     point = _add(
         datum.shape.primitive_center_coordinates(),
