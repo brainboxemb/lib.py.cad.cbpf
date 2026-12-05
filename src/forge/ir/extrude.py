@@ -1,7 +1,7 @@
 """Backend-neutral extrusion and independently authored extent."""
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from forge.ir.dimensions import dimension_dict
 from forge.ir.profile_selection import (
@@ -24,7 +24,7 @@ class ExtrudeIR:
     direction: Direction | None = None
     through_all: bool = False
     profiles: ProfileSelectionIR | None = None
-    taper_deg: float | ScalarIR = 0
+    taper_deg: float | ScalarIR = field(default=0, metadata={"unit_role": "deg"})
 
     def __post_init__(self) -> None:
         """Validate source and preserve scalar, symmetric or interval intent."""

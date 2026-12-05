@@ -1,6 +1,6 @@
 """Neutral native revolution intent and an owner-local axis line."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from forge.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
@@ -38,7 +38,7 @@ class RevolveIR:
 
     source: SketchIR
     axis: AxisLineIR
-    angle: ScalarValue = 360
+    angle: ScalarValue = field(default=360, metadata={"unit_role": "deg"})
     sym: bool = False
 
     def __post_init__(self) -> None:

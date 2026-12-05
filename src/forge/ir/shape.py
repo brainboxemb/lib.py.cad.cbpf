@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from forge.ir.coordinates import (
@@ -802,7 +802,7 @@ class BodyRotateIR(SourceOperationIR):
     """Ordered rigid body rotation about the source's authored origin."""
 
     source: ShapeIR
-    angles: ScalarXYZ
+    angles: ScalarXYZ = field(metadata={"unit_role": "deg"})
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
@@ -841,11 +841,11 @@ class BodyPatternIR(SourceOperationIR):
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
-    counts: tuple[ScalarValue, ...]
+    counts: tuple[ScalarValue, ...] = field(metadata={"unit_role": ""})
     spacing: tuple[ScalarValue, ...]
     direction: XYZ
     direction2: XYZ | None = None
-    angle: ScalarValue = 360
+    angle: ScalarValue = field(default=360, metadata={"unit_role": "deg"})
     alignment: tuple[str, ...] = ("start",)
     reversed: tuple[bool, ...] = (False,)
     feature: str | None = None
