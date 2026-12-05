@@ -4,7 +4,11 @@ import pytest
 
 from forge.backend.solidcraft.faces import select_face, shell_descendants
 from forge.backend.solidcraft.hole_entry import validate_entry
+from forge.backend.solidcraft.translators.plastic import translate_plastic
 from forge.ir import BoxIR, ShapeIR, ShellIR
+from forge.ir.parameter import ParameterIR
+from forge.ir.primitives3d.plastic import BossIR, LipIR, PlasticIR, RestIR, SnapFitIR
+from forge.ir.scalar import LiteralIR
 from forge.ir.shape import Face
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
@@ -71,3 +75,63 @@ def _face(index, name):
         "point": [0, 0, -13],
         "exact": True,
     }
+
+
+@pytest.mark.parametrize(
+    ("spec", "kind", "wire_kind", "dimensions", "vectors"),
+    [
+        (BossIR(6, 4), "boss", "boss", {"diameter": 6, "height": 4}, {}),
+        (LipIR(1, 2), "lip", "lip", {"width": 1, "height": 2}, {}),
+        (
+            RestIR(8, 3, 10, (2, 0, 0)),
+            "rest",
+            "rest",
+            {"width": 8, "height": 3, "length": 10},
+            {"along": [1, 0, 0]},
+        ),
+        (
+            SnapFitIR(15, 1.5, 6, 1, 3, (2, 0, 0), (0, 0, 2)),
+            "snapfit",
+            "snap_fit",
+            {
+                "length": 15,
+                "thickness": 1.5,
+                "width": 6,
+                "catch_depth": 1,
+                "catch_length": 3,
+            },
+            {"hook": [1, 0, 0], "direction": [0, 0, 1]},
+        ),
+    ],
+)
+def test_plastic_spec_and_native_command_keep_exact_fields(
+    spec, kind, wire_kind, dimensions, vectors
+):
+    """Prove neutral and native field order, omission and distinct kind spelling."""
+    geometry = PlasticIR(ShapeIR(BoxIR(50, 40, 8)), spec, (0, 0, 4))
+    serialized = geometry.to_dict()
+    assert serialized["kind"] == kind
+    assert serialized["feature"] == {**dimensions, **vectors}
+    command = translate_plastic(geometry, geometry.position).bind("Plate", None)
+    assert command.dimensions == tuple(dimensions.items())
+    assert command.vectors == tuple((name, tuple(v)) for name, v in vectors.items())
+    position_key = "face" if kind == "lip" else "position"
+    assert command.to_dict() == {
+        "command": f"plastic.{wire_kind}",
+        "params": {"body": "Plate", position_key: [0, 0, 4], **dimensions, **vectors},
+    }
+
+
+def test_plastic_translation_retains_symbolic_dimension_and_rejects_unknown():
+    """An unqualified spec must not fall through to a native snap fit."""
+    height = ParameterIR("boss_height_mm", LiteralIR(4), "mm")
+    geometry = PlasticIR(ShapeIR(BoxIR(50, 40, 8)), BossIR(6, height), (0, 0, 4))
+    assert geometry.feature.height is height
+    assert translate_plastic(geometry, geometry.position).dimensions == (
+        ("diameter", 6),
+        ("height", "boss_height_mm"),
+    )
+    object.__setattr__(geometry, "feature", object())
+    with pytest.raises(ForgeError, match="qualified plastic") as error:
+        translate_plastic(geometry, geometry.position)
+    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"

@@ -42,11 +42,11 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/translators/plastic.py": {
             "typing",
-            "forge.ir.coordinates",
             "forge.backend.solidcraft.commands.plastic",
             "forge.backend.solidcraft.translators.parameters",
             "forge.ir.primitives3d.plastic",
             "forge.shared.geometry.frame",
+            "forge.shared.diagnostics",
         },
         "frontend/loft.py": {
             "forge.frontend.authoring",

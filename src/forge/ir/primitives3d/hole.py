@@ -41,6 +41,20 @@ class CounterboreIR:
             self, "depth", positive_scalar_dimension(self.depth, "counterbore_depth")
         )
 
+    def validate_for(
+        self, diameter: ScalarValue | None, depth: ScalarValue | Depth
+    ) -> None:
+        """Validate recess size against the exact drill intent."""
+        _validate_recess(self.diameter, diameter)
+        if not isinstance(depth, Depth) and scalar_value(self.depth) >= scalar_value(
+            depth
+        ):
+            raise ForgeError(
+                "INVALID_HOLE",
+                "Counterbore depth must be less than drill depth.",
+                "model_definition",
+            )
+
     def to_dict(self) -> dict[str, object]:
         """Retain the recess dimensions."""
         return {
@@ -70,6 +84,12 @@ class CountersinkIR:
                 "model_definition",
             )
         object.__setattr__(self, "angle", angle)
+
+    def validate_for(
+        self, diameter: ScalarValue | None, depth: ScalarValue | Depth
+    ) -> None:
+        """Validate recess size against the exact drill intent."""
+        _validate_recess(self.diameter, diameter)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the recess diameter and included angle."""
@@ -123,6 +143,17 @@ class HoleThreadIR:
                     "ease_out",
                     positive_scalar_dimension(self.ease_out, "ease_out"),
                 )
+
+    def validate_for(
+        self, diameter: ScalarValue | None, depth: ScalarValue | Depth
+    ) -> None:
+        """Validate a blind thread against the exact drill intent."""
+        if self.depth is not None and not isinstance(depth, Depth) and scalar_value(
+            self.depth
+        ) > scalar_value(depth):
+            raise ForgeError(
+                "INVALID_HOLE", "Thread exceeds drill depth.", "model_definition"
+            )
 
     def to_dict(self) -> dict[str, object]:
         """Retain the authored thread and groove options."""
@@ -188,32 +219,9 @@ class HoleIR(SourceOperationIR):
         if self.direction is not None:
             object.__setattr__(self, "direction", Vector(*self.direction).unit_vector())
         options = self.options
-        if isinstance(options, (CounterboreIR, CountersinkIR)):
-            if self.diameter is None or scalar_value(options.diameter) <= scalar_value(
-                self.diameter
-            ):
-                raise ForgeError(
-                    "INVALID_HOLE",
-                    "Recess diameter must exceed drill diameter.",
-                    "model_definition",
-                )
-        if isinstance(options, CounterboreIR) and not isinstance(self.depth, Depth):
-            if scalar_value(options.depth) >= scalar_value(self.depth):
-                raise ForgeError(
-                    "INVALID_HOLE",
-                    "Counterbore depth must be less than drill depth.",
-                    "model_definition",
-                )
-        if isinstance(options, HoleThreadIR) and options.depth is not None:
-            if not isinstance(self.depth, Depth) and scalar_value(
-                options.depth
-            ) > scalar_value(self.depth):
-                raise ForgeError(
-                    "INVALID_HOLE", "Thread exceeds drill depth.", "model_definition"
-                )
-        if options is not None and not isinstance(
-            options, (CounterboreIR, CountersinkIR, HoleThreadIR)
-        ):
+        if isinstance(options, (CounterboreIR, CountersinkIR, HoleThreadIR)):
+            options.validate_for(self.diameter, self.depth)
+        elif options is not None:
             raise ForgeError(
                 "INVALID_HOLE", "Expected typed hole options.", "model_definition"
             )
@@ -240,3 +248,12 @@ class HoleIR(SourceOperationIR):
             if self.face.local:
                 result["face_frame"] = "local"
         return result
+
+
+def _validate_recess(recess: ScalarValue, diameter: ScalarValue | None) -> None:
+    if diameter is None or scalar_value(recess) <= scalar_value(diameter):
+        raise ForgeError(
+            "INVALID_HOLE",
+            "Recess diameter must exceed drill diameter.",
+            "model_definition",
+        )
