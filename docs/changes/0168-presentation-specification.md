@@ -4,7 +4,7 @@ T06 under #374, following accepted S94 source 20199281, permanent
 47452535471, immutable snapshot/step0094 bdf6d1c2, and dev governance
 closeout 0a9486c6. Consolidation #442 is integrated and its 132 TEST IDs
 and 307 concrete links are accepted. This independent mapping extends
-existing accepted S76/S93 presentation behavior; no public API, CAD
+existing accepted S69+/S93 presentation behavior; no public API, CAD
 implementation, test ownership, selection membership or gate change.
 
 ## Ordered checkpoints
@@ -38,3 +38,10 @@ material and appearance behavior. The specifications are additive and
 verification markers do not modify executable CAD contracts. No claim
 of arbitrary multi-body assignment, inherited parent defaults, PBR,
 opacity, native built-in material reuse, or per-occurrence overrides.
+
+## Expected evidence
+
+Eight functional and five backend clauses; 25 VER records (22 mapped,
+three intentionally unmapped), with 34 existing concrete cases (25 unit,
+nine native). All previous assertions, native collection and gates stay
+unchanged. No additional native case or expensive proof is introduced.
