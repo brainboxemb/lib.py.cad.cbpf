@@ -23,9 +23,7 @@ def main() -> None:
     print(f"Rendered family compatibility passed: {len(keys)} family routes")
 
 
-def compare_families(
-    baseline: Path, candidate: Path, keys: list[str]
-) -> list[str]:
+def compare_families(baseline: Path, candidate: Path, keys: list[str]) -> list[str]:
     """Require legacy content identities, references, code and exact local assets."""
     if not keys or len(set(keys)) != len(keys):
         raise ValueError("Invalid or duplicate family inventory")
