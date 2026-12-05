@@ -147,7 +147,6 @@ def test_publish_rejects_invalid_evidence(checkout, defect):
     assert not _git(origin, "branch", "--list", "build/dev")
 
 
-
 def test_frozen_maintenance_preserves_accepted_evidence(checkout):
     origin, seed, repo, previous = checkout
     shutil.rmtree(seed / "step0001")
@@ -186,8 +185,15 @@ def test_frozen_maintenance_preserves_accepted_evidence(checkout):
     prepare(accepted)
     evidence = publish(repo, "dev", accepted)
     snapshot = _git(
-        seed, "commit-tree", f"{accepted}^{{tree}}",
-        "-p", previous, "-p", accepted, "-m", "Archive step0002",
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        previous,
+        "-p",
+        accepted,
+        "-m",
+        "Archive step0002",
     )
     _git(seed, "tag", "snapshot/step0002", snapshot)
     _git(seed, "push", "origin", "refs/tags/snapshot/step0002")

@@ -42,7 +42,10 @@ def publish(repo: Path, branch: str, source: str) -> str:
             raise RuntimeError("Publication target moved during fetch")
     if frozen:
         _verify_frozen_maintenance(repo, source, names[0], frozen, parent)
-        print(f"Qualified maintenance; retain immutable {names[0]} evidence", file=sys.stderr)
+        print(
+            f"Qualified maintenance; retain immutable {names[0]} evidence",
+            file=sys.stderr,
+        )
         return ""
     git_dir = _git(repo, "rev-parse", "--absolute-git-dir")
     build = repo / "build"
@@ -149,6 +152,7 @@ def _verify_frozen_maintenance(
         "test-migration.md",
         "build.yml",
         ".github/workflows/ci.yml",
+        ".github/workflows/pages.yml",
         ".github/actions/render-pages/action.yml",
     }
     rejected = [
@@ -157,7 +161,9 @@ def _verify_frozen_maintenance(
         if path and path not in allowed_files and not path.startswith(allowed_roots)
     ]
     if rejected:
-        raise ValueError(f"Archived milestone requires a new step for changes: {rejected}")
+        raise ValueError(
+            f"Archived milestone requires a new step for changes: {rejected}"
+        )
 
 
 def _evidence_steps(repo: Path, branch: str, source: str) -> list[str]:
