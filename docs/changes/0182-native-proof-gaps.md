@@ -6,9 +6,10 @@ are distinct from the existing radius-only/full-circle and symmetric
 rectangular path example, and from two authored material conflicts.
 Do not infer the missing assertions from the old passed examples.
 
-1. Existing material conflict: one native document/session; create a
+1. Existing material conflict: two isolated native documents/sessions (the public Forge engine marks a
+   session failed after a rejected execution); create a
    native user material using the command boundary, then author an
-   incompatible case-insensitive definition. Also try a built-in name
+   incompatible case-insensitive definition. In a fresh session also try a built-in name
    with its documented density. Reject both before geometry and
    material creation/assignment, preserve existing definitions and
    empty body inventory; exact diagnostic. Map VER-PRES-EXISTING-CONFLICT.
@@ -32,3 +33,11 @@ qualification first; compare identities and evidence, then full primary
 before compatible modeling acceptance. If a native contract fails,
 record the actual gap; no production fix or weakened assertion in
 this test-track slice. No frozen snapshot or step.txt edits.
+
+## Qualification correction
+
+Run 47503477254 proved the first existing user conflict as MATERIAL_CONFLICT,
+then the second call on the same failed Forge session correctly returned
+BACKEND_SESSION_FAILED. Reopen a fresh session for the built-in scenario;
+retain all conflict and no-geometry assertions. One additional CLI session
+is necessary to respect public lifecycle semantics, not a backend defect.

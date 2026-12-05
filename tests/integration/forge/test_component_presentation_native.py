@@ -144,21 +144,23 @@ def test_existing_document_material_conflict(native_case, forge_session, native_
     When: Author incompatible or reserved-name definitions in the same document.
     Then: Reject before geometry and preserve the original definitions.
     """
-    output, command = native_case("existing_material_conflicts")
-    with forge_session(output, command) as (forge, backend):
-        native_query(
-            backend,
-            "material.create",
-            {
-                "name": "Existing prototype",
-                "density_g_cm3": 1.27,
-                "color": "#30343B",
-            },
-        )
-        for name, authored_name, density, user in (
-            ("Existing prototype", "EXISTING PROTOTYPE", 2.0, True),
-            ("Steel", "steel", 7.85, False),
-        ):
+    for name, authored_name, density, user in (
+        ("Existing prototype", "EXISTING PROTOTYPE", 2.0, True),
+        ("Steel", "steel", 7.85, False),
+    ):
+        kind = "user" if user else "builtin"
+        output, command = native_case(f"existing_material_conflict_{kind}")
+        with forge_session(output, command) as (forge, backend):
+            if user:
+                native_query(
+                    backend,
+                    "material.create",
+                    {
+                        "name": "Existing prototype",
+                        "density_g_cm3": 1.27,
+                        "color": "#30343B",
+                    },
+                )
             original = native_query(backend, "material.inspect", {"material": name})
             assert original.get("user", False) is user
             body = Box(10, 10, 5).with_material(authored_name, density_g_cm3=density)
