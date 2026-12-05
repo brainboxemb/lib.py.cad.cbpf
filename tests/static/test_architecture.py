@@ -1554,9 +1554,13 @@ def _allowed_boundary(module: str, imported: str) -> bool:
 
     if belongs(module, "forge.backend.core"):
         if imported == "forge" or imports_any(
-            "forge.frontend", "forge.forge", "forge.model_compiler",
-            "forge.model_parser", "forge.model_loader",
-            "forge.backend.solidcraft", "forge.backend.mitcad",
+            "forge.frontend",
+            "forge.forge",
+            "forge.model_compiler",
+            "forge.model_parser",
+            "forge.model_loader",
+            "forge.backend.solidcraft",
+            "forge.backend.mitcad",
         ):
             return False
         if imports_any("forge.backend") and not imports_any("forge.backend.core"):
@@ -1570,8 +1574,12 @@ def _allowed_boundary(module: str, imported: str) -> bool:
     for adapter, other in (("solidcraft", "mitcad"), ("mitcad", "solidcraft")):
         if belongs(module, f"forge.backend.{adapter}"):
             return imported != "forge" and not imports_any(
-                f"forge.backend.{other}", "forge.frontend", "forge.forge",
-                "forge.model_compiler", "forge.model_parser", "forge.model_loader",
+                f"forge.backend.{other}",
+                "forge.frontend",
+                "forge.forge",
+                "forge.model_compiler",
+                "forge.model_parser",
+                "forge.model_loader",
             )
     if belongs(module, "forge.ir"):
         return imported != "forge" and not imports_any("forge.frontend", "forge.backend")
@@ -1579,6 +1587,8 @@ def _allowed_boundary(module: str, imported: str) -> bool:
         return not imports_any("forge.backend", "forge.forge", "forge.model_compiler")
     if belongs(module, "forge.shared"):
         return imported != "forge" and not imports_any(
-            "forge.ir", "forge.frontend", "forge.backend",
+            "forge.ir",
+            "forge.frontend",
+            "forge.backend",
         )
     return True
