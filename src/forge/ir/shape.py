@@ -9,7 +9,12 @@ from typing import Literal
 from forge.ir.coordinates import (
     ScalarValue,
     ScalarXYZ,
+    add_xyz,
     coordinate,
+    negate_xyz,
+    project_xyz,
+    rotate_vector,
+    rotate_xyz,
     scalar_coordinates,
     scalar_rotation_angles,
     scale_xyz,
@@ -44,26 +49,18 @@ from forge.ir.primitives3d.hole import (
 from forge.ir.primitives3d.plastic import PlasticIR
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import (
-    FunctionIR,
-    LiteralIR,
     ScalarIR,
     add_scalar,
+    maximum_scalar,
     scalar_value,
     scale_scalar,
 )
-from forge.ir.sketch import (
-    Circle2DIR,
-    ContourIR,
-    Rectangle2DIR,
-    RoundedRectangle2DIR,
-    SketchIR,
-)
+from forge.ir.sketch import ContourIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
-from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.faces import CARDINAL_FACES
 from forge.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
-from forge.shared.geometry.rotation import Matrix3, rotation_matrix
+from forge.shared.geometry.rotation import rotation_matrix
 
 __all__ = [
     "AlignmentIR",
@@ -401,8 +398,8 @@ class ShapeIR:
             if selected is not primitive.anchor:
                 own = primitive.geometry.anchor_offset(_anchor(primitive.anchor))
                 chosen = primitive.geometry.anchor_offset(_anchor(selected))
-                wanted = _sum_coordinates(
-                    _sum_coordinates(authored, own), _negative_coordinates(chosen)
+                wanted = add_xyz(
+                    add_xyz(authored, own), negate_xyz(chosen)
                 )
             if primitive is self and not any(
                 isinstance(value, ScalarIR) for value in wanted
@@ -416,8 +413,8 @@ class ShapeIR:
                     ),
                 )
             return self.translated(
-                *_sum_coordinates(
-                    wanted, _negative_coordinates(self.origin_coordinates())
+                *add_xyz(
+                    wanted, negate_xyz(self.origin_coordinates())
                 )
             )
         if anchor is not None:
@@ -434,7 +431,7 @@ class ShapeIR:
         else:
             datum = self.origin_coordinates()
         return self.translated(
-            *_sum_coordinates(authored, _negative_coordinates(datum))
+            *add_xyz(authored, negate_xyz(datum))
         )
 
     def origin_position(self) -> XYZ:
@@ -448,7 +445,7 @@ class ShapeIR:
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return add(geometry.origin_position(), self.position)
         if isinstance(geometry, AuthoredOriginIR):
-            return _sum_coordinates(geometry.origin_coordinates(), self.position)
+            return add_xyz(geometry.origin_coordinates(), self.position)
         return self.position
 
     def center_position(self) -> tuple[float, float, float]:
@@ -690,7 +687,7 @@ class BodyMoveIR(SourceOperationIR):
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Translate the authored source datum without evaluating expressions."""
-        return _sum_coordinates(self.source.origin_coordinates(), self.offset)
+        return add_xyz(self.source.origin_coordinates(), self.offset)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the source history and relative displacement."""
@@ -1059,22 +1056,9 @@ class Reference:
 
     def primitive_datum(self) -> tuple[ScalarXYZ, Frame] | None:
         """Resolve a qualified bare primitive's symbolic cardinal support."""
-        geometry = self.owner.geometry
-        if self.name in {"origin", "center"} or not isinstance(geometry, PrimitiveIR):
+        if self.name in {"origin", "center"}:
             return None
-        half = geometry.local_cardinal_half_extents()
-        if half is None:
-            return None
-        normal = Anchor(self.name).vector
-        basis = self.owner.orientation_frame().cardinal(normal)
-        distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
-        return (
-            _sum_coordinates(
-                self.owner.primitive_center_coordinates(),
-                scale_xyz(distance, basis.z),
-            ),
-            basis,
-        )
+        return _primitive_cardinal_datum(self.owner, Anchor(self.name).vector)
 
     def frame(self) -> Frame:
         """Resolve the point and outward-facing frame from the owner."""
@@ -1481,19 +1465,23 @@ def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
 
 
-def _sum_coordinates(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
+def _primitive_cardinal_datum(
+    owner: ShapeIR, normal: XYZ, *, snap: bool = True
+) -> tuple[ScalarXYZ, Frame] | None:
+    geometry = owner.geometry
+    if not isinstance(geometry, PrimitiveIR):
+        return None
+    half = geometry.local_cardinal_half_extents()
+    if half is None:
+        return None
+    basis = owner.orientation_frame().cardinal(normal)
+    distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
     return (
-        add_scalar(a[0], b[0]),
-        add_scalar(a[1], b[1]),
-        add_scalar(a[2], b[2]),
-    )
-
-
-def _negative_coordinates(a: ScalarXYZ) -> ScalarXYZ:
-    return (
-        scale_scalar(a[0], -1),
-        scale_scalar(a[1], -1),
-        scale_scalar(a[2], -1),
+        add_xyz(
+            owner.primitive_center_coordinates(),
+            scale_xyz(distance, basis.z, snap=snap),
+        ),
+        basis,
     )
 
 
@@ -1515,7 +1503,7 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
     if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
         origin, basis = _extrusion_datum(geometry.source, normal)
         if isinstance(geometry, BodyMoveIR):
-            origin = _sum_coordinates(origin, geometry.offset)
+            origin = add_xyz(origin, geometry.offset)
         elif isinstance(geometry, BodyRotateIR):
             if any(isinstance(angle, ScalarIR) for angle in geometry.angles):
                 raise ForgeError(
@@ -1528,14 +1516,14 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
                 (literal_dimension(x), literal_dimension(y), literal_dimension(z))
             )
             pivot = geometry.source.origin_coordinates()
-            relative = _sum_coordinates(origin, _negative_coordinates(pivot))
-            origin = _sum_coordinates(pivot, _rotate_coordinates(matrix, relative))
+            relative = add_xyz(origin, negate_xyz(pivot))
+            origin = add_xyz(pivot, rotate_xyz(matrix, relative, snap=False))
             basis = Frame(
-                x=_rotate_vector(matrix, basis.x),
-                y=_rotate_vector(matrix, basis.y),
-                z=_rotate_vector(matrix, basis.z),
+                x=rotate_vector(matrix, basis.x, snap=False),
+                y=rotate_vector(matrix, basis.y, snap=False),
+                z=rotate_vector(matrix, basis.z, snap=False),
             )
-        return _sum_coordinates(origin, owner.position), basis
+        return add_xyz(origin, owner.position), basis
     if isinstance(geometry, BooleanIR) and geometry.operation == "join":
         left, basis = _extrusion_datum(geometry.left, normal)
         right, right_basis = _extrusion_datum(geometry.right, normal)
@@ -1545,35 +1533,20 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
                 "Joined datum operands require matching support normals.",
                 "model_definition",
             )
-        a = _project_coordinates(left, basis.z)
-        b = _project_coordinates(right, basis.z)
-        support = _maximum_scalar(a, b)
+        a = project_xyz(left, basis.z, snap=False)
+        b = project_xyz(right, basis.z, snap=False)
+        support = maximum_scalar(a, b)
         delta = add_scalar(support, scale_scalar(a, -1))
-        origin = _sum_coordinates(left, _scale_vector(delta, basis.z))
-        return _sum_coordinates(origin, owner.position), basis
+        origin = add_xyz(left, scale_xyz(delta, basis.z, snap=False))
+        return add_xyz(origin, owner.position), basis
     basis = Frame().cardinal(normal)
     if isinstance(geometry, BoxIR):
-        half = geometry.local_cardinal_half_extents()
-        distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
-        point = _sum_coordinates(
-            owner.primitive_center_coordinates(),
-            _scale_vector(distance, normal),
-        )
-        return point, basis
+        support = _primitive_cardinal_datum(owner, normal, snap=False)
+        assert support is not None
+        return support
     if isinstance(geometry, LoftIR):
-        first, second = geometry.sections
-        axis = first.standard_basis().z
-        projection = dot(normal, axis)
-        if abs(projection) != 1:
-            raise ForgeError(
-                "UNSUPPORTED_REFERENCE",
-                "Loft datum requires a normal parallel to its section axis.",
-                "model_definition",
-            )
-        a = scale_scalar(first.offset, projection)
-        b = scale_scalar(second.offset, projection)
-        support = _maximum_scalar(a, b)
-        point = _sum_coordinates(owner.position, _scale_vector(support, normal))
+        support = geometry.support_extent(normal)
+        point = add_xyz(owner.position, scale_xyz(support, normal, snap=False))
         return point, basis
     if not isinstance(geometry, ExtrudeIR) or geometry.through_all:
         raise ForgeError(
@@ -1584,10 +1557,10 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
     if isinstance(source, SketchIR):
         if isinstance(source.plane, Plane):
             sketch_frame = source.standard_basis()
-            origin = _sum_coordinates(origin, source.standard_origin())
+            origin = add_xyz(origin, source.standard_origin())
         elif isinstance(source.plane, Reference) and source.plane.is_extrusion_datum:
             support_origin, sketch_frame = source.plane.extrusion_datum()
-            origin = _sum_coordinates(origin, support_origin)
+            origin = add_xyz(origin, support_origin)
         else:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
@@ -1599,14 +1572,14 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
     axis = sketch_frame.z
     projection = dot(normal, axis)
     if abs(projection) == 1:
-        lower, upper = _extrusion_interval(geometry)
+        lower, upper = geometry.authored_interval()
         extent = upper if projection > 0 else lower
-        point = _sum_coordinates(origin, _scale_vector(extent, axis))
+        point = add_xyz(origin, scale_xyz(extent, axis, snap=False))
     elif projection == 0 and (
         abs(dot(normal, sketch_frame.x)) == 1 or abs(dot(normal, sketch_frame.y)) == 1
     ):
-        extent = _profile_side_extent(geometry, sketch_frame, normal)
-        point = _sum_coordinates(origin, _scale_vector(extent, normal))
+        extent = geometry.profile_side_extent(sketch_frame, normal)
+        point = add_xyz(origin, scale_xyz(extent, normal, snap=False))
     else:
         raise ForgeError(
             "UNSUPPORTED_REFERENCE",
@@ -1614,103 +1587,3 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
             "model_definition",
         )
     return point, basis
-
-
-def _maximum_scalar(a: ScalarValue, b: ScalarValue) -> ScalarValue:
-    """Preserve the editable maximum of two authored support distances."""
-    if isinstance(a, ScalarIR) or isinstance(b, ScalarIR):
-        return FunctionIR(
-            "max",
-            (
-                a if isinstance(a, ScalarIR) else LiteralIR(a),
-                b if isinstance(b, ScalarIR) else LiteralIR(b),
-            ),
-        )
-    return max(a, b)
-
-
-def _extrusion_interval(geometry: ExtrudeIR) -> tuple[ScalarValue, ScalarValue]:
-    """Retain the signed authored extrusion interval."""
-    distance = geometry.distance
-    assert distance is not None
-    if isinstance(distance, tuple):
-        return distance
-    if geometry.direction is Direction.BOTH:
-        return scale_scalar(distance, -0.5), scale_scalar(distance, 0.5)
-    if geometry.direction is Direction.NEGATIVE:
-        return scale_scalar(distance, -1), 0
-    if scalar_value(distance) < 0:
-        return distance, 0
-    return 0, distance
-
-
-def _profile_side_extent(
-    geometry: ExtrudeIR, sketch_frame: Frame, normal: XYZ
-) -> ScalarValue:
-    """Resolve only exact side extrema of a single supported profile."""
-    if geometry.taper_deg != 0:
-        raise _unsupported_side_datum()
-    source = geometry.source
-    profile: object
-    if isinstance(source, SketchIR):
-        if (
-            source.patterns
-            or geometry.profiles is not None
-            or len(source.entities) != 1
-        ):
-            raise _unsupported_side_datum()
-        profile = source.entities[0]
-    else:
-        profile = source
-    if isinstance(profile, (Rectangle2DIR, RoundedRectangle2DIR)):
-        dimension = profile.length if dot(normal, sketch_frame.x) else profile.width
-    elif isinstance(profile, Circle2DIR):
-        dimension = profile.diameter
-    else:
-        raise _unsupported_side_datum()
-    u, v = profile.position
-    position = add_scalar(
-        scale_scalar(u, dot(normal, sketch_frame.x)),
-        scale_scalar(v, dot(normal, sketch_frame.y)),
-    )
-    return add_scalar(position, scale_scalar(dimension, 0.5))
-
-
-def _unsupported_side_datum() -> ForgeError:
-    return ForgeError(
-        "UNSUPPORTED_REFERENCE",
-        "Side datums require exact unpatterned rectangle, rounded rectangle or circle extents.",
-        "model_definition",
-    )
-
-
-def _scale_vector(value: ScalarValue, vector: XYZ) -> ScalarXYZ:
-    x, y, z = vector
-    return scale_scalar(value, x), scale_scalar(value, y), scale_scalar(value, z)
-
-
-def _project_coordinates(point: ScalarXYZ, direction: tuple[float, ...]) -> ScalarValue:
-    """Project scalar coordinates without evaluating their dependencies."""
-    a, b, c = (
-        scale_scalar(value, factor)
-        for value, factor in zip(point, direction, strict=True)
-    )
-    return add_scalar(add_scalar(a, b), c)
-
-
-def _rotate_coordinates(matrix: Matrix3, point: ScalarXYZ) -> ScalarXYZ:
-    """Apply a literal rotation without evaluating symbolic coordinates."""
-    return (
-        _project_coordinates(point, matrix[0]),
-        _project_coordinates(point, matrix[1]),
-        _project_coordinates(point, matrix[2]),
-    )
-
-
-def _rotate_vector(matrix: Matrix3, vector: XYZ) -> XYZ:
-    """Rotate literal orthonormal basis vectors."""
-    return (
-        sum(a * b for a, b in zip(matrix[0], vector, strict=True)),
-        sum(a * b for a, b in zip(matrix[1], vector, strict=True)),
-        sum(a * b for a, b in zip(matrix[2], vector, strict=True)),
-    )

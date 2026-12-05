@@ -1,10 +1,11 @@
 """Neutral pose preserves scalar identity until a numeric transform is needed."""
 
 from forge.ir.component import ComponentIR, PlacementIR
+from forge.ir.coordinates import project_xyz
 from forge.ir.parameter import ParameterIR
 from forge.ir.pose import Pose
 from forge.ir.primitives3d import BoxIR
-from forge.ir.scalar import BinaryIR, LiteralIR
+from forge.ir.scalar import BinaryIR, LiteralIR, scalar_value
 from forge.ir.shape import ShapeIR
 from forge.shared.geometry.rotation import rotation_matrix
 
@@ -53,3 +54,19 @@ def test_ordered_move_and_rotate_retain_translation_expression():
         (0, 0, 1, 0),
         (0, 0, 0, 1),
     )
+
+
+def test_coefficient_policies_remain_distinct():
+    """Given: A symbolic displacement with a very small literal coefficient.
+    When: Apply occurrence snapping and literal shape projection.
+    Then: Only the occurrence policy discards the near-zero contribution.
+    """
+    spacing = ParameterIR("spacing_mm", LiteralIR(12), "mm")
+    point = (spacing, 0, 0)
+    direction = (1e-13, 1, 0)
+    assert project_xyz(point, direction) == 0
+    exact = project_xyz(point, direction, snap=False)
+    assert isinstance(exact, BinaryIR)
+    assert exact.left is spacing
+    assert exact.right == LiteralIR(1e-13)
+    assert scalar_value(exact) == 12 * 1e-13

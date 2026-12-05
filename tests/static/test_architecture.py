@@ -62,6 +62,8 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.shared.diagnostics",
             "forge.shared.geometry.plane",
+            "forge.ir.coordinates",
+            "forge.shared.geometry.frame",
         },
         "backend/solidcraft/commands/loft.py": {
             "dataclasses",
@@ -539,7 +541,6 @@ def test_layer_dependencies() -> None:
             "typing",
             "forge.ir.component",
             "forge.ir.coordinates",
-            "forge.ir.primitives3d",
             "forge.ir.scalar",
             "forge.ir.shape",
             "forge.shared.diagnostics",
@@ -887,6 +888,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.direction",
             "forge.ir.sketch",
             "forge.ir.shape",
+            "forge.ir.coordinates",
+            "forge.shared.geometry.frame",
         },
         "backend/solidcraft/commands/shell.py": {
             "dataclasses",
@@ -1188,7 +1191,6 @@ def test_layer_dependencies() -> None:
             "forge.ir.primitives3d.plastic",
             "forge.shared.geometry.faces",
             "forge.shared.geometry.rotation",
-            "forge.shared.geometry.direction",
             "forge.shared.geometry.plane",
             "forge.ir.loft",
             "forge.ir.revolve",

@@ -59,45 +59,60 @@ def add_xyz(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
     return add_scalar(a[0], b[0]), add_scalar(a[1], b[1]), add_scalar(a[2], b[2])
 
 
+def negate_xyz(value: ScalarXYZ) -> ScalarXYZ:
+    """Negate all coordinates while preserving scalar expressions."""
+    return (
+        scale_scalar(value[0], -1),
+        scale_scalar(value[1], -1),
+        scale_scalar(value[2], -1),
+    )
+
+
 def subtract_xyz(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
     """Subtract coordinates without discarding scalar expressions."""
-    return (
-        add_scalar(a[0], scale_scalar(b[0], -1)),
-        add_scalar(a[1], scale_scalar(b[1], -1)),
-        add_scalar(a[2], scale_scalar(b[2], -1)),
-    )
+    return add_xyz(a, negate_xyz(b))
 
 
-def scale_xyz(value: ScalarValue, direction: XYZ) -> ScalarXYZ:
-    """Scale a direction using cardinal-snapped coefficients."""
+def scale_xyz(
+    value: ScalarValue, direction: XYZ, *, snap: bool = True
+) -> ScalarXYZ:
+    """Scale a direction using the caller's cardinal coefficient policy."""
     x, y, z = direction
     return (
-        scale_scalar(value, _factor(x)),
-        scale_scalar(value, _factor(y)),
-        scale_scalar(value, _factor(z)),
+        scale_scalar(value, _factor(x) if snap else x),
+        scale_scalar(value, _factor(y) if snap else y),
+        scale_scalar(value, _factor(z) if snap else z),
     )
 
 
-def project_xyz(point: ScalarXYZ, direction: tuple[float, ...]) -> ScalarValue:
-    """Project symbolic coordinates using cardinal-snapped coefficients."""
+def project_xyz(
+    point: ScalarXYZ, direction: tuple[float, ...], *, snap: bool = True
+) -> ScalarValue:
+    """Project symbolic coordinates using the caller's coefficient policy."""
     x, y, z = (
-        scale_scalar(value, _factor(factor))
+        scale_scalar(value, _factor(factor) if snap else factor)
         for value, factor in zip(point, direction, strict=True)
     )
     return add_scalar(add_scalar(x, y), z)
 
 
-def rotate_xyz(matrix: Matrix3, point: ScalarXYZ) -> ScalarXYZ:
-    """Rotate scalar coordinates using cardinal-snapped coefficients."""
+def rotate_xyz(matrix: Matrix3, point: ScalarXYZ, *, snap: bool = True) -> ScalarXYZ:
+    """Rotate scalar coordinates using the caller's coefficient policy."""
     return (
-        project_xyz(point, matrix[0]),
-        project_xyz(point, matrix[1]),
-        project_xyz(point, matrix[2]),
+        project_xyz(point, matrix[0], snap=snap),
+        project_xyz(point, matrix[1], snap=snap),
+        project_xyz(point, matrix[2], snap=snap),
     )
 
 
-def rotate_vector(matrix: Matrix3, vector: XYZ) -> XYZ:
-    """Rotate a literal vector using the same cardinal convention."""
+def rotate_vector(matrix: Matrix3, vector: XYZ, *, snap: bool = True) -> XYZ:
+    """Rotate a literal vector without changing the existing numeric policies."""
+    if not snap:
+        return (
+            sum(a * b for a, b in zip(matrix[0], vector, strict=True)),
+            sum(a * b for a, b in zip(matrix[1], vector, strict=True)),
+            sum(a * b for a, b in zip(matrix[2], vector, strict=True)),
+        )
     x, y, z = rotate_xyz(matrix, vector)
     return scalar_value(x), scalar_value(y), scalar_value(z)
 

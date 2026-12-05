@@ -201,3 +201,16 @@ def scale_scalar(value: float | ScalarIR, factor: float) -> float | ScalarIR:
     if factor == -1:
         return NegateIR(value)
     return BinaryIR("*", value, LiteralIR(factor))
+
+
+def maximum_scalar(a: float | ScalarIR, b: float | ScalarIR) -> float | ScalarIR:
+    """Preserve the editable maximum of two authored scalar values."""
+    if isinstance(a, ScalarIR) or isinstance(b, ScalarIR):
+        return FunctionIR(
+            "max",
+            (
+                a if isinstance(a, ScalarIR) else LiteralIR(a),
+                b if isinstance(b, ScalarIR) else LiteralIR(b),
+            ),
+        )
+    return builtins.max(a, b)

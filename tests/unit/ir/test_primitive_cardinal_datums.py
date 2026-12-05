@@ -79,7 +79,7 @@ def test_unsupported_primitive_does_not_infer_support_from_bounds():
     When: Request a cardinal primitive support.
     Then: No qualified support is inferred and direct frame still rejects.
     """
-    owner = ShapeIR(ConeIR(10, 2, 20))
+    owner = ShapeIR(ConeIR(10, 20, 2))
     reference = Reference(owner, "top")
     assert reference.primitive_datum() is None
     with pytest.raises(ForgeError, match="Expected a primitive datum"):

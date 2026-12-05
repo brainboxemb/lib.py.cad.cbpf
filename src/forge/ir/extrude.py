@@ -3,16 +3,24 @@
 import math
 from dataclasses import dataclass, field
 
+from forge.ir.coordinates import ScalarValue
 from forge.ir.dimensions import dimension_dict
 from forge.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
     ProfileSelectionIR,
 )
-from forge.ir.scalar import ScalarIR
-from forge.ir.sketch import Circle2DIR, ProfileIR, Rectangle2DIR, SketchIR
+from forge.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
+from forge.ir.sketch import (
+    Circle2DIR,
+    ProfileIR,
+    Rectangle2DIR,
+    RoundedRectangle2DIR,
+    SketchIR,
+)
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.direction import Direction
+from forge.shared.geometry.frame import XYZ, Frame, dot
 
 
 @dataclass(frozen=True)
@@ -115,21 +123,53 @@ class ExtrudeIR:
             raise _invalid()
 
     def bounds(self) -> tuple[float, float]:
-        """Resolve signed extent along the sketch normal."""
-        if self.through_all or self.distance is None:
+        """Resolve signed extent along the sketch normal for numeric inspection."""
+        lower, upper = self.authored_interval()
+        return scalar_value(lower), scalar_value(upper)
+
+    def authored_interval(self) -> tuple[ScalarValue, ScalarValue]:
+        """Retain the signed authored extrusion interval."""
+        distance = self.distance
+        if self.through_all or distance is None:
             raise _invalid()
-        if isinstance(self.distance, tuple):
-            return self.distance
-        value = (
-            self.distance.evaluate()
-            if isinstance(self.distance, ScalarIR)
-            else self.distance
-        )
+        if isinstance(distance, tuple):
+            return distance
         if self.direction is Direction.BOTH:
-            return (-value / 2, value / 2)
-        if self.direction is Direction.NEGATIVE or value < 0:
-            return (-abs(value), 0)
-        return (0, value)
+            return scale_scalar(distance, -0.5), scale_scalar(distance, 0.5)
+        if self.direction is Direction.NEGATIVE:
+            return scale_scalar(distance, -1), 0
+        if scalar_value(distance) < 0:
+            return distance, 0
+        return 0, distance
+
+    def profile_side_extent(self, sketch_frame: Frame, normal: XYZ) -> ScalarValue:
+        """Resolve only exact side extrema of a single supported profile."""
+        if self.taper_deg != 0:
+            raise _unsupported_side_datum()
+        source = self.source
+        profile: object
+        if isinstance(source, SketchIR):
+            if (
+                source.patterns
+                or self.profiles is not None
+                or len(source.entities) != 1
+            ):
+                raise _unsupported_side_datum()
+            profile = source.entities[0]
+        else:
+            profile = source
+        if isinstance(profile, (Rectangle2DIR, RoundedRectangle2DIR)):
+            dimension = profile.length if dot(normal, sketch_frame.x) else profile.width
+        elif isinstance(profile, Circle2DIR):
+            dimension = profile.diameter
+        else:
+            raise _unsupported_side_datum()
+        u, v = profile.position
+        position = add_scalar(
+            scale_scalar(u, dot(normal, sketch_frame.x)),
+            scale_scalar(v, dot(normal, sketch_frame.y)),
+        )
+        return add_scalar(position, scale_scalar(dimension, 0.5))
 
     def to_dict(self) -> dict[str, object]:
         """Retain authored distance convention and source dependency."""
@@ -176,5 +216,13 @@ def _invalid_taper() -> ForgeError:
         "INVALID_TAPER",
         "Expected finite taper strictly between -90 and 90 degrees on a "
         "single finite one-sided rectangle or circle extrusion.",
+        "model_definition",
+    )
+
+
+def _unsupported_side_datum() -> ForgeError:
+    return ForgeError(
+        "UNSUPPORTED_REFERENCE",
+        "Side datums require exact unpatterned rectangle, rounded rectangle or circle extents.",
         "model_definition",
     )

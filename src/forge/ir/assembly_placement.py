@@ -24,7 +24,6 @@ from forge.ir.coordinates import (
 )
 from forge.ir.parameter import DimensionedLiteralIR, ParameterIR
 from forge.ir.pose import Pose
-from forge.ir.primitives3d import BoxIR
 from forge.ir.scalar import (
     BinaryIR,
     FunctionIR,
@@ -167,10 +166,9 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
     reference = Reference(datum.shape, name)
     geometry = datum.shape.geometry
     if reference.is_extrusion_datum or isinstance(
-        geometry, (BoxIR, BodyMoveIR, BodyRotateIR, BodyRenameIR)
+        geometry, (BodyMoveIR, BodyRotateIR, BodyRenameIR)
     ):
-        # The existing authored extrusion datum resolver also handles Box
-        # and supported rigid history. Do not invent bounds for other shapes.
+        # Rigid history retains its existing qualified authored datum policy.
         return reference.extrusion_datum()
     support = reference.primitive_datum()
     if support is None:

@@ -2,9 +2,11 @@
 
 from dataclasses import dataclass
 
-from forge.ir.scalar import scalar_value
+from forge.ir.coordinates import ScalarValue
+from forge.ir.scalar import maximum_scalar, scalar_value, scale_scalar
 from forge.ir.sketch import SketchIR, Text2DIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.frame import XYZ, dot
 from forge.shared.geometry.plane import Plane
 
 
@@ -38,6 +40,21 @@ class LoftIR:
             )
         ):
             raise _invalid("Expected single profiles on distinct parallel planes.")
+
+    def support_extent(self, normal: XYZ) -> ScalarValue:
+        """Resolve qualified cap support along the section axis."""
+        first, second = self.sections
+        axis = first.standard_basis().z
+        projection = dot(normal, axis)
+        if abs(projection) != 1:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Loft datum requires a normal parallel to its section axis.",
+                "model_definition",
+            )
+        a = scale_scalar(first.offset, projection)
+        b = scale_scalar(second.offset, projection)
+        return maximum_scalar(a, b)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the ordered associative sections."""
