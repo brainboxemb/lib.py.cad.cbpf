@@ -26,8 +26,10 @@ See [placement and assembly contract](../design/s97-placement-and-assembly-contr
    expressions and definition identity.
 4. Add geometric align/on on accessible member datums, no mechanical joint;
    qualify bounded reference combinations and explicit unsupported diagnostics.
-5. Native HUB75-like enclosure with repeated bracket definitions, nested
-   panels, saved parameter edits and measured transforms. No native joints.
+5. Minimal generic native assembly fixtures: repeated component definitions,
+   nested groups, saved parameter edits and measured transforms. No native
+   joints. Actual HUB75 model qualification is exclusively consumer-owned
+   and is not a Forge step acceptance criterion.
 6. Publish qualified matrix, API/examples and accepted evidence.
 7. #473 — component-local body labels and observed native identities (maintainer
    added 2026-12-05). Keep authored names owner-local in IR; SolidCraft owns
