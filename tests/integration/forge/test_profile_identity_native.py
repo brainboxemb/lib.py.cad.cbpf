@@ -24,7 +24,9 @@ def test_fixed_grid_profiles_survive_growth_and_characterize_deletion(
     with Sketch("Selected grid", plane=plate.face(Faces.TOP)) as sketch:
         seed = Circle2D(d=4).move(-20, 0)
         grid = sketch.rectangular_pattern(seed, count=(count, 1), spacing=10)
-    model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (2, 0)]))
+    model = plate - sketch.extrude(
+        through_all=True, profiles=grid.select([(0, 0), (2, 0)])
+    )
     output, command = native_case("fixed_grid_profile_identities")
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((model.to_ir(),)))
@@ -32,7 +34,9 @@ def test_fixed_grid_profiles_survive_growth_and_characterize_deletion(
         (feature_id,) = result.created_features
         initial = _circles(backend, native_query, sketch_id)
         assert set(initial.values()) == {(-20, 0), (-10, 0), (0, 0)}
-        selected = {identity for identity, xy in initial.items() if xy in {(-20, 0), (0, 0)}}
+        selected = {
+            identity for identity, xy in initial.items() if xy in {(-20, 0), (0, 0)}
+        }
         (extrusion,) = [
             item.to_dict()["params"]
             for item in backend.last_commands

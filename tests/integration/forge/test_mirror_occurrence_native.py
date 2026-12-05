@@ -22,7 +22,9 @@ part.copy().at(x=-50, y=30, z=10, rotation=(0, 0, 0))
 """
     output, command = native_case("mirror_occurrence_placement")
     with forge_session(output, command) as (forge, backend):
-        result = forge.execute(forge.load_model(source, filename="mirror_occurrence.py"))
+        result = forge.execute(
+            forge.load_model(source, filename="mirror_occurrence.py")
+        )
         (part,) = result.created_components
         (linked,) = result.created_occurrences
         assert linked.component == part.component
@@ -31,7 +33,9 @@ part.copy().at(x=-50, y=30, z=10, rotation=(0, 0, 0))
             item for item in tree["components"] if item["id"] == part.component
         )
         assert definition["bodies"] == ["Plate"]
-        occurrences = {item["id"]: item["transform"] for item in definition["occurrences"]}
+        occurrences = {
+            item["id"]: item["transform"] for item in definition["occurrences"]
+        }
         assert set(occurrences) == {part.occurrence, linked.occurrence}
         for identity, matrix in (
             (
