@@ -1,6 +1,6 @@
 # Proposal — Documentation as a development system
 
-Status: **design for review, not approved for implementation**. Related:
+Status: **maintainer authorized D1–D3 exploration, 2026-12-05; final design/adoption not approved**. Related:
 #374, #479, Changes 0188, 0190, 0201 and 0203. This proposal is not a
 second current contract, a new milestone or a request to change product
 code. The existing accepted documentation remains authoritative.
@@ -327,5 +327,5 @@ all accepted evidence, source identity semantics and reader routes.
 
 Do not expand the Hugo migration into a source-layout redesign before
 D0–D3. Independent previously approved presentation work can continue
-where it does not prejudge the authoring design. No implementation
-authorization follows from this proposal alone.
+where it does not prejudge the authoring design. The maintainer's continuation authorizes the bounded D1–D3 pilot. Final
+layout, workflow ratchet and broad adoption still require review.
