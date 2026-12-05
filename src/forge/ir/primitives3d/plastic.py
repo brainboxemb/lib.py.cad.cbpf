@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from forge.ir.coordinates import ScalarValue, coordinate
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
+from forge.ir.operations.history import Lineage, Relation
 from forge.ir.operations.origin import SourceOperationIR
 from forge.ir.scalar import scalar_value
 from forge.shared.diagnostics import ForgeError
@@ -103,6 +104,11 @@ class PlasticIR(SourceOperationIR):
     authored_source: object | None = dataclass_field(
         default=None, compare=False, repr=False
     )
+
+    def lineage(self) -> Lineage:
+        """Preserve the applied native operand's exact authored identity."""
+        keys = () if self.authored_source is None else (self.authored_source,)
+        return Lineage(self.source, source_keys=keys, relation=Relation.JOIN)
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""

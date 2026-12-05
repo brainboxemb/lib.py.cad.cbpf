@@ -1,0 +1,222 @@
+"""Neutral operation relationships and receiver-only identity selection."""
+
+import pytest
+
+from forge.ir.operations.history import (
+    Continuity,
+    Relation,
+    at_history_offset,
+    history_offset,
+    lineage_of,
+    material_dependencies,
+    receiver_history,
+    resolve_applied,
+)
+from forge.ir.primitives3d import BoxIR
+from forge.ir.primitives3d.hole import HoleIR
+from forge.ir.primitives3d.plastic import BossIR, PlasticIR
+from forge.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
+    BodyCopyIR,
+    BodyMirrorIR,
+    BodyMoveIR,
+    BodyPatternIR,
+    BodyRenameIR,
+    BooleanIR,
+    Reference,
+    ShapeIR,
+    ShellIR,
+)
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Faces, Plane
+
+
+def test_receiver_spine_excludes_tool_history():
+    """Given: A join with a separately cut tool and later receiver operations.
+    When: Inspect the receiver history and immediate material dependencies.
+    Then: Retain exact receiver nodes without following the tool's private cut.
+    """
+    base = ShapeIR(BoxIR(30, 20, 6))
+    tool = ShapeIR(BoxIR(5, 6, 8))
+    private_cutter = ShapeIR(BoxIR(2, 2, 8))
+    private_cut = ShapeIR(BooleanIR(tool, private_cutter, "cut"))
+    join = ShapeIR(BooleanIR(base, private_cut, "join"))
+    cutter = ShapeIR(BoxIR(3, 3, 10))
+    cut = ShapeIR(BooleanIR(join, cutter, "cut"))
+    shell = ShapeIR(ShellIR(cut, 1, (Faces.TOP,)))
+    renamed = ShapeIR(BodyRenameIR(shell, "Receiver"))
+
+    assert tuple(map(id, receiver_history(renamed))) == tuple(
+        map(id, (renamed, shell, cut, join))
+    )
+    assert tuple(map(id, material_dependencies(join))) == (id(base), id(private_cut))
+    assert material_dependencies(base) == ()
+    assert lineage_of(base) is None
+    assert resolve_applied(renamed, private_cut) is join
+    assert resolve_applied(renamed, cutter) is cut
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        resolve_applied(renamed, private_cutter)
+    assert cut.cut_history() == (cut,)
+    assert shell.cut_history() == ()
+    assert renamed.pattern_history() == ()
+
+
+def test_equal_and_reused_boolean_tools_require_exact_identity():
+    """Given: Two equal tools and repeated use of one authored tool.
+    When: Resolve the selected operand or exact applied result.
+    Then: Reject equality and ambiguous reuse but accept a unique result.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    equal = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    second = ShapeIR(BooleanIR(cut, tool, "cut"))
+    alias = tool
+
+    assert tool == equal and tool is not equal
+    assert resolve_applied(cut, alias) is cut
+    for receiver, selected in ((cut, equal), (second, tool)):
+        with pytest.raises(ForgeError) as caught:
+            resolve_applied(receiver, selected)
+        assert caught.value.code == "INVALID_FEATURE"
+    assert resolve_applied(second, cut) is cut
+    assert resolve_applied(second, second) is second
+    assert tuple(map(id, second.pattern_history())) == (id(second), id(cut))
+
+
+def test_native_applications_use_authored_keys_not_dimensions():
+    """Given: A drill and Boss on a common receiver, with repeated drill use.
+    When: Resolve the authored tokens and exact intermediate application.
+    Then: Keep neutral CUT/JOIN semantics and reject ambiguous drill identity.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    drill_key, boss_key = object(), object()
+    hole = ShapeIR(
+        HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
+    )
+    boss = ShapeIR(
+        PlasticIR(hole, BossIR(6, 3), (5, 0, 2), authored_source=boss_key)
+    )
+    repeated = ShapeIR(
+        HoleIR(boss, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
+    )
+    hole_relation = lineage_of(hole)
+    boss_relation = lineage_of(boss)
+    assert hole_relation is not None and hole_relation.relation is Relation.CUT
+    assert boss_relation is not None and boss_relation.relation is Relation.JOIN
+    assert resolve_applied(repeated, boss_key) is boss
+    assert resolve_applied(repeated, hole) is hole
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        resolve_applied(repeated, drill_key)
+    with pytest.raises(ForgeError):
+        resolve_applied(repeated, object())
+    assert "authored_source" not in boss.to_dict()
+
+
+@pytest.mark.parametrize("kind", ["copy", "mirror", "body-pattern"])
+def test_independent_body_history_stops_at_boundary(kind):
+    """Given: A receiver with a cut, followed by an independent body operation.
+    When: Inspect the new body's receiver history and dependencies.
+    Then: Retain the boundary and source dependency but reject the old cut.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    if kind == "copy":
+        geometry = BodyCopyIR(cut)
+    elif kind == "mirror":
+        geometry = BodyMirrorIR(cut, Plane.YZ)
+    else:
+        geometry = BodyPatternIR(cut, "linear", (2,), (30,), (1, 0, 0))
+    boundary = ShapeIR(geometry)
+    moved = ShapeIR(BodyMoveIR(boundary, (2, 0, 0)))
+    relation = lineage_of(boundary)
+    assert relation is not None and relation.continuity is Continuity.BOUNDARY
+    assert tuple(map(id, receiver_history(moved))) == (id(moved), id(boundary))
+    assert material_dependencies(boundary)[0] is cut
+    for selected in (tool, cut, boundary, moved):
+        with pytest.raises(ForgeError):
+            resolve_applied(moved, selected)
+
+
+@pytest.mark.parametrize("kind", ["attachment", "alignment"])
+def test_placement_retains_two_dependencies_but_stops_receiver_history(kind):
+    """Given: Two separately authored bodies with cardinal references.
+    When: Attach or align the child to its target.
+    Then: Expose both dependencies without crossing the placement boundary.
+    """
+    target = ShapeIR(BoxIR(20, 20, 4))
+    child = ShapeIR(BoxIR(2, 2, 8))
+    target_ref, child_ref = Reference(target, "top"), Reference(child, "bottom")
+    geometry = (
+        AttachmentIR(target_ref, child_ref)
+        if kind == "attachment"
+        else AlignmentIR(target_ref, child_ref)
+    )
+    placed = ShapeIR(geometry)
+    relation = lineage_of(placed)
+    assert relation is not None and relation.continuity is Continuity.BOUNDARY
+    assert relation.relation is (
+        Relation.ATTACH if kind == "attachment" else Relation.ALIGN
+    )
+    assert tuple(map(id, material_dependencies(placed))) == (id(child), id(target))
+    assert tuple(map(id, receiver_history(placed))) == (id(placed),)
+
+
+def test_feature_pattern_keeps_continuity_without_becoming_seed():
+    """Given: A selected cut repeated by a legacy feature pattern.
+    When: Inspect the lineage of the resulting receiver.
+    Then: Locate the original cut but not the pattern itself as a new seed.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    pattern = ShapeIR(
+        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), source_step=0)
+    )
+    relation = lineage_of(pattern)
+    assert relation is not None and relation.continuity is Continuity.SAME
+    assert resolve_applied(pattern, tool) is cut
+    assert history_offset(pattern, cut) == 1
+    assert at_history_offset(pattern, 1) is cut
+    with pytest.raises(ForgeError):
+        resolve_applied(pattern, pattern)
+    for offset in (0, -1, True, 2):
+        with pytest.raises(ForgeError):
+            at_history_offset(pattern, offset)
+
+
+def test_intersection_is_ancestry_not_an_applied_feature_seed():
+    """Given: A cut followed by an intersection and a move.
+    When: Resolve the earlier cut and inspect invalid seed offsets.
+    Then: Preserve the receiver chain but exclude intersection and transforms.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    mask = ShapeIR(BoxIR(10, 10, 10))
+    intersect = ShapeIR(BooleanIR(cut, mask, "intersect"))
+    moved = ShapeIR(BodyMoveIR(intersect, (1, 0, 0)))
+    assert resolve_applied(moved, tool) is cut
+    assert history_offset(moved, cut) == 2
+    assert at_history_offset(moved, 2) is cut
+    for selected in (mask, intersect, moved, base):
+        with pytest.raises(ForgeError):
+            resolve_applied(moved, selected)
+    for offset in (0, 1, 3):
+        with pytest.raises(ForgeError):
+            at_history_offset(moved, offset)
+
+
+def test_receiver_walk_rejects_cycles_by_identity():
+    """Given: A deliberately corrupted circular IR dependency.
+    When: Walk the receiver history.
+    Then: Raise a neutral diagnostic instead of hanging or recursing.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    geometry = BodyMoveIR(base, (1, 0, 0))
+    moved = ShapeIR(geometry)
+    object.__setattr__(geometry, "source", moved)
+    with pytest.raises(ForgeError, match="Cyclic receiver history"):
+        tuple(receiver_history(moved))

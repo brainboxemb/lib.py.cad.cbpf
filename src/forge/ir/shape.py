@@ -20,6 +20,12 @@ from forge.ir.dimensions import (
 )
 from forge.ir.extrude import ExtrudeIR
 from forge.ir.loft import LoftIR
+from forge.ir.operations.history import (
+    Continuity,
+    Lineage,
+    Relation,
+    legacy_pattern_history,
+)
 from forge.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
@@ -330,34 +336,13 @@ class ShapeIR:
         return names.index(second) - 1
 
     def cut_history(self) -> tuple[ShapeIR, ...]:
-        """Return exact applied cut snapshots, newest first, on the receiver."""
-        cuts: list[ShapeIR] = []
-        current = self
-        while True:
-            geometry = current.geometry
-            if isinstance(geometry, HoleIR):
-                cuts.append(current)
-                current = geometry.source
-            elif isinstance(geometry, BooleanIR):
-                if geometry.operation == "cut":
-                    cuts.append(current)
-                current = geometry.left
-            else:
-                return tuple(cuts)
+        """Return exact legacy applied cuts, newest first, on the receiver."""
+        cuts, _ = legacy_pattern_history(self)
+        return cuts
 
     def pattern_history(self) -> tuple[ShapeIR, ...]:
         """Retain existing cut indices; append direct native revolve joins."""
-        cuts = self.cut_history()
-        joins: list[ShapeIR] = []
-        current = self
-        while isinstance(current.geometry, (BooleanIR, HoleIR)):
-            geometry = current.geometry
-            if isinstance(geometry, BooleanIR):
-                if geometry.is_direct_revolve_join():
-                    joins.append(current)
-                current = geometry.left
-            else:
-                current = geometry.source
+        cuts, joins = legacy_pattern_history(self)
         return (*cuts, *joins)
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
@@ -596,6 +581,15 @@ class BooleanIR(AuthoredOriginIR):
     right: ShapeIR
     operation: Literal["join", "cut", "intersect"] = "join"
 
+    def lineage(self) -> Lineage:
+        """Keep material receiver and tool branches separate by identity."""
+        return Lineage(
+            self.left,
+            tools=(self.right,),
+            source_keys=(self.right,),
+            relation=Relation(self.operation),
+        )
+
     def __post_init__(self) -> None:
         """Reject invalid direct IR input."""
         if (
@@ -657,6 +651,10 @@ class BodyMoveIR(SourceOperationIR):
     source: ShapeIR
     offset: ScalarXYZ
 
+    def lineage(self) -> Lineage:
+        """Preserve the authored receiver through a transformation."""
+        return Lineage(self.source, relation=Relation.TRANSFORM)
+
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
         if not isinstance(self.offset, tuple) or len(self.offset) != 3:
@@ -716,6 +714,12 @@ class BodyMirrorIR(SourceOperationIR):
     source: ShapeIR
     plane: Plane
 
+    def lineage(self) -> Lineage:
+        """Expose the dependency without sharing its private receiver history."""
+        return Lineage(
+            self.source, relation=Relation.MIRROR, continuity=Continuity.BOUNDARY
+        )
+
     def __post_init__(self) -> None:
         """Validate one shape and an explicit named plane."""
         if not isinstance(self.source, ShapeIR) or not isinstance(self.plane, Plane):
@@ -754,6 +758,12 @@ class BodyCopyIR(SourceOperationIR):
 
     source: ShapeIR
 
+    def lineage(self) -> Lineage:
+        """Expose the dependency without sharing its private receiver history."""
+        return Lineage(
+            self.source, relation=Relation.COPY, continuity=Continuity.BOUNDARY
+        )
+
     def __post_init__(self) -> None:
         """Validate the source reference."""
         if not isinstance(self.source, ShapeIR):
@@ -772,6 +782,10 @@ class BodyRenameIR(SourceOperationIR):
 
     source: ShapeIR
     name: str
+
+    def lineage(self) -> Lineage:
+        """Preserve the authored receiver through a transformation."""
+        return Lineage(self.source, relation=Relation.TRANSFORM)
 
     def __post_init__(self) -> None:
         """Require one source and an explicit nonempty label."""
@@ -796,6 +810,10 @@ class BodyRotateIR(SourceOperationIR):
 
     source: ShapeIR
     angles: ScalarXYZ
+
+    def lineage(self) -> Lineage:
+        """Preserve the authored receiver through a transformation."""
+        return Lineage(self.source, relation=Relation.TRANSFORM)
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""
@@ -840,6 +858,15 @@ class BodyPatternIR(SourceOperationIR):
     feature: str | None = None
     path: SketchIR | None = None
     source_step: int | None = None
+
+    def lineage(self) -> Lineage:
+        """Distinguish a feature repetition from a whole-body repetition."""
+        continuity = (
+            Continuity.SAME
+            if self.feature is not None or self.source_step is not None
+            else Continuity.BOUNDARY
+        )
+        return Lineage(self.source, relation=Relation.PATTERN, continuity=continuity)
 
     def __post_init__(self) -> None:
         """Validate original-inclusive quantities and one source history."""
@@ -1103,6 +1130,15 @@ class AttachmentIR:
     child: Reference
     surface_offset: tuple[ScalarValue, ScalarValue] | None = None
 
+    def lineage(self) -> Lineage:
+        """Retain child and support dependencies at a placement boundary."""
+        return Lineage(
+            self.child.owner,
+            tools=(self.target.owner,),
+            relation=Relation.ATTACH,
+            continuity=Continuity.BOUNDARY,
+        )
+
     def __post_init__(self) -> None:
         """Reject self-attachment and unsupported repeated attachment."""
         if not isinstance(self.target, Reference) or not isinstance(
@@ -1246,6 +1282,15 @@ class AlignmentIR:
 
     target: Reference
     child: Reference
+
+    def lineage(self) -> Lineage:
+        """Retain child and support dependencies at a placement boundary."""
+        return Lineage(
+            self.child.owner,
+            tools=(self.target.owner,),
+            relation=Relation.ALIGN,
+            continuity=Continuity.BOUNDARY,
+        )
 
     def __post_init__(self) -> None:
         """Validate ownership, primitive scope and parallel normals."""
