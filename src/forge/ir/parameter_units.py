@@ -3,14 +3,8 @@
 from collections.abc import Iterable
 from dataclasses import fields, is_dataclass
 
-from forge.ir.extrude import ExtrudeIR
 from forge.ir.parameter import DimensionedLiteralIR, ParameterIR, unit_role
-from forge.ir.primitives2d.slot import CurvedSlot2DIR
-from forge.ir.primitives3d.hole import CountersinkIR
-from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
-from forge.ir.shape import BodyPatternIR, BodyRotateIR
-from forge.ir.sketch_pattern import CircularPatternIR, RectangularPatternIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -20,7 +14,7 @@ def resolve_parameters(
     """Return geometry-reachable declarations, dependencies before consumers.
 
     Primitive, planar dimension and extrusion extent fields are lengths.
-    Other roles require explicit typed traversal when introduced.
+    Other roles are declared by the owning dataclass field.
     """
     definitions: dict[str, ParameterIR] = {}
     resolved: dict[str, ParameterIR] = {}
@@ -68,7 +62,7 @@ def resolve_parameters(
                 "UNSUPPORTED_SCALAR", type(value).__name__, "model_definition"
             )
 
-    for scalar, unit in _geometry_scalars(objects, set()):
+    for scalar, unit in _geometry_scalars(objects, set(), set()):
         visit(scalar, unit)
     if sources is not None:
         sources.update(definitions)
@@ -141,42 +135,46 @@ def function_units(value: FunctionIR, unit: str) -> tuple[str, ...]:
 
 
 def _geometry_scalars(
-    value: object, seen: set[int], unit: str = "mm"
+    value: object,
+    seen: set[tuple[int, str]],
+    active: set[int],
+    unit: str = "mm",
 ) -> Iterable[tuple[ScalarIR, str]]:
     if isinstance(value, ScalarIR):
         yield value, unit
-    elif isinstance(value, tuple):
-        for item in value:
-            yield from _geometry_scalars(item, seen, unit)
-    elif is_dataclass(value) and not isinstance(value, type):
-        if id(value) not in seen:
-            seen.add(id(value))
+        return
+    if not isinstance(value, tuple) and (
+        not is_dataclass(value) or isinstance(value, type)
+    ):
+        return
+    identity = id(value)
+    key = (identity, unit)
+    if identity in active:
+        raise ForgeError(
+            "PARAMETER_CYCLE", "Cyclic geometry fields.", "model_definition"
+        )
+    if key in seen:
+        return
+    seen.add(key)
+    active.add(identity)
+    try:
+        if isinstance(value, tuple):
+            for item in value:
+                yield from _geometry_scalars(item, seen, active, unit)
+        else:
             for field in fields(value):
-                role = (
-                    "deg"
-                    if isinstance(value, BodyRotateIR) and field.name == "angles"
-                    else unit
+                role = field.metadata.get("unit_role", unit)
+                if role not in ("mm", "deg", ""):
+                    raise ForgeError(
+                        "INVALID_PARAMETER_UNIT",
+                        f"Invalid unit role for {field.name}: {role!r}.",
+                        "model_definition",
+                    )
+                yield from _geometry_scalars(
+                    getattr(value, field.name), seen, active, role
                 )
-                if isinstance(value, (RectangularPatternIR, CircularPatternIR)):
-                    if field.name in ("count", "count2"):
-                        role = ""
-                    elif field.name == "angle":
-                        role = "deg"
-                if isinstance(value, CurvedSlot2DIR) and field.name == "sweep":
-                    role = "deg"
-                if (
-                    isinstance(value, (CountersinkIR, RevolveIR))
-                    and field.name == "angle"
-                ):
-                    role = "deg"
-                if isinstance(value, ExtrudeIR) and field.name == "taper_deg":
-                    role = "deg"
-                if isinstance(value, BodyPatternIR):
-                    if field.name == "counts":
-                        role = ""
-                    elif field.name == "angle":
-                        role = "deg"
-                yield from _geometry_scalars(getattr(value, field.name), seen, role)
+    finally:
+        active.remove(identity)
 
 
 def _unit_hint(value: ScalarIR) -> str | None:

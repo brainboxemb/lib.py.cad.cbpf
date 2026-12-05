@@ -55,7 +55,7 @@ class CountersinkIR:
     """Conical recess diameter and included angle in degrees."""
 
     diameter: ScalarValue
-    angle: ScalarValue
+    angle: ScalarValue = field(metadata={"unit_role": "deg"})
 
     def __post_init__(self) -> None:
         """Validate the initial diameter and included angle."""

@@ -20,7 +20,7 @@ from forge.ir.shape import (
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces, Plane
+from forge.shared.geometry import Anchor, Faces, Plane
 from forge.shared.geometry.faces import CARDINAL_FACES
 from forge.shared.geometry.frame import XYZ, Frame, dot
 from forge.shared.geometry.plane import standard_frame
@@ -50,14 +50,7 @@ def select_planar_face(
             "Shell-relative faces require observed native shell lineage.",
             "backend_execution",
         )
-    normal: XYZ = {
-        Faces.TOP: (0, 0, 1),
-        Faces.BOTTOM: (0, 0, -1),
-        Faces.LEFT: (-1, 0, 0),
-        Faces.RIGHT: (1, 0, 0),
-        Faces.FRONT: (0, -1, 0),
-        Faces.BACK: (0, 1, 0),
-    }[reference.selector]
+    normal: XYZ = Anchor(reference.selector.value).vector
     if reference.local:
         normal = local_owner_orientation(reference).vector(normal)
     matches: list[ObservedFace[FaceHandle]] = []
