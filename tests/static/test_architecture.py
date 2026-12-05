@@ -467,6 +467,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/components/parameters.py": {
+            "types",
             "enum",
             "inspect",
             "collections.abc",
