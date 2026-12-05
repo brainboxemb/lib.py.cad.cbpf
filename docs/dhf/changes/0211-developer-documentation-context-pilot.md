@@ -102,3 +102,25 @@ native geometry assertion or archived evidence is changed.
 Acceptance: source-only synthetic pytest and worker-relocation regression,
 normalization of marked and unmarked cases, native-batch wiring test,
 current Hugo link audit, and later actual native evidence qualification.
+
+### D4.5 — JSON-first agent context and test intent (approved direction)
+
+Supersedes Markdown-first topic delivery. Start at a small revision-bound
+index.json, then read one feature JSON containing the related API, contract
+statements, acceptance criteria, source references and concise test intent.
+Keep authored rationale and workflow guidance as Markdown. Do not generate
+parallel verbose topic Markdown or require a tool to read the JSON. Store
+repository-relative paths with one source revision per document. Group test
+details by source module, with a lookup by formal TEST ID or module/node;
+avoid an individual file for every test function. Generate the same test
+intent data for the human Hugo view. Reuse the existing test review inventory
+for owner/scope and extract authored docstrings, literal test decorators and
+direct assertion expressions statically, without importing tests. Include
+unmarked, retired and infrastructure definitions, distinguishing them from
+collected parameterized cases and formal verification. Do not infer missing
+Given/When/Then, test impact, expected numeric values or execution outcomes.
+No manual second registry, changed test assertions, or new qualification gate.
+Validate generated links, source parity, coverage, and representative read
+paths. Compare actual JSON/Markdown bytes and read counts; no independent
+agent or tokenizer performance claim without measurement. Existing frozen
+step and exact evidence rules remain unchanged.
