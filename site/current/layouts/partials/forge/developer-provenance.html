@@ -1,0 +1,3 @@
+<p><strong>Source-only developer context</strong> — <code>{{ .source_sha }}</code> ({{ .step }}). Declarations are not test results.</p>
+{{ if .stale }}<p><strong>Stale source:</strong> the current lane is <code>{{ .source_head }}</code>. Read the current source before making a change.</p>{{ end }}
+{{ if .candidate }}<p><strong>Candidate preview — not an accepted release.</strong></p>{{ end }}
