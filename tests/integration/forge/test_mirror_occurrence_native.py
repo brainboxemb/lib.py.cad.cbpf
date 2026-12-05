@@ -345,3 +345,51 @@ def _verify_copy_pose(forge, backend, query, part, first, second):
         assert body.closed and body.volume_mm3 == pytest.approx(240)
         assert body.minimum == pytest.approx(minimum)
         assert body.maximum == pytest.approx(maximum)
+
+
+@pytest.mark.parametrize("order", ["before-definition", "before-copy", "after-copy"])
+def test_unrelated_copy_order_preserves_mirrored_definition(
+    order, native_case, forge_session, native_query
+):
+    """Given: An unrelated linked copy before/after mirrored definition creation.
+    When: Build both definitions and linked copies before native placement.
+    Then: Keep exact owners and four independent physical occurrences.
+    """
+    source = f"""
+from forge import Assembly, Box, Component, Plane
+
+with Assembly("Display"):
+    with Component("First") as first:
+        Box(10, 6, 4, name="Plain")
+    if {order!r} == "before-definition":
+        earlier = first.copy(name="Earlier")
+    with Component("Second") as second:
+        Box(10, 6, 4, name="Mirror").move(x=8).mirror(Plane.YZ)
+    if {order!r} == "before-copy":
+        earlier = first.copy(name="Earlier")
+    later = second.copy(name="Later")
+    if {order!r} == "after-copy":
+        earlier = first.copy(name="Earlier")
+    first.at(x=-60)
+    earlier.at(x=-30)
+    second.at(x=40)
+    later.at(x=80)
+"""
+    output, command = native_case(f"unrelated_copy_{order}")
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(forge.load_model(source, filename="copy_order.py"))
+        parts = {item.name: item for item in result.created_components}
+        assert len(result.created_occurrences) == 2
+        tree = native_query(backend, "component.list", {})
+        nodes = {item["id"]: item for item in tree["components"]}
+        assert nodes[parts["Display"].component]["bodies"] == []
+        for name in ("First", "Second"):
+            part = parts[name]
+            assert nodes[part.component]["bodies"] == list(part.bodies)
+            assert len(nodes[part.component]["occurrences"]) == 2
+        bodies = sorted(forge.measure(), key=lambda item: item.minimum)
+        assert len(bodies) == 4
+        for body, x in zip(bodies, (-65, -35, 27, 67), strict=True):
+            assert body.closed and body.volume_mm3 == pytest.approx(240)
+            assert body.minimum == pytest.approx((x, -3, -2))
+            assert body.maximum == pytest.approx((x + 10, 3, 2))

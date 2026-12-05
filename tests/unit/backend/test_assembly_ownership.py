@@ -92,3 +92,14 @@ def test_duplicate_native_occurrence_result_is_not_hidden_by_sets():
     copies.append(copies[0])
     with pytest.raises(ForgeError, match="Duplicate realized"):
         verify_assembly_ownership(snapshot, components, copies)
+
+
+def test_unexpected_child_in_leaf_definition_is_rejected():
+    """Given: A native leaf definition containing an unexpected child occurrence.
+    When: Verify the full observed assembly tree.
+    Then: Reject the extra child even though all expected links are present.
+    """
+    components, copies, snapshot = _case()
+    snapshot["components"][2]["children"].append({"id": 99})
+    with pytest.raises(ForgeError, match="parent occurrence membership"):
+        verify_assembly_ownership(snapshot, components, copies)

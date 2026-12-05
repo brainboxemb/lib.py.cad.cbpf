@@ -36,7 +36,7 @@ def verify_assembly_ownership(
     all_ids.extend(copy.occurrence for copy in copies)
     if len(definitions) != len(components) or len(set(all_ids)) != len(all_ids):
         raise _invalid("Duplicate realized component or occurrence identity.")
-    children: dict[int, set[int]] = {}
+    children: dict[int, set[int]] = {part.component: set() for part in components}
     for part in components:
         children.setdefault(part.parent, set()).add(part.occurrence)
     for copy in copies:
@@ -53,7 +53,19 @@ def verify_assembly_ownership(
             or sorted(node["bodies"]) != sorted(part.bodies)
             or any(owners[body] != [part.component] for body in part.bodies)
         ):
-            raise _invalid("Native component body membership changed.")
+            raise _invalid(
+                f"Native component body membership changed for {part.name!r}.",
+                details={
+                    "component": part.component,
+                    "expected_parent": part.parent,
+                    "expected_bodies": list(part.bodies),
+                    "observed_parent": None if node is None else node.get("parent"),
+                    "observed_bodies": None if node is None else node["bodies"],
+                    "observed_body_owners": {
+                        body: owners.get(body, []) for body in part.bodies
+                    },
+                },
+            )
         if _occurrence_ids(node, "occurrences") != definitions[part.component]:
             raise _invalid("Native definition occurrence membership changed.")
 
@@ -79,5 +91,9 @@ def _occurrence_ids(node: dict[str, Any], field: str) -> set[int]:
     return identities
 
 
-def _invalid(message: str) -> ForgeError:
-    return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")
+def _invalid(
+    message: str, *, details: dict[str, object] | None = None
+) -> ForgeError:
+    return ForgeError(
+        "BACKEND_INVALID_RESPONSE", message, "backend_execution", details=details
+    )
