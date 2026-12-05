@@ -1,7 +1,7 @@
 # Detailed software design — implementation handoff
 
 **Status:** proposed design freeze for maintainer approval; documentation only.
-**Baseline:** DEV 970050d9bc83789338ad2458719c7d80055ef9f5. S97 #474 is still in progress at review (head 2b1f97f7). No implementation may start on a stale baseline.
+**Baseline:** A–E detailed behavior design: DEV 970050d9bc83789338ad2458719c7d80055ef9f5. S97 #474 subsequently merged as 9956a0bac933980c0505c434eaac86f4c48a7cd4; L package review is pinned to that newer source. A–E must still be reconciled to the accepted current baseline before implementation.
 
 Read the [audit](../oo-modeling-architecture-audit-20261205.md) for evidence and the [architecture design](../oo-modeling-architecture-design-20261205.md) for rationale. This DSD fixes the previously illustrative interfaces, file owners, behavior and migration order for review. Where the DSD is more specific, it supersedes illustrative examples in those documents, subject to approval. Nothing in this document authorizes code changes before normal change-first approval. English engineering text per repository policy.
 
@@ -9,6 +9,7 @@ Read the [audit](../oo-modeling-architecture-audit-20261205.md) for evidence and
 
 | Order | Specification | Work | Prerequisite |
 | --- | --- | --- | --- |
+| 0 | [L — package layout and backend boundary](00-package-structure.md) | Explicit backend/core, domain mapping and staged moves | Design approval; L0 before A, L1 alongside later extraction |
 | 1 | [A — operands, history and patterns](01-operations.md) | A0/A1/A2, #475 | Accepted S97 and design approval |
 | 2 | [B/C — backend planner and result contracts](02-backend.md) | Behavior-preserving extraction | A accepted; S97 identity mapping retained |
 | 3 | [D/E — reference, unit and family ownership](03-geometry.md) | D1/D2 and bounded E1/E2/E3 | A accepted; B/C before changes to shared native code |
@@ -23,6 +24,8 @@ The developer may choose variable names, straightforward implementation details 
 Before coding, the architect reviews the diff from the pinned baseline to the accepted current dev (including S97); update exact module/test references if changed, resolve overlap with active documentation/test track, and write the required numbered change/design-impact entry. The junior engineer then follows the ordered tasks in the specification. Every task has an output and a test. Keep public/high-level definitions first; private helpers later. No new public exports unless explicitly approved. No work on production Forge, consumer exp, stable main, archived snapshots, or independent Pages.
 
 ## Dependency and package boundary
+
+The [L package](00-package-structure.md) defines the final target locations and overrides illustrative file placements in A–E during staged extraction. In particular backend/core owns the generic backend contracts/services; CAD-specific plan, commands and response validation remain inside each adapter. Public API YAML IDs and existing public import paths are stable.
 
 ~~~text
 frontend/operations.py  -> ir/operations/history.py -> ir/operations/origin.py
