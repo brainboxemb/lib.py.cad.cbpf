@@ -9,6 +9,10 @@ description: |
   named assemblies, and it does not create mechanical joints automatically.
   Explicit selected local and imported factories share component parameter
   binding; child defaults stay fixed unless explicitly published.
+  The callable factory also exposes instance() for reusable definitions and
+  immutable with_material()/with_appearance() variants. Each instance starts at
+  identity; copy() retains its source pose. Reuse is local to the authored owner.
+  Presentation defaults do not override independently owned child geometry.
 usage:
   - description: Compose reusable linked component occurrences.
     code: |
