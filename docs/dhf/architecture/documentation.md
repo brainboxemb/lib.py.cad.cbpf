@@ -17,6 +17,13 @@ root api/. See [DHF document control](../README.md). Working notes and
 proposals under docs/notes/ are not publication inputs. Generated
 build/<step>/docs output is evidence, not an authored contract.
 
+Change 0197 assigns canonical API/specification generation to
+`modules/documentation` and website rendering to `modules/pages`. Build owns
+qualification and evidence collection; Pages reads those results without
+installing the build module or running CAD. See the
+[standalone module instructions](../../../modules/README.md) for independent
+installation and testing.
+
 The reader-facing presentation uses the existing Hugo/Hextra site, keeping
 API, cheatsheet, specifications and verification routes distinct. A Modeling
 Guide indexes authored tasks at the same revision and links to the existing

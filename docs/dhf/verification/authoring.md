@@ -45,14 +45,14 @@ gates. Do not equate example execution evidence with semantic test proof.
 A source-only preview can show declarations but cannot report execution;
 focused or dirty evidence is diagnostic, not permanent acceptance.
 
-Existing local entrypoint (from the active root):
+Install the qualification packages from the active root using the
+[modules instructions](../../../modules/README.md), then run:
 
 ~~~sh
-python -m pip install ./tools
 python -m forge_dev_tools --active-step
 ~~~
 
-After the corresponding independently qualified tools are integrated:
+For advisory verification queries against retained evidence:
 
 ~~~sh
 python -m forge_dev_tools.verification_impact \
