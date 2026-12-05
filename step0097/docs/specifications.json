@@ -1,0 +1,4202 @@
+{
+  "schema": 1,
+  "step": "step0097",
+  "families": [
+    {
+      "key": "features/boolean-join-edges",
+      "title": "Named Boolean join-edge provenance",
+      "source": "docs/specifications/features/boolean-join-edges.yml",
+      "api": [
+        "geometry.edges"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-JOINEDGE-INTENT",
+          "refines": [
+            "REQ-002",
+            "REQ-012"
+          ],
+          "statement": "With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity."
+        },
+        {
+          "id": "SPEC-JOINEDGE-COMPAT",
+          "statement": "Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands."
+        },
+        {
+          "id": "SPEC-JOINEDGE-ROLES",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles."
+        },
+        {
+          "id": "SPEC-JOINEDGE-SCOPE",
+          "statement": "Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope."
+        },
+        {
+          "id": "SPEC-JOINEDGE-EDIT",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained."
+        }
+      ]
+    },
+    {
+      "key": "features/configuration",
+      "title": "Model configurations and feature suppression",
+      "source": "docs/specifications/features/configuration.yml",
+      "api": [
+        "body.configure",
+        "components.configure",
+        "components.feature-component",
+        "components.feature-occurrence",
+        "components.feature-reference",
+        "features.feature"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-CONFIG-FINAL-OWNER",
+          "refines": [
+            "REQ-014",
+            "REQ-017"
+          ],
+          "statement": "Attach one configuration to a completed final body or component. Refer to actual editable model parameters and exact completed history features. Reject unrelated or duplicate targets and subsequent geometry that would silently discard the configuration.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-ROWS",
+          "refines": [
+            "REQ-013",
+            "REQ-017"
+          ],
+          "statement": "Define ordered named rows with a declared active row and one cell per column. Parameter cells accept finite numbers in declared display units or nonempty native expression text; suppression cells are boolean. Selecting a row applies its parameter and suppression values.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-DRIVE",
+          "refines": [
+            "REQ-013",
+            "REQ-017"
+          ],
+          "statement": "An independent checkbox overrides one configured parameter when enabled. Disabling the drive and activating a row restores that row's base value. The drive is independent of the named row and does not create alternate bodies.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-SUPPRESSION",
+          "refines": [
+            "REQ-014",
+            "REQ-017"
+          ],
+          "statement": "Name one supported authored history cut; True means suppressed. An initially suppressed cut retains its history and can be restored. This contract does not cover arbitrary feature groups.\n"
+        },
+        {
+          "id": "SPEC-CONFIG-DEFINITION",
+          "refines": [
+            "REQ-016",
+            "REQ-017"
+          ],
+          "statement": "Resolve named features against their exact component definition. Linked occurrences share definition history; independent definitions may have the same local feature name without sharing suppression state.\n"
+        }
+      ]
+    },
+    {
+      "key": "features/finite-extrusion",
+      "title": "Finite extrusion of planar sources",
+      "source": "docs/specifications/features/finite-extrusion.yml",
+      "api": [
+        "features.extrude",
+        "features.extrude-sketch",
+        "primitives3d.tapered-box"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-EXTRUDE-EXTENT",
+          "refines": [
+            "REQ-002",
+            "REQ-010"
+          ],
+          "statement": "A finite scalar follows the authored sketch normal; a negative scalar reverses it. Explicit direction uses a positive magnitude, BOTH splits the total thickness, and literal ordered interval bounds span zero. Invalid or ambiguous extents fail."
+        },
+        {
+          "id": "SPEC-EXTRUDE-SOURCE",
+          "refines": [
+            "REQ-002",
+            "REQ-014"
+          ],
+          "statement": "Preserve the exact authored profile or explicit sketch as the neutral source, including the independent Boolean planar intent; do not replace it with a measured solid."
+        },
+        {
+          "id": "SPEC-EXTRUDE-EXAMPLES",
+          "statement": "The documented finite rectangle, nested circular tube and supported rectangle/circle Boolean examples realize one closed solid with the expected signed bounds and volume; explicit XZ sketch preserves its plane. General planar regions, attached datums, through-all cuts and grid region selection are not inferred from these examples."
+        },
+        {
+          "id": "SPEC-EXTRUDE-DETACHED-CUT",
+          "refines": [
+            "REQ-002",
+            "REQ-014"
+          ],
+          "statement": "A finite detached explicit standard-plane sketch with multiple closed regions may be subtracted as one unnamed, unshifted, non-copied tool without sketch patterns. Preserve native profile selection, symbolic extent and exact receiver; standalone multiple bodies and split receiver results are not implied."
+        },
+        {
+          "id": "SPEC-EXTRUDE-TAPER",
+          "refines": [
+            "REQ-002",
+            "REQ-010",
+            "REQ-014"
+          ],
+          "statement": "Finite single-direction rectangle or circle extrusion accepts a signed angular expression taper_deg. Positive expands from the sketch plane; negative contracts. Literal zero retains the previous straight IR and commands. Symbolic zero remains editable. Unqualified multi-region, patterned, through-all, symmetric and interval taper are rejected."
+        },
+        {
+          "id": "SPEC-EXTRUDE-OWNER-LABEL",
+          "refines": [
+            "REQ-014",
+            "REQ-016"
+          ],
+          "statement": "Independent component definitions may reuse local sketch and named edge operation labels. Authored labels and owner-local semantic identities remain unchanged; linked occurrences share their source definition."
+        },
+        {
+          "id": "SPEC-TAPERED-BOX",
+          "refines": [
+            "REQ-002",
+            "REQ-010",
+            "REQ-014"
+          ],
+          "statement": "TaperedBox has a rectangular base up to from_z measured from the bottom and an inward drafted upper section with inset per side. Dimensions and inset are positive; transition lies strictly inside height and inset below half either side. Preserve the selected outer bounds anchor and symbolic height/inset."
+        },
+        {
+          "id": "SPEC-LOFT-COMPOSITE-DATUM",
+          "refines": [
+            "REQ-002",
+            "REQ-010",
+            "REQ-014"
+          ],
+          "statement": "A current joined body with Box and finite extrusion or two-section loft operands may use an authored cardinal datum. Loft support is bounded to its two axial caps. Resolve the support from both operands and preserve symbolic extrema, not arbitrary native face selection."
+        }
+      ]
+    },
+    {
+      "key": "features/loft",
+      "title": "Loft",
+      "source": "docs/specifications/features/loft.yml",
+      "api": [
+        "features.loft"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-LOFT-SECTIONS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Consume exactly two distinct completed same-owner closed sketch sections on parallel principal planes with unequal signed offsets. Preserve section order and symbolic offsets."
+        },
+        {
+          "id": "SPEC-LOFT-INVALID",
+          "statement": "Reject invalid section count, duplicate sections, incompatible planes, equal offsets and ambiguous multi-region intent. Rails, open sections and explicit positioned or rotated frames are not part of this contract."
+        },
+        {
+          "id": "SPEC-LOFT-APPLIED",
+          "statement": "Apply an unnamed untransformed loft tool as a direct cut or join on the exact receiver."
+        }
+      ]
+    },
+    {
+      "key": "features/plastic",
+      "title": "Native plastic features",
+      "source": "docs/specifications/features/plastic.yml",
+      "api": [
+        "features.boss",
+        "features.lip",
+        "features.rest",
+        "features.snap-fit",
+        "features.plastic-at",
+        "features.plastic-on"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-PLASTIC-RECEIVER",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with + to one exact receiving body and preserve its authored identity.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-PLACEMENT",
+          "refines": [
+            "REQ-012"
+          ],
+          "statement": "Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-DIMENSIONS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-GEOMETRY",
+          "statement": "Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases.\n"
+        },
+        {
+          "id": "SPEC-PLASTIC-INNER-FLOOR",
+          "refines": [
+            "REQ-012",
+            "REQ-013",
+            "REQ-014"
+          ],
+          "statement": "Boss.on accepts the exact current receiver's nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract.\n"
+        }
+      ]
+    },
+    {
+      "key": "features/presentation",
+      "title": "Body and component material and appearance",
+      "source": "docs/specifications/features/presentation.yml",
+      "api": [
+        "body.with-material",
+        "body.with-appearance",
+        "components.material",
+        "components.with-material",
+        "components.with-appearance"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-PRES-VALUE",
+          "refines": [
+            "REQ-002"
+          ],
+          "statement": "Material is an immutable design-owned value, not a CAD parameter. Trim names, require 1 to 128 characters and finite positive density at most 1000 g/cm3; normalize opaque #RRGGBB colors. Material and appearance are independent."
+        },
+        {
+          "id": "SPEC-PRES-BODY",
+          "refines": [
+            "REQ-002",
+            "REQ-010"
+          ],
+          "statement": "Annotate a final body without changing geometry. Return a new Shape; repeated assignments replace only their own category, and explicit appearance wins over material color. Reject consuming an already annotated body in unsupported geometry operations."
+        },
+        {
+          "id": "SPEC-PRES-COPY",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "An independent body copy retains explicit source material and appearance unless explicitly overridden in the same category."
+        },
+        {
+          "id": "SPEC-PRES-COMPONENT",
+          "refines": [
+            "REQ-016"
+          ],
+          "statement": "A completed component may receive independent typed material and RGB defaults by direct context or fluent methods returning the same handle. Defaults apply to directly owned final bodies only; each explicit body category wins independently."
+        },
+        {
+          "id": "SPEC-PRES-SEAL",
+          "refines": [
+            "REQ-016"
+          ],
+          "statement": "Seal the completed component before exposing its IR, copying, placing, referencing or configuring it. Reject subsequent default assignment rather than replacing referenced identity."
+        },
+        {
+          "id": "SPEC-PRES-OWNERSHIP",
+          "refines": [
+            "REQ-016"
+          ],
+          "statement": "Nested definitions remain independent; linked occurrences share their source definition and presentation. Distinct definitions can choose different presentation."
+        },
+        {
+          "id": "SPEC-PRES-FACTORY",
+          "refines": [
+            "REQ-016"
+          ],
+          "statement": "Existing decorated factory constructor arguments named material and appearance remain ordinary user arguments and are not intercepted."
+        },
+        {
+          "id": "SPEC-PRES-SCOPE",
+          "refines": [
+            "REQ-012",
+            "REQ-016"
+          ],
+          "statement": "Reject component defaults on unsupported multi-result body roots instead of guessing a target identity."
+        }
+      ]
+    },
+    {
+      "key": "features/revolve",
+      "title": "Revolve",
+      "source": "docs/specifications/features/revolve.yml",
+      "api": [
+        "features.revolve"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-REVOLVE-INTENT",
+          "statement": "Consume one completed standalone closed sketch profile and revolve it about an owner-local coplanar axis or axis line."
+        },
+        {
+          "id": "SPEC-REVOLVE-SWEEP",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Accept a positive sweep no greater than 360 degrees, with symmetric mode splitting the total sweep. Preserve symbolic sweep and the matching normal coordinate of a shifted principal-plane sketch."
+        },
+        {
+          "id": "SPEC-REVOLVE-INVALID",
+          "statement": "Reject invalid sweep, non-coplanar axis and ambiguous multi-profile intent. Explicit rotated or positioned sketch frames are outside the current supported contract."
+        },
+        {
+          "id": "SPEC-REVOLVE-APPLIED",
+          "statement": "Apply an unnamed untransformed revolve tool directly as a cut or join on the exact receiver. Retain the applied feature as a supported pattern source."
+        }
+      ]
+    },
+    {
+      "key": "features/shell",
+      "title": "Shell",
+      "source": "docs/specifications/features/shell.yml",
+      "api": [
+        "features.shell",
+        "body.face",
+        "geometry.faces",
+        "geometry.edges"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-SHELL-INWARD-WALL",
+          "statement": "Produce one closed material body with constant inward wall thickness and requested distinct cardinal planar openings."
+        },
+        {
+          "id": "SPEC-SHELL-EDITABLE-THICKNESS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Preserve editable source dimensions and wall thickness across save and reopen."
+        },
+        {
+          "id": "SPEC-SHELL-OPENING-VALIDATION",
+          "statement": "Reject invalid, empty, duplicate or non-cardinal opening selectors and invalid wall thickness at the appropriate boundary."
+        },
+        {
+          "id": "SPEC-SHELL-FACE-LINEAGE",
+          "refines": [
+            "REQ-012",
+            "REQ-014"
+          ],
+          "statement": "INNER identifies the offset of the exact source face, OUTER its surviving exterior and RIM the opening rim. Missing or ambiguous lineage fails rather than selecting another parallel face."
+        },
+        {
+          "id": "SPEC-SHELL-FACE-ATTACHMENT",
+          "refines": [
+            "REQ-012",
+            "REQ-013"
+          ],
+          "statement": "Attach operations to the exact selected surface and preserve the native attachment and one-sided cut geometry after supported saved edits."
+        },
+        {
+          "id": "SPEC-SHELL-RIM-EDGE",
+          "refines": [
+            "REQ-012",
+            "REQ-013"
+          ],
+          "statement": "Select the common edge of an exact pair of shell-relative faces; supported downstream features persist after saved edits."
+        }
+      ]
+    },
+    {
+      "key": "features/solid-patterns",
+      "title": "Solid body and feature patterns",
+      "source": "docs/specifications/features/solid-patterns.yml",
+      "api": [
+        "features.shape-linear-pattern",
+        "features.shape-rectangular-pattern",
+        "features.shape-circular-pattern",
+        "features.shape-path-pattern",
+        "features.feature"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-SOLPAT-BODY",
+          "statement": "Omitting the feature source copies the entire body as distinct terminal bodies, including the original in the count."
+        },
+        {
+          "id": "SPEC-SOLPAT-PLACEMENT",
+          "statement": "Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Circular copies use the authored axis through the owner origin."
+        },
+        {
+          "id": "SPEC-SOLPAT-PATH",
+          "statement": "A path pattern uses a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour in authored order. Copies keep identical orientation."
+        },
+        {
+          "id": "SPEC-SOLPAT-SOURCE",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "Repeat the exact single previously applied Hole or cut in the current history, including an exact cut result or legacy named feature. Geometrically equal but unrelated operands, unapplied and multiply applied sources are rejected."
+        },
+        {
+          "id": "SPEC-SOLPAT-COMPOSED",
+          "statement": "A selected unnamed union of relatively moved Cylinder and Cone cutters supports rectangular feature patterns as an ordered set of applied cuts. Other composed histories are not implied."
+        },
+        {
+          "id": "SPEC-SOLPAT-EDIT",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Supported native patterns retain authored parameter expressions and update the body or cut geometry after saved count, pitch and source dimension edits."
+        }
+      ]
+    },
+    {
+      "key": "primitives3d/box",
+      "title": "Box",
+      "source": "docs/specifications/primitives3d/box.yml",
+      "api": [
+        "primitives3d.box"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-BOX-GEOMETRY",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "Create one closed rectangular solid with length along local X, width along local Y and height along local Z; default origin is center.\n"
+        },
+        {
+          "id": "SPEC-BOX-DIMENSIONS",
+          "statement": "Dimensions must be finite and strictly positive."
+        },
+        {
+          "id": "SPEC-BOX-ANCHOR",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "The selected bounds datum remains invariant when editable symbolic dimensions change.\n"
+        }
+      ]
+    },
+    {
+      "key": "primitives3d/hole-composition",
+      "title": "Hole composition",
+      "source": "docs/specifications/primitives3d/hole-composition.yml",
+      "api": [
+        "primitives3d.hole-compose",
+        "primitives3d.hole-copy",
+        "primitives3d.hole-rotate",
+        "primitives3d.hole-placed-at",
+        "primitives3d.hole-move"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-HOLE-COMPOSITION-ORDER",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "Preserve the authored order and original operands; apply the drilling intent only when added to a material receiver."
+        },
+        {
+          "id": "SPEC-HOLE-COPY-IDENTITY",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "A copied placed intent has fresh independent identities for every operation while retaining order, dimensions and options."
+        },
+        {
+          "id": "SPEC-HOLE-ROTATION",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original."
+        },
+        {
+          "id": "SPEC-HOLE-PARAMETERS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values."
+        },
+        {
+          "id": "SPEC-HOLE-UNSUPPORTED",
+          "statement": "Reject unsupported exact-face-attached transformations and composition, inferred-direction composition and rotation, invalid angles and subtraction of a composition. Composed drilling intent is not a native feature-pattern source."
+        }
+      ]
+    },
+    {
+      "key": "primitives3d/round-dimensions",
+      "title": "Round primitive size conventions",
+      "source": "docs/specifications/primitives3d/round-dimensions.yml",
+      "api": [
+        "primitives2d.circle",
+        "primitives3d.cylinder",
+        "primitives3d.sphere",
+        "primitives3d.cone"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-ROUND-ALIASES",
+          "statement": "Equivalent radius and diameter inputs represent identical geometry. Circle2D, Cylinder and Cone accept exactly one base size convention. Sphere preserves positional or keyword radius as well as r and d.\n"
+        },
+        {
+          "id": "SPEC-ROUND-CONE-TIP",
+          "statement": "Cone accepts either top_d or top_r, with either base convention. Omission of both top measures or an explicit zero produces an apex. Base size is positive; top size is nonnegative.\n"
+        },
+        {
+          "id": "SPEC-ROUND-VALIDATION",
+          "statement": "Reject missing or conflicting size alternatives and invalid dimensions, including boolean sizes, before backend execution.\n"
+        },
+        {
+          "id": "SPEC-ROUND-SYMBOLIC",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Normalize alternate size conventions while retaining symbolic dependencies and a single authored parameter identity.\n"
+        }
+      ]
+    },
+    {
+      "key": "primitives3d/single-hole",
+      "title": "Single hole family",
+      "source": "docs/specifications/primitives3d/single-hole.yml",
+      "api": [
+        "primitives3d.hole",
+        "primitives3d.counterbore-hole",
+        "primitives3d.countersink-hole",
+        "primitives3d.threaded-hole",
+        "primitives3d.hole-at",
+        "primitives3d.hole-on"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-DRILL-SIZE",
+          "refines": [
+            "REQ-002"
+          ],
+          "statement": "Require exactly one radius/diameter input for each applicable drill or recess dimension, with positive physical size. Standard threaded drill may omit both drill inputs. Equivalent radii and diameters retain the same intent and parameter dependencies."
+        },
+        {
+          "id": "SPEC-DRILL-EXTENT",
+          "refines": [
+            "REQ-002"
+          ],
+          "statement": "Default to through-all when both extent inputs are absent; through_all=True omits blind depth. A positive blind depth is equivalent to explicit through_all=False. Reject missing, contradictory or invalid extent arguments."
+        },
+        {
+          "id": "SPEC-DRILL-APPLY",
+          "refines": [
+            "REQ-002",
+            "REQ-014"
+          ],
+          "statement": "The four constructors are public primitives3d operations awaiting placement, not independent bodies. Apply a placed single hole with plus to its exact material receiver, retaining its original identity and name."
+        },
+        {
+          "id": "SPEC-DRILL-ENTRY",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "Absolute entry uses owner-local XYZ on the actual receiver surface. An omitted direction is resolved inward on a unique actual planar face interior at initial native execution. Reject undefined or ambiguous entries."
+        },
+        {
+          "id": "SPEC-DRILL-FACE",
+          "refines": [
+            "REQ-010",
+            "REQ-014"
+          ],
+          "statement": "Face-relative placement retains the exact receiving snapshot and local offsets; equal but distinct receivers are invalid. Explicit faces and supported cardinal references use their authored frame and follow upstream geometry."
+        },
+        {
+          "id": "SPEC-DRILL-OPTIONS",
+          "refines": [
+            "REQ-002"
+          ],
+          "statement": "Support simple, cylindrical counterbore, conical countersink and native standard tapped holes. Standard threaded holes are cosmetic unless modeled. This bounded family does not independently qualify the modeled groove, runout or advanced thread options."
+        },
+        {
+          "id": "SPEC-DRILL-EDIT",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Preserve authored symbolic drill dimensions and supported entry expressions in saved native designs; face-attached drilling follows supported upstream height changes. Independent saved CAD edits do not rerun Forge's initial entry guard."
+        }
+      ]
+    },
+    {
+      "key": "primitives3d/tube-family",
+      "title": "Tube family",
+      "source": "docs/specifications/primitives3d/tube-family.yml",
+      "api": [
+        "primitives3d.tube",
+        "primitives3d.rect-tube",
+        "primitives3d.oval-tube"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-TUBE-ROUND",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Round Tube composes a cylinder with an inward shell, opens both axial ends along the chosen principal axis and retains the authored outer bounds datum and symbolic dimensions."
+        },
+        {
+          "id": "SPEC-TUBE-RECT",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "RectTube composes a sharp-corner box with an inward shell opening both Z ends, preserving the outer dimensions, symbolic wall and selected datum."
+        },
+        {
+          "id": "SPEC-TUBE-OVAL",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "OvalTube composes a true ellipse extrusion with a constant inward wall. The selected bounds datum remains at the authored origin and the signed extrusion and profile placement follow that datum."
+        },
+        {
+          "id": "SPEC-TUBE-VALIDATION",
+          "statement": "Outer dimensions, height and wall must be positive. Round and rectangular wall thickness is below half the smallest outer section dimension. Oval width exceeds depth and wall is below the minimum radius of curvature."
+        },
+        {
+          "id": "SPEC-TUBE-SAVED-GEOMETRY",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "The closed material of a hollow section retains its outer bounds datum and correct wall geometry after supported saved parameter edits."
+        }
+      ]
+    },
+    {
+      "key": "shape2d/contour-transformations",
+      "title": "Independent contour copy and mirror",
+      "source": "docs/specifications/shape2d/contour-transformations.yml",
+      "api": [
+        "shape2d.copy",
+        "shape2d.mirror"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-CMIRROR-INDEPENDENT",
+          "statement": "Copy a Polygon2D or Path2D as a distinct authored contour retaining names, symbolic dimensions, exact arcs and radii. Independent movement or reflection does not change the original."
+        },
+        {
+          "id": "SPEC-CMIRROR-REFLECT",
+          "statement": "Axis.X reflects local Y and Axis.Y reflects local X through the origin. A standalone reflection returns an independent value and reflects the separate translation consistently."
+        },
+        {
+          "id": "SPEC-CMIRROR-OWNER",
+          "statement": "Modify an owned contour only in its active sketch; reject closed or foreign sketch use and nonplanar reflection axes."
+        },
+        {
+          "id": "SPEC-CMIRROR-NATIVE",
+          "statement": "Independent contours retain separate authored geometry and do not imply an associative native sketch mirror pattern."
+        }
+      ]
+    },
+    {
+      "key": "sketch/construction-plane",
+      "title": "Positioned and rotated construction planes",
+      "source": "docs/specifications/sketch/construction-plane.yml",
+      "api": [
+        "sketch.sketch"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-FRAME-OFFSET",
+          "statement": "Signed standard-plane offset follows the right-handed plane normal. Omitting explicit origin and rotation preserves the legacy neutral representation."
+        },
+        {
+          "id": "SPEC-FRAME-ORIGIN",
+          "refines": [
+            "REQ-002",
+            "REQ-013"
+          ],
+          "statement": "An explicit standard-plane origin is an owner-local XYZ length tuple and retains symbolic length dependencies."
+        },
+        {
+          "id": "SPEC-FRAME-ROTATION",
+          "statement": "Fixed finite Euler angles rotate the standard-plane basis about its origin in X, Y, Z order."
+        },
+        {
+          "id": "SPEC-FRAME-VALIDATION",
+          "statement": "Explicit origin and rotation require a standard plane and zero offset. Invalid coordinates and non-finite or boolean angles are rejected."
+        },
+        {
+          "id": "SPEC-FRAME-EXTRUSION",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Finite extrusion follows the authored sketch frame and retains its origin and depth dependencies after supported saved edits."
+        },
+        {
+          "id": "SPEC-FRAME-LIMITS",
+          "statement": "Explicit frames do not extend the current supported revolve, loft or path-pattern contracts. Reusable plane rotation and arbitrary public mirroring are separate design work."
+        }
+      ]
+    },
+    {
+      "key": "sketch/patterns",
+      "title": "Sketch patterns and mirrors",
+      "source": "docs/specifications/sketch/patterns.yml",
+      "api": [
+        "sketch.linear-pattern",
+        "sketch.rectangular-pattern",
+        "sketch.circular-pattern",
+        "sketch.mirror"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-SKPAT-SOURCE",
+          "statement": "Use earlier geometry in the same open Sketch. Linear, rectangular and circular pattern handles include the original; a mirror handle identifies reflected copies only."
+        },
+        {
+          "id": "SPEC-SKPAT-COUNTS",
+          "refines": [
+            "REQ-013"
+          ],
+          "statement": "Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches."
+        },
+        {
+          "id": "SPEC-SKPAT-ALIGNMENT",
+          "statement": "Keep the original fixed while distributing copies along local directions using start, center or end alignment and optional reversal. Even centered counts have one extra copy on the authored direction side; reversal changes that side."
+        },
+        {
+          "id": "SPEC-SKPAT-CIRCULAR",
+          "statement": "Circular patterns distribute around a fixed local center. Full rotations divide the angle by count; partial rotations divide it by count minus one."
+        },
+        {
+          "id": "SPEC-SKPAT-MIRROR",
+          "refines": [
+            "REQ-010",
+            "REQ-013"
+          ],
+          "statement": "Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again."
+        },
+        {
+          "id": "SPEC-SKPAT-SUPPRESSION",
+          "statement": "Suppress selected initial generated circles in a rectangular grid, not the seed. Initial zero-based indices follow the authored local directions. Surviving instances retain their suppression across supported edits; recreated instances do not inherit it."
+        },
+        {
+          "id": "SPEC-SKPAT-SAVED",
+          "refines": [
+            "REQ-013",
+            "REQ-014"
+          ],
+          "statement": "Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set."
+        }
+      ]
+    },
+    {
+      "key": "sketch/profile-selection",
+      "title": "Sketch profile selection",
+      "source": "docs/specifications/sketch/profile-selection.yml",
+      "api": [
+        "sketch.select",
+        "sketch.exclude",
+        "features.extrude-sketch"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-PROFSEL-POINT",
+          "statement": "Explicit finite local XY points select exact closed material regions, not a radius or area. Strictly nested boundaries distinguish the inner disk from surrounding material."
+        },
+        {
+          "id": "SPEC-PROFSEL-GRID",
+          "statement": "Select a subset or complement of initial zero-based normal disk positions in a rectangular single-circle grid belonging to the extrusion sketch. Selection does not change sketch construction geometry."
+        },
+        {
+          "id": "SPEC-PROFSEL-VALIDATION",
+          "statement": "Reject empty, duplicate or invalid points, foreign sketch selections, invalid or suppressed grid indices and an empty resulting subset."
+        },
+        {
+          "id": "SPEC-PROFSEL-EDIT",
+          "refines": [
+            "REQ-013",
+            "REQ-014"
+          ],
+          "statement": "Grid selections bind fixed initial native curve identities. Newly created grid positions are not added automatically. Deleting a selected curve can invalidate the extrusion."
+        }
+      ]
+    },
+    {
+      "key": "transformations/mirror",
+      "title": "Body mirror",
+      "source": "docs/specifications/transformations/mirror.yml",
+      "api": [
+        "transformations.mirror"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-BMIRROR-PLANE",
+          "refines": [
+            "REQ-010"
+          ],
+          "statement": "Reflect one shape across the named XY, XZ or YZ plane through its owning component origin. Do not reflect component or occurrence placements."
+        },
+        {
+          "id": "SPEC-BMIRROR-OWNER",
+          "statement": "The reflected shape replaces the authored root and remains in the same component. Preserve the immutable source intent; reject non-plane and cross-component requests."
+        },
+        {
+          "id": "SPEC-BMIRROR-HISTORY",
+          "refines": [
+            "REQ-014"
+          ],
+          "statement": "The original shape remains in native feature history but not as an extra final material body. Subsequent supported transformations act on the reflected result."
+        }
+      ]
+    },
+    {
+      "key": "transformations/occurrence-placement",
+      "title": "Typed occurrence translation",
+      "source": "docs/specifications/transformations/occurrence-placement.yml",
+      "api": [
+        "components.at-component",
+        "components.at-occurrence",
+        "components.move-component",
+        "components.move-occurrence"
+      ],
+      "specifications": [
+        {
+          "id": "SPEC-OCCURRENCE-EDITABLE-TRANSLATION",
+          "refines": [
+            "REQ-010",
+            "REQ-016"
+          ],
+          "statement": "Preserve typed length coordinates in occurrence placement. An editable first placement of an identity occurrence retains native translation dependencies with a literal rigid orientation. Fixed length constants retain the existing numeric path. Reject copying an editable pose or composing a subsequent placement until qualified."
+        }
+      ]
+    }
+  ],
+  "backends": [
+    {
+      "id": "BKS-SC-JOINEDGE-PLAN",
+      "realizes": [
+        "SPEC-JOINEDGE-INTENT",
+        "SPEC-JOINEDGE-ROLES",
+        "SPEC-JOINEDGE-SCOPE"
+      ],
+      "statement": "Bind exact ordered Combine join command indices and operand cardinals. Preserve direct primitive lowering for ordinary selectors and omit join-edge requests when not demanded.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/boolean-join-edges.yml"
+    },
+    {
+      "id": "BKS-SC-JOINEDGE-OBSERVE",
+      "realizes": [
+        "SPEC-JOINEDGE-INTENT",
+        "SPEC-JOINEDGE-ROLES"
+      ],
+      "statement": "Capture unique exact receiver faces before the first join and exact tool faces before consumption. Reject missing, ambiguous, nonexact or overlapping input identities.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/boolean-join-edges.yml"
+    },
+    {
+      "id": "BKS-SC-JOINEDGE-SURVIVE",
+      "realizes": [
+        "SPEC-JOINEDGE-INTENT",
+        "SPEC-JOINEDGE-EDIT"
+      ],
+      "statement": "Bind each requested singleton adjacency by its exact observed source faces through later joins, using the current native index only to bind the modifier. Reject missing, split, nonexact or unrelated adjacency instead of falling back.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/boolean-join-edges.yml"
+    },
+    {
+      "id": "BKS-SC-JOINEDGE-DEMAND",
+      "realizes": [
+        "SPEC-JOINEDGE-SCOPE",
+        "SPEC-JOINEDGE-COMPAT"
+      ],
+      "statement": "Do not issue join-provenance topology queries on ordinary join histories without the scoped selector.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/boolean-join-edges.yml"
+    },
+    {
+      "id": "BKS-SC-BOX-PLACEMENT",
+      "realizes": [
+        "SPEC-BOX-GEOMETRY",
+        "SPEC-BOX-ANCHOR"
+      ],
+      "statement": "Map the Forge bounds datum to native corner-based placement. Preserve dimension dependencies in the native coordinate expressions.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/box.yml"
+    },
+    {
+      "id": "BKS-SC-CONFIG-BINDING",
+      "realizes": [
+        "SPEC-CONFIG-FINAL-OWNER",
+        "SPEC-CONFIG-DEFINITION",
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "statement": "Bind authored feature identity to observed native history before table creation. Validate column targets, row values, rule payloads and active state against native observations. Report BACKEND_CONFIGURATION_FAILED on an invalid observation, without claiming transaction rollback.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/configuration.yml"
+    },
+    {
+      "id": "BKS-SC-CONFIG-TABLE",
+      "realizes": [
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "statement": "Build a native table with parameter and suppression columns, initially disabled independent drive rules, and the declared active row. Saved documents retain rows and rule state and permit later activation without re-executing the authoring script.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/configuration.yml"
+    },
+    {
+      "id": "BKS-SC-CONFIG-SUPPRESSION",
+      "realizes": [
+        "SPEC-CONFIG-SUPPRESSION",
+        "SPEC-CONFIG-DEFINITION"
+      ],
+      "statement": "Preserve the native timeline cut and observed feature identity. Apply suppression to the exact definition history and allow restoring or suppressing that feature in the saved document.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/configuration.yml"
+    },
+    {
+      "id": "BKS-SC-FRAME-CREATE",
+      "realizes": [
+        "SPEC-FRAME-ORIGIN",
+        "SPEC-FRAME-ROTATION"
+      ],
+      "statement": "Use native sketch.create in component frame with the authored origin and basis directions. Preserve symbolic length expressions in the origin.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/construction-plane.yml"
+    },
+    {
+      "id": "BKS-SC-FRAME-EXTRUSION",
+      "realizes": [
+        "SPEC-FRAME-EXTRUSION"
+      ],
+      "statement": "Execute an actual oblique extrusion on the native sketch frame without an approximate post-extrusion body move.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/construction-plane.yml"
+    },
+    {
+      "id": "BKS-SC-EXTRUDE-FINITE",
+      "realizes": [
+        "SPEC-EXTRUDE-EXTENT",
+        "SPEC-EXTRUDE-SOURCE",
+        "SPEC-EXTRUDE-EXAMPLES"
+      ],
+      "statement": "Realize the qualified finite example matrix through one native sketch and one extrusion feature, preserving the sketch identity and literal two-sided interval distances. Retain the expected geometry and sketch plane through save/reopen.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/finite-extrusion.yml"
+    },
+    {
+      "id": "BKS-SC-EXTRUDE-DETACHED-CUT",
+      "realizes": [
+        "SPEC-EXTRUDE-DETACHED-CUT"
+      ],
+      "statement": "Bind one native extrusion cut to the observed target, without realizing separate cutter solids. Retain the single-receiver guard and existing independent tool histories; saved changes to plane offset and depth retain both cavities.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/finite-extrusion.yml"
+    },
+    {
+      "id": "BKS-SC-EXTRUDE-TAPER",
+      "realizes": [
+        "SPEC-EXTRUDE-TAPER"
+      ],
+      "statement": "Lower the angular dependency directly to native solid.extrude taper. Preserve authored extent and exact receiver for an applied join; no Loft, numerical angle snapshot or extra topology approximation.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/finite-extrusion.yml"
+    },
+    {
+      "id": "BKS-SC-EXTRUDE-OWNER-LABEL",
+      "realizes": [
+        "SPEC-EXTRUDE-OWNER-LABEL"
+      ],
+      "statement": "Inspect the native timeline namespace at the first explicit feature name in each component-model owner group. Reserve unique physical sketch and named modifier labels, preserving the original when free and resolving a collision with a deterministic suffix. Bind actual native identities; do not rename neutral sketches or operation selectors.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/finite-extrusion.yml"
+    },
+    {
+      "id": "BKS-SC-TAPERED-BOX",
+      "realizes": [
+        "SPEC-TAPERED-BOX",
+        "SPEC-EXTRUDE-TAPER"
+      ],
+      "statement": "Construct a straight rectangular lower extrusion and a native tapered extrusion joined to the exact receiver via its authored top datum. Preserve symbolic angle and height; no loft or independent tool.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/finite-extrusion.yml"
+    },
+    {
+      "id": "BKS-SC-LOFT-COMPOSITE-DATUM",
+      "realizes": [
+        "SPEC-LOFT-COMPOSITE-DATUM"
+      ],
+      "statement": "Apply finite extrusion to the exact current receiver using the authored support plane and symbolic maximum; reject unqualified loft side datums.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/finite-extrusion.yml"
+    },
+    {
+      "id": "BKS-SC-HOLE-ORDERED-NATIVE",
+      "realizes": [
+        "SPEC-HOLE-COMPOSITION-ORDER",
+        "SPEC-HOLE-ROTATION",
+        "SPEC-HOLE-PARAMETERS"
+      ],
+      "statement": "Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/hole-composition.yml"
+    },
+    {
+      "id": "BKS-SC-LOFT-NATIVE",
+      "realizes": [
+        "SPEC-LOFT-SECTIONS"
+      ],
+      "statement": "Realize two ordered sections with native solid.loft, not sampled extrusions, preserving editable sketch geometry and plane offsets.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/loft.yml"
+    },
+    {
+      "id": "BKS-SC-LOFT-APPLIED",
+      "realizes": [
+        "SPEC-LOFT-APPLIED"
+      ],
+      "statement": "Bind the native loft operation to the exact receiver without a separate solid.combine operation.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/loft.yml"
+    },
+    {
+      "id": "BKS-SC-BMIRROR-HISTORY",
+      "realizes": [
+        "SPEC-BMIRROR-HISTORY",
+        "SPEC-BMIRROR-PLANE"
+      ],
+      "statement": "Create the native reflected body from the observed source, remove the source from final material and retain the mirror and remove features. Reject invalid or ambiguous observed result identities. Only the exact live result of the immediately preceding mirror of the removed source may also be reported changed, with no new body and no unrelated change.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/mirror.yml"
+    },
+    {
+      "id": "BKS-SC-CMIRROR-CONTOURS",
+      "realizes": [
+        "SPEC-CMIRROR-INDEPENDENT",
+        "SPEC-CMIRROR-REFLECT",
+        "SPEC-CMIRROR-NATIVE"
+      ],
+      "statement": "Realize independent authored contours with their exact arcs and rounded corners, without a native associative mirror dependency between them.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/mirror.yml"
+    },
+    {
+      "id": "BKS-SC-OCCURRENCE-EDITABLE-TRANSLATION",
+      "realizes": [
+        "SPEC-OCCURRENCE-EDITABLE-TRANSLATION"
+      ],
+      "statement": "Lower a first editable identity placement to the native relative matrix with expression-valued translation in parent axes. Independently validate the observed initial transform. Preserve existing numeric absolute matrices.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/occurrence-placement.yml"
+    },
+    {
+      "id": "BKS-SC-PLASTIC-NATIVE",
+      "realizes": [
+        "SPEC-PLASTIC-RECEIVER",
+        "SPEC-PLASTIC-DIMENSIONS",
+        "SPEC-PLASTIC-GEOMETRY",
+        "SPEC-PLASTIC-PLACEMENT"
+      ],
+      "statement": "Execute the corresponding native plastic command against one live receiver, preserving dimension expressions and native feature history without creating an independent tool solid. Native lip uses the rim pick as its face argument.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/plastic.yml"
+    },
+    {
+      "id": "BKS-SC-PLASTIC-FLOOR",
+      "realizes": [
+        "SPEC-PLASTIC-INNER-FLOOR"
+      ],
+      "statement": "Resolve exact shell-floor lineage and point membership before issuing the native Boss request. Fail for missing or invalid lineage and do not weaken ambiguity detection for an unqualified standalone face.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/plastic.yml"
+    },
+    {
+      "id": "BKS-SC-PRES-ORDER",
+      "realizes": [
+        "SPEC-PRES-BODY",
+        "SPEC-PRES-COPY"
+      ],
+      "statement": "Assign physical material to the observed final body before the explicit display color. Keep geometry and independent mass unchanged by color.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/presentation.yml"
+    },
+    {
+      "id": "BKS-SC-PRES-ROOTS",
+      "realizes": [
+        "SPEC-PRES-COMPONENT",
+        "SPEC-PRES-OWNERSHIP",
+        "SPEC-PRES-SCOPE"
+      ],
+      "statement": "Resolve effective presentation independently for each direct final root. Do not repaint nested definitions or guess multi-result identities; linked occurrences share the definition.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/presentation.yml"
+    },
+    {
+      "id": "BKS-SC-PRES-MATERIAL",
+      "realizes": [
+        "SPEC-PRES-VALUE",
+        "SPEC-PRES-BODY",
+        "SPEC-PRES-COMPONENT"
+      ],
+      "statement": "Reuse a matching design-owned native material case-insensitively and create it only when needed. Conflicting authored or existing document definitions, including built-ins, fail before native geometry edits.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/presentation.yml"
+    },
+    {
+      "id": "BKS-SC-PRES-PERSIST",
+      "realizes": [
+        "SPEC-PRES-BODY",
+        "SPEC-PRES-COPY",
+        "SPEC-PRES-OWNERSHIP"
+      ],
+      "statement": "Saved native documents retain effective material and appearance through reopen and supported parameter edits; mass follows measured geometry and fixed physical density.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/presentation.yml"
+    },
+    {
+      "id": "BKS-SC-PRES-OBSERVATION",
+      "realizes": [
+        "SPEC-PRES-BODY",
+        "SPEC-PRES-COMPONENT"
+      ],
+      "statement": "Validate native assignment identity and returned color; reject invalid observations instead of claiming successful presentation.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/presentation.yml"
+    },
+    {
+      "id": "BKS-SC-PROFSEL-POINT",
+      "realizes": [
+        "SPEC-PROFSEL-POINT"
+      ],
+      "statement": "Bind exact local XY points to the native extrusion profile request.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/profile-selection.yml"
+    },
+    {
+      "id": "BKS-SC-PROFSEL-GRID",
+      "realizes": [
+        "SPEC-PROFSEL-GRID",
+        "SPEC-PROFSEL-EDIT"
+      ],
+      "statement": "Resolve initial grid positions to observed native circle identities and bind the selected boundaries to the extrusion rather than using all profiles or construction suppression.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/profile-selection.yml"
+    },
+    {
+      "id": "BKS-SC-REVOLVE-NATIVE",
+      "realizes": [
+        "SPEC-REVOLVE-INTENT",
+        "SPEC-REVOLVE-SWEEP"
+      ],
+      "statement": "Realize the profile using native solid.revolve with editable angle, axis and sketch geometry.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/revolve.yml"
+    },
+    {
+      "id": "BKS-SC-REVOLVE-APPLIED",
+      "realizes": [
+        "SPEC-REVOLVE-APPLIED"
+      ],
+      "statement": "Target the exact receiver with one native revolve operation and pattern the resulting feature rather than combining separately created solids.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/revolve.yml"
+    },
+    {
+      "id": "BKS-SC-ROUND-SAVED-EDIT",
+      "realizes": [
+        "SPEC-ROUND-ALIASES",
+        "SPEC-ROUND-SYMBOLIC"
+      ],
+      "statement": "Retain the single authored size parameter in the native user table. In supported saved edits of a bottom-anchored cylinder, sphere or frustum, or a circle extruded upward, measured closed material geometry follows the converted dimensions without moving the bottom datum.\n",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/round-dimensions.yml"
+    },
+    {
+      "id": "BKS-SC-SHELL-PARAMETERS",
+      "realizes": [
+        "SPEC-SHELL-INWARD-WALL",
+        "SPEC-SHELL-EDITABLE-THICKNESS"
+      ],
+      "statement": "Execute a native inward shell command retaining the symbolic wall expression and resolved body and opening identities.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/shell.yml"
+    },
+    {
+      "id": "BKS-SC-SHELL-LINEAGE",
+      "realizes": [
+        "SPEC-SHELL-FACE-LINEAGE",
+        "SPEC-SHELL-FACE-ATTACHMENT",
+        "SPEC-SHELL-RIM-EDGE"
+      ],
+      "statement": "Observe exact source planes before shell and generated feature planes afterward. Bind exact names and reject missing or ambiguous descendant names.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/shell.yml"
+    },
+    {
+      "id": "BKS-SC-DRILL-WIRE",
+      "realizes": [
+        "SPEC-DRILL-APPLY",
+        "SPEC-DRILL-EXTENT",
+        "SPEC-DRILL-OPTIONS",
+        "SPEC-DRILL-ENTRY"
+      ],
+      "statement": "Lower a placed hole to native solid.hole on the bound target. Normalize explicit direction; omit unspecified direction and through-all depth. Preserve option-specific fields and omitted standard drill diameter.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/single-hole.yml"
+    },
+    {
+      "id": "BKS-SC-DRILL-GUARD",
+      "realizes": [
+        "SPEC-DRILL-ENTRY"
+      ],
+      "statement": "For inferred absolute entry use observed planar candidates and actual ray intersection identity; fail on no hit or ambiguous edge/corner rather than relying on nominal bounds.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/single-hole.yml"
+    },
+    {
+      "id": "BKS-SC-DRILL-GEOMETRY",
+      "realizes": [
+        "SPEC-DRILL-OPTIONS",
+        "SPEC-DRILL-FACE"
+      ],
+      "statement": "The five documented basic hole examples remove the independent expected volume from a closed named receiver. A supported rotated explicit face affects only its own body.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/single-hole.yml"
+    },
+    {
+      "id": "BKS-SC-DRILL-EDIT",
+      "realizes": [
+        "SPEC-DRILL-EDIT",
+        "SPEC-DRILL-EXTENT",
+        "SPEC-DRILL-FACE"
+      ],
+      "statement": "Retain native editable diameter, absolute entry and supported attached-face geometry across the qualified parameter changes.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/single-hole.yml"
+    },
+    {
+      "id": "BKS-SC-DRILL-PATTERN",
+      "realizes": [
+        "SPEC-DRILL-APPLY",
+        "SPEC-DRILL-EDIT"
+      ],
+      "statement": "Retain a legacy named single-hole seed and its parameter expression; the qualified linear pattern reproduces exact hole centers for both absolute and face placement. Other pattern contracts remain in solid-patterns.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/single-hole.yml"
+    },
+    {
+      "id": "BKS-SC-SKPAT-COPIES",
+      "realizes": [
+        "SPEC-SKPAT-SOURCE",
+        "SPEC-SKPAT-COUNTS",
+        "SPEC-SKPAT-CIRCULAR",
+        "SPEC-SKPAT-MIRROR"
+      ],
+      "statement": "Bind observed native source curves and issue the appropriate associative sketch pattern or mirror command. Preserve named scalar expressions and distinguish copies from original-inclusive count.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/sketch-patterns.yml"
+    },
+    {
+      "id": "BKS-SC-SKPAT-ALIGNMENT",
+      "realizes": [
+        "SPEC-SKPAT-ALIGNMENT"
+      ],
+      "statement": "Translate neutral alignment to native right, center or left and preserve local direction, reversal and independent rectangular pitches.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/sketch-patterns.yml"
+    },
+    {
+      "id": "BKS-SC-SKPAT-SUPPRESSION",
+      "realizes": [
+        "SPEC-SKPAT-SUPPRESSION"
+      ],
+      "statement": "Resolve initial generated circle identities by observed positions, not response order, and mark selected circles as construction geometry.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/sketch-patterns.yml"
+    },
+    {
+      "id": "BKS-SC-SOLPAT-BODY",
+      "realizes": [
+        "SPEC-SOLPAT-BODY",
+        "SPEC-SOLPAT-PLACEMENT",
+        "SPEC-SOLPAT-PATH"
+      ],
+      "statement": "Use native solid pattern commands on the observed original body, lower neutral alignment to the native vocabulary and preserve the authored path curve order.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/solid-patterns.yml"
+    },
+    {
+      "id": "BKS-SC-SOLPAT-FEATURE",
+      "realizes": [
+        "SPEC-SOLPAT-SOURCE",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "statement": "Bind observed native applied feature identities instead of body identities or newly constructed equal tools. Do not expand copies into separate authored cuts.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/solid-patterns.yml"
+    },
+    {
+      "id": "BKS-SC-SOLPAT-COMPOSED",
+      "realizes": [
+        "SPEC-SOLPAT-COMPOSED",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "statement": "Lower the supported composed cutter to direct ordered primitive cuts on the same body, bind distinct observed feature IDs together and preserve symbolic relative placement and grid dimensions.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/solid-patterns.yml"
+    },
+    {
+      "id": "BKS-SC-TUBE-SHELL",
+      "realizes": [
+        "SPEC-TUBE-ROUND",
+        "SPEC-TUBE-RECT",
+        "SPEC-TUBE-OVAL",
+        "SPEC-TUBE-SAVED-GEOMETRY"
+      ],
+      "statement": "Use the existing exact primitive or ellipse extrusion followed by native inward solid.shell, not an approximate scaled inner ellipse or sampled polygon. Preserve the parameterized source and axial opening identities.",
+      "backend": "solidcraft",
+      "source": "docs/specifications/backends/solidcraft/tube-family.yml"
+    }
+  ],
+  "verifications": [
+    {
+      "id": "VER-JOINEDGE-INTENT",
+      "verifies": [
+        "SPEC-JOINEDGE-INTENT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Build the named join spine with moved and mirrored copied tools and combine two scoped selectors.",
+      "criteria": [
+        "Receiver name is Base; exact first serialized selector and ordered member serialization agree."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-OVERLOADS",
+      "verifies": [
+        "SPEC-JOINEDGE-COMPAT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct old name/name and cardinal/cardinal selectors and a scoped pair of equal directions.",
+      "criteria": [
+        "Both old serializations are unchanged and the scoped selector retains equal cardinal directions."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-INVALID",
+      "verifies": [
+        "SPEC-JOINEDGE-INTENT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct eight invalid scoped names and cardinal combinations.",
+      "criteria": [
+        "Every combination raises the expected ForgeError."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-ROLES",
+      "verifies": [
+        "SPEC-JOINEDGE-ROLES"
+      ],
+      "owner": "unit.frontend",
+      "method": "Request three reversed, missing or unrelated receiver/tool pairs.",
+      "criteria": [
+        "Every request raises the unique named receiver and tool diagnostic."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-HISTORY",
+      "verifies": [
+        "SPEC-JOINEDGE-ROLES",
+        "SPEC-JOINEDGE-SCOPE"
+      ],
+      "owner": "unit.frontend",
+      "method": "Request a repeated tool label and a join followed by a cut.",
+      "criteria": [
+        "Each fails with its explicit identity or uninterrupted-history diagnostic."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-PLAN",
+      "verifies": [
+        "BKS-SC-JOINEDGE-PLAN"
+      ],
+      "owner": "unit.backend",
+      "method": "Plan three separately realized joins and two root selectors, then plan an ordinary selector.",
+      "criteria": [
+        "Exact join ordinals, predecessor targets and ordered cardinals agree; no named picks; ordinary plan has no join-edge requests."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-DIRECT",
+      "verifies": [
+        "SPEC-JOINEDGE-SCOPE",
+        "BKS-SC-JOINEDGE-PLAN"
+      ],
+      "owner": "unit.backend",
+      "method": "Plan scoped and ordinary selectors on a directly lowered primitive join.",
+      "criteria": [
+        "Scoped selector fails with the separately realized operands diagnostic; ordinary lowering has no CombineCommand."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-OBSERVE",
+      "verifies": [
+        "BKS-SC-JOINEDGE-OBSERVE",
+        "BKS-SC-JOINEDGE-SURVIVE"
+      ],
+      "owner": "unit.backend",
+      "method": "Observe two operand pairs and their topology through two joins with a mirrored identity and distractor.",
+      "criteria": [
+        "Exact receiver and tool identities survive, pending pair remains unresolved before its join, and each pair binds its current expected index."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-BAD-INPUT",
+      "verifies": [
+        "BKS-SC-JOINEDGE-OBSERVE"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply four invalid pre-join source-face observations.",
+      "criteria": [
+        "Missing, ambiguous, nonexact and overlapping identities all raise ForgeError."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-BAD-RESULT",
+      "verifies": [
+        "BKS-SC-JOINEDGE-SURVIVE"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply four invalid subsequent topology results.",
+      "criteria": [
+        "Missing, split, nonexact and unrelated adjacency all raise ForgeError."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-NATIVE-FILLET",
+      "verifies": [
+        "SPEC-JOINEDGE-INTENT",
+        "SPEC-JOINEDGE-EDIT",
+        "BKS-SC-JOINEDGE-SURVIVE"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute two root fillets after four joins, reopen and edit height from 20 to 22.",
+      "criteria": [
+        "One modifier has exactly two references; one closed named body retains independent volume and bounds and two radius 0.8 cylinders with exact expected centers and vertical axes throughout."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-DEMAND-RUNTIME",
+      "verifies": [
+        "BKS-SC-JOINEDGE-DEMAND"
+      ],
+      "owner": "unit.backend",
+      "method": "Execute an ordinary join history with a scripted runtime and inspect the join-provenance observation calls.",
+      "criteria": [
+        "No join-provenance topology query is issued; the existing pure planning assertion alone is not runtime proof."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-JOINEDGE-NATIVE-CHAMFER",
+      "verifies": [
+        "SPEC-JOINEDGE-INTENT",
+        "BKS-SC-JOINEDGE-SURVIVE"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute a scoped native chamfer with independent asymmetric join-edge geometry expectations.",
+      "criteria": [
+        "The exact selected root bevel is independently measured; the native fillet test is not a chamfer proof."
+      ],
+      "source": "docs/verification/features/boolean-join-edges.yml"
+    },
+    {
+      "id": "VER-CONFIG-FRONTEND-IDENTITY",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER",
+        "body.configure"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct a final body with a parameter and named cut directly.",
+      "criteria": [
+        "Configuration returns the same body.",
+        "Neutral columns retain the exact parameter and history object identities.",
+        "ModelIR retains the attached configuration."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-UNRELATED-PARAMETER",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER"
+      ],
+      "owner": "unit.frontend",
+      "method": "Use a distinct same-named parameter declaration in the configuration.",
+      "criteria": [
+        "ModelIR construction raises INVALID_CONFIGURATION before backend execution."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-FRONTEND-SUPPRESSION",
+      "verifies": [
+        "SPEC-CONFIG-SUPPRESSION",
+        "features.feature"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct one initially suppressed named cut.",
+      "criteria": [
+        "The exact cut remains the feature target.",
+        "The neutral history retains and serializes the suppression flag."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-INTENT",
+      "verifies": [
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE",
+        "body.configure"
+      ],
+      "owner": "integration.source",
+      "method": "Compile the public table and drive example without a CAD runtime.",
+      "criteria": [
+        "The neutral configuration serializes exact typed rows, ordered column identities, active row and independent drive."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-INVALID",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER",
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "owner": "integration.source",
+      "method": "Compile six invalid row, column and drive variations.",
+      "criteria": [
+        "Missing active row, wrong suppression type, wrong cell count, scalar row, duplicate column and unrelated drive target each raise INVALID_CONFIGURATION."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-DEFINITION",
+      "verifies": [
+        "SPEC-CONFIG-DEFINITION",
+        "components.configure",
+        "components.feature-reference"
+      ],
+      "owner": "integration.source",
+      "method": "Resolve a linked occurrence's feature in compiled model intent.",
+      "criteria": [
+        "The column serializes the exact owner-local definition path, not a native ID.",
+        "The same feature through a second reference is rejected as a duplicate column."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SOURCE-FINAL-OWNER",
+      "verifies": [
+        "SPEC-CONFIG-FINAL-OWNER"
+      ],
+      "owner": "integration.source",
+      "method": "Compile a configured body followed by a consuming geometry operation.",
+      "criteria": [
+        "The compiler rejects the operation with INVALID_CONFIGURATION instead of discarding the table."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SC-NATIVE-TABLE",
+      "verifies": [
+        "BKS-SC-CONFIG-TABLE",
+        "BKS-SC-CONFIG-SUPPRESSION"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Execute direct native configuration commands and saved reopen phases.",
+      "criteria": [
+        "The table contains the exact parameter and suppression column names and the three ordered rows.",
+        "Active row and drive rule state persist across reopen.",
+        "Independent bounds and volume agree for every tested row and drive state.",
+        "The same native named cut remains inspectable after restore."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SC-NATIVE-CLAMP",
+      "verifies": [
+        "BKS-SC-CONFIG-TABLE",
+        "SPEC-CONFIG-DRIVE"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Drive the native four-arc clamp control between two binary endpoints.",
+      "criteria": [
+        "Repeated activation matches without errors.",
+        "Independent analytic closed-body volume and bounds agree at both endpoints."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-ROWS-DRIVE",
+      "verifies": [
+        "SPEC-CONFIG-ROWS",
+        "SPEC-CONFIG-DRIVE",
+        "BKS-SC-CONFIG-TABLE"
+      ],
+      "owner": "integration.forge",
+      "method": "Build the configured body once and switch saved rows and drive state.",
+      "criteria": [
+        "Initial active row is Medium with the drive disabled.",
+        "Activation matches without errors and the independent closed-body bounds and cut volume agree.",
+        "Disabling the drive restores row geometry."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-INITIAL-SUPPRESSION",
+      "verifies": [
+        "SPEC-CONFIG-SUPPRESSION",
+        "BKS-SC-CONFIG-SUPPRESSION"
+      ],
+      "owner": "integration.forge",
+      "method": "Save an initially suppressed face-relative Hole and restore then suppress it again.",
+      "criteria": [
+        "The same native feature ID is returned on each suppression request.",
+        "The response reports the requested state and no failing feature.",
+        "Independent through-hole volume returns and disappears as requested."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-INDEPENDENT-CHILD",
+      "verifies": [
+        "SPEC-CONFIG-DEFINITION",
+        "BKS-SC-CONFIG-BINDING"
+      ],
+      "owner": "integration.forge",
+      "method": "Configure one of two independent children sharing a local feature label.",
+      "criteria": [
+        "The two named closed bodies retain independent bounds.",
+        "Only the selected RightPlate cut changes volume across saved row activations."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-BINARY-CLAMP",
+      "verifies": [
+        "SPEC-CONFIG-DRIVE",
+        "BKS-SC-CONFIG-TABLE"
+      ],
+      "owner": "integration.forge",
+      "method": "Activate the public four-arc clamp at its supported Free and Installed endpoints.",
+      "criteria": [
+        "Exactly one named clamp body is created.",
+        "Independent analytic volume and bounds agree in both binary states.",
+        "All four measured arc radii match the two lip radii and expected inner and outer radii.",
+        "Repeated toggling restores the expected geometry without claiming continuous interpolation."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-LINKED-DEFINITION",
+      "verifies": [
+        "SPEC-CONFIG-DEFINITION",
+        "BKS-SC-CONFIG-SUPPRESSION"
+      ],
+      "owner": "integration.forge",
+      "method": "Activate saved rows through the linked component feature reference.",
+      "criteria": [
+        "Both exact occurrence IDs belong to one definition and one created feature.",
+        "The observed definition bodies and occurrence records remain unchanged across activation.",
+        "The shared feature suppression and all returned body volumes match the row.",
+        "The measurement may report one definition body or two occurrence bodies; no separate placement proof is claimed."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-PUBLIC-SIZE-EXAMPLE",
+      "verifies": [
+        "body.configure",
+        "SPEC-CONFIG-ROWS",
+        "BKS-SC-CONFIG-TABLE"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute the canonical configured body example and activate Small then restore Medium.",
+      "criteria": [
+        "One closed body has independent bounds and volume at both sizes.",
+        "The saved row activation succeeds and matching execution/geometry evidence is retained."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-CONFIG-SC-OBSERVED-BINDING",
+      "verifies": [
+        "BKS-SC-CONFIG-BINDING"
+      ],
+      "owner": "unit.backend",
+      "method": "Apply neutral configuration to an exact scripted response sequence with one valid and seven altered observations.",
+      "criteria": [
+        "The valid sequence matches independent literal native command payloads including typed row expressions, rule and target IDs.",
+        "Missing binding, wrong feature ID, wrong columns, activation errors, wrong row value, wrong rule expression and wrong target ID raise BACKEND_CONFIGURATION_FAILED in backend_execution.",
+        "The adapter issues no further commands after detecting the mismatch; no rollback is asserted."
+      ],
+      "source": "docs/verification/features/configuration.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-EXTENT",
+      "verifies": [
+        "SPEC-EXTRUDE-EXTENT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct five scalar/directional/interval extents.",
+      "criteria": [
+        "ExtrudeIR preserves the rectangle and exact expected signed bounds."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-SOURCE",
+      "verifies": [
+        "SPEC-EXTRUDE-SOURCE",
+        "SPEC-EXTRUDE-EXTENT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Compare two symmetric extent forms on one Boolean profile.",
+      "criteria": [
+        "Bounds match, intents differ and the Boolean source identity is exact."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-SKETCH",
+      "verifies": [
+        "SPEC-EXTRUDE-SOURCE"
+      ],
+      "owner": "unit.frontend",
+      "method": "Extrude an explicit named sketch.",
+      "criteria": [
+        "ExtrudeIR retains the exact SketchIR object."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-INVALID",
+      "verifies": [
+        "SPEC-EXTRUDE-EXTENT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct seven invalid extent requests.",
+      "criteria": [
+        "Every request raises ForgeError with the expected nonzero diagnostic."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-NATIVE",
+      "verifies": [
+        "SPEC-EXTRUDE-EXAMPLES",
+        "BKS-SC-EXTRUDE-FINITE"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute nine documented finite examples, inspect history and reopen the saved native file.",
+      "criteria": [
+        "One closed body matches independent analytic volume and exact bounds before and after reopening.",
+        "One native sketch and extrusion, exact returned body and sketch identities and two-item timeline; reopened sketch identity, name and world plane agree.",
+        "The interval case sends distances 30 and 10; native design, PNG and execution evidence are retained."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-DETACHED-PLAN",
+      "verifies": [
+        "SPEC-EXTRUDE-DETACHED-CUT",
+        "BKS-SC-EXTRUDE-DETACHED-CUT"
+      ],
+      "owner": "unit.backend",
+      "method": "Plan the detached two-profile cut with default and explicit point selection, and seven independent-tool controls.",
+      "criteria": [
+        "One cut binds the observed sketch and receiver, retaining symbolic height and depth and exact selected points.",
+        "Standalone, single-entity, named, shifted, copied, join and intersect cases retain existing new-body lowering."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-DETACHED-NATIVE",
+      "verifies": [
+        "SPEC-EXTRUDE-DETACHED-CUT",
+        "BKS-SC-EXTRUDE-DETACHED-CUT"
+      ],
+      "owner": "integration.forge",
+      "method": "Cut two independent rectangular cavities in one native operation, reopen and edit height and depth.",
+      "criteria": [
+        "One closed body, one sketch and one targeted cut; no separate cutter or combine.",
+        "Independent volume, bounds, both cavity wall and floor locations, and symbolic plane origin agree before and after each saved edit and restore."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-TAPER-PLAN",
+      "verifies": [
+        "SPEC-EXTRUDE-TAPER"
+      ],
+      "owner": "unit.frontend",
+      "method": "Author rectangle/circle taper and compare neutral serialization; reject invalid extent, shape and unit combinations.",
+      "criteria": [
+        "Default and literal zero retain previous intent.",
+        "Angular parameter including initial zero is retained with deg role and explicit negative direction."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-TAPER-NATIVE",
+      "verifies": [
+        "SPEC-EXTRUDE-TAPER",
+        "BKS-SC-EXTRUDE-TAPER"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute a non-square rectangle draft and an explicit circle with initially zero editable taper in the negative direction; reopen, edit angle and height, and restore.",
+      "criteria": [
+        "One closed body, one native extrusion, expected independent volume, bounds and far-end face area after every edit."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-TAPER-TRANSLATE",
+      "verifies": [
+        "BKS-SC-EXTRUDE-TAPER"
+      ],
+      "owner": "unit.backend",
+      "method": "Translate neutral rectangle and explicit sketch extrusion IR with symbolic and literal taper.",
+      "criteria": [
+        "Angular parameter survives native translation, including initial zero; default literal zero omits taper. Explicit negative direction and nonzero literal angle map exactly."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-EXTRUDE-OWNER-LABEL",
+      "verifies": [
+        "SPEC-EXTRUDE-OWNER-LABEL",
+        "BKS-SC-EXTRUDE-OWNER-LABEL"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute independent components with the same local sketch and fillet labels, plus one linked occurrence; reopen and edit shared height.",
+      "criteria": [
+        "Two physical sketches and two named operations have distinct identities and unique timeline labels; three measured bodies preserve independent positions and exact volume."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-TAPERED-BOX-PLAN",
+      "verifies": [
+        "SPEC-TAPERED-BOX"
+      ],
+      "owner": "unit.frontend",
+      "method": "Inspect anchored lower sketches, attached upper intent and invalid dimensions.",
+      "criteria": [
+        "Bounds datum remains at the origin; symbolic angle and exact receiver survive; invalid dimensions fail."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-TAPERED-BOX-NATIVE",
+      "verifies": [
+        "SPEC-TAPERED-BOX",
+        "BKS-SC-TAPERED-BOX"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute a top corner anchored tapered box, save, reopen and edit height, inset and transition.",
+      "criteria": [
+        "One closed body, two native extrusions, exact independent bounds, volume and top area after edits."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-LOFT-COMPOSITE-DATUM",
+      "verifies": [
+        "SPEC-LOFT-COMPOSITE-DATUM",
+        "BKS-SC-LOFT-COMPOSITE-DATUM"
+      ],
+      "owner": "integration.forge",
+      "method": "Join a rectangular loft to a box and cut on the current top; save, reopen, edit loft height and restore.",
+      "criteria": [
+        "One closed body, independent bounds and volume, and current cap sketch frame follow every edit."
+      ],
+      "source": "docs/verification/features/finite-extrusion.yml"
+    },
+    {
+      "id": "VER-LOFT-INTENT",
+      "verifies": [
+        "SPEC-LOFT-SECTIONS",
+        "BKS-SC-LOFT-NATIVE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect consumed roots, symbolic sections and the bound native command.",
+      "criteria": [
+        "The two original sections retain authored order and the named height parameter.",
+        "Native solid.loft binds the two specified sketch identities and creates the named body."
+      ],
+      "source": "docs/verification/features/loft.yml"
+    },
+    {
+      "id": "VER-LOFT-APPLIED-PLAN",
+      "verifies": [
+        "SPEC-LOFT-APPLIED",
+        "BKS-SC-LOFT-APPLIED"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect direct cut and join plans.",
+      "criteria": [
+        "Both operations bind the exact intended receiver."
+      ],
+      "source": "docs/verification/features/loft.yml"
+    },
+    {
+      "id": "VER-LOFT-INVALID",
+      "verifies": [
+        "SPEC-LOFT-INVALID"
+      ],
+      "owner": "unit.legacy",
+      "method": "Exercise the five enumerated invalid section requests.",
+      "criteria": [
+        "Each invalid request raises ForgeError."
+      ],
+      "source": "docs/verification/features/loft.yml"
+    },
+    {
+      "id": "VER-SC-LOFT-EXAMPLE",
+      "verifies": [
+        "features.loft",
+        "BKS-SC-LOFT-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the documented circular frustum.",
+      "criteria": [
+        "Neutral IR matches committed expected IR.",
+        "One closed named body has the expected analytic bounds and volume and two sketches are created."
+      ],
+      "source": "docs/verification/features/loft.yml"
+    },
+    {
+      "id": "VER-SC-LOFT-SAVED-EDIT",
+      "verifies": [
+        "SPEC-LOFT-SECTIONS",
+        "BKS-SC-LOFT-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Save and reopen circular frustum and edit height and tip radius independently.",
+      "criteria": [
+        "Closed named body bounds and analytic frustum volume match after both edits.",
+        "Native tip sketch origin follows the height parameter."
+      ],
+      "source": "docs/verification/features/loft.yml"
+    },
+    {
+      "id": "VER-SC-LOFT-HUB75-SEAM",
+      "verifies": [
+        "BKS-SC-LOFT-NATIVE",
+        "BKS-SC-LOFT-APPLIED"
+      ],
+      "owner": "native.legacy",
+      "method": "Compare the isolated HUB75 seam guide with its pinned independently replayed literal line and arc reference, then reopen and edit.",
+      "criteria": [
+        "One native solid.loft joins Base without solid.combine.",
+        "Initial STEP comparison has maximum deviation at most 0.05 mm and absolute volume difference at most 0.05 cubic mm.",
+        "Supported saved edits preserve closed body bounds, sketch origins, curve counts, arc radii, independent profile areas and curve identities.",
+        "STEP comparison applies to the initial state only, not to all edited states or a complete coupler."
+      ],
+      "source": "docs/verification/features/loft.yml"
+    },
+    {
+      "id": "VER-PLASTIC-RECEIVER",
+      "verifies": [
+        "SPEC-PLASTIC-RECEIVER",
+        "features.plastic-at"
+      ],
+      "owner": "unit.frontend",
+      "method": "Apply each of the four typed features to a named receiving plate.",
+      "criteria": [
+        "Exact receiver object, literal position and authored body name are retained in neutral IR."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-PLASTIC-SYMBOLIC",
+      "verifies": [
+        "SPEC-PLASTIC-DIMENSIONS",
+        "SPEC-PLASTIC-PLACEMENT",
+        "features.boss"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct a symbolic-height Boss and exercise invalid applications.",
+      "criteria": [
+        "The exact height parameter IR survives.",
+        "Symbolic support Z, unplaced application and a bore equal to the boss diameter each raise ForgeError."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-PLASTIC-INNER-FLOOR",
+      "verifies": [
+        "SPEC-PLASTIC-INNER-FLOOR",
+        "features.plastic-on"
+      ],
+      "owner": "unit.frontend",
+      "method": "Apply a Boss on the exact shell inner-bottom Face.",
+      "criteria": [
+        "The exact face object, literal owner XY and serialized inner-bottom selector survive.",
+        "A different receiver, Lip on the face and Boss on rim-top each raise ForgeError."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-PLASTIC-DIMENSIONS",
+      "verifies": [
+        "SPEC-PLASTIC-DIMENSIONS"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct each feature with one invalid dimension and exercise two SnapFit cross-field violations.",
+      "criteria": [
+        "Four nonpositive, nonfinite or boolean dimension inputs raise INVALID_DIMENSION.",
+        "An equal catch and arm length or nonperpendicular hook raises INVALID_PLASTIC_FEATURE.",
+        "All six errors are reported in model_definition before native execution."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-POINT-LINEAGE",
+      "verifies": [
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "unit.backend",
+      "method": "Resolve two exact floor descendants and an unrelated coplanar face using controlled native observations.",
+      "criteria": [
+        "Only the two exact descendants are candidates.",
+        "Standalone selection is ambiguous, while a point with observed face identity selects its exact descendant."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-INVALID-LINEAGE",
+      "verifies": [
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply absent or duplicated exact floor identities.",
+      "criteria": [
+        "Missing lineage raises FACE_NOT_FOUND and duplicate identity raises BACKEND_INVALID_RESPONSE."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-SAVED-EDIT",
+      "verifies": [
+        "SPEC-PLASTIC-GEOMETRY",
+        "SPEC-PLASTIC-DIMENSIONS",
+        "BKS-SC-PLASTIC-NATIVE"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute four representative plastic feature models and edit one saved dimension after reopening.",
+      "criteria": [
+        "Exactly one named receiver is created and the corresponding native plastic command targets it.",
+        "The body remains closed with independent expected maximum Z and volume before and after the saved edit.",
+        "The native edit reports no errors."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-SC-PLASTIC-SHELL-SUPPORT",
+      "verifies": [
+        "SPEC-PLASTIC-INNER-FLOOR",
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "integration.forge",
+      "method": "Apply four bosses to a rounded shell using both literal and face-relative placement, then save, reopen and edit.",
+      "criteria": [
+        "Exactly four native Boss requests target the one named tray with the expected initial floor points.",
+        "Independent outer bounds and analytic material volume agree.",
+        "Eight rays measure each blind bore floor and annular top at the expected heights through wall and height edits and restoration."
+      ],
+      "source": "docs/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-PRES-BODY-ORDER",
+      "verifies": [
+        "SPEC-PRES-BODY",
+        "BKS-SC-PRES-ORDER"
+      ],
+      "owner": "unit.legacy",
+      "method": "Construct both annotation orders on the same Boolean body and translate.",
+      "criteria": [
+        "Both IR values agree, geometry identity is unchanged, the original remains unannotated, normalized RGB and final plan material/appearance agree."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-DENSITY",
+      "verifies": [
+        "SPEC-PRES-VALUE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Try five invalid body material densities.",
+      "criteria": [
+        "Zero, negative, greater than 1000, NaN and Boolean densities raise ForgeError."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-RGB",
+      "verifies": [
+        "SPEC-PRES-VALUE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Try four invalid explicit body colors.",
+      "criteria": [
+        "Named, short, eight-digit and None colors raise ForgeError."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-FINAL",
+      "verifies": [
+        "SPEC-PRES-BODY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Annotate a body before consuming it with a Boolean cut and translate.",
+      "criteria": [
+        "Translation raises ForgeError."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-COPY-PLAN",
+      "verifies": [
+        "SPEC-PRES-COPY",
+        "BKS-SC-PRES-ORDER"
+      ],
+      "owner": "unit.legacy",
+      "method": "Translate a material-annotated source and a moved copy with explicit appearance.",
+      "criteria": [
+        "Source plan retains material, the bound move requests a native copy and final plan retains the copy color."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-REPLACE",
+      "verifies": [
+        "SPEC-PRES-BODY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Replace the material twice on an appearance-annotated body.",
+      "criteria": [
+        "Last material wins, appearance is retained and the original has no material."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-CONTEXT",
+      "verifies": [
+        "SPEC-PRES-COMPONENT",
+        "SPEC-PRES-VALUE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Compare context defaults and fluent defaults.",
+      "criteria": [
+        "Fluent calls return the same component, both IR values agree, material identity is retained and no CAD parameter is published."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-FACTORY",
+      "verifies": [
+        "SPEC-PRES-FACTORY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Pass material and appearance arguments to a decorated class factory.",
+      "criteria": [
+        "Body receives the explicit annotations; component material remains unset."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-EXPOSURE",
+      "verifies": [
+        "SPEC-PRES-SEAL"
+      ],
+      "owner": "unit.legacy",
+      "method": "Expose a completed component by copy, move, to_ir, child or feature access.",
+      "criteria": [
+        "Each subsequent appearance assignment raises the expected diagnostic and retains the original IR identity."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-LINK-INTENT",
+      "verifies": [
+        "SPEC-PRES-SEAL",
+        "SPEC-PRES-OWNERSHIP"
+      ],
+      "owner": "unit.legacy",
+      "method": "Annotate a nested child then create a linked copy.",
+      "criteria": [
+        "Linked source is the exact child definition; material identity is retained and subsequent assignment fails."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-PRECEDENCE-PLAN",
+      "verifies": [
+        "SPEC-PRES-COMPONENT",
+        "SPEC-PRES-COPY",
+        "BKS-SC-PRES-ROOTS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Plan five directly owned roots with defaults, explicit categories and a copy.",
+      "criteria": [
+        "Ordered effective material names and appearance colors exactly match the independent expected lists."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-INVALID-COMPONENT",
+      "verifies": [
+        "SPEC-PRES-VALUE",
+        "SPEC-PRES-COMPONENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Try invalid typed component material, named appearance and zero material density.",
+      "criteria": [
+        "All three requests raise ForgeError."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-CONFIG-SEAL",
+      "verifies": [
+        "SPEC-PRES-SEAL"
+      ],
+      "owner": "unit.legacy",
+      "method": "Configure a material-annotated component and attempt later appearance assignment.",
+      "criteria": [
+        "Assignment fails with the before-exposing diagnostic."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-MULTIBODY-GUARD",
+      "verifies": [
+        "SPEC-PRES-SCOPE",
+        "BKS-SC-PRES-ROOTS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Plan a component default with a two-body linear pattern root.",
+      "criteria": [
+        "Planning rejects the root with the single-body roots diagnostic."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-BODY-NATIVE",
+      "verifies": [
+        "SPEC-PRES-BODY",
+        "BKS-SC-PRES-ORDER"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute both annotation orders on a cut body alongside an independent unassigned body.",
+      "criteria": [
+        "Analytic cut volume and mass agree; the exact material and RGB are assigned to Part and Other does not share the material."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-COPY-NATIVE",
+      "verifies": [
+        "SPEC-PRES-COPY",
+        "BKS-SC-PRES-MATERIAL",
+        "BKS-SC-PRES-PERSIST"
+      ],
+      "owner": "native.legacy",
+      "method": "Create annotated source, differently colored copy and case-insensitive material reuse; reopen and edit height.",
+      "criteria": [
+        "Exactly one material creation is issued; initial and reopened mass, material and RGB agree; original and copy volumes change from 2000 to 2400 after the saved edit."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-BODY-CONFLICT",
+      "verifies": [
+        "BKS-SC-PRES-MATERIAL"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute two body material definitions sharing a case-insensitive name with different densities.",
+      "criteria": [
+        "ForgeError names the conflict, measure is empty and no backend geometry command is recorded."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-BODY-EXAMPLE",
+      "verifies": [
+        "SPEC-PRES-BODY",
+        "BKS-SC-PRES-ORDER"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the canonical body presentation example.",
+      "criteria": [
+        "One named Part is created; volume, analytic mass, exact material and RGB agree, and execution evidence is saved."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-BODY-LINK",
+      "verifies": [
+        "SPEC-PRES-OWNERSHIP",
+        "BKS-SC-PRES-ROOTS"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute one explicitly annotated component and two linked copies.",
+      "criteria": [
+        "One component and two occurrences are created; three distinct body names retain exact material, color, volume and mass."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-COMPONENT-NATIVE",
+      "verifies": [
+        "SPEC-PRES-COMPONENT",
+        "SPEC-PRES-OWNERSHIP",
+        "BKS-SC-PRES-ROOTS",
+        "BKS-SC-PRES-MATERIAL",
+        "BKS-SC-PRES-PERSIST"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute canonical nested, linked and independent component example, reopen and edit height.",
+      "criteria": [
+        "Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-COMPONENT-CONFLICT",
+      "verifies": [
+        "BKS-SC-PRES-MATERIAL"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute two independent components with case-insensitive conflicting material densities.",
+      "criteria": [
+        "ForgeError names the conflict, measure is empty and no backend geometry command is recorded."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-COMPONENT-COPY",
+      "verifies": [
+        "SPEC-PRES-COPY",
+        "SPEC-PRES-COMPONENT",
+        "BKS-SC-PRES-ROOTS"
+      ],
+      "owner": "integration.forge",
+      "method": "Copy an explicitly annotated body within component defaults and override only its material.",
+      "criteria": [
+        "Exactly Seed and Copied exist with equal 500 mm3 volumes, distinct requested density/material and common explicit RGB."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-NAME-BOUNDS",
+      "verifies": [
+        "SPEC-PRES-VALUE"
+      ],
+      "owner": "unit.frontend",
+      "method": "Try empty, non-string and overlong material names and inspect accepted boundary values.",
+      "criteria": [
+        "Invalid names are rejected and accepted names are normalized within the declared bounds."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-EXISTING-CONFLICT",
+      "verifies": [
+        "BKS-SC-PRES-MATERIAL"
+      ],
+      "owner": "integration.forge",
+      "method": "Attempt to assign an authored material colliding with an existing incompatible or built-in native material.",
+      "criteria": [
+        "Reject before native geometry edits; do not silently reuse the incompatible definition."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-PRES-BAD-OBSERVATION",
+      "verifies": [
+        "BKS-SC-PRES-OBSERVATION"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply scripted native material/appearance assignment responses with wrong body, material or color.",
+      "criteria": [
+        "Invalid response is rejected; no false successful assignment is recorded."
+      ],
+      "source": "docs/verification/features/presentation.yml"
+    },
+    {
+      "id": "VER-REVOLVE-INTENT",
+      "verifies": [
+        "SPEC-REVOLVE-INTENT",
+        "SPEC-REVOLVE-SWEEP",
+        "BKS-SC-REVOLVE-NATIVE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect shifted symbolic revolve intent and the bound native command.",
+      "criteria": [
+        "One root remains and length and angle parameters retain their units.",
+        "Binding the sketch emits solid.revolve with the symbolic angle."
+      ],
+      "source": "docs/verification/features/revolve.yml"
+    },
+    {
+      "id": "VER-REVOLVE-INVALID",
+      "verifies": [
+        "SPEC-REVOLVE-INVALID"
+      ],
+      "owner": "unit.legacy",
+      "method": "Construct invalid axis, sweep and multi-profile requests.",
+      "criteria": [
+        "The enumerated invalid requests raise ForgeError."
+      ],
+      "source": "docs/verification/features/revolve.yml"
+    },
+    {
+      "id": "VER-REVOLVE-APPLIED-PLAN",
+      "verifies": [
+        "SPEC-REVOLVE-APPLIED",
+        "BKS-SC-REVOLVE-APPLIED"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect direct cut and join feature pattern plans.",
+      "criteria": [
+        "Target and applied feature pattern source identities match the exact planned operation."
+      ],
+      "source": "docs/verification/features/revolve.yml"
+    },
+    {
+      "id": "VER-SC-REVOLVE-EXAMPLE",
+      "verifies": [
+        "features.revolve",
+        "BKS-SC-REVOLVE-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the documented native revolve example.",
+      "criteria": [
+        "Neutral IR matches the committed expected IR.",
+        "One closed named body has the expected analytic bounds and volume and one sketch is created."
+      ],
+      "source": "docs/verification/features/revolve.yml"
+    },
+    {
+      "id": "VER-SC-REVOLVE-SAVED-EDIT",
+      "verifies": [
+        "SPEC-REVOLVE-SWEEP",
+        "BKS-SC-REVOLVE-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Save and reopen shifted revolve in both symmetric flag modes and edit offset, radius and sweep independently.",
+      "criteria": [
+        "Closed named body volume equals the independent sector volume after each edit.",
+        "The native sketch origin remains on the expected shifted plane.",
+        "Angular phase and the distribution of sweep about the sketch plane are not measured by this test."
+      ],
+      "source": "docs/verification/features/revolve.yml"
+    },
+    {
+      "id": "VER-SC-REVOLVE-HUB75-PATTERN",
+      "verifies": [
+        "SPEC-REVOLVE-APPLIED",
+        "BKS-SC-REVOLVE-APPLIED"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute isolated HUB75 mount and locator revolve patterns and reopen for supported edits.",
+      "criteria": [
+        "One native revolve targets Base with the expected cut or join and no solid.combine.",
+        "Independent bounds, analytic volume and observed cylinder centers match throughout the edit sequence."
+      ],
+      "source": "docs/verification/features/revolve.yml"
+    },
+    {
+      "id": "VER-SHELL-FRONTEND-INTENT",
+      "verifies": [
+        "features.shell",
+        "SPEC-SHELL-EDITABLE-THICKNESS"
+      ],
+      "owner": "unit.frontend",
+      "method": "Inspect neutral shell intent.",
+      "criteria": [
+        "Source identity and named wall parameter are retained."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-INVALID-OPENING",
+      "verifies": [
+        "SPEC-SHELL-OPENING-VALIDATION"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct shell with invalid opening selectors.",
+      "criteria": [
+        "Each of five invalid selectors raises ForgeError."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-INVALID-THICKNESS",
+      "verifies": [
+        "SPEC-SHELL-OPENING-VALIDATION"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct shell with invalid wall dimensions.",
+      "criteria": [
+        "Zero, negative and boolean wall values raise ForgeError."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-WIRE-BINDING",
+      "verifies": [
+        "BKS-SC-SHELL-PARAMETERS"
+      ],
+      "owner": "unit.backend",
+      "method": "Serialize the bound shell command.",
+      "criteria": [
+        "Exact native command, body and two face names match independently specified values.",
+        "Thickness is the named parameter, direction is inside and tangent chain is false."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-INVALID-BINDINGS",
+      "verifies": [
+        "BKS-SC-SHELL-PARAMETERS"
+      ],
+      "owner": "unit.backend",
+      "method": "Bind incomplete or duplicate identities and attempt serialization without a required binding.",
+      "criteria": [
+        "All invalid bindings raise ValueError before execution."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-LINEAGE",
+      "verifies": [
+        "BKS-SC-SHELL-LINEAGE",
+        "SPEC-SHELL-FACE-LINEAGE"
+      ],
+      "owner": "unit.backend",
+      "method": "Resolve exact source and generated faces in controlled native responses.",
+      "criteria": [
+        "Inner floor, exterior and rim names match independent expected identities.",
+        "Missing, stale, split or ambiguous lineage is rejected and an unrelated plane is not selected."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-NATIVE-WALL-EDIT",
+      "verifies": [
+        "SPEC-SHELL-INWARD-WALL",
+        "SPEC-SHELL-EDITABLE-THICKNESS"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Measure rectangular and round annular shells before and after reopening and saved edits.",
+      "criteria": [
+        "Closed material volume equals independent annular geometry.",
+        "Height and wall edits retain correct geometry."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SC-SHELL-IMPOSSIBLE",
+      "verifies": [
+        "SPEC-SHELL-OPENING-VALIDATION"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Request a 40 mm inward wall on an 80 by 50 by 30 mm box.",
+      "criteria": [
+        "ForgeError is raised without an earlier successful native shell command."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-NATIVE-FACE-SELECT",
+      "verifies": [
+        "SPEC-SHELL-FACE-LINEAGE",
+        "BKS-SC-SHELL-LINEAGE"
+      ],
+      "owner": "integration.forge",
+      "method": "Resolve shell-relative selectors on the actual rounded tray.",
+      "criteria": [
+        "Ten distinct exact face names have expected plane coordinates.",
+        "An ambiguous engraved floor and removed or absent faces produce the expected diagnostics."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-NATIVE-ATTACHED-CUTS",
+      "verifies": [
+        "SPEC-SHELL-FACE-ATTACHMENT"
+      ],
+      "owner": "integration.forge",
+      "method": "Inspect cut geometry and sketch origins before save, after reopen and after five saved edits.",
+      "criteria": [
+        "Closed body bounds and independent volume match expected material.",
+        "Three sketch origins and the native text link remain correct."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-NATIVE-RIM",
+      "verifies": [
+        "SPEC-SHELL-RIM-EDGE"
+      ],
+      "owner": "integration.forge",
+      "method": "Inspect the native rear rim edge and independent pick rays across saved edits.",
+      "criteria": [
+        "The selected edge endpoints and outer-only rounding match expected geometry.",
+        "Reopened and edited bodies retain the intended rounded outer edge."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SHELL-PAIR-INTENT",
+      "verifies": [
+        "geometry.edges",
+        "SPEC-SHELL-RIM-EDGE"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct the neutral shell-relative edge pair.",
+      "criteria": [
+        "Exact pair is retained and invalid cardinal-only usage raises ForgeError."
+      ],
+      "source": "docs/verification/features/shell.yml"
+    },
+    {
+      "id": "VER-SOLPAT-GRID-PLANE",
+      "verifies": [
+        "SPEC-SOLPAT-PLACEMENT",
+        "BKS-SC-SOLPAT-BODY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Lower a 3 by 2 rectangular body grid on XZ.",
+      "criteria": [
+        "Native first and second directions are X and Z and second count is two."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-NAMED-CUT",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE",
+        "BKS-SC-SOLPAT-FEATURE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Lower a named Boolean cut and bind the observed feature.",
+      "criteria": [
+        "The named plan step and feature index are retained; the native features field contains the observed cut and no bodies field."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-FOREIGN-FEATURE",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Pattern an unrelated named cut on a different body.",
+      "criteria": [
+        "ForgeError is raised."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-EMPTY-FEATURE",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Author an empty named feature context.",
+      "criteria": [
+        "ForgeError is raised."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-TERMINAL-BODY",
+      "verifies": [
+        "SPEC-SOLPAT-BODY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Try translating a move after a linear whole-body pattern.",
+      "criteria": [
+        "ForgeError is raised."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-ALIGNMENT",
+      "verifies": [
+        "SPEC-SOLPAT-PLACEMENT",
+        "BKS-SC-SOLPAT-BODY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Lower three public alignments for linear, rectangular and circular patterns.",
+      "criteria": [
+        "Neutral alignment is preserved in IR; native alignment agrees with the independent expected vocabulary, including the second grid alignment."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-INVALID-ALIGNMENT",
+      "verifies": [
+        "SPEC-SOLPAT-PLACEMENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Author three invalid alignment values.",
+      "criteria": [
+        "Each raises ForgeError."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-EXACT-HOLE",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE",
+        "BKS-SC-SOLPAT-FEATURE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Select the applied Hole and try a separately authored equal Hole.",
+      "criteria": [
+        "The exact operation and plan index are retained without a named feature; equal but distinct operand is rejected."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-EARLIER-CUT",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Select the first cutter or its cut result after a second cut.",
+      "criteria": [
+        "Both resolve the original first cut and mark only its plan step."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-EXTRUDE-CUT",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE",
+        "BKS-SC-SOLPAT-FEATURE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Select an applied attached through-all sketch extrusion.",
+      "criteria": [
+        "The three-step plan identifies the applied extrusion as the pattern source."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-ALL-KINDS",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Author linear, rectangular, circular and path patterns of the same applied Hole.",
+      "criteria": [
+        "Each plan binds the same exact applied feature step."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-INVALID-SOURCES",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Request patterns of unapplied, unrelated and repeatedly applied tools or Holes.",
+      "criteria": [
+        "Every request raises ForgeError with the expected exactly-one-applied-cut diagnostic."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPOSED-BINDING",
+      "verifies": [
+        "BKS-SC-SOLPAT-COMPOSED"
+      ],
+      "owner": "integration.source",
+      "method": "Lower a placed Cylinder/Cone union and bind the observed primitive features.",
+      "criteria": [
+        "Both ordered cuts have exact expected bases and one target; two distinct IDs bind and duplicate IDs are rejected."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPOSED-SYMBOLIC",
+      "verifies": [
+        "BKS-SC-SOLPAT-COMPOSED",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "owner": "integration.source",
+      "method": "Translate a symbolic placed composed cutter.",
+      "criteria": [
+        "Both native base expressions retain depth, and the cone offset and cylinder height retain the straight-length expression."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPOSED-SCOPE",
+      "verifies": [
+        "SPEC-SOLPAT-COMPOSED"
+      ],
+      "owner": "integration.source",
+      "method": "Translate an unpatterned cut, circular composed pattern and mixed Boolean tool.",
+      "criteria": [
+        "Unpatterned cut retains native Combine; circular composed and mixed Boolean cases fail early."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-NATIVE-EXAMPLES",
+      "verifies": [
+        "SPEC-SOLPAT-BODY",
+        "SPEC-SOLPAT-PLACEMENT",
+        "SPEC-SOLPAT-PATH",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute five documented body and feature examples and reopen for count or pitch edits.",
+      "criteria": [
+        "Expected IR agrees; body count, closed volumes and linear/rectangular centers are exact; full-circle centers agree at four and six evenly spaced angular positions, with unchanged radius; named feature hole centers and volume are exact; path centers and 10 x 6 x 4 axis-aligned bounds agree at both pitches, including after the turn."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-NATIVE-DIRECT-HOLE",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE",
+        "BKS-SC-SOLPAT-FEATURE"
+      ],
+      "owner": "integration.forge",
+      "method": "Apply one Hole then execute linear, circular and path feature patterns.",
+      "criteria": [
+        "One closed body has independent expected volume and hole centers, one native seed Hole and one pattern feature source, not a bodies source."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-NATIVE-VENT",
+      "verifies": [
+        "BKS-SC-SOLPAT-FEATURE",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute a rectangular feature pattern of a through-all vent and reopen for eight saved edits.",
+      "criteria": [
+        "One sketch, extrusion and one native pattern seed are observed; exact cut boundaries, body volume and bounds agree across all edits."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-NATIVE-COMPOSED",
+      "verifies": [
+        "SPEC-SOLPAT-COMPOSED",
+        "BKS-SC-SOLPAT-COMPOSED",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute four rectangular patterns of a reusable composed cutter and edit saved size, depth, pitch and lane.",
+      "criteria": [
+        "One closed plate retains independent bounds, volume, cylindrical and conical positions and flat floors; eight distinct feature names and symbolic grid expressions are observed."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-NATIVE-PLATE",
+      "verifies": [
+        "SPEC-SOLPAT-SOURCE",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the documented rectangular Hole-pattern plate and change thickness and both pitches after reopening.",
+      "criteria": [
+        "Expected IR, parameter table, exact body bounds, material volume and four hole centers agree; one native Hole and one rectangular pattern are observed."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-NATIVE-LINEAR-ALIGNMENT",
+      "verifies": [
+        "SPEC-SOLPAT-BODY",
+        "SPEC-SOLPAT-PLACEMENT"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute six native body pattern rows with odd/even counts, alignment and reversal.",
+      "criteria": [
+        "Exact center set and count, closed body volumes and all six original named centers match independent expectations."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-CIRCULAR-PHASE",
+      "verifies": [
+        "SPEC-SOLPAT-PLACEMENT"
+      ],
+      "owner": "integration.forge",
+      "method": "Measure all native circular body centers for a nontrivial partial angular extent and alignment.",
+      "criteria": [
+        "Exact angular positions, original placement and reversal are independently verified; existing radius-only circular body examples do not prove this."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-PATH-ORIENTATION",
+      "verifies": [
+        "SPEC-SOLPAT-PATH"
+      ],
+      "owner": "integration.forge",
+      "method": "Measure asymmetric body orientation along a path with a turn before and after a pitch edit.",
+      "criteria": [
+        "Each copy has the original orientation and exact centers; existing center and volume checks do not prove orientation independently."
+      ],
+      "source": "docs/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-BOX-NATIVE-GEOMETRY",
+      "verifies": [
+        "SPEC-BOX-GEOMETRY"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Execute neutral BoxIR and independently measure the native body.",
+      "criteria": [
+        "Exactly one closed body.",
+        "Volume equals length * width * height.",
+        "Bounds equal half extents around the default origin."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-BOX-API-DIMENSIONS",
+      "verifies": [
+        "primitives3d.box",
+        "SPEC-BOX-DIMENSIONS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Exercise both public Box construction and direct neutral BoxIR construction.",
+      "criteria": [
+        "INVALID_DIMENSION for each unsupported dimension input in each axis at both boundaries."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-SC-BOX-ANCHOR-EDIT",
+      "verifies": [
+        "BKS-SC-BOX-PLACEMENT"
+      ],
+      "owner": "native.legacy",
+      "method": "Inspect the native bottom-anchored Box command and measure after independent saved dimension edits.",
+      "criteria": [
+        "The selected datum remains fixed under independently varied dimensions.",
+        "The three native dimensions retain their parameter names and the center Z expression depends on height."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-BOX-API-INTENT",
+      "verifies": [
+        "primitives3d.box"
+      ],
+      "owner": "unit.legacy",
+      "method": "Construct a literal Box and inspect its neutral geometry intent.",
+      "criteria": [
+        "The three dimensions are represented as normalized floats.",
+        "The resulting BoxIR is immutable."
+      ],
+      "source": "docs/verification/primitives3d/box.yml"
+    },
+    {
+      "id": "VER-HOLE-ORDER-POSE",
+      "verifies": [
+        "SPEC-HOLE-COMPOSITION-ORDER",
+        "SPEC-HOLE-ROTATION",
+        "SPEC-HOLE-PARAMETERS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect composed and repeatedly applied neutral hole history.",
+      "criteria": [
+        "Ordered positions and directions match the explicit orthogonal rotation and translation.",
+        "Repeated application creates six distinct authored operation identities.",
+        "The original first entry and direction are unchanged and both named parameters remain present."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-MIXED-ROTATION",
+      "verifies": [
+        "SPEC-HOLE-ROTATION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Rotate a two-entry intent around a nonzero pivot.",
+      "criteria": [
+        "Both resulting entries and directions match independent expected coordinates.",
+        "The original first entry remains unchanged."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-OPTIONS-APPLICATION",
+      "verifies": [
+        "SPEC-HOLE-COMPOSITION-ORDER",
+        "SPEC-HOLE-PARAMETERS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Apply all four hole option kinds twice.",
+      "criteria": [
+        "Eight authored identities are distinct.",
+        "The ordered options equal the original four options repeated twice."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-COPY-IDENTITY",
+      "verifies": [
+        "SPEC-HOLE-COPY-IDENTITY"
+      ],
+      "owner": "unit.frontend",
+      "method": "Inspect the original and two immediate copies before applying or transforming intent.",
+      "criteria": [
+        "Equivalent single and composed neutral IR retains the same receiver and values.",
+        "Every copied authored identity is distinct from the original and the other copy.",
+        "Original identities remain unchanged."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-INVALID-INTENT",
+      "verifies": [
+        "SPEC-HOLE-UNSUPPORTED"
+      ],
+      "owner": "unit.legacy",
+      "method": "Exercise unsupported placed-hole operations.",
+      "criteria": [
+        "Each of the eleven currently enumerated operations raises ForgeError."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-HOLE-UNSUPPORTED-PATTERN",
+      "verifies": [
+        "SPEC-HOLE-UNSUPPORTED"
+      ],
+      "owner": "unit.frontend",
+      "method": "Attempt to use a composed drilling intent as a native feature-pattern source.",
+      "criteria": [
+        "The unsupported pattern request is rejected explicitly."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-SC-HOLE-NATIVE-SEATS",
+      "verifies": [
+        "BKS-SC-HOLE-ORDERED-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute four reusable seats on perpendicular arms and reopen the saved model.",
+      "criteria": [
+        "Sixteen native hole commands target one receiver with ordered directions and no solid.combine.",
+        "Closed body bounds, independent analytic volume and four cylinder locations match expectations.",
+        "Geometry remains correct after eight sequential saved parameter changes."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-SC-HOLE-PUBLIC-EXAMPLE",
+      "verifies": [
+        "BKS-SC-HOLE-ORDERED-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the documented reusable pair example.",
+      "criteria": [
+        "IR equals the committed expected IR.",
+        "One closed named body has the expected analytic volume and two exact drilling positions."
+      ],
+      "source": "docs/verification/primitives3d/hole-composition.yml"
+    },
+    {
+      "id": "VER-ROUND-SPHERE-ALIAS",
+      "verifies": [
+        "SPEC-ROUND-ALIASES",
+        "primitives3d.sphere"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct a sphere using each of the four equivalent public forms.",
+      "criteria": [
+        "Positional radius 10 serializes radius 10.",
+        "Keyword radius, r and d produce the same neutral dictionary."
+      ],
+      "source": "docs/verification/primitives3d/round-dimensions.yml"
+    },
+    {
+      "id": "VER-ROUND-EQUIVALENT",
+      "verifies": [
+        "SPEC-ROUND-ALIASES",
+        "SPEC-ROUND-CONE-TIP"
+      ],
+      "owner": "unit.frontend",
+      "method": "Compare neutral Circle2D, Cylinder and Cone size alternatives.",
+      "criteria": [
+        "Circle and cylinder radius and diameter alternatives produce equal IR.",
+        "All four positive base and top convention combinations produce equal Cone IR.",
+        "Explicit zero top radius or diameter is equivalent to an omitted top."
+      ],
+      "source": "docs/verification/primitives3d/round-dimensions.yml"
+    },
+    {
+      "id": "VER-ROUND-INVALID",
+      "verifies": [
+        "SPEC-ROUND-VALIDATION",
+        "SPEC-ROUND-CONE-TIP"
+      ],
+      "owner": "unit.frontend",
+      "method": "Exercise existing invalid size selections across the four constructors.",
+      "criteria": [
+        "All 18 missing, conflicting, boolean or invalid size cases raise INVALID_DIMENSION in model_definition."
+      ],
+      "source": "docs/verification/primitives3d/round-dimensions.yml"
+    },
+    {
+      "id": "VER-ROUND-SYMBOLIC",
+      "verifies": [
+        "SPEC-ROUND-SYMBOLIC"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct four round primitives using one named size parameter.",
+      "criteria": [
+        "The neutral model publishes exactly one parameter name.",
+        "Evaluated sphere radius and cylinder and cone diameters match independent values.",
+        "Sphere and cylinder converted dimensions retain binary expression IR."
+      ],
+      "source": "docs/verification/primitives3d/round-dimensions.yml"
+    },
+    {
+      "id": "VER-SC-ROUND-SAVED-EDIT",
+      "verifies": [
+        "BKS-SC-ROUND-SAVED-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Save and reopen five round-size models and set the one parameter to 10 then 14.",
+      "criteria": [
+        "The native user parameter table contains only size_mm and reports no cycles before and after edits.",
+        "Native edits report no errors and return exactly one closed body.",
+        "Independent analytic circle-extrusion, cylinder, sphere and frustum volumes and bounds agree at both sizes.",
+        "The bottom remains at Z zero and the edited native document is saved."
+      ],
+      "source": "docs/verification/primitives3d/round-dimensions.yml"
+    },
+    {
+      "id": "VER-DRILL-PLAN",
+      "verifies": [
+        "SPEC-DRILL-APPLY",
+        "SPEC-DRILL-EXTENT",
+        "BKS-SC-DRILL-WIRE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Lower explicit absolute blind and through-all holes on a named plate.",
+      "criteria": [
+        "Two plan steps; exact native target, normalized direction, position and diameter; depth only for blind; original receiver identity and name retained."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-PARAMETER",
+      "verifies": [
+        "SPEC-DRILL-EDIT",
+        "BKS-SC-DRILL-PATTERN"
+      ],
+      "owner": "unit.legacy",
+      "method": "Author a parameterized hole inside a named feature and pattern it.",
+      "criteria": [
+        "Named diameter parameter and feature label survive; native diameter is the parameter expression."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-BAD-DIAMETER",
+      "verifies": [
+        "SPEC-DRILL-SIZE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Try zero, negative and boolean diameter.",
+      "criteria": [
+        "Each raises ForgeError."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-PLACEMENT",
+      "verifies": [
+        "SPEC-DRILL-APPLY",
+        "SPEC-DRILL-ENTRY",
+        "BKS-SC-DRILL-WIRE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Attempt application before placement, then lower a placed through-all hole with omitted direction.",
+      "criteria": [
+        "Unplaced operation fails; neutral direction is absent, native depth and direction fields are omitted, and the target is retained."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-OPTIONS",
+      "verifies": [
+        "SPEC-DRILL-OPTIONS",
+        "BKS-SC-DRILL-WIRE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Lower counterbore, countersink and standard cosmetic threaded holes.",
+      "criteria": [
+        "Exact expected recess sizes/depth/angle and thread designation, handedness, modeled flag and depth; standard threaded hole omits drill diameter."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-FACE-OWNER",
+      "verifies": [
+        "SPEC-DRILL-FACE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Attach a hole to a plate datum and try applying it to an equal but distinct plate.",
+      "criteria": [
+        "Native plan retains the exact original face owner; distinct receiver fails."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-RADIUS",
+      "verifies": [
+        "SPEC-DRILL-SIZE",
+        "SPEC-DRILL-EDIT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Compare equivalent radius and diameter inputs for all four kinds, including a symbolic radius.",
+      "criteria": [
+        "All equivalent constructors agree; standard threaded diameter is absent; the only driving parameter is the authored radius and evaluated diameter is twice its value."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-BAD-SIZE",
+      "verifies": [
+        "SPEC-DRILL-SIZE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Try seven missing, conflicting or boolean radius/diameter requests.",
+      "criteria": [
+        "Each raises ForgeError."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-AFTER-FILLET",
+      "verifies": [
+        "SPEC-DRILL-APPLY",
+        "SPEC-DRILL-FACE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Place a hole on the filleted receiver's top datum and apply using plus, minus or union operator.",
+      "criteria": [
+        "The exact current receiver and local datum identity survive; minus and pipe are rejected."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-API-OWNER",
+      "verifies": [
+        "SPEC-DRILL-APPLY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect all four public constructors.",
+      "criteria": [
+        "Each is exported by frontend.primitives3d and implemented in its hole module."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-EXTENT",
+      "verifies": [
+        "SPEC-DRILL-EXTENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Compare default and explicit extent forms across all four hole families.",
+      "criteria": [
+        "Default equals through-all; depth equals explicit through_all=False; contradictory, missing, nonboolean and nonpositive depth forms fail."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-ENTRY-INTERIOR",
+      "verifies": [
+        "BKS-SC-DRILL-GUARD"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply an exact planar-face interior hit, then mark the hit as an edge.",
+      "criteria": [
+        "One candidate ray; the interior hit validates and the edge fails as ambiguous."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-ENTRY-MISSING",
+      "verifies": [
+        "BKS-SC-DRILL-GUARD"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply a planar candidate but no ray intersection.",
+      "criteria": [
+        "Reject with HOLE_ENTRY_NOT_FOUND."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-ENTRY-RAYS",
+      "verifies": [
+        "BKS-SC-DRILL-GUARD"
+      ],
+      "owner": "unit.backend",
+      "method": "Compare a point on one observed plane and another on two planes.",
+      "criteria": [
+        "The exact single ray and two-candidate count agree."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-NORMAL-NATIVE",
+      "verifies": [
+        "SPEC-DRILL-ENTRY",
+        "BKS-SC-DRILL-GUARD",
+        "BKS-SC-DRILL-WIRE"
+      ],
+      "owner": "integration.forge",
+      "method": "Drill four absolute entries on unrotated and rotated plates without an explicit direction.",
+      "criteria": [
+        "One closed body has independent through-hole volume; native target is Plate and depth and direction remain omitted."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-BAD-ENTRY-NATIVE",
+      "verifies": [
+        "SPEC-DRILL-ENTRY",
+        "BKS-SC-DRILL-GUARD"
+      ],
+      "owner": "integration.forge",
+      "method": "Drill an off-body, edge and corner entry with omitted direction.",
+      "criteria": [
+        "All three requests fail in backend_execution."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-ABSOLUTE-EDIT",
+      "verifies": [
+        "SPEC-DRILL-EDIT",
+        "BKS-SC-DRILL-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Save and reopen a through-hole with symbolic absolute coordinates, then edit height and entry X.",
+      "criteria": [
+        "Native position retains both expressions and omits direction; both edits succeed, closed volume and measured radius-three cylinder center agree."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-DEPTH-EDIT",
+      "verifies": [
+        "SPEC-DRILL-EXTENT",
+        "SPEC-DRILL-EDIT",
+        "BKS-SC-DRILL-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute blind and through-all drilling from the composite receiver's actual top and reopen for diameter change.",
+      "criteria": [
+        "Original closed named receiver has independent removed volume for depth four or 22; native solid.hole is used and edited volume matches diameter eight."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-VARIANTS",
+      "verifies": [
+        "SPEC-DRILL-OPTIONS",
+        "BKS-SC-DRILL-GEOMETRY"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute five canonical simple, counterbore, countersink, cosmetic threaded and face examples.",
+      "criteria": [
+        "Exact committed IR, one closed named plate, independent analytic removed volume and saved model/preview/trace evidence."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-FACE-EDIT",
+      "verifies": [
+        "SPEC-DRILL-FACE",
+        "SPEC-DRILL-EDIT",
+        "BKS-SC-DRILL-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Drill a face-attached blind hole and edit receiver height in the active design.",
+      "criteria": [
+        "The height change succeeds and both analytic volumes retain the fixed blind removal."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-PATTERN",
+      "verifies": [
+        "BKS-SC-DRILL-PATTERN"
+      ],
+      "owner": "integration.forge",
+      "method": "Pattern an absolute or face-attached named hole in a plate.",
+      "criteria": [
+        "One closed named plate has independently expected volume and exactly three radius-three cylinder centers at -20, 0 and 20; saved design retained."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-TARGET-NATIVE",
+      "verifies": [
+        "SPEC-DRILL-FACE",
+        "BKS-SC-DRILL-GEOMETRY"
+      ],
+      "owner": "integration.forge",
+      "method": "Drill a rotated plate's right face beside an independent neighbor.",
+      "criteria": [
+        "Only the plate loses the analytic hole volume, the neighbor retains its full volume and all bodies are closed."
+      ],
+      "source": "docs/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-TUBE-ROUND-INTENT",
+      "verifies": [
+        "SPEC-TUBE-ROUND"
+      ],
+      "owner": "unit.frontend",
+      "method": "Construct round tube on each principal axis with named dimensions and bottom datum.",
+      "criteria": [
+        "ShellIR retains the correct pair of axial openings and source anchor.",
+        "All three driving parameter names are retained."
+      ],
+      "source": "docs/verification/primitives3d/tube-family.yml"
+    },
+    {
+      "id": "VER-TUBE-RECT-INTENT",
+      "verifies": [
+        "SPEC-TUBE-RECT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Inspect one rectangular tube with symbolic dimensions and noncentral datum.",
+      "criteria": [
+        "ShellIR opens the two Z ends on a BoxIR retaining the exact source datum.",
+        "Independent outer dimensions, wall and all four parameter names are retained."
+      ],
+      "source": "docs/verification/primitives3d/tube-family.yml"
+    },
+    {
+      "id": "VER-TUBE-OVAL-ANCHOR",
+      "verifies": [
+        "SPEC-TUBE-OVAL"
+      ],
+      "owner": "unit.frontend",
+      "method": "Inspect one symbolic oval tube with FRONT_TOP_RIGHT datum.",
+      "criteria": [
+        "The origin stays at zero and the extrusion direction is negative.",
+        "The profile has independent expected signed X and Y offsets."
+      ],
+      "source": "docs/verification/primitives3d/tube-family.yml"
+    },
+    {
+      "id": "VER-TUBE-INVALID",
+      "verifies": [
+        "SPEC-TUBE-VALIDATION"
+      ],
+      "owner": "unit.frontend",
+      "method": "Exercise six invalid hollow-section requests.",
+      "criteria": [
+        "Round and rectangular wall limits, oval curvature and axis limits, and zero height raise ForgeError."
+      ],
+      "source": "docs/verification/primitives3d/tube-family.yml"
+    },
+    {
+      "id": "VER-SC-TUBE-FACTORY-EXAMPLES",
+      "verifies": [
+        "BKS-SC-TUBE-SHELL",
+        "SPEC-TUBE-ROUND",
+        "SPEC-TUBE-RECT",
+        "SPEC-TUBE-OVAL"
+      ],
+      "owner": "integration.forge",
+      "method": "Execute each documented public factory example and measure its native result.",
+      "criteria": [
+        "Each example matches its expected IR, yields one closed body and executes one native shell.",
+        "Independent initial bounds and wall volumes agree for round, rectangular and true elliptical sections.",
+        "Current public factory native tests are held for performance diagnosis and are not mapped as current passed evidence."
+      ],
+      "source": "docs/verification/primitives3d/tube-family.yml"
+    },
+    {
+      "id": "VER-SC-TUBE-FACTORY-SAVED-EDITS",
+      "verifies": [
+        "BKS-SC-TUBE-SHELL",
+        "SPEC-TUBE-SAVED-GEOMETRY"
+      ],
+      "owner": "integration.forge",
+      "method": "Inspect noncentral bounds and independent wall volumes across saved public factory edits.",
+      "criteria": [
+        "Round tubes on all three axes and rectangular and oval tubes retain their intended datum and geometry.",
+        "Current public factory native tests are held for performance diagnosis and are not mapped as current passed evidence."
+      ],
+      "source": "docs/verification/primitives3d/tube-family.yml"
+    },
+    {
+      "id": "VER-CMIRROR-OWNED-COPY",
+      "verifies": [
+        "SPEC-CMIRROR-INDEPENDENT",
+        "SPEC-CMIRROR-REFLECT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Copy, reflect and independently move a named symbolic polygon inside its sketch.",
+      "criteria": [
+        "Three distinct contours retain expected placements, segment names, corner radius and exact symbolic negation."
+      ],
+      "source": "docs/verification/shape2d/contour-transformations.yml"
+    },
+    {
+      "id": "VER-CMIRROR-STANDALONE",
+      "verifies": [
+        "SPEC-CMIRROR-REFLECT",
+        "SPEC-CMIRROR-INDEPENDENT"
+      ],
+      "owner": "unit.frontend",
+      "method": "Reflect a moved standalone arc contour across X.",
+      "criteria": [
+        "Original and reflected offsets, reflected arc through-point and retained segment names match independent expected values."
+      ],
+      "source": "docs/verification/shape2d/contour-transformations.yml"
+    },
+    {
+      "id": "VER-CMIRROR-INVALID-OWNER",
+      "verifies": [
+        "SPEC-CMIRROR-OWNER"
+      ],
+      "owner": "unit.frontend",
+      "method": "Attempt invalid owner-scope operations and a nonplanar reflection.",
+      "criteria": [
+        "All four invalid operations raise ForgeError."
+      ],
+      "source": "docs/verification/shape2d/contour-transformations.yml"
+    },
+    {
+      "id": "VER-SC-CMIRROR-REOPEN",
+      "verifies": [
+        "BKS-SC-CMIRROR-CONTOURS",
+        "SPEC-CMIRROR-NATIVE"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the documented independent rounded contours and inspect the reopened sketch.",
+      "criteria": [
+        "Expected IR agrees, 15 normal curves, three arcs with exact centers and radii, three independent profile areas and stable curve IDs are observed. Three native sketch fillets execute and no solid bodies are created."
+      ],
+      "source": "docs/verification/shape2d/contour-transformations.yml"
+    },
+    {
+      "id": "VER-FRAME-INTENT",
+      "verifies": [
+        "SPEC-FRAME-ORIGIN",
+        "SPEC-FRAME-ROTATION",
+        "BKS-SC-FRAME-CREATE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect one authored symbolic origin and a 45 degree Y rotation in neutral intent and native command lowering.",
+      "criteria": [
+        "One length parameter and the authored origin and rotation are retained.",
+        "Three independent basis directions agree with the expected right-handed frame.",
+        "The native sketch.create command uses component frame, the symbolic origin and the expected X and Y directions."
+      ],
+      "source": "docs/verification/sketch/construction-plane.yml"
+    },
+    {
+      "id": "VER-FRAME-LEGACY-OFFSET",
+      "verifies": [
+        "SPEC-FRAME-OFFSET"
+      ],
+      "owner": "unit.legacy",
+      "method": "Construct sketches with a negative standard-plane offset on XY, XZ and YZ.",
+      "criteria": [
+        "All three origins match independent signed normal expectations.",
+        "Neither explicit origin nor rotation appears in the legacy serialized intent."
+      ],
+      "source": "docs/verification/sketch/construction-plane.yml"
+    },
+    {
+      "id": "VER-FRAME-INVALID",
+      "verifies": [
+        "SPEC-FRAME-VALIDATION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Exercise six invalid explicit-frame constructor inputs.",
+      "criteria": [
+        "Invalid origin arity, boolean coordinates, non-finite or boolean rotation and nonzero offset combinations raise ForgeError."
+      ],
+      "source": "docs/verification/sketch/construction-plane.yml"
+    },
+    {
+      "id": "VER-SC-FRAME-SAVED-EDIT",
+      "verifies": [
+        "SPEC-FRAME-EXTRUSION",
+        "BKS-SC-FRAME-EXTRUSION"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Execute neutral IR for an oblique rectangular prism, save and reopen, then change elevation and depth.",
+      "criteria": [
+        "The same sketch identity has the expected world origin and X and Y directions before and after reopening and after both edits.",
+        "One closed named prism has independent analytic volume and bounds at the original and edited dimensions.",
+        "Initial native execution contains no solid.move command."
+      ],
+      "source": "docs/verification/sketch/construction-plane.yml"
+    },
+    {
+      "id": "VER-FRAME-EULER-ORDER",
+      "verifies": [
+        "SPEC-FRAME-ROTATION"
+      ],
+      "owner": "unit.ir",
+      "method": "Compare a multi-axis explicit frame to independently calculated X-then-Y-then-Z rotation.",
+      "criteria": [
+        "Noncommuting rotations produce the expected independent basis vectors."
+      ],
+      "source": "docs/verification/sketch/construction-plane.yml"
+    },
+    {
+      "id": "VER-FRAME-SUPPORT-LIMITS",
+      "verifies": [
+        "SPEC-FRAME-VALIDATION",
+        "SPEC-FRAME-LIMITS"
+      ],
+      "owner": "unit.frontend",
+      "method": "Exercise explicit frames on nonstandard supports and unsupported operation combinations.",
+      "criteria": [
+        "Explicit frames on face and reference supports are rejected.",
+        "Unsupported revolve, loft and path-pattern combinations are rejected rather than silently changing the frame."
+      ],
+      "source": "docs/verification/sketch/construction-plane.yml"
+    },
+    {
+      "id": "VER-SKPAT-GRID-COUNT",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS",
+        "BKS-SC-SKPAT-COPIES"
+      ],
+      "owner": "unit.legacy",
+      "method": "Construct a derived symbolic grid and bind its seed.",
+      "criteria": [
+        "Parameter roles and evaluated values, 62 copies, named count and pitch expressions, and the four translated commands match expected values."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-CHAIN-SOURCE",
+      "verifies": [
+        "SPEC-SKPAT-SOURCE",
+        "BKS-SC-SKPAT-COPIES"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect a circular pattern followed by mirror lowering.",
+      "criteria": [
+        "The second operation refers to the first pattern, angle has degree units and the command binds the three supplied curve names."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-INVALID-COUNT",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Author five invalid literal linear counts.",
+      "criteria": [
+        "Each invalid count raises ForgeError."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-INVALID-OWNER",
+      "verifies": [
+        "SPEC-SKPAT-SOURCE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Use a foreign seed and a closed sketch.",
+      "criteria": [
+        "Both operations raise ForgeError."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-INVALID-COUNT-UNIT",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Use a length parameter as the pattern count.",
+      "criteria": [
+        "ModelIR rejects the dimensional mismatch."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-INVALID-COUNT-RATIO",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Use an incompatible length to angle ratio as count.",
+      "criteria": [
+        "ModelIR raises ForgeError."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-GRID-BINDING",
+      "verifies": [
+        "BKS-SC-SKPAT-SUPPRESSION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Resolve centered grid coordinates from reversed native response order.",
+      "criteria": [
+        "The two corner indices and the center resolve to the independently expected curve IDs."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-INVALID-SUPPRESSION",
+      "verifies": [
+        "SPEC-SKPAT-SUPPRESSION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Request seed, duplicate or out of range suppression positions.",
+      "criteria": [
+        "All four requests raise ForgeError."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-GRID-PAIRS",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS",
+        "BKS-SC-SKPAT-ALIGNMENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Lower a grid with different pitches, alignments and reversal.",
+      "criteria": [
+        "Copy count, both spacings, both native alignments and second reversal match expected values."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-LINEAR-VECTOR",
+      "verifies": [
+        "SPEC-SKPAT-ALIGNMENT",
+        "BKS-SC-SKPAT-ALIGNMENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Lower a diagonal local linear direction.",
+      "criteria": [
+        "Four copies, normalized diagonal direction and one second-axis count match expected values."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-INVALID-DIRECTION",
+      "verifies": [
+        "SPEC-SKPAT-ALIGNMENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Construct rows with out of plane or zero directions.",
+      "criteria": [
+        "All three invalid directions raise ForgeError."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-GRID-COUNT-PAIR",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS"
+      ],
+      "owner": "unit.legacy",
+      "method": "Provide one scalar rectangular count.",
+      "criteria": [
+        "ForgeError names the count requirement."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-ALIGNMENT-LOWERING",
+      "verifies": [
+        "BKS-SC-SKPAT-ALIGNMENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect neutral and native alignment for three public values.",
+      "criteria": [
+        "Both linear and circular patterns preserve the neutral value and lower to the independently expected native value."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-INVALID-ALIGNMENT",
+      "verifies": [
+        "SPEC-SKPAT-ALIGNMENT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Use two obsolete and one invalid alignment value.",
+      "criteria": [
+        "Each raises ForgeError."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-NATIVE-SAVED-EXAMPLES",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS",
+        "SPEC-SKPAT-MIRROR",
+        "SPEC-SKPAT-SAVED"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute four documented circle-seed examples and inspect reopened and edited models.",
+      "criteria": [
+        "Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume.",
+        "Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-NATIVE-SUPPRESSION",
+      "verifies": [
+        "SPEC-SKPAT-SUPPRESSION",
+        "BKS-SC-SKPAT-SUPPRESSION"
+      ],
+      "owner": "native.legacy",
+      "method": "Suppress two generated circles, reopen, grow, shrink and reenable construction curves.",
+      "criteria": [
+        "Two expected suppressed positions and IDs survive the tested edits; closed cut volumes agree before and after each edit and reenabling all circles restores the full count."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-NATIVE-UNEQUAL-PITCH",
+      "verifies": [
+        "SPEC-SKPAT-COUNTS",
+        "SPEC-SKPAT-ALIGNMENT"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute a 9 by 7 circle grid with 76 and 70 mm pitches.",
+      "criteria": [
+        "The exact 63 center positions and closed cut volume match independent expected geometry."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-NATIVE-QUADRANTS",
+      "verifies": [
+        "SPEC-SKPAT-MIRROR",
+        "SPEC-SKPAT-SAVED"
+      ],
+      "owner": "native.legacy",
+      "method": "Mirror a circle into four quadrants and edit the saved X parameter.",
+      "criteria": [
+        "Exactly four expected centers, unchanged curve IDs and independent closed cut volume agree before and after the edit."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-NATIVE-LINEAR-ALIGNMENT",
+      "verifies": [
+        "SPEC-SKPAT-ALIGNMENT",
+        "BKS-SC-SKPAT-ALIGNMENT"
+      ],
+      "owner": "native.legacy",
+      "method": "Observe seven fixed rows including reversal, negative pitch and odd/even counts.",
+      "criteria": [
+        "Every native source stays at its original center; the set and total count of observed centers equal the independent expected rows."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-NATIVE-ANGULAR-GRID",
+      "verifies": [
+        "SPEC-SKPAT-ALIGNMENT",
+        "SPEC-SKPAT-CIRCULAR"
+      ],
+      "owner": "native.legacy",
+      "method": "Observe six fixed angular rows and one reversed rectangular grid.",
+      "criteria": [
+        "All expected centers and source identities agree for partial/full rotation, start/center/end, reversal and independent rectangular pitch."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-SKPAT-NATIVE-MIXED-MIRROR",
+      "verifies": [
+        "SPEC-SKPAT-MIRROR",
+        "SPEC-SKPAT-SOURCE"
+      ],
+      "owner": "native.legacy",
+      "method": "Combine a mirrored arc contour, a circular pattern and a linear row.",
+      "criteria": [
+        "There are 21 normal curves and nine profiles; four guide centroids are symmetric and guide areas and five circle centers match independent expectations."
+      ],
+      "source": "docs/verification/sketch/patterns.yml"
+    },
+    {
+      "id": "VER-PROFSEL-POINT-WIRE",
+      "verifies": [
+        "BKS-SC-PROFSEL-POINT"
+      ],
+      "owner": "unit.legacy",
+      "method": "Translate an exact point in the outer region of nested rectangle and circle.",
+      "criteria": [
+        "The native profile field is exactly the authored point."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-PROFSEL-INVALID-POINTS",
+      "verifies": [
+        "SPEC-PROFSEL-VALIDATION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Request empty, duplicate, nonfinite or boolean point coordinates.",
+      "criteria": [
+        "All four invalid inputs raise ForgeError."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-PROFSEL-GRID-INTENT",
+      "verifies": [
+        "SPEC-PROFSEL-GRID"
+      ],
+      "owner": "unit.legacy",
+      "method": "Resolve subset and complement of a three-position grid.",
+      "criteria": [
+        "The selected index tuples are exactly the requested first index and its two-index complement."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-PROFSEL-FOREIGN-GRID",
+      "verifies": [
+        "SPEC-PROFSEL-VALIDATION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Extrude a second sketch with a selection owned by the first.",
+      "criteria": [
+        "ForgeError is raised."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-PROFSEL-NATIVE-GRID-COUNT",
+      "verifies": [
+        "SPEC-PROFSEL-GRID",
+        "SPEC-PROFSEL-EDIT"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute both select and exclude examples, reopen and increase plate width from 70 to 85 cm.",
+      "criteria": [
+        "Expected IR agrees and material volume proves two or 61 cut disks respectively both before and after the edit. The measured result does not independently establish each boundary identity."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-PROFSEL-NATIVE-NESTED-POINTS",
+      "verifies": [
+        "SPEC-PROFSEL-POINT",
+        "BKS-SC-PROFSEL-POINT"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute outer, inner and combined nested point selections and edit the saved circle diameter.",
+      "criteria": [
+        "Expected IR, closed bodies and total independent material volumes agree for all three regions at both diameters."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-PROFSEL-INVALID-GRID",
+      "verifies": [
+        "SPEC-PROFSEL-VALIDATION"
+      ],
+      "owner": "unit.frontend",
+      "method": "Extrude a grid with invalid index requests or an empty complement.",
+      "criteria": [
+        "Seven invalid requests raise ForgeError before backend execution."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-PROFSEL-NATIVE-IDENTITIES",
+      "verifies": [
+        "BKS-SC-PROFSEL-GRID",
+        "SPEC-PROFSEL-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Observe selected boundary identities across grid growth and deletion of a selected curve.",
+      "criteria": [
+        "Initial selected IDs match independently observed positions and remain fixed during growth; deletion behavior is explicitly characterized. No existing mapped test proves these identity and deletion criteria."
+      ],
+      "source": "docs/verification/sketch/profile-selection.yml"
+    },
+    {
+      "id": "VER-BMIRROR-INTENT",
+      "verifies": [
+        "SPEC-BMIRROR-PLANE",
+        "SPEC-BMIRROR-OWNER"
+      ],
+      "owner": "unit.legacy",
+      "method": "Reflect a translated Box across each named plane.",
+      "criteria": [
+        "The neutral mirror intent, three independently expected origins, unchanged source and later move IR agree."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-BMIRROR-ROOT",
+      "verifies": [
+        "SPEC-BMIRROR-OWNER"
+      ],
+      "owner": "unit.legacy",
+      "method": "Author a Box and mirror it in root collection.",
+      "criteria": [
+        "Only the reflected root remains."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-BMIRROR-INVALID-PLANE",
+      "verifies": [
+        "SPEC-BMIRROR-PLANE"
+      ],
+      "owner": "unit.legacy",
+      "method": "Request a string instead of a named Plane.",
+      "criteria": [
+        "ForgeError names the named-plane requirement."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-BMIRROR-FOREIGN-OWNER",
+      "verifies": [
+        "SPEC-BMIRROR-OWNER"
+      ],
+      "owner": "unit.legacy",
+      "method": "Try to mirror a body from another component.",
+      "criteria": [
+        "ForgeError names the same-component requirement."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-SC-BMIRROR-INVALID-RESULT",
+      "verifies": [
+        "BKS-SC-BMIRROR-HISTORY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Execute four modified scripted native response fixtures.",
+      "criteria": [
+        "ForgeError is raised for invalid created or removed body identities. This is simulated connector evidence, not native execution."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-SC-BMIRROR-NATIVE-EXAMPLES",
+      "verifies": [
+        "SPEC-BMIRROR-PLANE",
+        "SPEC-BMIRROR-HISTORY",
+        "BKS-SC-BMIRROR-HISTORY"
+      ],
+      "owner": "native.legacy",
+      "method": "Execute the five retained native mirror examples, including asymmetric hole and downstream probe.",
+      "criteria": [
+        "One closed body, exact independent bounds and volume, returned body identity and expected native mirror/remove command sequence agree. Two created native feature identities and exact command trace are retained."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-BMIRROR-OCCURRENCE-PLACEMENT",
+      "verifies": [
+        "SPEC-BMIRROR-PLANE"
+      ],
+      "owner": "integration.forge",
+      "method": "Observe an independently placed component occurrence and reflect an owned body.",
+      "criteria": [
+        "Occurrence placement stays unchanged and reflected local geometry is measured. No mapped existing test proves this independently."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-BMIRROR-DEPENDENT-RESULT",
+      "verifies": [
+        "BKS-SC-BMIRROR-HISTORY"
+      ],
+      "owner": "unit.legacy",
+      "method": "Validate a native remove observation with an exact surviving dependent mirror.",
+      "criteria": [
+        "Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-BMIRROR-DEPENDENT-NATIVE",
+      "verifies": [
+        "SPEC-BMIRROR-HISTORY",
+        "BKS-SC-BMIRROR-HISTORY"
+      ],
+      "owner": "integration.forge",
+      "method": "Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness.",
+      "criteria": [
+        "The original source is removed, mirrored identity remains live, unrelated body is unchanged and independent volume and bounds agree after saved edits."
+      ],
+      "source": "docs/verification/transformations/mirror.yml"
+    },
+    {
+      "id": "VER-OCCURRENCE-EDITABLE-IR",
+      "verifies": [
+        "SPEC-OCCURRENCE-EDITABLE-TRANSLATION"
+      ],
+      "owner": "unit.legacy",
+      "method": "Inspect typed placement intent and its initial numeric rigid pose.",
+      "criteria": [
+        "Parameter is retained with length unit and initial position is exact."
+      ],
+      "source": "docs/verification/transformations/occurrence-placement.yml"
+    },
+    {
+      "id": "VER-OCCURRENCE-EDITABLE-NATIVE",
+      "verifies": [
+        "SPEC-OCCURRENCE-EDITABLE-TRANSLATION",
+        "BKS-SC-OCCURRENCE-EDITABLE-TRANSLATION"
+      ],
+      "owner": "integration.forge",
+      "method": "Place a linked occurrence using a length parameter, save, reopen, edit and restore.",
+      "criteria": [
+        "The native matrix retains its expression, and the original and linked occurrences preserve their shared definition and independent bounds."
+      ],
+      "source": "docs/verification/transformations/occurrence-placement.yml"
+    }
+  ]
+}
