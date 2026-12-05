@@ -31,8 +31,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S100 | Explicit component instances and immutable material/appearance variants (#489); bounded shell lineage (#493); telemetry investigation (#494) | Accepted #496 at `a9668ebd`; permanent 47557561044 and archive green, `snapshot/step0100` b17d4678. #494 native telemetry contract remains independent. |
 | S101 | Backend operation ownership and response contracts (M2, #477 / #506) | Accepted #508, af9402ea, permanent 47562251321 and archive passed; snapshot/step0101 at 56bb5f62 (exact tree verified). |
 | S102 | Neutral geometry and parameter ownership (M3, #477 / #509) | Accepted #510, 8acccfc6, permanent 47565522405 and archive passed; snapshot/step0102 3820a44b exact tree verified. | 
-| S103 candidate | Remaining bounded architecture ownership cleanup (M4, #477 / #511) | Working allocation following continuation request; final acceptance pending. |
-| Later sheet-metal 1 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
+| S103 | Remaining bounded architecture ownership cleanup (M4, #477 / #511) | Accepted #512, 34a58bbc, permanent 47568515147 and archive green, snapshot/step0103 4b14c5f7 exact tree verified. |
+| S104 candidate | Sheet-metal rules, sheet base and contour flange (#413) | Change 0214, standing production parity approval; implementation and qualification pending. |
 | Later sheet-metal 2 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
 | Later sheet-metal 3 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
@@ -100,7 +100,7 @@ group the six modeling work items in S96, not six numbered snapshots.
 Maintainer follow-up includes #464 and consistent explicit function/component
 root imports as the seventh internal checkpoint.
 S97 is split: static assembly composition and positioning first, mechanical
-joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; S99 is allocated to assembly execution planning, S100 reserved for the requested explicit component-instance API; M2 is assigned to S101 following maintainer approval 2026-12-05; M3 is approved for S102. M4 and the proposed sheet-metal and stabilization slots must be allocated separately. Knowledge #339 / design PR #459 is a
+joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; S99 is allocated to assembly execution planning, S100 reserved for the requested explicit component-instance API; M2 is assigned to S101 following maintainer approval 2026-12-05; M3 is approved for S102. M4 accepted in S103; S104 is the working allocation for the first production sheet-metal parity slice. Later slots remain proposed. Knowledge #339 / design PR #459 is a
 parallel workstream, subject to its own review, not a CAD delivery gate.
 
 DEV S90 already supports nested Component/@component, linked occurrences,
