@@ -156,8 +156,10 @@ Illustrative target API (not implemented):
 
 ```python
 bottom = Board()
-left = SideBoard().at(x=-side_center_mm, z=board_thickness_mm)
-right = left.copy().at(x=side_center_mm, z=board_thickness_mm)
+left = SideBoard()
+right = left.copy()
+left.at(x=-side_center_mm, z=board_thickness_mm)
+right.at(x=side_center_mm, z=board_thickness_mm)
 
 # Composition, not a mechanical joint.
 frame = bottom + left + right
@@ -169,12 +171,12 @@ flattening all addition operands or silently grouping every partial sum.
 Review the production group()/@assembly contract and use existing
 Component/Occurrence definitions instead of parallel geometry hierarchies.
 
-Gate: demonstrate a representative joint-free wooden frame with repeated
-linked brackets, nested panel subassembly, correct absolute and reference
-placements, shared parameters, and width/height/depth edits after reopening
-the saved native design. Assert no joint commands or accidental grounding
-from composition/alignment. Consumer may migrate independently once this
-slice is accepted. Actual HUB75 catalog acceptance belongs to the consumer.
+Gate: demonstrate independent minimal generic fixtures covering nested
+assembly ownership, linked copies, absolute and reference placements,
+shared parameters and saved native edits. Assert no joint commands or
+accidental grounding from composition/alignment. The consumer owns all
+HUB75 model geometry, fit and complete assembly qualification. Neither the
+HUB75 model nor consumer CI is a Forge acceptance dependency.
 
 ### S97 implementation design — reuse what already works
 
