@@ -119,6 +119,7 @@ class Component:
                     self._occurrence_name,
                     self._material,
                     self._appearance,
+                    assembly=isinstance(self, Assembly),
                 )
         finally:
             self._scope.__exit__(exc_type, exc, traceback)
