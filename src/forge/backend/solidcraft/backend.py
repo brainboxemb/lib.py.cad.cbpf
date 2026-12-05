@@ -19,6 +19,7 @@ from forge.backend import (
 )
 from forge.backend.core.assembly import plan_assembly_placements
 from forge.backend.core.execution import BodyExecution
+from forge.backend.solidcraft.assembly_ownership import verify_assembly_ownership
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.component import (
@@ -482,6 +483,8 @@ class SolidCraftBackend(Backend):
                 if type(active.get("active")) is not int or active["active"] != parent:
                     raise self._invalid("Native parent activation failed.")
         if root:
+            if occurrences:
+                self._verify_assembly_ownership(components, occurrences)
             for intent in plan:
                 occurrence = native_occurrences[id(intent.target)]
                 translation = None
@@ -494,6 +497,8 @@ class SolidCraftBackend(Backend):
                 )
                 if action is not None:
                     placements.append(PlacementResult(occurrence, observed_pose))
+            if occurrences and plan:
+                self._verify_assembly_ownership(components, occurrences)
         return ExecutionResult(
             execution_id,
             "solidcraft",
@@ -1411,6 +1416,18 @@ class SolidCraftBackend(Backend):
             physical = authored[: 128 - len(suffix)].rstrip() + suffix
             number += 1
         return physical
+
+    def _verify_assembly_ownership(
+        self,
+        components: list[ComponentResult],
+        copies: list[OccurrenceResult],
+    ) -> None:
+        snapshot = self._payload(
+            self._require_session().call(
+                "execute", {"command": "component.list", "params": {}}
+            )
+        )
+        verify_assembly_ownership(snapshot, components, copies)
 
     def _verify_native_body_owner(self, owner: int, body: str) -> None:
         # A fallback name is valid only when SolidCraft reports the new body

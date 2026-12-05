@@ -23,3 +23,7 @@ REQ-001/006/008/009/010/011/014/016: preserve authored geometry, component ident
 - Add canonical SPEC/BKS/VER/TEST traceability and separate step report after the design and native gate are established. #489 fresh instance and immutable presentation variants build on this contract but stay separate.
 
 Decision: first qualify source-only to minimize CAD runtime. No changes to permanent branch, current step marker, merge policy, snapshots, Hugo or consumer pin. This provisional change number follows open Hugo Change 0201; reconcile with live dev before final allocation.
+
+## Source checkpoint
+
+Initial source candidate 6f371f22 / run 47548415601 stopped before checks because build.yml included a risk_reason without a native collection selection. Remove the invalid draft configuration field, not a gate. S98 permanent run 47548010284 succeeded (193.3 s, 460 native passes), publish 7ac1be7a and archive snapshot/step0098 at b0564bcb verified. Implement independently observed native membership before/after captured placement for assemblies containing linked copies, with pure rejection tests. Add exact nested #487 native reproduction and reopen/parameter edit assertions; no consumer pin change. These tests are not yet qualified. Retain the cheap source gate before native execution.

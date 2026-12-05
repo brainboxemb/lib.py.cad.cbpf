@@ -164,3 +164,105 @@ def _verify_editable_occurrence(forge, spacing):
     assert all(
         body.closed and body.volume_mm3 == pytest.approx(240) for body in (left, right)
     )
+
+
+def test_interleaved_nested_mirror_copy(native_case, forge_session, native_query):
+    """Given: The nested #487 reproduction with an earlier sibling placement.
+    When: Build mirrored linked geometry, save, reopen and edit its height.
+    Then: Keep both definitions and all three occurrences with exact geometry.
+    """
+    source = """
+from forge import Assembly, Component, Parameter, Plane, Rectangle2D, Sketch
+
+height = Parameter("height_mm", 4)
+with Assembly("Display"):
+    with Assembly("Mechanical"):
+        with Component("First") as first:
+            with Sketch("Profile") as profile:
+                Rectangle2D(10, 8)
+            profile.extrude(3, name="Corner")
+        first.at(x=-40)
+        with Component("Second") as second:
+            with Sketch("Profile") as profile:
+                Rectangle2D(12, 6)
+            profile.extrude(height, name="Corner").mirror(Plane.YZ)
+        second.at(x=40)
+        second.copy(name="Linked").at(x=80)
+"""
+    output, command = native_case("interleaved_nested_mirror_copy")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(forge.load_model(source, filename="interleaved.py"))
+        commands = [item.to_dict()["command"] for item in backend.last_commands]
+        first_move = commands.index("occurrence.move")
+        assert commands.index("occurrence.copy") < first_move
+        assert commands.index("solid.mirror") < first_move
+        assert max(
+            index
+            for index, name in enumerate(commands)
+            if name == "component.create"
+        ) < first_move
+        parts = {item.name: item for item in result.created_components}
+        assert set(parts) == {"Display", "Mechanical", "First", "Second"}
+        (linked,) = result.created_occurrences
+        assert linked.component == parts["Second"].component
+        assert len(result.placements) == 3
+        _verify_interleaved_owners(backend, native_query, parts, linked)
+        _verify_interleaved_geometry(forge, 4)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_interleaved_owners(backend, native_query, parts, linked)
+        _verify_interleaved_geometry(fresh, 4)
+        for height in (6, 4):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "height_mm", "expression": height},
+            )
+            assert edit["errors"] == []
+            _verify_interleaved_owners(backend, native_query, parts, linked)
+            _verify_interleaved_geometry(fresh, height)
+
+
+def _verify_interleaved_owners(backend, query, parts, linked):
+    tree = query(backend, "component.list", {})
+    nodes = {entry["id"]: entry for entry in tree["components"]}
+    first, second = parts["First"], parts["Second"]
+    mechanical = parts["Mechanical"]
+    assert nodes[mechanical.component]["bodies"] == []
+    assert nodes[parts["Display"].component]["bodies"] == []
+    assert nodes[first.component]["bodies"] == list(first.bodies)
+    assert nodes[second.component]["bodies"] == list(second.bodies)
+    assert len(first.bodies) == len(second.bodies) == 1
+    placements = {
+        item["id"]: item["transform"][3]
+        for item in nodes[mechanical.component]["children"]
+    }
+    assert set(placements) == {
+        first.occurrence,
+        second.occurrence,
+        linked.occurrence,
+    }
+    for identity, x in (
+        (first.occurrence, -40),
+        (second.occurrence, 40),
+        (linked.occurrence, 80),
+    ):
+        assert placements[identity] == pytest.approx((x, 0, 0, 1))
+
+
+def _verify_interleaved_geometry(forge, height):
+    bodies = sorted(forge.measure(), key=lambda item: item.minimum[0])
+    assert len(bodies) == 3
+    for body, minimum, maximum, volume in zip(
+        bodies,
+        [(-45, -4, 0), (34, -3, 0), (74, -3, 0)],
+        [(-35, 4, 3), (46, 3, height), (86, 3, height)],
+        [240, 72 * height, 72 * height],
+        strict=True,
+    ):
+        assert body.closed
+        assert body.minimum == pytest.approx(minimum)
+        assert body.maximum == pytest.approx(maximum)
+        assert body.volume_mm3 == pytest.approx(volume)

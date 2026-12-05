@@ -4,8 +4,10 @@ import pytest
 
 from forge.backend.core.assembly import plan_assembly_placements
 from forge.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from forge.ir.parameter import ParameterIR
 from forge.ir.pose import Pose
 from forge.ir.primitives3d import BoxIR
+from forge.ir.scalar import LiteralIR
 from forge.ir.shape import ShapeIR
 
 
@@ -82,3 +84,19 @@ def test_identity_copies_need_no_synthetic_native_placement():
     assert planned.target is second
     assert planned.pose.position == (25, 0, 0)
     assert planned.pose.rotation[0][0] == pytest.approx(2**-0.5)
+
+
+def test_first_editable_placement_keeps_exact_parameter_expression():
+    """Given: A linked occurrence with a first editable translation.
+    When: Fold its initial pose for deferred placement.
+    Then: Retain the original symbolic expression for native lowering.
+    """
+    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    linked = OccurrenceIR(part)
+    spacing = ParameterIR("spacing_mm", LiteralIR(30), "mm")
+    action = PlacementIR(linked, "at", (spacing, 0, 0))
+    (planned,) = plan_assembly_placements((part, linked, action))
+
+    assert planned.action is action
+    assert planned.action.xyz[0] is spacing
+    assert planned.pose.position == (30, 0, 0)
