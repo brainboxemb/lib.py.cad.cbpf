@@ -661,7 +661,7 @@ class SiteGenerator:
         for line in text.splitlines(keepends=True):
             content = line.rstrip("\r\n")
             ending = line[len(content):]
-            mark = re.fullmatch(r" {0,3}(\x60{3,}|~{3,})(.*)", content)
+            mark = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", content)
             if mark:
                 token, suffix = mark.groups()
                 if fence is None:

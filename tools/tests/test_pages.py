@@ -111,10 +111,10 @@ def test_step_documents_route_exact_evidence(tmp_path: Path, monkeypatch) -> Non
     untouched = (
         "[External](https://example.com/../examples/other)\n"
         "[Guide](../guide/)\n"
-        "\x60\x60\x60\x60python\n"
-        "\x60\x60\x60\n"
+        "````python\n"
+        "```\n"
         "[Code](../examples/new_model/execution.json)\n"
-        "\x60\x60\x60\x60\n"
+        "````\n"
         "~~~text\n"
         "[Code](../examples/new_model/execution.json)\n"
         "~~~\n"
