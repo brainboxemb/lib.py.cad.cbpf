@@ -3,16 +3,43 @@
 {{ with .data.verification }}
   {{ range .tests }}{{ if in .verifies $record.id }}{{ $tests = $tests | append . }}{{ end }}{{ end }}
 {{ end }}
+{{ $counts := newScratch }}
+{{ $counts.Set "states" (dict) }}
+{{ range $tests }}
+  {{ if not .cases }}
+    {{ $counts.SetInMap "states" "not collected" (add 1 (default 0 (index ($counts.Get "states") "not collected"))) }}
+  {{ end }}
+  {{ range .cases }}
+    {{ $counts.SetInMap "states" .status (add 1 (default 0 (index ($counts.Get "states") .status))) }}
+  {{ end }}
+{{ end }}
+{{ $states := $counts.Get "states" }}
+{{ $labels := slice }}
+{{ range $status, $count := $states }}
+  {{ $labels = $labels | append (printf "%d %s" $count $status) }}
+{{ end }}
+{{ $label := delimit $labels ", " }}
+{{ $state := "pending" }}
+{{ if not $.data.verification }}
+  {{ $label = "Mapping unavailable" }}{{ $state = "unknown" }}
+{{ else if not $tests }}
+  {{ $label = "Unmapped" }}{{ $state = "unknown" }}
+{{ else if or (isset $states "failed") (isset $states "error") }}
+  {{ $state = "failed" }}
+{{ else if and (eq (len $states) 1) (isset $states "passed") }}
+  {{ $state = "ok" }}
+{{ end }}
 <details class="forge-record" id="{{ lower $record.id }}">
   <summary>
-    <span class="forge-record-title">{{ $record.id }}</span>
+    <span class="forge-record-title">{{ partial "forge/record-title.html" $record }}</span>
     <span class="forge-record-owner">{{ $record.owner }}</span>
-    <span class="forge-status {{ if $tests }}forge-status-unknown{{ else }}forge-status-pending{{ end }}">{{ if not $.data.verification }}Mapping unavailable{{ else if not $tests }}Unmapped{{ else }}{{ len $tests }} logical tests{{ end }}</span>
+    <span class="forge-status forge-status-{{ $state }}">{{ $label }}</span>
   </summary>
   <div class="forge-record-body">
     <p>{{ $record.method }}</p>
     <p><strong>Acceptance criteria</strong></p>
     <ul>{{ range $record.criteria }}<li>{{ . }}</li>{{ end }}</ul>
+    <p>Verification ID: <code>{{ $record.id }}</code></p>
     <p>Verifies: {{ range $record.verifies }}<code>{{ . }}</code> {{ end }}</p>
     {{ range $tests }}
       <p>{{ with .source_link }}<a href="{{ . }}">{{ end }}<code>{{ .id }}</code>{{ if .source_link }}</a>{{ end }}</p>

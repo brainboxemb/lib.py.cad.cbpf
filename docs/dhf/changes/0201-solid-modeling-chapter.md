@@ -80,3 +80,12 @@ from accepted release, and retain every qualification field inside the
 source disclosure. Do not edit the shared history stylesheet. Extend the
 render audit to reject technical IDs in headings or misleading provenance.
 Repeat source-only Hugo and full preview checks at the corrected head.
+
+Content comparison of the actual chapter with the existing qualified
+family pages found two default examples selected in global operation order
+instead of authored family API order (Tube and finite extrusion). Preserve
+the canonical family order and guide override; independently audit the
+actual rendered Python code against canonical inputs. Use readable record
+titles with visible stable IDs in the detail panels, and show observed
+case outcome counts rather than equating a mapping with passed tests.
+This remains presentation only; existing family/API links stay available.

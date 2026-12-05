@@ -65,6 +65,13 @@ def audit_chapters(data: Path, public: Path, chapter: Path) -> None:
             raise ValueError(
                 f"Controlled record IDs in navigation headings: {parser.record_headings}"
             )
+        expected_examples = primary_examples(payload, keys)
+        actual_examples = {
+            key: "".join(parts).rstrip("\n")
+            for key, parts in parser.examples.items()
+        }
+        if actual_examples != expected_examples:
+            raise ValueError(f"Canonical chapter examples differ: {lane}")
         for field in ("step", "source_sha", "qualification"):
             if payload[field] not in text:
                 raise ValueError(f"Missing chapter provenance {field}: {lane}")
@@ -98,21 +105,64 @@ def expected_records(specs: dict[str, Any], keys: list[str]) -> set[str] | None:
     return ids
 
 
+def primary_examples(payload: dict[str, Any], keys: list[str]) -> dict[str, str]:
+    """Independently select canonical examples in authored family API order."""
+    operations = {item["id"]: item for item in payload.get("operations", [])}
+    families = {item["key"]: item for item in payload["specifications"]["families"]}
+    examples = {}
+    for key in keys:
+        family = families[key]
+        selected = [operations[api] for api in family["api"] if api in operations]
+        preferred = family.get("guide", {}).get("example_api")
+        primary = next(
+            (item for item in selected if item["id"] == preferred),
+            selected[0] if selected else None,
+        )
+        if primary and primary["examples"]:
+            examples[key.replace("/", "-")] = primary["examples"][0]["code"].rstrip(
+                "\n"
+            )
+    return examples
+
+
 class _Anchors(HTMLParser):
     def __init__(self) -> None:
         """Collect HTML anchor identities."""
         super().__init__()
         self.ids: Counter[str] = Counter()
         self.record_headings: list[str] = []
+        self.examples: dict[str, list[str]] = {}
+        self._family: str | None = None
+        self._capture = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         """Count each rendered anchor."""
-        if identifier := dict(attrs).get("id"):
+        attributes = dict(attrs)
+        if tag == "section" and "forge-specification-family" in (
+            attributes.get("class") or ""
+        ).split():
+            self._family = attributes.get("aria-labelledby")
+        if tag == "pre" and self._family is not None:
+            self.examples.setdefault(self._family, [])
+            self._capture = True
+        if identifier := attributes.get("id"):
             self.ids[identifier] += 1
             if tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and identifier.startswith(
                 _PREFIXES
             ):
                 self.record_headings.append(identifier)
+
+    def handle_endtag(self, tag: str) -> None:
+        """End capture at the example block or family boundary."""
+        if tag == "pre":
+            self._capture = False
+        elif tag == "section":
+            self._family = None
+
+    def handle_data(self, data: str) -> None:
+        """Collect the actual highlighted Python code as plain text."""
+        if self._capture and self._family is not None:
+            self.examples[self._family].append(data)
 
 
 if __name__ == "__main__":

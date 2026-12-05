@@ -1,9 +1,15 @@
 {{ $family := .family }}
 {{ $data := .data }}
 {{ $guide := default (dict) $family.guide }}
-<section aria-labelledby="{{ replace $family.key "/" "-" }}">
+<section class="forge-specification-family" aria-labelledby="{{ replace $family.key "/" "-" }}">
   <h2 id="{{ replace $family.key "/" "-" }}">{{ $family.title }}</h2>
-  {{ $operations := where $data.operations "id" "in" $family.api }}
+  {{/* The canonical family API order determines the default example. */}}
+  {{ $operations := slice }}
+  {{ range $api := $family.api }}
+    {{ with where $data.operations "id" $api }}
+      {{ $operations = $operations | append (index . 0) }}
+    {{ end }}
+  {{ end }}
   {{ $primary := dict }}
   {{ with $operations }}{{ $primary = index . 0 }}{{ end }}
   {{ with $family.guide }}{{ with .example_api }}
@@ -22,9 +28,9 @@
     {{ with $example.artifacts }}<ul>{{ range $label, $url := . }}<li><a href="{{ $url }}">{{ $label }}</a></li>{{ end }}</ul>{{ end }}
   {{ end }}
   <h3 id="{{ replace $family.key "/" "-" }}-behavior">Expected behavior</h3>
-  <table><thead><tr><th>Identity</th><th>Contract</th></tr></thead><tbody>
+  <table><thead><tr><th>Behavior</th><th>What Forge must do</th></tr></thead><tbody>
   {{ range $family.specifications }}
-    <tr id="{{ lower .id }}"><td><code>{{ .id }}</code></td><td>{{ .statement }}</td></tr>
+    <tr id="{{ lower .id }}"><td><strong>{{ partial "forge/record-title.html" . }}</strong><br><code>{{ .id }}</code></td><td>{{ .statement }}</td></tr>
   {{ end }}
   </tbody></table>
   {{ with .backends }}
@@ -32,7 +38,7 @@
     <summary>Backend specification ({{ len . }})</summary>
     <div class="forge-details-body">
     {{ range . }}
-      <p class="forge-contract-anchor" id="{{ lower .id }}"><code>{{ .id }}</code> · {{ .backend }}</p>
+      <p class="forge-contract-anchor" id="{{ lower .id }}">{{ partial "forge/record-title.html" . }} · {{ .backend }}<br><code>{{ .id }}</code></p>
       <p>{{ .statement }}</p>
       <p>Realizes: {{ range .realizes }}<code>{{ . }}</code> {{ end }}</p>
     {{ end }}

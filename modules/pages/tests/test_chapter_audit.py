@@ -5,7 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.pages.chapter_audit import audit_chapters, expected_records
+from forge_dev_tools.pages.chapter_audit import (
+    audit_chapters,
+    expected_records,
+    primary_examples,
+)
 
 SPECS = {
     "families": [
@@ -32,6 +36,22 @@ def test_expected_records_use_canonical_relations() -> None:
         "VER-API",
     }
     assert expected_records(SPECS, ["features/loft"]) is None
+
+
+def test_primary_example_preserves_family_api_order_and_guide() -> None:
+    family = {**SPECS["families"][0], "api": ["second", "first"]}
+    operations = [
+        {"id": "first", "examples": [{"code": "first()\n"}]},
+        {"id": "second", "examples": [{"code": "second()\n"}]},
+    ]
+    payload = {"specifications": {"families": [family]}, "operations": operations}
+    assert primary_examples(payload, ["primitives3d/box"]) == {
+        "primitives3d-box": "second()"
+    }
+    family["guide"] = {"example_api": "first"}
+    assert primary_examples(payload, ["primitives3d/box"]) == {
+        "primitives3d-box": "first()"
+    }
 
 
 def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -> None:
