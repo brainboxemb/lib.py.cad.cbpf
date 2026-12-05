@@ -116,17 +116,6 @@ def imported_component_calls(
     return tuple(candidates)
 
 
-def _component_base_call(value: ast.expr | None) -> ast.Call | None:
-    """Unwrap only documented presentation methods on the explicit receiver."""
-    while (
-        isinstance(value, ast.Call)
-        and isinstance(value.func, ast.Attribute)
-        and value.func.attr in ("with_material", "with_appearance")
-    ):
-        value = value.func.value
-    return value if isinstance(value, ast.Call) else None
-
-
 def module_writes(tree: ast.Module) -> dict[str, list[int]]:
     """Locate writes in the module scope, including control-flow targets."""
     writes: dict[str, list[int]] = {}
@@ -151,6 +140,17 @@ def module_writes(tree: ast.Module) -> dict[str, list[int]]:
 
     visit(tree)
     return writes
+
+
+def _component_base_call(value: ast.expr | None) -> ast.Call | None:
+    """Unwrap only documented presentation methods on the explicit receiver."""
+    while (
+        isinstance(value, ast.Call)
+        and isinstance(value.func, ast.Attribute)
+        and value.func.attr in ("with_material", "with_appearance")
+    ):
+        value = value.func.value
+    return value if isinstance(value, ast.Call) else None
 
 
 def _root_call(
