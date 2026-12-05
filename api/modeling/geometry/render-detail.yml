@@ -1,0 +1,27 @@
+id: geometry.render-detail
+symbol: forge.RenderDetail
+group: Geometric values
+value_type: enum
+description: Author-selected geometric representation of a component. The model defines what each level means; Forge does not simplify geometry automatically or create a live native parameter.
+values:
+  - name: BASIC
+    value: basic
+    description: Use the simplified geometric representation.
+  - name: DETAILED
+    value: detailed
+    description: Include the additional geometry authored by the model.
+usage:
+  - description: Select the representation of one purchased component.
+    code: |
+      from forge import Box, RenderDetail, component
+
+      @component
+      class PurchasedPart:
+          render_detail = RenderDetail.BASIC
+
+          def build(self):
+              Box(20, 10, 5)
+              if self.render_detail == RenderDetail.DETAILED:
+                  Box(2, 2, 1).move(x=5, z=3)
+
+      model = PurchasedPart(render_detail=RenderDetail.DETAILED)

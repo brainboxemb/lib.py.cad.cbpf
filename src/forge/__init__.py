@@ -70,6 +70,7 @@ from forge.ir.component import OccurrenceDatum
 from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
+from forge.shared.render_detail import RenderDetail
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -153,6 +154,7 @@ __all__ = [
     "SlotOverall2D",
     "Text2D",
     "Reference",
+    "RenderDetail",
     "Sketch",
     "SketchPattern",
     "SketchProfileSelection",
