@@ -5,7 +5,12 @@ import json
 import pytest
 
 
-def test_fresh_mirrored_instances_and_variants(native_case, forge_session, native_query):
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-INSTANCE-NATIVE", id="TEST-OCCURRENCE-INSTANCE-NATIVE"
+)
+def test_fresh_mirrored_instances_and_variants(
+    native_case, forge_session, native_query
+):
     """Given: A mirrored definition, fresh instances, a copy and a variant.
     When: Author after a rotated placement, save, reopen and edit shared height.
     Then: Preserve shared native ownership, independent poses and presentation.
@@ -49,7 +54,9 @@ other = BluePart.instance(5, name="Other").at(y=-30)
         _verify_variants(fresh, backend, native_query, red, blue, right, linked, 4)
         for height in (6, 4):
             edit = native_query(
-                backend, "parameters.change", {"name": "height_mm", "expression": height}
+                backend,
+                "parameters.change",
+                {"name": "height_mm", "expression": height},
             )
             assert edit["errors"] == []
             _verify_variants(
@@ -57,6 +64,9 @@ other = BluePart.instance(5, name="Other").at(y=-30)
             )
 
 
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-INSTANCE-EDITABLE", id="TEST-OCCURRENCE-INSTANCE-EDITABLE"
+)
 def test_fresh_instances_after_editable_pose_and_atomic_edits(
     native_case, forge_session, native_query
 ):
@@ -104,7 +114,9 @@ third = Part.instance(height).at(y=20)
         ):
             edit = native_query(backend, "parameters.change", arguments)
             assert edit["errors"] == []
-            _verify_editable(fresh, backend, native_query, part, copies, height, spacing)
+            _verify_editable(
+                fresh, backend, native_query, part, copies, height, spacing
+            )
             telemetry.append({"stage": stage, "request": arguments, "response": edit})
             saved = output / f"{stage}.sc"
             fresh.save(saved)
@@ -173,7 +185,10 @@ def _verify_variants(forge, backend, query, red, blue, right, linked, height):
 def _verify_editable(forge, backend, query, part, copies, height, spacing):
     table = query(backend, "parameters.list", {"filter": "user"})
     assert table["cycles"] == []
-    assert {row["name"] for row in table["parameters"]} == {"height_mm", "spacing_mm"}
+    values = {row["name"]: row for row in table["parameters"]}
+    assert set(values) == {"height_mm", "spacing_mm"}
+    assert values["height_mm"]["value"] == pytest.approx(height)
+    assert values["spacing_mm"]["value"] == pytest.approx(spacing)
     nodes = {
         item["id"]: item for item in query(backend, "component.list", {})["components"]
     }

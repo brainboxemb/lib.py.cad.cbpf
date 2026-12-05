@@ -4,6 +4,8 @@ import math
 
 import pytest
 
+from forge import Face, Faces, ForgeError
+
 _BASE = """
 from forge import Anchor, Box, Circle2D, Cylinder, Faces, Rectangle2D, Sketch
 
@@ -155,6 +157,8 @@ def _verify(forge, backend, query, kind, height, px, py, wall=2, port=False):
         base_volume = 24 * outer - (24 - wall) * inner
         if port:
             base_volume -= 40 * wall
+            sketch = query(backend, "sketch.inspect", {"sketch": "Port"})
+            assert sketch["plane"]["origin"][1] == pytest.approx(-33)
         x0, y0 = -39, -24.5
     else:
         assert body.name == "Plate"
@@ -193,6 +197,7 @@ def _verify(forge, backend, query, kind, height, px, py, wall=2, port=False):
     assert [hit["point"][2] for hit in hits] == pytest.approx(heights * 4)
 
 
+@pytest.mark.verifies("VER-SHELL-ADDITIVE-LINEAGE", id="TEST-SHELL-ADDITIVE-LINEAGE")
 def test_shell_face_after_applied_additive_pattern(
     native_case, native_query, forge_session
 ):
@@ -213,7 +218,8 @@ plate = plate - port.extrude(-wall_mm)
     output, command = native_case("shell_face_after_additive_pattern")
     design = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
-        result = forge.execute(forge.load_model(source, filename="tray_port.py"))
+        model = forge.load_model(source, filename="tray_port.py")
+        result = forge.execute(model)
         assert result.created_bodies == ("Tray",)
         commands = [item.to_dict() for item in backend.last_commands]
         cuts = [
@@ -224,6 +230,19 @@ plate = plate - port.extrude(-wall_mm)
         ]
         assert len(cuts) == 1
         assert cuts[0]["params"]["targets"] == ["Tray"]
+        owner = model.objects[0]
+        for selector, axis, coordinate in (
+            (Faces.OUTER_FRONT, 1, -33),
+            (Faces.OUTER_RIGHT, 0, 47.5),
+            (Faces.OUTER_BOTTOM, 2, 0),
+            (Faces.RIM_TOP, 2, 24),
+        ):
+            face = backend._resolve_face(Face(owner, selector), "Tray")
+            assert face.exact and face.name
+            assert face.point[axis] == pytest.approx(coordinate)
+        with pytest.raises(ForgeError) as caught:
+            backend._resolve_face(Face(owner, Faces.INNER_BOTTOM), "Tray")
+        assert caught.value.code == "AMBIGUOUS_FACE"
         _verify(forge, backend, native_query, "tray-annulus", 4, 58, 49, port=True)
         forge.save(design)
     with forge_session(output, command, "reopen-session.json") as (fresh, backend):

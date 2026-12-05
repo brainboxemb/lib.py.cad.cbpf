@@ -7,6 +7,9 @@ from forge.frontend.authoring import collect_roots
 from forge.ir.component import ComponentIR, OccurrenceIR
 
 
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-INSTANCE-REUSE", id="TEST-OCCURRENCE-INSTANCE-REUSE"
+)
 def test_instances_share_canonical_arguments_but_not_placement():
     """Given: A placed first instance and equivalent or distinct arguments.
     When: Instantiate and copy the definition.
@@ -37,6 +40,7 @@ def test_instances_share_canonical_arguments_but_not_placement():
     assert ordinary.to_ir() is not first_ir
 
 
+@pytest.mark.verifies("VER-PRES-IMMUTABLE-FACTORY", id="TEST-PRES-IMMUTABLE-FACTORY")
 def test_variants_are_immutable_and_normalized():
     """Given: Independent material and color variants.
     When: Instantiate equivalent Red variants, Blue and the original.
