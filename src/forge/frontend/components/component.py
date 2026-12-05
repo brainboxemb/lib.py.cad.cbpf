@@ -11,6 +11,7 @@ from types import TracebackType
 from typing import TypeVar, overload
 
 from forge.frontend.authoring import (
+    active_owner_roots,
     collect_component,
     register,
     register_placement,
@@ -28,18 +29,23 @@ from forge.frontend.parameters import Parameter, Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
 from forge.frontend.transformations.rotation import rotation_arguments
+from forge.ir.assembly_placement import resolve_relative
 from forge.ir.component import (
     ComponentIR,
+    OccurrenceDatum,
     OccurrenceIR,
+    OwnerObject,
     PlacementIR,
+    RelativePlacementIR,
     definition_of,
     label_of,
     occurrence_label,
 )
 from forge.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from forge.ir.presentation import MaterialIR, rgb_color
+from forge.ir.shape import ShapeIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Axis
+from forge.shared.geometry import Anchor, Axis
 from forge.shared.geometry.vector import Vector
 
 
@@ -199,6 +205,29 @@ class Component:
         """Find a named direct child without changing its placement."""
         return ChildReference((self.to_ir(),)).child(name)
 
+    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
+        """Select an authored cardinal datum on one exact local final body."""
+        return _datum((self.to_ir(),), anchor, body)
+
+    def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Component:
+        """Align parallel datum planes without rotating or joining occurrences."""
+        _relative_place(self, "align", target, child)
+        return self
+
+    def on(
+        self,
+        target: OccurrenceDatum,
+        *,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        child: OccurrenceDatum | None = None,
+    ) -> Component:
+        """Place a local bottom datum on another occurrence, without a joint."""
+        if child is None:
+            child = self.datum(Anchor.BOTTOM)
+        _relative_place(self, "on", target, child, x, y)
+        return self
+
     def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Component:
         """Translate this placement in parent axes, in mm."""
         _place(self, "move", (x, y, z))
@@ -318,6 +347,29 @@ class Occurrence:
     def child(self, name: str) -> ChildReference:
         """Find a named direct child in this occurrence path."""
         return ChildReference((self._intent,)).child(name)
+
+    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
+        """Select an authored cardinal datum on one exact local final body."""
+        return _datum((self.to_ir(),), anchor, body)
+
+    def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Occurrence:
+        """Align parallel datum planes without rotating or joining occurrences."""
+        _relative_place(self, "align", target, child)
+        return self
+
+    def on(
+        self,
+        target: OccurrenceDatum,
+        *,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        child: OccurrenceDatum | None = None,
+    ) -> Occurrence:
+        """Place a local bottom datum on another occurrence, without a joint."""
+        if child is None:
+            child = self.datum(Anchor.BOTTOM)
+        _relative_place(self, "on", target, child, x, y)
+        return self
 
     def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Occurrence:
         """Translate this placement in parent axes, in mm."""
@@ -455,6 +507,10 @@ class ChildReference:
         """Resolve one named cut in this child's shared definition."""
         return feature_reference(definition_of(self.path[-1]).objects, name)
 
+    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
+        """Select a cardinal datum through this exact semantic occurrence path."""
+        return _datum(self.path, anchor, body)
+
     def child(self, name: str) -> ChildReference:
         """Select exactly one direct child by semantic name."""
         matches = [
@@ -566,6 +622,59 @@ def _component_factory(
 
     mark_component_factory(factory)
     return factory
+
+
+def _datum(
+    path: tuple[ComponentIR | OccurrenceIR, ...], anchor: Anchor, body: str | None
+) -> OccurrenceDatum:
+    candidates = [
+        item
+        for item in definition_of(path[-1]).objects
+        if isinstance(item, ShapeIR) and (body is None or item.name == body)
+    ]
+    if len(candidates) != 1:
+        raise ForgeError(
+            "INVALID_OCCURRENCE_DATUM",
+            f"Expected one final body for the datum; found {len(candidates)}.",
+            "model_definition",
+        )
+    return OccurrenceDatum(path, candidates[0], anchor)
+
+
+def _relative_place(
+    receiver: Component | Occurrence,
+    mode: str,
+    support: OccurrenceDatum,
+    child: OccurrenceDatum,
+    x: Scalar = 0,
+    y: Scalar = 0,
+) -> None:
+    if active_sketch() is not None:
+        raise ForgeError(
+            "INVALID_PLACEMENT_TARGET",
+            "Place occurrences outside a Sketch.",
+            "model_definition",
+        )
+    require_copy_source(receiver)
+    relative = RelativePlacementIR(
+        mode, support, child, (dimension_value(x), dimension_value(y))
+    )
+    if relative.child.path[0] is not receiver.to_ir():
+        raise ForgeError(
+            "INVALID_OCCURRENCE_DATUM",
+            "Child datum must belong to the receiving occurrence.",
+            "model_definition",
+        )
+    objects: list[OwnerObject] = []
+    for obj in active_owner_roots():
+        if isinstance(obj, Component) and obj._intent is not None:
+            objects.append(obj._intent)
+        elif isinstance(obj, Occurrence):
+            objects.append(obj.to_ir())
+        elif isinstance(obj, PlacementIR):
+            objects.append(obj)
+    action = resolve_relative(relative, tuple(objects))
+    register_placement(receiver, action)
 
 
 def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
