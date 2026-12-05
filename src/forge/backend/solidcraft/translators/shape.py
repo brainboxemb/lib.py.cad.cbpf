@@ -5,9 +5,15 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from forge.backend.core.references import local_owner_orientation
-from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
+from forge.backend.solidcraft.commands import (
+    CombineCommand,
+    Command,
+    CylinderCommand,
+    MoveCommand,
+)
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from forge.backend.solidcraft.commands.extrude import ExtrudeCommand
 from forge.backend.solidcraft.commands.hole import HoleCommand
 from forge.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
@@ -481,11 +487,7 @@ class ShapeTranslator:
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             if geometry.operation_ref is not None:
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Native lowering for this applied pattern source is not qualified.",
-                    "backend_translation",
-                )
+                _validate_additive_pattern(geometry)
             if parent != (0, 0, 0) or shape.position != (0, 0, 0):
                 raise _copy_error("Pattern requires an unshifted owner-local source.")
             source = self._realize(geometry.source, parent, commands, copies)
@@ -505,6 +507,18 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Missing exact applied operation in native history."
                     )
+                if geometry.operation_ref is not None:
+                    if len(feature_indices) != 1:
+                        raise _unqualified_pattern()
+                    seed = commands[feature_indices[0]]
+                    if (
+                        feature_indices[0] != source
+                        or seed.tool is not None
+                        or seed.target is None
+                        or not isinstance(seed.command, (CylinderCommand, ExtrudeCommand))
+                        or seed.command.operation != "join"
+                    ):
+                        raise _unqualified_pattern()
                 if len(feature_indices) > 1 and geometry.kind != "rectangular":
                     raise _copy_error(
                         "Composed cut patterns require a rectangular pattern."
@@ -1107,6 +1121,39 @@ class _CopyPlan:
                 self.names.add(candidate)
                 return candidate
             index += 1
+
+
+def _unqualified_pattern() -> ForgeError:
+    return ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Native lowering for this applied pattern source is not qualified.",
+        "backend_translation",
+    )
+
+
+def _validate_additive_pattern(pattern: BodyPatternIR) -> None:
+    """Bound new selectors to immediate native rectangular additive features."""
+    selected = pattern.feature_source()
+    applied = selected.geometry
+    if (
+        pattern.kind != "rectangular"
+        or selected is not pattern.source
+        or not isinstance(applied, BooleanIR)
+        or applied.operation != "join"
+    ):
+        raise _unqualified_pattern()
+    tool = applied.right.geometry
+    if isinstance(tool, CylinderIR):
+        return
+    if (
+        isinstance(tool, ExtrudeIR)
+        and not tool.through_all
+        and isinstance(tool.source, SketchIR)
+        and isinstance(tool.source.plane, Face)
+        and tool.source.plane.owner is applied.left
+    ):
+        return
+    raise _unqualified_pattern()
 
 
 def _composed_cut_leaves(

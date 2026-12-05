@@ -9,8 +9,8 @@ from forge.shared.diagnostics import ForgeError
 
 
 def test_new_selector_fails_closed_before_native_lowering():
-    """Given: A neutral applied join selected by a receiver-spine offset.
-    When: Plan the pattern before native realization support is implemented.
+    """Given: An unqualified additive box join selected by receiver-spine offset.
+    When: Plan a pattern outside the supported native capability.
     Then: Report an explicit backend error instead of a whole-body pattern.
     """
     base = ShapeIR(BoxIR(30, 20, 6))

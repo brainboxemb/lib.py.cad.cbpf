@@ -5,9 +5,12 @@ import pytest
 from forge.backend.solidcraft.commands.combine import CombineCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.ir.extrude import ExtrudeIR
 from forge.ir.primitives3d import BoxIR, CylinderIR
-from forge.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
+from forge.ir.shape import BodyPatternIR, BooleanIR, Face, ShapeIR
+from forge.ir.sketch import Rectangle2DIR, SketchIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Faces
 
 
 def test_named_and_direct_pattern_select_same_exact_native_command():
@@ -69,3 +72,42 @@ def test_named_composite_cut_retains_existing_native_combine_plan():
     )
     with pytest.raises(ForgeError, match="Patterned composite cuts"):
         ShapeTranslator().translate_shape(direct)
+
+
+@pytest.mark.parametrize("kind", ["cylinder", "extrude"])
+def test_additive_pattern_binds_one_native_join(kind):
+    """Given: A direct additive primitive or face-attached extrusion.
+    When: Plan a rectangular pattern of the exact applied join.
+    Then: Bind one native feature without creating or combining tool bodies.
+    """
+    base = ShapeIR(BoxIR(60, 40, 8))
+    if kind == "cylinder":
+        tool = ShapeIR(CylinderIR(5, 6), position=(-10, -5, 6))
+    else:
+        sketch = SketchIR(
+            "Seed", Face(base, Faces.TOP), (Rectangle2DIR(5, 4, (-10, -5)),)
+        )
+        tool = ShapeIR(ExtrudeIR(sketch, 6))
+    applied = ShapeIR(BooleanIR(base, tool, "join"))
+    patterned = ShapeIR(
+        BodyPatternIR(
+            applied,
+            "rectangular",
+            (2, 2),
+            (20, 10),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_ref=0,
+        )
+    )
+    plan = ShapeTranslator().translate_shape(patterned)
+    assert len(plan) == 3
+    assert plan[1].target == 0
+    assert plan[1].tool is None
+    assert plan[1].pattern_source
+    assert plan[2].target == 1
+    command = plan[2].command
+    assert isinstance(command, PatternCommand)
+    assert command.feature_sources == (1,)
