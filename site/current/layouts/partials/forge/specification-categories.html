@@ -1,0 +1,27 @@
+{{/* Preserve authored family order and legacy category titles. */}}
+{{ $state := newScratch }}
+{{ $state.Set "titles" (dict) }}
+{{ $state.Set "children" (dict) }}
+{{ range .operations }}
+  {{ range .categories }}
+    {{ $state.SetInMap "titles" .id .title }}
+  {{ end }}
+{{ end }}
+{{ range $family := .specifications.families }}
+  {{ $parts := split $family.key "/" }}
+  {{ range $depth, $part := $parts }}
+    {{ if gt $depth 0 }}
+      {{ $parent := delimit (first $depth $parts) "/" }}
+      {{ $child := delimit (first (add $depth 1) $parts) "/" }}
+      {{ $title := $family.title }}
+      {{ if lt (add $depth 1) (len $parts) }}
+        {{ $title = default (title (replace $part "-" " ")) (index ($state.Get "titles") $child) }}
+      {{ end }}
+      {{ $entries := default (slice) (index ($state.Get "children") $parent) }}
+      {{ if not (where $entries "slug" $part) }}
+        {{ $state.SetInMap "children" $parent ($entries | append (dict "slug" $part "title" $title)) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return (dict "titles" ($state.Get "titles") "children" ($state.Get "children")) }}
