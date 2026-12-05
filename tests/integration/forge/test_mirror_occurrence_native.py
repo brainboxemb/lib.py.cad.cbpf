@@ -59,3 +59,54 @@ part.copy().at(x=-50, y=30, z=10, rotation=(0, 0, 0))
         assert right.minimum == pytest.approx((47, 7, 8))
         assert right.maximum == pytest.approx((53, 17, 12))
         forge.save(output / "model.sc")
+
+
+@pytest.mark.verifies(
+    "VER-BMIRROR-DEPENDENT-NATIVE", id="TEST-BMIRROR-DEPENDENT-NATIVE"
+)
+def test_dependent_mirror_removal_with_appearance(
+    native_case, forge_session, native_query
+):
+    """Given: A nested component with two live bodies and an offset mirrored body.
+    When: Apply appearance, remove the source, then reopen and edit thickness.
+    Then: The exact mirror and independent body survive with correct geometry.
+    """
+    source = """
+from forge import Box, Component, Parameter, Plane
+height = Parameter("height_mm", 4)
+with Component("Assembly"):
+    with Component("Part"):
+        Box(3, 3, 2, name="Other").move(x=20)
+        Box(10, 6, height, name="Plate").move(x=8).mirror(
+            Plane.YZ
+        ).with_appearance("#B80D0A")
+"""
+    output, command = native_case("dependent_mirror_removal")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(forge.load_model(source, filename="mirror.py"))
+        assert set(result.created_bodies) == {"Other", "Plate"}
+        commands = [item.to_dict()["command"] for item in backend.last_commands]
+        assert commands.index("solid.mirror") < commands.index("solid.remove")
+        _verify_dependent_mirror(forge, 4)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_dependent_mirror(fresh, 4)
+        edit = native_query(
+            backend, "parameters.change", {"name": "height_mm", "expression": 6}
+        )
+        assert edit["errors"] == []
+        _verify_dependent_mirror(fresh, 6)
+
+
+def _verify_dependent_mirror(forge, height):
+    bodies = sorted(forge.measure(), key=lambda body: body.minimum[0])
+    mirror, other = bodies
+    assert mirror.closed and other.closed
+    assert mirror.volume_mm3 == pytest.approx(60 * height)
+    assert mirror.minimum == pytest.approx((-13, -3, -height / 2))
+    assert mirror.maximum == pytest.approx((-3, 3, height / 2))
+    assert other.volume_mm3 == pytest.approx(18)
+    assert other.minimum == pytest.approx((18.5, -1.5, -1))
+    assert other.maximum == pytest.approx((21.5, 1.5, 1))

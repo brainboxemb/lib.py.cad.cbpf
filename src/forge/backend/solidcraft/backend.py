@@ -997,12 +997,23 @@ class SolidCraftBackend(Backend):
                 ):
                     raise self._invalid("Native copy did not preserve requested name.")
             else:
+                dependent = None
+                if (
+                    isinstance(command, RemoveCommand)
+                    and index > 0
+                    and isinstance(plan[index - 1].command, MirrorCommand)
+                    and plan[index - 1].target == step.target
+                ):
+                    # Native removal can rebuild the immediately preceding mirror.
+                    # Only that exact observed surviving body may be reported changed.
+                    dependent = execution.operand(index - 1)
                 identities = self._result_bodies(
                     response,
                     target,
                     tool,
                     live,
                     isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
+                    dependent=dependent,
                 )
             if isinstance(command, AlignCommand):
                 if (
@@ -1712,6 +1723,8 @@ class SolidCraftBackend(Backend):
         tool: str | None,
         live: Set[str],
         move: bool,
+        *,
+        dependent: str | None = None,
     ) -> tuple[str, ...]:
         created = response.get("created_bodies")
         changed = response.get("changed_bodies")
@@ -1735,8 +1748,20 @@ class SolidCraftBackend(Backend):
             result = tuple(created)
         else:
             allowed = {target} if tool is None else {target, tool}
+            changed_allowed = {target}
+            if dependent is not None:
+                if (
+                    dependent == target
+                    or dependent not in live
+                    or tool is not None
+                    or move
+                    or removed != [target]
+                    or created
+                ):
+                    raise SolidCraftBackend._invalid("Invalid dependent mirror removal.")
+                changed_allowed.add(dependent)
             if (
-                not set(changed) <= {target}
+                not set(changed) <= changed_allowed
                 or not set(removed) <= allowed
                 or (tool is not None and tool not in removed)
                 or set(changed).intersection(removed)

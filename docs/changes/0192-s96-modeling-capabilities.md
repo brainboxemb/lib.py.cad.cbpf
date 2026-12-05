@@ -51,3 +51,11 @@ No consumer source changes or consumer-specific test gate. Retain all
 existing test identities and strict backend guards. Changes to the
 public API beyond this agreed package or broad new architecture require
 review. Knowledge #339 / DHF / Pages remain independent.
+
+## Implementation checkpoint — dependent mirror identity
+
+The existing plan already places RemoveCommand immediately after MirrorCommand
+for the same source. Bind only the prior observed live result as the allowed
+dependent change; retain the exact source-removal guard and all unrelated
+identity checks. No new planning metadata or global guard relaxation. A cheap
+response test and a nested component saved-edit regression cover the contract.
