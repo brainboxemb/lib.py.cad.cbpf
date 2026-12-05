@@ -125,14 +125,7 @@ def merge(repo, number, command):
 
 def qualify(repo, pr):
     """Use only the repository's ci.yml PR workflow and primary job."""
-    query = urlencode({
-        "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
-    })
-    runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
-    run = primary_run(runs, pr)
-    jobs = collection(
-        repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
-    )
+    run, jobs = primary_evidence(repo, pr)
     require_primary_job(jobs, run)
     # Bind the current synthetic merge tree to the reviewed base and head.
     commit = request(repo, f"git/commits/{exact_sha(pr['merge_commit_sha'])}")
@@ -141,6 +134,47 @@ def qualify(repo, pr):
     ]:
         raise Refused("Current PR test merge commit has different parents.")
     return exact_sha(commit["tree"]["sha"])
+
+
+def primary_evidence(repo, pr):
+    """Read only the primary workflow's exact PR run and current jobs."""
+    query = urlencode({
+        "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
+    })
+    runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
+    run = primary_run(runs, pr)
+    jobs = collection(
+        repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
+    )
+    return run, jobs
+
+
+def verify_live_context():
+    """Read-only integration check of GitHub metadata in a policy-changing PR."""
+    if os.environ["GITHUB_EVENT_NAME"] != "pull_request":
+        raise Refused("Live metadata test requires a pull_request event.")
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    pr = event["pull_request"]
+    repo = os.environ["GITHUB_REPOSITORY"]
+    run, jobs = primary_evidence(repo, pr)
+    if run["id"] != int(os.environ["GITHUB_RUN_ID"]):
+        raise Refused("Latest primary run is not this PR's current run.")
+    current = [job for job in jobs if job.get("name") == "qualify-read-only"]
+    if (
+        len(current) != 1
+        or current[0].get("run_id") != run["id"]
+        or current[0].get("run_attempt") != run["run_attempt"]
+    ):
+        raise Refused("GitHub did not expose current primary job identity.")
+    commit = request(repo, f"git/commits/{exact_sha(os.environ['GITHUB_SHA'])}")
+    if [p["sha"] for p in commit["parents"]] != [
+        pr["base"]["sha"], pr["head"]["sha"],
+    ]:
+        raise Refused("The PR checkout does not match the reported base/head.")
+    print(
+        f"Live primary workflow metadata verified: run {run['id']}, "
+        f"attempt {run['run_attempt']}, PR #{pr['number']}."
+    )
 
 
 def merge_resolved(repo, number, command):
