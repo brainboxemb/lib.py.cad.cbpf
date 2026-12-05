@@ -37,3 +37,8 @@ class ImportedAssembly:
 def ordinary_helper():
     """A plain imported helper is not a decorated root."""
     return ImportedPart()
+
+
+def imported_box(length_mm=10, height_mm=5):
+    """An ordinary reusable model function; no Forge decorator needed."""
+    return Box(length_mm, length_mm / 2, height_mm * 2)
