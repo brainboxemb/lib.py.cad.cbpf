@@ -1,6 +1,6 @@
 # M1–M4 closeout review against S103 candidate
 
-Status: review record, not acceptance. Current candidate #512 at 653dde83b78ab1cdddb1eb2cb865ce604623b640, base accepted S102 8acccfc6, snapshot/step0102 3820a44b verified identical tree. Source gate 47567367170 at 5f671a93 passed 1429 unit, 69 integration, 281 tooling (9 skipped), 5 architecture and docs. Additional E1/E2 proof cases at current candidate are undergoing ready primary 47567965567. A green readiness-event job 47567822899 skipped qualification; it is not evidence. No new milestone allocation or capability claim before permanent and archive gates.
+Status: merged and permanently qualified M4; archive pending. #512 exact ready head 653dde83b78ab1cdddb1eb2cb865ce604623b640 and governed squash 34a58bbcce5ed5d637b11b762a2b4fa6c47a0db2 share tree 616791e376bd239b52a2415c98013e8617295d70. Primary 47567965567 and permanent 47568515147 both passed 1439 unit, 69 integration, 281 tooling (9 skipped), 5 architecture, 469 primary native. Both native runs used three workers with identical inventory. Primary 237.0 s / native 146.2 s, permanent 236.4 s / native 147.4 s. A green readiness-event job 47567822899 skipped qualification; it is not evidence (reported to #470/#374). No new milestone allocation or capability claim before archive.
 
 ## Original findings and actual ownership
 
@@ -12,11 +12,11 @@ Status: review record, not acceptance. Current candidate #512 at 653dde83b78ab1c
 | A4 response ownership | M2 S101 accepted | SolidCraft results.py owns normalized BodyResponse and validated local transition. Native executor owns queries and actual mutation; core/execution.py owns ledger. This is not native rollback. #494 counters separate. |
 | A5 datum/frame | M3 S102 accepted #510 | shared symbolic Pose, coordinates, cardinal Frame/Anchor, qualified primitive/extrude/loft support. Direct literal references and observed native faces remain intentionally distinct; not an assembly solver. |
 | A6 unit roles | M3 S102 accepted | dataclass field-owned unit_role and identity/role-aware generic traversal; no concrete geometry dispatch in parameter_units.py. |
-| A7 paths and sketch capability | M4 candidate #512 | per-element normalized segment; unchanged contour batching; shared text eligibility; red/green distinct declaration closure regression. Circle-only grid suppression and open chain support are not broadened. |
-| A8 plastic and Hole | M4 candidate | typed field-owned roles, neutral kind vs native wire mapping, option-specific applicability. Existing receiver rules unchanged; native Boss pattern limitation persists. |
-| A9 component/root binding | M4 candidate | shared exact ordered occurrence conversion and root value publication; existing instance/copy semantics remain separate; no generic component hierarchy. |
+| A7 paths and sketch capability | M4 merged #512 | per-element normalized segment; unchanged contour batching; shared text eligibility; red/green distinct declaration closure regression. Circle-only grid suppression and open chain support are not broadened. |
+| A8 plastic and Hole | M4 merged | typed field-owned roles, neutral kind vs native wire mapping, option-specific applicability. Existing receiver rules unchanged; native Boss pattern limitation persists. |
+| A9 component/root binding | M4 merged | shared exact ordered occurrence conversion and root value publication; existing instance/copy semantics remain separate; no generic component hierarchy. |
 
-M1 acceptance S98 3ae10e9d / 47548010284; M2 S101 af9402ea / 47562251321; M3 S102 8acccfc6 / 47565522405; M4 pending. Reconcile this table with final S103 evidence before closing #511 or this audit.
+M1 acceptance S98 3ae10e9d / 47548010284; M2 S101 af9402ea / 47562251321; M3 S102 8acccfc6 / 47565522405; M4 S103 merged 34a58bbc, permanent qualification passed, archive job 145827234799 pending. Final archive evidence still required before closing #511 or this audit.
 
 ## Package layout: distinguish responsibility from pathname
 
