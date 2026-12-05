@@ -140,7 +140,9 @@ def test_direct_scope_keeps_explicit_change_and_debug_relationships(capsys) -> N
     assert [row["id"] for row in case["verifications"]] == ["VER-BOX-NATIVE-GEOMETRY"]
     assert [row["id"] for row in case["specifications"]] == ["SPEC-BOX-GEOMETRY"]
     with capsys.disabled():
-        print(f"Direct scope {query}: family={len(a.encode())}, direct={len(b.encode())} bytes")
+        print(
+            f"Direct scope {query}: family={len(a.encode())}, direct={len(b.encode())} bytes"
+        )
 
 
 def test_source_and_parameterized_case_queries() -> None:
