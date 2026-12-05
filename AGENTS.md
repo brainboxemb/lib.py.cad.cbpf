@@ -14,10 +14,11 @@ Ordinary Markdown-only updates, including AGENTS.md, require no software build. 
 
 All PR merges must use the owner-authorized `/merge` command on the PR, handled
 by [Merge policy](.github/workflows/merge-policy.yml). Do not use the GitHub merge
-button, direct merge APIs, or direct ref updates as an alternative. The pinned
-shared `tool.cad.ci` policy chooses squash for temporary branches and merge commits
+button, direct merge APIs, or direct ref updates as an alternative. The repository-owned policy chooses squash for temporary branches and merge commits
 only for direct promotion/synchronization between configured permanent tracks.
-The policy verifies current-head checks and PR freshness and reports the result.
+It requires the successful primary `ci.yml / qualify-read-only` job for the exact
+PR head and base, and rechecks freshness. Pages and Extended are independent.
+See [the policy contract](.github/merge-policy/README.md).
 
 The workflow dispatches ordinary software qualification on the actual merged
 main/dev revision, not on Markdown-only merges. For a reviewed
