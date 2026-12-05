@@ -1,0 +1,24 @@
+{{ $record := .record }}
+{{ $tests := slice }}
+{{ with .data.verification }}
+  {{ range .tests }}{{ if in .verifies $record.id }}{{ $tests = $tests | append . }}{{ end }}{{ end }}
+{{ end }}
+<details class="forge-record" id="{{ lower $record.id }}">
+  <summary>
+    <span class="forge-record-title">{{ $record.id }}</span>
+    <span class="forge-record-owner">{{ $record.owner }}</span>
+    <span>{{ if not $.data.verification }}Mapping unavailable{{ else if not $tests }}Unmapped{{ else }}{{ len $tests }} logical tests{{ end }}</span>
+  </summary>
+  <div class="forge-record-body">
+    <p>{{ $record.method }}</p>
+    <p><strong>Acceptance criteria</strong></p>
+    <ul>{{ range $record.criteria }}<li>{{ . }}</li>{{ end }}</ul>
+    <p>Verifies: {{ range $record.verifies }}<code>{{ . }}</code> {{ end }}</p>
+    {{ range $tests }}
+      <p>{{ with .source_link }}<a href="{{ . }}">{{ end }}<code>{{ .id }}</code>{{ if .source_link }}</a>{{ end }}</p>
+      {{ with .cases }}
+      <ul>{{ range . }}<li><code>{{ .nodeid }}</code> — {{ .status }}{{ with .report_link }} · <a href="{{ . }}">Report</a>{{ end }}</li>{{ end }}</ul>
+      {{ else }}<p>Not collected.</p>{{ end }}
+    {{ end }}
+  </div>
+</details>

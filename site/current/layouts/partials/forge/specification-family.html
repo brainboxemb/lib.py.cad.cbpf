@@ -1,0 +1,46 @@
+{{ $family := .family }}
+{{ $data := .data }}
+<section aria-labelledby="{{ replace $family.key "/" "-" }}">
+  <h2 id="{{ replace $family.key "/" "-" }}">{{ $family.title }}</h2>
+  {{ $operations := where $data.operations "id" "in" $family.api }}
+  {{ $primary := dict }}
+  {{ with $operations }}{{ $primary = index . 0 }}{{ end }}
+  {{ with $family.guide }}{{ with .example_api }}
+    {{ with where $operations "id" . }}{{ $primary = index . 0 }}{{ end }}
+  {{ end }}{{ end }}
+  {{ with $family.guide.overview }}<p>{{ . }}</p>
+  {{ else }}{{ with $primary.summary }}<p>{{ . }}</p>{{ end }}{{ end }}
+  <p><a href="../{{ $family.key }}/">Detailed family reference</a></p>
+  {{ with $primary.examples }}
+    {{ $example := index . 0 }}
+    <h3 id="{{ replace $family.key "/" "-" }}-example">{{ default $example.name $family.guide.example_title }}</h3>
+    {{ with $family.guide.example_intro }}<p>{{ . }}</p>{{ end }}
+    {{ highlight $example.code "python" "" }}
+    {{ with $family.guide.example_result }}<p>{{ . }}</p>{{ end }}
+    {{ with $example.preview }}<p><img src="{{ . }}" alt="Native model preview" loading="lazy"></p>{{ end }}
+    {{ with $example.artifacts }}<ul>{{ range $label, $url := . }}<li><a href="{{ $url }}">{{ $label }}</a></li>{{ end }}</ul>{{ end }}
+  {{ end }}
+  <h3 id="{{ replace $family.key "/" "-" }}-behavior">Expected behavior</h3>
+  <table><thead><tr><th>Identity</th><th>Contract</th></tr></thead><tbody>
+  {{ range $family.specifications }}
+    <tr id="{{ lower .id }}"><td><code>{{ .id }}</code></td><td>{{ .statement }}</td></tr>
+  {{ end }}
+  </tbody></table>
+  {{ with .backends }}
+  <details class="forge-record">
+    <summary>Backend specification ({{ len . }})</summary>
+    <div class="forge-record-body">
+    {{ range . }}
+      <h4 id="{{ lower .id }}"><code>{{ .id }}</code> · {{ .backend }}</h4>
+      <p>{{ .statement }}</p>
+      <p>Realizes: {{ range .realizes }}<code>{{ . }}</code> {{ end }}</p>
+    {{ end }}
+    </div>
+  </details>
+  {{ end }}
+  <h3 id="{{ replace $family.key "/" "-" }}-verification">Verification evidence</h3>
+  <p>{{ len .verifications }} obligations. A declaration is not proof of completeness.</p>
+  {{ range .verifications }}
+    {{ partial "forge/verification-record.html" (dict "data" $data "record" .) }}
+  {{ end }}
+</section>

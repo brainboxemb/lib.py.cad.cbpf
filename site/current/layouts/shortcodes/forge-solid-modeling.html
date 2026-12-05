@@ -1,0 +1,43 @@
+{{ $data := index hugo.Data.forge.modeling .Page.Params.chapterLane }}
+{{ $chapter := hugo.Data.forge.solid_modeling }}
+<p>{{ $chapter.intro }}</p>
+<p><strong>{{ $data.step }}</strong> · {{ $data.qualification }}</p>
+<p>Qualified source: <code>{{ $data.source_sha }}</code></p>
+<p>Read the <a href="../../api/">API reference</a> for signatures or the
+<a href="../verification-matrix/">verification matrix</a> for all obligations.
+This pilot retains the original family detail pages.</p>
+{{ with $data.verification_warning }}<p><strong>{{ . }}</strong></p>{{ end }}
+{{ with $data.verification }}
+  {{ if or .exploratory (not .source_clean) }}<p><strong>Diagnostic evidence only (focused or dirty source).</strong></p>{{ end }}
+{{ else }}<p>No revision-bound test evidence available.</p>{{ end }}
+<nav aria-label="Chapter contents">
+  <h2 id="chapter-contents">Contents</h2>
+  <ul>
+    {{ range $key := $chapter.families }}
+      {{ $family := index (where $data.specifications.families "key" $key) 0 }}
+      <li><a href="#{{ replace $key "/" "-" }}">{{ $family.title }}</a></li>
+    {{ end }}
+  </ul>
+</nav>
+{{ $seen := newScratch }}
+{{ $seen.Set "ids" (slice) }}
+{{ range $key := $chapter.families }}
+  {{ $family := index (where $data.specifications.families "key" $key) 0 }}
+  {{ $ids := slice }}
+  {{ range $family.specifications }}{{ $ids = $ids | append .id }}{{ end }}
+  {{ $backends := slice }}
+  {{ range $data.specifications.backends }}
+    {{ if intersect .realizes $ids }}{{ $backends = $backends | append . }}{{ end }}
+  {{ end }}
+  {{ $targets := union $ids $family.api }}
+  {{ range $backends }}{{ $targets = $targets | append .id }}{{ end }}
+  {{ $verifications := slice }}
+  {{ range $data.specifications.verifications }}
+    {{ if intersect .verifies $targets }}{{ $verifications = $verifications | append . }}{{ end }}
+  {{ end }}
+  {{ range (union (union $family.specifications $backends) $verifications) }}
+    {{ if in ($seen.Get "ids") .id }}{{ errorf "Duplicate chapter record %s" .id }}{{ end }}
+    {{ $seen.Add "ids" (slice .id) }}
+  {{ end }}
+  {{ partial "forge/specification-family.html" (dict "data" $data "family" $family "backends" $backends "verifications" $verifications) }}
+{{ end }}

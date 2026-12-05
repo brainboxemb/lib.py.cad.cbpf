@@ -15,6 +15,7 @@ from forge_dev_tools.modeling_render import (
     render_reference,
 )
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.site_data import write_modeling_data
 from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
 
 
@@ -26,11 +27,13 @@ class SiteGenerator:
         self._source = source
         self._repo = f"https://github.com/{repository}/blob"
 
-    def generate(self, output: Path, history: Path | None = None) -> None:
+    def generate(
+        self, output: Path, history: Path | None = None, *, data_root: Path | None = None
+    ) -> None:
         """Generate current and independent per-lane history content roots."""
         history = history if history is not None else output.parent / "history-content"
         for lane, folder in (("main", output), ("dev", output / "dev")):
-            self._lane(lane, folder, history / lane)
+            self._lane(lane, folder, history / lane, data_root=data_root)
         self._pr_lane(output / "pr")
 
     def _pr_lane(self, folder: Path) -> None:
@@ -111,7 +114,9 @@ class SiteGenerator:
             folder / "steps/_index.md", "PR steps", "Candidate qualification evidence."
         )
 
-    def _lane(self, lane: str, folder: Path, history: Path) -> None:
+    def _lane(
+        self, lane: str, folder: Path, history: Path, *, data_root: Path | None = None
+    ) -> None:
         head = self._source.revision(f"refs/remotes/origin/{lane}")
         build = self._source.revision(f"refs/remotes/origin/build/{lane}")
         source_files = set(self._source.files(head)) if head else set()
@@ -172,6 +177,8 @@ class SiteGenerator:
             ]
             data = self._modeling_data(build, latest, evidence, head=head)
             if data is not None:
+                if data_root is not None:
+                    write_modeling_data(data_root, lane, data)
                 walkthroughs = _modeling_pages(folder, data)
                 revision = data.get("source_sha", "")
                 guide_source = self._source.revision(revision) if revision else None

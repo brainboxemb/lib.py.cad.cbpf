@@ -24,7 +24,7 @@ runs:
         fi
     - name: Generate Markdown
       shell: bash
-      run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
+      run: python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data
     - name: Generate candidate specification preview
       if: github.event_name == 'pull_request'
       env:
@@ -46,6 +46,7 @@ runs:
         fi
         python -m forge_dev_tools.pages.specification_preview --root . \
           --out build/site/content/candidate-specification-preview \
+          --data-out build/site/data \
           --repository "$GITHUB_REPOSITORY" "${args[@]}"
     - name: Render independent current and history roots
       shell: bash
