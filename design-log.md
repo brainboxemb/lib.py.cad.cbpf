@@ -23,8 +23,7 @@ Accepted S96: 4b84ba1b, snapshot 224c361d. Production reference
 First checkpoint candidate: named context, decorator, addition, root
 parameter tests and IR examples. Cheap qualification pending. No claim
 of native assembly qualification yet. Later checkpoints: native nested
-and linked-copy pose evidence, associative align/on, representative HUB75
-saved edits, complete API/native verification. Mechanical joints deferred.
+and linked-copy pose evidence, associative align/on, minimal generic assembly saved edits, complete API/native verification. Mechanical joints deferred. Actual HUB75 qualification belongs to the consumer, not Forge.
 
 Production uses an Assembly collection and explicit group names; DEV
 reuses existing nested component owners for named groups. Production's
