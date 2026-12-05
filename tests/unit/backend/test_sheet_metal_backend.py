@@ -162,8 +162,12 @@ def test_sheet_rule_collision_does_not_authorize_native_rule_edit():
     sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
     (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
     rule = step.sheet.rule
-    validate_new_sheet_rule(rule, {"rules": [{"rule": {"name": "Other"}, "values": {}}]})
+    validate_new_sheet_rule(
+        rule, {"rules": [{"rule": {"name": "Other"}, "values": {}}]}
+    )
     with pytest.raises(ForgeError, match="already exists"):
-        validate_new_sheet_rule(rule, {"rules": [{"rule": {"name": "rule"}, "values": {}}]})
+        validate_new_sheet_rule(
+            rule, {"rules": [{"rule": {"name": "rule"}, "values": {}}]}
+        )
     with pytest.raises(ForgeError, match="rule inventory"):
         validate_new_sheet_rule(rule, {"rules": [{}]})
