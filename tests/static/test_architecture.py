@@ -1175,7 +1175,9 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
             "forge.shared.geometry.frame",
         },
-        "backend/__init__.py": {
+        "backend/__init__.py": {"forge.backend.core.contracts"},
+        "backend/core/__init__.py": set(),
+        "backend/core/contracts.py": {
             "__future__",
             "typing",
             "forge.shared.logging",
