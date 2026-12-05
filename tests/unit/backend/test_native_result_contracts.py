@@ -75,7 +75,8 @@ def test_result_bodies_accept_exact_effects(
     Then: Retain the expected result without treating other owners as live.
     """
     assert (
-        result_bodies(response, target, tool, live, move, dependent=dependent) == expected
+        result_bodies(response, target, tool, live, move, dependent=dependent)
+        == expected
     )
 
 
