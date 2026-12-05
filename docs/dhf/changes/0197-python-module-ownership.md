@@ -37,3 +37,25 @@ installed wheel, CLI emitted software=true. Python 3.13.5/setuptools 82.0.1
 (no build isolation); repeat with CI's Python 3.12. Documentation candidate
 #469 is now policy-squashed at a617a3a4; synchronize without changing product
 or accepted archive, and keep permanent qualification independent.
+
+## Physical package boundaries
+
+S97 product fixtures import forge_dev_tools.native_batch. Preserve the existing
+import namespace and CLI entry points rather than changing frozen product
+tests or adding forwarding packages. Six independently installed distributions
+contribute disjoint paths to the PEP 420 forge_dev_tools namespace:
+common, verification, documentation, build, archive and pages. Each owns
+its own src, tests, pyproject and ci metadata; no root __init__.py that
+would mask other owners. CI and merge policy use their own standalone
+names. Actual declared distribution dependencies express the import graph.
+Move junit_identity to the pure common module, retaining the existing
+native_parallel import for clients. Keep the existing test ownership and
+assertions; map old tooling JUnit paths to new module paths explicitly.
+Do not use a generic tools package that silently includes all other owners.
+
+Install the selected local module distributions together for primary
+qualification; Pages installs only Pages and its documentation/verification/
+archive/common dependencies. Workflows which check out an older immutable
+source retain their original tools bootstrap. Use explicit module source
+paths where no install is needed. Move native-test-weights.json to build.
+Current and history Hugo roots remain under site, outside Python modules.
