@@ -1,3 +1,4 @@
+import os
 import subprocess
 from pathlib import Path
 
@@ -82,6 +83,68 @@ def test_publish_generated_branch(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError, match="build/pr: absent"):
         publish(repo, site, rendered)
     assert _git(origin, "rev-parse", "gh-pages") == before
+
+
+def test_publication_does_not_fetch_replaced_old_blobs(tmp_path: Path) -> None:
+    origin = tmp_path / "origin.git"
+    repo = tmp_path / "source"
+    site = tmp_path / "rendered"
+    fresh = tmp_path / "fresh"
+    _git(tmp_path, "init", "--bare", str(origin))
+    _git(origin, "config", "uploadpack.allowFilter", "true")
+    _git(tmp_path, "init", "-b", "main", str(repo))
+    _git(repo, "config", "user.name", "Test")
+    _git(repo, "config", "user.email", "test@example.invalid")
+    (repo / "source.txt").write_text("source", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "source")
+    _git(repo, "remote", "add", "origin", origin.as_uri())
+    _git(repo, "push", "-u", "origin", "main")
+    _git(repo, "push", "origin", "HEAD:dev")
+    _git(repo, "fetch", "origin")
+    for page in ("index.html", "dev/index.html", "pr/index.html"):
+        destination = site / page
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(page, encoding="utf-8")
+    (site / "old.html").write_text("unique removed page", encoding="utf-8")
+    publish(repo, site)
+    previous = _git(origin, "rev-parse", "gh-pages")
+    old_blob = _git(origin, "rev-parse", "gh-pages:old.html")
+    _git(
+        tmp_path,
+        "clone",
+        "--depth=1",
+        "--single-branch",
+        "-b",
+        "main",
+        origin.as_uri(),
+        str(fresh),
+    )
+    refs = {
+        "main": _git(origin, "rev-parse", "main"),
+        "dev": _git(origin, "rev-parse", "dev"),
+        "build/main": "",
+        "build/dev": "",
+        "build/pr": "",
+    }
+    (site / "old.html").unlink()
+    (site / "dev/index.html").write_text("New development", encoding="utf-8")
+    publish(fresh, site, refs)
+    new = _git(origin, "rev-parse", "gh-pages")
+    assert _git(origin, "rev-parse", "gh-pages^") == previous
+    assert _git(origin, "show", "gh-pages:dev/index.html") == "New development"
+    assert "old.html" not in _git(origin, "ls-tree", "--name-only", "gh-pages")
+    publish(fresh, site, refs)
+    assert _git(origin, "rev-parse", "gh-pages") == new
+    # Inspect the local object store without triggering lazy blob retrieval.
+    missing = subprocess.run(
+        ["git", "cat-file", "-e", old_blob],
+        cwd=fresh,
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+        capture_output=True,
+        check=False,
+    )
+    assert missing.returncode != 0, "Previous site blob was downloaded"
 
 
 def _git(repo: Path, *args: str) -> str:
