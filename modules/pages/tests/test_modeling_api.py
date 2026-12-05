@@ -10,7 +10,7 @@ from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bin
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.generator import _modeling_pages
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.mark.parametrize(

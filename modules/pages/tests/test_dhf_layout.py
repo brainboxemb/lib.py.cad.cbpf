@@ -13,7 +13,7 @@ from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.specifications import load_specifications
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:

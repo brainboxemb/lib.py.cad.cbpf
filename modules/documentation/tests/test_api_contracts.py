@@ -10,7 +10,7 @@ import pytest
 from forge_dev_tools.layout import discover_steps, step_name
 from forge_dev_tools.modeling_api import load_contract, validate_bindings
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def _contract_steps() -> list[Path]:
