@@ -37,6 +37,7 @@ from forge.backend.solidcraft.commands.naming import RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
+from forge.backend.solidcraft.commands.sheet_metal import SheetFlangeCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
@@ -82,6 +83,7 @@ from forge.backend.solidcraft.presentation import (
 from forge.backend.solidcraft.results import (
     feature_identity,
     result_bodies,
+    validate_sheet_rule,
     validate_transition,
     verify_body_owner,
 )
@@ -821,6 +823,18 @@ class SolidCraftBackend(Backend):
                 if target is None:
                     raise self._invalid("Missing absolute hole receiver.")
                 self._validate_hole_entry(target, command)
+            if step.sheet is not None:
+                if not isinstance(command, SheetFlangeCommand):
+                    raise self._invalid("Expected a sheet flange command.")
+                rule = step.sheet.rule
+                self._last_commands += (rule,)
+                response = self._payload(session.call("execute", rule.to_dict()))
+                validate_sheet_rule(rule, response)
+                sketch_id, _, _, _ = self._create_sketch(
+                    step.sheet.sketch, require_single_profile=True
+                )
+                sketches.append(sketch_id)
+                command = command.bind_sketch(sketch_id)
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")

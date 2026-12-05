@@ -32,6 +32,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
+from forge.backend.solidcraft.translators.sheet_metal import translate_sheet_base
 from forge.backend.solidcraft.translators.sketch_features import plan_sketch_feature
 from forge.backend.solidcraft.translators.transforms import plan_transform
 from forge.ir.component import ComponentIR
@@ -61,6 +62,7 @@ from forge.ir.shape import (
     ShapeIR,
     ShellIR,
 )
+from forge.ir.sheet_metal import SheetBaseIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 from forge.shared.geometry.frame import Frame
@@ -150,6 +152,17 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
+        if any(step.sheet is not None for step in commands) and (
+            owner is not None
+            or len(commands) != 1
+            or len(roots) != 1
+            or model.configuration is not None
+        ):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Sheet creation currently requires one standalone sheet root.",
+                "backend_translation",
+            )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
         expected = {
@@ -425,6 +438,18 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
+        if isinstance(geometry, SheetBaseIR):
+            if position != (0, 0, 0):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Sheet creation currently requires unshifted geometry.",
+                    "backend_translation",
+                )
+            sheet = translate_sheet_base(geometry, shape.name)
+            commands.append(
+                PlannedCommand(sheet.command, expected_name=shape.name, sheet=sheet)
+            )
+            return len(commands) - 1
         if isinstance(geometry, (ExtrudeIR, RevolveIR, LoftIR)):
             return plan_sketch_feature(
                 shape,

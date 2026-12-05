@@ -20,6 +20,7 @@ from forge.ir.profile_selection import (
 from forge.ir.revolve import RevolveIR
 from forge.ir.scalar import ScalarIR, add_scalar
 from forge.ir.shape import Face, Reference, ShapeIR
+from forge.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from forge.ir.sketch import SketchEntityIR, SketchIR
 from forge.ir.sketch_pattern import (
     CircularPatternIR,
@@ -130,6 +131,37 @@ class Sketch:
         if self._intent is None:
             raise _scope_error("Complete the Sketch context first.")
         return self._intent
+
+    def sheet_metal(
+        self,
+        *,
+        thickness: Scalar,
+        bend_radius: Scalar,
+        k_factor: Scalar = 0.5,
+        rule_name: str = "Forge Sheet",
+    ) -> Shape:
+        """Create a native sheet from one completed standalone XY blank.
+
+        Args:
+            thickness: Positive sheet thickness in mm.
+            bend_radius: Positive default inside bend radius in mm.
+            k_factor: Neutral-axis ratio strictly between zero and one.
+            rule_name: Explicit native sheet rule name.
+
+        Returns:
+            The authored native sheet body.
+        """
+        require_owned(self)
+        blank = self.to_ir()
+        rule = SheetRuleIR(
+            rule_name,
+            dimension_value(thickness),
+            dimension_value(bend_radius),
+            dimension_value(k_factor),
+        )
+        result = Shape(ShapeIR(SheetBaseIR(blank, rule)))
+        register(result, self)
+        return result
 
     def extrude(
         self,
