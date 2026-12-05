@@ -85,17 +85,17 @@ def root_component_call(tree: ast.Module, path: Path | str) -> ast.Call | None:
         if isinstance(node, ast.ClassDef)
         and any(_component_decorator(item) for item in node.decorator_list)
     }
-    return _root_call(tree, path, classes, component=True)
+    return _root_call(tree, path, classes)
 
 
-def imported_component_calls(
+def imported_root_calls(
     tree: ast.Module,
 ) -> tuple[tuple[ast.Call, int, bool], ...]:
-    """Find explicit imported-name roots; decoration is checked at runtime."""
+    """Find explicit imported roots; callable kind is checked at runtime."""
     imports = {
-        alias.asname or alias.name
+        alias.asname or alias.name.split(".")[0]
         for node in tree.body
-        if isinstance(node, ast.ImportFrom)
+        if isinstance(node, (ast.Import, ast.ImportFrom))
         for alias in node.names
         if alias.name != "*"
     }
@@ -105,13 +105,12 @@ def imported_component_calls(
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
         if not isinstance(target, ast.Name) or target.id != "model":
             continue
-        call = _component_base_call(node.value)
-        if (
-            call is not None
-            and isinstance(call.func, ast.Name)
-            and call.func.id in imports
-        ):
-            ambiguous = len(writes["model"]) != 1 or len(writes[call.func.id]) != 1
+        call = _root_base_call(node.value)
+        if call is None:
+            continue
+        name = _import_base_name(call.func)
+        if name is not None and name in imports:
+            ambiguous = len(writes["model"]) != 1 or len(writes[name]) != 1
             candidates.append((call, node.lineno, ambiguous))
     return tuple(candidates)
 
@@ -142,7 +141,14 @@ def module_writes(tree: ast.Module) -> dict[str, list[int]]:
     return writes
 
 
-def _component_base_call(value: ast.expr | None) -> ast.Call | None:
+def _import_base_name(value: ast.expr) -> str | None:
+    """Find the imported name at the base of a qualified callable."""
+    while isinstance(value, ast.Attribute):
+        value = value.value
+    return value.id if isinstance(value, ast.Name) else None
+
+
+def _root_base_call(value: ast.expr | None) -> ast.Call | None:
     """Unwrap only documented presentation methods on the explicit receiver."""
     while (
         isinstance(value, ast.Call)
@@ -157,13 +163,11 @@ def _root_call(
     tree: ast.Module,
     path: Path | str,
     definitions: dict[str, int],
-    *,
-    component: bool = False,
 ) -> ast.Call | None:
     writes = module_writes(tree)
     for node in parameter_candidates(tree):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
-        call = _component_base_call(node.value) if component else node.value
+        call = _root_base_call(node.value)
         if (
             not isinstance(target, ast.Name)
             or target.id != "model"
