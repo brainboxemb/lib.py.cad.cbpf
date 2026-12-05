@@ -1,0 +1,366 @@
+"""Pilot: task-oriented developer context from canonical current sources."""
+
+import argparse
+import json
+import subprocess
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+import griffe
+import yaml
+
+from forge_dev_tools.layout import documentation_root, step_name
+from forge_dev_tools.modeling_api import (
+    load_contract,
+    load_geometry_contract,
+    specification_api_ids,
+)
+from forge_dev_tools.specifications import load_specifications
+from forge_dev_tools.verification_links import declarations
+
+
+def main() -> None:
+    """Read current contracts, without a native build or product import."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--id", required=True, help="API ID, family, symbol or TEST ID")
+    parser.add_argument("--format", choices=("md", "json", "yaml"), default="md")
+    parser.add_argument("--evidence", type=Path, help="Optional retained step evidence")
+    args = parser.parse_args()
+    context = source_context(args.root.resolve(), args.id, evidence=args.evidence)
+    print(render_context(context, args.format), end="")
+
+
+def source_context(
+    root: Path, query: str, *, evidence: Path | None = None
+) -> dict[str, Any]:
+    """Resolve one bounded task neighborhood from the actual source checkout."""
+    identity = _identity(root)
+    operations = load_contract(root)
+    geometry = load_geometry_contract(root)
+    specs = load_specifications(root, specification_api_ids(root, operations))
+    specs = specs or {"families": [], "backends": [], "verifications": []}
+    tests = declarations(root, {row["id"] for row in specs["verifications"]})
+    api = _api_records(root, operations, geometry)
+    result = select_context(query, api, specs, tests)
+    result["revision"] = identity
+    result["requirements"] = _requirements(root, result["specifications"])
+    result["reading"] = _reading(root)
+    result["evidence"] = _evidence(evidence, identity, result["tests"])
+    if identity != _identity(root):
+        raise RuntimeError("Checkout identity changed while generating context")
+    return result
+
+
+def select_context(
+    query: str,
+    api: list[dict[str, Any]],
+    specs: dict[str, Any],
+    tests: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Select one family neighborhood; do not infer transitive dependency closure."""
+    api_seeds = {
+        row["id"]
+        for row in api
+        if query == row["id"]
+        or any(query == item["symbol"] for item in row["implementation"])
+    }
+    family_seeds = {row["key"] for row in specs["families"] if query == row["key"]}
+    test_seeds = {
+        row["id"]
+        for row in tests
+        if query in (row["id"], f"{row['source']}::{row['function']}")
+    }
+    direct = {
+        row["id"]
+        for row in specs["verifications"]
+        if query == row["id"]
+        or any(
+            test["id"] in test_seeds and row["id"] in test["verifies"]
+            for test in tests
+        )
+    }
+    if not (api_seeds or family_seeds or test_seeds or direct):
+        raise ValueError(f"No mapped context for {query}; impact is unknown")
+    direct_targets = {
+        target
+        for row in specs["verifications"]
+        if row["id"] in direct
+        for target in row["verifies"]
+    }
+    direct_targets.update(
+        target
+        for row in specs["backends"]
+        if row["id"] in direct_targets
+        for target in row["realizes"]
+    )
+    families = [
+        row
+        for row in specs["families"]
+        if row["key"] in family_seeds
+        or set(row["api"]).intersection(api_seeds | direct_targets)
+        or any(clause["id"] in direct_targets for clause in row["specifications"])
+    ]
+    clauses = [
+        {**clause, "source": family["source"]}
+        for family in families
+        for clause in family["specifications"]
+    ]
+    clause_ids = {row["id"] for row in clauses}
+    backends = [
+        row
+        for row in specs["backends"]
+        if clause_ids.intersection(row["realizes"]) or row["id"] in direct_targets
+    ]
+    api_ids = api_seeds | {identifier for row in families for identifier in row["api"]}
+    api_ids.update(row["id"] for row in api if row["id"] in direct_targets)
+    targets = api_ids | clause_ids | {row["id"] for row in backends}
+    verifications = [
+        row
+        for row in specs["verifications"]
+        if row["id"] in direct or targets.intersection(row["verifies"])
+    ]
+    verification_ids = {row["id"] for row in verifications}
+    selected_tests = [
+        row for row in tests if verification_ids.intersection(row["verifies"])
+    ]
+    warnings = [
+        "Family membership is advisory, not clause-level dependency proof.",
+        "No transitive dependency closure or automatic test-selection authority.",
+        "Static TEST declarations are not observed execution outcomes.",
+    ]
+    if not families:
+        warnings.append("No mapped functional family; impact remains unknown.")
+    if backends:
+        warnings.append(
+            "Backend implementation symbol mapping is unavailable; inspect backend source."
+        )
+    if missing := verification_ids - {
+        identifier for row in selected_tests for identifier in row["verifies"]
+    }:
+        warnings.append("Unmapped verification obligations: " + ", ".join(sorted(missing)))
+    return {
+        "query": query,
+        "seeds": sorted(api_seeds | family_seeds | test_seeds | direct),
+        "api": [row for row in api if row["id"] in api_ids],
+        "families": [
+            {
+                "key": row["key"],
+                "title": row["title"],
+                "source": row["source"],
+                "api": row["api"],
+            }
+            for row in families
+        ],
+        "specifications": clauses,
+        "backends": backends,
+        "verifications": verifications,
+        "tests": selected_tests,
+        "warnings": warnings,
+    }
+
+
+def render_context(context: dict[str, Any], format_name: str) -> str:
+    """Project one semantic context into equivalent human or structured formats."""
+    if format_name == "json":
+        return json.dumps(context, ensure_ascii=False, indent=2) + "\n"
+    if format_name == "yaml":
+        return yaml.safe_dump(context, allow_unicode=True, sort_keys=False)
+    if format_name != "md":
+        raise ValueError(f"Unknown context format: {format_name}")
+    lines = ["# Developer context", "", f"Query: `{context['query']}`", ""]
+    for key, value in context.items():
+        if key == "query":
+            continue
+        lines.extend([f"## {key.replace('_', ' ').title()}", ""])
+        lines.extend(_markdown(value))
+        lines.append("")
+    return "\n".join(lines)
+
+
+def _api_records(
+    root: Path, operations: list[dict[str, Any]], geometry: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    package: Any = griffe.load(
+        "forge", search_paths=[root / "src"], allow_inspection=False, resolve_aliases=True
+    )
+    bindings = yaml.safe_load((root / "api-bindings.yml").read_text(encoding="utf-8"))
+    rows = []
+    for op in operations:
+        identifier = op["id"]
+        rows.append(
+            {
+                "id": identifier,
+                "source": _api_path(identifier),
+                "syntax": op["syntax"],
+                "summary": op.get("summary", op["description"]),
+                "implementation": [
+                    _binding(root, package, symbol)
+                    for symbol in bindings["operations"].get(identifier, {}).get("symbols", [])
+                ],
+                "examples": [
+                    {
+                        key: example[key]
+                        for key in ("name", "file", "expected_file")
+                        if key in example
+                    }
+                    for example in op["examples"]
+                ],
+            }
+        )
+    for symbol, entry in geometry.items():
+        identifier = entry["concept"]
+        rows.append(
+            {
+                "id": identifier,
+                "source": _api_path(identifier),
+                "summary": entry["description"],
+                "implementation": [_binding(root, package, symbol)],
+                "examples": [],
+            }
+        )
+    return rows
+
+
+def _binding(root: Path, package: Any, symbol: str) -> dict[str, Any]:
+    try:
+        member = package[symbol.removeprefix("forge.")]
+        source = Path(member.filepath).relative_to(root).as_posix()
+        return {"symbol": symbol, "source": source, "line": member.lineno}
+    except (KeyError, ValueError, griffe.AliasResolutionError):
+        return {"symbol": symbol, "state": "unresolved"}
+
+
+def _api_path(identifier: str) -> str:
+    return "api/modeling/" + identifier.replace(".", "/") + ".yml"
+
+
+def _identity(root: Path) -> dict[str, Any]:
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+    if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
+        raise ValueError("Context root must be the exact Git checkout root")
+    return {
+        "step": step_name(root),
+        "source_sha": git("rev-parse", "HEAD"),
+        "dirty": bool(git("status", "--porcelain", "--untracked-files=normal")),
+    }
+
+
+def _requirements(root: Path, clauses: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    ids = {identifier for row in clauses for identifier in row.get("refines", [])}
+    docs = documentation_root(root)
+    path = docs / ("requirements/README.md" if docs.name == "dhf" else "requirements.md")
+    if not path.is_file():
+        return []
+    rows = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        parts = [part.strip() for part in line.split("|")]
+        if len(parts) >= 6 and parts[1] in ids:
+            rows.append(
+                {
+                    "id": parts[1],
+                    "source": path.relative_to(root).as_posix(),
+                    "line": number,
+                    "statement": parts[2],
+                    "acceptance": parts[4],
+                }
+            )
+    return rows
+
+
+def _reading(root: Path) -> list[dict[str, str]]:
+    docs = documentation_root(root)
+    entries = [
+        (root / "AGENTS.md", "Development and approval rules"),
+        (docs / "architecture/README.md", "Architecture and ownership boundaries"),
+        (docs / "architecture/testing.md", "Test ownership and independent proof"),
+        (docs / "risks/design-impact.md", "Current design constraints and deferred decisions"),
+    ]
+    return [
+        {"source": path.relative_to(root).as_posix(), "reason": reason}
+        for path, reason in entries
+        if path.is_file()
+    ]
+
+
+def _evidence(
+    directory: Path | None, revision: dict[str, Any], tests: list[dict[str, Any]]
+) -> dict[str, Any]:
+    if directory is None:
+        return {"state": "unavailable", "reason": "Source-only query; no observed results"}
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    report = json.loads(
+        (directory / "tests/verification.json").read_text(encoding="utf-8")
+    )
+    sha = manifest.get("source_sha")
+    if (
+        revision["dirty"]
+        or sha != revision["source_sha"]
+        or report.get("source_sha") != sha
+        or manifest.get("step") != revision["step"]
+        or report.get("step") != revision["step"]
+    ):
+        return {"state": "stale", "source_sha": sha, "reason": "Not exact clean checkout"}
+    observed = {row["id"]: row for row in report["tests"]}
+    selected = []
+    for test in tests:
+        row = observed.get(test["id"])
+        if row is None:
+            continue
+        if any(row.get(key) != test[key] for key in ("source", "function", "verifies", "line")):
+            raise ValueError(f"Evidence declaration differs: {test['id']}")
+        selected.append({"id": row["id"], "cases": row["cases"]})
+    diagnostic = (
+        manifest.get("exploratory") is not False
+        or report.get("exploratory") is not False
+        or report.get("source_clean") is not True
+    )
+    return {
+        "state": "diagnostic" if diagnostic else "observed",
+        "source_sha": sha,
+        "result": manifest.get("result"),
+        "native_scope": report.get("native_scope"),
+        "runtime": report.get("runtime"),
+        "tests": selected,
+    }
+
+
+def _markdown(value: Any, depth: int = 0) -> Iterable[str]:
+    """Keep every field visible without embedding JSON in the reading view."""
+    prefix = "  " * depth
+    if isinstance(value, dict):
+        for key, item in value.items():
+            label = key.replace("_", " ")
+            if isinstance(item, (dict, list)):
+                yield f"{prefix}- **{label}:**"
+                yield from _markdown(item, depth + 1)
+            else:
+                yield f"{prefix}- **{label}:** {item}"
+    elif isinstance(value, list):
+        if not value:
+            yield f"{prefix}- (none)"
+        for item in value:
+            if isinstance(item, dict):
+                identifier = item.get("id", item.get("key", item.get("symbol")))
+                if identifier:
+                    yield f"{prefix}- **{identifier}**"
+                    yield from _markdown(
+                        {key: val for key, val in item.items() if key != (
+                            "id" if "id" in item else "key" if "key" in item else "symbol"
+                        )},
+                        depth + 1,
+                    )
+                else:
+                    yield f"{prefix}- Record:"
+                    yield from _markdown(item, depth + 1)
+            else:
+                yield f"{prefix}- {item}"
+    else:
+        yield f"{prefix}{value}"
+
+
+if __name__ == "__main__":
+    main()
