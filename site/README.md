@@ -7,7 +7,7 @@ execute Forge models or tests.
 With the relevant origin refs fetched, from the repository root:
 
 ```sh
-python -m pip install -e tools
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/archive ./modules/pages
 python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
 python -m forge_dev_tools.pages.site_build --site site --build build/site
 ```

@@ -17,9 +17,21 @@ without forwarding modules or duplicate files.
 | ci | Software change classification |
 | merge-policy | Owner-authorized integration policy (separate trusted workflow) |
 
-Install local modules together for qualification: `python -m pip install ./modules/*/`.
-For website rendering install common, verification, documentation, archive and
-pages only. Individual module tests live with their owners; cross-module
+Install the qualification packages together from the repository root in a
+fresh virtual environment (the paths also work in PowerShell):
+
+~~~sh
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+python -m forge_dev_tools --branch dev --active-step
+~~~
+
+For website rendering install only its dependency closure:
+
+~~~sh
+python -m pip install ./modules/common ./modules/verification ./modules/documentation ./modules/archive ./modules/pages
+~~~
+
+The CI classifier and trusted merge policy are separately installed/tested. Individual module tests live with their owners; cross-module
 reader/evidence tests belong to pages. The existing public product package
 and test contracts remain unchanged. Old archived source checkouts retain
 their own original tools layout.
