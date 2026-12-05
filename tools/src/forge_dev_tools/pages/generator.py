@@ -181,7 +181,8 @@ class SiteGenerator:
                     path = f"{latest}/docs/{name}.md"
                     if path in evidence:
                         label = (
-                            "Developer Reference" if name == "reference"
+                            "Developer Reference"
+                            if name == "reference"
                             else "Developer Concepts"
                         )
                         text = self._evidence_links(
@@ -228,6 +229,7 @@ class SiteGenerator:
             "Stable" if lane == "main" else "Development",
             "\n".join(lines),
         )
+
     def _history_lane(
         self,
         lane: str,
@@ -347,9 +349,7 @@ class SiteGenerator:
                 walkthroughs = _modeling_pages(step_folder, data)
                 if walkthroughs:
                     lines.append("- [Modeling Guide](modeling-guide/)")
-                if not candidate and self._authoring_page(
-                    step_folder, step, source
-                ):
+                if not candidate and self._authoring_page(step_folder, step, source):
                     lines.append("- [Model Authoring Guide](model-authoring/)")
                 lines.extend(["- [API Reference](api/)", "- [Cheatsheet](cheatsheet/)"])
                 lines.append(

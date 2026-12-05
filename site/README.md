@@ -8,11 +8,12 @@ With the relevant origin refs fetched, from the repository root:
 
 ```sh
 python -m pip install -e tools
-python -m forge_dev_tools.pages --root . --out build/site/content
-hugo --source site --contentDir "$PWD/build/site/content" --destination "$PWD/build/site/public"
+python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
+python -m forge_dev_tools.pages.site_build --site site --build build/site
 ```
 
-The stable landing is /; development is /dev/. Raw evidence links target
+The stable landing is /; development is /dev/. The separate history projects
+render at /history/ and /dev/history/. Raw evidence links target
 the exact build commit, and source examples target the qualified commit.
 If a build branch is absent, the page says so.
 
@@ -46,3 +47,19 @@ formal behavior and verification. A Modeling Guide is generated only when
 the selected revision has authored family guide metadata and a linked example.
 Its cards lead to the same generated family pages; there is no second set of
 model scripts or copied contracts. No guide is inferred from old snapshots.
+
+## Independent Hugo roots (Change 0194)
+
+`site/current/hugo.toml` owns the current site and its search;
+`site/history/hugo.toml` owns the independent, non-searchable archive.
+`site/shared/` owns the pinned Hextra module, styles, shortcodes and common
+configuration. The build tool stages the two projects from these sources
+without copying generated files back to source. It builds stable and dev
+history using the same history project with their own base URLs and content.
+Current Markdown contains no historical step pages. Legacy HTML routes
+under /steps/ and /dev/steps/ redirect to the corresponding history routes,
+preserving query strings and fragments when JavaScript is enabled. Both
+history outputs and current content are validated before the existing
+atomic publisher is allowed to replace gh-pages. The first implementation
+renders both history lanes on each Pages invocation; independent reuse is a
+follow-up after exact content/theme provenance and build costs are measured.
