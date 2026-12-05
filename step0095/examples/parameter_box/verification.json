@@ -1,0 +1,219 @@
+{
+  "result": "passed",
+  "execution_id": "4b9785cf-8b68-4ff5-b586-421475d0fd45",
+  "bodies": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 30780.0,
+      "minimum": [
+        -27.0,
+        -28.5,
+        -5.0
+      ],
+      "maximum": [
+        27.0,
+        28.5,
+        5.0
+      ]
+    }
+  ],
+  "parameters": {
+    "width_mm": {
+      "comment": "",
+      "display_value": 60.0,
+      "error": null,
+      "expression": "60",
+      "favorite": false,
+      "name": "width_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d2",
+        "inner_mm"
+      ],
+      "uses": [],
+      "value": 60.0
+    },
+    "wall_mm": {
+      "comment": "",
+      "display_value": 3.0,
+      "error": null,
+      "expression": "3",
+      "favorite": false,
+      "name": "wall_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "inner_mm"
+      ],
+      "uses": [],
+      "value": 3.0
+    },
+    "inner_mm": {
+      "comment": "",
+      "display_value": 54.0,
+      "error": null,
+      "expression": "(width_mm - (2 * wall_mm))",
+      "favorite": false,
+      "name": "inner_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d1",
+        "d2"
+      ],
+      "uses": [
+        "width_mm",
+        "wall_mm"
+      ],
+      "value": 54.0
+    },
+    "height_mm": {
+      "comment": "",
+      "display_value": 10.0,
+      "error": null,
+      "expression": "10",
+      "favorite": false,
+      "name": "height_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [],
+      "value": 10.0
+    },
+    "scale_ratio": {
+      "comment": "",
+      "display_value": 2.0,
+      "error": null,
+      "expression": "2",
+      "favorite": false,
+      "name": "scale_ratio",
+      "source": "user",
+      "unit": "",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [],
+      "value": 2.0
+    }
+  },
+  "after_edit": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 56980.0,
+      "minimum": [
+        -37.0,
+        -38.5,
+        -5.0
+      ],
+      "maximum": [
+        37.0,
+        38.5,
+        5.0
+      ]
+    }
+  ],
+  "after_ratio_edit": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 85470.0,
+      "minimum": [
+        -37.0,
+        -38.5,
+        -7.5
+      ],
+      "maximum": [
+        37.0,
+        38.5,
+        7.5
+      ]
+    }
+  ],
+  "after_parameters": {
+    "width_mm": {
+      "comment": "",
+      "display_value": 80.0,
+      "error": null,
+      "expression": "80",
+      "favorite": false,
+      "name": "width_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d2",
+        "inner_mm"
+      ],
+      "uses": [],
+      "value": 80.0
+    },
+    "wall_mm": {
+      "comment": "",
+      "display_value": 3.0,
+      "error": null,
+      "expression": "3",
+      "favorite": false,
+      "name": "wall_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "inner_mm"
+      ],
+      "uses": [],
+      "value": 3.0
+    },
+    "inner_mm": {
+      "comment": "",
+      "display_value": 74.0,
+      "error": null,
+      "expression": "(width_mm - (2 * wall_mm))",
+      "favorite": false,
+      "name": "inner_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d1",
+        "d2"
+      ],
+      "uses": [
+        "width_mm",
+        "wall_mm"
+      ],
+      "value": 74.0
+    },
+    "height_mm": {
+      "comment": "",
+      "display_value": 10.0,
+      "error": null,
+      "expression": "10",
+      "favorite": false,
+      "name": "height_mm",
+      "source": "user",
+      "unit": "mm",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [],
+      "value": 10.0
+    },
+    "scale_ratio": {
+      "comment": "",
+      "display_value": 2.0,
+      "error": null,
+      "expression": "2",
+      "favorite": false,
+      "name": "scale_ratio",
+      "source": "user",
+      "unit": "",
+      "used_by": [
+        "d3"
+      ],
+      "uses": [],
+      "value": 2.0
+    }
+  }
+}
