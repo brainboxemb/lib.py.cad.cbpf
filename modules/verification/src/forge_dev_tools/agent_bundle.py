@@ -187,9 +187,7 @@ def render_bundle(
     return files, manifest
 
 
-def _write_feature(
-    files: dict[str, str], path: str, record: dict[str, Any]
-) -> None:
+def _write_feature(files: dict[str, str], path: str, record: dict[str, Any]) -> None:
     """Keep broad family contexts optional without dropping mapped identities."""
     full = {**record, "view": "full"}
     content = _json(full)

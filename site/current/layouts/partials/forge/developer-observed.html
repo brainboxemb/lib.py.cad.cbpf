@@ -1,14 +1,15 @@
 {{/* Exact revision and formal/source identities, shared by developer test pages. */}}
 {{ $data := .data }}
 {{ $modeling := .modeling }}
-{{ $tests := dict }}
-{{ $diagnostics := dict }}
+{{ $state := newScratch }}
+{{ $state.Set "tests" (dict) }}
+{{ $state.Set "diagnostics" (dict) }}
 {{ if and $modeling (eq $modeling.source_sha $data.source_sha) $modeling.verification $modeling.verification.source_clean (eq $modeling.verification.source_sha $data.source_sha) (not $modeling.verification.exploratory) }}
-  {{ range $modeling.verification.tests }}{{ $tests = merge $tests (dict .id .) }}{{ end }}
+  {{ range $modeling.verification.tests }}{{ $state.SetInMap "tests" .id . }}{{ end }}
   {{ range $modeling.verification.diagnostic_cases }}
     {{ $node := index (split .nodeid "[") 0 }}
-    {{ $cases := default (slice) (index $diagnostics $node) }}
-    {{ $diagnostics = merge $diagnostics (dict $node ($cases | append .)) }}
+    {{ $cases := default (slice) (index ($state.Get "diagnostics") $node) }}
+    {{ $state.SetInMap "diagnostics" $node ($cases | append .) }}
   {{ end }}
 {{ end }}
-{{ return (dict "tests" $tests "diagnostics" $diagnostics) }}
+{{ return (dict "tests" ($state.Get "tests") "diagnostics" ($state.Get "diagnostics")) }}

@@ -88,7 +88,9 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     assert details["view"] == "full"
     for key in ("tests", "verifications", "specifications", "backends"):
         assert {r["id"] for r in large[key]} == {r["id"] for r in details[key]}
-    assert (out / "api/features/feature.json").stat().st_size < details_path.stat().st_size
+    assert (
+        out / "api/features/feature.json"
+    ).stat().st_size < details_path.stat().st_size
     assert not (out / "verification").exists()
     with pytest.raises(ValueError, match="output must be empty"):
         agent_bundle.build_bundle(ROOT, out)

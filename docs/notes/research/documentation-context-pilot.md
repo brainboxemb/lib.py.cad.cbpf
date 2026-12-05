@@ -404,3 +404,23 @@ when the overview is at least 20% smaller. The 16 KiB and 20% thresholds
 are initial byte heuristics, not token limits. Preserve full small topic
 records and measure actual generated sizes. The Hugo module page also
 links matching observed cases directly when exact source identity agrees.
+
+Latest inspected source-only artifact 15952346520, head 23806004:
+146 feature topics, 1,113 test definitions and 238 formal identities
+across 280 modules. All 238 logical lookups and all inline feature test
+references matched their exact generated module records; 33 broad
+overviews preserve all mapped TEST/SPEC/BKS/VER IDs. Those 33 defaults
+total 600,772 bytes instead of 845,110 bytes of full records (-28.9%);
+largest default is 34,893 bytes, so it remains a broad context rather
+than a hard context limit. Known Box TEST lookup + full test module is
+2,638 bytes across two reads, versus the previous 43,700-byte Markdown
+integration index alone (different information content, not a pure
+format/token comparison). Root JSON is 1,691 bytes. No independent
+agent or tokenizer benchmark has been performed.
+
+The current-template Hugo render succeeded without CAD. Add a minimal
+actual Hugo fixture for exact/stale report identity and two parameterized
+diagnostic cases; it must not be published with candidate artifacts.
+Three Ruff formatting differences blocked the full S102 candidate and
+thus its native-dependent API evidence gate; apply the exact formatter
+feedback and rerun. No product test assertions or gates relaxed.
