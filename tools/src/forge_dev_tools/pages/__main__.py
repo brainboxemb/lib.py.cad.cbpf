@@ -12,9 +12,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--history-out", type=Path)
     parser.add_argument("--repository", default="brainboxemb/lib.py.cad.forge.DEV")
     args = parser.parse_args()
-    SiteGenerator(GitSource(args.root), args.repository).generate(args.out)
+    SiteGenerator(GitSource(args.root), args.repository).generate(
+        args.out, args.history_out
+    )
 
 
 if __name__ == "__main__":

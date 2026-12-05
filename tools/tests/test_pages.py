@@ -100,6 +100,73 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
     assert "## Raw evidence" in page
 
 
+def test_step_documents_route_exact_evidence(tmp_path: Path, monkeypatch) -> None:
+    step = "step0095"
+    source = "a" * 40
+    build = "b" * 40
+    prefix = f"{step}/examples/"
+    valid = ("single_box/ir.json", "new_model/execution.json", "stub_new/trace.json")
+    missing = ("absent/ir.json", "wrong_step/ir.json", "../secret.json", "a/%2e/file")
+    links = "".join(f"[Evidence](../examples/{target})\n" for target in valid + missing)
+    untouched = (
+        "[External](https://example.com/../examples/other)\n"
+        "[Guide](../guide/)\n"
+        "````python\n"
+        "```\n"
+        "[Code](../examples/new_model/execution.json)\n"
+        "````\n"
+        "~~~text\n"
+        "[Code](../examples/new_model/execution.json)\n"
+        "~~~\n"
+    )
+    text = links + untouched
+    artifacts = {
+        f"{step}/manifest.json": json.dumps({"source_sha": source, "result": "passed"}),
+        f"{step}/docs/concepts.md": text,
+        f"{step}/docs/reference.md": text,
+        **{prefix + target: "{}" for target in valid},
+        "step0094/examples/wrong_step/ir.json": "{}",
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "files", lambda ref: ["step.txt"])
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    generator._step(step, source, build, set(), set(artifacts), tmp_path)
+    expected = "".join(
+        f"[Evidence](https://github.com/owner/repo/blob/{build}/{prefix}{target})\n"
+        for target in valid
+    )
+    expected += "Evidence — evidence unavailable.\n" * len(missing) + untouched
+    for name in ("concepts", "reference"):
+        page = (tmp_path / "steps" / step / name / "index.md").read_text(
+            encoding="utf-8"
+        )
+        assert expected.rstrip() in page
+
+    generator._step(
+        step, source, build, set(), set(artifacts), tmp_path, candidate=True
+    )
+    for name in ("concepts", "reference"):
+        page = (tmp_path / "steps" / step / name / "index.md").read_text(
+            encoding="utf-8"
+        )
+        assert text.rstrip() in page
+        assert "evidence unavailable." not in page
+
+
+def test_evidence_links_preserve_line_endings(tmp_path: Path) -> None:
+    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
+    step = "step0095"
+    build = "b" * 40
+    path = f"{step}/examples/new/ir.json"
+    text = "[IR](../examples/new/ir.json)\r\n[Missing](../examples/new/absent.json)"
+    assert generator._evidence_links(text, step, build, {path}) == (
+        f"[IR](https://github.com/owner/repo/blob/{build}/{path})\r\n"
+        "Missing — evidence unavailable."
+    )
+
+
 def test_candidate_model_results_use_candidate_evidence(tmp_path: Path) -> None:
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
     build = "b" * 40
@@ -508,3 +575,135 @@ def test_accepted_root_history_and_current_plan(tmp_path: Path) -> None:
         page = (lane / "guide/plan/index.md").read_text()
         assert "current development plan" in page
         assert "old plan" not in page
+
+
+def test_history_content_is_independent_of_current_search_source(
+    tmp_path: Path, monkeypatch
+) -> None:
+    head, build = "a" * 40, "b" * 40
+    sources = {
+        "step0005/README.md": "# Step 0005 — Qualified scope",
+        "step0006/README.md": "# Step0006 — Failed scope",
+    }
+    source_files = set(sources)
+    artifacts = {
+        "step0005/manifest.json": json.dumps({"source_sha": head, "result": "passed"}),
+        "step0005/docs/reference.md": "Qualified current reference.",
+        "step0005/docs/concepts.md": "Qualified current concepts.",
+        "step0006/manifest.json": json.dumps({"source_sha": head, "result": "failed"}),
+        "step0006/docs/reference.md": "Failed candidate reference.",
+        "step0005/tests/unit.xml": '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase name="old_case"/></testsuite>',
+    }
+    reader = GitSource(tmp_path)
+
+    def revision(ref: str) -> str | None:
+        if ref.endswith("/pr"):
+            return None
+        return build if "/build/" in ref else head
+
+    monkeypatch.setattr(reader, "revision", revision)
+    monkeypatch.setattr(
+        reader,
+        "files",
+        lambda ref: list(artifacts) if ref == build else list(source_files),
+    )
+    monkeypatch.setattr(
+        reader,
+        "read",
+        lambda ref, path: artifacts[path] if ref == build else sources[path],
+    )
+    generator = SiteGenerator(reader, "owner/repo")
+    current = tmp_path / "current"
+    archive = tmp_path / "archive"
+    generator.generate(current, archive)
+    for lane, folder in (("main", current), ("dev", current / "dev")):
+        landing = (folder / "_index.md").read_text()
+        assert "history/step0005/" in landing
+        assert "history/step0006/" not in landing
+        assert "## Development steps" not in landing
+        assert not any(line.startswith("# ") for line in landing.splitlines())
+        assert not (folder / "steps").exists()
+        assert not (folder / "history").exists()
+        assert (
+            "Qualified current reference."
+            in (folder / "reference/index.md").read_text()
+        )
+        assert "Failed candidate reference." not in "\n".join(
+            path.read_text() for path in folder.glob("reference/*.md")
+        )
+        overview = (archive / lane / "_index.md").read_text()
+        assert overview.index("step0006") < overview.index("step0005")
+        assert "failed" in overview and "passed" in overview
+        assert "Qualified scope" in overview and "Failed scope" in overview
+        archived = (archive / lane / "step0005/_index.md").read_text()
+        assert "sidebar:\n  exclude: true\n" in archived
+        assert "old_case" in archived
+        assert (
+            "Failed candidate reference."
+            in (archive / lane / "step0006/reference/index.md").read_text()
+        )
+    assert (current / "pr/_index.md").is_file()
+    assert not (archive / "pr").exists()
+
+
+def test_history_lists_parked_step_without_creating_snapshot(tmp_path: Path) -> None:
+    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
+    generator._history_lane(
+        "dev", tmp_path, ["step0090", "step0092"], None, None, set(), set()
+    )
+    overview = (tmp_path / "_index.md").read_text()
+    assert overview.index("step0092") < overview.index("step0091")
+    assert overview.index("step0091") < overview.index("step0090")
+    assert "| step0091 | — | Parked (not accepted) |" in overview
+    assert "[step0091]" not in overview
+    assert not (tmp_path / "step0091").exists()
+
+
+def test_dhf_project_guides_link_controlled_sources_without_publishing_notes(
+    tmp_path: Path,
+) -> None:
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(tmp_path), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    (tmp_path / "step.txt").write_text("step0095\n")
+    for path, content in (
+        ("docs/dhf/requirements/README.md", "Current requirements."),
+        (
+            "docs/dhf/architecture/README.md",
+            "Current architecture. [Requirements](../requirements/README.md)",
+        ),
+        ("docs/dhf/risks/design-impact.md", "Controlled risk."),
+        ("docs/notes/plan.md", "Private working prose."),
+        ("docs/notes/research/draft.md", "Unapproved research."),
+    ):
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
+    git("add", ".")
+    git("commit", "-m", "DHF sources")
+    head = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/dev", head)
+    git("update-ref", "refs/remotes/origin/main", head)
+    output = tmp_path / "site"
+    SiteGenerator(GitSource(tmp_path), "owner/repo").generate(output)
+    for lane in (output, output / "dev"):
+        page = (lane / "guide/plan/index.md").read_text()
+        assert "Private working prose." not in page
+        assert "non-normative work record" in page
+        assert f"/blob/{head}/docs/notes/plan.md" in page
+        architecture = (lane / "guide/architecture/index.md").read_text()
+        assert "Current architecture." in architecture
+        assert f"/blob/{head}/docs/dhf/requirements/README.md" in architecture
+        assert (
+            "Current requirements."
+            in (lane / "guide/requirements/index.md").read_text()
+        )
+        assert "Controlled risk." in (lane / "guide/design-impact/index.md").read_text()
+        assert "Unapproved research." not in "\n".join(
+            item.read_text() for item in lane.glob("guide/*/index.md")
+        )

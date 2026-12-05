@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -28,10 +29,24 @@ def publish(repo: Path, branch: str, source: str) -> str:
     if expected.get(source_ref) != source or _git(repo, "rev-parse", "HEAD") != source:
         raise RuntimeError("Publication source moved")
     parent = expected.get(target_ref)
+    marker = repo / "step.txt"
+    tag_ref = (
+        f"refs/tags/snapshot/{names[0]}"
+        if branch == "dev" and marker.is_file() and len(names) == 1
+        else None
+    )
+    frozen = _snapshot_ref(repo, tag_ref) if tag_ref else None
     if parent:
         _git(repo, "fetch", "--depth=1", "--no-tags", "origin", target_ref)
         if _git(repo, "rev-parse", "FETCH_HEAD") != parent:
             raise RuntimeError("Publication target moved during fetch")
+    if frozen:
+        _verify_frozen_maintenance(repo, source, names[0], frozen, parent)
+        print(
+            f"Qualified maintenance; retain immutable {names[0]} evidence",
+            file=sys.stderr,
+        )
+        return ""
     git_dir = _git(repo, "rev-parse", "--absolute-git-dir")
     build = repo / "build"
     with tempfile.TemporaryDirectory(prefix="forge-evidence-") as directory:
@@ -74,6 +89,8 @@ def publish(repo: Path, branch: str, source: str) -> str:
             )
     if _remote_refs(repo, refs) != expected:
         raise RuntimeError("Publication source or target moved")
+    if tag_ref and _snapshot_ref(repo, tag_ref) is not None:
+        raise RuntimeError("Milestone archived during publication")
     if not unchanged:
         # The new commit is always a direct child of parent. The exact lease
         # only prevents a concurrent publisher from changing that parent.
@@ -86,6 +103,67 @@ def publish(repo: Path, branch: str, source: str) -> str:
         )
     assert commit is not None
     return commit
+
+
+def _snapshot_ref(repo: Path, ref: str) -> str | None:
+    result = _git(repo, "ls-remote", "--refs", "origin", ref)
+    if not result:
+        return None
+    sha, actual = result.split()
+    if actual != ref or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("Invalid immutable snapshot reference")
+    return sha
+
+
+def _verify_frozen_maintenance(
+    repo: Path, source: str, step: str, snapshot: str, evidence: str | None
+) -> None:
+    """Validate a read-only tooling delivery without replacing accepted evidence."""
+    if not evidence:
+        raise ValueError("Archived milestone has no published evidence")
+    _git(repo, "fetch", "--depth=2", "--no-tags", "origin", snapshot)
+    parents = _git(repo, "show", "-s", "--format=%P", snapshot).split()
+    if len(parents) != 2:
+        raise ValueError("Expected accepted milestone archive")
+    accepted = parents[1]
+    if _git(repo, "rev-parse", f"{snapshot}^{{tree}}") != _git(
+        repo, "rev-parse", f"{accepted}^{{tree}}"
+    ):
+        raise ValueError("Archive source tree differs")
+    manifest = json.loads(_git(repo, "show", f"{evidence}:{step}/manifest.json"))
+    if (
+        manifest.get("source_sha") != accepted
+        or manifest.get("step") != step
+        or manifest.get("branch") != "dev"
+        or manifest.get("exploratory") is not False
+        or manifest.get("result") != "passed"
+        or manifest.get("native_scope") != "primary"
+        or manifest.get("gates")
+        != dict.fromkeys(("static", "unit", "integration", "docs", "backend"), "passed")
+    ):
+        raise ValueError("Archived evidence provenance differs")
+    changed = _git(repo, "diff", "--no-renames", "--name-only", "-z", snapshot, source)
+    allowed_roots = ("docs/", "site/", "tools/", "modules/")
+    allowed_files = {
+        "AGENTS.md",
+        "README.md",
+        "design-log.md",
+        "model-authoring.md",
+        "test-migration.md",
+        "build.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/pages.yml",
+        ".github/actions/render-pages/action.yml",
+    }
+    rejected = [
+        path
+        for path in changed.split("\0")
+        if path and path not in allowed_files and not path.startswith(allowed_roots)
+    ]
+    if rejected:
+        raise ValueError(
+            f"Archived milestone requires a new step for changes: {rejected}"
+        )
 
 
 def _evidence_steps(repo: Path, branch: str, source: str) -> list[str]:

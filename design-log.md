@@ -1,6 +1,6 @@
 # Step0097 — static assemblies first
 
-Change [0195](docs/changes/0195-s97-static-assemblies.md), issue #412.
+Change [0195](docs/dhf/changes/0195-s97-static-assemblies.md), issue #412.
 Accepted S96: 4b84ba1b, snapshot 224c361d. Production reference
 538faa7e999b5b40c111d1a7c105bbceb15c7ce5.
 

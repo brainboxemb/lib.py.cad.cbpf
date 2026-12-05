@@ -8,11 +8,12 @@ With the relevant origin refs fetched, from the repository root:
 
 ```sh
 python -m pip install -e tools
-python -m forge_dev_tools.pages --root . --out build/site/content
-hugo --source site --contentDir "$PWD/build/site/content" --destination "$PWD/build/site/public"
+python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content
+python -m forge_dev_tools.pages.site_build --site site --build build/site
 ```
 
-The stable landing is /; development is /dev/. Raw evidence links target
+The stable landing is /; development is /dev/. The separate history projects
+render at /history/ and /dev/history/. Raw evidence links target
 the exact build commit, and source examples target the qualified commit.
 If a build branch is absent, the page says so.
 
@@ -38,3 +39,41 @@ PRs retain their normal Actions artifacts. The publisher runs only main
 code and does not execute candidate artifacts. Pages independently renders
 candidate evidence, including session logs and native preview, with source
 and run provenance. Never use PR evidence as a permanent qualification.
+
+## Reader navigation
+
+The lane landing pages distinguish practical walkthroughs, quick lookup,
+formal behavior and verification. A Modeling Guide is generated only when
+the selected revision has authored family guide metadata and a linked example.
+Its cards lead to the same generated family pages; there is no second set of
+model scripts or copied contracts. No guide is inferred from old snapshots.
+
+## Independent Hugo roots (Change 0194)
+
+`site/current/hugo.toml` owns the current site and its search;
+`site/history/hugo.toml` owns the independent, non-searchable archive.
+`site/shared/` owns the pinned Hextra module, styles, shortcodes and common
+configuration. The build tool stages the two projects from these sources
+without copying generated files back to source. It builds stable and dev
+history using the same history project with their own base URLs and content.
+Current Markdown contains no historical step pages. Legacy HTML routes
+under /steps/ and /dev/steps/ redirect to the corresponding history routes,
+preserving query strings and fragments when JavaScript is enabled. Both
+history outputs and current content are validated before the existing
+atomic publisher is allowed to replace gh-pages. History lanes can be reused independently from the resolved published
+`origin/gh-pages` commit when the exact generated content, project, runtime,
+base URL and renderer match the lane manifest. No shared Actions cache or
+PR output is used as publication input.
+
+History navigation is step-local. The step roots are excluded from
+Hextra's global sidebar tree, not from the site; the overview table
+and compact step navigation are the entry points. Historical RSS is
+disabled because it repeated archived documentation and test tables.
+The legacy compatibility routes cover HTML documents and anchors, not
+retired RSS feed URLs.
+
+Pass `--repo .` to enable published-output reuse. Missing or incompatible
+manifests, incomplete HTML or output digest mismatches trigger a fresh lane
+render. Current is always rebuilt, redirects regenerated, and the publication
+freshness guard remains authoritative. A new accepted evidence revision can
+invalidate the entire history lane; no per-step cache is assumed.
