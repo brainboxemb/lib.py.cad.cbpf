@@ -70,7 +70,6 @@ class LineTo:
         self.radius = radius
         self.name = name
 
-
     def _normalize_from(self, current: Point) -> _NormalizedSegment:
         radius = dimension_value(self.radius) if self.radius is not None else None
         return _NormalizedSegment(_point((self.x, self.y)), self.name, radius=radius)
@@ -98,7 +97,6 @@ class LineBy:
         self.dy = dy
         self.radius = radius
         self.name = name
-
 
     def _normalize_from(self, current: Point) -> _NormalizedSegment:
         radius = dimension_value(self.radius) if self.radius is not None else None
@@ -194,7 +192,6 @@ class ArcTo:
         self.end = end
         self.name = name
 
-
     def _normalize_from(self, current: Point) -> _NormalizedSegment:
         end, through = _point(self.end), _point(self.through)
         return _NormalizedSegment(end, self.name, through)
@@ -220,12 +217,9 @@ class ArcBy:
         self.end = end
         self.name = name
 
-
     def _normalize_from(self, current: Point) -> _NormalizedSegment:
         end, through = _point(self.end), _point(self.through)
-        return _NormalizedSegment(
-            _add(current, end), self.name, _add(current, through)
-        )
+        return _NormalizedSegment(_add(current, end), self.name, _add(current, through))
 
 class Close:
     """Close the path with a straight segment if necessary."""
