@@ -56,6 +56,12 @@ def _compare_family(before: Path, after: Path, key: str) -> list[str]:
     ):
         for value in sorted(expected - actual):
             errors.append(f"{key}: missing {label} {value}")
+    for record, summary in reference.summaries.items():
+        if rendered.summaries.get(record) != summary:
+            errors.append(f"{key}: changed verification summary {record}")
+    for record, cases in reference.cases.items():
+        if rendered.cases.get(record) != cases:
+            errors.append(f"{key}: changed verification cases {record}")
     for code, count in (reference.code - rendered.code).items():
         errors.append(f"{key}: missing or changed code block ({count}): {code[:80]!r}")
     for path in sorted(before.rglob("*")):
@@ -87,6 +93,15 @@ class _Content(HTMLParser):
         self.code: Counter[str] = Counter()
         self._depth = 0
         self._pre: list[str] | None = None
+        self.summaries: dict[str, str] = {}
+        self.cases: dict[str, Counter[tuple[str, ...]]] = {}
+        self._record = False
+        self._record_id: str | None = None
+        self._summary: list[str] = []
+        self._status = False
+        self._rows: Counter[tuple[str, ...]] = Counter()
+        self._row: list[str] | None = None
+        self._cell: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -98,8 +113,26 @@ class _Content(HTMLParser):
                 self.content_regions += 1
         if not self._depth:
             return
+        if tag == "details" and "forge-record" in (
+            values.get("class") or ""
+        ).split():
+            self._record = True
+            self._record_id = None
+            self._summary = []
+            self._rows = Counter()
         if identifier := values.get("id"):
             self.ids[identifier] += 1
+            if self._record and identifier.startswith("ver-"):
+                self._record_id = identifier
+        if self._record:
+            if tag == "span" and "forge-status" in (
+                values.get("class") or ""
+            ).split():
+                self._status = True
+            elif tag == "tr":
+                self._row = []
+            elif tag == "td" and self._row is not None:
+                self._cell = []
         if tag == "a" and (href := values.get("href")):
             self.links.add(href)
         if tag == "img" and (src := values.get("src")):
@@ -108,6 +141,22 @@ class _Content(HTMLParser):
             self._pre = []
 
     def handle_endtag(self, tag: str) -> None:
+        if self._record:
+            if tag == "span" and self._status:
+                self._status = False
+            elif tag == "td" and self._cell is not None and self._row is not None:
+                self._row.append(_normalized(self._cell))
+                self._cell = None
+            elif tag == "tr" and self._row is not None:
+                if self._row:
+                    self._rows[tuple(self._row)] += 1
+                self._row = None
+            elif tag == "details":
+                if self._record_id:
+                    self.summaries[self._record_id] = _normalized(self._summary)
+                    self.cases[self._record_id] = self._rows
+                self._record = False
+                self._record_id = None
         if tag == "pre" and self._pre is not None:
             self.code["".join(self._pre).rstrip("\n")] += 1
             self._pre = None
@@ -117,6 +166,14 @@ class _Content(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._pre is not None:
             self._pre.append(data)
+        if self._status:
+            self._summary.append(data)
+        if self._cell is not None:
+            self._cell.append(data)
+
+
+def _normalized(parts: list[str]) -> str:
+    return " ".join("".join(parts).split())
 
 
 if __name__ == "__main__":
