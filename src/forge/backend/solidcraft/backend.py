@@ -79,7 +79,12 @@ from forge.backend.solidcraft.presentation import (
     presentation_owners,
     validate_existing_material,
 )
-from forge.backend.solidcraft.results import result_bodies, validate_transition
+from forge.backend.solidcraft.results import (
+    feature_identity,
+    result_bodies,
+    validate_transition,
+    verify_body_owner,
+)
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.shell_faces import (
     ShellFaceNames,
@@ -1002,9 +1007,16 @@ class SolidCraftBackend(Backend):
                 )["faces"]
             self._last_commands += (command,)
             response = self._payload(session.call("execute", command.to_dict()))
+            shell_observation: tuple[int, ShellFaceNames] | None = None
+            generated_observation: frozenset[str] | None = None
+            named_binding: tuple[int, str] | None = None
+            configuration_key: int | None = None
+            operation_features: list[int] = []
             if step.shell is not None and shell_before is not None:
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0 or target is None:
+                identity = feature_identity(
+                    response, "Missing native shell feature identity."
+                )
+                if target is None:
                     raise self._invalid("Missing native shell feature identity.")
                 shell_after = self._payload(
                     session.call(
@@ -1012,26 +1024,29 @@ class SolidCraftBackend(Backend):
                         {"command": "model.faces", "params": {"body": target}},
                     )
                 )
-                self._shell_faces[id(step.shell)] = observe_shell_faces(
-                    step.shell, target, shell_before, shell_after, identity
+                shell_observation = (
+                    id(step.shell),
+                    observe_shell_faces(
+                        step.shell, target, shell_before, shell_after, identity
+                    ),
                 )
             if before_faces is not None:
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0:
-                    raise self._invalid("Missing named native operation identity.")
+                identity = feature_identity(
+                    response, "Missing named native operation identity."
+                )
                 after_faces = self._payload(
                     session.call(
                         "execute",
                         {"command": "model.faces", "params": {"body": target}},
                     )
                 )["faces"]
-                operation_faces[index] = generated_faces(
+                generated_observation = generated_faces(
                     before_faces, after_faces, identity
                 )
             if step.named_feature is not None or step.pattern_source:
-                identity = response.get("feature")
-                if type(identity) is not int or identity < 0:
-                    raise self._invalid("Missing named native feature identity.")
+                identity = feature_identity(
+                    response, "Missing named native feature identity."
+                )
                 observed = self._payload(
                     session.call(
                         "execute",
@@ -1044,29 +1059,25 @@ class SolidCraftBackend(Backend):
                 name = observed.get("name")
                 if not isinstance(name, str) or not name:
                     raise self._invalid("Missing observed feature name.")
-                execution.record_feature(index, name)
-                if step.feature_suppressed:
-                    suppressed_features.append(identity)
+                named_binding = (identity, name)
                 if configuration_names is not None and step.feature_target is not None:
-                    key = id(step.feature_target)
-                    if key in configuration_names:
+                    configuration_key = id(step.feature_target)
+                    if configuration_key in configuration_names:
                         raise self._invalid("Repeated authored feature realization.")
-                    configuration_names[key] = (identity, name)
                 if (
                     step.extrusion is None
                     and step.revolution is None
                     and step.loft is None
                 ):
-                    features.append(identity)
+                    operation_features.append(identity)
             if (
                 step.extrusion is not None
                 or step.revolution is not None
                 or step.loft is not None
             ):
-                feature = response.get("feature")
-                if type(feature) is not int or feature < 0:
-                    raise self._invalid("Invalid sketch-based feature identity.")
-                features.append(feature)
+                operation_features.append(
+                    feature_identity(response, "Invalid sketch-based feature identity.")
+                )
             dependent = None
             if (
                 isinstance(command, RemoveCommand)
@@ -1115,8 +1126,24 @@ class SolidCraftBackend(Backend):
                         join_observed[request], current_edges, current_faces
                     )
             if transition.feature is not None:
-                features.append(transition.feature)
-            execution.record(identities, consumed=transition.consumed)
+                operation_features.append(transition.feature)
+            execution.record(
+                identities,
+                consumed=transition.consumed,
+                feature=None if named_binding is None else named_binding[1],
+            )
+            if shell_observation is not None:
+                shell_id, shell_names = shell_observation
+                self._shell_faces[shell_id] = shell_names
+            if generated_observation is not None:
+                operation_faces[index] = generated_observation
+            if named_binding is not None:
+                if step.feature_suppressed:
+                    suppressed_features.append(named_binding[0])
+                if configuration_key is not None:
+                    assert configuration_names is not None
+                    configuration_names[configuration_key] = named_binding
+            features.extend(operation_features)
             if step.material is not None or step.appearance is not None:
                 if len(identities) != 1:
                     raise self._invalid("Presentation requires one observed body.")
@@ -1346,18 +1373,7 @@ class SolidCraftBackend(Backend):
                 "execute", {"command": "component.list", "params": {}}
             )
         )
-        components = result.get("components")
-        if not isinstance(components, list):
-            raise self._invalid("Missing native component ownership.")
-        owners = [
-            entry.get("id")
-            for entry in components
-            if isinstance(entry, dict)
-            and isinstance(entry.get("bodies"), list)
-            and body in entry["bodies"]
-        ]
-        if owners != [owner]:
-            raise self._invalid("Observed body does not belong to its component.")
+        verify_body_owner(result, owner, body)
 
     def _physical_feature_name(self, authored: str) -> str:
         """Reserve a native label without changing owner-local authored intent."""

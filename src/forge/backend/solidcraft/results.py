@@ -223,5 +223,21 @@ def result_bodies(
     return result
 
 
+def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
+    """Require the sole observed component membership for a fallback body."""
+    components = result.get("components")
+    if not isinstance(components, list):
+        raise _invalid("Missing native component ownership.")
+    owners = [
+        entry.get("id")
+        for entry in components
+        if isinstance(entry, dict)
+        and isinstance(entry.get("bodies"), list)
+        and body in entry["bodies"]
+    ]
+    if owners != [owner]:
+        raise _invalid("Observed body does not belong to its component.")
+
+
 def _invalid(message: str) -> ForgeError:
     return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")
