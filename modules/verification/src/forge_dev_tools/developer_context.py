@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 from collections.abc import Iterable
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -69,24 +70,50 @@ def source_context(
     scope: str = "family",
 ) -> dict[str, Any]:
     """Resolve one bounded task neighborhood from the actual source checkout."""
-    identity = _identity(root)
+    identity = checkout_identity(root)
+    inventory = load_context_inventory(root)
+    result = context_from_inventory(
+        root, query, inventory, identity, evidence=evidence, scope=scope
+    )
+    if identity != checkout_identity(root):
+        raise RuntimeError("Checkout identity changed while generating context")
+    return result
+
+
+def load_context_inventory(
+    root: Path,
+) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]]]:
+    """Extract canonical API, contracts and declarations once for all task views."""
     operations = load_contract(root)
     geometry = load_geometry_contract(root)
     specs = load_specifications(root, specification_api_ids(root, operations))
     specs = specs or {"families": [], "backends": [], "verifications": []}
     tests = declarations(root, {row["id"] for row in specs["verifications"]})
-    api = _api_records(root, operations, geometry)
+    return _api_records(root, operations, geometry), specs, tests
+
+
+def context_from_inventory(
+    root: Path,
+    query: str,
+    inventory: tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]]],
+    identity: dict[str, Any],
+    *,
+    evidence: Path | None = None,
+    scope: str = "family",
+    source_index: dict[str, dict[str, list[int]]] | None = None,
+) -> dict[str, Any]:
+    """Project a task without repeating whole-inventory extraction."""
+    api, specs, tests = inventory
     try:
         result = select_context(query, api, specs, tests, scope=scope)
     except UnmappedContext:
         result = _unmapped_context(root, query, scope)
+    result = deepcopy(result)
     result["revision"] = identity
     result["requirements"] = _requirements(root, result["specifications"])
-    _source_lines(root, result)
+    _source_lines(root, result, source_index)
     result["reading"] = _reading(root)
     result["evidence"] = _evidence(evidence, identity, result["tests"])
-    if identity != _identity(root):
-        raise RuntimeError("Checkout identity changed while generating context")
     return result
 
 
@@ -422,7 +449,8 @@ def _api_path(identifier: str) -> str:
     return "api/modeling/" + identifier.replace(".", "/") + ".yml"
 
 
-def _identity(root: Path) -> dict[str, Any]:
+def checkout_identity(root: Path) -> dict[str, Any]:
+    """Identify the exact source checkout and optional GitHub repository."""
     def git(*args: str) -> str:
         return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
 
@@ -450,9 +478,14 @@ def _identity(root: Path) -> dict[str, Any]:
     return identity
 
 
-def _source_lines(root: Path, context: dict[str, Any]) -> None:
+def _source_lines(
+    root: Path,
+    context: dict[str, Any],
+    index: dict[str, dict[str, list[int]]] | None = None,
+) -> None:
     """Locate unique authored YAML record IDs, without assuming file layout lines."""
-    index: dict[str, dict[str, list[int]]] = {}
+    if index is None:
+        index = {}
 
     def walk(node: Any, found: dict[str, list[int]]) -> None:
         if isinstance(node, yaml.MappingNode):
