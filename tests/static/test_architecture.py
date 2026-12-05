@@ -836,6 +836,8 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry",
         },
         "frontend/primitives3d/shape.py": {
+            "forge.ir.sheet_metal",
+            "forge.shared.geometry.frame",
             "forge.frontend.operations",
             "forge.ir.operations.history",
             "forge.ir.operations.origin",
@@ -1565,6 +1567,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.backend.solidcraft.commands.sheet_metal",
             "forge.backend.solidcraft.translators.sketch_features",
             "forge.backend.solidcraft.translators.booleans",
             "forge.backend.solidcraft.translators.transforms",
