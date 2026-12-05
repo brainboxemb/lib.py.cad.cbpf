@@ -38,3 +38,12 @@ def test_catalog_preserves_unmarked_and_missing_description(tmp_path):
     assert [r["expression"] for r in rows[1]["assertions"]] == ["fixture == 4"]
     assert rows[1]["other_checks"][0]["expression"] == "pytest.raises(ValueError)"
     assert catalog["modules-example-tests-test-tools-py"]["group"] == "tooling"
+
+
+def test_given_first_is_not_a_purpose(tmp_path):
+    path = tmp_path / "tests/test_given_first.py"
+    path.parent.mkdir()
+    path.write_text('def test_given():\n    """Given: A\n    When: B\n    Then: C."""\n')
+    row = build_test_catalog(tmp_path, [])["tests-test-given-first-py"]["definitions"][0]
+    assert row["purpose"] == ""
+    assert row["scenario"] == {"given": "A", "when": "B", "then": "C."}

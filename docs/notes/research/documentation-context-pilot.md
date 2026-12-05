@@ -387,3 +387,20 @@ These are byte and navigation observations, not token/agent benchmarks.
 Independent module and current-template checks passed; the earlier full
 qualification failed the exact-base governance check during concurrent
 S102 promotion. Synchronized with S102 without modifying product files.
+
+S102 JSON artifact 15951548361 (fd4269e7): 146 topics, 238 formal
+identities, 1,112 static definitions across 280 modules. The sharded test
+index shrank 76,877 -> 1,686 bytes; known BOX-ID lookup is 565 bytes.
+All formal IDs and module definitions resolved, and 562 additional explicit
+exception/warning/unittest check expressions were extracted. Only 333 test
+definitions have docstrings; 779 lack them, including legacy/tooling
+tests. Never manufacture Given/When/Then for these. This is a static
+definition inventory, not the count of parameterized execution cases.
+
+The largest feature remained 55,158 bytes and 36 feature records exceeded
+16 KiB. For broad family neighborhoods only, publish a compact overview
+with every mapped test and contract ID intact, plus a full detail record
+when the overview is at least 20% smaller. The 16 KiB and 20% thresholds
+are initial byte heuristics, not token limits. Preserve full small topic
+records and measure actual generated sizes. The Hugo module page also
+links matching observed cases directly when exact source identity agrees.

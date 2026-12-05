@@ -6,6 +6,9 @@ For a feature, change, review or debug request on dev, start at the generated
 [developer documentation](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/build/dev/agent/index.json).
 Read its source SHA, then the relevant feature JSON (or a known topic directly).
 Feature JSON includes related test intent and links to module-level test records.
+Broad neighborhoods expose a compact overview; follow details_record for full
+criteria before making a change. Check the exact qualification manifest before
+using any observed result, since the latest accepted step may be older.
 For a known TEST ID, use tests/ids/<first segment after TEST->.json in lowercase;
 for a known source path, use tests/modules/<repository path without .py>.json.
 All paths are relative to agent/. Browse tests/index.json only when discovery is needed. Markdown is

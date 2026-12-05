@@ -80,6 +80,8 @@ def render_bundle(
                     "scope": row["scope"],
                     "owner": row["owner"],
                 }
+                if not row["purpose"] and row["scenario"].get("then"):
+                    formal[row["logical_id"]]["expected"] = row["scenario"]["then"]
     for identifier in sorted({row["id"] for row in api}):
         group, path = _topic_path(identifier)
         groups[group].append(identifier)
@@ -102,7 +104,7 @@ def render_bundle(
                 if key not in {"revision", "query", "reading", "evidence"}
             },
         }
-        files[path] = _json(record)
+        _write_feature(files, path, record)
     for group, identifiers in sorted(groups.items()):
         files[f"api/{group}/index.json"] = _json(
             {
@@ -141,6 +143,7 @@ def render_bundle(
                 "Paths are relative to agent/ unless identified as source paths.",
                 "Check source_sha against the active checkout before editing.",
                 "Read one relevant category or known topic directly.",
+                "An overview includes all mapped test IDs; follow details_record for full criteria.",
                 "Read only the relevant test module when more detail is needed.",
                 "Known TEST IDs use tests/ids/<first segment after TEST->.json in lowercase.",
                 "Known source modules use tests/modules/<repository path without .py>.json.",
@@ -153,7 +156,12 @@ def render_bundle(
             "test_index": "tests/index.json",
             "architecture": "architecture/index.md",
             "workflow": "workflows/index.md",
-            "qualification": "Inspect the exact step manifest and tests/verification.json",
+            "qualification": {
+                "branch": "build/dev",
+                "manifest": f"{identity['step']}/manifest.json",
+                "verification": f"{identity['step']}/tests/verification.json",
+                "rule": "Require matching source_sha and source_clean; otherwise historical only.",
+            },
         }
     )
     if len({topic["slug"] for topic in topics.values()}) != len(topics):
@@ -177,6 +185,48 @@ def render_bundle(
     _check_navigation(files)
     _check_json_navigation(files)
     return files, manifest
+
+
+def _write_feature(
+    files: dict[str, str], path: str, record: dict[str, Any]
+) -> None:
+    """Keep broad family contexts optional without dropping mapped identities."""
+    full = {**record, "view": "full"}
+    content = _json(full)
+    # A byte heuristic for large task neighborhoods, not a model token limit.
+    if len(content.encode("utf-8")) <= 16 * 1024:
+        files[path] = content
+        return
+    detail = path.removesuffix(".json") + ".details.json"
+    summary = {
+        **record,
+        "view": "overview",
+        "details_record": detail,
+        "api": [row for row in record["api"] if row["id"] == record["topic"]],
+        "related_api": [
+            {"id": row["id"], "record": _topic_path(row["id"])[1]}
+            for row in record["api"]
+            if row["id"] != record["topic"]
+        ],
+        "verifications": [
+            {key: value for key, value in row.items() if key != "criteria"}
+            for row in record["verifications"]
+        ],
+        "tests": [
+            {
+                key: value
+                for key, value in row.items()
+                if key not in {"source", "function", "line"}
+            }
+            for row in record["tests"]
+        ],
+    }
+    compact = _json(summary)
+    if len(compact.encode("utf-8")) >= len(content.encode("utf-8")) * 0.8:
+        files[path] = content
+        return
+    files[detail] = content
+    files[path] = compact
 
 
 def _test_record(source: str) -> str:
@@ -402,10 +452,20 @@ def _check_json_navigation(files: dict[str, str]) -> None:
     for group, key in (("logical_prefixes", "logical_ids"), ("groups", "modules")):
         for path in tests[group].values():
             targets.append(path)
-            targets.extend(row["record"] for row in json.loads(files[path])[key].values())
+            targets.extend(
+                row["record"] for row in json.loads(files[path])[key].values()
+            )
     for name in list(targets):
         if name.startswith("api/") and not name.endswith("/index.json"):
-            targets.extend(row["record"] for row in json.loads(files[name])["tests"])
+            feature = json.loads(files[name])
+            targets.extend(row["record"] for row in feature["tests"])
+            targets.extend(row["record"] for row in feature.get("related_api", []))
+            if detail := feature.get("details_record"):
+                targets.append(detail)
+                full = json.loads(files[detail])
+                for key in ("tests", "verifications", "specifications", "backends"):
+                    if {r["id"] for r in feature[key]} != {r["id"] for r in full[key]}:
+                        raise ValueError(f"Overview loses mapped {key}: {name}")
     if missing := set(targets) - files.keys():
         raise ValueError(f"Missing generated JSON records: {sorted(missing)}")
 

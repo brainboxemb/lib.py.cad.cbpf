@@ -18,6 +18,6 @@
 <ul>{{ range .criteria }}<li>{{ . }}</li>{{ end }}</ul><p><a href="{{ .source_link }}">{{ .id }}</a> · {{ .owner }}</p>
 </div></details>
 {{ end }}
-{{ with $topic.tests }}<h3>Declared tests</h3><ul>{{ range . }}{{ $test := index $data.tests . }}<li><a href="../../tests/#{{ lower . }}">{{ . }}</a> · <a href="{{ $test.source_link }}">Source</a>{{ with $test.purpose }} — {{ . }}{{ end }}</li>{{ end }}</ul>{{ end }}
+{{ with $topic.tests }}<h3>Declared tests</h3><ul>{{ range . }}{{ $test := index $data.tests . }}<li><a href="../../tests/#{{ lower . }}">{{ . }}</a> · <a href="{{ $test.source_link }}">Source</a>{{ with $test.purpose }} — {{ . }}{{ else }}{{ with $test.expected }} — Expected: {{ . }}{{ end }}{{ end }}</li>{{ end }}</ul>{{ end }}
 <h2>Limits of this reading plan</h2>
 <ul>{{ range $topic.warnings }}<li>{{ . }}</li>{{ end }}</ul>

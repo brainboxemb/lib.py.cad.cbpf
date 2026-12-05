@@ -54,7 +54,7 @@ def build_test_catalog(
                 "end_line": function.end_lineno,
                 "owner": reviewed.get("owner", _owner(source)),
                 "scope": reviewed.get("scope", native.get(source, "source")),
-                "purpose": doc.split("\n\n", 1)[0].split("\nGiven:", 1)[0],
+                "purpose": _purpose(doc),
                 "docstring": doc,
                 "documentation_status": reviewed.get(
                     "documentation_status", "not-reviewed"
@@ -136,6 +136,11 @@ def _other_checks(
         ):
             checks.append({"line": node.lineno, "expression": ast.unparse(node)})
     return checks
+
+
+def _purpose(doc: str) -> str:
+    preamble = re.split(r"(?m)^(?:Given|When|Then|Regression):", doc, maxsplit=1)[0]
+    return preamble.strip().split("\n\n", 1)[0]
 
 
 def _scenario(doc: str) -> dict[str, str]:
