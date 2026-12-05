@@ -2,7 +2,15 @@
 
 import pytest
 
-from forge.backend.solidcraft.results import result_bodies
+from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
+from forge.backend.solidcraft.commands.pattern import PatternCommand
+from forge.backend.solidcraft.results import (
+    ValidatedTransition,
+    feature_identity,
+    result_bodies,
+    validate_transition,
+    verify_body_owner,
+)
 from forge.shared.diagnostics import ForgeError
 
 
@@ -131,3 +139,151 @@ def test_dependent_mirror_removal_cannot_change_an_unrelated_body():
             False,
             dependent="Mirror",
         )
+
+
+def test_copy_fallback_requests_observed_owner_without_mutating_identity():
+    """Given: A linked native copy whose requested name differs from the result.
+    When: Validate in a component and outside a component.
+    Then: Only the component path may require independent owner evidence.
+    """
+    command = CopyBodyCommand("Requested", "Source")
+    response = {
+        "created_bodies": ["Observed"],
+        "changed_bodies": [],
+        "removed_bodies": [],
+        "bodies": ["Source", "Observed"],
+        "feature": 11,
+    }
+    context = {
+        "target": "Source",
+        "tool": None,
+        "live": {"Source"},
+        "completed": set(),
+        "expected_name": None,
+    }
+    result = validate_transition(command, response, native_owner=17, **context)
+    assert result == ValidatedTransition(("Observed",), (), 11, "Observed")
+    with pytest.raises(ForgeError, match="copy did not preserve requested name"):
+        validate_transition(command, response, native_owner=None, **context)
+    context["completed"] = {"Observed"}
+    with pytest.raises(ForgeError, match="another group"):
+        validate_transition(command, response, native_owner=17, **context)
+
+
+@pytest.mark.parametrize(
+    "components",
+    [
+        [],
+        [{"id": 18, "bodies": ["Observed"]}],
+        [
+            {"id": 17, "bodies": ["Observed"]},
+            {"id": 18, "bodies": ["Observed"]},
+        ],
+    ],
+)
+def test_fallback_owner_requires_exact_observed_membership(components):
+    """Given: Missing, foreign or duplicated native membership of a body.
+    When: Validate the independently observed component tree.
+    Then: Reject a successful copy reply without the exact owning definition.
+    """
+    with pytest.raises(ForgeError, match="does not belong"):
+        verify_body_owner({"components": components}, 17, "Observed")
+
+
+def test_fallback_owner_accepts_only_one_matching_component():
+    """Given: An observed body and unrelated definition.
+    When: Validate the independent component tree.
+    Then: Accept exactly the required owner without global body-set equality.
+    """
+    verify_body_owner(
+        {
+            "components": [
+                {"id": 17, "bodies": ["Observed"]},
+                {"id": 18, "bodies": ["Other"]},
+            ]
+        },
+        17,
+        "Observed",
+    )
+
+
+def test_rename_response_has_its_own_exact_identity_contract():
+    """Given: A native rename reply without standard body effect lists.
+    When: Validate the expected old/new names and completed-group collisions.
+    Then: Consume only the old handle and never request an owner fallback.
+    """
+    command = RenameBodyCommand("New", "Old")
+    context = {
+        "target": "Old",
+        "tool": None,
+        "live": {"Old"},
+        "completed": set(),
+        "expected_name": None,
+        "native_owner": 17,
+    }
+    assert validate_transition(
+        command, {"body": "Old", "name": "New"}, **context
+    ) == ValidatedTransition(("New",), ("Old",), None, None)
+    with pytest.raises(ForgeError, match="Invalid body rename identity"):
+        validate_transition(command, {"body": "Old", "name": "Wrong"}, **context)
+    context["completed"] = {"New"}
+    with pytest.raises(ForgeError, match="Invalid body rename identity"):
+        validate_transition(command, {"body": "Old", "name": "New"}, **context)
+
+
+@pytest.mark.parametrize(
+    ("feature_sources", "created", "expected"),
+    [
+        ((), ["Second", "Third"], ("Target", "Second", "Third")),
+        ((0,), [], ("Target",)),
+    ],
+)
+def test_pattern_result_cardinality_is_defined_by_its_actual_source_mode(
+    feature_sources, created, expected
+):
+    """Given: A three-count native whole-body or applied-feature pattern.
+    When: Validate the observed receiver and created handles.
+    Then: Body patterns retain all three; feature patterns retain one receiver.
+    """
+    command = PatternCommand("rectangular", {}, 3, feature_sources)
+    response = {
+        "created_bodies": created,
+        "changed_bodies": ["Target"],
+        "removed_bodies": [],
+        "bodies": ["Target", *created],
+        "feature": 7,
+    }
+    context = {
+        "target": "Target",
+        "tool": None,
+        "live": {"Target"},
+        "completed": set(),
+        "expected_name": None,
+        "native_owner": None,
+    }
+    assert validate_transition(command, response, **context) == ValidatedTransition(
+        expected, ("Target",), 7, None
+    )
+    response["created_bodies"] = ["Unexpected"]
+    response["bodies"] = ["Target", "Unexpected"]
+    with pytest.raises(ForgeError, match="pattern cardinality"):
+        validate_transition(command, response, **context)
+
+
+@pytest.mark.parametrize("value", [None, True, 1.5, "1", -1])
+def test_required_feature_identity_rejects_non_native_handle(value):
+    """Given: A demanded feature identity outside the exact nonnegative domain.
+    When: Validate its native response.
+    Then: Reject without inventing a feature binding.
+    """
+    with pytest.raises(ForgeError, match="Missing feature"):
+        feature_identity({"feature": value}, "Missing feature")
+
+
+def test_legacy_pattern_feature_identity_domain_is_preserved():
+    """Given: The legacy pattern response contract accepts an exact integer.
+    When: Validate that historical domain explicitly.
+    Then: Preserve the old policy rather than silently tightening it.
+    """
+    assert feature_identity({"feature": -1}, "Missing", nonnegative=False) == -1
+    assert feature_identity({"feature": 0}, "Missing") == 0
