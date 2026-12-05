@@ -1,10 +1,15 @@
 """Publish the generated site as a dedicated gh-pages branch."""
 
 import argparse
+import json
+import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+
+_INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/pr")
 
 
 def main() -> None:
@@ -12,26 +17,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--site", type=Path, required=True)
+    parser.add_argument("--expected-refs-json", type=json.loads)
     args = parser.parse_args()
-    publish(args.repo.resolve(), args.site.resolve())
+    publish(args.repo.resolve(), args.site.resolve(), args.expected_refs_json)
 
 
-def publish(repo: Path, site: Path) -> None:
+def publish(
+    repo: Path, site: Path, expected_refs: dict[str, str] | None = None
+) -> None:
     """Publish an atomic site snapshot, rejecting moved source/evidence refs."""
     for required in ("index.html", "dev/index.html", "pr/index.html"):
         if not (site / required).is_file():
             raise ValueError(f"Missing generated page: {required}")
-    refs = ("main", "dev", "build/main", "build/dev", "build/pr")
-    expected = {}
-    for ref in refs:
-        result = subprocess.run(
-            ["git", "rev-parse", "--verify", f"refs/remotes/origin/{ref}"],
-            cwd=repo,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        expected[ref] = result.stdout.strip() if result.returncode == 0 else ""
+    for entry in site.rglob("*"):
+        if (
+            entry.is_symlink()
+            or entry.name.lower() == ".git"
+            or not (entry.is_file() or entry.is_dir())
+        ):
+            raise ValueError(f"Unsafe generated site entry: {entry}")
+    expected = _local_refs(repo) if expected_refs is None else expected_refs
+    _validate_refs(expected)
     _require_fresh(repo, expected)
     target = _git(repo, "ls-remote", "--heads", "origin", "refs/heads/gh-pages")
     with tempfile.TemporaryDirectory(prefix="forge-pages-") as directory:
@@ -76,6 +82,31 @@ def publish(repo: Path, site: Path) -> None:
                 check=False,
                 capture_output=True,
             )
+
+
+def _local_refs(repo: Path) -> dict[str, str]:
+    expected = {}
+    for ref in _INPUT_REFS:
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", f"refs/remotes/origin/{ref}"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        expected[ref] = result.stdout.strip() if result.returncode == 0 else ""
+    return expected
+
+
+def _validate_refs(expected: dict[str, str]) -> None:
+    if not isinstance(expected, dict) or set(expected) != set(_INPUT_REFS):
+        raise ValueError("Invalid Pages input refs: expected all five branch names")
+    for ref, sha in expected.items():
+        if not isinstance(sha, str) or (
+            not re.fullmatch(r"[0-9a-f]{40}", sha)
+            and not (sha == "" and ref not in ("main", "dev"))
+        ):
+            raise ValueError(f"Invalid Pages input identity: {ref}")
 
 
 def _require_fresh(repo: Path, expected: dict[str, str]) -> None:
