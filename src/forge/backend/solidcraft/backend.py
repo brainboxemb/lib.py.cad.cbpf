@@ -1006,7 +1006,7 @@ class SolidCraftBackend(Backend):
                 )
             if step.named_feature is not None or step.pattern_source:
                 identity = response.get("feature")
-                if type(identity) is not int:
+                if type(identity) is not int or identity < 0:
                     raise self._invalid("Missing named native feature identity.")
                 observed = self._payload(
                     session.call(

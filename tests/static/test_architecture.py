@@ -1372,6 +1372,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/shape.py": {
+            "forge.ir.operations.history",
             "forge.ir.component",
             "forge.backend.solidcraft.translators.plastic",
             "forge.backend.solidcraft.translators.loft",
