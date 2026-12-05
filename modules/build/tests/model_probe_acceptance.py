@@ -40,7 +40,12 @@ def test_native_probe_observations():
         == hashlib.sha256((OUT / "session.json").read_bytes()).hexdigest()
     )
     image = next(row for row in index["exchanges"] if row["tool"] == "screenshot")
-    assert image["content_types"] == ["image"]
+    response = trace[image["response_index"]]["response"]["result"]["content"]
+    assert image["content_types"] == [item["type"] for item in response]
+    assert image["content_types"].count("image") == 1
+    assert (OUT / "trace-index.json").stat().st_size < (
+        OUT / "session.json"
+    ).stat().st_size
     assert (OUT / "examples/model/model.sc").stat().st_size > 0
     assert (
         (OUT / "examples/model/model.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
