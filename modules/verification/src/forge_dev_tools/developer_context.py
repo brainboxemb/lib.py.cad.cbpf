@@ -347,7 +347,9 @@ def _unmapped_context(root: Path, query: str, scope: str) -> dict[str, Any]:
             if row["source"] == path.as_posix() and row["test"] == name
         ]
         if len(matches) != 1:
-            raise UnmappedContext(f"No unique test source for {query}; impact is unknown")
+            raise UnmappedContext(
+                f"No unique test source for {query}; impact is unknown"
+            )
         result["unmapped_test"] = matches[0]
         result["warnings"].append(
             "Unmarked test: source contract available, no declared VER/TEST relation "
