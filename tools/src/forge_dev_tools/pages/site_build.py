@@ -10,8 +10,8 @@ import subprocess
 import tarfile
 import tempfile
 import tomllib
-from time import perf_counter
 from pathlib import Path
+from time import perf_counter
 from urllib.parse import urlsplit
 
 

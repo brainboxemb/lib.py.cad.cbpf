@@ -92,3 +92,10 @@ missing/incomplete cache, and no-cache fallback. Measure cold build and
 actual warm reuse separately; do not claim warm CI speed before observed.
 A changed cumulative evidence commit can change the entire lane's links;
 per-step reuse across new accepted milestones is outside this change.
+
+S96 archive tag 224c361d is now present. Candidate synchronizes the
+subsequent documentation-only dev commits through 970050d9, retaining the
+new Forge-owned merge policy (#470), accepted S96 status, S97 split design
+and updated authoring guide. The forward S97 proposal lives in notes/planning
+with corrected links, not in the formal specification authority. No S97
+implementation or merge-policy source edits are made by this workstream.

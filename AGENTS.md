@@ -97,12 +97,18 @@ not necessary to ask again for routine implementation choices.
 ## Merge policy — maintainer-directed 2026-12-05
 
 All merges remain explicit, evidence-based repository actions. Use the
-[shared merge-policy workflow on main](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/main/.github/workflows/merge-policy.yml)
+[Forge-owned merge-policy workflow on main](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/main/.github/workflows/merge-policy.yml)
 via the owner-authorized `/merge` command on the PR. Never choose a merge method
 in a direct GitHub API call or use the merge button instead of the policy.
-The shared policy selects squash for temporary branches and merge commits
+The Forge-owned policy selects squash for temporary branches and merge commits
 only for direct promotion/synchronization of configured permanent tracks.
-Current-head checks and PR freshness are mandatory. Once a software merge is
+The exact current-head/current-base `ci.yml / qualify-read-only` success is
+required; Pages and Extended are independent. See the [policy contract on main](https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/main/.github/merge-policy/README.md).
+The default-branch implementation is authoritative. #470 requires copying
+its workflow, local policy files and primary-job test step into the next
+software milestone before stable promotion; never reintroduce the old external
+merge adapter or republish the frozen S96 evidence to synchronize tooling.
+PR freshness is mandatory. Once a software merge is
 complete, verify its permanent qualification and accepted archive before the
 next dependent step. Markdown-only merges must not republish a frozen step.
 Reviewed `/merge-resolved` conflict recovery requires explicit qualification

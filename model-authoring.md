@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Current guide:** Step0088. Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
+**Current guide:** Step0096 (accepted). Use this guide with the matching qualified snapshot and generated API reference. The active package is installed from the repository root; the public import is `forge`. For an older snapshot, consult its own qualified guide and examples. S29–S48 automatically name public derived assignments; S49 and later use independent input declarations. Direct applied-source patterns require S58 or later.
 
 ## Structure of a Forge model file
 
@@ -55,7 +55,7 @@ def plate(width_mm=60, thickness_mm=10):
 model = plate()
 ```
 
-Only a directly selected local plain function has automatic argument binding. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Ordinary imports/programmatic construction require explicit Parameter for independent editable inputs. Plain fixed numbers in imported modules need no wrapper: a known length divided by a fixed number in a unitless count context treats the divisor as a canonical length, while division in a length context is scaling. Imported numbers have ordinary Python semantics (canonical mm/degrees in geometry); suffix-based conversion of noncanonical units only applies to declarations in the selected source. Explicit units and dimension conflicts remain checked.
+A plain Python function explicitly selected by `model = plate(...)` has automatic argument binding, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls share this contract. Forge primitives retain their own argument semantics. Helpers and local assignments are ordinary Python; passed expressions retain dependencies. Imported module assignments and programmatic construction outside the selected root require explicit Parameter for independent editable inputs. No special import syntax is needed. Plain fixed numbers in imported modules need no wrapper: a known length divided by a fixed number in a unitless count context treats the divisor as a canonical length, while division in a length context is scaling. Imported numbers have ordinary Python semantics (canonical mm/degrees in geometry); suffix-based conversion of noncanonical units only applies to declarations in the selected source. Explicit units and dimension conflicts remain checked.
 
 ```python
 from forge import Box, component
@@ -72,11 +72,34 @@ class Plate:
 model = Plate()
 ```
 
-Selected standalone component public numeric inputs may publish; nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
+Selected standalone component public numeric constructor inputs or class fields may publish, whether the factory is local or imported by name, alias or module qualification. Supported material/appearance chains preserve this binding. Nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
 
 ## Before selecting API commands
 
 Forge loads trusted Python source, parses and preprocesses eligible declarations, executes once to build frontend objects and a backend-neutral IR, resolves reachable parameters and units, then the Forge engine translates to backend commands and executes them. The backend owns native topology and command vocabulary. Author Forge calls, not raw SolidCraft JSON or guessed native IDs. Inspect the selected snapshot's API reference/cheatsheet for signatures, placement, supported operations and native evidence; do not infer support from a newer snapshot. Keep booleans explicit with parentheses; distinguish relative move from absolute at; use the qualified sketch/extrusion and reference contracts. Validate the generated model by compiling/loading, examining IR and parameter names, then running native geometry and save/reopen/edit checks where available. Do not claim qualification from schema or stub alone.
+
+## Positioning and mechanical relationships
+
+Choose the method by intent and by the object being positioned. In the
+current pre-S97 API, alignment and attachment on Shapes are geometric
+operations, not native mechanical joints.
+
+| Operation | Shape | Component / Occurrence |
+| --- | --- | --- |
+| at / move / rotate | Position geometry; return a new Shape | Position the instance; return the same handle |
+| align | Translate along a parallel datum normal, keep orientation | Not available |
+| on | Place local bottom on a target datum | Not available |
+| attach | Mate two reference frames geometrically | Not available |
+| copy | Independent geometry copy | Linked occurrence |
+
+A component may contain nested components; a separate public Assembly
+contract and native occurrence joints are not yet qualified. The
+[Step0097 positioning and assembly design](docs/notes/planning/s97-placement-and-assembly-contract.md)
+records the proposed complete receiver/target matrix, nested assemblies,
+and the proposed delivery split: joint-free nested assembly composition and
+positioning first, then native mechanical joints. Existing geometric
+Shape.attach and Shape Boolean operators remain unchanged. It is not a
+description of current capabilities.
 
 ## Profiles versus material operations
 
