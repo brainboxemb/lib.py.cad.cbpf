@@ -269,3 +269,37 @@ base.datum(Anchor.TOP)
 """
     with pytest.raises(ForgeError, match="found 2"):
         Forge().load_model(source)
+
+
+def test_selected_assembly_preserves_authoring_not_selection_order():
+    """Given: Authored occurrences, copy and placement actions and an unused root.
+    When: Select assembly members in reverse order.
+    Then: Retain the original chronology and exclude the unused root.
+    """
+    model = (
+        Forge()
+        .load_model(
+            PART
+            + """
+first = Board(name="First")
+second = first.copy(name="Second")
+first.at(x=10)
+second.at(x=20)
+unused = Board(name="Unused")
+unused.at(x=100)
+model = second + first
+"""
+        )
+        .to_dict()
+    )
+    objects = model["objects"]
+    assert [item["type"] for item in objects] == [
+        "component",
+        "occurrence",
+        "placement",
+        "placement",
+    ]
+    assert objects[0]["occurrence_name"] == "First"
+    assert objects[1]["source"] == 0
+    assert [objects[2]["target"], objects[3]["target"]] == [0, 1]
+    assert [objects[2]["xyz"], objects[3]["xyz"]] == [[10, 0, 0], [20, 0, 0]]

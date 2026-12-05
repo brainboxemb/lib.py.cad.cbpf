@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -210,6 +210,18 @@ def bind_parameter(name: str, value: object) -> object:
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return Parameter(name, value)
     return value
+
+
+def bind_root_value(
+    name: str, value: object, declare: Callable[[Parameter], None] | None
+) -> object:
+    """Publish only eligible root inputs without changing authored identity."""
+    if declare is None or name.startswith("_") or name.isupper():
+        return value
+    result = value if isinstance(value, Expression) else bind_parameter(name, value)
+    if isinstance(result, Parameter):
+        declare(result)
+    return result
 
 
 def _parameter_names(value: ScalarIR) -> set[str]:

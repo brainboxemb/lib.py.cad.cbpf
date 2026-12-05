@@ -3,7 +3,7 @@
 import inspect
 from collections.abc import Callable
 
-from forge.frontend.parameters import Parameter, bind_parameter
+from forge.frontend.parameters import Parameter, bind_root_value
 from forge.ir.parameter import ParameterIR
 from forge.shared.diagnostics import ForgeError
 
@@ -30,13 +30,12 @@ def bind_root_arguments(
     except TypeError as error:
         raise ForgeError("ROOT_ARGUMENTS_INVALID", str(error), "model_load") from error
     bound.apply_defaults()
+
+    def declare(parameter: Parameter) -> None:
+        register_declaration(declarations, parameter)
+
     for name, value in bound.arguments.items():
-        if name.startswith("_") or name.isupper():
-            continue
-        result = value if isinstance(value, Parameter) else bind_parameter(name, value)
-        if isinstance(result, Parameter):
-            register_declaration(declarations, result)
-        bound.arguments[name] = result
+        bound.arguments[name] = bind_root_value(name, value, declare)
     return function(*bound.args, **bound.kwargs)
 
 
