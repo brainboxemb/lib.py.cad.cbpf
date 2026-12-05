@@ -32,3 +32,18 @@ all heads and all tags at unlimited depth (16:02:15–16:05:38 UTC, about
 No product/API/test changes, no snapshot/tag changes, no reduction of primary
 qualification. No production Forge or main modification. The current module
 selection optimization remains a separate follow-up.
+
+## First real preview (333fca10)
+
+- Independent module workflow 47541751610 green. Focused primary failed only
+  formatting of a new test assertion; apply the exact Ruff diff before native.
+- Pages 47541751815 green, 121 s end to end (previous 302 s). Initial Git
+  fetch 0.64 s; exact-ref/bootstrap 17.2 s, 103 refs, 167 required source
+  commits of which 83 fetched. Combined fetch ~18 s versus 203 s (~91% less).
+- Independently CRC-checked both actual preview ZIPs. All 2,495 historical
+  HTML pages and 2,489 legacy redirects byte-identical. Same 5,205-file output
+  count; only the two content-hashed search asset names differ. Search route
+  set identical (64); only dev landing source-revision metadata differs.
+  No new stale or unavailable historical source markers. Candidate preview
+  is source-only on this draft because its focused run failed formatting;
+  repeat with passed qualification evidence before declaring equivalence.

@@ -17,7 +17,9 @@ def test_exact_refs_and_historical_sources(tmp_path: Path) -> None:
     reader = GitSource(checkout)
     assert _git(checkout, "rev-parse", "HEAD") == head
     assert _git(checkout, "rev-parse", "--is-shallow-repository") == "true"
-    assert reader.revision("refs/remotes/origin/main") == _git(repo, "rev-parse", "main")
+    assert reader.revision("refs/remotes/origin/main") == _git(
+        repo, "rev-parse", "main"
+    )
     assert reader.revision("refs/remotes/origin/dev") == _git(repo, "rev-parse", "dev")
     assert reader.revision("refs/remotes/origin/build/main") is not None
     assert reader.revision("refs/remotes/origin/gh-pages") is not None
