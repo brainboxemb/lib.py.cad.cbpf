@@ -1,5 +1,7 @@
 """Owner-local authored body labels use actual SolidCraft body identities."""
 
+import math
+
 import pytest
 
 
@@ -8,13 +10,13 @@ def test_owner_local_body_names(native_case, forge_session, native_query, kind):
     """Two distinct definitions may reuse labels, including after native edits."""
     operation = {
         "extrude": 'profile.extrude(height, name="Corner")',
-        "copy": 'profile.extrude(height, name="Stock").copy(name="Corner")',
+        "copy": 'profile.extrude(height, name="Stock").copy(name="Corner").move(y=20)',
         "mirror": 'profile.extrude(height, name="Corner").mirror(Plane.YZ)',
         "rename": 'profile.extrude(height).rename("Corner")',
     }[kind]
-    # Explicit selection removes the independent source in the copy case.
+    # A body copy retains the source. Keep the two independent bodies apart.
     source = f"""
-from forge import Component, Parameter, Rectangle2D, Sketch, Plane
+from forge import Component, Parameter, Rectangle2D, Sketch, Plane, Edges
 height = Parameter("height_mm", 5)
 with Component("First") as first:
     with Sketch("Profile") as profile:
@@ -24,7 +26,7 @@ with Component("Second") as second:
     with Sketch("Profile") as profile:
         Rectangle2D(12, 8)
     body = {operation}
-    body.fillet(1)
+    body.fillet(1, edges=Edges.VERTICAL)
 second.at(x=30)
 first.copy().at(x=60)
 """
@@ -42,7 +44,10 @@ first.copy().at(x=60)
         _verify_owners(backend, native_query, first, second)
         before = sorted(body.volume_mm3 for body in forge.measure())
         assert len(before) == (4 if kind == "copy" else 3)
-        assert before[-1] == pytest.approx(500)
+        expected = [500, 500, (96 - 4 + math.pi) * 5]
+        if kind == "copy":
+            expected.append(480)
+        assert before == pytest.approx(sorted(expected))
         forge.save(design)
     with forge_session(output, command, "reopen-session.json") as (fresh, backend):
         native_query(backend, "doc.open", {"path": str(design)})
