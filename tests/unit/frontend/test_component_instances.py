@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge import Box, Component, ForgeError, Material, Parameter, component
+from forge import Anchor, Box, Component, ForgeError, Material, Parameter, component
 from forge.frontend.authoring import collect_roots
 from forge.ir.component import ComponentIR, OccurrenceIR
 
@@ -143,3 +143,26 @@ def test_mutable_instance_parameters_rejected_without_changing_normal_call():
         assert not roots
         Part([10])
         assert len(roots) == 1
+
+
+def test_fresh_instance_datum_alignment_ignores_first_rotation():
+    """Given: A support and a first instance moved and rotated away.
+    When: Align a second fresh instance by its local cardinal datum.
+    Then: Its datum pose starts at identity rather than the earlier placement.
+    """
+
+    @component
+    class Part:
+        def build(self):
+            return Box(10, 6, 4)
+
+    with collect_roots() as roots:
+        with Component("Support") as support:
+            Box(20, 20, 10)
+        first = Part.instance().at(x=50, rotation=(0, 0, 90))
+        second = Part.instance()
+        second.align(support.datum(Anchor.RIGHT), second.datum(Anchor.LEFT))
+        action = tuple(roots.values())[-1]
+    assert action.target is second.to_ir()
+    assert action.xyz == (15, 0, 0)
+    assert first.to_ir() is second.to_ir().source
