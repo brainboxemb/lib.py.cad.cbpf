@@ -5,8 +5,10 @@ import pytest
 from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.results import (
+    BodyResponse,
     ValidatedTransition,
     feature_identity,
+    normalize_response,
     result_bodies,
     validate_transition,
     verify_body_owner,
@@ -287,3 +289,20 @@ def test_legacy_pattern_feature_identity_domain_is_preserved():
     """
     assert feature_identity({"feature": -1}, "Missing", nonnegative=False) == -1
     assert feature_identity({"feature": 0}, "Missing") == 0
+
+
+def test_normalized_body_response_owns_immutable_native_lists():
+    """Given: A standard native effect and mutable response lists.
+    When: Normalize the response and then mutate the input lists.
+    Then: The validated snapshot retains its independent exact observations.
+    """
+    raw = {
+        "bodies": ["Target", "Other"],
+        "created_bodies": [],
+        "changed_bodies": ["Target"],
+        "removed_bodies": ["Tool"],
+    }
+    observed = normalize_response(raw)
+    raw["bodies"].append("Unexpected")
+    raw["changed_bodies"].clear()
+    assert observed == BodyResponse(("Target", "Other"), (), ("Target",), ("Tool",))

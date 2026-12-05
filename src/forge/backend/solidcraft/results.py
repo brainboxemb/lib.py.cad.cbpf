@@ -21,6 +21,16 @@ from forge.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
+class BodyResponse:
+    """Immutable standard native body lists; document scope is not owner scope."""
+
+    bodies: tuple[str, ...]
+    created: tuple[str, ...]
+    changed: tuple[str, ...]
+    removed: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class ValidatedTransition:
     """Proposed local result, pending any required native owner observation."""
 
@@ -45,6 +55,7 @@ def validate_transition(
     join_required: bool = False,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
+    observed = None
     if isinstance(command, RenameBodyCommand):
         if (
             response.get("body") != target
@@ -55,7 +66,8 @@ def validate_transition(
             raise _invalid("Invalid body rename identity.")
         identities = (command.name,)
     elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
-        identities = result_bodies(response, None, None, live, False)
+        observed = normalize_response(response)
+        identities = _body_result(observed, None, None, live, False)
         if isinstance(command, CopyBodyCommand) and (
             command.name is not None
             and identities != (command.name,)
@@ -63,8 +75,9 @@ def validate_transition(
         ):
             raise _invalid("Native copy did not preserve requested name.")
     else:
-        identities = result_bodies(
-            response,
+        observed = normalize_response(response)
+        identities = _body_result(
+            observed,
             target,
             tool,
             live,
@@ -74,24 +87,27 @@ def validate_transition(
 
     feature: int | None = None
     if isinstance(command, AlignCommand):
+        assert observed is not None
         if (
             identities != (target,)
-            or response.get("changed_bodies") != [target]
-            or response.get("created_bodies") != []
-            or response.get("removed_bodies") != []
+            or observed.changed != (target,)
+            or observed.created
+            or observed.removed
         ):
             raise _invalid("Alignment must preserve both live bodies.")
         feature = feature_identity(
             response, "Missing native alignment feature identity."
         )
     if isinstance(command, HoleCommand):
-        if identities != (target,) or response.get("changed_bodies") != [target]:
+        assert observed is not None
+        if identities != (target,) or observed.changed != (target,):
             raise _invalid("Hole must retain exactly one target body.")
         identity = feature_identity(response, "Missing native hole feature identity.")
         if not named_feature:
             feature = identity
     if isinstance(command, (EdgeModifierCommand, PlasticCommand, ShellCommand)):
-        if identities != (target,) or response.get("changed_bodies") != [target]:
+        assert observed is not None
+        if identities != (target,) or observed.changed != (target,):
             raise _invalid("Modifier must retain exactly one target body.")
         feature = feature_identity(
             response, "Missing native modifier feature identity."
@@ -127,10 +143,10 @@ def validate_transition(
             raise _invalid("Named operation lost its observed target.")
     if join_required and identities != (target,):
         raise _invalid("Join must preserve the original receiver.")
-    if isinstance(command, RemoveCommand) and (
-        identities or response["removed_bodies"] != [target]
-    ):
-        raise _invalid("Remove must consume exactly the mirrored source.")
+    if isinstance(command, RemoveCommand):
+        assert observed is not None
+        if identities or observed.removed != (target,):
+            raise _invalid("Remove must consume exactly the mirrored source.")
     if isinstance(
         command, (MirrorCommand, RemoveCommand, CopyBodyCommand, RotateCommand)
     ):
@@ -156,16 +172,8 @@ def feature_identity(
     return identity
 
 
-def result_bodies(
-    response: dict[str, Any],
-    target: str | None,
-    tool: str | None,
-    live: Set[str],
-    move: bool,
-    *,
-    dependent: str | None = None,
-) -> tuple[str, ...]:
-    """Validate observed body lists and preserve the existing effect contract."""
+def normalize_response(response: dict[str, Any]) -> BodyResponse:
+    """Validate standard body lists once without fabricating missing evidence."""
     created = response.get("created_bodies")
     changed = response.get("changed_bodies")
     removed = response.get("removed_bodies")
@@ -182,10 +190,59 @@ def result_bodies(
         )
     ):
         raise _invalid("Missing body identity lists.")
+    return BodyResponse(tuple(bodies), tuple(created), tuple(changed), tuple(removed))
+
+
+def result_bodies(
+    response: dict[str, Any],
+    target: str | None,
+    tool: str | None,
+    live: Set[str],
+    move: bool,
+    *,
+    dependent: str | None = None,
+) -> tuple[str, ...]:
+    """Validate observed body lists and preserve the existing effect contract."""
+    return _body_result(
+        normalize_response(response), target, tool, live, move, dependent=dependent
+    )
+
+
+def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
+    """Require the sole observed component membership for a fallback body."""
+    components = result.get("components")
+    if not isinstance(components, list):
+        raise _invalid("Missing native component ownership.")
+    owners = [
+        entry.get("id")
+        for entry in components
+        if isinstance(entry, dict)
+        and isinstance(entry.get("bodies"), list)
+        and body in entry["bodies"]
+    ]
+    if owners != [owner]:
+        raise _invalid("Observed body does not belong to its component.")
+
+
+def _body_result(
+    response: BodyResponse,
+    target: str | None,
+    tool: str | None,
+    live: Set[str],
+    move: bool,
+    *,
+    dependent: str | None = None,
+) -> tuple[str, ...]:
+    created, changed, removed, bodies = (
+        response.created,
+        response.changed,
+        response.removed,
+        response.bodies,
+    )
     if target is None:
         if len(created) != 1 or changed or removed:
             raise _invalid("Expected exactly one new body.")
-        result = tuple(created)
+        result = created
     else:
         allowed = {target} if tool is None else {target, tool}
         changed_allowed = {target}
@@ -195,7 +252,7 @@ def result_bodies(
                 or dependent not in live
                 or tool is not None
                 or move
-                or removed != [target]
+                or removed != (target,)
                 or created
             ):
                 raise _invalid("Invalid dependent mirror removal.")
@@ -221,22 +278,6 @@ def result_bodies(
     ):
         raise _invalid("Inconsistent observed body identities.")
     return result
-
-
-def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
-    """Require the sole observed component membership for a fallback body."""
-    components = result.get("components")
-    if not isinstance(components, list):
-        raise _invalid("Missing native component ownership.")
-    owners = [
-        entry.get("id")
-        for entry in components
-        if isinstance(entry, dict)
-        and isinstance(entry.get("bodies"), list)
-        and body in entry["bodies"]
-    ]
-    if owners != [owner]:
-        raise _invalid("Observed body does not belong to its component.")
 
 
 def _invalid(message: str) -> ForgeError:
