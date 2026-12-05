@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/413-step0104-sheet-metal
+branch: probe/413-sheet-continuation-native
 steps: [step0104]
-layers: [static, unit, integration, docs, backend]
-run_strategy: fail-fast
+layers: [backend]
+run_strategy: continue-on-error
+model_collections: [sheet-continuation-probe]
+risk_reason: Exploratory raw native transition and geometry observations for hem, path flange and annotation-only perforation; never merge this temporary probe.
