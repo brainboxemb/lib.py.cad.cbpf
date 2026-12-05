@@ -1,7 +1,7 @@
 # Develop, test and verify Forge
 
 Use this route for an approved change or bug fix. Read
-[fundamentals](fundamentals.md), [architecture](README.md) and the
+[fundamentals](fundamentals.md), [architecture orientation](orientation.md) and the
 applicable [development policy](development-policy.md) once per relevant
 context, not every file for every task. Confirm branch, source SHA,
 current issue, approved delta and test owner before editing.

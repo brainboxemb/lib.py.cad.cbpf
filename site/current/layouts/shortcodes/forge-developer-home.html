@@ -1,8 +1,13 @@
 {{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
 {{ partial "forge/developer-provenance.html" $data }}
-<p>Start with your task, then read the current source references before editing. The same source inventory supplies the agent Markdown and this human view.</p>
+<p>New to Forge? Learn the domain and architecture first. Returning developers can start with the task. This view uses the same authored guidance and structured reference as agents.</p>
 <nav class="forge-route-grid" aria-label="Developer tasks">
-  <a class="forge-route" href="topics/"><span class="forge-route-title">Start a change →</span><span class="forge-route-description">Find the affected feature, contracts, implementation and tests.</span></a>
+  {{ with $data.guides }}
+  <a class="forge-route" href="guides/fundamentals/"><span class="forge-route-title">1. Understand Forge →</span><span class="forge-route-description">CAD intent, components, parameters and measurements.</span></a>
+  <a class="forge-route" href="guides/architecture/"><span class="forge-route-title">2. Understand the architecture →</span><span class="forge-route-description">Owners, boundaries, entry points and tests.</span></a>
+  <a class="forge-route" href="guides/workflow/"><span class="forge-route-title">3. Develop, test and verify →</span><span class="forge-route-description">Setup, executable feedback, a concrete change route and completion rules.</span></a>
+  {{ end }}
+  <a class="forge-route" href="topics/"><span class="forge-route-title">Find a feature reference →</span><span class="forge-route-description">Find the affected feature, contracts, implementation and tests.</span></a>
   <a class="forge-route" href="topics/"><span class="forge-route-title">Understand a feature →</span><span class="forge-route-description">Read the expected behavior and independent acceptance criteria.</span></a>
   <a class="forge-route" href="#review"><span class="forge-route-title">Review a change →</span><span class="forge-route-description">Compare the approved change, actual diff and observed evidence.</span></a>
   <a class="forge-route" href="tests/"><span class="forge-route-title">Investigate a failure →</span><span class="forge-route-description">Find the test declaration, source, related features and available reports.</span></a>

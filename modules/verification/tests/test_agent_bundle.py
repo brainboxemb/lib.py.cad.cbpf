@@ -48,6 +48,13 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     index = json.loads((out / "index.json").read_text())
     assert index["categories"]["primitives3d"] == "api/primitives3d/index.json"
     assert index["source_sha"] == manifest["source_sha"]
+    for key in ("fundamentals", "architecture", "workflow"):
+        guide = (out / index[key]).read_text()
+        assert human["guides"][key]["markdown"] == guide
+        assert manifest["source_sha"] in guide
+    workflow = (out / index["workflow"]).read_text()
+    assert "python -m pytest -q tests/unit/test_box.py" in workflow
+    assert "python -m forge_dev_tools --active-step" in workflow
     category = json.loads((out / index["categories"]["primitives3d"]).read_text())
     path = category["topics"]["primitives3d.box"]["record"]
     box = json.loads((out / path).read_text())
@@ -106,3 +113,17 @@ def test_dirty_checkout_is_rejected_before_loading(tmp_path, monkeypatch):
 def test_dangling_navigation_rejected():
     with pytest.raises(ValueError, match="Missing generated link"):
         agent_bundle._check_navigation({"index.md": "[Box](api/box.md)"})
+
+
+def test_authored_guide_links_are_pinned_and_missing_links_fail(tmp_path):
+    guide = tmp_path / "guide.md"
+    guide.write_text("# Guide")
+    (tmp_path / "folder").mkdir()
+    source = "https://github.com/example/repo/blob/" + "a" * 40
+    text = agent_bundle._pin_guide_links(
+        tmp_path, guide, source, "[folder](folder/) [guide](guide.md#title)"
+    )
+    assert "/tree/" + "a" * 40 + "/folder" in text
+    assert "/blob/" + "a" * 40 + "/guide.md#title" in text
+    with pytest.raises(ValueError, match="Missing authored guide link"):
+        agent_bundle._pin_guide_links(tmp_path, guide, source, "[bad](missing.md)")

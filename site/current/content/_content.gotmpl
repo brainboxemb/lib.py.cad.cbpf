@@ -79,6 +79,13 @@
     "content" (dict "mediaType" "text/markdown" "value" "{{< forge-developer-tests >}}")
     "params" (dict "developerLane" $lane "excludeSearch" $candidate)
   ) }}
+  {{ range $key, $guide := $data.guides }}
+    {{ $.AddPage (dict
+      "kind" "page" "path" (printf "%s/guides/%s" $root $key) "title" $guide.title
+      "content" (dict "mediaType" "text/markdown" "value" "{{< forge-developer-guide >}}")
+      "params" (dict "developerLane" $lane "guideID" $key "excludeSearch" $candidate)
+    ) }}
+  {{ end }}
   {{ range $slug, $module := $data.test_modules }}
     {{ $.AddPage (dict
       "kind" "page" "path" (printf "%s/test-modules/%s" $root $slug) "title" $module.source

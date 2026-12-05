@@ -7,7 +7,7 @@ live issues/PRs; resume only the assigned workstream.
 ## Start here
 
 - New to Forge: [fundamentals](docs/dhf/architecture/fundamentals.md), then
-  [architecture](docs/dhf/architecture/README.md).
+  [architecture orientation](docs/dhf/architecture/orientation.md).
 - Changing, testing, experimenting or debugging: start with the
   [developer workflow](docs/dhf/architecture/development.md), not the API index.
 - For development governance read the applicable
@@ -35,6 +35,6 @@ live issues/PRs; resume only the assigned workstream.
 - Engineering text is English; report verified results, gaps and evidence
   to the user in their language. Do not claim unattended work.
 
-Read the detailed policy before editing or accepting changes. It owns
+Read the applicable detailed policy sections before editing or accepting changes. It owns
 all existing approvals, completion, history, merge and parallel-track
 constraints; this entry is not a replacement for them.

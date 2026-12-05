@@ -35,7 +35,7 @@ selection of explicit roots, functions, components and instances.
   their respective boundaries. Avoid proving the translator with its own
   output as the expected value.
 
-Next read the [architecture overview](README.md) for ownership and
+Next read the [architecture orientation](orientation.md) for ownership and
 dependency direction, then the [developer workflow](development.md).
 This orientation is not a second public API specification; use the
 current [model authoring guide](../../../model-authoring.md),

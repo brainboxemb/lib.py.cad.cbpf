@@ -1,0 +1,6 @@
+{{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
+{{ $guide := index $data.guides .Page.Params.guideID }}
+{{ partial "forge/developer-provenance.html" $data }}
+<p><a href="../../">Developer workflow</a> · <a href="{{ $guide.source_link }}">Authoritative guidance</a></p>
+{{ $body := replaceRE "(?m)^# [^\n]+\n" "" $guide.markdown 1 }}
+{{ .Page.RenderString (dict "display" "block") $body }}

@@ -125,8 +125,9 @@ def render_bundle(
         module["verification"] = {ref: verification[ref] for ref in sorted(refs)}
         files[_test_record(module["source"])] = _json({**revision, **module})
     _test_indexes(files, revision, modules, formal)
-    files["architecture/index.md"] = _architecture(root, source)
-    files["workflows/index.md"] = _workflows(source)
+    guides = _guides(root, source)
+    for guide in guides.values():
+        files[guide["record"]] = guide["markdown"]
     files["index.md"] = _index(identity)
     manifest = {
         **revision,
@@ -142,7 +143,9 @@ def render_bundle(
             "instructions": [
                 "Paths are relative to agent/ unless identified as source paths.",
                 "Check source_sha against the active checkout before editing.",
-                "Read one relevant category or known topic directly.",
+                "If new to Forge, read fundamentals then architecture orientation.",
+                "Select the development workflow before looking up reference records.",
+                "For a known feature or test, jump to its record when appropriate.",
                 "An overview includes all mapped test IDs; follow details_record for full criteria.",
                 "Read only the relevant test module when more detail is needed.",
                 "Known TEST IDs use tests/ids/<first segment after TEST->.json in lowercase.",
@@ -154,6 +157,7 @@ def render_bundle(
                 group: f"api/{group}/index.json" for group in sorted(groups)
             },
             "test_index": "tests/index.json",
+            "fundamentals": "fundamentals/index.md",
             "architecture": "architecture/index.md",
             "workflow": "workflows/index.md",
             "qualification": {
@@ -180,6 +184,7 @@ def render_bundle(
         },
         "test_modules": modules,
         "architecture": _architecture_links(root, source),
+        "guides": guides,
     }
     files["developer-data.json"] = _json(developer)
     _check_navigation(files)
@@ -286,7 +291,10 @@ def _index(identity: dict[str, Any]) -> str:
             f"Source revision: `{identity['source_sha']}` ({identity['step']})",
             "",
             "Agents: start with [index.json](index.json).",
-            "Read the relevant feature JSON and only the test modules you need.",
+            "New to Forge? Read [fundamentals](fundamentals/index.md), then "
+            "[architecture](architecture/index.md).",
+            "Choose the [developer workflow](workflows/index.md), then "
+            "read the relevant feature JSON and test modules as needed.",
             "For a known ID: [Box](api/primitives3d/box.json).",
             "For a test ID or source path: [test index](tests/index.json).",
             "Use the [development workflow](workflows/index.md) and "
@@ -298,53 +306,42 @@ def _index(identity: dict[str, Any]) -> str:
     )
 
 
-def _architecture(root: Path, source: str) -> str:
-    lines = [
-        "# Architecture and design",
-        "",
-        "[Start](../index.md)",
-        "",
-        "Read the ownership rules before changing an interface or implementation.",
-        "The following links point to the exact authored source revision.",
-        "",
-    ]
-    for record in _architecture_links(root, source):
-        lines.append(f"- [{record['title']}]({record['source_link']})")
-    return _text(lines)
+def _guides(root: Path, source: str) -> dict[str, dict[str, str]]:
+    """Project authored guidance with exact source links for both readers."""
+    records = {
+        "fundamentals": ("fundamentals.md", "fundamentals/index.md"),
+        "architecture": ("orientation.md", "architecture/index.md"),
+        "workflow": ("development.md", "workflows/index.md"),
+    }
+    guides = {}
+    for key, (name, record) in records.items():
+        path = root / "docs/dhf/architecture" / name
+        authored = path.read_text(encoding="utf-8")
+        title = authored.splitlines()[0].removeprefix("# ")
+        guides[key] = {
+            "title": title,
+            "record": record,
+            "source_link": _source_link(source, path.relative_to(root).as_posix()),
+            "markdown": _pin_guide_links(root, path, source, authored),
+        }
+    return guides
 
 
-def _workflows(source: str) -> str:
-    guidance = _source_link(source, "AGENTS.md")
-    return _text(
-        [
-            "# Developer tasks",
-            "",
-            "[Start](../index.md) | [Architecture](../architecture/index.md)",
-            "",
-            f"Follow the current source [AGENTS.md]({guidance}) for governance.",
-            "",
-            "## Change a feature",
-            "",
-            "1. Find the operation from the start page.",
-            "2. Read its API, requirements, behavior, examples and test obligations.",
-            "3. Open the linked editable source paths in your working checkout.",
-            "4. Record design impact and obtain required approval before implementation.",
-            "5. Implement and verify at the cheapest reliable layer.",
-            "",
-            "## Review a change",
-            "",
-            "Compare the approved change and actual diff with the linked contracts.",
-            "Inspect exact candidate test evidence separately; declarations are not results.",
-            "A missing relationship is unknown, not proof of no impact.",
-            "",
-            "## Investigate a failure",
-            "",
-            "Start at the [test index](../tests/index.json) or the failing node.",
-            "Find the declaration and related topic, then inspect the test source.",
-            "Use the actual run report and available native trace for observed results.",
-            "Do not infer that a historical pass applies to a different source revision.",
-        ]
-    )
+def _pin_guide_links(root: Path, path: Path, source: str, text: str) -> str:
+    """Reject missing authored links; resolve them at the exact source SHA."""
+    def pin(match: re.Match[str]) -> str:
+        target = match.group(1)
+        if "://" in target or target.startswith("#"):
+            return match.group(0)
+        relative, separator, fragment = target.partition("#")
+        destination = (path.parent / relative).resolve()
+        if not destination.is_relative_to(root) or not destination.exists():
+            raise ValueError(f"Missing authored guide link: {path} -> {target}")
+        base = source if destination.is_file() else source.replace("/blob/", "/tree/")
+        link = _source_link(base, destination.relative_to(root).as_posix())
+        return "](" + link + separator + fragment + ")"
+
+    return re.sub(r"\]\(([^)]+)\)", pin, text)
 
 
 def _human_topic(context: dict[str, Any], source: str) -> dict[str, Any]:
@@ -439,6 +436,7 @@ def _check_json_navigation(files: dict[str, str]) -> None:
     targets = [
         *root["categories"].values(),
         root["test_index"],
+        root["fundamentals"],
         root["architecture"],
         root["workflow"],
     ]
