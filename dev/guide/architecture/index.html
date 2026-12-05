@@ -1640,7 +1640,7 @@ System context Python user / future MCP adapter | v Forge CAD Library Public fro
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <p><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Controlled source</a></p>
+          <p><a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Controlled source</a></p>
 <h1 data-hextra-search-id="architecture">Architecture</h1><p>Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.</p>
 <h2 data-hextra-search-id="system-context">System context<span class="hx:absolute hx:-mt-20" id="system-context"></span>
     <a href="#system-context" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
@@ -1775,18 +1775,18 @@ schema; the SolidCraft translator maps the centered definition to its
 corner-based command. Explicit anchor selection is deferred until a
 concrete use case. No frontend geometry evaluation is required.</p>
 <h2 data-hextra-search-id="s5-shape-composition-approved-direction">S5 Shape composition (approved direction)<span class="hx:absolute hx:-mt-20" id="s5-shape-composition-approved-direction"></span>
-    <a href="#s5-shape-composition-approved-direction" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/history/design/shape-ir-backend.md" target="_blank" rel="noopener">three end-to-end use cases</a> and
-<a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/changes/0016-shape-composition.md" target="_blank" rel="noopener">change 0016</a>. The latest snapshot
+    <a href="#s5-shape-composition-approved-direction" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/history/design/shape-ir-backend.md" target="_blank" rel="noopener">three end-to-end use cases</a> and
+<a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/changes/0016-shape-composition.md" target="_blank" rel="noopener">change 0016</a>. The latest snapshot
 will use common immutable ShapeIR with geometry and position, with
 Boolean payloads retaining the operand tree. The S4 section above
 records the earlier snapshot, not the S5 architecture.</p>
 <h2 data-hextra-search-id="s5-connector-substitution-change-0018">S5 connector substitution (change 0018)<span class="hx:absolute hx:-mt-20" id="s5-connector-substitution-change-0018"></span>
     <a href="#s5-connector-substitution-change-0018" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
-See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/changes/0018-connector-substitution.md" target="_blank" rel="noopener">change 0018</a>. S3&rsquo;s separate
+See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/changes/0018-connector-substitution.md" target="_blank" rel="noopener">change 0018</a>. S3&rsquo;s separate
 StubBackend is historical, not the current testing architecture.</p>
 <h2 data-hextra-search-id="s6-ordered-boolean-execution">S6 ordered Boolean execution<span class="hx:absolute hx:-mt-20" id="s6-ordered-boolean-execution"></span>
-    <a href="#s6-ordered-boolean-execution" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/changes/0020-ordered-booleans.md" target="_blank" rel="noopener">change 0020</a>. Extend BooleanIR
+    <a href="#s6-ordered-boolean-execution" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/changes/0020-ordered-booleans.md" target="_blank" rel="noopener">change 0020</a>. Extend BooleanIR
 with cut/intersect, preserve the dependency tree, and bind typed native
 commands to earlier observed results. Composite tools can be realized
 before native combine; no new public geometry layer.</p>
@@ -1796,13 +1796,13 @@ open questions and review triggers. Carry unresolved design items into
 subsequent snapshots by issue reference. A temporary qualification boundary
 must not silently become a permanent API or IR invariant.</p>
 <h2 data-hextra-search-id="next-modeling-cases-and-catalog-scale-decision">Next modeling cases and catalog-scale decision<span class="hx:absolute hx:-mt-20" id="next-modeling-cases-and-catalog-scale-decision"></span>
-    <a href="#next-modeling-cases-and-catalog-scale-decision" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/notes/proposals/modeling-next-use-cases.md" target="_blank" rel="noopener">next modeling use cases and implementation strategy</a>.
+    <a href="#next-modeling-cases-and-catalog-scale-decision" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/notes/proposals/modeling-next-use-cases.md" target="_blank" rel="noopener">next modeling use cases and implementation strategy</a>.
 Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
 not current implementation tasks.</p>
 <h2 data-hextra-search-id="proposed-s7-heterogeneous-primitives">Proposed S7 heterogeneous primitives<span class="hx:absolute hx:-mt-20" id="proposed-s7-heterogeneous-primitives"></span>
-    <a href="#proposed-s7-heterogeneous-primitives" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/changes/0023-heterogeneous-primitives.md" target="_blank" rel="noopener">change 0023</a> for the next
+    <a href="#proposed-s7-heterogeneous-primitives" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/changes/0023-heterogeneous-primitives.md" target="_blank" rel="noopener">change 0023</a> for the next
 use-case design. Common ShapeIR and ordered Boolean execution remain;
 primitive-specific typed payloads and native commands are extended only.
 This section records a proposal, not accepted API signatures.</p>
@@ -1815,9 +1815,9 @@ The adapter plans observed feature spans and binds actual runtime identities;
 capability checks remain backend-owned. Generic backend contracts and services
 live in backend/core; stable compatibility imports re-export the same objects.
 No adapter-specific state enters frontend or IR, and no new public feature class
-or CAD command framework is introduced. See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/changes/0198-generic-operations-and-backend-core.md" target="_blank" rel="noopener">Change 0198</a>.</p>
+or CAD command framework is introduced. See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/changes/0198-generic-operations-and-backend-core.md" target="_blank" rel="noopener">Change 0198</a>.</p>
 <h2 data-hextra-search-id="s99-assembly-realization-order">S99 assembly realization order<span class="hx:absolute hx:-mt-20" id="s99-assembly-realization-order"></span>
-    <a href="#s99-assembly-realization-order" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/2b3370586b79c9652eacb8a42074c186b431c8ee/docs/dhf/changes/0202-assembly-execution-planning.md" target="_blank" rel="noopener">Change 0202</a>.</p>
+    <a href="#s99-assembly-realization-order" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See <a href="https://github.com/brainboxemb/lib.py.cad.forge.DEV/blob/0f1e449e8605d544d331fc55dfdb7d9406fcaf6d/docs/dhf/changes/0202-assembly-execution-planning.md" target="_blank" rel="noopener">Change 0202</a>.</p>
 
           
         </div>
@@ -1933,7 +1933,7 @@ or CAD command framework is introduced. See <a href="https://github.com/brainbox
     </div>
   </dialog>
     <script defer src="/lib.py.cad.forge.DEV/js/main.min.bafd6021cc6b1f41fd01ad7102e57ab058f02248f682ab53e21e24eb8c1f800c.js" integrity="sha256-uv1gIcxrH0H9Aa1xAuV6sFjwIkj2gqtT4h4k64wfgAw="></script>
-<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.dd0418f563b013873ce9762277c9777babd124dfff9325f9751d61952e7c8dc3.js" integrity="sha256-3QQY9WOwE4c86XYid8l3e6vRJN//kyX5dR1hlS58jcM="></script>
+<script defer src="/lib.py.cad.forge.DEV/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.forge.DEV/en.search.min.b176c860fbc3dc99baa0f1ae55ada4f4ea71c8d7291620e62c59ee8a29b4f7bf.js" integrity="sha256-sXbIYPvD3Jm6oPGuVa2k9OpxyNcpFiDmLFnuiim0978="></script>
     <script defer src="/lib.py.cad.forge.DEV/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
