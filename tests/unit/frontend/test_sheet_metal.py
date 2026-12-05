@@ -3,7 +3,8 @@
 import pytest
 
 from forge import ForgeError, Parameter, Plane, Rectangle2D, Sketch
-from forge.forge import Forge
+from forge.frontend.authoring import collect_roots
+from forge.ir.model import ModelIR
 from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
 
 
@@ -12,13 +13,13 @@ def test_sheet_base_replaces_sketch_root():
     When: Load a model that consumes the sketch as native sheet material.
     Then: Exactly one sheet root remains, with the original sketch intent.
     """
-    model = Forge().load_model(
-        "from forge import Rectangle2D, Sketch\n"
-        "thickness_mm = 2\n"
-        'with Sketch("Blank") as sketch:\n'
-        "    Rectangle2D(80, 40)\n"
-        "model = sketch.sheet_metal(thickness=thickness_mm, bend_radius=2)\n"
-    )
+    thickness = Parameter("thickness_mm", 2)
+    with collect_roots() as roots:
+        with Sketch("Blank") as sketch:
+            Rectangle2D(80, 40)
+        shape = sketch.sheet_metal(thickness=thickness, bend_radius=2)
+        assert tuple(roots.values()) == (shape,)
+    model = ModelIR((shape.to_ir(),))
     (root,) = model.objects
     assert isinstance(root.geometry, SheetBaseIR)
     assert root.geometry.blank.name == "Blank"
