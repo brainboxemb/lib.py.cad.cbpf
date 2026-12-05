@@ -2,7 +2,7 @@ explicit_enum_values: true
 shape: forge.frontend.primitives3d.shape.Shape
 method_owners: [forge.frontend.primitives2d.contour.Contour2D, forge.frontend.primitives2d.shape.Shape2D, forge.Sketch, forge.Component, forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.Hole, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
 result_types: [forge.Occurrence, forge.ChildReference, forge.Face, forge.SketchPattern, forge.SketchProfileSelection, forge.Feature, forge.PlacedHole, forge.PlasticFeature, forge.PlacedPlasticFeature]
-decorators: [forge.component]
+decorators: [forge.component, forge.assembly]
 function_modules: [forge.cadmath]
 functions: [forge.Material, forge.Boss, forge.Lip, forge.Rest, forge.SnapFit, forge.Loft, forge.Tube, forge.RectTube, forge.OvalTube, forge.TaperedBox, forge.feature, forge.half, forge.midpoint, forge.num, forge.cadmath.min, forge.cadmath.max, forge.cadmath.sqrt, forge.cadmath.abs, forge.cadmath.round, forge.cadmath.floor, forge.cadmath.atan]
 constructors:
@@ -34,6 +34,7 @@ constructors:
   - forge.Start
   - forge.Up
   - forge.Component
+  - forge.Assembly
   - forge.Sketch
   - forge.Circle2D
   - forge.Polygon2D
@@ -251,6 +252,17 @@ operations:
     return_type: forge.Component
     evidence: forge.component
     evidence_case: component_decorator
+  components.assembly:
+    symbols: [forge.Assembly.__init__]
+    return_type: forge.Assembly
+    evidence: forge.Assembly
+    evidence_case: assembly_context
+  components.assembly-decorator:
+    decorator_factory: true
+    symbols: [forge.assembly]
+    return_type: forge.Assembly
+    evidence: forge.assembly
+    evidence_case: assembly_decorator
   components.copy:
     symbols: [forge.Component.copy]
     owner: forge.Component
