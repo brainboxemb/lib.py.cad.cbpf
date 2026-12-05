@@ -231,7 +231,8 @@ class SiteGenerator:
             ):
                 raise ValueError("Developer bundle identity differs")
             baseline, _ = published_baseline(
-                evidence, lambda path: self._source.read(build, path),
+                evidence,
+                lambda path: self._source.read(build, path),
                 developer["source_sha"],
             )
             if baseline["status"] == "available":
@@ -244,7 +245,9 @@ class SiteGenerator:
                     published = json.loads(
                         self._source.read(build, "agent/evidence/index.json")
                     )
-                    if all(published.get(key) == value for key, value in baseline.items()):
+                    if all(
+                        published.get(key) == value for key, value in baseline.items()
+                    ):
                         developer["accepted_baseline"]["index_link"] = self._link(
                             build, "agent/evidence/index.json"
                         )

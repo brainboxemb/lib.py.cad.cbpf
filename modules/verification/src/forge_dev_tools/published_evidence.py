@@ -1,13 +1,37 @@
 """Read published primary evidence without joining it to current declarations."""
 
+import argparse
 import json
 import re
+import subprocess
 from collections import defaultdict
 from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 _GATES = ("static", "unit", "integration", "docs", "backend")
+
+
+def main() -> None:
+    """Preview a pinned build tree locally; never write remote refs."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--build-ref", required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    root, output = args.root.resolve(), args.out.resolve()
+    if output.exists():
+        raise ValueError("Baseline preview output must not already exist")
+    if output.is_relative_to(root) and not output.is_relative_to(root / "build"):
+        raise ValueError("Use build/ or an external output directory")
+    source = _git(root, "rev-parse", "HEAD")
+    build = _git(root, "rev-parse", "--verify", args.build_ref + "^{commit}")
+    paths = set(_git(root, "ls-tree", "-r", "--name-only", build).splitlines())
+    output.mkdir(parents=True)
+    index = write_baseline(
+        output, paths, lambda path: _git(root, "show", f"{build}:{path}"), source
+    )
+    print(json.dumps({**index, "preview_build_sha": build}, indent=2))
 
 
 def published_baseline(
@@ -36,6 +60,8 @@ def published_baseline(
         verification = json.loads(read(verification_path))
     except (ValueError, KeyError):
         return {**index, "reason": "Unreadable published evidence"}, {}
+    if not isinstance(manifest, dict) or not isinstance(verification, dict):
+        return {**index, "reason": "Invalid published evidence objects"}, {}
     revision = manifest.get("source_sha", "")
     if (
         not isinstance(revision, str)
@@ -72,7 +98,10 @@ def published_baseline(
 
 
 def write_baseline(
-    output: Path, paths: set[str], read: Callable[[str], str], source: str
+    output: Path,
+    paths: set[str],
+    read: Callable[[str], str],
+    source: str,
 ) -> dict[str, Any]:
     """Project recorded formal cases into small prefix records under agent/evidence."""
     index, verification = published_baseline(paths, read, source)
@@ -115,9 +144,7 @@ def write_baseline(
 
 def _case(case: dict[str, Any], step: str, paths: set[str]) -> dict[str, Any]:
     record = {
-        key: value
-        for key, value in case.items()
-        if key not in {"report", "artifacts"}
+        key: value for key, value in case.items() if key not in {"report", "artifacts"}
     }
     if report := _retained(step, case.get("report", ""), paths):
         record["report"] = report
@@ -143,3 +170,11 @@ def _write(path: Path, data: dict[str, Any]) -> None:
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
+
+
+def _git(root: Path, *args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,6 @@
 """Exercise agent-only publication against real Git refs and evidence trees."""
 
+import json
 import subprocess
 from pathlib import Path
 
@@ -25,7 +26,32 @@ def checkout(tmp_path, monkeypatch):
     source = _git(seed, "rev-parse", "HEAD")
     _git(seed, "switch", "--orphan", "build/dev")
     (seed / "step0100").mkdir()
-    (seed / "step0100" / "manifest.json").write_text("accepted evidence")
+    baseline = "a" * 40
+    (seed / "step0100" / "manifest.json").write_text(
+        json.dumps({
+            "step": "step0100",
+            "source_sha": baseline,
+            "branch": "dev",
+            "result": "passed",
+            "exploratory": False,
+            "native_scope": "primary",
+            "gates": dict.fromkeys(
+                ("static", "unit", "integration", "docs", "backend"), "passed"
+            ),
+        })
+    )
+    (seed / "step0100/tests").mkdir()
+    (seed / "step0100/tests/verification.json").write_text(
+        json.dumps({
+            "schema": 1,
+            "step": "step0100",
+            "source_sha": baseline,
+            "source_clean": True,
+            "exploratory": False,
+            "native_scope": "primary",
+            "tests": [],
+        })
+    )
     (seed / "agent").mkdir()
     (seed / "agent" / "obsolete.md").write_text("obsolete")
     _git(seed, "add", ".")
@@ -37,7 +63,8 @@ def checkout(tmp_path, monkeypatch):
     def bundle(root, output):
         assert root == repo
         output.mkdir()
-        (output / "index.md").write_text("generated context")
+        (output / "index.md").write_text("generated context\n")
+        (output / "index.json").write_text(json.dumps({"qualification": {}}))
         return {"source_sha": source, "kind": "source-only"}
 
     monkeypatch.setattr(publish_agent, "build_bundle", bundle)
@@ -53,10 +80,15 @@ def test_replaces_only_agent_subtree(checkout):
     assert _git(origin, "rev-parse", f"{commit}:step0100") == _git(
         origin, "rev-parse", f"{parent}:step0100"
     )
-    assert _git(origin, "ls-tree", "-r", "--name-only", commit, "agent") == (
-        "agent/index.md"
-    )
-    assert _git(origin, "show", f"{commit}:agent/index.md") == "generated context"
+    assert set(_git(origin, "ls-tree", "-r", "--name-only", commit, "agent").splitlines()) == {
+        "agent/index.md", "agent/index.json", "agent/evidence/index.json"
+    }
+    baseline = json.loads(_git(origin, "show", f"{commit}:agent/evidence/index.json"))
+    assert baseline["status"] == "available"
+    assert baseline["relationship"] == "historical-only"
+    assert baseline["source_sha"] == "a" * 40
+    assert baseline["context_source_sha"] == source
+    assert "Published baseline evidence" in _git(origin, "show", f"{commit}:agent/index.md")
     assert _git(repo, "rev-parse", "HEAD") == source
     assert (repo / ".git/index").read_bytes() == index
     assert publish_agent.publish_agent(repo, source) == commit
