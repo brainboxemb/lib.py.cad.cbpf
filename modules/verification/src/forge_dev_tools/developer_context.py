@@ -41,6 +41,7 @@ def main() -> None:
         default="md",
     )
     parser.add_argument("--view", choices=("index", "full"), default="full")
+    parser.add_argument("--scope", choices=("family", "direct"), default="family")
     parser.add_argument(
         "--links",
         action="store_true",
@@ -48,7 +49,9 @@ def main() -> None:
     )
     parser.add_argument("--evidence", type=Path, help="Optional retained step evidence")
     args = parser.parse_args()
-    context = source_context(args.root.resolve(), args.id, evidence=args.evidence)
+    context = source_context(
+        args.root.resolve(), args.id, evidence=args.evidence, scope=args.scope
+    )
     print(
         render_context(
             project_context(context, args.view), args.format, links=args.links
@@ -58,7 +61,11 @@ def main() -> None:
 
 
 def source_context(
-    root: Path, query: str, *, evidence: Path | None = None
+    root: Path,
+    query: str,
+    *,
+    evidence: Path | None = None,
+    scope: str = "family",
 ) -> dict[str, Any]:
     """Resolve one bounded task neighborhood from the actual source checkout."""
     identity = _identity(root)
@@ -69,7 +76,7 @@ def source_context(
     tests = declarations(root, {row["id"] for row in specs["verifications"]})
     api = _api_records(root, operations, geometry)
     try:
-        result = select_context(query, api, specs, tests)
+        result = select_context(query, api, specs, tests, scope=scope)
     except UnmappedContext:
         path = Path(query)
         target = (root / path).resolve()
@@ -79,6 +86,7 @@ def source_context(
             raise
         result = {
             "query": query,
+            "scope": scope,
             "seeds": [],
             "unmapped_source": path.as_posix(),
             "api": [],
@@ -106,8 +114,12 @@ def select_context(
     api: list[dict[str, Any]],
     specs: dict[str, Any],
     tests: list[dict[str, Any]],
+    *,
+    scope: str = "family",
 ) -> dict[str, Any]:
-    """Select one family neighborhood; do not infer transitive dependency closure."""
+    """Select a bounded family neighborhood or direct declared relationships."""
+    if scope not in ("family", "direct"):
+        raise ValueError(f"Unknown context scope: {scope}")
     api_seeds = {
         row["id"]
         for row in api
@@ -169,34 +181,57 @@ def select_context(
         or set(row["api"]).intersection(api_seeds | direct_targets)
         or any(clause["id"] in direct_targets for clause in row["specifications"])
     ]
+    focused = scope == "direct" and not family_seeds
     clauses = [
         {**clause, "source": family["source"]}
         for family in families
         for clause in family["specifications"]
+        if not focused or clause["id"] in direct_targets
     ]
     clause_ids = {row["id"] for row in clauses}
+    backend_seed = any(row["id"] in contract_seeds for row in specs["backends"])
     backends = [
         row
         for row in specs["backends"]
-        if clause_ids.intersection(row["realizes"]) or row["id"] in direct_targets
+        if row["id"] in direct_targets
+        or (
+            not (focused and (direct or backend_seed))
+            and clause_ids.intersection(row["realizes"])
+        )
     ]
-    api_ids = api_seeds | {identifier for row in families for identifier in row["api"]}
+    api_ids = set(api_seeds)
+    if not focused:
+        api_ids.update(identifier for row in families for identifier in row["api"])
     api_ids.update(row["id"] for row in api if row["id"] in direct_targets)
     targets = api_ids | clause_ids | {row["id"] for row in backends}
     verifications = [
         row
         for row in specs["verifications"]
-        if row["id"] in direct or targets.intersection(row["verifies"])
+        if row["id"] in direct
+        or (not (focused and direct) and targets.intersection(row["verifies"]))
     ]
+    if focused:
+        verified_targets = {
+            target for row in verifications for target in row["verifies"]
+        }
+        api_ids.update(row["id"] for row in api if row["id"] in verified_targets)
     verification_ids = {row["id"] for row in verifications}
     selected_tests = [
-        row for row in tests if verification_ids.intersection(row["verifies"])
+        row
+        for row in tests
+        if verification_ids.intersection(row["verifies"])
+        and (not (focused and test_seeds) or row["id"] in test_seeds)
     ]
     warnings = [
         "Family membership is advisory, not clause-level dependency proof.",
         "No transitive dependency closure or automatic test-selection authority.",
         "Static TEST declarations are not observed execution outcomes.",
     ]
+    if focused:
+        warnings.append(
+            "Direct scope omits broader family associations; use --scope family "
+            "before reviewing complete change impact."
+        )
     if not families:
         warnings.append("No mapped functional family; impact remains unknown.")
     if backends:
@@ -211,6 +246,7 @@ def select_context(
         )
     return {
         "query": query,
+        "scope": scope,
         "seeds": sorted(
             api_seeds | family_seeds | test_seeds | direct | contract_seeds
         ),
