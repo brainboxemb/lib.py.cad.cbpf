@@ -86,7 +86,5 @@ def plan_transform(
     assert isinstance(geometry, BodyMoveIR)
     source = context.realize(geometry.source, position)
     dx, dy, dz = geometry.offset
-    move = MoveCommand(
-        (native_scalar(dx), native_scalar(dy), native_scalar(dz)), None
-    )
+    move = MoveCommand((native_scalar(dx), native_scalar(dy), native_scalar(dz)), None)
     return context.emit(PlannedCommand(move, source))

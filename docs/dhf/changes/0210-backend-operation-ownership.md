@@ -81,3 +81,5 @@ Move native plastic, hole, shell and edge-modifier lowering together with their 
 ## B3a checkpoint
 
 Move rigid transform and rename/mirror/remove lowering to its own owner. Extend PlanContext only for deterministic historical mirror source name reservation, reusing the existing copy plan. Preserve numeric matrix versus symbolic axis-angle behavior, adjacent exact mirror/remove and post-mirror move, and all metadata. No new geometry behavior. Source-only checkpoint with B2b.
+
+Exact B1/B2a source checkpoint 618fa9b4 / 47559142650 GREEN: 1367 unit, 69 integration, 281 tooling (9 skipped), 5 architecture and API/docs checks, 68.5 s. Proceed with already prepared B2b/B3a; add independent exact named mirror typed plan (physical temporary source, indices and metadata). No native run yet.
