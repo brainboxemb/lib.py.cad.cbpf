@@ -13,6 +13,7 @@ authoritative documents and live work records relevant to your task.
 
 | Task | Start with |
 | --- | --- |
+| Develop, test and verify Forge | [Fundamentals](dhf/architecture/fundamentals.md), [developer workflow](dhf/architecture/development.md), [development policy](dhf/architecture/development-policy.md) |
 | Understand the software architecture | [Architecture](dhf/architecture/README.md) |
 | Understand what Forge must do | [Requirements](dhf/requirements/README.md) and relevant [specifications](dhf/specifications/) |
 | Author or review a test | [Test architecture](dhf/architecture/testing.md), [traceability](dhf/architecture/traceability.md), and [verification authoring](dhf/verification/authoring.md) |

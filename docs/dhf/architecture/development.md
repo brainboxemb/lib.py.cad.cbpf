@@ -1,0 +1,118 @@
+# Develop, test and verify Forge
+
+Use this route for an approved change or bug fix. Read
+[fundamentals](fundamentals.md), [architecture](README.md) and the
+applicable [development policy](development-policy.md) once per relevant
+context, not every file for every task. Confirm branch, source SHA,
+current issue, approved delta and test owner before editing.
+
+## Setup
+
+Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
+activated virtual environment. Docker and the pinned runtime in
+[runtime.yml](../../../runtime.yml) are needed only for native execution.
+Install the existing product and tooling distributions in one command:
+
+```sh
+python -m pip install -e . ./modules/common ./modules/verification ./modules/documentation ./modules/build ./modules/archive ./modules/pages
+```
+
+This is the existing package closure from [modules](../../../modules/README.md)
+plus an editable product install for quick feedback. No native CAD is
+started. An install error means setup is not complete.
+
+## Modify or fix a feature — first executable route
+
+1. Reproduce the reported behavior and read the intended contract.
+   For a public feature, use its generated feature JSON (for Box,
+   api/primitives3d/box.json). For an internal change, start from the
+   architecture owner and source diff instead.
+2. Identify independent expected behavior, tests, affected shared
+   dependencies and non-scope. Record the approved change; escalate a
+   public contract/architecture change or unresolved contradiction.
+3. Select the narrowest reliable feedback; edit the owning source,
+   not generated context or historical evidence.
+4. Re-run the same feedback, then verify the affected layers and review
+   the complete diff.
+
+### Example: invalid Box dimensions
+
+Box rejects non-finite, zero, negative and otherwise unsupported input
+at both public construction and direct neutral BoxIR construction.
+Read the [functional specification](../specifications/primitives3d/box.yml),
+[verification criteria](../verification/primitives3d/box.yml),
+[public constructor](../../../src/forge/frontend/primitives3d/box.py),
+[BoxIR](../../../src/forge/ir/primitives3d/box.py) and
+[shared dimension validation](../../../src/forge/ir/dimensions.py).
+The validator is shared, so the Box test is not a complete impact proof.
+The [existing unit test](../../../tests/unit/test_box.py) checks all
+three axes at both boundaries. Native geometry is a different obligation.
+
+### Targeted feedback
+
+In the prepared environment, run the exact module:
+
+```sh
+python -m pytest -q tests/unit/test_box.py
+```
+
+Expect passing cases for the literal intent and rejection matrix.
+For a regression, observe the failure before repair and the same test
+passing afterward. Do not change the expected result to make CI green.
+
+### Cheap layer checks
+
+```sh
+python -m forge_dev_tools --layer static --layer unit --run-strategy fail-fast
+```
+
+The existing runner selects the active root step from ci.yml, creates
+isolated package environments and records the actual check results.
+Use its logs and JUnit reports under build/<step>/ for diagnosis.
+It replaces that local step directory; retain diagnostics separately
+before another invocation. A focused pass is exploratory feedback.
+
+### Source-only documentation check
+
+```sh
+python -m forge_dev_tools --layer docs
+```
+
+Expected: source contract generation and contract checks pass without
+SolidCraft. This is not a native evidence validation.
+
+### Verify and review
+
+```sh
+python -m forge_dev_tools --active-step
+```
+
+Full local qualification includes native execution and requires Docker
+with the configured runtime available. The final acceptance authority is
+the exact-head/current-base CI and owner-authorized merge policy, not a
+local pass. An unavailable runtime is a blocker for native claims.
+
+Done means the approved delta and non-scope are reflected in the diff,
+relevant existing tests and any new independent regression pass, required
+documentation agrees, applicable cheap and full gates pass, and the
+evidence identifies the source, runtime and execution scope. Report
+unknown impacts and unexecuted checks. Do not merge until the applicable
+[development policy](development-policy.md) permits it.
+
+## Other task entry points
+
+These use the existing authorities; only the modify/fix route above is
+the operational pilot. The others are not yet independently demonstrated.
+
+| Task | Start with | Completion / limit |
+| --- | --- | --- |
+| Add feature | Modeling guide, architecture, approved change and public contract | Design approval, independent test and qualification |
+| Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
+| Experiment / probe | Existing example, runtime config, test architecture | Isolated exploratory result; not acceptance |
+| Add or modify test | [Test architecture](testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
+| Debug native failure | Exact test node, matching report and available trace | Reproduce and inspect; dedicated single-native-node command is not yet documented |
+| Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
+
+For generated reference and case lookup, open agent/index.json on
+build/dev and check its source SHA. For stale context, read the current
+source directly. Do not load the complete generated site data.
