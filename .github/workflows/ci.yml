@@ -30,11 +30,27 @@ jobs:
   qualify-read-only:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all-steps' || (github.ref_name != 'main' && github.ref_name != 'dev')))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Verify repository merge governance
+        run: python3 -m unittest discover -s .github/merge-policy -p 'test_*.py'
+      - name: Verify live merge-policy metadata for governance changes
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet HEAD^1 HEAD -- .github/merge-policy .github/workflows/merge-policy.yml .github/workflows/ci.yml; then
+            exit 0
+          fi
+          PYTHONPATH=.github/merge-policy python3 -c 'from merge import verify_live_context; verify_live_context()'
       - id: changes
         uses: ./.github/actions/software-changes
       - uses: ./.github/actions/qualify
