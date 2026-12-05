@@ -17,7 +17,7 @@ from forge.backend import (
     OccurrenceResult,
     PlacementResult,
 )
-from forge.backend.execution import BodyExecution
+from forge.backend.core.execution import BodyExecution
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.component import (

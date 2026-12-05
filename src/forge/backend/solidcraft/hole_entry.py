@@ -3,7 +3,7 @@
 import math
 from typing import Any
 
-from forge.backend.references import require_unique_entry
+from forge.backend.core.references import require_unique_entry
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.frame import XYZ
 

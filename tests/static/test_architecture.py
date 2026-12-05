@@ -99,7 +99,8 @@ def test_layer_dependencies() -> None:
             "forge.ir.revolve",
             "forge.ir.sketch",
         },
-        "backend/transport.py": {
+        "backend/transport.py": {"forge.backend.core.transport"},
+        "backend/core/transport.py": {
             "__future__",
             "abc",
             "subprocess",
@@ -109,10 +110,11 @@ def test_layer_dependencies() -> None:
             "typing",
             "forge.shared.diagnostics",
         },
-        "backend/mcp_session.py": {
+        "backend/mcp_session.py": {"forge.backend.core.mcp_session"},
+        "backend/core/mcp_session.py": {
             "json",
             "typing",
-            "forge.backend.transport",
+            "forge.backend.core.transport",
             "forge.shared.diagnostics",
             "forge.shared.logging",
         },
@@ -122,13 +124,13 @@ def test_layer_dependencies() -> None:
         },
         "backend/mitcad/connector.py": {
             "pathlib",
-            "forge.backend.transport",
+            "forge.backend.core.transport",
         },
         "backend/mitcad/session.py": {
             "json",
             "typing",
-            "forge.backend.mcp_session",
-            "forge.backend.transport",
+            "forge.backend.core.mcp_session",
+            "forge.backend.core.transport",
             "forge.shared.diagnostics",
             "forge.shared.logging",
         },
@@ -145,7 +147,7 @@ def test_layer_dependencies() -> None:
         "backend/mitcad/topology.py": {
             "math",
             "typing",
-            "forge.backend.references",
+            "forge.backend.core.references",
             "forge.ir.shape",
             "forge.shared.diagnostics",
             "forge.shared.geometry.frame",
@@ -157,12 +159,12 @@ def test_layer_dependencies() -> None:
             "typing",
             "uuid",
             "forge.backend",
-            "forge.backend.execution",
+            "forge.backend.core.execution",
             "forge.backend.mitcad.connector",
             "forge.backend.mitcad.plan",
             "forge.backend.mitcad.session",
             "forge.backend.mitcad.topology",
-            "forge.backend.transport",
+            "forge.backend.core.transport",
             "forge.ir.model",
             "forge.ir.primitives3d",
             "forge.ir.shape",
@@ -531,7 +533,7 @@ def test_layer_dependencies() -> None:
         "backend/solidcraft/hole_entry.py": {
             "math",
             "typing",
-            "forge.backend.references",
+            "forge.backend.core.references",
             "forge.shared.diagnostics",
             "forge.shared.geometry.frame",
         },
@@ -547,7 +549,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/faces.py": {
             "forge.shared.geometry.faces",
-            "forge.backend.references",
+            "forge.backend.core.references",
             "math",
             "dataclasses",
             "typing",
@@ -1156,12 +1158,14 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.ir.primitives3d",
         },
-        "backend/execution.py": {
+        "backend/execution.py": {"forge.backend.core.execution"},
+        "backend/core/execution.py": {
             "collections.abc",
             "typing",
             "forge.shared.diagnostics",
         },
-        "backend/references.py": {
+        "backend/references.py": {"forge.backend.core.references"},
+        "backend/core/references.py": {
             "forge.shared.geometry.faces",
             "forge.ir.extrude",
             "forge.ir.sketch",
@@ -1202,23 +1206,24 @@ def test_layer_dependencies() -> None:
             "forge.shared.logging",
         },
         "backend/solidcraft/session.py": {
-            "forge.backend.mcp_session",
-            "forge.backend.transport",
+            "forge.backend.core.mcp_session",
+            "forge.backend.core.transport",
             "forge.shared.logging",
         },
         "backend/solidcraft/connector.py": {
             "__future__",
             "typing",
             "pathlib",
-            "forge.backend.transport",
+            "forge.backend.core.transport",
         },
-        "backend/solidcraft/stub_connector.py": {"forge.backend.stub_connector"},
-        "backend/stub_connector.py": {
+        "backend/solidcraft/stub_connector.py": {"forge.backend.core.stub_connector"},
+        "backend/stub_connector.py": {"forge.backend.core.stub_connector"},
+        "backend/core/stub_connector.py": {
             "json",
             "copy",
             "typing",
             "forge.shared.diagnostics",
-            "forge.backend.transport",
+            "forge.backend.core.transport",
         },
         "backend/solidcraft/backend.py": {
             "forge.ir.parameter_units",
@@ -1234,7 +1239,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.presentation",
             "forge.backend.solidcraft.presentation",
             "forge.backend.solidcraft.commands.align",
-            "forge.backend.execution",
+            "forge.backend.core.execution",
             "collections.abc",
             "forge.backend.solidcraft.commands.hole",
             "forge.backend.solidcraft.named_edges",
@@ -1337,7 +1342,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.commands.shell",
             "forge.ir.presentation",
             "forge.backend.solidcraft.presentation",
-            "forge.backend.references",
+            "forge.backend.core.references",
             "forge.shared.geometry.frame",
             "forge.backend.solidcraft.commands.align",
             "forge.ir.primitives3d",
@@ -1503,3 +1508,77 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
             }
             for node in ast.walk(tree)
         )
+
+
+def test_package_dependency_boundaries() -> None:
+    for path in SOURCE.rglob("*.py"):
+        module = ".".join(("forge", *path.relative_to(SOURCE).with_suffix("").parts))
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            imports: list[str] = []
+            if isinstance(node, ast.Import):
+                imports = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                assert node.level == 0
+                assert node.module is not None
+                imports = [node.module]
+            for imported in imports:
+                assert _allowed_boundary(module, imported), (module, imported)
+
+
+def test_boundary_policy_examples() -> None:
+    """Check policy independently of the current production imports."""
+    assert _allowed_boundary("forge.backend.core.execution", "forge.shared.diagnostics")
+    assert _allowed_boundary("forge.backend.core.contracts", "forge.ir.model")
+    assert _allowed_boundary("forge.backend.solidcraft.backend", "forge.backend.core")
+    assert _allowed_boundary("forge.backend.mitcad.backend", "forge.backend")
+    assert _allowed_boundary("forge.frontend.body.shape", "forge.ir.shape")
+    assert not _allowed_boundary("forge.backend.core.execution", "forge.backend.mitcad")
+    assert not _allowed_boundary("forge.backend.core.transport", "forge.ir.shape")
+    assert not _allowed_boundary("forge.backend.core.contracts", "forge")
+    assert not _allowed_boundary("forge.backend.solidcraft.backend", "forge.backend.mitcad")
+    assert not _allowed_boundary("forge.backend.mitcad.backend", "forge.frontend")
+    assert not _allowed_boundary("forge.backend.solidcraft.backend", "forge.model_compiler")
+    assert not _allowed_boundary("forge.ir.shape", "forge.frontend")
+    assert not _allowed_boundary("forge.ir.shape", "forge.backend")
+    assert not _allowed_boundary("forge.shared.geometry", "forge.ir.shape")
+    assert not _allowed_boundary("forge.frontend.body.shape", "forge.backend")
+
+
+def _allowed_boundary(module: str, imported: str) -> bool:
+    def belongs(name: str, package: str) -> bool:
+        return name == package or name.startswith(package + ".")
+
+    def imports_any(*packages: str) -> bool:
+        return any(belongs(imported, package) for package in packages)
+
+    if belongs(module, "forge.backend.core"):
+        if imported == "forge" or imports_any(
+            "forge.frontend", "forge.forge", "forge.model_compiler",
+            "forge.model_parser", "forge.model_loader",
+            "forge.backend.solidcraft", "forge.backend.mitcad",
+        ):
+            return False
+        if imports_any("forge.backend") and not imports_any("forge.backend.core"):
+            return False
+        if module in {
+            "forge.backend.core.transport",
+            "forge.backend.core.mcp_session",
+            "forge.backend.core.stub_connector",
+        }:
+            return not imports_any("forge.ir")
+    for adapter, other in (("solidcraft", "mitcad"), ("mitcad", "solidcraft")):
+        if belongs(module, f"forge.backend.{adapter}"):
+            return imported != "forge" and not imports_any(
+                f"forge.backend.{other}", "forge.frontend", "forge.forge",
+                "forge.model_compiler", "forge.model_parser", "forge.model_loader",
+            )
+    if belongs(module, "forge.ir"):
+        return imported != "forge" and not imports_any("forge.frontend", "forge.backend")
+    if belongs(module, "forge.frontend"):
+        return not imports_any("forge.backend", "forge.forge", "forge.model_compiler")
+    if belongs(module, "forge.shared"):
+        return imported != "forge" and not imports_any(
+            "forge.ir", "forge.frontend", "forge.backend",
+        )
+    return True

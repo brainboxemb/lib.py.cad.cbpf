@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-from forge.backend.references import local_owner_orientation
+from forge.backend.core.references import local_owner_orientation
 from forge.backend.solidcraft.commands import CombineCommand, Command, MoveCommand
 from forge.backend.solidcraft.commands.align import AlignCommand
 from forge.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand

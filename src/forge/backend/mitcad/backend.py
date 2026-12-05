@@ -7,12 +7,12 @@ from typing import Any
 from uuid import uuid4
 
 from forge.backend import Backend, BodyMeasurement, ExecutionResult
-from forge.backend.execution import BodyExecution
+from forge.backend.core.execution import BodyExecution
 from forge.backend.mitcad.connector import MitcadConnector
 from forge.backend.mitcad.plan import Plan, half_corner, native_scalar
 from forge.backend.mitcad.session import MitcadSession
 from forge.backend.mitcad.topology import invalid, select_face, vertical_edges, xyz
-from forge.backend.transport import Connector
+from forge.backend.core.transport import Connector
 from forge.ir.model import ModelIR
 from forge.ir.primitives3d import BoxIR
 from forge.ir.shape import EdgeModifierIR, HoleIR

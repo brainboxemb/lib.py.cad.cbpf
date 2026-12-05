@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from forge.backend.transport import ProcessConnector
+from forge.backend.core.transport import ProcessConnector
 
 
 class MitcadConnector(ProcessConnector):
