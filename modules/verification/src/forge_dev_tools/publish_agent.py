@@ -38,8 +38,9 @@ def publish_agent(repo: Path, source: str) -> str:
         if manifest["source_sha"] != source or manifest["kind"] != "source-only":
             raise ValueError("Invalid generated source identity")
         commit = _prepare_commit(repo, work, parent, source)
-    _require_source(repo, source, _refs(repo))
-    if _refs(repo) != expected:
+    actual = _refs(repo)
+    _require_source(repo, source, actual)
+    if actual != expected:
         raise RuntimeError("Publication source or target moved")
     if commit != parent:
         _git(

@@ -310,3 +310,28 @@ formatting differences, corrected in the next commit; no gates relaxed.
 The PR source is synchronized with the observed S101 dev revision before
 further qualification. This preview is generated source context, not an
 agent performance benchmark or accepted native result.
+
+## D4 delivery checkpoints
+
+S101 candidate `f89a79d5f43605b61c289b55d34d557199a373a4`:
+[agent preview 47562932246](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47562932246),
+146 topics, 238 declared tests, artifact 15950273117 (429,160 compressed
+bytes). Independent verification 44 passed in 20.52 s (47562932284);
+primary focused and Pages runs passed. Real temporary-Git publication
+tests preserve the evidence tree and reject stale/dirty source or a moved
+target. Permanent publication remains unexecuted while the PR is draft.
+
+Human Hugo candidate `f148548d47ccf2986fd068c67da5d27860184c2b`:
+[Pages current-template job 145809473721](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47563362197/job/145809473721)
+passed without CAD. Native Hugo rendered 244 pages in 3.243 s, the
+developer and specification link audits passed, and all 20 legacy family
+routes passed compatibility. Artifact 15951126770. The primary formatter
+reported two differences, corrected in the follow-up. This is a candidate
+preview, not deployed Pages. The trusted main Pages renderer remains pinned
+and must be promoted separately; do not bypass that boundary.
+
+The follow-up captures actual changed native JSON-RPC traces using the
+existing pytest case lifecycle and requested native workspace. It does not
+retroactively link historical traces or invent TEST/VER obligations. New
+native execution is still required to prove the actual runtime evidence
+path end to end.

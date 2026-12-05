@@ -84,3 +84,21 @@ Implementation checkpoints:
 Keep PR #505 draft until actual generation, module checks, and publication
 behavior have been verified. No changes to product behavior or accepted
 step evidence.
+
+### D4.4 — Observed diagnostic artifacts
+
+Capture actual changed JSON-RPC traces within the active pytest case, using
+the workspace explicitly requested through the existing native batch
+interface. Do not infer a path from the test name or add a manual marker.
+The verification plugin records exact node identity, relative file path
+and SHA-256 after fixture teardown. Join only matching source/scope and
+actual JUnit outcomes; validate retained bytes after worker aggregation.
+If a workspace is not registered, a trace is absent, or bytes are replaced,
+show no link. Historical reports without this optional extension remain
+valid. Unmarked diagnostics with observed traces retain their node IDs
+without inventing logical TEST/VER obligations. No product fixture,
+native geometry assertion or archived evidence is changed.
+
+Acceptance: source-only synthetic pytest and worker-relocation regression,
+normalization of marked and unmarked cases, native-batch wiring test,
+current Hugo link audit, and later actual native evidence qualification.

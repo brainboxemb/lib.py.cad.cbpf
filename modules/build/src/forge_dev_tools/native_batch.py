@@ -15,6 +15,8 @@ from uuid import uuid4
 
 import yaml
 
+from forge_dev_tools.verification_artifacts import record_native_workspace
+
 # Every CLI launch has its own writable home and temporary state. Records
 # distinguish observed process launches from merely generated commands.
 _SESSION_SCRIPT = r"""set -eu
@@ -86,6 +88,7 @@ class RuntimeBatch:
             or not workspace.is_dir()
         ):
             raise ValueError("Invalid native runtime role or test workspace")
+        record_native_workspace(workspace)
         if role in self._failures:
             raise RuntimeError(self._failures[role])
         if role not in self._runtimes:

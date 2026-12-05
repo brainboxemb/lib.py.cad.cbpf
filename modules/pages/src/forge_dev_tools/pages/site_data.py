@@ -47,11 +47,10 @@ def write_developer_data(
         **data,
         "source_head": head,
         "stale": data["source_sha"] != head,
+        "candidate": lane == "candidate",
     }
     if build:
-        staged["bundle_link"] = (
-            f"{data['repository_url']}/blob/{build}/agent/index.md"
-        )
+        staged["bundle_link"] = f"{data['repository_url']}/blob/{build}/agent/index.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(staged, ensure_ascii=False, separators=(",", ":")) + "\n",

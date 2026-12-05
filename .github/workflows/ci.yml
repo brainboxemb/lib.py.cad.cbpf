@@ -165,7 +165,7 @@ jobs:
     # Let agent publication settle before Pages pins build/dev. A failed
     # agent job must not prevent the existing independent Pages delivery.
     needs: [qualify-and-publish, publish-agent]
-    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.software == 'true'
+    if: always() && github.ref_name == 'dev' && needs.qualify-and-publish.result == 'success' && (needs.qualify-and-publish.outputs.software == 'true' || needs.publish-agent.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -175,10 +175,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVIDENCE_SHA: ${{ needs.qualify-and-publish.outputs.evidence_sha }}
+          AGENT_RESULT: ${{ needs.publish-agent.result }}
         shell: bash
         run: |
           renderer=main
-          if [[ -n "$EVIDENCE_SHA" ]]; then renderer=dev; fi
+          if [[ -n "$EVIDENCE_SHA" || "$AGENT_RESULT" == success ]]; then renderer=dev; fi
           if ! gh workflow run pages.yml --ref "$renderer" --repo "$GITHUB_REPOSITORY"; then
             echo "::warning::Pages dispatch unavailable; use Pages workflow manually after bootstrap."
           fi

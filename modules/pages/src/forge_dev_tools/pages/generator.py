@@ -219,7 +219,9 @@ class SiteGenerator:
             and build
             and "agent/developer-data.json" in evidence
         ):
-            developer = json.loads(self._source.read(build, "agent/developer-data.json"))
+            developer = json.loads(
+                self._source.read(build, "agent/developer-data.json")
+            )
             bundle = json.loads(self._source.read(build, "agent/manifest.json"))
             if (
                 developer.get("source_sha") != bundle.get("source_sha")
@@ -696,9 +698,9 @@ class SiteGenerator:
                                 + f"#L{int(test['line'])}"
                             )
                         for case in test["cases"]:
-                            report = f"{step}/{case.get('report', '')}"
-                            if report in evidence:
-                                case["report_link"] = self._link(build, report)
+                            self._case_evidence_links(case, step, build, evidence)
+                    for case in observed.get("diagnostic_cases", []):
+                        self._case_evidence_links(case, step, build, evidence)
                     data["verification"] = observed
         for op in data["operations"]:
             links = {}
@@ -738,6 +740,17 @@ class SiteGenerator:
                         for name in variants
                     ]
         return data
+
+    def _case_evidence_links(
+        self, case: dict[str, Any], step: str, build: str, evidence: set[str]
+    ) -> None:
+        report = f"{step}/{case.get('report', '')}"
+        if report in evidence:
+            case["report_link"] = self._link(build, report)
+        for artifact in case.get("artifacts", []):
+            path = f"{step}/{artifact['path']}"
+            if path in evidence:
+                artifact["link"] = self._link(build, path)
 
     def _matches_step(
         self, step: str, qualified: str | None, head: str | None, candidate: bool

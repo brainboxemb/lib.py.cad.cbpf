@@ -2,8 +2,10 @@
 {{ $data := index hugo.Data.forge.developer $lane }}
 {{ $modeling := index hugo.Data.forge.modeling $lane }}
 {{ $observed := dict }}
-{{ if and $modeling (eq $modeling.source_sha $data.source_sha) $modeling.verification }}
+{{ $diagnostics := slice }}
+{{ if and $modeling (eq $modeling.source_sha $data.source_sha) $modeling.verification $modeling.verification.source_clean (eq $modeling.verification.source_sha $data.source_sha) (not $modeling.verification.exploratory) }}
   {{ range $modeling.verification.tests }}{{ $observed = merge $observed (dict .id .) }}{{ end }}
+  {{ with $modeling.verification.diagnostic_cases }}{{ $diagnostics = . }}{{ end }}
 {{ end }}
 {{ partial "forge/developer-provenance.html" $data }}
 <p><a href="../">Developer workflow</a></p>
@@ -18,9 +20,13 @@
     {{ range $topicID := $test.topics }}{{ $topic := index $data.topics $topicID }}<p>Related feature: <a href="../topics/{{ $topic.slug }}/">{{ $topicID }}</a></p>{{ end }}
     {{ $result := index $observed $id }}
     {{ if and $result (eq $result.source $test.source) (eq $result.function $test.function) (eq (int $result.line) (int $test.line)) }}
-      {{ with $result.cases }}<p>Matching observed cases:</p><ul>{{ range . }}<li>{{ .nodeid }} — {{ .status }}{{ with .report_link }} · <a href="{{ . }}">Report</a>{{ end }}</li>{{ end }}</ul>
-      <p>Native trace links are not yet recorded per case.</p>
+      {{ with $result.cases }}<p>Matching observed cases:</p><ul>{{ range . }}<li>{{ partial "forge/developer-case.html" . }}</li>{{ end }}</ul>
       {{ else }}<p>No observed cases in the matching report.</p>{{ end }}
     {{ else }}<p>No matching observed result; this is a declaration.</p>{{ end }}
   </div></details>
+{{ end }}
+{{ with $diagnostics }}
+<h2 id="diagnostic-cases">Unmarked diagnostic cases</h2>
+<p>Observed traces without a declared TEST/VER obligation. No relationship is inferred.</p>
+<ul>{{ range . }}<li>{{ partial "forge/developer-case.html" . }}</li>{{ end }}</ul>
 {{ end }}

@@ -27,6 +27,7 @@ def render_preview(
     evidence: Path | None = None,
     run_id: int | None = None,
     data_root: Path | None = None,
+    developer_preview: bool = False,
 ) -> None:
     """Reuse the normal family renderer without publishing a permanent lane."""
     observed = _exact_evidence(evidence, step_name(step), source_sha)
@@ -79,6 +80,8 @@ def render_preview(
             walkthroughs=walkthroughs, authoring=False, specifications=True
         ),
     ]
+    if developer_preview:
+        lines.extend(["[Developer workflow preview](developer/)", ""])
     if observed is not None and run_id is not None:
         lines.append(f"[Exact qualification run]({base}/actions/runs/{run_id})")
     _page(output / "_index.md", "Candidate specification preview", "\n".join(lines))
@@ -130,6 +133,7 @@ def main() -> None:
         evidence=args.evidence,
         run_id=args.run_id,
         data_root=args.data_out,
+        developer_preview=args.developer_preview,
     )
     if args.developer_preview:
         if args.data_out is None:
