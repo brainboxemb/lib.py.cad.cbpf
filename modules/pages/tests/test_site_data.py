@@ -21,6 +21,8 @@ def test_exact_evidence_is_staged_as_data(tmp_path: Path) -> None:
     target = tmp_path / "data/forge/modeling/dev.json"
     assert json.loads(target.read_text()) == data
     assert not list(tmp_path.rglob("*.md"))
+    write_modeling_data(tmp_path / "data", "dev", {})
+    assert not target.exists()
     write_modeling_data(tmp_path / "data", "main", {})
     assert not (tmp_path / "data/forge/modeling/main.json").exists()
     with pytest.raises(ValueError, match="Unknown current modeling lane"):

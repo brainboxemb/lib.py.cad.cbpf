@@ -9,7 +9,6 @@ from typing import Any
 
 import yaml
 
-
 _ROUTES = {
     "main": "",
     "dev": "dev/",
@@ -95,12 +94,12 @@ def expected_records(
 
 class _Anchors(HTMLParser):
     def __init__(self) -> None:
+        """Collect HTML anchor identities."""
         super().__init__()
         self.ids: Counter[str] = Counter()
 
-    def handle_starttag(
-        self, tag: str, attrs: list[tuple[str, str | None]]
-    ) -> None:
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Count each rendered anchor."""
         if identifier := dict(attrs).get("id"):
             self.ids[identifier] += 1
 

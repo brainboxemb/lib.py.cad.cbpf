@@ -36,6 +36,9 @@ class SiteGenerator:
     ) -> None:
         """Generate current and independent per-lane history content roots."""
         history = history if history is not None else output.parent / "history-content"
+        if data_root is not None:
+            for lane in ("main", "dev", "candidate"):
+                write_modeling_data(data_root, lane, {})
         for lane, folder in (("main", output), ("dev", output / "dev")):
             self._lane(lane, folder, history / lane, data_root=data_root)
         self._pr_lane(output / "pr")

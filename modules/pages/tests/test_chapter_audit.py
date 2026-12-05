@@ -7,7 +7,6 @@ import pytest
 
 from forge_dev_tools.pages.chapter_audit import audit_chapters, expected_records
 
-
 SPECS = {
     "families": [
         {

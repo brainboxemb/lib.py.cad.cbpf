@@ -52,3 +52,16 @@ its separate current and history roots; Hextra is the shared shell.
 The initial pilot is a deliberate coexistence boundary, not the final
 information architecture. Full primary and snapshot guard still required
 before merging any executable change.
+
+## First native current-only proof
+
+Run 47544408625 job verify-current-templates passed at 103e5ac7. No history
+fetch or CAD; initial checkout fetch 0.46 s, actual Hugo render 2.613 s.
+Independent artifact 15942901769 CRC verified: 106 output files, chapter
+has exactly 32 SPEC / 17 BKS / 55 VER anchors, zero duplicate HTML IDs,
+59 distinct linked logical TEST declarations, source-only/diagnostic labels,
+and its index link. Actual link audit passed. Search index contains no
+candidate or pilot pages. This is a source-only proof, not permanent lane
+qualification. Focused primary caught two isort issues before CAD; fix these
+and prevent stale staged data on a repeated local generation. Synchronize
+with #485 and observe the actual independent Pages-only module selection.

@@ -43,8 +43,9 @@ the test assertions. Current and history Hugo projects live under site/.
 ## Independent tests (no CAD runtime)
 
 The Independent Python modules workflow runs each distribution in a clean
-virtual environment with its own dependency closure. PR jobs run in parallel;
-manual dispatch selects exactly one module or all. The workflow retains
+virtual environment with its own dependency closure. PR jobs select owners and reverse dependencies from the exact merge diff,
+then run in parallel. Unknown executable changes select all; Markdown-only
+changes select none. Manual dispatch selects exactly one module or all. The workflow retains
 separate test evidence for each owner. This is supplementary feedback, not a
 substitute for the full primary qualification or accepted snapshot evidence.
 
