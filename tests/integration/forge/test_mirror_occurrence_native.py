@@ -197,11 +197,14 @@ with Assembly("Display"):
         first_move = commands.index("occurrence.move")
         assert commands.index("occurrence.copy") < first_move
         assert commands.index("solid.mirror") < first_move
-        assert max(
-            index
-            for index, name in enumerate(commands)
-            if name == "component.create"
-        ) < first_move
+        assert (
+            max(
+                index
+                for index, name in enumerate(commands)
+                if name == "component.create"
+            )
+            < first_move
+        )
         parts = {item.name: item for item in result.created_components}
         assert set(parts) == {"Display", "Mechanical", "First", "Second"}
         (linked,) = result.created_occurrences

@@ -56,7 +56,9 @@ def test_observed_tree_matches_realized_definition_and_copy():
     verify_assembly_ownership(snapshot, components, copies)
 
 
-@pytest.mark.parametrize("defect", ["reparent", "duplicate-body", "lost-copy", "parent"])
+@pytest.mark.parametrize(
+    "defect", ["reparent", "duplicate-body", "lost-copy", "parent"]
+)
 def test_observed_tree_rejects_valid_reply_with_wrong_membership(defect):
     """Given: Valid copy reply IDs but a corrupted observed native tree.
     When: Verify bodies, definition membership and parent links.
