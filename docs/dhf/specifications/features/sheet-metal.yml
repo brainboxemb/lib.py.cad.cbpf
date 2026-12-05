@@ -6,6 +6,9 @@ api:
   - sketch.chain-tangent-arc-to
   - sketch.chain-finish
   - features.contour-flange
+  - sketch.line
+  - features.fold
+  - features.flange
 specifications:
   - id: SPEC-SHEET-BLANK
     refines: [REQ-013, REQ-014]
@@ -21,3 +24,15 @@ specifications:
       Create a contour flange along the completed chain with positive distance,
       explicit rule and optional flip or reverse. Do not close the chain
       or replace the sheet with an ordinary solid extrusion.
+  - id: SPEC-SHEET-FOLD
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Fold existing sheet material along a completed one-line sketch or two
+      fixed points, with an editable angle and exact fixed-side intent.
+      Preserve the sheet receiver and native rule.
+  - id: SPEC-SHEET-EDGE-FLANGE
+    refines: [REQ-013, REQ-014]
+    statement: >
+      Add an edge flange to existing sheet material using fixed XYZ edge
+      picks, positive height and authored angle. Preserve native defaults
+      for omitted options and the exact receiver.

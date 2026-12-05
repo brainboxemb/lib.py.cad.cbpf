@@ -216,6 +216,23 @@ operations:
     owner: forge.Sketch
     evidence: forge.Sketch
     evidence_case: revolve_cylinder
+  sketch.line:
+    symbols: [forge.Sketch.line]
+    owner: forge.Sketch
+    return_type: forge.OpenSketchChain
+    evidence: forge.Sketch
+    evidence_case: sheet_fold
+    stub: not verified
+  features.fold:
+    symbols: [forge.frontend.primitives3d.shape.Shape.fold]
+    evidence: forge.Sketch
+    evidence_case: sheet_fold
+    stub: not verified
+  features.flange:
+    symbols: [forge.frontend.primitives3d.shape.Shape.flange]
+    evidence: forge.Sketch
+    evidence_case: sheet_edge_flange
+    stub: not verified
   sketch.chain:
     symbols: [forge.Sketch.chain]
     owner: forge.Sketch

@@ -2,10 +2,15 @@
 
 import pytest
 
-from forge import ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from forge import Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
 from forge.frontend.authoring import collect_roots
 from forge.ir.model import ModelIR
-from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
+from forge.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetContourFlangeIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+)
 
 
 def test_sheet_base_replaces_sketch_root():
@@ -73,3 +78,65 @@ def test_open_chain_rejects_mixed_entities_and_symbolic_arc_end():
         with pytest.raises(ForgeError, match="fixed endpoint"):
             chain.tangent_arc_to((40, Parameter("height_mm", 5)))
         chain.tangent_arc_to((40, 5)).finish()
+
+
+def test_fold_line_consumes_exact_sketch_and_sheet_roots():
+    """Given: A sheet blank and a completed one-line sketch.
+    When: Fold with an editable angle.
+    Then: Retain the exact source and sketch; only the folded root remains.
+    """
+    angle = Parameter("angle_deg", 90)
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with Sketch("Fold line") as sketch:
+            line = sketch.line(start=(20, -20), end=(20, 20))
+        folded = sheet.fold(line=line, angle=angle, fixed=(-30, 0))
+        assert tuple(roots.values()) == (folded,)
+    intent = folded.to_ir().geometry
+    assert isinstance(intent, SheetFoldIR)
+    assert intent.source is sheet.to_ir()
+    assert intent.line is sketch.to_ir()
+    assert intent.angle is angle.ir
+    assert intent.fixed == (-30, 0, 0)
+
+
+def test_sheet_fixed_fold_and_flange_preserve_receiver_history():
+    """Given: One completed native sheet blank.
+    When: Author fixed-point fold followed by an edge flange.
+    Then: Keep the exact immutable receiver chain and scalar dimensions.
+    """
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        folded = sheet.fold(line=[(20, -20), (20, 20)])
+        flange = folded.flange(edges=[(20, 0, 20)], height=12)
+        assert tuple(roots.values()) == (flange,)
+    fold = folded.to_ir().geometry
+    intent = flange.to_ir().geometry
+    assert isinstance(fold, SheetFoldIR)
+    assert fold.line == ((20, -20, 0), (20, 20, 0))
+    assert isinstance(intent, SheetEdgeFlangeIR)
+    assert intent.source is folded.to_ir()
+    assert intent.edges == ((20, 0, 20),)
+    assert intent.height == 12
+
+
+def test_fold_rejects_non_sheet_and_unfinished_line():
+    """Given: A solid and a separate valid sheet.
+    When: Fold the solid or use a line before its Sketch completes.
+    Then: Reject invalid intent without replacing the authored sheet.
+    """
+    with pytest.raises(ForgeError, match="existing sheet"):
+        Box(80, 40, 2).fold(line=((20, -20), (20, 20)))
+    with collect_roots() as roots:
+        with Sketch("Blank") as blank:
+            Rectangle2D(80, 40)
+        sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+        with Sketch("Fold") as sketch:
+            line = sketch.line(start=(20, -20), end=(20, 20))
+            with pytest.raises(ForgeError, match="Complete the Sketch"):
+                sheet.fold(line=line)
+            assert tuple(roots.values()) == (sheet,)

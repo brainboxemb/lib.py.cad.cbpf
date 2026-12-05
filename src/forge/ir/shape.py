@@ -55,7 +55,12 @@ from forge.ir.scalar import (
     scalar_value,
     scale_scalar,
 )
-from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
+from forge.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetContourFlangeIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+)
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
@@ -104,6 +109,8 @@ class ShapeIR:
         | LoftIR
         | SheetBaseIR
         | SheetContourFlangeIR
+        | SheetFoldIR
+        | SheetEdgeFlangeIR
         | BooleanIR
         | BodyMoveIR
         | BodyMirrorIR
@@ -138,6 +145,8 @@ class ShapeIR:
                 LoftIR,
                 SheetBaseIR,
                 SheetContourFlangeIR,
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
@@ -221,6 +230,8 @@ class ShapeIR:
                     LoftIR,
                     SheetBaseIR,
                     SheetContourFlangeIR,
+                    SheetFoldIR,
+                    SheetEdgeFlangeIR,
                 ),
             )
             and anchor is not Anchor.CENTER
@@ -367,6 +378,8 @@ class ShapeIR:
                 LoftIR,
                 SheetBaseIR,
                 SheetContourFlangeIR,
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
             ),
         ):
             if offset == (0, 0, 0):
@@ -475,6 +488,8 @@ class ShapeIR:
                     LoftIR,
                     SheetBaseIR,
                     SheetContourFlangeIR,
+                    SheetFoldIR,
+                    SheetEdgeFlangeIR,
                 ),
             )
             or self.anchor is Anchor.CENTER
@@ -528,6 +543,8 @@ class ShapeIR:
                 LoftIR,
                 SheetBaseIR,
                 SheetContourFlangeIR,
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
             ),
         ):
             raise ForgeError(
@@ -680,6 +697,8 @@ class BodyMoveIR(SourceOperationIR):
                     LoftIR,
                     SheetBaseIR,
                     SheetContourFlangeIR,
+                    SheetFoldIR,
+                    SheetEdgeFlangeIR,
                 ),
             )
         ):

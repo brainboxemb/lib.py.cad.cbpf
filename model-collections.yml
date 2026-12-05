@@ -2,6 +2,8 @@ schema: 1
 collections:
   sheet-metal:
     - test_sheet_metal_native.py
+    - test_adapter_sheet_continuation.py
+    - test_public_sheet_continuation.py
   s97-assemblies:
     - test_component_instances_native.py
     - test_static_assembly_native.py
@@ -180,6 +182,8 @@ dependencies:
   src/forge/backend/solidcraft/commands/sheet_metal.py: [sheet-metal]
   src/forge/backend/solidcraft/translators/sheet_metal.py: [sheet-metal]
   tests/integration/forge/test_sheet_metal_native.py: [sheet-metal]
+  tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py: [sheet-metal]
+  tests/integration/forge/test_public_sheet_continuation.py: [sheet-metal]
   src/forge/backend/solidcraft/translators/sketch_features.py: [sketch, revolve, loft, tapered-extrude]
   src/forge/backend/solidcraft/translators/booleans.py: [primitives, patterns, composed-cut-pattern, revolve, loft, tapered-extrude]
   src/forge/backend/solidcraft/translators/transforms.py: [primitives, s97-assemblies, s96-modeling, placement-parity]
