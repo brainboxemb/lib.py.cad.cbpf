@@ -1,6 +1,7 @@
 # Change 0192 — S96 consumer-driven modeling capability package
 
 Status: maintainer-approved work package, implementation candidate.
+Scope amendment 2026-12-05: #464 is checkpoint seven and a merge gate.
 Maintainer direction 2026-12-05: implement #435, #436, #349, #210 and both
 #450 capabilities in one numbered Step0096; consumer acceptance belongs
 to the independent catalog track and is not a Forge step gate.
@@ -51,6 +52,18 @@ No consumer source changes or consumer-specific test gate. Retain all
 existing test identities and strict backend guards. Changes to the
 public API beyond this agreed package or broad new architecture require
 review. Knowledge #339 / DHF / Pages remain independent.
+
+## Implementation checkpoint — imported component roots (#464)
+
+Recognize explicit standalone imported decorated component factories without
+requiring a local subclass. Keep the existing root binding and declaration
+semantics; recognize only the actual decorated factory at runtime, never an
+ordinary imported helper. Support direct calls and chains of with_material
+and with_appearance, including imported aliases. Preserve ambiguity diagnostics,
+nested component isolation, and single evaluation of arguments and factory.
+Test imported versus local native parameter names, units, dependencies,
+material and appearance, and saved native edits. Constructor material sugar
+(#314) and catalog adapter removal remain separate. No merge until qualified.
 
 ## Implementation checkpoint — dependent mirror identity
 
