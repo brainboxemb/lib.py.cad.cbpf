@@ -118,8 +118,13 @@ def _audit_navigation(
     parser.feed((root / "index.html").read_text(encoding="utf-8"))
     required = {identifier + "/" for identifier in available}
     required.add("verification-matrix/")
+    categories: dict[str, set[str]] = {}
     for family in payload["specifications"]["families"]:
         key = family["key"]
+        parts = key.split("/")
+        for depth in range(1, len(parts)):
+            parent = "/".join(parts[:depth])
+            categories.setdefault(parent, set()).add(parts[depth] + "/")
         required.add(key + "/")
         page = root / key / "index.html"
         if not page.is_file():
@@ -136,6 +141,17 @@ def _audit_navigation(
         }
         if actual != {identifier.lower(): 1 for identifier in expected}:
             raise ValueError(f"Compatibility family anchors differ: {key}")
+    for key, children in categories.items():
+        page = root / key / "index.html"
+        if not page.is_file():
+            raise ValueError(f"Missing compatibility category: {key}")
+        category_parser = _Anchors()
+        category_parser.feed(page.read_text(encoding="utf-8"))
+        if not children.issubset(category_parser.links):
+            raise ValueError(
+                f"Missing category links: {key}: "
+                f"{sorted(children - category_parser.links)}"
+            )
     if not required.issubset(parser.links):
         raise ValueError(
             f"Missing specification index links: {sorted(required - parser.links)}"

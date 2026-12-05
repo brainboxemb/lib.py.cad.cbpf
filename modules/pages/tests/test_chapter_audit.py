@@ -84,6 +84,8 @@ def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -
     )
     family = root / "primitives3d/box/index.html"
     family.parent.mkdir(parents=True)
+    category = family.parent.parent / "index.html"
+    category.write_text('<a href="box/">Box</a>')
     family.write_text(
         '<div id="spec-box"></div><div id="bks-sc-box"></div>'
         '<div id="ver-box"></div><div id="ver-api"></div>'
@@ -154,6 +156,8 @@ def test_incomplete_chapter_retains_family_and_excludes_legacy_search(
     root = public / "dev/specifications"
     family = root / "primitives3d/box/index.html"
     family.parent.mkdir(parents=True)
+    category = family.parent.parent / "index.html"
+    category.write_text('<a href="box/">Box</a>')
     family.write_text(
         '<div id="spec-box"></div><div id="bks-sc-box"></div>'
         '<div id="ver-box"></div><div id="ver-api"></div>'
@@ -170,6 +174,13 @@ def test_incomplete_chapter_retains_family_and_excludes_legacy_search(
     }
     search.write_text(json.dumps(routes))
     audit_chapters(tmp_path / "data", public, config, base_path="/forge/")
+    category.write_text("<p>Missing child</p>")
+    with pytest.raises(ValueError, match="Missing category links"):
+        audit_chapters(tmp_path / "data", public, config, base_path="/forge/")
+    category.unlink()
+    with pytest.raises(ValueError, match="Missing compatibility category"):
+        audit_chapters(tmp_path / "data", public, config, base_path="/forge/")
+    category.write_text('<a href="box/">Box</a>')
     search.write_text(
         json.dumps({**routes, "/forge/dev/specifications/primitives3d/box/": {}})
     )

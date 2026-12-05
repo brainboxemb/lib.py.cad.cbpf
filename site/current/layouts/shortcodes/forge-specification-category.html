@@ -1,0 +1,8 @@
+{{ $data := index hugo.Data.forge.modeling .Page.Params.chapterLane }}
+{{ $categories := partial "forge/specification-categories.html" $data }}
+<p>Functional, API and backend specifications with verification criteria.</p>
+<ul>
+{{ range index $categories.children .Page.Params.categoryKey }}
+  <li><a href="{{ .slug }}/">{{ .title }}</a></li>
+{{ end }}
+</ul>
