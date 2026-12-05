@@ -46,5 +46,6 @@ class Pose:
     def matrix(self) -> Matrix4:
         """Evaluate a row-major homogeneous transform at the numeric boundary."""
         return tuple(
-            (*row, scalar_value(self.position[i])) for i, row in enumerate(self.rotation)
+            (*row, scalar_value(self.position[i]))
+            for i, row in enumerate(self.rotation)
         ) + ((0, 0, 0, 1),)

@@ -34,6 +34,12 @@ class Frame:
             axis,
         )
 
+    def cardinal(self, normal: XYZ) -> Frame:
+        """Orient a datum along a local cardinal normal, with zero origin."""
+        tangent = self.y if normal[0] else self.x
+        z = self.vector(normal)
+        return Frame((0, 0, 0), tangent, cross(z, tangent), z)
+
     def vector(self, local: XYZ) -> XYZ:
         """Express a local displacement in world coordinates."""
         u, v, w = local

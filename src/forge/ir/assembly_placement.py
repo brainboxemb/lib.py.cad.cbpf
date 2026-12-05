@@ -24,14 +24,13 @@ from forge.ir.coordinates import (
 )
 from forge.ir.parameter import DimensionedLiteralIR, ParameterIR
 from forge.ir.pose import Pose
-from forge.ir.primitives3d import BoxIR, CylinderIR, SphereIR
+from forge.ir.primitives3d import BoxIR
 from forge.ir.scalar import (
     BinaryIR,
     FunctionIR,
     LiteralIR,
     NegateIR,
     ScalarIR,
-    scale_scalar,
 )
 from forge.ir.shape import BodyMoveIR, BodyRenameIR, BodyRotateIR, Reference
 from forge.shared.diagnostics import ForgeError
@@ -173,20 +172,12 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
         # The existing authored extrusion datum resolver also handles Box
         # and supported rigid history. Do not invent bounds for other shapes.
         return reference.extrusion_datum()
-    if isinstance(geometry, CylinderIR):
-        size = geometry.height if datum.anchor.vector[2] else geometry.diameter
-    elif isinstance(geometry, SphereIR):
-        size = scale_scalar(geometry.radius, 2)
-    else:
+    support = reference.primitive_datum()
+    if support is None:
         raise _invalid(
             "Datum requires supported authored primitive or extrusion geometry."
         )
-    basis = reference.orientation_frame()
-    point = add_xyz(
-        datum.shape.primitive_center_coordinates(),
-        scale_xyz(scale_scalar(size, 0.5), basis.z),
-    )
-    return point, basis
+    return support
 
 
 def _basis(frame: Frame) -> Matrix3:

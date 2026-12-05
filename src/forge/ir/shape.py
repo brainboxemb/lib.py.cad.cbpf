@@ -12,6 +12,7 @@ from forge.ir.coordinates import (
     coordinate,
     scalar_coordinates,
     scalar_rotation_angles,
+    scale_xyz,
 )
 from forge.ir.dimensions import (
     dimension_dict,
@@ -61,7 +62,7 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from forge.shared.geometry.direction import Direction
 from forge.shared.geometry.faces import CARDINAL_FACES
-from forge.shared.geometry.frame import XYZ, Frame, add, cross, dot, scale, sub
+from forge.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
 from forge.shared.geometry.rotation import Matrix3, rotation_matrix
 
 __all__ = [
@@ -1038,20 +1039,13 @@ class Reference:
 
     def extrusion_datum(self) -> tuple[ScalarXYZ, Frame]:
         """Resolve an authored extrusion datum with its scalar dependencies."""
-        normal = {
-            "top": (0, 0, 1),
-            "bottom": (0, 0, -1),
-            "left": (-1, 0, 0),
-            "right": (1, 0, 0),
-            "front": (0, -1, 0),
-            "back": (0, 1, 0),
-        }.get(self.name)
-        if normal is None:
+        if self.name in {"origin", "center"}:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
                 "Expected a cardinal extrusion datum.",
                 "model_definition",
             )
+        normal = Anchor(self.name).vector
         return _extrusion_datum(self.owner, normal)
 
     def orientation_frame(self) -> Frame:
@@ -1061,17 +1055,26 @@ class Reference:
         center = self.owner.orientation_frame()
         if self.name in {"origin", "center"}:
             return center
-        normal = {
-            "top": (0, 0, 1),
-            "bottom": (0, 0, -1),
-            "left": (-1, 0, 0),
-            "right": (1, 0, 0),
-            "front": (0, -1, 0),
-            "back": (0, 1, 0),
-        }[self.name]
-        tangent = center.y if normal[0] else center.x
-        z = center.vector(normal)
-        return Frame((0, 0, 0), tangent, cross(z, tangent), z)
+        return center.cardinal(Anchor(self.name).vector)
+
+    def primitive_datum(self) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve a qualified bare primitive's symbolic cardinal support."""
+        geometry = self.owner.geometry
+        if self.name in {"origin", "center"} or not isinstance(geometry, PrimitiveIR):
+            return None
+        half = geometry.local_cardinal_half_extents()
+        if half is None:
+            return None
+        normal = Anchor(self.name).vector
+        basis = self.owner.orientation_frame().cardinal(normal)
+        distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
+        return (
+            _sum_coordinates(
+                self.owner.primitive_center_coordinates(),
+                scale_xyz(distance, basis.z),
+            ),
+            basis,
+        )
 
     def frame(self) -> Frame:
         """Resolve the point and outward-facing frame from the owner."""
@@ -1087,43 +1090,26 @@ class Reference:
         geometry = self.owner.geometry
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             geometry = geometry.child.owner.geometry
-        if isinstance(geometry, BoxIR):
-            half = (
-                literal_dimension(geometry.length) / 2,
-                literal_dimension(geometry.width) / 2,
-                literal_dimension(geometry.height) / 2,
-            )
-        elif isinstance(geometry, CylinderIR):
-            half = (
-                literal_dimension(geometry.diameter) / 2,
-                literal_dimension(geometry.diameter) / 2,
-                literal_dimension(geometry.height) / 2,
-            )
-        elif isinstance(geometry, SphereIR):
-            half = (literal_dimension(geometry.radius),) * 3
-        else:
+        half = (
+            geometry.local_cardinal_half_extents()
+            if isinstance(geometry, PrimitiveIR)
+            else None
+        )
+        if half is None:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
                 "Expected a primitive datum.",
                 "model_definition",
             )
-        normal = {
-            "top": (0, 0, 1),
-            "bottom": (0, 0, -1),
-            "left": (-1, 0, 0),
-            "right": (1, 0, 0),
-            "front": (0, -1, 0),
-            "back": (0, 1, 0),
-        }[self.name]
+        # Direct primitive frames remain literal-only, including dimensions
+        # on other axes. Occurrence placement uses primitive_datum instead.
+        hx, hy, hz = (literal_dimension(value) for value in half)
+        normal = Anchor(self.name).vector
         point = add(
             center.point,
-            center.vector(
-                (normal[0] * half[0], normal[1] * half[1], normal[2] * half[2])
-            ),
+            center.vector((normal[0] * hx, normal[1] * hy, normal[2] * hz)),
         )
-        tangent = center.y if normal[0] else center.x
-        z = center.vector(normal)
-        return Frame(point, tangent, cross(z, tangent), z)
+        return center.cardinal(normal).translated(point)
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the semantic reference and its immutable owner."""
@@ -1565,19 +1551,13 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
         delta = add_scalar(support, scale_scalar(a, -1))
         origin = _sum_coordinates(left, _scale_vector(delta, basis.z))
         return _sum_coordinates(origin, owner.position), basis
-    tangent: XYZ = (0, 1, 0) if normal[0] else (1, 0, 0)
-    basis = Frame(x=tangent, y=cross(normal, tangent), z=normal)
+    basis = Frame().cardinal(normal)
     if isinstance(geometry, BoxIR):
-        size = (
-            geometry.length
-            if normal[0]
-            else geometry.width
-            if normal[1]
-            else geometry.height
-        )
+        half = geometry.local_cardinal_half_extents()
+        distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
         point = _sum_coordinates(
             owner.primitive_center_coordinates(),
-            _scale_vector(scale_scalar(size, 0.5), normal),
+            _scale_vector(distance, normal),
         )
         return point, basis
     if isinstance(geometry, LoftIR):
