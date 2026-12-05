@@ -37,6 +37,13 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     assert manifest["declared_tests"] > 0
     assert manifest["kind"] == "source-only"
     assert manifest["source_sha"] == identity["source_sha"]
+    human = json.loads((out / "developer-data.json").read_text())
+    assert human["source_sha"] == manifest["source_sha"]
+    assert len(human["topics"]) == manifest["topics"]
+    assert len(human["tests"]) == manifest["declared_tests"]
+    assert human["topics"]["primitives3d.box"]["tests"]
+    assert "primitives3d.box" in human["tests"]["TEST-BOX-NATIVE-GEOMETRY"]["topics"]
+    assert human["kind"] == "source-only"
 
     index = (out / "index.md").read_text()
     assert "api/primitives3d/index.md" in index

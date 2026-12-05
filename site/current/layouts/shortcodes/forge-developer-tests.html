@@ -1,0 +1,26 @@
+{{ $lane := .Page.Params.developerLane }}
+{{ $data := index hugo.Data.forge.developer $lane }}
+{{ $modeling := index hugo.Data.forge.modeling $lane }}
+{{ $observed := dict }}
+{{ if and $modeling (eq $modeling.source_sha $data.source_sha) $modeling.verification }}
+  {{ range $modeling.verification.tests }}{{ $observed = merge $observed (dict .id .) }}{{ end }}
+{{ end }}
+{{ partial "forge/developer-provenance.html" $data }}
+<p><a href="../">Developer workflow</a></p>
+<p>Search by logical test ID, source path or pytest function. Open the source and related feature before diagnosing the failure. Unmarked diagnostic tests may not appear here.</p>
+{{ if not $observed }}<p>No matching observed qualification data is available for this source revision.</p>{{ end }}
+{{ if and $modeling $modeling.specifications }}<p><a href="../../specifications/verification-matrix/">Qualification and verification matrix</a> — inspect its revision separately.</p>{{ end }}
+{{ range $id, $test := $data.tests }}
+  <details class="forge-record" id="{{ lower $id }}"><summary>{{ $id }} — {{ $test.function }}</summary>
+  <div class="forge-record-body">
+    <p><a href="{{ $test.source_link }}">{{ $test.source }}::{{ $test.function }}</a></p>
+    <p>Verifies: {{ delimit $test.verifies ", " }}</p>
+    {{ range $topicID := $test.topics }}{{ $topic := index $data.topics $topicID }}<p>Related feature: <a href="../topics/{{ $topic.slug }}/">{{ $topicID }}</a></p>{{ end }}
+    {{ $result := index $observed $id }}
+    {{ if and $result (eq $result.source $test.source) (eq $result.function $test.function) (eq (int $result.line) (int $test.line)) }}
+      {{ with $result.cases }}<p>Matching observed cases:</p><ul>{{ range . }}<li>{{ .nodeid }} — {{ .status }}{{ with .report_link }} · <a href="{{ . }}">Report</a>{{ end }}</li>{{ end }}</ul>
+      <p>Native trace links are not yet recorded per case.</p>
+      {{ else }}<p>No observed cases in the matching report.</p>{{ end }}
+    {{ else }}<p>No matching observed result; this is a declaration.</p>{{ end }}
+  </div></details>
+{{ end }}

@@ -56,6 +56,8 @@ def render_bundle(
     files: dict[str, str] = {}
     groups: dict[str, list[str]] = defaultdict(list)
     test_topics: dict[str, list[str]] = defaultdict(list)
+    topics: dict[str, Any] = {}
+    source = identity["repository_url"] + "/blob/" + identity["source_sha"]
     source_index: dict[str, dict[str, list[int]]] = {}
     for identifier in sorted({row["id"] for row in api}):
         group, path = _topic_path(identifier)
@@ -65,6 +67,7 @@ def render_bundle(
         )
         for test in context["tests"]:
             test_topics[test["id"]].append(identifier)
+        topics[identifier] = _human_topic(context, source)
         content = render_context(context, "md-grouped", links=True)
         content = content.replace("# Developer context\n", f"# {identifier}\n", 1)
         files[path] = (
@@ -79,7 +82,6 @@ def render_bundle(
             lines.append(f"- [{identifier}]({Path(path).name})")
         files[f"api/{group}/index.md"] = _text(lines)
 
-    source = identity["repository_url"] + "/blob/" + identity["source_sha"]
     files.update(_verification_pages(tests, test_topics, source))
     files["architecture/index.md"] = _architecture(root, source)
     files["workflows/index.md"] = _workflows(source)
@@ -94,6 +96,25 @@ def render_bundle(
         "declared_tests": len(tests),
     }
     files["manifest.json"] = json.dumps(manifest, indent=2) + "\n"
+    if len({topic["slug"] for topic in topics.values()}) != len(topics):
+        raise ValueError("Duplicate developer topic route")
+    developer = {
+        **manifest,
+        "topics": topics,
+        "groups": groups,
+        "tests": {
+            test["id"]: {
+                **_linked(test, source),
+                "group": _test_group(test),
+                "topics": test_topics.get(test["id"], []),
+            }
+            for test in tests
+        },
+        "architecture": _architecture_links(root, source),
+    }
+    files["developer-data.json"] = (
+        json.dumps(developer, ensure_ascii=False, separators=(",", ":")) + "\n"
+    )
     _check_navigation(files)
     return files, manifest
 
@@ -132,11 +153,7 @@ def _verification_pages(
     files: dict[str, str] = {}
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for test in tests:
-        parts = Path(test["source"]).parts
-        group = parts[1] if len(parts) > 2 and parts[0] == "tests" else "other"
-        if not re.fullmatch(r"[a-zA-Z0-9_-]+", group):
-            raise ValueError(f"Invalid test group: {group}")
-        groups[group].append(test)
+        groups[_test_group(test)].append(test)
     index = [
         "# Find a declared test",
         "",
@@ -182,12 +199,8 @@ def _architecture(root: Path, source: str) -> str:
         "The following links point to the exact authored source revision.",
         "",
     ]
-    for path in sorted((root / "docs/dhf/architecture").glob("*.md")):
-        relative = path.relative_to(root).as_posix()
-        lines.append(f"- [{path.stem}]({_source_link(source, relative)})")
-    for name in ("design-log.md", "docs/dhf/risks/design-impact.md"):
-        if (root / name).is_file():
-            lines.append(f"- [{name}]({_source_link(source, name)})")
+    for record in _architecture_links(root, source):
+        lines.append(f"- [{record['title']}]({record['source_link']})")
     return _text(lines)
 
 
@@ -223,6 +236,68 @@ def _workflows(source: str) -> str:
             "Do not infer that a historical pass applies to a different source revision.",
         ]
     )
+
+
+def _human_topic(context: dict[str, Any], source: str) -> dict[str, Any]:
+    """Curate the same selected records for human task pages."""
+    identifier = context["query"]
+    operations = [row for row in context["api"] if row["id"] == identifier]
+    primary = operations[0]
+    return {
+        "id": identifier,
+        "slug": identifier.replace(".", "-"),
+        "summary": primary["summary"],
+        "syntax": primary.get("syntax", ""),
+        "api": _linked(primary, source)["source_link"],
+        "implementation": [
+            _linked(item, source) if "source" in item else item
+            for row in operations
+            for item in row["implementation"]
+        ],
+        "examples": [
+            {**example, "source_link": _source_link(source, example["file"])}
+            for row in operations
+            for example in row["examples"]
+            if "file" in example
+        ],
+        "requirements": [_linked(row, source) for row in context["requirements"]],
+        "specifications": [_linked(row, source) for row in context["specifications"]],
+        "backends": [_linked(row, source) for row in context["backends"]],
+        "verifications": [_linked(row, source) for row in context["verifications"]],
+        "tests": [row["id"] for row in context["tests"]],
+        "warnings": context["warnings"],
+    }
+
+
+def _linked(record: dict[str, Any], source: str) -> dict[str, Any]:
+    return {
+        **record,
+        "source_link": _source_link(source, record["source"], record.get("line")),
+    }
+
+
+def _test_group(test: dict[str, Any]) -> str:
+    parts = Path(test["source"]).parts
+    group = parts[1] if len(parts) > 2 and parts[0] == "tests" else "other"
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", group):
+        raise ValueError(f"Invalid test group: {group}")
+    return group
+
+
+def _architecture_links(root: Path, source: str) -> list[dict[str, str]]:
+    paths = sorted((root / "docs/dhf/architecture").glob("*.md"))
+    paths.extend(
+        root / name
+        for name in ("design-log.md", "docs/dhf/risks/design-impact.md")
+        if (root / name).is_file()
+    )
+    return [
+        {
+            "title": path.stem.replace("-", " ").title(),
+            "source_link": _source_link(source, path.relative_to(root).as_posix()),
+        }
+        for path in paths
+    ]
 
 
 def _topic_path(identifier: str) -> tuple[str, str]:

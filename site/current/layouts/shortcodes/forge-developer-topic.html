@@ -1,0 +1,23 @@
+{{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
+{{ $topic := index $data.topics .Page.Params.topicID }}
+{{ partial "forge/developer-provenance.html" $data }}
+<p><a href="../">Find a feature</a> · <a href="../../">Developer workflow</a></p>
+<p>{{ $topic.summary }}</p>
+{{ with $topic.syntax }}<pre><code>{{ . }}</code></pre>{{ end }}
+<p><a href="{{ $topic.api }}">Authoritative public API</a></p>
+<h2 id="implementation">Where to make the change</h2>
+<ul>{{ range $topic.implementation }}<li>{{ with .source_link }}<a href="{{ . }}">{{ end }}<code>{{ .symbol }}</code>{{ if .source_link }}</a>{{ else }} — unresolved source{{ end }}</li>{{ end }}</ul>
+{{ with $topic.examples }}<h3>Executable examples</h3><ul>{{ range . }}<li><a href="{{ .source_link }}">{{ .name }}</a></li>{{ end }}</ul>{{ end }}
+<h2 id="behavior">Behavior to preserve or change</h2>
+{{ with $topic.requirements }}<h3>Requirements</h3><ul>{{ range . }}<li>{{ .statement }} — <a href="{{ .source_link }}">{{ .id }}</a></li>{{ end }}</ul>{{ end }}
+{{ with $topic.specifications }}<h3>Functional contracts</h3><ul>{{ range . }}<li>{{ .statement }} — <a href="{{ .source_link }}">{{ .id }}</a></li>{{ end }}</ul>{{ else }}<p>No mapped family contract; impact is unknown.</p>{{ end }}
+{{ with $topic.backends }}<h3>Backend contracts</h3><ul>{{ range . }}<li>{{ .statement }} — <a href="{{ .source_link }}">{{ .id }}</a></li>{{ end }}</ul>{{ end }}
+<h2 id="verification">How to verify the change</h2>
+{{ range $topic.verifications }}
+<details class="forge-record"><summary>{{ .method }}</summary><div class="forge-record-body">
+<ul>{{ range .criteria }}<li>{{ . }}</li>{{ end }}</ul><p><a href="{{ .source_link }}">{{ .id }}</a> · {{ .owner }}</p>
+</div></details>
+{{ end }}
+{{ with $topic.tests }}<h3>Declared tests</h3><ul>{{ range . }}{{ $test := index $data.tests . }}<li><a href="../../tests/#{{ lower . }}">{{ . }}</a> · <a href="{{ $test.source_link }}">Source</a></li>{{ end }}</ul>{{ end }}
+<h2>Limits of this reading plan</h2>
+<ul>{{ range $topic.warnings }}<li>{{ . }}</li>{{ end }}</ul>

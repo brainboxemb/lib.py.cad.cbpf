@@ -1,0 +1,16 @@
+{{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
+{{ partial "forge/developer-provenance.html" $data }}
+<p>Start with your task, then read the current source references before editing. The same source inventory supplies the agent Markdown and this human view.</p>
+<nav class="forge-route-grid" aria-label="Developer tasks">
+  <a class="forge-route" href="topics/"><span class="forge-route-title">Start a change →</span><span class="forge-route-description">Find the affected feature, contracts, implementation and tests.</span></a>
+  <a class="forge-route" href="topics/"><span class="forge-route-title">Understand a feature →</span><span class="forge-route-description">Read the expected behavior and independent acceptance criteria.</span></a>
+  <a class="forge-route" href="#review"><span class="forge-route-title">Review a change →</span><span class="forge-route-description">Compare the approved change, actual diff and observed evidence.</span></a>
+  <a class="forge-route" href="tests/"><span class="forge-route-title">Investigate a failure →</span><span class="forge-route-description">Find the test declaration, source, related features and available reports.</span></a>
+  <a class="forge-route" href="#architecture"><span class="forge-route-title">Architecture and design →</span><span class="forge-route-description">Find the controlling architecture and design decisions.</span></a>
+</nav>
+<h2 id="review">Review a change</h2>
+<p>Read the approved numbered change and actual source diff. Use the feature page to identify obligations, then inspect the exact candidate run. Historical evidence is not proof of the current revision.</p>
+{{ with index hugo.Data.forge.modeling .Page.Params.developerLane }}{{ if .specifications }}<p><a href="../specifications/verification-matrix/">Open the verification matrix</a> (its own qualification revision is shown there).</p>{{ end }}{{ end }}
+<h2 id="architecture">Architecture and design decisions</h2>
+<ul>{{ range $data.architecture }}<li><a href="{{ .source_link }}">{{ .title }}</a></li>{{ end }}</ul>
+{{ with $data.bundle_link }}<p><a href="{{ . }}">Open the agent reading surface on the build branch</a>.</p>{{ end }}
