@@ -55,6 +55,7 @@ from forge.ir.scalar import (
     scalar_value,
     scale_scalar,
 )
+from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR
 from forge.ir.sketch import ContourIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Edges, Faces, Plane, Vector
@@ -101,6 +102,8 @@ class ShapeIR:
         | ExtrudeIR
         | RevolveIR
         | LoftIR
+        | SheetBaseIR
+        | SheetContourFlangeIR
         | BooleanIR
         | BodyMoveIR
         | BodyMirrorIR
@@ -133,6 +136,8 @@ class ShapeIR:
                 ExtrudeIR,
                 RevolveIR,
                 LoftIR,
+                SheetBaseIR,
+                SheetContourFlangeIR,
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
@@ -214,6 +219,8 @@ class ShapeIR:
                     ExtrudeIR,
                     RevolveIR,
                     LoftIR,
+                    SheetBaseIR,
+                    SheetContourFlangeIR,
                 ),
             )
             and anchor is not Anchor.CENTER
@@ -358,6 +365,8 @@ class ShapeIR:
                 ExtrudeIR,
                 RevolveIR,
                 LoftIR,
+                SheetBaseIR,
+                SheetContourFlangeIR,
             ),
         ):
             if offset == (0, 0, 0):
@@ -464,6 +473,8 @@ class ShapeIR:
                     ExtrudeIR,
                     RevolveIR,
                     LoftIR,
+                    SheetBaseIR,
+                    SheetContourFlangeIR,
                 ),
             )
             or self.anchor is Anchor.CENTER
@@ -515,6 +526,8 @@ class ShapeIR:
                 ExtrudeIR,
                 RevolveIR,
                 LoftIR,
+                SheetBaseIR,
+                SheetContourFlangeIR,
             ),
         ):
             raise ForgeError(
@@ -665,6 +678,8 @@ class BodyMoveIR(SourceOperationIR):
                     ExtrudeIR,
                     RevolveIR,
                     LoftIR,
+                    SheetBaseIR,
+                    SheetContourFlangeIR,
                 ),
             )
         ):

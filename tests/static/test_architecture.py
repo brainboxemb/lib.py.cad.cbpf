@@ -6,6 +6,40 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/forge"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/coordinates.py": {
+            "math",
+            "forge.frontend.parameters",
+            "forge.ir.primitives2d.profile",
+            "forge.ir.scalar",
+        },
+        "ir/primitives2d/open_chain.py": {
+            "dataclasses",
+            "forge.ir.dimensions",
+            "forge.ir.primitives2d.contour",
+            "forge.ir.primitives2d.profile",
+            "forge.ir.scalar",
+        },
+        "ir/sheet_metal.py": {
+            "dataclasses",
+            "forge.ir.coordinates",
+            "forge.ir.dimensions",
+            "forge.ir.scalar",
+            "forge.ir.sketch",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.plane",
+        },
+        "backend/solidcraft/commands/sheet_metal.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/translators/sheet_metal.py": {
+            "dataclasses",
+            "forge.backend.solidcraft.commands.sheet_metal",
+            "forge.backend.solidcraft.translators.parameters",
+            "forge.ir.scalar",
+            "forge.ir.sheet_metal",
+            "forge.ir.sketch",
+        },
         "ir/primitives3d/plastic.py": {
             "forge.ir.operations.history",
             "__future__",
@@ -651,6 +685,11 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry.plane",
             "forge.ir.sketch",
+            "forge.ir.sheet_metal",
+            "forge.ir.primitives2d.contour",
+            "forge.ir.primitives2d.open_chain",
+            "forge.frontend.coordinates",
+            "forge.ir.primitives2d.profile",
         },
         "frontend/primitives2d/__init__.py": {
             "forge.frontend.primitives2d.text",
@@ -706,14 +745,15 @@ def test_layer_dependencies() -> None:
             "forge.frontend.primitives2d.path_elements",
             "forge.ir.sketch",
             "forge.ir.parameter",
+            "forge.frontend.coordinates",
+            "forge.ir.primitives2d.profile",
         },
         "frontend/primitives2d/path_elements.py": {
             "forge.frontend.parameters",
             "forge.ir.dimensions",
-            "math",
             "dataclasses",
             "forge.ir.scalar",
-            "forge.shared.diagnostics",
+            "forge.frontend.coordinates",
         },
         "frontend/primitives2d/polygon.py": {
             "forge.frontend.parameters",
@@ -1148,6 +1188,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.shared.geometry.plane",
             "forge.ir.shape",
+            "forge.ir.primitives2d.open_chain",
         },
         "ir/operations/__init__.py": set(),
         "ir/operations/origin.py": {
@@ -1216,6 +1257,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.diagnostics",
             "forge.ir.sketch",
             "forge.ir.primitives3d",
+            "forge.ir.sheet_metal",
         },
         "backend/execution.py": {"forge.backend.core.execution"},
         "backend/core/execution.py": {
@@ -1307,6 +1349,8 @@ def test_layer_dependencies() -> None:
             "collections.abc",
             "typing",
             "forge.shared.diagnostics",
+            "math",
+            "forge.backend.solidcraft.commands.sheet_metal",
         },
         "backend/solidcraft/backend.py": {
             "forge.backend.solidcraft.results",
@@ -1366,6 +1410,7 @@ def test_layer_dependencies() -> None:
             "forge.backend.solidcraft.translators",
             "forge.ir.model",
             "forge.shared.geometry.frame",
+            "forge.backend.solidcraft.commands.sheet_metal",
         },
         "backend/solidcraft/commands/__init__.py": {
             "forge.backend.solidcraft.commands.box",
@@ -1432,6 +1477,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.shared.geometry",
             "forge.shared.geometry.rotation",
+            "forge.backend.solidcraft.translators.sheet_metal",
         },
         "backend/solidcraft/translators/patterns.py": {
             "math",
@@ -1563,6 +1609,8 @@ def test_layer_dependencies() -> None:
             "forge.ir.model",
             "forge.ir.shape",
             "forge.ir.sketch",
+            "forge.ir.sheet_metal",
+            "forge.backend.solidcraft.translators.sheet_metal",
         },
         "backend/solidcraft/translators/sketch.py": {
             "forge.backend.solidcraft.translators.parameters",
@@ -1586,6 +1634,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.sketch",
             "forge.backend.solidcraft.faces",
             "forge.ir.shape",
+            "forge.ir.primitives2d.open_chain",
         },
         "backend/solidcraft/translators/primitives3d/__init__.py": set(),
         "backend/solidcraft/translators/primitives2d/__init__.py": set(),

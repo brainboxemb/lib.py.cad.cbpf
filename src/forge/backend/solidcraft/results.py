@@ -1,5 +1,6 @@
 """Pure SolidCraft native response contracts; no session or ledger state."""
 
+import math
 from collections.abc import Set
 from dataclasses import dataclass
 from typing import Any
@@ -16,6 +17,10 @@ from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
+from forge.backend.solidcraft.commands.sheet_metal import (
+    SheetFlangeCommand,
+    SheetRuleCommand,
+)
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.shared.diagnostics import ForgeError
 
@@ -113,6 +118,10 @@ def validate_transition(
         feature = feature_identity(
             response, "Missing native modifier feature identity."
         )
+    if isinstance(command, SheetFlangeCommand):
+        if target is not None or tool is not None or len(identities) != 1:
+            raise _invalid("Sheet creation must create one independent body.")
+        feature = feature_identity(response, "Missing native sheet feature identity.")
     if isinstance(command, PatternCommand):
         if (
             len(identities) != (1 if command.feature_sources else command.count)
@@ -161,6 +170,50 @@ def validate_transition(
         if handle is not None
     )
     return ValidatedTransition(identities, consumed, feature, owner_check)
+
+
+def validate_new_sheet_rule(
+    command: SheetRuleCommand, response: dict[str, Any]
+) -> None:
+    """Reject editing an existing document rule in the standalone slice."""
+    rules = response.get("rules")
+    if not isinstance(rules, list):
+        raise _invalid("Invalid native sheet rule inventory.")
+    names: set[str] = set()
+    for entry in rules:
+        rule = entry.get("rule") if isinstance(entry, dict) else None
+        name = rule.get("name") if isinstance(rule, dict) else None
+        if not isinstance(name, str) or not name or name.casefold() in names:
+            raise _invalid("Invalid native sheet rule inventory.")
+        names.add(name.casefold())
+    if command.name.casefold() in names:
+        raise ForgeError(
+            "BACKEND_UNSUPPORTED_OPERATION",
+            "A native sheet rule with this name already exists.",
+            "backend_translation",
+        )
+
+
+def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> None:
+    """Check the rule's observed identity and evaluated dimensions before use."""
+    rule, values = response.get("rule"), response.get("values")
+    if (
+        not isinstance(rule, dict)
+        or rule.get("name") != command.name
+        or not isinstance(values, dict)
+        or response.get("errors") != []
+    ):
+        raise _invalid("Invalid native sheet rule identity or rebuild result.")
+    for name, expected in zip(
+        ("thickness", "bend_radius", "k_factor"), command.expected, strict=True
+    ):
+        value = values.get(name)
+        if (
+            not isinstance(value, (int, float))
+            or isinstance(value, bool)
+            or not math.isclose(value, expected, rel_tol=1e-8, abs_tol=1e-8)
+        ):
+            raise _invalid("Invalid evaluated native sheet rule value.")
 
 
 def feature_identity(

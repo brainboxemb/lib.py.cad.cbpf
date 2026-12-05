@@ -16,6 +16,7 @@ from forge.ir.primitives2d.contour import (
     LineSegmentIR,
 )
 from forge.ir.primitives2d.ellipse import Ellipse2DIR
+from forge.ir.primitives2d.open_chain import OpenChainIR
 from forge.ir.primitives2d.profile import ProfileIR
 from forge.ir.primitives2d.rectangle import Rectangle2DIR
 from forge.ir.primitives2d.regular_polygon import RegularPolygon2DIR
@@ -85,6 +86,7 @@ class SketchIR:
     offset: ScalarValue = 0
     origin: ScalarXYZ | None = None
     rotation: XYZ | None = None
+    open_chain: OpenChainIR | None = None
 
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
@@ -137,6 +139,20 @@ class SketchIR:
         ):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
+            )
+
+        if self.open_chain is not None and (
+            not isinstance(self.open_chain, OpenChainIR)
+            or self.entities
+            or self.patterns
+            or not isinstance(self.plane, Plane)
+            or self.origin is not None
+            or self.rotation is not None
+        ):
+            raise ForgeError(
+                "INVALID_SKETCH",
+                "Open chain requires a standalone unmixed sketch.",
+                "model_definition",
             )
 
         if not isinstance(self.patterns, tuple):
@@ -233,6 +249,8 @@ class SketchIR:
             "plane": plane,
             "entities": [entity.to_dict() for entity in self.entities],
         }
+        if self.open_chain is not None:
+            result["open_chain"] = self.open_chain.to_dict()
         if self.offset != 0:
             result["offset"] = dimension_dict(self.offset)
         if self.origin is not None:

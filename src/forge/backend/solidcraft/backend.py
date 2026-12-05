@@ -37,6 +37,7 @@ from forge.backend.solidcraft.commands.naming import RenameBodyCommand
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.plastic import PlasticCommand
 from forge.backend.solidcraft.commands.revolve import RevolveCommand
+from forge.backend.solidcraft.commands.sheet_metal import SheetFlangeCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
 from forge.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
@@ -82,6 +83,8 @@ from forge.backend.solidcraft.presentation import (
 from forge.backend.solidcraft.results import (
     feature_identity,
     result_bodies,
+    validate_new_sheet_rule,
+    validate_sheet_rule,
     validate_transition,
     verify_body_owner,
 )
@@ -222,6 +225,7 @@ class SolidCraftBackend(Backend):
         self._completed_body_names.clear()
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
+            self._shape_translator.validate_sheet_scope(model)
             self._validate_materials(model)
             if model.parameters:
                 self._declare_parameters(model)
@@ -821,6 +825,30 @@ class SolidCraftBackend(Backend):
                 if target is None:
                     raise self._invalid("Missing absolute hole receiver.")
                 self._validate_hole_entry(target, command)
+            if step.sheet is not None:
+                if not isinstance(command, SheetFlangeCommand):
+                    raise self._invalid("Expected a sheet flange command.")
+                rule = step.sheet.rule
+                existing = self._payload(
+                    session.call("execute", {"command": "sheet.rules", "params": {}})
+                )
+                validate_new_sheet_rule(rule, existing)
+                self._last_commands += (rule,)
+                response = self._payload(session.call("execute", rule.to_dict()))
+                validate_sheet_rule(rule, response)
+                chain = step.sheet.sketch.open_chain
+                sketch_id, boundaries, _, _ = self._create_sketch(
+                    step.sheet.sketch, require_single_profile=chain is None
+                )
+                sketches.append(sketch_id)
+                sheet_curves: tuple[str, ...] = ()
+                if chain is not None:
+                    if len(boundaries) != 1 or len(boundaries[0]) != len(
+                        chain.segments
+                    ):
+                        raise self._invalid("Invalid observed open chain.")
+                    sheet_curves = boundaries[0]
+                command = command.bind_sketch(sketch_id, sheet_curves)
             if step.extrusion is not None:
                 if not isinstance(command, ExtrudeCommand):
                     raise self._invalid("Expected an extrusion command.")
@@ -1491,7 +1519,7 @@ class SolidCraftBackend(Backend):
         curves: set[str] = set()
         boundaries: list[list[str]] = []
         bindings: dict[str, str] = {}
-        verify_curves = False
+        verify_curves = sketch.open_chain is not None
         patterns: list[tuple[str, ...]] = []
         construction: set[str] = set()
         constrained_curves: set[str] = set()
@@ -1656,6 +1684,8 @@ class SolidCraftBackend(Backend):
             or profiles < 0
         ):
             raise self._invalid("Invalid finished sketch identity or profiles.")
+        if sketch.open_chain is not None and profiles != 0:
+            raise self._invalid("Open chain unexpectedly produced a closed profile.")
         if require_single_profile and profiles != 1:
             raise self._invalid("Expected exactly one native closed profile.")
         normal_sign = 1.0
@@ -1683,7 +1713,9 @@ class SolidCraftBackend(Backend):
                     for curve in inspected["curves"]
                     if not curve.get("construction", False)
                 }
-                if observed != curves - construction or not profiles:
+                if observed != curves - construction or (
+                    not profiles and sketch.open_chain is None
+                ):
                     raise self._invalid(
                         "Sketch did not preserve observed normal curve identities."
                     )

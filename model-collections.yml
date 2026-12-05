@@ -1,5 +1,7 @@
 schema: 1
 collections:
+  sheet-metal:
+    - test_sheet_metal_native.py
   s97-assemblies:
     - test_component_instances_native.py
     - test_static_assembly_native.py
@@ -172,6 +174,12 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/forge/ir/sheet_metal.py: [sheet-metal]
+  src/forge/ir/primitives2d/open_chain.py: [sheet-metal, sketch]
+  src/forge/frontend/coordinates.py: [sheet-metal, sketch]
+  src/forge/backend/solidcraft/commands/sheet_metal.py: [sheet-metal]
+  src/forge/backend/solidcraft/translators/sheet_metal.py: [sheet-metal]
+  tests/integration/forge/test_sheet_metal_native.py: [sheet-metal]
   src/forge/backend/solidcraft/translators/sketch_features.py: [sketch, revolve, loft, tapered-extrude]
   src/forge/backend/solidcraft/translators/booleans.py: [primitives, patterns, composed-cut-pattern, revolve, loft, tapered-extrude]
   src/forge/backend/solidcraft/translators/transforms.py: [primitives, s97-assemblies, s96-modeling, placement-parity]
