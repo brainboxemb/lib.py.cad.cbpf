@@ -48,7 +48,9 @@ def test_missing_required_source_does_not_render_from_current(tmp_path: Path) ->
     assert _git(checkout, "rev-parse", "HEAD") == head
 
 
-def test_optional_published_candidate_resolves_only_exact_commit(tmp_path: Path) -> None:
+def test_optional_published_candidate_resolves_only_exact_commit(
+    tmp_path: Path,
+) -> None:
     repo, checkout, _, _, candidate = _repositories(tmp_path)
     _git(repo, "checkout", "-qb", "build/pr", "main")
     _commit(

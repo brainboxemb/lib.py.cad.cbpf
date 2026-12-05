@@ -27,7 +27,7 @@ def prepare_checkout(repo: Path) -> None:
     """Fetch exact tips, snapshot tags and missing qualified-source commits.
 
     Required historical sources must resolve. No fallback to current source.
-    The read-only preview is the first consumer of this bootstrap.
+    Both preview and publication use the same read-only input bootstrap.
     """
     started = time.monotonic()
     head = _git(repo, "rev-parse", "HEAD")
