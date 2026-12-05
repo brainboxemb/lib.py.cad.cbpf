@@ -8,7 +8,7 @@ from dataclasses import dataclass, replace
 from functools import wraps
 from inspect import signature
 from types import TracebackType
-from typing import overload
+from typing import TypeVar, overload
 
 from forge.frontend.authoring import (
     collect_component,
@@ -108,15 +108,7 @@ class Component:
         try:
             if exc_type is None:
                 objects = tuple(self._roots.values())
-                if not all(
-                    isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
-                    for obj in objects
-                ):
-                    raise ForgeError(
-                        "INVALID_COMPONENT_CONTEXT",
-                        "Only solid or component roots are supported in a component.",
-                        "model_definition",
-                    )
+                self._validate_roots(objects)
                 self._intent = ComponentIR(
                     self._name,
                     tuple(
@@ -133,6 +125,10 @@ class Component:
             self._scope = None
         if exc_type is None:
             register(self)
+
+    def __add__(self, other: Component | Occurrence) -> Assembly:
+        """Compose independent sibling instances without fusing material."""
+        return _compose_assembly(self, other)
 
     def with_material(self, material: MaterialIR) -> Component:
         """Assign a default physical material before exposing this definition.
@@ -264,6 +260,29 @@ class Component:
         self._sealed = True
         return self._intent
 
+    def _validate_roots(self, objects: tuple[object, ...]) -> None:
+        if not all(
+            isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+            for obj in objects
+        ):
+            raise ForgeError(
+                "INVALID_COMPONENT_CONTEXT",
+                "Only solid or component roots are supported in a component.",
+                "model_definition",
+            )
+
+    def _validate_build_result(self, result: object) -> None:
+        if result is not None and (
+            not isinstance(result, Shape)
+            or len(self._roots) != 1
+            or self._roots.get(id(result)) is not result
+        ):
+            raise ForgeError(
+                "INVALID_COMPONENT_BUILD",
+                "Return None or the single locally authored final Shape.",
+                "model_definition",
+            )
+
     def _mutable_intent(self) -> ComponentIR:
         if self._intent is None or self._sealed:
             raise ForgeError(
@@ -282,6 +301,10 @@ class Occurrence:
     ) -> None:
         """Initialize an occurrence from its internal source intent."""
         self._intent = OccurrenceIR(_source, name)
+
+    def __add__(self, other: Component | Occurrence) -> Assembly:
+        """Compose independent sibling instances without fusing material."""
+        return _compose_assembly(self, other)
 
     def copy(self, *, name: str | None = None) -> Occurrence:
         """Create a linked occurrence with an optional new semantic name."""
@@ -351,6 +374,73 @@ class Occurrence:
         return self._intent
 
 
+class Assembly(Component):
+    """Own named subassembly members, or select siblings with addition.
+
+    An unnamed sum is a document selection, not another native occurrence.
+    Use an explicit named Assembly scope or @assembly for group placement.
+    """
+
+    def __init__(
+        self, name: str, *, occurrence_name: str | None = None
+    ) -> None:
+        """Create a named assembly authoring scope.
+
+        Args:
+            name: User-facing assembly definition name.
+            occurrence_name: Optional semantic label of its first occurrence.
+        """
+        super().__init__(name, occurrence_name=occurrence_name)
+        self._members: tuple[Component | Occurrence, ...] | None = None
+
+    def __enter__(self) -> Assembly:
+        """Start a named assembly scope."""
+        if self._members is not None:
+            raise ForgeError(
+                "UNNAMED_ASSEMBLY",
+                "Use a named Assembly scope for nested ownership.",
+                "model_definition",
+            )
+        super().__enter__()
+        return self
+
+    def to_ir(self) -> ComponentIR:
+        """Return the named assembly's reusable component intent."""
+        if self._members is not None:
+            raise ForgeError(
+                "UNNAMED_ASSEMBLY",
+                "Use a named Assembly or @assembly for group placement or copying.",
+                "model_definition",
+            )
+        return super().to_ir()
+
+    def _validate_roots(self, objects: tuple[object, ...]) -> None:
+        if not all(
+            isinstance(obj, (Component, Occurrence, PlacementIR)) for obj in objects
+        ):
+            raise ForgeError(
+                "INVALID_ASSEMBLY_MEMBER",
+                "An assembly contains component occurrences, not raw Shapes.",
+                "model_definition",
+            )
+
+    def _validate_build_result(self, result: object) -> None:
+        if result is None:
+            return
+        roots = {
+            id(obj) for obj in self._roots.values() if not isinstance(obj, PlacementIR)
+        }
+        if isinstance(result, (Component, Occurrence)) and roots == {
+            id(member) for member in _assembly_members(result)
+        }:
+            return
+        raise ForgeError(
+            "INVALID_ASSEMBLY_BUILD",
+            "Return None or the complete locally authored assembly composition.",
+            "model_definition",
+        )
+
+
 @dataclass(frozen=True, eq=False)
 class ChildReference:
     """Read-only semantic occurrence path; no native handles or mutation."""
@@ -407,13 +497,48 @@ def component(
     """
     definition_name = occurrence_label(name)
     if cls is None:
-        return lambda model_class: _component_factory(model_class, definition_name)
-    return _component_factory(cls, definition_name)
+        return lambda model_class: _component_factory(
+            model_class, definition_name, Component
+        )
+    return _component_factory(cls, definition_name, Component)
+
+
+@overload
+def assembly(cls: type) -> Callable[..., Assembly]: ...
+
+
+@overload
+def assembly(
+    *, name: str | None = None
+) -> Callable[[type], Callable[..., Assembly]]: ...
+
+
+def assembly(
+    cls: type | None = None, *, name: str | None = None
+) -> Callable[..., Assembly] | Callable[[type], Callable[..., Assembly]]:
+    """Turn a class with build() into a reusable named assembly factory.
+
+    Args:
+        cls: Model class that authors local component occurrences.
+        name: Optional assembly definition name instead of the class name.
+
+    Returns:
+        An assembly factory, or a decorator constructing such factories.
+    """
+    definition_name = occurrence_label(name)
+    if cls is None:
+        return lambda model_class: _component_factory(
+            model_class, definition_name, Assembly
+        )
+    return _component_factory(cls, definition_name, Assembly)
+
+
+_ComponentT = TypeVar("_ComponentT", bound=Component)
 
 
 def _component_factory(
-    cls: type, definition_name: str | None
-) -> Callable[..., Component]:
+    cls: type, definition_name: str | None, owner_type: type[_ComponentT]
+) -> Callable[..., _ComponentT]:
     if not isinstance(cls, type) or not callable(getattr(cls, "build", None)):
         raise ForgeError(
             "INVALID_COMPONENT_CLASS",
@@ -429,26 +554,45 @@ def _component_factory(
         )
 
     @wraps(cls, updated=())
-    def factory(*args: object, name: str | None = None, **kwargs: object) -> Component:
-        with Component(definition_name or cls.__name__, occurrence_name=name) as part:
+    def factory(*args: object, name: str | None = None, **kwargs: object) -> _ComponentT:
+        part = owner_type(definition_name or cls.__name__, occurrence_name=name)
+        with part:
             instance = instantiate_component(
                 cls, args, kwargs, take_root_binding(factory)
             )
-            result = instance.build()
-            if result is not None and (
-                not isinstance(result, Shape)
-                or len(part._roots) != 1
-                or part._roots.get(id(result)) is not result
-            ):
-                raise ForgeError(
-                    "INVALID_COMPONENT_BUILD",
-                    "Return None or the single locally authored final Shape.",
-                    "model_definition",
-                )
+            part._validate_build_result(instance.build())
         return part
 
     mark_component_factory(factory)
     return factory
+
+
+def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
+    if not isinstance(right, (Component, Occurrence)):
+        raise ForgeError(
+            "INVALID_ASSEMBLY_MEMBER",
+            "Compose component or assembly occurrences, not raw Shapes.",
+            "model_definition",
+        )
+    members = (*_assembly_members(left), *_assembly_members(right))
+    if len({id(member) for member in members}) != len(members):
+        raise ForgeError(
+            "DUPLICATE_ASSEMBLY_MEMBER",
+            "A physical occurrence may appear only once in a composition.",
+            "model_definition",
+        )
+    for member in members:
+        require_copy_source(member)
+        member.to_ir()
+    result = Assembly("Assembly")
+    result._members = members
+    return result
+
+
+def _assembly_members(operand: Component | Occurrence) -> tuple[Component | Occurrence, ...]:
+    if isinstance(operand, Assembly) and operand._members is not None:
+        return operand._members
+    return (operand,)
 
 
 def _copy_occurrence(
