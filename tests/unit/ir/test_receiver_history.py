@@ -215,7 +215,9 @@ def test_receiver_walk_rejects_cycles_by_identity():
     Then: Raise a neutral diagnostic instead of hanging or recursing.
     """
     base = ShapeIR(BoxIR(20, 20, 4))
-    geometry = BodyMoveIR(base, (1, 0, 0))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    geometry = BodyMoveIR(cut, (1, 0, 0))
     moved = ShapeIR(geometry)
     object.__setattr__(geometry, "source", moved)
     with pytest.raises(ForgeError, match="Cyclic receiver history"):
