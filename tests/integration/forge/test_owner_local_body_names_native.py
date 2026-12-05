@@ -7,7 +7,10 @@ import pytest
 
 @pytest.mark.parametrize("kind", ["extrude", "copy", "mirror", "rename"])
 def test_owner_local_body_names(native_case, forge_session, native_query, kind):
-    """Two distinct definitions may reuse labels, including after native edits."""
+    """Given: Two distinct component definitions reuse authored body labels.
+    When: Create, copy, mirror or rename bodies, modify and reopen the model.
+    Then: Actual native identities preserve owners, geometry and editable height.
+    """
     operation = {
         "extrude": 'profile.extrude(height, name="Corner")',
         "copy": 'profile.extrude(height, name="Stock").copy(name="Corner").move(y=20)',
