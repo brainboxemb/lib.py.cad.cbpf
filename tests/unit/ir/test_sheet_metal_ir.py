@@ -6,7 +6,12 @@ from forge.ir.model import ModelIR
 from forge.ir.parameter import ParameterIR
 from forge.ir.scalar import LiteralIR
 from forge.ir.shape import ShapeIR
-from forge.ir.sheet_metal import SheetBaseIR, SheetRuleIR
+from forge.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+    SheetRuleIR,
+)
 from forge.ir.sketch import Rectangle2DIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Plane
@@ -62,3 +67,59 @@ def test_sheet_base_rejects_unqualified_sketch(blank):
     """
     with pytest.raises(ForgeError, match="standalone closed XY"):
         SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2))
+
+
+def test_sheet_continuation_angle_and_height_units():
+    """Given: A sheet and independent angle and height parameters.
+    When: Build a neutral fold and edge flange history.
+    Then: Keep the receiver chain and degree/length roles.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    angle = ParameterIR("angle_deg", LiteralIR(90))
+    height = ParameterIR("height_mm", LiteralIR(20))
+    folded = ShapeIR(SheetFoldIR(blank, ((20, -20), (20, 20)), angle))
+    flange = SheetEdgeFlangeIR(folded, ((20, 0, 20),), height, angle)
+    model = ModelIR((ShapeIR(flange),))
+    assert flange.source is folded
+    assert flange.angle is angle
+    assert [(p.name, p.unit) for p in model.parameters] == [
+        ("angle_deg", "deg"),
+        ("height_mm", "mm"),
+    ]
+
+
+@pytest.mark.parametrize("angle", [0, 180, -180, True, float("nan")])
+def test_sheet_fold_invalid_angle(angle):
+    """Given: A valid sheet and an invalid bend angle.
+    When: Author a fixed-point fold.
+    Then: Reject the invalid domain before native execution.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    with pytest.raises(ForgeError):
+        SheetFoldIR(blank, ((20, -20), (20, 20)), angle)
+
+
+@pytest.mark.parametrize("edges", [(), ((40, 0),), ((40, 0, True),)])
+def test_sheet_edge_flange_requires_fixed_xyz(edges):
+    """Given: A valid sheet and malformed edge picks.
+    When: Construct edge flange intent.
+    Then: Reject missing or nonnumeric XYZ coordinates.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    with pytest.raises(ForgeError):
+        SheetEdgeFlangeIR(blank, edges, 20)

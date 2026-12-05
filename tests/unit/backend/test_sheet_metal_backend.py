@@ -16,7 +16,13 @@ from forge.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from forge.ir.primitives3d import BoxIR
 from forge.ir.scalar import LiteralIR
 from forge.ir.shape import ShapeIR
-from forge.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
+from forge.ir.sheet_metal import (
+    SheetBaseIR,
+    SheetContourFlangeIR,
+    SheetEdgeFlangeIR,
+    SheetFoldIR,
+    SheetRuleIR,
+)
 from forge.ir.sketch import Rectangle2DIR, SketchIR
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Plane
@@ -171,3 +177,106 @@ def test_sheet_rule_collision_does_not_authorize_native_rule_edit():
         )
     with pytest.raises(ForgeError, match="rule inventory"):
         validate_new_sheet_rule(rule, {"rules": [{}]})
+
+
+def test_fold_plan_binds_actual_receiver_and_line():
+    """Given: A named sheet and one associative straight fold sketch.
+    When: Lower and bind the actual body, sketch and curve IDs.
+    Then: Use one sheet rule and preserve exact native receiver and angle.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        ),
+        name="Sheet",
+    )
+    line = SketchIR(
+        "Fold line",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(((20, -20), (20, 20)), (LineSegmentIR("line1"),)),
+    )
+    angle = ParameterIR("angle_deg", LiteralIR(90))
+    folded = ShapeIR(SheetFoldIR(sheet, line, angle, (-30, 0)), name="Sheet")
+    plan = ShapeTranslator().translate(ModelIR((folded,)))
+    assert len(plan) == 2
+    assert plan[0].sheet is not None
+    assert plan[1].sheet is None and plan[1].target == 0
+    assert plan[1].fold_sketch is line
+    command = plan[1].command.bind("actual-sheet", None).bind_sketch(17, "curve9")
+    assert command.to_dict() == {
+        "command": "sheet.fold",
+        "params": {
+            "body": "actual-sheet", "angle": "angle_deg", "position": "centerline",
+            "flip": False, "fixed": [-30, 0, 0], "sketch": 17, "curve": "curve9",
+        },
+    }
+
+
+def test_edge_flange_plan_preserves_exact_receiver_and_defaults():
+    """Given: A fixed-point fold and a subsequent edge flange.
+    When: Plan the complete linear sheet history.
+    Then: Bind the preceding receiver and omit unprovided native options.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    height = ParameterIR("height_mm", LiteralIR(20))
+    root = ShapeIR(SheetEdgeFlangeIR(folded, ((20, 0, 20),), height))
+    plan = ShapeTranslator().translate(ModelIR((root,)))
+    assert [step.target for step in plan] == [None, 0, 1]
+    assert sum(step.sheet is not None for step in plan) == 1
+    assert plan[1].command.bind("sheet", None).to_dict()["params"]["points"] == [
+        [20, -20, 0], [20, 20, 0]
+    ]
+    assert plan[2].command.bind("sheet", None).to_dict() == {
+        "command": "sheet.flange",
+        "params": {
+            "type": "edge", "body": "sheet", "edges": [[20, 0, 20]],
+            "height": "height_mm", "angle": 90,
+        },
+    }
+    negative = ShapeIR(SheetEdgeFlangeIR(sheet, ((40, 0, 2),), 20, -90))
+    with pytest.raises(ForgeError, match="positive angle"):
+        ShapeTranslator().translate(ModelIR((negative,)))
+
+
+def test_sheet_continuation_requires_exact_changed_body():
+    """Given: A bound fold command and actual target name.
+    When: Validate valid and conflicting native transition observations.
+    Then: Accept exactly one changed receiver and valid feature identity.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    command = ShapeTranslator().translate(ModelIR((folded,)))[1].command.bind("Sheet", None)
+    observed = {
+        "bodies": ["Sheet"],
+        "created_bodies": [],
+        "changed_bodies": ["Sheet"],
+        "removed_bodies": [],
+        "feature": 11,
+    }
+    args = {
+        "target": "Sheet", "tool": None, "live": {"Sheet"}, "completed": set(),
+        "expected_name": None, "native_owner": None,
+    }
+    transition = validate_transition(command, observed, **args)
+    assert transition.identities == ("Sheet",)
+    assert transition.feature == 11
+    for wrong in (
+        {**observed, "changed_bodies": []},
+        {**observed, "feature": True},
+        {**observed, "bodies": ["Sheet", "Other"], "created_bodies": ["Other"]},
+    ):
+        with pytest.raises(ForgeError):
+            validate_transition(command, wrong, **args)
