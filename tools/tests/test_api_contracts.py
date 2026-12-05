@@ -30,6 +30,21 @@ def test_real_contracts_and_bindings(step: Path, capsys) -> None:
     started = time.perf_counter()
     operations = load_contract(step)
     parsed = time.perf_counter()
+    if step == ROOT and os.environ.get("FORGE_CONTRACT_SCOPE") == "active":
+        # A comma in unquoted flow YAML can parse prose as a null mapping key.
+        # Apply the regression only to the current source, not historical YAML.
+        for operation in operations:
+            for parameters in [
+                operation["parameters"],
+                *operation.get("overloads", []),
+            ]:
+                for parameter in parameters:
+                    invalid = [
+                        key
+                        for key in parameter
+                        if not isinstance(key, str) or not key.isidentifier()
+                    ]
+                    assert not invalid, (operation["id"], parameter["name"], invalid)
     package = griffe.load(
         "forge",
         search_paths=[step / "src"],

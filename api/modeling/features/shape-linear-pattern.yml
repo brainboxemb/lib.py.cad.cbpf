@@ -33,7 +33,7 @@ parameters:
   - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
   - {name: spacing, type: "Scalar", kind: keyword-only, description: Pitch in mm.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Owner-local direction.}
-  - {name: alignment, type: "str", kind: keyword-only, default: start, description: Start (default), center or end position of the original.}
+  - {name: alignment, type: "str", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
 returns: Shape

@@ -10,6 +10,9 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Faces
 
 
+@pytest.mark.verifies(
+    "VER-SC-PLASTIC-POINT-LINEAGE", id="TEST-SC-PLASTIC-POINT-LINEAGE"
+)
 def test_plastic_point_selects_exact_coplanar_descendant():
     """Given: Two exact floor descendants and an unrelated coplanar face.
     When: Bind a point using an actual ray face identity.
@@ -40,6 +43,9 @@ def test_plastic_point_selects_exact_coplanar_descendant():
 @pytest.mark.parametrize(
     "duplicate",
     [False, True],
+)
+@pytest.mark.verifies(
+    "VER-SC-PLASTIC-INVALID-LINEAGE", id="TEST-SC-PLASTIC-INVALID-LINEAGE"
 )
 def test_invalid_plastic_support(duplicate):
     """Given: Missing or duplicated exact floor identities.

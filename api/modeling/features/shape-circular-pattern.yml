@@ -25,7 +25,7 @@ parameters:
   - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
   - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Angular extent in degrees.}
   - {name: axis, type: "Axis | Vector", kind: keyword-only, default: Axis.Z, default_kind: symbol, description: Axis through owner origin.}
-  - {name: alignment, type: "str", kind: keyword-only, default: start, description: Start (default), center or end position of the original.}
+  - {name: alignment, type: "str", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
 returns: Shape
