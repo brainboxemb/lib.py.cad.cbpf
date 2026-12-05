@@ -40,6 +40,15 @@ def bind_root_arguments(
     return function(*bound.args, **bound.kwargs)
 
 
+def is_imported_root_function(function: object) -> bool:
+    """Recognize plain Python root functions without binding Forge API calls."""
+    return (
+        inspect.isfunction(function)
+        and (function.__module__ or "").partition(".")[0] != "forge"
+        and not hasattr(function, "__wrapped__")
+    )
+
+
 def register_declaration(
     declarations: dict[str, Parameter], parameter: Parameter
 ) -> None:
