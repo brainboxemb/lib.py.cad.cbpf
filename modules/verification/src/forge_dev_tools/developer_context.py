@@ -36,7 +36,9 @@ def main() -> None:
         help="API ID, family, symbol, source path or SPEC/BKS/VER/TEST/node ID",
     )
     parser.add_argument(
-        "--format", choices=("md", "json", "json-compact", "yaml"), default="md"
+        "--format",
+        choices=("md", "md-grouped", "json", "json-compact", "yaml"),
+        default="md",
     )
     parser.add_argument("--view", choices=("index", "full"), default="full")
     parser.add_argument(
@@ -273,8 +275,9 @@ def render_context(
         return json.dumps(context, ensure_ascii=False, separators=(",", ":")) + "\n"
     if format_name == "yaml":
         return yaml.safe_dump(context, allow_unicode=True, sort_keys=False)
-    if format_name != "md":
+    if format_name not in ("md", "md-grouped"):
         raise ValueError(f"Unknown context format: {format_name}")
+    grouped = format_name == "md-grouped"
     lines = ["# Developer context", "", f"Query: `{context['query']}`", ""]
     # Put freshness and view limits before the reading plan.
     keys = ("revision", "view", "seeds")
@@ -288,7 +291,7 @@ def render_context(
         if key == "query":
             continue
         lines.extend([f"## {key.replace('_', ' ').title()}", ""])
-        lines.extend(_markdown(value, source_base=source_base))
+        lines.extend(_markdown(value, source_base=source_base, grouped=grouped))
         lines.append("")
     return "\n".join(lines)
 
@@ -514,23 +517,44 @@ def _evidence(
 
 
 def _markdown(
-    value: Any, depth: int = 0, *, source_base: str | None = None
+    value: Any,
+    depth: int = 0,
+    *,
+    source_base: str | None = None,
+    grouped: bool = False,
 ) -> Iterable[str]:
     """Keep every field visible without embedding JSON in the reading view."""
     prefix = "  " * depth
     if isinstance(value, dict):
         for key, item in value.items():
             label = key.replace("_", " ")
-            if isinstance(item, (dict, list)):
+            if (
+                grouped
+                and key in ("refines", "realizes", "verifies", "api")
+                and isinstance(item, list)
+                and all(isinstance(part, str) for part in item)
+            ):
+                yield f"{prefix}- **{label}:** " + ", ".join(item)
+            elif isinstance(item, (dict, list)):
                 yield f"{prefix}- **{label}:**"
-                yield from _markdown(item, depth + 1, source_base=source_base)
-            elif key == "source" and source_base:
-                anchor = f"#L{value['line']}" if value.get("line") else ""
-                target = source_base + "/" + quote(item, safe="/") + anchor
-                yield f"{prefix}- **{label}:** [{item}]({target})"
+                yield from _markdown(
+                    item, depth + 1, source_base=source_base, grouped=grouped
+                )
+            elif key in ("source", "file", "expected_file", "unmapped_source"):
+                line = value.get("line") if key == "source" else None
+                link = _source_label(item, line, source_base)
+                yield f"{prefix}- **{label}:** {link}"
             else:
                 yield f"{prefix}- **{label}:** {item}"
     elif isinstance(value, list):
+        if grouped and value and all(
+            isinstance(item, dict)
+            and "source" in item
+            and any(key in item for key in ("id", "key", "symbol"))
+            for item in value
+        ):
+            yield from _grouped_sources(value, depth, source_base)
+            return
         if not value:
             yield f"{prefix}- (none)"
         for item in value:
@@ -545,14 +569,57 @@ def _markdown(
                         {key: val for key, val in item.items() if key != identity_key},
                         depth + 1,
                         source_base=source_base,
+                        grouped=grouped,
                     )
                 else:
                     yield f"{prefix}- Record:"
-                    yield from _markdown(item, depth + 1, source_base=source_base)
+                    yield from _markdown(
+                        item, depth + 1, source_base=source_base, grouped=grouped
+                    )
             else:
                 yield f"{prefix}- {item}"
     else:
         yield f"{prefix}{value}"
+
+
+def _source_label(path: str, line: int | None, source_base: str | None) -> str:
+    if source_base is None:
+        return path
+    anchor = f"#L{line}" if line else ""
+    target = source_base + "/" + quote(path, safe="/") + anchor
+    return f"[{path}]({target})"
+
+
+def _grouped_sources(
+    rows: list[dict[str, Any]], depth: int, source_base: str | None
+) -> Iterable[str]:
+    """Group consecutive source records without dropping any record or relation."""
+    prefix = "  " * depth
+    previous = None
+    for row in rows:
+        path = row["source"]
+        if path != previous:
+            yield f"{prefix}- **Source:** {_source_label(path, None, source_base)}"
+            previous = path
+        key = next(name for name in ("id", "key", "symbol") if name in row)
+        label = f"**{row[key]}**"
+        if line := row.get("line"):
+            if source_base:
+                target = source_base + "/" + quote(path, safe="/") + f"#L{line}"
+                label += f" ([line {line}]({target}))"
+            else:
+                label += f" (line {line})"
+        yield f"{prefix}  - {label}"
+        yield from _markdown(
+            {
+                name: value
+                for name, value in row.items()
+                if name not in (key, "source", "line")
+            },
+            depth + 2,
+            source_base=source_base,
+            grouped=True,
+        )
 
 
 if __name__ == "__main__":
