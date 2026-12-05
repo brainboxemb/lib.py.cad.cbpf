@@ -272,7 +272,10 @@ base.datum(Anchor.TOP)
 
 
 def test_selected_assembly_preserves_authoring_not_selection_order():
-    """Select reversed members without reordering earlier copies or actions."""
+    """Given: Authored occurrences, copy and placement actions and an unused root.
+    When: Select assembly members in reverse order.
+    Then: Retain the original chronology and exclude the unused root.
+    """
     model = (
         Forge()
         .load_model(

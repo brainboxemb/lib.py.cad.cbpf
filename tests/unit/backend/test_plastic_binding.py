@@ -107,7 +107,10 @@ def _face(index, name):
 def test_plastic_spec_and_native_command_keep_exact_fields(
     spec, kind, wire_kind, dimensions, vectors
 ):
-    """Prove neutral and native field order, omission and distinct kind spelling."""
+    """Given: A typed plastic specification with known optional fields.
+    When: Serialize its intent and bind the translated native command.
+    Then: Preserve exact values, field order, omissions and wire kind.
+    """
     geometry = PlasticIR(ShapeIR(BoxIR(50, 40, 8)), spec, (0, 0, 4))
     serialized = geometry.to_dict()
     assert serialized["kind"] == kind
@@ -123,7 +126,10 @@ def test_plastic_spec_and_native_command_keep_exact_fields(
 
 
 def test_plastic_translation_retains_symbolic_dimension_and_rejects_unknown():
-    """An unqualified spec must not fall through to a native snap fit."""
+    """Given: A symbolic boss height and an explicitly corrupted spec.
+    When: Translate each specification without native execution.
+    Then: Preserve the parameter reference and reject the unknown spec.
+    """
     height = ParameterIR("boss_height_mm", LiteralIR(4), "mm")
     geometry = PlasticIR(ShapeIR(BoxIR(50, 40, 8)), BossIR(6, height), (0, 0, 4))
     assert geometry.feature.height is height

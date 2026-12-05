@@ -137,7 +137,10 @@ def _load(tmp_path: Path, source: str):
 
 
 def test_shared_root_value_binding_preserves_visibility_and_identity():
-    """The same publication rule serves function and component roots."""
+    """Given: Existing, derived, numeric, private and fixed root inputs.
+    When: Apply the shared publication rule.
+    Then: Publish only eligible parameters and preserve their identities.
+    """
     from forge.frontend.parameters import Parameter, bind_root_value
 
     declarations = []

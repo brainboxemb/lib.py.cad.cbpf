@@ -133,7 +133,10 @@ def test_invalid_path(elements):
 
 
 def test_symbolic_coincident_closure_preserves_exact_parameter_identity():
-    """Distinct declarations cannot be collapsed merely because they compare equal."""
+    """Given: Distinct equal-valued declarations at coincident endpoints.
+    When: Normalize the authored closed path.
+    Then: Reject the inconsistent symbolic closure.
+    """
     start = Parameter("x_mm", 0)
     end = Parameter("x_mm", 0)
     assert start.ir is not end.ir
@@ -152,7 +155,10 @@ def test_symbolic_coincident_closure_preserves_exact_parameter_identity():
 
 
 def test_symbolic_explicit_closure_accepts_same_declaration():
-    """An explicitly repeated endpoint may retain the same editable declaration."""
+    """Given: The exact same editable declaration at coincident endpoints.
+    When: Normalize the authored closed path.
+    Then: Preserve declaration identity and four segments.
+    """
     x = Parameter("x_mm", 0)
     path = Path2D(
         [

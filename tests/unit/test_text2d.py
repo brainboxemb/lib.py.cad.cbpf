@@ -66,7 +66,10 @@ def test_native_region_selection_excludes_counter():
 
 
 def test_text_capability_retains_caller_specific_diagnostics():
-    """Reject the same unsupported sketch at each existing translation boundary."""
+    """Given: A standalone text sketch without attached support.
+    When: Translate the sketch and a finite extrusion of it.
+    Then: Reject both using their existing caller-specific diagnostics.
+    """
     with Sketch() as sketch:
         Text2D("IO")
     with pytest.raises(ForgeError, match="Text requires one entity") as error:
