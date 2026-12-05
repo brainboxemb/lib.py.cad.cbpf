@@ -82,6 +82,8 @@ are confirmed upstream blockers; #450 native taper remains a requested
 parity extension. #294 remains open for actual MFT consumer qualification;
 #302 retains its separate scope. Maintainer direction 2026-12-05:
 group the six modeling work items in S96, not six numbered snapshots.
+Maintainer follow-up includes #464 and consistent explicit function/component
+root imports as the seventh internal checkpoint.
 S97–S101 ordering unchanged. Knowledge #339 / design PR #459 is a
 parallel workstream, subject to its own review, not a CAD delivery gate.
 
@@ -102,13 +104,16 @@ Maintainer request 2026-12-04: [#418](https://github.com/brainboxemb/lib.py.cad.
 
 ## S96 implementation scope and ownership
 
-One numbered S96 step with six internal checkpoints:
+One numbered S96 step with seven internal checkpoints:
 - #435 component-local sketch and feature names.
 - #436 dependent mirror/remove body identity.
 - #349 composite cardinal datums.
 - #210 typed constants and associative occurrence translations.
 - #450 generic native tapered Extrude.
 - #450 dedicated TaperedBox using the shared tapered extrusion capability.
+- #464 consistent explicit root binding for ordinary functions and decorated
+  components, local or imported by name or via a module. No special imports;
+  ordinary Python helpers and module-level imported assignments stay ordinary.
 
 Use change-first records, explicit contracts, cheap tests, minimal native
 reproductions, applicable saved-edit checks, and combined full qualification
