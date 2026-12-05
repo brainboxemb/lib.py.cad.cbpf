@@ -83,6 +83,18 @@ def require_copy_source(source: object) -> None:
         )
 
 
+def active_owner_roots() -> tuple[object, ...]:
+    """Return an immutable snapshot of the current ordered authoring scope."""
+    scope = _SCOPE.get()
+    if scope is None:
+        raise ForgeError(
+            "INVALID_PLACEMENT_TARGET",
+            "Relative placement requires an active design owner.",
+            "model_definition",
+        )
+    return tuple(scope.roots.values())
+
+
 def register_placement(target: object, action: object) -> None:
     """Append an action targeting a completed root of this model."""
     scope = _SCOPE.get()

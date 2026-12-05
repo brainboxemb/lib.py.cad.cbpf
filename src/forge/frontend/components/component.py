@@ -8,9 +8,10 @@ from dataclasses import dataclass, replace
 from functools import wraps
 from inspect import signature
 from types import TracebackType
-from typing import overload
+from typing import TypeVar, overload
 
 from forge.frontend.authoring import (
+    active_owner_roots,
     collect_component,
     register,
     register_placement,
@@ -28,18 +29,23 @@ from forge.frontend.parameters import Parameter, Scalar, dimension_value
 from forge.frontend.primitives3d.shape import Shape
 from forge.frontend.sketch import active_sketch
 from forge.frontend.transformations.rotation import rotation_arguments
+from forge.ir.assembly_placement import resolve_relative
 from forge.ir.component import (
     ComponentIR,
+    OccurrenceDatum,
     OccurrenceIR,
+    OwnerObject,
     PlacementIR,
+    RelativePlacementIR,
     definition_of,
     label_of,
     occurrence_label,
 )
 from forge.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from forge.ir.presentation import MaterialIR, rgb_color
+from forge.ir.shape import ShapeIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Axis
+from forge.shared.geometry import Anchor, Axis
 from forge.shared.geometry.vector import Vector
 
 
@@ -108,15 +114,7 @@ class Component:
         try:
             if exc_type is None:
                 objects = tuple(self._roots.values())
-                if not all(
-                    isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
-                    for obj in objects
-                ):
-                    raise ForgeError(
-                        "INVALID_COMPONENT_CONTEXT",
-                        "Only solid or component roots are supported in a component.",
-                        "model_definition",
-                    )
+                self._validate_roots(objects)
                 self._intent = ComponentIR(
                     self._name,
                     tuple(
@@ -127,12 +125,17 @@ class Component:
                     self._occurrence_name,
                     self._material,
                     self._appearance,
+                    assembly=isinstance(self, Assembly),
                 )
         finally:
             self._scope.__exit__(exc_type, exc, traceback)
             self._scope = None
         if exc_type is None:
             register(self)
+
+    def __add__(self, other: Component | Occurrence) -> Assembly:
+        """Compose independent sibling instances without fusing material."""
+        return _compose_assembly(self, other)
 
     def with_material(self, material: MaterialIR) -> Component:
         """Assign a default physical material before exposing this definition.
@@ -202,6 +205,29 @@ class Component:
         """Find a named direct child without changing its placement."""
         return ChildReference((self.to_ir(),)).child(name)
 
+    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
+        """Select an authored cardinal datum on one exact local final body."""
+        return _datum((self.to_ir(),), anchor, body)
+
+    def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Component:
+        """Align parallel datum planes without rotating or joining occurrences."""
+        _relative_place(self, "align", target, child)
+        return self
+
+    def on(
+        self,
+        target: OccurrenceDatum,
+        *,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        child: OccurrenceDatum | None = None,
+    ) -> Component:
+        """Place a local bottom datum on another occurrence, without a joint."""
+        if child is None:
+            child = self.datum(Anchor.BOTTOM)
+        _relative_place(self, "on", target, child, x, y)
+        return self
+
     def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Component:
         """Translate this placement in parent axes, in mm."""
         _place(self, "move", (x, y, z))
@@ -264,6 +290,29 @@ class Component:
         self._sealed = True
         return self._intent
 
+    def _validate_roots(self, objects: tuple[object, ...]) -> None:
+        if not all(
+            isinstance(obj, (Shape, Component, Occurrence, PlacementIR))
+            for obj in objects
+        ):
+            raise ForgeError(
+                "INVALID_COMPONENT_CONTEXT",
+                "Only solid or component roots are supported in a component.",
+                "model_definition",
+            )
+
+    def _validate_build_result(self, result: object) -> None:
+        if result is not None and (
+            not isinstance(result, Shape)
+            or len(self._roots) != 1
+            or self._roots.get(id(result)) is not result
+        ):
+            raise ForgeError(
+                "INVALID_COMPONENT_BUILD",
+                "Return None or the single locally authored final Shape.",
+                "model_definition",
+            )
+
     def _mutable_intent(self) -> ComponentIR:
         if self._intent is None or self._sealed:
             raise ForgeError(
@@ -283,6 +332,10 @@ class Occurrence:
         """Initialize an occurrence from its internal source intent."""
         self._intent = OccurrenceIR(_source, name)
 
+    def __add__(self, other: Component | Occurrence) -> Assembly:
+        """Compose independent sibling instances without fusing material."""
+        return _compose_assembly(self, other)
+
     def copy(self, *, name: str | None = None) -> Occurrence:
         """Create a linked occurrence with an optional new semantic name."""
         return _copy_occurrence(self, self._intent, name)
@@ -294,6 +347,29 @@ class Occurrence:
     def child(self, name: str) -> ChildReference:
         """Find a named direct child in this occurrence path."""
         return ChildReference((self._intent,)).child(name)
+
+    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
+        """Select an authored cardinal datum on one exact local final body."""
+        return _datum((self.to_ir(),), anchor, body)
+
+    def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Occurrence:
+        """Align parallel datum planes without rotating or joining occurrences."""
+        _relative_place(self, "align", target, child)
+        return self
+
+    def on(
+        self,
+        target: OccurrenceDatum,
+        *,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        child: OccurrenceDatum | None = None,
+    ) -> Occurrence:
+        """Place a local bottom datum on another occurrence, without a joint."""
+        if child is None:
+            child = self.datum(Anchor.BOTTOM)
+        _relative_place(self, "on", target, child, x, y)
+        return self
 
     def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Occurrence:
         """Translate this placement in parent axes, in mm."""
@@ -351,6 +427,71 @@ class Occurrence:
         return self._intent
 
 
+class Assembly(Component):
+    """Own named subassembly members, or select siblings with addition.
+
+    An unnamed sum is a document selection, not another native occurrence.
+    Use an explicit named Assembly scope or @assembly for group placement.
+    """
+
+    def __init__(self, name: str, *, occurrence_name: str | None = None) -> None:
+        """Create a named assembly authoring scope.
+
+        Args:
+            name: User-facing assembly definition name.
+            occurrence_name: Optional semantic label of its first occurrence.
+        """
+        super().__init__(name, occurrence_name=occurrence_name)
+        self._members: tuple[Component | Occurrence, ...] | None = None
+
+    def __enter__(self) -> Assembly:
+        """Start a named assembly scope."""
+        if self._members is not None:
+            raise ForgeError(
+                "UNNAMED_ASSEMBLY",
+                "Use a named Assembly scope for nested ownership.",
+                "model_definition",
+            )
+        super().__enter__()
+        return self
+
+    def to_ir(self) -> ComponentIR:
+        """Return the named assembly's reusable component intent."""
+        if self._members is not None:
+            raise ForgeError(
+                "UNNAMED_ASSEMBLY",
+                "Use a named Assembly or @assembly for group placement or copying.",
+                "model_definition",
+            )
+        return super().to_ir()
+
+    def _validate_roots(self, objects: tuple[object, ...]) -> None:
+        if not all(
+            isinstance(obj, (Component, Occurrence, PlacementIR)) for obj in objects
+        ):
+            raise ForgeError(
+                "INVALID_ASSEMBLY_MEMBER",
+                "An assembly contains component occurrences, not raw Shapes.",
+                "model_definition",
+            )
+
+    def _validate_build_result(self, result: object) -> None:
+        if result is None:
+            return
+        roots = {
+            id(obj) for obj in self._roots.values() if not isinstance(obj, PlacementIR)
+        }
+        if isinstance(result, (Component, Occurrence)) and roots == {
+            id(member) for member in _assembly_members(result)
+        }:
+            return
+        raise ForgeError(
+            "INVALID_ASSEMBLY_BUILD",
+            "Return None or the complete locally authored assembly composition.",
+            "model_definition",
+        )
+
+
 @dataclass(frozen=True, eq=False)
 class ChildReference:
     """Read-only semantic occurrence path; no native handles or mutation."""
@@ -365,6 +506,10 @@ class ChildReference:
     def feature(self, name: str) -> Feature:
         """Resolve one named cut in this child's shared definition."""
         return feature_reference(definition_of(self.path[-1]).objects, name)
+
+    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
+        """Select a cardinal datum through this exact semantic occurrence path."""
+        return _datum(self.path, anchor, body)
 
     def child(self, name: str) -> ChildReference:
         """Select exactly one direct child by semantic name."""
@@ -407,13 +552,48 @@ def component(
     """
     definition_name = occurrence_label(name)
     if cls is None:
-        return lambda model_class: _component_factory(model_class, definition_name)
-    return _component_factory(cls, definition_name)
+        return lambda model_class: _component_factory(
+            model_class, definition_name, Component
+        )
+    return _component_factory(cls, definition_name, Component)
+
+
+@overload
+def assembly(cls: type) -> Callable[..., Assembly]: ...
+
+
+@overload
+def assembly(
+    *, name: str | None = None
+) -> Callable[[type], Callable[..., Assembly]]: ...
+
+
+def assembly(
+    cls: type | None = None, *, name: str | None = None
+) -> Callable[..., Assembly] | Callable[[type], Callable[..., Assembly]]:
+    """Turn a class with build() into a reusable named assembly factory.
+
+    Args:
+        cls: Model class that authors local component occurrences.
+        name: Optional assembly definition name instead of the class name.
+
+    Returns:
+        An assembly factory, or a decorator constructing such factories.
+    """
+    definition_name = occurrence_label(name)
+    if cls is None:
+        return lambda model_class: _component_factory(
+            model_class, definition_name, Assembly
+        )
+    return _component_factory(cls, definition_name, Assembly)
+
+
+_ComponentT = TypeVar("_ComponentT", bound=Component)
 
 
 def _component_factory(
-    cls: type, definition_name: str | None
-) -> Callable[..., Component]:
+    cls: type, definition_name: str | None, owner_type: type[_ComponentT]
+) -> Callable[..., _ComponentT]:
     if not isinstance(cls, type) or not callable(getattr(cls, "build", None)):
         raise ForgeError(
             "INVALID_COMPONENT_CLASS",
@@ -429,26 +609,102 @@ def _component_factory(
         )
 
     @wraps(cls, updated=())
-    def factory(*args: object, name: str | None = None, **kwargs: object) -> Component:
-        with Component(definition_name or cls.__name__, occurrence_name=name) as part:
+    def factory(
+        *args: object, name: str | None = None, **kwargs: object
+    ) -> _ComponentT:
+        part = owner_type(definition_name or cls.__name__, occurrence_name=name)
+        with part:
             instance = instantiate_component(
                 cls, args, kwargs, take_root_binding(factory)
             )
-            result = instance.build()
-            if result is not None and (
-                not isinstance(result, Shape)
-                or len(part._roots) != 1
-                or part._roots.get(id(result)) is not result
-            ):
-                raise ForgeError(
-                    "INVALID_COMPONENT_BUILD",
-                    "Return None or the single locally authored final Shape.",
-                    "model_definition",
-                )
+            part._validate_build_result(instance.build())
         return part
 
     mark_component_factory(factory)
     return factory
+
+
+def _datum(
+    path: tuple[ComponentIR | OccurrenceIR, ...], anchor: Anchor, body: str | None
+) -> OccurrenceDatum:
+    candidates = [
+        item
+        for item in definition_of(path[-1]).objects
+        if isinstance(item, ShapeIR) and (body is None or item.name == body)
+    ]
+    if len(candidates) != 1:
+        raise ForgeError(
+            "INVALID_OCCURRENCE_DATUM",
+            f"Expected one final body for the datum; found {len(candidates)}.",
+            "model_definition",
+        )
+    return OccurrenceDatum(path, candidates[0], anchor)
+
+
+def _relative_place(
+    receiver: Component | Occurrence,
+    mode: str,
+    support: OccurrenceDatum,
+    child: OccurrenceDatum,
+    x: Scalar = 0,
+    y: Scalar = 0,
+) -> None:
+    if active_sketch() is not None:
+        raise ForgeError(
+            "INVALID_PLACEMENT_TARGET",
+            "Place occurrences outside a Sketch.",
+            "model_definition",
+        )
+    require_copy_source(receiver)
+    relative = RelativePlacementIR(
+        mode, support, child, (dimension_value(x), dimension_value(y))
+    )
+    if relative.child.path[0] is not receiver.to_ir():
+        raise ForgeError(
+            "INVALID_OCCURRENCE_DATUM",
+            "Child datum must belong to the receiving occurrence.",
+            "model_definition",
+        )
+    objects: list[OwnerObject] = []
+    for obj in active_owner_roots():
+        if isinstance(obj, Component) and obj._intent is not None:
+            objects.append(obj._intent)
+        elif isinstance(obj, Occurrence):
+            objects.append(obj.to_ir())
+        elif isinstance(obj, PlacementIR):
+            objects.append(obj)
+    action = resolve_relative(relative, tuple(objects))
+    register_placement(receiver, action)
+
+
+def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
+    if not isinstance(right, (Component, Occurrence)):
+        raise ForgeError(
+            "INVALID_ASSEMBLY_MEMBER",
+            "Compose component or assembly occurrences, not raw Shapes.",
+            "model_definition",
+        )
+    members = (*_assembly_members(left), *_assembly_members(right))
+    if len({id(member) for member in members}) != len(members):
+        raise ForgeError(
+            "DUPLICATE_ASSEMBLY_MEMBER",
+            "A physical occurrence may appear only once in a composition.",
+            "model_definition",
+        )
+    for member in members:
+        require_copy_source(member)
+        member.to_ir()
+    result = Assembly("Assembly")
+    result._members = members
+    return result
+
+
+def _assembly_members(
+    operand: Component | Occurrence,
+) -> tuple[Component | Occurrence, ...]:
+    if isinstance(operand, Assembly) and operand._members is not None:
+        return operand._members
+    return (operand,)
 
 
 def _copy_occurrence(
