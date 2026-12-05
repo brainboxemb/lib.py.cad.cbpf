@@ -52,8 +52,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
+      - name: Fetch exact Pages inputs (shallow pilot)
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - uses: ./.github/actions/render-pages
       - uses: actions/upload-artifact@v4
         with:
