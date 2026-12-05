@@ -17,6 +17,7 @@ from forge_dev_tools.modeling_render import (
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.site_data import write_developer_data, write_modeling_data
 from forge_dev_tools.pages.test_reports import TestReport, coverage_percent
+from forge_dev_tools.published_evidence import published_baseline
 
 
 class SiteGenerator:
@@ -229,6 +230,24 @@ class SiteGenerator:
                 or len(developer["tests"]) != bundle.get("declared_tests")
             ):
                 raise ValueError("Developer bundle identity differs")
+            baseline, _ = published_baseline(
+                evidence, lambda path: self._source.read(build, path),
+                developer["source_sha"],
+            )
+            if baseline["status"] == "available":
+                developer["accepted_baseline"] = {
+                    **baseline,
+                    "manifest_link": self._link(build, baseline["manifest"]),
+                    "verification_link": self._link(build, baseline["verification"]),
+                }
+                if "agent/evidence/index.json" in evidence:
+                    published = json.loads(
+                        self._source.read(build, "agent/evidence/index.json")
+                    )
+                    if all(published.get(key) == value for key, value in baseline.items()):
+                        developer["accepted_baseline"]["index_link"] = self._link(
+                            build, "agent/evidence/index.json"
+                        )
             write_developer_data(data_root, lane, developer, head=head, build=build)
             lines[2:2] = [
                 "[Developer workflow](developer/) — change, review and debug the library.",

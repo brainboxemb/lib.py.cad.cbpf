@@ -1,5 +1,6 @@
 """Publish only the generated agent documentation subtree on build/dev."""
 
+import json
 import os
 import re
 import subprocess
@@ -7,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from forge_dev_tools.agent_bundle import build_bundle
+from forge_dev_tools.published_evidence import write_baseline
 
 _SOURCE_REF = "refs/heads/dev"
 _TARGET_REF = "refs/heads/build/dev"
@@ -37,6 +39,8 @@ def publish_agent(repo: Path, source: str) -> str:
         manifest = build_bundle(repo, work / "agent")
         if manifest["source_sha"] != source or manifest["kind"] != "source-only":
             raise ValueError("Invalid generated source identity")
+        if (work / "agent/index.json").is_file():
+            _add_baseline(repo, work / "agent", parent, source)
         commit = _prepare_commit(repo, work, parent, source)
     actual = _refs(repo)
     _require_source(repo, source, actual)
@@ -51,6 +55,23 @@ def publish_agent(repo: Path, source: str) -> str:
             f"{commit}:{_TARGET_REF}",
         )
     return commit
+
+
+def _add_baseline(repo: Path, output: Path, parent: str, source: str) -> None:
+    paths = set(_git(repo, "ls-tree", "-r", "--name-only", parent).splitlines())
+    write_baseline(
+        output, paths, lambda path: _git(repo, "show", f"{parent}:{path}"), source
+    )
+    target = output / "index.json"
+    index = json.loads(target.read_text())
+    index["qualification"]["published_baseline"] = "evidence/index.json"
+    target.write_text(
+        json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    with (output / "index.md").open("a", encoding="utf-8") as stream:
+        stream.write("\n[Published baseline evidence](evidence/index.json) — "
+                     "compare source identities before interpreting results.\n")
 
 
 def _prepare_commit(repo: Path, work: Path, parent: str, source: str) -> str:

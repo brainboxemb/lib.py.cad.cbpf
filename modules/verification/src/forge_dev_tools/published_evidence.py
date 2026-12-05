@@ -1,0 +1,145 @@
+"""Read published primary evidence without joining it to current declarations."""
+
+import json
+import re
+from collections import defaultdict
+from collections.abc import Callable
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+_GATES = ("static", "unit", "integration", "docs", "backend")
+
+
+def published_baseline(
+    paths: set[str], read: Callable[[str], str], source: str
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Select the latest published manifest; fail closed on incompatible data."""
+    index: dict[str, Any] = {
+        "schema": 1,
+        "kind": "published-primary-baseline",
+        "context_source_sha": source,
+        "status": "unavailable",
+        "path_base": "root of the same build revision",
+    }
+    manifests = sorted(
+        path for path in paths if re.fullmatch(r"step[0-9]{4}/manifest.json", path)
+    )
+    if not manifests:
+        return {**index, "reason": "No published manifest"}, {}
+    manifest_path = manifests[-1]
+    step = manifest_path.split("/")[0]
+    verification_path = f"{step}/tests/verification.json"
+    if verification_path not in paths:
+        return {**index, "reason": "No published verification inventory"}, {}
+    try:
+        manifest = json.loads(read(manifest_path))
+        verification = json.loads(read(verification_path))
+    except (ValueError, KeyError):
+        return {**index, "reason": "Unreadable published evidence"}, {}
+    revision = manifest.get("source_sha", "")
+    if (
+        not isinstance(revision, str)
+        or not re.fullmatch(r"[a-f0-9]{40}", revision)
+        or manifest.get("step") != step
+        or manifest.get("branch") != "dev"
+        or manifest.get("result") != "passed"
+        or manifest.get("exploratory") is not False
+        or manifest.get("native_scope") != "primary"
+        or manifest.get("gates") != dict.fromkeys(_GATES, "passed")
+        or verification.get("schema") != 1
+        or verification.get("step") != step
+        or verification.get("source_sha") != revision
+        or verification.get("source_clean") is not True
+        or verification.get("exploratory") is not False
+        or verification.get("native_scope") != "primary"
+        or not isinstance(verification.get("tests"), list)
+    ):
+        return {**index, "reason": "Incompatible published qualification"}, {}
+    return {
+        **index,
+        "status": "available",
+        "step": step,
+        "source_sha": revision,
+        "relationship": "exact-source" if source == revision else "historical-only",
+        "manifest": manifest_path,
+        "verification": verification_path,
+        "tests": len(verification["tests"]),
+        "rule": (
+            "Observed baseline only; compare source and test identity before "
+            "using results. Historical evidence is not current qualification."
+        ),
+    }, verification
+
+
+def write_baseline(
+    output: Path, paths: set[str], read: Callable[[str], str], source: str
+) -> dict[str, Any]:
+    """Project recorded formal cases into small prefix records under agent/evidence."""
+    index, verification = published_baseline(paths, read, source)
+    directory = output / "evidence"
+    directory.mkdir()
+    groups: dict[str, dict[str, Any]] = defaultdict(dict)
+    seen = set()
+    for test in verification.get("tests", []):
+        identifier = test["id"]
+        if not re.fullmatch(r"TEST-[A-Z0-9]+(?:-[A-Z0-9]+)*", identifier):
+            raise ValueError(f"Invalid published test identity: {identifier}")
+        if identifier in seen:
+            raise ValueError(f"Duplicate published test identity: {identifier}")
+        seen.add(identifier)
+        prefix = identifier.split("-")[1].lower()
+        groups[prefix][identifier] = {
+            key: value for key, value in test.items() if key != "cases"
+        }
+        groups[prefix][identifier]["cases"] = [
+            _case(case, index["step"], paths) for case in test["cases"]
+        ]
+    index["logical_prefixes"] = {}
+    for prefix, tests in sorted(groups.items()):
+        relative = f"evidence/ids/{prefix}.json"
+        _write(
+            output / relative,
+            {
+                "schema": 1,
+                "kind": index["kind"],
+                "source_sha": index["source_sha"],
+                "step": index["step"],
+                "path_base": index["path_base"],
+                "tests": tests,
+            },
+        )
+        index["logical_prefixes"][prefix] = relative
+    _write(directory / "index.json", index)
+    return index
+
+
+def _case(case: dict[str, Any], step: str, paths: set[str]) -> dict[str, Any]:
+    record = {
+        key: value
+        for key, value in case.items()
+        if key not in {"report", "artifacts"}
+    }
+    if report := _retained(step, case.get("report", ""), paths):
+        record["report"] = report
+    record["artifacts"] = [
+        {**artifact, "path": target}
+        for artifact in case.get("artifacts", [])
+        if (target := _retained(step, artifact["path"], paths))
+    ]
+    return record
+
+
+def _retained(step: str, relative: str, paths: set[str]) -> str | None:
+    path = PurePosixPath(relative)
+    target = f"{step}/{path}"
+    if path.is_absolute() or ".." in path.parts or target not in paths:
+        return None
+    return target
+
+
+def _write(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
