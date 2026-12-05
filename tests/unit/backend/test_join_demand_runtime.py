@@ -86,7 +86,9 @@ def test_ordinary_combine_does_not_query_join_provenance():
                 "response": {
                     "jsonrpc": "2.0",
                     "id": index,
-                    "result": {"content": [{"type": "text", "text": json.dumps(reply)}]},
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(reply)}]
+                    },
                 },
             }
         )
