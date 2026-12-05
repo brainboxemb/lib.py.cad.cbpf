@@ -101,6 +101,7 @@ class GitSource:
                 "ci.yml",
                 ".github/actions/qualify",
                 "tools",
+                "modules",
             ],
             cwd=self._root,
             text=True,

@@ -77,3 +77,5 @@ Current and history Hugo roots remain under site, outside Python modules.
   immutable S97 snapshot and build/dev evidence refs after policy integration.
 - The chapter-oriented specification presentation is a subsequent work
   package. Preserve existing specification IDs and source files in this change.
+
+Final source review found the Pages active-qualification signature still listed only the legacy tools root. Include the current modules root as well and prove both layouts using real Git commits. This prevents a future module change from being mistaken for unchanged qualification inputs. No historical signature is removed.
