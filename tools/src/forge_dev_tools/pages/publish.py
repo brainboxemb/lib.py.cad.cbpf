@@ -8,7 +8,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-
 _INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/pr")
 
 
