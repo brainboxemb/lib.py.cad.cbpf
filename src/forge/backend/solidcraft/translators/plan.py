@@ -1,0 +1,141 @@
+"""Immutable native command plans and exact dependency metadata."""
+
+from dataclasses import dataclass
+from typing import Protocol
+
+from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.named_edges import NamedPick
+from forge.backend.solidcraft.translators.extrude import ExtrudePlan
+from forge.backend.solidcraft.translators.loft import LoftPlan
+from forge.backend.solidcraft.translators.revolve import RevolvePlan
+from forge.ir.presentation import MaterialIR
+from forge.ir.shape import Face, ScalarXYZ, ShapeIR, ShellIR
+from forge.ir.sketch import SketchIR
+from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry import Faces
+from forge.shared.geometry.rotation import Matrix4
+
+
+@dataclass(frozen=True)
+class AttachmentPlan:
+    """Nonconsuming support dependency and exact authored face selectors."""
+
+    support: int
+    child_face: Face
+    target_face: Face
+
+
+@dataclass(frozen=True)
+class JoinEdgePlan:
+    """One demanded cross-operand edge on an exact native join spine."""
+
+    joins: tuple[int, ...]
+    join: int
+    faces: tuple[Faces, ...]
+
+
+@dataclass(frozen=True)
+class PlannedCommand:
+    """One native command with indices of prior observed body results."""
+
+    command: Command
+    target: int | None = None
+    tool: int | None = None
+    extrusion: ExtrudePlan | None = None
+    expected_name: str | None = None
+    named_feature: str | None = None
+    feature_suppressed: bool = False
+    feature_target: ShapeIR | None = None
+    operation_sources: tuple[int | None, ...] = ()
+    face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
+    pattern_source: bool = False
+    pattern_path: SketchIR | None = None
+    named_picks: tuple[NamedPick, ...] = ()
+    named_groups: tuple[tuple[NamedPick, ...], ...] = ()
+    named_source: int | None = None
+    named_transforms: tuple[Matrix4, ...] = ()
+    hole_face: Face | None = None
+    plastic_face: Face | None = None
+    attachment: AttachmentPlan | None = None
+    material: MaterialIR | None = None
+    appearance: str | None = None
+    presentation_owner: int | None = None
+    revolution: RevolvePlan | None = None
+    loft: LoftPlan | None = None
+    shell: ShellIR | None = None
+    edge_owner: ShapeIR | None = None
+    join_edges: tuple[JoinEdgePlan | None, ...] = ()
+
+    def bind(self, results: list[str]) -> Command:
+        """Resolve dependency indices against preceding observed body results.
+
+        Args:
+            results: Actual native body identities in command order.
+
+        Returns:
+            The command with its required native inputs bound.
+        """
+        target = results[self.target] if self.target is not None else None
+        tool = results[self.tool] if self.tool is not None else None
+        return self.command.bind(target, tool)
+
+
+class PlanContext(Protocol):
+    """Only the current plan dependencies needed by operation lowering."""
+
+    def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
+        """Realize the exact earlier operand using the shared copy scheduler."""
+        ...
+
+    def next_index(self) -> int:
+        """Index reserved for the next emitted command."""
+        ...
+
+    def emit(self, step: PlannedCommand) -> int:
+        """Append one command and return its exact operation index."""
+        ...
+
+    def step(self, index: int) -> PlannedCommand:
+        """Inspect the immutable plan at an existing operation index."""
+        ...
+
+    def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
+        """Get the demanded ordered native feature span of an applied operation."""
+        ...
+
+    def mirror_source_name(self, name: str) -> str:
+        """Reserve a deterministic temporary mirror source name."""
+        ...
+
+    def is_copy_dependency(self, node: ShapeIR) -> bool:
+        """Whether the exact operand must remain independently realizable."""
+        ...
+
+    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
+        """Whether an authored applied operation demands an exact native span."""
+        ...
+
+    def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
+        """Record the existing ordered native feature span for an applied node."""
+        ...
+
+    def attach(self, shape: ShapeIR, support: int) -> int:
+        """Realize the existing observed-support attachment."""
+        ...
+
+    def apply_primitive(
+        self,
+        shape: ShapeIR,
+        parent: tuple[float, float, float],
+        operation: str,
+        target: int,
+        *,
+        center: ScalarXYZ | None = None,
+    ) -> int:
+        """Emit one registered native primitive tool on its exact receiver."""
+        ...
+
+
+def planning_error(message: str) -> ForgeError:
+    """Preserve the existing owner/copy planning diagnostic."""
+    return ForgeError("INVALID_BODY_COPY", message, "backend_translation")

@@ -43,8 +43,9 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         identities: tuple[BodyHandle, ...],
         *,
         consumed: tuple[BodyHandle, ...] = (),
+        feature: FeatureHandle | None = None,
     ) -> None:
-        """Commit validated adapter results and explicit consumed identities."""
+        """Commit validated body and optional feature identities together."""
         removed, observed = set(consumed), set(identities)
         if (
             len(removed) != len(consumed)
@@ -54,9 +55,15 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
             or observed.intersection(self._live - removed)
         ):
             raise _invalid("Inconsistent observed body identities.")
+        index = len(self._results)
+        if feature is not None and index in self._features:
+            raise _invalid("Invalid named feature identity.")
+        # All body and feature validation precedes any ledger mutation.
         self._live.difference_update(removed)
         self._live.update(observed)
         self._results.append(identities)
+        if feature is not None:
+            self._features[index] = feature
 
     def record_feature(self, index: int, handle: FeatureHandle) -> None:
         """Bind the current operation to its observed feature identity."""
