@@ -32,7 +32,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S101 | Backend operation ownership and response contracts (M2, #477 / #506) | Accepted #508, af9402ea, permanent 47562251321 and archive passed; snapshot/step0101 at 56bb5f62 (exact tree verified). |
 | S102 | Neutral geometry and parameter ownership (M3, #477 / #509) | Accepted #510, 8acccfc6, permanent 47565522405 and archive passed; snapshot/step0102 3820a44b exact tree verified. | 
 | S103 | Remaining bounded architecture ownership cleanup (M4, #477 / #511) | Accepted #512, 34a58bbc, permanent 47568515147 and archive green, snapshot/step0103 4b14c5f7 exact tree verified. |
-| S104 candidate | Sheet-metal rules, sheet base and contour flange (#413) | Change 0214, standing production parity approval; implementation and qualification pending. |
+| S104 candidate | Sheet-metal rules, sheet base and contour flange (#413) | Change 0214: source and focused native gates passed (47574537606); full primary and permanent archive pending. |
 | Later sheet-metal 2 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
 | Later sheet-metal 3 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
