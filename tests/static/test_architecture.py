@@ -1282,7 +1282,13 @@ def test_layer_dependencies() -> None:
             "forge.backend.core.contracts",
             "forge.shared.diagnostics",
         },
+        "backend/solidcraft/results.py": {
+            "collections.abc",
+            "typing",
+            "forge.shared.diagnostics",
+        },
         "backend/solidcraft/backend.py": {
+            "forge.backend.solidcraft.results",
             "forge.backend.solidcraft.assembly_ownership",
             "forge.backend.core.assembly",
             "forge.ir.parameter_units",

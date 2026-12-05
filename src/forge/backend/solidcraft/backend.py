@@ -80,6 +80,7 @@ from forge.backend.solidcraft.presentation import (
     presentation_owners,
     validate_existing_material,
 )
+from forge.backend.solidcraft.results import result_bodies
 from forge.backend.solidcraft.session import SolidCraftSession
 from forge.backend.solidcraft.shell_faces import (
     ShellFaceNames,
@@ -1917,73 +1918,7 @@ class SolidCraftBackend(Backend):
         # This distinction permits mirror-of-mirror without duplicating seeds.
         return tuple(ids) if bound.kind == "sketch.mirror" else instances
 
-    @staticmethod
-    def _result_bodies(
-        response: dict[str, Any],
-        target: str | None,
-        tool: str | None,
-        live: Set[str],
-        move: bool,
-        *,
-        dependent: str | None = None,
-    ) -> tuple[str, ...]:
-        created = response.get("created_bodies")
-        changed = response.get("changed_bodies")
-        removed = response.get("removed_bodies")
-        bodies = response.get("bodies")
-        if (
-            not isinstance(created, list)
-            or not isinstance(changed, list)
-            or not isinstance(removed, list)
-            or not isinstance(bodies, list)
-            or not all(
-                all(isinstance(name, str) and name for name in names)
-                and len(set(names)) == len(names)
-                for names in (created, changed, removed, bodies)
-            )
-        ):
-            raise SolidCraftBackend._invalid("Missing body identity lists.")
-        if target is None:
-            if len(created) != 1 or changed or removed:
-                raise SolidCraftBackend._invalid("Expected exactly one new body.")
-            result = tuple(created)
-        else:
-            allowed = {target} if tool is None else {target, tool}
-            changed_allowed = {target}
-            if dependent is not None:
-                if (
-                    dependent == target
-                    or dependent not in live
-                    or tool is not None
-                    or move
-                    or removed != [target]
-                    or created
-                ):
-                    raise SolidCraftBackend._invalid(
-                        "Invalid dependent mirror removal."
-                    )
-                changed_allowed.add(dependent)
-            if (
-                not set(changed) <= changed_allowed
-                or not set(removed) <= allowed
-                or (tool is not None and tool not in removed)
-                or set(changed).intersection(removed)
-            ):
-                raise SolidCraftBackend._invalid(
-                    "Operation did not consume only its tool and update its target."
-                )
-            retained = () if target in removed else (target,)
-            result = (*retained, *created)
-            if move and (created or target in removed):
-                raise SolidCraftBackend._invalid("Move must preserve body identity.")
-        if (
-            set(created).intersection(live)
-            or not set(result) <= set(bodies)
-            or set(removed).intersection(bodies)
-            or not (live - set(removed)) <= set(bodies)
-        ):
-            raise SolidCraftBackend._invalid("Inconsistent observed body identities.")
-        return result
+    _result_bodies = staticmethod(result_bodies)
 
     def _require_session(self) -> SolidCraftSession | EmbeddedConnector:
         if not self._active or self._session is None:
