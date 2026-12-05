@@ -19,24 +19,23 @@ jobs:
       github.actor == github.repository_owner &&
       (github.event.comment.body == '/merge' ||
        startsWith(github.event.comment.body, '/merge-resolved'))
-    uses: brainboxemb/tool.cad.ci/.github/workflows/reusable-merge-policy.yml@e4b656efcc7fa43d90466d05e78617fc373f0c6c
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
       issues: write
-      checks: read
-      statuses: read
-      actions: write
-    with:
-      command: ${{ github.event.comment.body }}
-      pull_request_number: ${{ github.event.issue.number }}
-      stable_branch: main
-      development_branches: '["dev", "exp"]'
-      permanent_branches: '["archive/steps", "build/main", "build/dev", "build/pr", "build/exp", "gh-pages"]'
-      temporary_branch_prefixes: '["issue/", "fix/", "feature/", "accept/", "promote/", "docs/", "chore/", "design/", "step/"]'
-      # The ordinary CI workflow has different dispatch defaults on main and
-      # dev. Forge dispatches explicitly after checking the actual merged diff.
-      integration_workflow: ''
+      actions: read
+    steps:
+      - name: Checkout trusted default-branch policy
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Apply Forge merge policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/merge-policy/merge.py
 
   qualification:
     needs: merge
