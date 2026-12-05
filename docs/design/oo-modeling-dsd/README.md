@@ -56,6 +56,26 @@ Source: [Independent architecture design review against accepted S97](https://gi
 
 Review response status: six of six comments addressed in design, awaiting reviewer acceptance. F0 feasibility, baseline refresh, DHF/Stepdown coordination and normal approval remain open. No implementation authorized.
 
+## Baseline and documentation-track checkpoint
+
+Rechecked 2026-12-05 after review disposition 8dd85718: live dev ref still points to accepted S97 integration `9956a0bac933980c0505c434eaac86f4c48a7cd4`; no newer production source delta was available on dev. #475 is still open; no implementation claim. Main renderer delivery #476 is merged on main only. #458 and #469 remain separate, unmerged dev documentation candidates. Do not equate website publication or a candidate qualification with accepted Forge DEV source.
+
+The documentation candidate #469 at `debd5f0d30695294b6ee2df48ba0130dedade067` is useful design input: its docs/dhf/README.md explicitly distinguishes controlled engineering records from research/proposals in docs/notes and requires one authoritative source per subject. Keep this PR a proposal, not a second accepted architecture. At the coordinated documentation integration, move the proposal bundle once to the approved notes/proposal location (candidate suggestion: docs/notes/proposals/oo-modeling/; confirm exact location with documentation owner). After approval, transfer only normative accepted decisions to the existing DHF owners through the relevant numbered Change, and retain the proposal/review record as history. Do not duplicate the public API or maintain two authoritative architecture documents.
+
+| Existing source/role | Inspected candidate owner after DHF integration |
+| --- | --- |
+| docs/architecture.md | docs/dhf/architecture/README.md |
+| docs/test-architecture.md | docs/dhf/architecture/testing.md |
+| Traceability and verification authoring | docs/dhf/architecture/traceability.md; docs/dhf/verification/authoring.md |
+| docs/design-impact.md | docs/dhf/risks/design-impact.md |
+| Numbered Changes | docs/dhf/changes/ |
+| docs/plan.md | docs/notes/plan.md |
+| External CAD research | docs/notes/research/external-cad-architecture-review.md |
+| Public API | api/ (unchanged) |
+| Separate Step Report | Canonical location/schema not yet established in the inspected candidate; coordinate, do not invent a parallel record |
+
+This is a provisional path mapping, not a file relocation or approval. Keep existing links until actual integration and then update relative links, review disposition references and verification owner references in the same coordinated change. No changes to the documentation owner's branch or archived snapshots.
+
 ## Readiness gates
 
 - **Design ready:** signatures, algorithms, compatibility and tests agreed; no implementation.
