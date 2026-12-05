@@ -251,7 +251,10 @@ with Component("Base") as base:
 with Component("Part") as part:
     Box(20, 10, 6)
 """
-    with pytest.raises(ForgeError, match="datum|Datum|support|Support|Alignment|distinct occurrence roots"):
+    with pytest.raises(
+        ForgeError,
+        match="datum|Datum|support|Support|Alignment|distinct occurrence roots",
+    ):
         Forge().load_model(source + tail)
 
 
