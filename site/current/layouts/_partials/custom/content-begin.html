@@ -1,6 +1,0 @@
-{{/* A native link to the pilot where its complete source data is available. */}}
-{{ if in (slice "/specifications" "/dev/specifications" "/candidate-specification-preview/specifications") .Path }}
-  {{ with .Site.GetPage (printf "%s/solid-modeling" .Path) }}
-    <p><a href="{{ .RelPermalink }}">Read Solid Modeling as a chapter (pilot)</a></p>
-  {{ end }}
-{{ end }}

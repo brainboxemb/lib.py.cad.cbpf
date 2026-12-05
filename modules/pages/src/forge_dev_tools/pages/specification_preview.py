@@ -65,7 +65,9 @@ def render_preview(
             _copy_size_previews(op, evidence, output)
     if data_root is not None:
         write_modeling_data(data_root, "candidate", data)
-    walkthroughs = _modeling_pages(output, data)
+    walkthroughs = _modeling_pages(
+        output, data, native_specifications=data_root is not None
+    )
     lines = [
         status,
         "",

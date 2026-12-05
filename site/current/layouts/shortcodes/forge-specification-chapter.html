@@ -1,5 +1,5 @@
 {{ $data := index hugo.Data.forge.modeling .Page.Params.chapterLane }}
-{{ $chapter := hugo.Data.forge.solid_modeling }}
+{{ $chapter := index (where hugo.Data.forge.specification_chapters.chapters "id" .Page.Params.chapterID) 0 }}
 <p>{{ $chapter.intro }}</p>
 <p>For signatures, see the <a href="../../api/">API reference</a>.
 The <a href="../verification-matrix/">verification matrix</a> lists all obligations.</p>

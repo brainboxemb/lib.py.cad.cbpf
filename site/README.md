@@ -95,11 +95,12 @@ reviewed promotion.
 
 `site/current/content/_content.gotmpl` creates pages from normalized
 revision-bound modeling data. Chapter order/prose is authored in
-`site/current/data/forge/solid_modeling.yml`; current layouts and reusable
+`site/current/data/forge/specification_chapters.yml`; current layouts and reusable
 partials render the data inside the Hextra shell. Python stages JSON, checks
-provenance and validates publication, not chapter tables or HTML. The first
-pilot keeps existing family pages and excludes the additional chapter from
-search until the compatibility migration is qualified. History remains on
+provenance and validates publication, not chapter tables or HTML. The native index and five chapters are the current reading routes; existing
+family and category pages are retained as direct compatibility references,
+excluded from current search and sidebar. The actual chapter audit checks
+search and links. History remains on
 the existing presentation during this migration.
 
 The Pages workflow has an independent current-only template job. To reproduce
