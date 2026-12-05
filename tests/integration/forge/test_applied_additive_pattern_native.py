@@ -13,6 +13,18 @@ pitch_y_mm = 20
 
 plate = Box(100, 60, 2, anchor=Anchor.BOTTOM, name="Plate")
 """
+_TRAY = """
+from forge import Anchor, Box, Circle2D, Edges, Faces, Sketch
+
+height_mm = 4
+pitch_x_mm = 58
+pitch_y_mm = 49
+wall_mm = 2
+
+plate = Box(95, 66, 24, anchor=Anchor.BOTTOM, name="Tray")
+plate = plate.fillet(5, edges=Edges.VERTICAL)
+plate = plate.shell(wall_mm, open=Faces.TOP)
+"""
 _SEEDS = {
     "cylinder": """
 post = Cylinder(d=6, h=height_mm, anchor=Anchor.BOTTOM).move(-20, -10, 2)
@@ -28,6 +40,12 @@ with Sketch("Seed", plane=plate.face(Faces.TOP)) as sketch:
     Circle2D(d=2.5).move(-20, -10)
 post = sketch.extrude(height_mm)
 """,
+    "tray-annulus": """
+with Sketch("Seed", plane=plate.face(Faces.INNER_BOTTOM)) as sketch:
+    Circle2D(d=6).move(-39, -24.5)
+    Circle2D(d=2.5).move(-39, -24.5)
+post = sketch.extrude(height_mm)
+""",
 }
 _PATTERN = """
 plate = plate + post
@@ -37,7 +55,7 @@ plate = plate.rectangular_pattern(
 """
 
 
-@pytest.mark.parametrize("kind", ["cylinder", "extrude", "annulus"])
+@pytest.mark.parametrize("kind", ["cylinder", "extrude", "annulus", "tray-annulus"])
 def test_applied_additive_pattern_native(
     kind, native_case, native_query, forge_session
 ):
@@ -48,17 +66,21 @@ def test_applied_additive_pattern_native(
     output, command = native_case(f"applied_additive_{kind}")
     seed_command = "solid.cylinder" if kind == "cylinder" else "solid.extrude"
     design = output / "model.sc"
+    tray = kind == "tray-annulus"
+    name = "Tray" if tray else "Plate"
+    px, py = (58, 49) if tray else (40, 20)
+    source = _TRAY if tray else _BASE
     with forge_session(output, command, "initial-session.json") as (forge, backend):
         model = forge.load_model(
-            _BASE + _SEEDS[kind] + _PATTERN, filename=f"additive_{kind}.py"
+            source + _SEEDS[kind] + _PATTERN, filename=f"additive_{kind}.py"
         )
         assert len(model.objects) == 1
         result = forge.execute(model)
-        assert result.created_bodies == ("Plate",)
+        assert result.created_bodies == (name,)
         commands = [item.to_dict() for item in backend.last_commands]
         (seed,) = [item for item in commands if item["command"] == seed_command]
         assert seed["params"]["operation"] == "join"
-        assert seed["params"]["targets"] == ["Plate"]
+        assert seed["params"]["targets"] == [name]
         (pattern,) = [
             item for item in commands if item["command"] == "solid.pattern.rectangular"
         ]
@@ -68,19 +90,31 @@ def test_applied_additive_pattern_native(
         assert pattern["params"]["features"] == [observed["name"]]
         assert "bodies" not in pattern["params"]
         assert not any(item["command"] == "solid.combine" for item in commands)
-        _verify(forge, backend, native_query, kind, 4, 40, 20)
+        _verify(forge, backend, native_query, kind, 4, px, py)
         forge.save(design)
     with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
         native_query(reopened, "doc.open", {"path": str(design.resolve())})
-        _verify(fresh, reopened, native_query, kind, 4, 40, 20)
-        for name, value, expected in (
-            ("height_mm", 5, (5, 40, 20)),
-            ("pitch_x_mm", 38, (5, 38, 20)),
-            ("pitch_y_mm", 18, (5, 38, 18)),
-            ("height_mm", 4, (4, 38, 18)),
-            ("pitch_x_mm", 40, (4, 40, 18)),
-            ("pitch_y_mm", 20, (4, 40, 20)),
-        ):
+        _verify(fresh, reopened, native_query, kind, 4, px, py)
+        edits = [
+            ("height_mm", 5, (5, px, py, 2)),
+            ("pitch_x_mm", px - 2, (5, px - 2, py, 2)),
+            ("pitch_y_mm", py - 2, (5, px - 2, py - 2, 2)),
+        ]
+        if tray:
+            edits.extend(
+                [
+                    ("wall_mm", 3, (5, px - 2, py - 2, 3)),
+                    ("wall_mm", 2, (5, px - 2, py - 2, 2)),
+                ]
+            )
+        edits.extend(
+            [
+                ("height_mm", 4, (4, px - 2, py - 2, 2)),
+                ("pitch_x_mm", px, (4, px, py - 2, 2)),
+                ("pitch_y_mm", py, (4, px, py, 2)),
+            ]
+        )
+        for name, value, expected in edits:
             change = native_query(
                 reopened, "parameters.change", {"name": name, "expression": value}
             )
@@ -106,19 +140,35 @@ def _feature(backend, command):
     return identity
 
 
-def _verify(forge, backend, query, kind, height, px, py):
+def _verify(forge, backend, query, kind, height, px, py, wall=2):
     (body,) = forge.measure()
-    assert body.closed and body.name == "Plate"
-    assert body.minimum == pytest.approx((-50, -30, 0))
-    assert body.maximum == pytest.approx((50, 30, 2 + height))
-    area = {"cylinder": math.pi * 9, "extrude": 24, "annulus": math.pi * (9 - 1.25**2)}
-    assert body.volume_mm3 == pytest.approx(
-        12000 + 4 * area[kind] * height, abs=1e-4, rel=0
+    assert body.closed
+    tray = kind == "tray-annulus"
+    annulus = kind in ("annulus", "tray-annulus")
+    if tray:
+        assert body.name == "Tray"
+        assert body.minimum == pytest.approx((-47.5, -33, 0))
+        assert body.maximum == pytest.approx((47.5, 33, 24))
+        outer = 95 * 66 - (4 - math.pi) * 25
+        inner = (95 - 2 * wall) * (66 - 2 * wall) - (4 - math.pi) * (5 - wall) ** 2
+        base_volume = 24 * outer - (24 - wall) * inner
+        x0, y0 = -39, -24.5
+    else:
+        assert body.name == "Plate"
+        assert body.minimum == pytest.approx((-50, -30, 0))
+        assert body.maximum == pytest.approx((50, 30, 2 + height))
+        base_volume = 12000
+        x0, y0 = -20, -10
+    area = (
+        math.pi * (9 - 1.25**2) if annulus else math.pi * 9 if kind == "cylinder" else 24
     )
-    offsets = (0, 2, 4) if kind == "annulus" else (0, 4)
-    heights = [2, 2 + height, 2] if kind == "annulus" else [2 + height, 2]
+    assert body.volume_mm3 == pytest.approx(
+        base_volume + 4 * area * height, abs=1e-4, rel=0
+    )
+    offsets = (0, 2, 4) if annulus else (0, 4)
+    heights = [wall, wall + height, wall] if annulus else [wall + height, wall]
     points = [
-        (-20 + i * px + offset, -10 + j * py)
+        (x0 + i * px + offset, y0 + j * py)
         for i in range(2)
         for j in range(2)
         for offset in offsets
