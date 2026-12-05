@@ -1,0 +1,359 @@
+"""Repository-owned, fail-closed Forge merge command.
+
+Run only from the trusted default-branch issue-comment workflow. No external
+CAD CI dependency and no execution of code from the proposed PR.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.parse import urlencode
+
+
+LANES = {"main", "dev", "exp"}
+TEMPORARY_PREFIXES = (
+    "issue/", "fix/", "feature/", "accept/", "promote/",
+    "docs/", "chore/", "design/", "step/",
+)
+
+
+class Refused(RuntimeError):
+    """The merge cannot be attempted."""
+
+
+class ApiError(RuntimeError):
+    """The GitHub API operation did not succeed."""
+
+
+def merge_method(base, head):
+    """Only temporary branches squash; only direct permanent lanes merge."""
+    if base not in LANES:
+        raise Refused("Target must be main, dev or exp.")
+    if base != head and "main" in (base, head) and head in LANES:
+        return "merge"
+    if head.startswith(TEMPORARY_PREFIXES):
+        return "squash"
+    raise Refused("Unsupported source/target branch roles.")
+
+
+def primary_run(runs, pr):
+    """Choose the latest primary workflow run for this exact PR head."""
+    head, base = pr["head"], pr["base"]
+    matches = [
+        run for run in runs
+        if run.get("event") == "pull_request"
+        and run.get("head_sha") == head["sha"]
+        and any(
+            item.get("number") == pr["number"]
+            for item in run.get("pull_requests", [])
+        )
+    ]
+    if not matches:
+        raise Refused("Missing Step qualification for this exact PR head.")
+    latest = max(matches, key=lambda run: run["run_number"])
+    if not any(
+        item.get("number") == pr["number"]
+        and item.get("head", {}).get("sha") == head["sha"]
+        and item.get("head", {}).get("ref") == head["ref"]
+        and item.get("base", {}).get("sha") == base["sha"]
+        and item.get("base", {}).get("ref") == base["ref"]
+        for item in latest["pull_requests"]
+    ):
+        raise Refused("Step qualification was not for the current PR base/head.")
+    return latest
+
+
+def require_primary_job(jobs, run):
+    """Require the actual latest software qualification job, not advisory jobs."""
+    matching = [job for job in jobs if job.get("name") == "qualify-read-only"]
+    if len(matching) != 1:
+        raise Refused("Expected exactly one current qualify-read-only job.")
+    job = matching[0]
+    if (
+        job.get("run_id") != run["id"]
+        or job.get("run_attempt") != run["run_attempt"]
+        or job.get("status") != "completed"
+        or job.get("conclusion") != "success"
+    ):
+        raise Refused(
+            "Required qualify-read-only is not successful for the latest attempt: "
+            f"{job.get('status')}/{job.get('conclusion')}."
+        )
+
+
+def merge(repo, number, command):
+    """Validate, merge, and report verified ordinary or reviewed resolution."""
+    if command == "/merge":
+        pr = read_pr(repo, number, True)
+        base, head = pr["base"], pr["head"]
+        method = merge_method(base["ref"], head["ref"])
+        if method == "merge":
+            require_same_repo(repo, pr)
+        tested_tree = qualify(repo, pr)
+        fresh(repo, pr, True)
+        try:
+            result = request(
+                repo, f"pulls/{number}/merge", method="PUT",
+                data={"sha": head["sha"], "merge_method": method},
+            )
+            if result.get("merged") is not True:
+                raise ApiError(f"GitHub did not confirm merge: {result}")
+            sha = exact_sha(result["sha"])
+        except (ApiError, KeyError, ValueError) as exc:
+            raise ApiError(
+                f"Merge outcome uncertain; inspect PR #{number} before retry: {exc}"
+            ) from exc
+        parents = (
+            [base["sha"], head["sha"]] if method == "merge" else [base["sha"]]
+        )
+        verify_commit(repo, sha, tested_tree, parents)
+        require_ref(repo, base["ref"], sha)
+        report(repo, number, f"Merged by Forge policy using **{method}** at `{sha}`.")
+        finish_branch(repo, pr, sha, method)
+        return
+    if command.splitlines()[0:1] == ["/merge-resolved"]:
+        merge_resolved(repo, number, command)
+        return
+    raise Refused("Expected /merge or reviewed /merge-resolved.")
+
+
+def qualify(repo, pr):
+    """Use only the repository's ci.yml PR workflow and primary job."""
+    query = urlencode({
+        "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
+    })
+    runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
+    run = primary_run(runs, pr)
+    jobs = collection(
+        repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
+    )
+    require_primary_job(jobs, run)
+    # Bind the current synthetic merge tree to the reviewed base and head.
+    commit = request(repo, f"git/commits/{exact_sha(pr['merge_commit_sha'])}")
+    if [parent["sha"] for parent in commit["parents"]] != [
+        pr["base"]["sha"], pr["head"]["sha"],
+    ]:
+        raise Refused("Current PR test merge commit has different parents.")
+    return exact_sha(commit["tree"]["sha"])
+
+
+def merge_resolved(repo, number, command):
+    """Retain the explicit reviewed permanent-ref conflict recovery contract."""
+    base_sha, head_sha, review_number, ref, reviewed_sha, tree = parse_resolution(command)
+    if review_number == number:
+        raise Refused("Resolution review must be a separate PR.")
+    original = read_pr(repo, number, False)
+    base, head = original["base"], original["head"]
+    require_same_repo(repo, original)
+    if merge_method(base["ref"], head["ref"]) != "merge":
+        raise Refused("Conflict recovery is limited to direct permanent lane merges.")
+    if (base["sha"], head["sha"]) != (base_sha, head_sha):
+        raise Refused("Original PR parents differ from the reviewed command.")
+    review = read_pr(repo, review_number, True)
+    require_same_repo(repo, review)
+    if (
+        review["base"]["ref"] != base["ref"]
+        or review["base"]["sha"] != base_sha
+        or review["head"]["ref"] != ref
+        or review["head"]["sha"] != reviewed_sha
+    ):
+        raise Refused("Resolution PR does not match the reviewed refs and SHAs.")
+    if qualify(repo, review) != tree:
+        raise Refused("Qualified resolution merge tree differs from reviewed tree.")
+    if request(repo, f"git/commits/{reviewed_sha}")["tree"]["sha"] != tree:
+        raise Refused("Resolution commit tree differs from reviewed tree.")
+    fresh(repo, original, False)
+    fresh(repo, review, True)
+    created = request(repo, "git/commits", method="POST", data={
+        "message": f"Reviewed permanent merge PR #{number}",
+        "tree": tree, "parents": [base_sha, head_sha],
+    })
+    sha = exact_sha(created["sha"])
+    verify_commit(repo, sha, tree, [base_sha, head_sha])
+    fresh(repo, original, False)
+    fresh(repo, review, True)
+    try:
+        request(repo, f"git/refs/heads/{base['ref']}", method="PATCH",
+                data={"sha": sha, "force": False})
+    except ApiError as exc:
+        raise ApiError(f"Resolution outcome uncertain; inspect base ref: {exc}") from exc
+    require_ref(repo, base["ref"], sha)
+    report(repo, number, f"Reviewed resolved merge at `{sha}`; tree `{tree}`.")
+    finish_branch(repo, original, sha, "merge")
+    for pr_number in (number, review_number):
+        if request(repo, f"pulls/{pr_number}")["state"] == "open":
+            request(repo, f"pulls/{pr_number}", method="PATCH", data={"state": "closed"})
+    cleanup(repo, ref, reviewed_sha)
+
+
+def parse_resolution(command):
+    """Read the established five-line command, requiring exact reviewed IDs."""
+    lines = [line.split() for line in command.splitlines() if line.strip()]
+    if (
+        len(lines) != 5 or lines[0] != ["/merge-resolved"]
+        or len(lines[1]) != 2 or lines[1][0] != "base"
+        or len(lines[2]) != 2 or lines[2][0] != "head"
+        or len(lines[3]) != 2 or lines[3][0] != "resolution-pr"
+        or len(lines[4]) != 4 or lines[4][0] != "resolution"
+        or not lines[3][1].isdigit() or int(lines[3][1]) < 1
+        or not re.fullmatch(r"resolve/[A-Za-z0-9._/-]+", lines[4][1])
+    ):
+        raise Refused("Invalid reviewed resolution command.")
+    return (
+        exact_sha(lines[1][1]), exact_sha(lines[2][1]), int(lines[3][1]),
+        lines[4][1], exact_sha(lines[4][2]), exact_sha(lines[4][3]),
+    )
+
+
+def read_pr(repo, number, mergeable):
+    """Wait only for GitHub's mergeability calculation; reject drafts and closed PRs."""
+    for attempt in range(5):
+        pr = request(repo, f"pulls/{number}")
+        if pr["state"] != "open" or pr["draft"] or pr["number"] != number:
+            raise Refused("PR must be open and ready for review.")
+        if pr.get("mergeable") is mergeable:
+            return pr
+        if pr.get("mergeable") is not None:
+            raise Refused("PR mergeability does not match the requested command.")
+        if attempt != 4:
+            time.sleep(2)
+    raise Refused("GitHub has not established mergeability.")
+
+
+def fresh(repo, pr, mergeable):
+    """Check all mutable PR identities immediately before mutation."""
+    current = read_pr(repo, pr["number"], mergeable)
+    for side in ("base", "head"):
+        for key in ("ref", "sha"):
+            if current[side][key] != pr[side][key]:
+                raise Refused(f"PR {side} {key} changed; requalify.")
+    if mergeable and current["merge_commit_sha"] != pr["merge_commit_sha"]:
+        raise Refused("PR test merge commit changed; requalify.")
+    require_ref(repo, pr["base"]["ref"], pr["base"]["sha"])
+    if (pr["head"].get("repo") or {}).get("full_name") == repo:
+        require_ref(repo, pr["head"]["ref"], pr["head"]["sha"])
+
+
+def require_same_repo(repo, pr):
+    """Permanent-lane operations cannot originate in a fork."""
+    if (pr["head"].get("repo") or {}).get("full_name") != repo:
+        raise Refused("Permanent-lane operation requires a same-repository head.")
+
+
+def exact_sha(value):
+    """Reject missing or non-exact Git object identifiers."""
+    if not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{40}", value):
+        raise ValueError("Expected exact Git SHA.")
+    return value
+
+
+def require_ref(repo, ref, expected):
+    """Refuse an unexpected branch movement."""
+    actual = request(repo, f"git/ref/heads/{ref}")["object"]["sha"]
+    if actual != expected:
+        raise Refused(f"Branch {ref} moved: expected {expected}, found {actual}.")
+
+
+def verify_commit(repo, sha, tree, parents):
+    """Check the actual Git tree and ancestry, never just a merge response."""
+    commit = request(repo, f"git/commits/{exact_sha(sha)}")
+    if commit["tree"]["sha"] != tree or [
+        item["sha"] for item in commit["parents"]
+    ] != parents:
+        raise Refused(f"Commit {sha} differs from reviewed tree/parents; inspect refs.")
+
+
+def finish_branch(repo, pr, sha, method):
+    """Apply the existing promotion/temporary cleanup intent without force."""
+    head, base = pr["head"], pr["base"]
+    if (head.get("repo") or {}).get("full_name") != repo:
+        return
+    if method == "merge" and base["ref"] == "main":
+        require_ref(repo, head["ref"], head["sha"])
+        request(repo, f"git/refs/heads/{head['ref']}", method="PATCH",
+                data={"sha": sha, "force": False})
+    elif method == "squash":
+        cleanup(repo, head["ref"], head["sha"])
+
+
+def cleanup(repo, ref, expected):
+    """Retain branches with new work or another open PR."""
+    owner = repo.split("/")[0]
+    query = urlencode({"state": "open", "head": f"{owner}:{ref}", "per_page": 100})
+    if any(page for page in request(repo, f"pulls?{query}", paginate=True)):
+        print(f"Branch {ref} retained: another open PR.")
+        return
+    # A missing ref (e.g. GitHub auto-deletion) is harmless; do not make a
+    # destructive decision from an API error or an unknown current revision.
+    try:
+        require_ref(repo, ref, expected)
+    except (ApiError, Refused) as exc:
+        print(f"Branch {ref} retained or absent: {exc}")
+        return
+    request(repo, f"git/refs/heads/{ref}", method="DELETE")
+
+
+def report(repo, number, message):
+    """Record the result on the PR."""
+    print(message)
+    request(repo, f"issues/{number}/comments", method="POST", data={"body": message})
+
+
+def collection(repo, path, key):
+    """Read all pages of a GitHub result object; reject incomplete evidence."""
+    pages = request(repo, path, paginate=True)
+    records = [record for page in pages for record in page[key]]
+    if not pages or len(records) != pages[0]["total_count"]:
+        raise Refused(f"Incomplete GitHub evidence: {path}")
+    return records
+
+
+def request(repo, path, *, method="GET", data=None, paginate=False):
+    """Call GitHub with JSON input; never interpolate shell commands."""
+    argv = ["gh", "api", "-X", method, f"repos/{repo}/{path}"]
+    if paginate:
+        argv += ["--paginate", "--slurp"]
+    if data is not None:
+        argv += ["--input", "-"]
+    result = subprocess.run(
+        argv, input=json.dumps(data) if data is not None else None,
+        capture_output=True, text=True, check=False,
+    )
+    if result.returncode:
+        raise ApiError(result.stderr.strip() or f"GitHub API failed: {path}")
+    return json.loads(result.stdout) if result.stdout.strip() else {}
+
+
+def main():
+    """Execute the owner command from the trusted GitHub event payload."""
+    repo = os.environ["GITHUB_REPOSITORY"]
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    if (
+        os.environ["GITHUB_EVENT_NAME"] != "issue_comment"
+        or event["action"] != "created"
+        or os.environ["GITHUB_ACTOR"] != repo.split("/")[0]
+        or event["comment"]["user"]["login"] != os.environ["GITHUB_ACTOR"]
+        or not event["issue"].get("pull_request")
+    ):
+        raise Refused("Only the repository owner may issue a PR merge command.")
+    number = event["issue"]["number"]
+    try:
+        merge(repo, number, event["comment"]["body"])
+    except (Refused, ApiError, KeyError, ValueError) as exc:
+        message = f"Merge policy stopped: {exc}. Inspect PR/ref state before retrying."
+        try:
+            report(repo, number, message)
+        except ApiError as report_error:
+            print(report_error, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
