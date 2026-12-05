@@ -18,7 +18,10 @@ See [placement and assembly contract](../design/s97-placement-and-assembly-contr
    nested and support existing placement/copy methods. A bare unnamed sum is
    not a native occurrence; name a group before placing or copying it.
    Reject duplicate/cross-owner members or missing copy sources; no implicit
-   material union, joint, or grounding.
+   material union, joint, or grounding. Named Assembly ownership has a neutral
+   IR marker so native group creation can explicitly request grounded=False,
+   following Production's browser-group contract. Ordinary Component creation
+   remains unchanged. This distinction is internal, not a second geometry IR.
 2. Extend exact selected local/imported root parameter binding to @assembly,
    keeping nested defaults and ordinary Python imports unchanged.
 3. Qualify linked copies and editable independent native poses, group and
