@@ -1,4 +1,4 @@
-# Change 0198 — Exact-ref shallow Pages checkout pilot
+# Change 0199 — Exact-ref shallow Pages checkout pilot
 
 Maintainer follow-up to #479 on 2026-12-05. REQ-005/022/023: reduce checkout
 cost without changing published content or substituting source for accepted
@@ -47,3 +47,18 @@ selection optimization remains a separate follow-up.
   No new stale or unavailable historical source markers. Candidate preview
   is source-only on this draft because its focused run failed formatting;
   repeat with passed qualification evidence before declaring equivalence.
+
+## Extension to permanent renderer after successful preview
+
+The second focused primary (47542114678) and Pages preview (47542114593)
+also passed. Historical output and accepted-source inventory equivalence
+allow the same fetch bootstrap in the permanent dev renderer. The original
+stable main implementation remains unchanged until reviewed promotion.
+Refresh the gh-pages publication parent with depth 1, keep its non-force
+push, and prove two consecutive publications from a true shallow checkout
+preserve the exact preceding gh-pages commit. Also prove optional published
+PR source resolution uses the exact candidate commit without fetching its
+branch. Final full primary and rendered preview remain mandatory.
+
+Number corrected from provisional 0198 to 0199 to avoid the concurrently
+owned modeling Change 0198 (#478).

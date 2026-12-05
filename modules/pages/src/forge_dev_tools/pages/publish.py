@@ -38,7 +38,9 @@ def publish(repo: Path, site: Path) -> None:
         work = Path(directory) / "site"
         try:
             if target:
-                _git(repo, "fetch", "--no-tags", "origin", "refs/heads/gh-pages")
+                _git(
+                    repo, "fetch", "--depth=1", "--no-tags", "origin", "refs/heads/gh-pages"
+                )
                 _git(repo, "worktree", "add", "--detach", str(work), "FETCH_HEAD")
             else:
                 _git(repo, "worktree", "add", "--detach", str(work), "HEAD")

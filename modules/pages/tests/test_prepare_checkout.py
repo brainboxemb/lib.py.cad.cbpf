@@ -8,6 +8,7 @@ import pytest
 
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.prepare_checkout import prepare_checkout
+from forge_dev_tools.pages.publish import publish
 
 
 def test_exact_refs_and_historical_sources(tmp_path: Path) -> None:
@@ -45,6 +46,40 @@ def test_missing_required_source_does_not_render_from_current(tmp_path: Path) ->
     with pytest.raises(subprocess.CalledProcessError):
         prepare_checkout(checkout)
     assert _git(checkout, "rev-parse", "HEAD") == head
+
+
+def test_optional_published_candidate_resolves_only_exact_commit(tmp_path: Path) -> None:
+    repo, checkout, _, _, candidate = _repositories(tmp_path)
+    _git(repo, "checkout", "-qb", "build/pr", "main")
+    _commit(
+        repo, "owner.json", json.dumps({"status": "published", "merge_sha": candidate})
+    )
+    _git(repo, "push", "-q", "origin", "build/pr")
+    prepare_checkout(checkout)
+    reader = GitSource(checkout)
+    assert reader.revision("refs/remotes/origin/build/pr") is not None
+    assert reader.revision(candidate) == candidate
+    assert reader.revision("refs/remotes/origin/unrelated") is None
+
+
+def test_publish_from_shallow_checkout_preserves_history(tmp_path: Path) -> None:
+    _, checkout, _, _, _ = _repositories(tmp_path)
+    remote = tmp_path / "remote.git"
+    previous = _git(remote, "rev-parse", "gh-pages")
+    prepare_checkout(checkout)
+    site = tmp_path / "rendered"
+    for page in ("index.html", "dev/index.html", "pr/index.html"):
+        target = site / page
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+    publish(checkout, site)
+    assert _git(remote, "rev-parse", "gh-pages^") == previous
+    assert _git(remote, "show", "gh-pages:dev/index.html") == "dev/index.html"
+    published = _git(remote, "rev-parse", "gh-pages")
+    (site / "dev/index.html").write_text("updated", encoding="utf-8")
+    publish(checkout, site)
+    assert _git(remote, "rev-parse", "gh-pages^") == published
+    assert _git(remote, "show", "gh-pages:dev/index.html") == "updated"
 
 
 def _repositories(tmp_path: Path) -> tuple[Path, Path, str, str, str]:
