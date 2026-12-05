@@ -5,9 +5,7 @@ import json
 import pytest
 
 
-def test_fresh_mirrored_instances_and_variants(
-    native_case, forge_session, native_query
-):
+def test_fresh_mirrored_instances_and_variants(native_case, forge_session, native_query):
     """Given: A mirrored definition, fresh instances, a copy and a variant.
     When: Author after a rotated placement, save, reopen and edit shared height.
     Then: Preserve shared native ownership, independent poses and presentation.
@@ -106,9 +104,7 @@ third = Part.instance(height).at(y=20)
         ):
             edit = native_query(backend, "parameters.change", arguments)
             assert edit["errors"] == []
-            _verify_editable(
-                fresh, backend, native_query, part, copies, height, spacing
-            )
+            _verify_editable(fresh, backend, native_query, part, copies, height, spacing)
             telemetry.append({"stage": stage, "request": arguments, "response": edit})
             saved = output / f"{stage}.sc"
             fresh.save(saved)
@@ -164,7 +160,9 @@ def _verify_variants(forge, backend, query, red, blue, right, linked, height):
         assert body.maximum == pytest.approx(maximum)
         assert body.volume_mm3 == pytest.approx(60 * h)
     mass = query(backend, "assembly.mass_properties", {"every_placement": True})
-    bodies = [body for occurrence in mass["occurrences"] for body in occurrence["bodies"]]
+    bodies = [
+        body for occurrence in mass["occurrences"] for body in occurrence["bodies"]
+    ]
     assert len(bodies) == 4
     for body in bodies:
         assert body["material"] == "Instance PETG"
