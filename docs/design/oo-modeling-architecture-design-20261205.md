@@ -8,6 +8,10 @@
 
 All interfaces below are illustrative internal Python signatures, not production code, and all proposed native combinations require qualification. No new public class, step number, implementation PR or CI run is created by this design.
 
+## Detailed software design and implementation handoff
+
+The [DSD package](oo-modeling-dsd/README.md) fixes the proposed interfaces, package ownership, ordered changes and verification details for junior developer handoff. It supersedes the illustrative signatures here where more specific, subject to maintainer approval. S97 reconciliation and native feasibility gates remain explicit.
+
 ## 1. Design decision: behavior belongs to its owner
 
 The public Shape is a facade over immutable geometry intent, not the owner of every possible operation. A new operation should implement its own small contract and supply its backend lowering. It should not teach every unrelated shape, pattern, feature, configuration or provenance class about itself.
