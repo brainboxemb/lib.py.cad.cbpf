@@ -31,8 +31,8 @@ def test_native_probe_observations():
     assert any("solid.box" in json.dumps(request) for request in requests)
     assert any("measure" in json.dumps(request) for request in requests)
     assert (OUT / "examples/model/model.sc").stat().st_size > 0
-    assert (OUT / "examples/model/model.png").read_bytes().startswith(
-        b"\x89PNG\r\n\x1a\n"
+    assert (
+        (OUT / "examples/model/model.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
     )
     for artifact in result["artifacts"]:
         data = (OUT / artifact["path"]).read_bytes()

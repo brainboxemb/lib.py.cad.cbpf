@@ -181,8 +181,10 @@ def _finish(
         and not result["observed_cli_launches"]
     ):
         result["result"] = "runtime_unverified"
-    if source_identity(root) != identity or not model.is_file() or (
-        model.read_bytes() != source
+    if (
+        source_identity(root) != identity
+        or not model.is_file()
+        or (model.read_bytes() != source)
     ):
         result["source_clean"] = False
         result["source_changed"] = True
