@@ -156,8 +156,10 @@ Illustrative target API (not implemented):
 
 ```python
 bottom = Board()
-left = SideBoard().at(x=-side_center_mm, z=board_thickness_mm)
-right = left.copy().at(x=side_center_mm, z=board_thickness_mm)
+left = SideBoard()
+right = left.copy()
+left.at(x=-side_center_mm, z=board_thickness_mm)
+right.at(x=side_center_mm, z=board_thickness_mm)
 
 # Composition, not a mechanical joint.
 frame = bottom + left + right
@@ -169,12 +171,12 @@ flattening all addition operands or silently grouping every partial sum.
 Review the production group()/@assembly contract and use existing
 Component/Occurrence definitions instead of parallel geometry hierarchies.
 
-Gate: demonstrate a representative joint-free wooden frame with repeated
-linked brackets, nested panel subassembly, correct absolute and reference
-placements, shared parameters, and width/height/depth edits after reopening
-the saved native design. Assert no joint commands or accidental grounding
-from composition/alignment. Consumer may migrate independently once this
-slice is accepted. Actual HUB75 catalog acceptance belongs to the consumer.
+Gate: demonstrate independent minimal generic fixtures covering nested
+assembly ownership, linked copies, absolute and reference placements,
+shared parameters and saved native edits. Assert no joint commands or
+accidental grounding from composition/alignment. The consumer owns all
+HUB75 model geometry, fit and complete assembly qualification. Neither the
+HUB75 model nor consumer CI is a Forge acceptance dependency.
 
 ### S97 implementation design — reuse what already works
 
@@ -241,10 +243,10 @@ Ordered checkpoints, static phase only:
 4. Add geometric align/on on exact accessible instance/member datums, with
    explicit no-joint behavior and support/diagnostic matrix. Prefer the
    existing reference and pose logic; no arbitrary solver or guessed datums.
-5. Native HUB75-like wooden enclosure gate: 12 mm board thickness, variable
-   width/depth/opening height, nested panel group and repeated corner
-   brackets. Verify default and safe saved native edits, parent paths,
-   definition IDs, full occurrence transforms and no joint commands.
+5. Generic minimal native assembly fixtures, with nested groups and repeated
+   component definitions. Verify saved native edits, parent paths, definition
+   IDs, full occurrence transforms and no joint commands. Actual HUB75 geometry,
+   dimensions and fit qualification belong exclusively to consumer CI.
 6. Publish current qualified reader-facing matrix and native examples;
    retain later joint cells as planned/not qualified.
 
@@ -289,7 +291,7 @@ joint.as_built sequences, without a new solver or public Placement.
 3. In the later joint phase only: qualify rigid and as-built joint relationships, followed by revolute
    motion/limits, on unambiguous occurrence endpoints. Verify native types,
    identities, transforms, degrees of freedom and saved/reopened edits.
-4. Use the explicit placement HUB75 baseline for S97; in the joint phase,
+4. Use minimal independent static placement fixtures for S97; in the joint phase,
    reuse the historical HUB75 eight-corner A/B AnchorFrame comparison against
    explicit placements, including width/height/depth native edits and floating
    parent versus grounded cases (Production #64/#65, #941/#944). The actual

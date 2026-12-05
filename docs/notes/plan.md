@@ -25,7 +25,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S94 | Generated face and edge references (#317, #294, #302, #349) | Accepted #443 at `20199281`, including test consolidation #442; permanent qualification 47452535471; immutable `snapshot/step0094`. Bounded named-operand join edge selection; actual MFT consumer and remaining face/datum cases stay separate. |
 | S95 | Production API parity audit (#423); first bounded detached multi-profile cut repair (#440) | Accepted #457 at `1597f3dd`, permanent qualification/archive 47510112745, immutable `snapshot/step0095`. See [S95 parity inventory](research/production-parity-inventory-s95.md). Actual four-bay consumer and broader gaps remain open. |
 | S96 | Consumer-driven modeling capability package (#435, #436, #349, #210, #450, #464) | Accepted #461 at `4b84ba1b`; permanent primary evidence `cd5630f9`, immutable `snapshot/step0096` at `224c361d`. 1256 unit, 68 integration and 445 primary native tests in exact-head qualification; actual consumer adoption independent. |
-| S97 | Static assembly ownership, + composition, nested subassemblies and associative positioning (#412) | Consumer-first joint-free slice. Reuse existing Component/Occurrence. See [positioning and assembly contract](planning/s97-placement-and-assembly-contract.md). Carry #470 local policy into this next software snapshot. |
+| S97 | Static assembly ownership, + composition, nested subassemblies and associative positioning (#412, #473) | Accepted #474 at `9956a0ba`; permanent run 47533050875 passed; evidence `b72b242d`, immutable `snapshot/step0097` at `ed524849`. Consumer HUB75 independent. |
 | S98 | Sheet-metal rules, sheet base and contour flange (#413) | Proposed next parity slice; open sketch chains and native sheet history |
 | S99 | Sheet-metal fold, edge flange, hem, path flange and perforation (#413) | Proposed subdivision, native saved edits and semantic selection |
 | S100 | Sheet-metal flat pattern / formed state and export verification (#413) | Proposed scope; qualify native manufacturing evidence |
@@ -46,8 +46,7 @@ Main #471 at 5f4cc27b owns the active merge workflow and script; no external
 tool.cad.ci dependency. Offline governance tests and actual GitHub primary-job
 metadata passed. Live docs-only squash #472 at d25e1ec6 succeeded without
 republishing S96. Required merge gate: exact primary qualify-read-only success,
-not Pages or Extended. Carry local policy source and test step into S97 before
-promotion; do not make a separate software merge over frozen S96 evidence.
+not Pages or Extended. Local policy source and test step carried into accepted S97. Preserve the frozen S97 evidence during the approved documentation/tooling integration (Change 0196).
 
 ## Non-blocking investigations and remaining production parity
 

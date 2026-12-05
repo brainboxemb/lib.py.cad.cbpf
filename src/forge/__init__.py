@@ -4,6 +4,7 @@ from forge import cadmath
 from forge.frontend import (
     ArcBy,
     ArcTo,
+    Assembly,
     Box,
     Circle2D,
     Close,
@@ -40,7 +41,12 @@ from forge.frontend import (
     Up,
 )
 from forge.frontend.axis_line import AxisLine
-from forge.frontend.components.component import ChildReference, Occurrence, component
+from forge.frontend.components.component import (
+    ChildReference,
+    Occurrence,
+    assembly,
+    component,
+)
 from forge.frontend.features.feature import Feature, feature
 from forge.frontend.loft import Loft
 from forge.frontend.parameters import Parameter, half, midpoint, num
@@ -60,6 +66,7 @@ from forge.frontend.primitives3d.plastic import (
     Rest,
     SnapFit,
 )
+from forge.ir.component import OccurrenceDatum
 from forge.ir.shape import Face, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
@@ -103,6 +110,7 @@ __all__ = [
     "Start",
     "Up",
     "Anchor",
+    "Assembly",
     "Axis",
     "AxisLine",
     "Box",
@@ -131,6 +139,7 @@ __all__ = [
     "Material",
     "Parameter",
     "Occurrence",
+    "OccurrenceDatum",
     "Plane",
     "Polygon2D",
     "Rectangle2D",
@@ -155,6 +164,7 @@ __all__ = [
     "OvalTube",
     "Vector",
     "cadmath",
+    "assembly",
     "component",
     "feature",
     "half",

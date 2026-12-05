@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from forge.ir.coordinates import ScalarXYZ, scalar_coordinates
+from forge.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from forge.ir.dimensions import dimension_dict
 from forge.ir.presentation import MaterialIR, rgb_color
 from forge.ir.scalar import ScalarIR
 from forge.ir.shape import ShapeIR
 from forge.ir.sketch import ProfileIR, SketchIR
 from forge.shared.diagnostics import ForgeError
+from forge.shared.geometry.anchor import Anchor
 from forge.shared.geometry.vector import Vector
 
 
@@ -23,6 +24,7 @@ class ComponentIR:
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
+    assembly: bool = False
 
     def __post_init__(self) -> None:
         """Validate the limited first component contract."""
@@ -45,6 +47,19 @@ class ComponentIR:
                 "model_definition",
             )
 
+        if type(self.assembly) is not bool or (
+            self.assembly
+            and not all(
+                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR))
+                for obj in self.objects
+            )
+        ):
+            raise ForgeError(
+                "INVALID_ASSEMBLY_MEMBER",
+                "Named assemblies contain independent occurrences only.",
+                "model_definition",
+            )
+
         if self.material is not None and not isinstance(self.material, MaterialIR):
             raise ForgeError(
                 "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
@@ -60,6 +75,8 @@ class ComponentIR:
             "name": self.name,
             "objects": owner_dict(self.objects),
         }
+        if self.assembly:
+            result["assembly"] = True
         if self.occurrence_name is not None:
             result["occurrence_name"] = self.occurrence_name
         if self.material is not None:
@@ -88,6 +105,82 @@ class OccurrenceIR:
         return result
 
 
+@dataclass(frozen=True, eq=False)
+class OccurrenceDatum:
+    """A cardinal datum on one exact body in a semantic occurrence path."""
+
+    path: tuple[ComponentIR | OccurrenceIR, ...]
+    shape: ShapeIR
+    anchor: Anchor
+
+    def __post_init__(self) -> None:
+        """Require an exact, existing member and a single-axis selector."""
+        if (
+            not self.path
+            or not all(
+                isinstance(item, (ComponentIR, OccurrenceIR)) for item in self.path
+            )
+            or not isinstance(self.anchor, Anchor)
+            or sum(map(abs, self.anchor.vector)) != 1
+        ):
+            raise _invalid_datum("Expected a cardinal occurrence datum.")
+        for parent, child in zip(self.path, self.path[1:]):
+            if not any(item is child for item in definition_of(parent).objects):
+                raise _invalid_datum("Datum path must identify an exact child.")
+        if not isinstance(self.shape, ShapeIR) or not any(
+            item is self.shape for item in definition_of(self.path[-1]).objects
+        ):
+            raise _invalid_datum("Datum must refer to an exact final owned body.")
+
+    def _to_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        path = [indices[id(self.path[0])]]
+        for parent, child in zip(self.path, self.path[1:]):
+            path.append(_identity_index(definition_of(parent).objects, child))
+        return {
+            "path": path,
+            "body": _identity_index(definition_of(self.path[-1]).objects, self.shape),
+            "anchor": self.anchor.value,
+        }
+
+
+@dataclass(frozen=True)
+class RelativePlacementIR:
+    """Retain the semantic reference provenance of a resolved placement."""
+
+    mode: str
+    support: OccurrenceDatum
+    child: OccurrenceDatum
+    offset: tuple[ScalarValue, ScalarValue] = (0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate references and surface offsets."""
+        if (
+            self.mode not in {"align", "on"}
+            or not isinstance(self.support, OccurrenceDatum)
+            or not isinstance(self.child, OccurrenceDatum)
+            or self.support.path[0] is self.child.path[0]
+            or not isinstance(self.offset, tuple)
+            or len(self.offset) != 2
+            or (self.mode == "align" and self.offset != (0, 0))
+        ):
+            raise _invalid_datum(
+                "Relative placement requires distinct occurrence roots."
+            )
+        x, y, _ = scalar_coordinates(*self.offset, 0)
+        object.__setattr__(self, "offset", (x, y))
+
+    def to_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        """Serialize exact owner-local reference paths, not native names."""
+        result: dict[str, object] = {
+            "mode": self.mode,
+            "support": self.support._to_dict(indices),
+            "child": self.child._to_dict(indices),
+        }
+        if self.mode == "on":
+            result["offset"] = [dimension_dict(value) for value in self.offset]
+        return result
+
+
 @dataclass(frozen=True)
 class PlacementIR:
     """An ordered rigid placement action, not a component definition."""
@@ -96,6 +189,7 @@ class PlacementIR:
     operation: str
     xyz: ScalarXYZ
     rotation: tuple[float, float, float] | None = None
+    relative: RelativePlacementIR | None = None
 
     def __post_init__(self) -> None:
         """Validate semantic action and finite coordinates."""
@@ -103,6 +197,14 @@ class PlacementIR:
             not isinstance(self.target, (ComponentIR, OccurrenceIR))
             or self.operation not in {"move", "rotate", "at"}
             or (self.rotation is not None and self.operation != "at")
+            or (
+                self.relative is not None
+                and (
+                    not isinstance(self.relative, RelativePlacementIR)
+                    or self.operation != "at"
+                    or self.relative.child.path[0] is not self.target
+                )
+            )
         ):
             raise ForgeError(
                 "INVALID_PLACEMENT", "Invalid placement action.", "model_definition"
@@ -131,7 +233,9 @@ class PlacementIR:
         if self.rotation is not None:
             Vector(*self.rotation)
 
-    def to_dict(self, target_index: int) -> dict[str, object]:
+    def to_dict(
+        self, target_index: int, indices: dict[int, int] | None = None
+    ) -> dict[str, object]:
         """Serialize target reference and ordered operation."""
         result: dict[str, object] = {
             "type": "placement",
@@ -141,6 +245,10 @@ class PlacementIR:
         }
         if self.rotation is not None:
             result["rotation"] = list(self.rotation)
+        if self.relative is not None:
+            if indices is None:
+                raise _invalid_datum("Relative placement needs an owner index.")
+            result["relative"] = self.relative.to_dict(indices)
         return result
 
 
@@ -184,6 +292,14 @@ def validate_owner(
                 "Placement must target an earlier root in the same owner.",
                 "model_definition",
             )
+        if (
+            isinstance(obj, PlacementIR)
+            and obj.relative is not None
+            and id(obj.relative.support.path[0]) not in seen
+        ):
+            raise _invalid_datum(
+                "Relative support must be an earlier root in the same owner."
+            )
         if isinstance(obj, OccurrenceIR) and (
             not isinstance(obj.source, (ComponentIR, OccurrenceIR))
             or id(obj.source) not in seen
@@ -221,8 +337,16 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
     return [
         obj.to_dict(indices[id(obj.source)])
         if isinstance(obj, OccurrenceIR)
-        else obj.to_dict(indices[id(obj.target)])
+        else obj.to_dict(indices[id(obj.target)], indices)
         if isinstance(obj, PlacementIR)
         else obj.to_dict()
         for obj in objects
     ]
+
+
+def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:
+    return next(index for index, item in enumerate(objects) if item is target)
+
+
+def _invalid_datum(message: str) -> ForgeError:
+    return ForgeError("INVALID_OCCURRENCE_DATUM", message, "model_definition")
