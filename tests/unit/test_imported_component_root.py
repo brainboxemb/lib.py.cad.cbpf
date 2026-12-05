@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from forge import Forge, ForgeError
+from forge import ForgeError
+from forge.forge import Forge
 
 
 @pytest.fixture(autouse=True)
