@@ -296,7 +296,7 @@ def validate_owner(
     identities = set() if used is None else used
     seen: set[int] = set()
     labels: set[str] = set()
-    for obj in objects:
+    for index, obj in enumerate(objects):
         if isinstance(obj, PlacementIR) and id(obj.target) not in seen:
             raise ForgeError(
                 "INVALID_PLACEMENT_TARGET",
@@ -311,6 +311,11 @@ def validate_owner(
             raise _invalid_datum(
                 "Relative support must be an earlier root in the same owner."
             )
+        if isinstance(obj, PlacementIR) and obj.relative is not None:
+            # The resolver consumes only the already-validated owner prefix.
+            from forge.ir.assembly_placement import validate_relative_snapshot
+
+            validate_relative_snapshot(obj, objects[:index])
         if isinstance(obj, OccurrenceIR) and (
             not isinstance(obj.source, (ComponentIR, OccurrenceIR))
             or id(obj.source) not in seen

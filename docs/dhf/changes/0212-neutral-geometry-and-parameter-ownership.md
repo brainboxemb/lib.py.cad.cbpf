@@ -18,3 +18,7 @@ REQ-001/002/003/010/011/013/017: shared neutral symbolic pose and exact field-ow
 ## Acceptance
 
 One Pose owner, shared qualified datum math, no concrete geometry dependencies in parameter traversal, exact parameter identity and existing native/observed contracts. All existing tests and unique assertions retained (internal pose tests additionally assert preserved expressions and the former numerical matrix). Full source/native and permanent/archive gates required.
+
+## Source checkpoints
+
+D1a-1: one symbolic Pose and shared coordinate operations; preserve numeric identity-copy decision at planner boundary. Existing backend pose tests retain numeric matrix checks and now additionally assert exact declaration identities. D2 implementation prepared independently during source CI: field metadata on six geometry modules and generic identity/role traversal, six new independent tests. First draft run 47563193960 stopped before tests: root ci.yml still selected S101. Correct the milestone owner selector (no gate changes). D1a-2 validates relative snapshots against the prior owner prefix; rejects same-name/different-declaration expressions, forged coordinates and rotations. All checkpoints are candidates until qualification.
