@@ -1,0 +1,100 @@
+name: Merge policy
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+# Serialize the entire caller, including qualification dispatch.
+concurrency:
+  group: forge-merge-caller-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.issue.pull_request &&
+      github.actor == github.repository_owner &&
+      (github.event.comment.body == '/merge' ||
+       startsWith(github.event.comment.body, '/merge-resolved'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
+    steps:
+      - name: Checkout trusted default-branch policy
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Apply Forge merge policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/merge-policy/merge.py
+
+  qualification:
+    needs: merge
+    if: needs.merge.result == 'success' && github.event.comment.body == '/merge'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    steps:
+      - name: Identify exact merged durable revision
+        id: merged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          pr="$(gh api "repos/$REPO/pulls/$PR")"
+          test "$(jq -r '.merged' <<< "$pr")" = true
+          ref="$(jq -er '.base.ref' <<< "$pr")"
+          sha="$(jq -er '.merge_commit_sha' <<< "$pr")"
+          if [[ "$ref" != main && "$ref" != dev ]]; then
+            echo "No permanent qualification for $ref"
+            exit 0
+          fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          test "$(gh api "repos/$REPO/git/ref/heads/$ref" --jq .object.sha)" = "$sha"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.merged.outputs.sha != ''
+        with:
+          ref: ${{ steps.merged.outputs.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Dispatch qualification only for software changes
+        if: steps.merged.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TARGET: ${{ steps.merged.outputs.ref }}
+          EXPECTED: ${{ steps.merged.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          software="$(python - <<'PY'
+          import subprocess
+          paths = subprocess.check_output(
+              ["git", "diff", "--no-renames", "--name-only", "-z", "HEAD^1", "HEAD"]
+          ).split(b"\0")
+          print("yes" if any(p and not p.endswith(b".md") for p in paths) else "no")
+          PY
+          )"
+          if [[ "$software" = no ]]; then
+            echo "Markdown-only or empty merge; no software qualification."
+            exit 0
+          fi
+          test "$(gh api "repos/$REPO/git/ref/heads/$TARGET" --jq .object.sha)" = "$EXPECTED"
+          gh workflow run ci.yml --repo "$REPO" --ref "$TARGET" -f mode=qualification
