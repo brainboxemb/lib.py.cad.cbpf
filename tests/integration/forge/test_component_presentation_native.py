@@ -161,9 +161,7 @@ def test_existing_document_material_conflict(native_case, forge_session, native_
         ):
             original = native_query(backend, "material.inspect", {"material": name})
             assert original.get("user", False) is user
-            body = Box(10, 10, 5).with_material(
-                authored_name, density_g_cm3=density
-            )
+            body = Box(10, 10, 5).with_material(authored_name, density_g_cm3=density)
             with pytest.raises(ForgeError) as caught:
                 forge.execute(ModelIR((body.to_ir(),)))
             assert caught.value.code == "MATERIAL_CONFLICT"
@@ -172,9 +170,10 @@ def test_existing_document_material_conflict(native_case, forge_session, native_
                 "material.list",
                 "material.inspect",
             ]
-            assert native_query(
-                backend, "material.inspect", {"material": name}
-            ) == original
+            assert (
+                native_query(backend, "material.inspect", {"material": name})
+                == original
+            )
 
 
 def _verify(backend, query, height):

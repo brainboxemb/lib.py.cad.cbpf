@@ -106,7 +106,9 @@ def test_partial_circular_body_phase(native_case, forge_session):
         forge.execute(ModelIR(tuple(shape.to_ir() for shape in shapes)))
         bodies = forge.measure()
         assert len(bodies) == len(expected)
-        assert all(body.closed and body.volume_mm3 == pytest.approx(64) for body in bodies)
+        assert all(
+            body.closed and body.volume_mm3 == pytest.approx(64) for body in bodies
+        )
         assert _centers(bodies) == expected
         for name, z, *_ in rows:
             (original,) = [body for body in bodies if body.name == name]
@@ -130,7 +132,10 @@ def test_asymmetric_path_orientation(native_case, forge_session, native_query):
     with forge_session(output, command) as (forge, backend):
         forge.execute(ModelIR((model.to_ir(),)))
         _verify_asymmetric_path(
-            forge, backend, native_query, {(0, 0, 0), (30, 0, 0), (60, 0, 0), (90, 0, 0)}
+            forge,
+            backend,
+            native_query,
+            {(0, 0, 0), (30, 0, 0), (60, 0, 0), (90, 0, 0)},
         )
         forge.save(output / "model.sc")
     with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
