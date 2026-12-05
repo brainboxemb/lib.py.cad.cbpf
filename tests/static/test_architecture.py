@@ -386,6 +386,7 @@ def test_layer_dependencies() -> None:
             "forge.ir.scalar",
         },
         "__init__.py": {
+            "forge.ir.component",
             "forge.frontend.presentation",
             "forge.frontend.primitives3d.plastic",
             "forge.frontend.loft",
@@ -481,6 +482,8 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "forge.ir.assembly_placement",
+            "forge.ir.shape",
             "forge.ir.presentation",
             "forge.frontend.configuration",
             "forge.frontend.features.feature",
@@ -503,6 +506,19 @@ def test_layer_dependencies() -> None:
             "forge.frontend.sketch",
             "forge.ir.component",
             "forge.shared.diagnostics",
+        },
+        "ir/assembly_placement.py": {
+            "math",
+            "dataclasses",
+            "typing",
+            "forge.ir.component",
+            "forge.ir.coordinates",
+            "forge.ir.primitives3d",
+            "forge.ir.scalar",
+            "forge.ir.shape",
+            "forge.shared.diagnostics",
+            "forge.shared.geometry.frame",
+            "forge.shared.geometry.rotation",
         },
         "ir/pose.py": {
             "forge.ir.scalar",
@@ -546,6 +562,7 @@ def test_layer_dependencies() -> None:
             "forge.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "forge.shared.geometry.anchor",
             "forge.ir.coordinates",
             "forge.ir.dimensions",
             "forge.ir.scalar",
