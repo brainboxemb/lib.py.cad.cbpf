@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from classify import needs_build
+from forge_dev_ci.classify import needs_build
 
 
 class ChangeGuardTests(unittest.TestCase):
@@ -83,7 +83,7 @@ class ChangeGuardTests(unittest.TestCase):
     def test_manual_unknown_and_missing_git_fail_closed(self):
         self.assertTrue(needs_build("workflow_dispatch", {}))
         self.assertTrue(needs_build("push", {}))
-        with patch("classify.subprocess.run", side_effect=OSError):
+        with patch("forge_dev_ci.classify.subprocess.run", side_effect=OSError):
             self.assertTrue(needs_build("push", {
                 "before": self.base, "after": self.base
             }))
