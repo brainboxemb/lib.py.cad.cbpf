@@ -73,9 +73,7 @@ def test_current_checkout_pilot(
     index_md = render_context(index, "md")
     index_json = render_context(index, "json-compact")
     for key in ("specifications", "backends", "verifications", "tests"):
-        assert [row["id"] for row in index[key]] == [
-            row["id"] for row in context[key]
-        ]
+        assert [row["id"] for row in index[key]] == [row["id"] for row in context[key]]
         for row in context[key]:
             assert row["id"] in md and row["source"] in md
             assert row["id"] in index_md and row["source"] in index_md
@@ -114,6 +112,24 @@ def test_unmapped_operation_and_unknown_target_are_not_no_impact() -> None:
     assert any("impact remains unknown" in item for item in context["warnings"])
     with pytest.raises(ValueError, match="impact is unknown"):
         source_context(ROOT, "not-a-known-operation")
+
+
+def test_source_and_parameterized_case_queries() -> None:
+    source = "api/modeling/primitives3d/box.yml"
+    context = source_context(ROOT, source)
+    assert context["seeds"] == ["primitives3d.box"]
+    assert source_context(ROOT, "src/forge/frontend/primitives3d/box.py")["api"]
+    node = (
+        "tests/integration/backend/solidcraft/test_adapter_shell.py"
+        "::test_adapter_shell_saved_edits[rect]"
+    )
+    from_case = source_context(ROOT, node)
+    assert "TEST-SC-SHELL-NATIVE-WALL-EDIT" in from_case["seeds"]
+    assert from_case["evidence"]["state"] == "unavailable"
+    unmapped = source_context(ROOT, "src/forge/ir/__init__.py")
+    assert unmapped["unmapped_source"] == "src/forge/ir/__init__.py"
+    assert unmapped["seeds"] == []
+    assert any("unknown" in warning for warning in unmapped["warnings"])
 
 
 def test_markdown_links_use_exact_clean_revision() -> None:
