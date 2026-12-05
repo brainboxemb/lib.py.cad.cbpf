@@ -21,11 +21,23 @@ def main() -> None:
     parser.add_argument("--site", type=Path, default=Path("site"))
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--repo", type=Path)
+    parser.add_argument("--current-only", action="store_true")
     args = parser.parse_args()
-    render(args.site.resolve(), args.build.resolve(), repo=args.repo)
+    render(
+        args.site.resolve(),
+        args.build.resolve(),
+        repo=args.repo,
+        current_only=args.current_only,
+    )
 
 
-def render(site: Path, build: Path, *, repo: Path | None = None) -> None:
+def render(
+    site: Path,
+    build: Path,
+    *,
+    repo: Path | None = None,
+    current_only: bool = False,
+) -> None:
     """Render the current documentation and each independent history lane."""
     content = build / "content"
     history = build / "history-content"
@@ -37,6 +49,7 @@ def render(site: Path, build: Path, *, repo: Path | None = None) -> None:
         shutil.rmtree(projects)
     _exclude_candidates(content)
     current_project = _stage(site, projects / "current", "current")
+    _stage_current_inputs(current_project, content, build / "data")
     config = tomllib.loads((current_project / "hugo.toml").read_text())
     base = config["baseURL"].rstrip("/") + "/"
     revision = _published_revision(repo) if repo is not None else None
@@ -45,6 +58,8 @@ def render(site: Path, build: Path, *, repo: Path | None = None) -> None:
         for command in (["hugo", "version"], ["go", "version"])
     )
     _hugo(current_project, content, output, base)
+    if current_only:
+        return
     for lane, route in (("main", "history"), ("dev", "dev/history")):
         destination = output / route
         if destination.exists():
@@ -237,6 +252,15 @@ def _stage(site: Path, project: Path, kind: str) -> Path:
     tomllib.loads(combined)
     config.write_text(combined, encoding="utf-8")
     return project
+
+
+def _stage_current_inputs(project: Path, content: Path, data: Path) -> None:
+    """Mount generated data and authored content into the current Hugo project."""
+    authored = project / "content"
+    if authored.is_dir():
+        shutil.copytree(authored, content, dirs_exist_ok=True)
+    if data.is_dir():
+        shutil.copytree(data, project / "data", dirs_exist_ok=True)
 
 
 def _exclude_candidates(content: Path) -> None:
