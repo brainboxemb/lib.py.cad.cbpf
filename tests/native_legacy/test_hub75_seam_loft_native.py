@@ -15,6 +15,7 @@ from forge.ir.model import ModelIR
 FIXTURE = Path(__file__).parent / "fixtures" / "hub75_seam_sections.json"
 
 
+@pytest.mark.verifies("VER-SC-LOFT-HUB75-SEAM", id="TEST-SC-LOFT-HUB75-SEAM")
 def test_hub75_exact_seam_loft_and_saved_edits():
     output, command = _runtime("native_hub75_seam_loft")
     fixture = json.loads(FIXTURE.read_text())

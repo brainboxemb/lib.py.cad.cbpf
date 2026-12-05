@@ -66,7 +66,7 @@ from forge.ir.shape import (
 )
 from forge.ir.sketch import SketchIR
 from forge.shared.diagnostics import ForgeError
-from forge.shared.geometry import Faces
+from forge.shared.geometry import Edges, Faces
 from forge.shared.geometry.frame import Frame
 from forge.shared.geometry.rotation import Matrix4, about_point
 
@@ -78,6 +78,15 @@ class AttachmentPlan:
     support: int
     child_face: Face
     target_face: Face
+
+
+@dataclass(frozen=True)
+class JoinEdgePlan:
+    """One demanded cross-operand edge on an exact native join spine."""
+
+    joins: tuple[int, ...]
+    join: int
+    faces: tuple[Faces, ...]
 
 
 @dataclass(frozen=True)
@@ -110,6 +119,7 @@ class PlannedCommand:
     loft: LoftPlan | None = None
     shell: ShellIR | None = None
     edge_owner: ShapeIR | None = None
+    join_edges: tuple[JoinEdgePlan | None, ...] = ()
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
@@ -708,6 +718,16 @@ class ShapeTranslator:
                     named_source=provenance,
                     named_transforms=transforms,
                     edge_owner=geometry.source,
+                    join_edges=(
+                        tuple(
+                            _join_edge_plan(commands, source, geometry.source, member)
+                            if member.kind == "join_between"
+                            else None
+                            for member in members
+                        )
+                        if any(member.kind == "join_between" for member in members)
+                        else ()
+                    ),
                 )
             )
             return len(commands) - 1
@@ -1121,6 +1141,29 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
         appearance=shape.appearance,
         presentation_owner=id(shape),
     )
+
+
+def _join_edge_plan(
+    commands: list[PlannedCommand], source: int, owner: ShapeIR, selection: Edges
+) -> JoinEdgePlan:
+    """Map the authored join ordinal to independently realized native bodies."""
+    selected = owner.join_edge_index(selection)
+    joins: list[int] = []
+    for _ in owner.join_operands()[1:]:
+        step = commands[source]
+        if (
+            not isinstance(step.command, CombineCommand)
+            or step.command.operation != "join"
+            or step.target is None
+            or step.tool is None
+        ):
+            raise _named_history_error(
+                "Join edge provenance requires separately realized join operands."
+            )
+        joins.append(source)
+        source = step.target
+    joins.reverse()
+    return JoinEdgePlan(tuple(joins), joins[selected], selection.faces)
 
 
 def _operation_source(commands: list[PlannedCommand], source: int, name: str) -> int:

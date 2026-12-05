@@ -35,6 +35,7 @@ plate = plate.rectangular_pattern(
 """
 
 
+@pytest.mark.verifies("VER-SOLPAT-NATIVE-VENT", id="TEST-SOLPAT-NATIVE-VENT")
 def test_direct_vent_pattern_native(native_case, native_query, forge_session):
     """Given: A vent plate with one applied through-all cut and rectangular pattern.
     When: Execute, reopen and individually edit eight driving parameters.

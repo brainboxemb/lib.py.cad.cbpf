@@ -266,6 +266,69 @@ class ShapeIR:
             else:
                 return tuple(names)
 
+    def join_operands(self) -> tuple[ShapeIR, ...]:
+        """Return the original receiver and the tools of a pure join spine."""
+        tools: list[ShapeIR] = []
+        current = self
+        while isinstance(current.geometry, BooleanIR):
+            if current.geometry.operation != "join":
+                break
+            tools.append(current.geometry.right)
+            current = current.geometry.left
+        operands = (current, *reversed(tools))
+        for operand in operands:
+            geometry = operand.geometry
+            while isinstance(
+                geometry,
+                (BodyCopyIR, BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR),
+            ):
+                geometry = geometry.source.geometry
+            if not isinstance(
+                geometry,
+                (
+                    BoxIR,
+                    ConeIR,
+                    CylinderIR,
+                    SphereIR,
+                    TorusIR,
+                    ExtrudeIR,
+                    RevolveIR,
+                    LoftIR,
+                ),
+            ):
+                raise ForgeError(
+                    "INVALID_EDGE_SELECTION",
+                    "Expected independent operands in an uninterrupted join history.",
+                    "model_definition",
+                )
+        if not tools:
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected an ordered join history.",
+                "model_definition",
+            )
+        return operands
+
+    def join_edge_index(self, selection: Edges) -> int:
+        """Bind named source roles to one authored join, ignoring inherited names."""
+        operands = self.join_operands()
+        names = tuple(operand.name for operand in operands)
+        first, second = selection.names
+        if (
+            not isinstance(first, str)
+            or not isinstance(second, str)
+            or None in names
+            or len(set(names)) != len(names)
+            or names[0] != first
+            or second not in names[1:]
+        ):
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected unique named receiver and tool in the join history.",
+                "model_definition",
+            )
+        return names.index(second) - 1
+
     def cut_history(self) -> tuple[ShapeIR, ...]:
         """Return exact applied cut snapshots, newest first, on the receiver."""
         cuts: list[ShapeIR] = []
@@ -1288,6 +1351,8 @@ class EdgeModifierIR(SourceOperationIR):
                 "model_definition",
             )
         for selection in self.edges.constituents():
+            if selection.kind == "join_between":
+                self.source.join_edge_index(selection)
             if selection.kind == "operation" and (
                 self.source.operation_names().count(str(selection.names[0])) != 1
             ):
