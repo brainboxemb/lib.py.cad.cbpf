@@ -200,11 +200,16 @@ def test_shell_face_after_applied_additive_pattern(
     When: Cut a rectangular port using the surviving exact outer-front face.
     Then: Preserve the post geometry and native editable shell/port dependency.
     """
-    source = _TRAY + _SEEDS["tray-annulus"] + _PATTERN + """
+    source = (
+        _TRAY
+        + _SEEDS["tray-annulus"]
+        + _PATTERN
+        + """
 with Sketch("Port", plane=plate.face(Faces.OUTER_FRONT)) as port:
     Rectangle2D(10, 4).move(x=-31.3, y=9.5)
 plate = plate - port.extrude(-wall_mm)
 """
+    )
     output, command = native_case("shell_face_after_additive_pattern")
     design = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
@@ -236,7 +241,5 @@ plate = plate - port.extrude(-wall_mm)
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert change["errors"] == []
-            _verify(
-                fresh, backend, native_query, "tray-annulus", *expected, port=True
-            )
+            _verify(fresh, backend, native_query, "tray-annulus", *expected, port=True)
         fresh.save(output / "restored.sc")

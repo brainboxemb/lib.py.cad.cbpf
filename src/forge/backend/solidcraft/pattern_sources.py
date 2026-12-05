@@ -29,4 +29,3 @@ def is_immediate_additive_pattern(pattern: BodyPatternIR) -> bool:
     ):
         return True
     return False
-
