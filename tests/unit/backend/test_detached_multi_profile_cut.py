@@ -24,6 +24,7 @@ from forge.ir.scalar import LiteralIR
 from forge.shared.geometry import Anchor, Direction, Plane
 
 
+@pytest.mark.verifies("VER-EXTRUDE-DETACHED-PLAN", id="TEST-EXTRUDE-DETACHED-PLAN")
 @pytest.mark.parametrize("select_points", [False, True], ids=["default", "points"])
 def test_detached_multi_profile_cut_targets_receiver(select_points):
     """Given: A plate and a detached sketch with two separate closed regions.
@@ -73,6 +74,7 @@ def test_detached_multi_profile_cut_targets_receiver(select_points):
     }
 
 
+@pytest.mark.verifies("VER-EXTRUDE-DETACHED-PLAN", id="TEST-EXTRUDE-DETACHED-CONTROLS")
 @pytest.mark.parametrize(
     "case", ["standalone", "single", "named", "shifted", "copied", "join", "intersect"]
 )

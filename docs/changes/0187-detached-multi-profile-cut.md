@@ -52,3 +52,24 @@ manager is necessary.
 4. Actual four-bay housing consumer requalification in the catalog on
    the next accepted Forge pin; preserve independent STEP and saved
    parameter tests. Do not merge temporary catalog diagnostics.
+
+## Focused evidence and S95 integration candidate
+
+Exact S94-focused run 47506880571 at a1cb71a3, artifact 15927123196:
+1190 unit, 68 integration, 76 selected native passed; all five layers
+green. New unit module has nine passing cases and the new native
+two-cavity saved-edit test passed. The S95 candidate includes this
+bounded internal repair alongside the completed consumer parity inventory;
+later roadmap order unchanged. This is a candidate allocation, not
+acceptance or permission to introduce other public contracts.
+
+Carry independently full-primary qualified test-track #454 at 1a7f72ef
+(run 47504513568, 1207 unit, 431 native) into the same S95 candidate
+rather than merge test changes onto the frozen S94 tree. Preserve
+all nonoverlapping exact blobs and renamed-path deletions; use #454
+qualification and collection files plus the new module. Add explicit
+finite-extrusion specification/verification links for #440 only.
+The unrestricted combined gate is expected to collect 449 native
+cases, select 432, retain 17 omitted and all 1216 unit cases.
+Original staged PRs remain until their full evidence and exact
+integration representation are independently checked.
