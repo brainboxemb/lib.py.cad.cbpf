@@ -154,7 +154,8 @@ class SiteGenerator:
                 manifest = json.loads(self._source.read(build, manifest_path))
                 gates = manifest.get("gates", {})
                 status = manifest.get("result") or (
-                    "passed" if gates and all(v == "passed" for v in gates.values())
+                    "passed"
+                    if gates and all(v == "passed" for v in gates.values())
                     else "unavailable"
                 )
                 if status == "passed":

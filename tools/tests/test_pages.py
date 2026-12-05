@@ -591,6 +591,7 @@ def test_history_content_is_independent_of_current_search_source(
         "step0005/tests/unit.xml": '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase name="old_case"/></testsuite>',
     }
     reader = GitSource(tmp_path)
+
     def revision(ref: str) -> str | None:
         if ref.endswith("/pr"):
             return None
@@ -598,7 +599,9 @@ def test_history_content_is_independent_of_current_search_source(
 
     monkeypatch.setattr(reader, "revision", revision)
     monkeypatch.setattr(
-        reader, "files", lambda ref: list(artifacts) if ref == build else list(source_files)
+        reader,
+        "files",
+        lambda ref: list(artifacts) if ref == build else list(source_files),
     )
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
@@ -612,9 +615,10 @@ def test_history_content_is_independent_of_current_search_source(
         assert "## Development steps" not in landing
         assert not (folder / "steps").exists()
         assert not (folder / "history").exists()
-        assert "Qualified current reference." in (
-            folder / "reference/index.md"
-        ).read_text()
+        assert (
+            "Qualified current reference."
+            in (folder / "reference/index.md").read_text()
+        )
         assert "Failed candidate reference." not in "\n".join(
             path.read_text() for path in folder.glob("reference/*.md")
         )
@@ -622,9 +626,10 @@ def test_history_content_is_independent_of_current_search_source(
         assert overview.index("step0006") < overview.index("step0005")
         assert "failed" in overview and "passed" in overview
         assert "old_case" in (archive / lane / "step0005/_index.md").read_text()
-        assert "Failed candidate reference." in (
-            archive / lane / "step0006/reference/index.md"
-        ).read_text()
+        assert (
+            "Failed candidate reference."
+            in (archive / lane / "step0006/reference/index.md").read_text()
+        )
     assert (current / "pr/_index.md").is_file()
     assert not (archive / "pr").exists()
 

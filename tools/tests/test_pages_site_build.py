@@ -20,7 +20,11 @@ def test_stage_distinct_hugo_roots(tmp_path: Path) -> None:
     assert "JSON" not in history_config["outputs"]["home"]
     assert history_config["params"]["search"]["enable"] is False
     assert current_config["module"] == history_config["module"]
-    for path in ("assets/css/custom.css", "layouts/shortcodes/forge-route.html", "go.mod"):
+    for path in (
+        "assets/css/custom.css",
+        "layouts/shortcodes/forge-route.html",
+        "go.mod",
+    ):
         assert (current / path).read_bytes() == (history / path).read_bytes()
 
 
@@ -52,10 +56,15 @@ def test_legacy_redirects_preserve_deep_route_and_fragment(tmp_path: Path) -> No
         deep.write_text('<h2 id="configuration">Configuration</h2>')
         (history / "index.html").write_text("History")
         site_build._legacy_redirects(tmp_path, f"{lane}history")
-        redirect = root / "steps/step0095/specifications/features/configuration/index.html"
+        redirect = (
+            root / "steps/step0095/specifications/features/configuration/index.html"
+        )
         assert redirect.is_file()
         text = redirect.read_text()
-        assert 'href="../../../../../history/step0095/specifications/features/configuration/"' in text
+        assert (
+            'href="../../../../../history/step0095/specifications/features/configuration/"'
+            in text
+        )
         assert "location.search + location.hash" in text
         assert "Moved to history" in text
         assert (root / "steps/index.html").is_file()
@@ -79,7 +88,13 @@ def test_search_audit_rejects_non_current_routes(tmp_path: Path) -> None:
     index = tmp_path / "en.search-data.min.hash.json"
     index.write_text(json.dumps({base: {}, f"{base}dev/": {}}))
     site_build.audit(tmp_path, base)
-    for route in ("history/", "dev/history/", "dev/steps/", "pr/", "candidate-specification-preview/"):
+    for route in (
+        "history/",
+        "dev/history/",
+        "dev/steps/",
+        "pr/",
+        "candidate-specification-preview/",
+    ):
         index.write_text(json.dumps({f"{base}{route}": {}}))
         with pytest.raises(ValueError, match="Non-current search route"):
             site_build.audit(tmp_path, base)
