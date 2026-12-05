@@ -621,6 +621,7 @@ def test_history_content_is_independent_of_current_search_source(
         assert "history/step0005/" in landing
         assert "history/step0006/" not in landing
         assert "## Development steps" not in landing
+        assert not any(line.startswith("# ") for line in landing.splitlines())
         assert not (folder / "steps").exists()
         assert not (folder / "history").exists()
         assert (
@@ -643,6 +644,19 @@ def test_history_content_is_independent_of_current_search_source(
         )
     assert (current / "pr/_index.md").is_file()
     assert not (archive / "pr").exists()
+
+
+def test_history_lists_parked_step_without_creating_snapshot(tmp_path: Path) -> None:
+    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
+    generator._history_lane(
+        "dev", tmp_path, ["step0090", "step0092"], None, None, set(), set()
+    )
+    overview = (tmp_path / "_index.md").read_text()
+    assert overview.index("step0092") < overview.index("step0091")
+    assert overview.index("step0091") < overview.index("step0090")
+    assert "| step0091 | — | Parked (not accepted) |" in overview
+    assert "[step0091]" not in overview
+    assert not (tmp_path / "step0091").exists()
 
 
 def test_dhf_project_guides_link_controlled_sources_without_publishing_notes(

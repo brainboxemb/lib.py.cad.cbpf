@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.modeling_render import (
     operation_anchor,
     render_cheatsheet,
@@ -128,7 +129,7 @@ class SiteGenerator:
             step_ids.update(self._archive_index(head, source_files))
         steps = sorted(step_ids)
         lines = [
-            "# Forge documentation",
+            "Modeling documentation for the published qualification of this lane.",
             "",
             f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
             "",
@@ -144,7 +145,6 @@ class SiteGenerator:
             lines.extend([f"Latest source step: **{steps[-1]}**", ""])
         if not build:
             lines.extend(["**No qualified build is published for this lane yet.**", ""])
-        lines.extend(["[Development history](history/)", ""])
         latest = None
         if build:
             for step in reversed(steps):
@@ -164,6 +164,8 @@ class SiteGenerator:
         if latest and build:
             lines[2:2] = [
                 f"Latest published qualification: **[{latest}](history/{latest}/)**",
+                "",
+                "[Development history](history/)",
                 "",
                 f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
                 "",
@@ -193,6 +195,8 @@ class SiteGenerator:
                         )
                         _page(folder / name / "index.md", label, text)
                         lines.append(f"- [{label}]({name}/)")
+        if latest is None:
+            lines.extend(["[Development history](history/)", ""])
         self._history_lane(lane, history, steps, head, build, source_files, evidence)
         lines.extend(["", "## Project documentation", ""])
         if head:
@@ -254,7 +258,11 @@ class SiteGenerator:
             "| Step | Scope | Qualification | Passed | Failed/errors | Skipped |",
             "| --- | --- | --- | ---: | ---: | ---: |",
         ]
-        for step in reversed(steps):
+        parked = {step for step in PARKED_STEPS if steps and step <= steps[-1]}
+        for step in sorted(set(steps) | parked, reverse=True):
+            if step not in steps:
+                lines.append(f"| {step} | — | Parked (not accepted) | — | — | — |")
+                continue
             result = self._step(
                 step, head, build, source_files, evidence, folder, section=""
             )

@@ -99,3 +99,16 @@ new Forge-owned merge policy (#470), accepted S96 status, S97 split design
 and updated authoring guide. The forward S97 proposal lives in notes/planning
 with corrected links, not in the formal specification authority. No S97
 implementation or merge-policy source edits are made by this workstream.
+
+## Offline visual check of actual optimized HTML
+
+Chromium at 1440 and 390 px, light/dark, showed no document overflow
+on current, history overview, S95 overview and Configuration. Two
+presentation defects remain: current landing repeats the H1 from its
+front matter and the History table wraps step numbers. Remove the
+redundant Markdown H1; give the archive overview first column a scoped
+minimum width/no-wrap. Include explicitly parked steps (from the existing
+archive policy constant) as non-linked rows, not invented snapshots.
+The previous visual check is offline, without theme JavaScript navigation.
+The first reuse implementation attempt failed only Ruff exception-tuple
+formatting; apply the exact diff and rerun cheap tests.

@@ -216,3 +216,10 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
 }
 .forge-history-nav a { color: var(--cad-accent-strong); }
 .forge-history-nav a[aria-current="page"] { font-weight: 650; }
+
+/* Keep the compact history inventory's step identifiers on one line. */
+.content:has(.forge-history-overview-marker) table th:first-child,
+.content:has(.forge-history-overview-marker) table td:first-child {
+  white-space: nowrap;
+  min-width: 6rem;
+}

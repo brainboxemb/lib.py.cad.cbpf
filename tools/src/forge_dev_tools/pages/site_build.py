@@ -172,7 +172,12 @@ def _restore_history(
         _require_history_pages(output, content)
         if _tree_digest(output, omit=_HISTORY_MANIFEST) != manifest.get("output"):
             raise ValueError("Published history output digest differs")
-    except (OSError, ValueError, tarfile.TarError, subprocess.CalledProcessError) as error:
+    except (
+        OSError,
+        ValueError,
+        tarfile.TarError,
+        subprocess.CalledProcessError,
+    ) as error:
         print(f"History reuse rejected: {route}: {error}", flush=True)
         if output.exists():
             shutil.rmtree(output)

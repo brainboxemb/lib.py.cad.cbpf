@@ -1,4 +1,6 @@
-{{- if not .IsHome -}}
+{{- if .IsHome -}}
+  <span class="forge-history-overview-marker" hidden></span>
+{{- else -}}
   {{- $page := . -}}
   {{- with .FirstSection -}}
     <nav class="forge-history-nav" aria-label="Step documentation">
