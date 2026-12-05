@@ -91,9 +91,7 @@ def _occurrence_ids(node: dict[str, Any], field: str) -> set[int]:
     return identities
 
 
-def _invalid(
-    message: str, *, details: dict[str, object] | None = None
-) -> ForgeError:
+def _invalid(message: str, *, details: dict[str, object] | None = None) -> ForgeError:
     return ForgeError(
         "BACKEND_INVALID_RESPONSE", message, "backend_execution", details=details
     )
