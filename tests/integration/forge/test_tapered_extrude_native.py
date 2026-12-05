@@ -66,9 +66,7 @@ def _verify(forge, backend, query, height, angle):
         and face["plane_normal"][2] == pytest.approx(1)
         and face["point"][2] == pytest.approx(height)
     ]
-    assert top["area"] == pytest.approx(
-        (60 + 2 * delta) * (40 + 2 * delta), rel=1e-7
-    )
+    assert top["area"] == pytest.approx((60 + 2 * delta) * (40 + 2 * delta), rel=1e-7)
 
 
 @pytest.mark.verifies("VER-TAPERED-BOX-NATIVE", id="TEST-TAPERED-BOX-NATIVE")
@@ -132,7 +130,8 @@ def _verify_box(forge, backend, query, height, inset):
     assert body.volume_mm3 == pytest.approx(volume, rel=1e-7)
     faces = query(backend, "model.faces", {"body": body.name})["faces"]
     (top,) = [
-        face for face in faces
+        face
+        for face in faces
         if face.get("plane_normal") is not None
         and face["plane_normal"][2] == pytest.approx(1)
         and face["point"][2] == pytest.approx(0, abs=1e-5)
