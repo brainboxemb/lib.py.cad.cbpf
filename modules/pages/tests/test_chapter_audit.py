@@ -84,7 +84,10 @@ def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -
     )
     family = root / "primitives3d/box/index.html"
     family.parent.mkdir(parents=True)
-    family.write_text("compatibility")
+    family.write_text(
+        '<div id="spec-box"></div><div id="bks-sc-box"></div>'
+        '<div id="ver-box"></div><div id="ver-api"></div>'
+    )
     text = "step0097 passed Source revision: " + "a" * 40
     text += "".join(
         f'<div id="{identifier}"></div>'
@@ -104,6 +107,9 @@ def test_audit_rejects_missing_duplicate_and_unqualified_pages(tmp_path: Path) -
     with pytest.raises(ValueError, match="Controlled record IDs"):
         audit_chapters(tmp_path / "data", public, chapter)
     page.write_text(text)
+    family.write_text("missing anchors")
+    with pytest.raises(ValueError, match="Compatibility family anchors differ"):
+        audit_chapters(tmp_path / "data", public, chapter)
     family.unlink()
     with pytest.raises(ValueError, match="Missing compatibility family"):
         audit_chapters(tmp_path / "data", public, chapter)
@@ -131,3 +137,45 @@ def test_chapter_metadata_rejects_duplicate_family_and_reserved_route(
     )
     with pytest.raises(ValueError, match="Invalid or duplicate specification chapter"):
         read_chapters(config)
+
+
+def test_incomplete_chapter_retains_family_and_excludes_legacy_search(
+    tmp_path: Path,
+) -> None:
+    data = tmp_path / "data/forge/modeling/dev.json"
+    data.parent.mkdir(parents=True)
+    data.write_text(json.dumps({"specifications": SPECS}))
+    config = tmp_path / "chapters.yml"
+    config.write_text(
+        "chapters:\n- id: solid-modeling\n  title: Solid Modeling\n"
+        "  intro: Test\n  families: [primitives3d/box, features/loft]\n"
+    )
+    public = tmp_path / "public"
+    root = public / "dev/specifications"
+    family = root / "primitives3d/box/index.html"
+    family.parent.mkdir(parents=True)
+    family.write_text(
+        '<div id="spec-box"></div><div id="bks-sc-box"></div>'
+        '<div id="ver-box"></div><div id="ver-api"></div>'
+    )
+    index = root / "index.html"
+    index.write_text(
+        '<a href="primitives3d/box/">Family</a>'
+        '<a href="verification-matrix/">Matrix</a>'
+    )
+    search = public / "en.search-data.test.json"
+    routes = {
+        "/forge/dev/specifications/": {},
+        "/forge/dev/specifications/verification-matrix/": {},
+    }
+    search.write_text(json.dumps(routes))
+    audit_chapters(tmp_path / "data", public, config, base_path="/forge/")
+    search.write_text(
+        json.dumps({**routes, "/forge/dev/specifications/primitives3d/box/": {}})
+    )
+    with pytest.raises(ValueError, match="Specification search routes differ"):
+        audit_chapters(tmp_path / "data", public, config, base_path="/forge/")
+    search.write_text(json.dumps(routes))
+    index.write_text('<a href="verification-matrix/">Matrix</a>')
+    with pytest.raises(ValueError, match="Missing specification index links"):
+        audit_chapters(tmp_path / "data", public, config, base_path="/forge/")

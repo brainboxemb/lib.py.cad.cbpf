@@ -121,8 +121,21 @@ def _audit_navigation(
     for family in payload["specifications"]["families"]:
         key = family["key"]
         required.add(key + "/")
-        if not (root / key / "index.html").is_file():
+        page = root / key / "index.html"
+        if not page.is_file():
             raise ValueError(f"Missing compatibility family: {key}")
+        family_parser = _Anchors()
+        family_parser.feed(page.read_text(encoding="utf-8"))
+        expected = expected_records(payload["specifications"], [key])
+        if expected is None:
+            raise ValueError(f"Missing canonical family: {key}")
+        actual = {
+            identifier: count
+            for identifier, count in family_parser.ids.items()
+            if identifier.startswith(_PREFIXES)
+        }
+        if actual != {identifier.lower(): 1 for identifier in expected}:
+            raise ValueError(f"Compatibility family anchors differ: {key}")
     if not required.issubset(parser.links):
         raise ValueError(
             f"Missing specification index links: {sorted(required - parser.links)}"
@@ -182,7 +195,10 @@ def _audit_chapter(
     for field in ("step", "source_sha", "qualification"):
         if payload[field] not in text:
             raise ValueError(f"Missing chapter provenance {field}: {lane}")
-    print(f"Native chapter {lane}: {len(wanted)} exact controlled record anchors")
+    print(
+        f"Native chapter {lane}/{page.parent.name}: "
+        f"{len(wanted)} exact controlled record anchors"
+    )
 
 
 def expected_records(specs: dict[str, Any], keys: list[str]) -> set[str] | None:

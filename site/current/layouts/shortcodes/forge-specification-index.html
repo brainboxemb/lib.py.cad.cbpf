@@ -4,17 +4,17 @@
 {{ if eq .Page.Params.chapterLane "candidate" }}<p><strong>Candidate preview — not an accepted release.</strong></p>{{ end }}
 {{ $covered := slice }}
 <h2 id="chapters">Chapters</h2>
-<div class="forge-routes">
+<nav class="forge-route-grid" aria-label="Specification chapters">
 {{ range $chapter := $chapters }}
   {{ if partial "forge/chapter-available.html" (dict "data" $data "chapter" $chapter) }}
     {{ $covered = union $covered $chapter.families }}
     <a class="forge-route" href="{{ $chapter.id }}/">
-      <span class="forge-route-title">{{ $chapter.title }}</span>
+      <span class="forge-route-title">{{ $chapter.title }} →</span>
       <span class="forge-route-description">{{ $chapter.intro }}</span>
     </a>
   {{ end }}
 {{ end }}
-</div>
+</nav>
 {{ if not $covered }}<p>No complete chapter is available for this revision; read the family references below.</p>{{ end }}
 {{ $fallback := slice }}
 {{ range $family := $data.specifications.families }}

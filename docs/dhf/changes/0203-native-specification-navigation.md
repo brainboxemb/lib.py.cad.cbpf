@@ -118,3 +118,24 @@ PyPI download timeout; no test result was obtained in that run. Static
 qualification caught formatting before CAD. #488 then squash-merged as
 0f1e449e, exactly the pilot tree already in this draft's ancestry. Retain
 that accepted commit in the branch ancestry without changing pilot content.
+
+
+## S99 rendered acceptance checkpoint
+
+Accepted S99 adds assembly ownership/execution obligations to the
+Transformations chapter (6 SPEC, 4 BKS, 16 VER). The five chapters now
+cover 102 unique SPEC, 51 BKS and 226 VER; 381 per-chapter anchor
+occurrences (two shared cross-chapter VERs). Current-only and complete
+preview 47552439290 passed with 104/68/121/26/62 exact controlled anchors,
+canonical examples and links in both lanes. Actual Hugo source-only build
+1.969 s, full current render 3.778 s; current search 45 pages (previous 65),
+only chapter/index/matrix specification routes. Artifact 15946231860
+independently CRC checked: 5,444 files, all 554 existing S99 candidate
+family main-content anchors retained (381 controlled, 173 other), no
+duplicates in the new chapters. Dev observed report links: 541 occurrences;
+source-only candidate has none. Offline Chromium checks of index and five
+chapters, at 1440 and 390 px in light and dark, no page overflow and working
+native disclosures; external assets and JS excluded. Review found the
+chapter cards should use the existing forge-route-grid layout, not a
+new container class. Correct this and strengthen independent compatibility
+anchor and incomplete-older-lane search checks before final qualification.
