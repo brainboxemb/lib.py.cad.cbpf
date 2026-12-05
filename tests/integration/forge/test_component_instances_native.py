@@ -68,7 +68,7 @@ other = BluePart.instance(5, name="Other").at(y=-30)
     "VER-OCCURRENCE-INSTANCE-EDITABLE", id="TEST-OCCURRENCE-INSTANCE-EDITABLE"
 )
 def test_fresh_instances_after_editable_pose_and_atomic_edits(
-    native_case, forge_session, native_query
+    native_case, forge_session, native_query, capsys
 ):
     """Given: A shared editable box and independent occurrence spacing.
     When: Instantiate after an editable first pose; edit geometry and placement.
@@ -127,7 +127,8 @@ third = Part.instance(height).at(y=20)
     (output / "parameter-change-telemetry.json").write_text(
         json.dumps(telemetry, indent=2)
     )
-    print("INSTANCE PARAMETER CHANGE TELEMETRY " + json.dumps(telemetry))
+    with capsys.disabled():
+        print("INSTANCE PARAMETER CHANGE TELEMETRY " + json.dumps(telemetry))
 
 
 def _verify_variants(forge, backend, query, red, blue, right, linked, height):
@@ -214,7 +215,7 @@ def _verify_editable(forge, backend, query, part, copies, height, spacing):
 
 
 def test_path_cut_and_linked_placement_parameter_telemetry(
-    native_case, forge_session, native_query
+    native_case, forge_session, native_query, capsys
 ):
     """Given: One scalar driving a detached path pocket and linked detail poses.
     When: Edit and restore that scalar using native parameter changes.
@@ -269,7 +270,8 @@ with Assembly("Fixture"):
     (output / "parameter-change-telemetry.json").write_text(
         json.dumps(telemetry, indent=2)
     )
-    print("PATH CUT PLACEMENT TELEMETRY " + json.dumps(telemetry))
+    with capsys.disabled():
+        print("PATH CUT PLACEMENT TELEMETRY " + json.dumps(telemetry))
 
 
 def _verify_rail(forge, backend, query, parts, linked, rail):

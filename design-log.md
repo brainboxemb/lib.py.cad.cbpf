@@ -17,3 +17,5 @@ Explicit joint semantics, sheet metal and broader symbolic copy history remain s
 ## Qualification
 
 Source 267b0dcf / 47556053530 passed 1362 unit, 69 integration, 272 tooling (9 skipped), 5 architecture and API/docs checks, 80.6 s. Exact focused native and final full primary evidence remain required; do not treat candidate as accepted or modify S99 archive.
+
+Exact focused native checkpoint 2480f25c / 47556282705 GREEN: 1365 unit, 69 integration, 272 tooling (9 skipped), 5 architecture and 170 selected native tests (315 deselected), total 159.1 s. The two new instance cases and shell-port regression all passed, including unique exterior/rim and rejected ambiguous inner-floor lineage. API/docs and independent module checks green. Additional compact path-cut telemetry case pending; no product changes since this green checkpoint. Final full primary/permanent acceptance still required.
