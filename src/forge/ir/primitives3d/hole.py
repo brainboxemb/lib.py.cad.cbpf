@@ -148,9 +148,11 @@ class HoleThreadIR:
         self, diameter: ScalarValue | None, depth: ScalarValue | Depth
     ) -> None:
         """Validate a blind thread against the exact drill intent."""
-        if self.depth is not None and not isinstance(depth, Depth) and scalar_value(
-            self.depth
-        ) > scalar_value(depth):
+        if (
+            self.depth is not None
+            and not isinstance(depth, Depth)
+            and scalar_value(self.depth) > scalar_value(depth)
+        ):
             raise ForgeError(
                 "INVALID_HOLE", "Thread exceeds drill depth.", "model_definition"
             )

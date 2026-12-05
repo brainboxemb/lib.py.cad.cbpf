@@ -77,7 +77,8 @@ def validate_relative_snapshot(
     assert action.relative is not None
     expected = resolve_relative(action.relative, objects)
     if action.target is not expected.target or not all(
-        same_scalar_expression(a, b) for a, b in zip(action.xyz, expected.xyz, strict=True)
+        same_scalar_expression(a, b)
+        for a, b in zip(action.xyz, expected.xyz, strict=True)
     ):
         raise _invalid("Relative datum snapshot has inconsistent coordinates.")
     if action.rotation is None or expected.rotation is None:
