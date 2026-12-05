@@ -122,6 +122,27 @@ def test_unmapped_operation_and_unknown_target_are_not_no_impact() -> None:
         source_context(ROOT, "not-a-known-operation")
 
 
+def test_direct_scope_keeps_explicit_change_and_debug_relationships(capsys) -> None:
+    query = "SPEC-BOX-DIMENSIONS"
+    full = source_context(ROOT, query)
+    focused = source_context(ROOT, query, scope="direct")
+    assert [row["id"] for row in focused["specifications"]] == [query]
+    assert not focused["backends"]
+    assert [row["id"] for row in focused["verifications"]] == ["VER-BOX-API-DIMENSIONS"]
+    assert [row["id"] for row in focused["tests"]] == ["TEST-BOX-API-DIMENSIONS"]
+    assert [row["id"] for row in focused["api"]] == ["primitives3d.box"]
+    assert any("omits broader" in warning for warning in focused["warnings"])
+    a = render_context(full, "md-grouped")
+    b = render_context(focused, "md-grouped")
+    assert len(b) < len(a)
+    case = source_context(ROOT, "TEST-BOX-NATIVE-GEOMETRY", scope="direct")
+    assert [row["id"] for row in case["tests"]] == ["TEST-BOX-NATIVE-GEOMETRY"]
+    assert [row["id"] for row in case["verifications"]] == ["VER-BOX-NATIVE-GEOMETRY"]
+    assert [row["id"] for row in case["specifications"]] == ["SPEC-BOX-GEOMETRY"]
+    with capsys.disabled():
+        print(f"Direct scope {query}: family={len(a.encode())}, direct={len(b.encode())} bytes")
+
+
 def test_source_and_parameterized_case_queries() -> None:
     source = "api/modeling/primitives3d/box.yml"
     context = source_context(ROOT, source)
