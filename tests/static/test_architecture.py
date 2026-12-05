@@ -1536,9 +1536,13 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary("forge.backend.core.execution", "forge.backend.mitcad")
     assert not _allowed_boundary("forge.backend.core.transport", "forge.ir.shape")
     assert not _allowed_boundary("forge.backend.core.contracts", "forge")
-    assert not _allowed_boundary("forge.backend.solidcraft.backend", "forge.backend.mitcad")
+    assert not _allowed_boundary(
+        "forge.backend.solidcraft.backend", "forge.backend.mitcad"
+    )
     assert not _allowed_boundary("forge.backend.mitcad.backend", "forge.frontend")
-    assert not _allowed_boundary("forge.backend.solidcraft.backend", "forge.model_compiler")
+    assert not _allowed_boundary(
+        "forge.backend.solidcraft.backend", "forge.model_compiler"
+    )
     assert not _allowed_boundary("forge.ir.shape", "forge.frontend")
     assert not _allowed_boundary("forge.ir.shape", "forge.backend")
     assert not _allowed_boundary("forge.shared.geometry", "forge.ir.shape")
@@ -1582,7 +1586,9 @@ def _allowed_boundary(module: str, imported: str) -> bool:
                 "forge.model_loader",
             )
     if belongs(module, "forge.ir"):
-        return imported != "forge" and not imports_any("forge.frontend", "forge.backend")
+        return imported != "forge" and not imports_any(
+            "forge.frontend", "forge.backend"
+        )
     if belongs(module, "forge.frontend"):
         return not imports_any("forge.backend", "forge.forge", "forge.model_compiler")
     if belongs(module, "forge.shared"):
