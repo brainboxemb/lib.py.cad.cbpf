@@ -19,6 +19,25 @@ Traceability must reduce effort, not create a documentation obligation
 for every file change. The primary output is better development decisions
 with less context gathering, not more pages, records or mappings.
 
+### Two explicit primary design goals (maintainer direction, 2026-12-05)
+
+1. **Optimize the documentation flow for AI agents.** An agent must
+   discover the relevant context with minimal search and context overhead,
+   make correct changes to the authoritative sources, and find the
+   appropriate executable proofs. Generated output is a valid and potentially
+   preferable first reading surface if it has precise, revision-aware
+   references to editable sources. The effective input/output format
+   (Markdown, YAML, JSON or a combination) is a design variable to evaluate,
+   not an assumption to settle by convention.
+2. **Optimize for a human library developer.** A developer must be able to
+   follow the same development process, audit the decisions and changes,
+   inspect the actual evidence, and independently reproduce or debug
+   failures. The workflow must remain usable without an AI agent.
+
+Model-author documentation is a separate supported reader view, not a
+substitute for either primary goal. Optimize the two flows against a common
+source of truth; neither should require a separately maintained contract.
+
 ## 2. Readers, tasks and entry points
 
 | Reader | First question | Entry / useful outcome |
@@ -136,6 +155,92 @@ a native build or internet access to obtain authored context.
 Observed evidence is an optional exact-revision enrichment, not a
 precondition. Unmapped and uncollected are distinct from failed.
 
+### 6.1 Generated developer documentation as an entry point
+
+Separate authoring format, normalized data and consumption format. A
+developer or agent may start at generated documentation instead of
+manually traversing the source tree. The generated developer view should
+be task-oriented (operation/family, architecture, failing test or change),
+with stable links into the source of each claim and explicit unknowns.
+
+Proposed information flow:
+
+    Authored API, architecture, SPEC/BKS/VER, code and tests
+                             |
+                 source-only extraction/validation
+                             |
+                 normalized revision-aware context
+                      /                       \
+       agent-oriented task view         human developer view
+       (MD / JSON / YAML to test)       (Markdown / Hugo)
+                      \                       /
+              exact editable source paths and symbols
+                             |
+                  change, tests and review
+                             |
+              qualified evidence (optional enrichment)
+
+The generated output is a read surface, not an edit surface. Each
+actionable item should identify its repository-relative source path,
+stable record or symbol and, when reliably resolved, line/range. Hosted
+links must use the exact source SHA rather than a mutable branch; local
+source links must lead to the actual working checkout. Do not invent
+backend or test links where mapping is missing. Distinguish accepted,
+candidate, stale and dirty context. A published accepted view can be
+used for orientation; before editing, reconcile with the current source
+and regenerate locally if necessary. Source-only context should remain
+usable offline and without Hugo, Pages, CAD or a prior qualification run.
+
+### 6.2 Format selection is an empirical design decision
+
+| Format | Candidate role | Risks to evaluate |
+| --- | --- | --- |
+| Markdown | Compact task-oriented narrative, rationale, examples and source links; readable by human and agent | Ambiguous structured relationships if parsed as prose; excess narrative |
+| YAML | Authored structured contracts where concise editing and meaningful diffs matter | Indentation, implicit typing, cross-file discovery, parser conventions |
+| JSON | Validated normalized data, exact IDs/links and predictable tool consumption | Repeated keys and punctuation, larger context in some representations, poor manual editing experience |
+| HTML/Hugo | Human navigation, disclosure, visual evidence and review | Theme/navigation noise when used as agent input, hosting freshness |
+
+Initial hypothesis: retain existing Markdown/YAML authorities; generate
+one normalized structured representation and project it into compact
+Markdown for reading and JSON for precise programmatic consumption.
+Evaluate a YAML task-view variant against equivalent information.
+Do not require all output formats or create a separate source registry.
+Markdown may also be the preferred agent output; structured JSON may
+be best for narrow queries. Measure by task success, not file extension.
+Use equal semantic content and ordering for format comparisons, then
+separately evaluate the benefit of task-specific filtering/progressive
+disclosure. Record actual tokenizer/model where measurable, output bytes,
+read calls, invalid interpretations, missed links and total task effort.
+Do not assert universal token savings or choose a serialization based
+solely on token count.
+
+### 6.3 Human audit and debugging journey
+
+Provide a coherent developer view of the actual process, not merely a
+verification table. A human must be able to navigate:
+
+- From issue and approved change to the precise contract delta and
+  preserved design constraints, then to the implementation diff.
+- From an API or functional clause to its implementation, backend
+  realization, verification criteria, example and concrete test case.
+- From a failed test or native observation back to the relevant contract,
+  test source, exact input, independent expected value, actual value and
+  available command/response/geometry evidence.
+- From a qualification outcome to source revision, runtime/version,
+  execution scope, exact case identity, run log/report and a supported
+  local reproduction command (or explicit missing prerequisites).
+- From an accepted milestone to the decision record and actual published
+  evidence; keep exploratory and stale evidence visibly distinct.
+
+Use the existing test ownership, Given/When/Then descriptions, runner
+options, source bindings, retained JUnit/IR/native evidence and step
+reports. Link available evidence rather than copying all logs into
+documentation; show missing evidence explicitly. Derive a reproducible
+command only from actual supported runner options. Never claim that a
+user can debug a backend dependency when its source mapping is unknown.
+The human must be able to inspect and run the same workflow without
+depending on an agent's explanation.
+
 ## 7. Integrate with the actual change workflow
 
 1. **Orient:** classify request (behavior, API, backend, internal
@@ -181,8 +286,15 @@ an internal-only refactor and an unmapped API to test restraint and
 honest unknowns. Agree expected impacted sources, obligations and
 preserved behavior independently before running the comparisons.
 
-Compare current AGENTS + manual repository discovery against the
-proposed entry point/context and, if useful, a family-layout mock-up.
+Compare current AGENTS + manual repository discovery against a
+generated-output-first flow, a direct-source-context flow and, if useful,
+a family-layout mock-up. Separately compare Markdown, YAML and JSON
+consumption of equivalent task context. Include a human audit task
+(trace one accepted change to contract, implementation, test and observed
+evidence) and a debugging task (diagnose a known failing or diagnostic
+case and identify an actual reproduction path). Record navigation steps,
+missing/ambiguous evidence and reproducibility in addition to agent
+metrics. Use both workflows as independent acceptance dimensions.
 Use equivalent starting context and tool access, independent attempts
 where available, same task scope and fixed evaluation rubric. Record
 read calls/files, retrieved tokens where measurable, time to usable
@@ -204,8 +316,9 @@ D0: review this design and task/authority model with the maintainer.
 D1: record the baseline walkthroughs and expected task answers.
 D2: prototype source-context and one developer entry point, no product
 schema, source relocation or mandatory gates.
-D3: evaluate manual and agent tasks; decide whether to adopt or revise
-layout, rationale and links. Review backend symbol mapping separately.
+D3: compare agent formats and starting surfaces, evaluate human audit
+and debugging tasks; decide whether to adopt or revise format, layout,
+rationale and links. Review backend symbol mapping separately.
 D4: after approval, formal controlled change integrates the successful
 workflow with existing AGENTS, developer docs and review/CI. Only
 migrate physical sources if pilot results justify it.
