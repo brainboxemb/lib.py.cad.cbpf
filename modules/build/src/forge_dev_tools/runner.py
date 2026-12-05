@@ -395,7 +395,14 @@ def _checks(
                 Check(
                     "dev_install",
                     "setup",
-                    (python, "-m", "pip", "install", str(step), *map(str, _tool_packages(root))),
+                    (
+                        python,
+                        "-m",
+                        "pip",
+                        "install",
+                        str(step),
+                        *map(str, _tool_packages(root)),
+                    ),
                     ("dev_env",),
                 ),
                 Check(
@@ -420,7 +427,11 @@ def _checks(
                         python,
                         "-m",
                         "mypy",
-                        *(("--explicit-package-bases",) if (root / "modules/build").is_dir() else ()),
+                        *(
+                            ("--explicit-package-bases",)
+                            if (root / "modules/build").is_dir()
+                            else ()
+                        ),
                         str(step / "src"),
                         *map(str, _tool_sources(root)),
                     ),
@@ -664,7 +675,14 @@ def _tool_packages(root: Path) -> tuple[Path, ...]:
         return (root / "tools",)
     return tuple(
         root / "modules" / name
-        for name in ("common", "verification", "documentation", "build", "archive", "pages")
+        for name in (
+            "common",
+            "verification",
+            "documentation",
+            "build",
+            "archive",
+            "pages",
+        )
     )
 
 

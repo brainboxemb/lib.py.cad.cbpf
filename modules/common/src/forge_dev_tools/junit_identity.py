@@ -1,5 +1,6 @@
 """Stable pytest/JUnit identity shared by verification and native execution."""
 
+
 def junit_identity(node: str) -> str:
     """Normalize a pytest node ID to its exact xunit2 identity."""
     path, name = node.split("::", 1)
