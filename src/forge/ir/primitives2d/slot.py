@@ -1,7 +1,7 @@
 """Straight and curved slot intent and initial geometric invariants."""
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from forge.ir.dimensions import dimension_dict, positive_scalar_dimension
@@ -64,7 +64,7 @@ class CurvedSlot2DIR(ProfileIR):
     center: tuple[float | ScalarIR, float | ScalarIR] | None = None
     through: tuple[float | ScalarIR, float | ScalarIR] | None = None
     end: tuple[float | ScalarIR, float | ScalarIR] | None = None
-    sweep: float | ScalarIR | None = None
+    sweep: float | ScalarIR | None = field(default=None, metadata={"unit_role": "deg"})
     position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
     def __post_init__(self) -> None:

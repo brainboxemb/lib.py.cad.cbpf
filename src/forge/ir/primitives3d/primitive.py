@@ -17,6 +17,10 @@ class PrimitiveGeometryIR(ABC):
     def half_extents(self) -> ScalarXYZ:
         """Return exact axis-aligned half extents as authored expressions."""
 
+    def local_cardinal_half_extents(self) -> ScalarXYZ | None:
+        """Return qualified local datum extents, never infer them from world bounds."""
+        return None
+
     def orientation_frame(self) -> Frame:
         """Return the authored orientation, independent of actual topology."""
         return Frame()

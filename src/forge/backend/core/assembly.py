@@ -57,7 +57,7 @@ def _collect_plan(
             inherited = poses[id(item.source)] if item.inherit_pose else Pose()
             poses[id(item)] = inherited
             copies.append(PlannedCopy(item, owner))
-            if id(item) not in explicit and inherited != Pose():
+            if id(item) not in explicit and inherited.matrix() != Pose().matrix():
                 placements.append(PlannedPlacement(item, inherited))
         elif isinstance(item, PlacementIR):
             pose = poses[id(item.target)].apply(item)

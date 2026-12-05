@@ -105,7 +105,9 @@ def test_first_editable_placement_keeps_exact_parameter_expression():
 
     assert planned.action is action
     assert planned.action.xyz[0] is spacing
-    assert planned.pose.position == (30, 0, 0)
+    assert planned.pose.position[0] is spacing
+    assert planned.pose.position[1:] == (0, 0)
+    assert planned.pose.matrix()[0][3] == 30
 
 
 def test_fresh_instance_does_not_inherit_source_pose():
@@ -151,7 +153,8 @@ def test_fresh_instance_after_editable_source_has_independent_expression():
     second = PlacementIR(fresh, "at", (fresh_x, 0, 0))
     plan = plan_assembly((part, first, fresh, second))
     assert [item.action for item in plan.placements] == [first, second]
-    assert [item.pose.position for item in plan.placements] == [
-        (30, 0, 0),
-        (60, 0, 0),
-    ]
+    assert plan.placements[0].pose.position[0] is first_x
+    assert plan.placements[1].pose.position[0] is fresh_x
+    assert [
+        tuple(row[3] for row in item.pose.matrix()[:3]) for item in plan.placements
+    ] == [(30, 0, 0), (60, 0, 0)]

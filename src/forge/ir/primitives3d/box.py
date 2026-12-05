@@ -36,6 +36,10 @@ class BoxIR(PrimitiveGeometryIR):
             scale_scalar(self.height, 0.5),
         )
 
+    def local_cardinal_half_extents(self) -> ScalarXYZ:
+        """Return local box supports; the authored axes are Cartesian."""
+        return self.half_extents()
+
     def to_dict(self) -> dict[str, object]:
         """Return the box inspection representation."""
         return {
