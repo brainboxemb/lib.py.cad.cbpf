@@ -30,3 +30,6 @@ specifications:
   - id: SPEC-PRES-SCOPE
     refines: [REQ-012, REQ-016]
     statement: "Reject component defaults on unsupported multi-result body roots instead of guessing a target identity."
+  - id: SPEC-PRES-IMMUTABLE-FACTORY
+    refines: [REQ-016]
+    statement: "Factory-level material and appearance assignment creates an immutable callable definition variant without geometry authoring or mutation of the original. Equivalent variants may share compatible local definitions; distinct presentation remains separate."

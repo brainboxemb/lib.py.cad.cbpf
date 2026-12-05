@@ -57,6 +57,11 @@ class CylinderIR(PrimitiveGeometryIR):
             ),
         )
 
+    def local_cardinal_half_extents(self) -> ScalarXYZ:
+        """Return radial and axial supports before applying the authored axis."""
+        radius = scale_scalar(self.diameter, 0.5)
+        return radius, radius, scale_scalar(self.height, 0.5)
+
     def orientation_frame(self) -> Frame:
         """Return the authored axial orientation."""
         axis = Axis(self.axis) if isinstance(self.axis, str) else self.axis

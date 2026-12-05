@@ -19,6 +19,7 @@ on:
       - "docs/dhf/specifications/**"
       - "docs/dhf/verification/**"
       - "docs/dhf/requirements/**"
+      - "docs/dhf/architecture/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -52,6 +53,8 @@ jobs:
           extended: true
       - name: Install only documentation and Pages dependencies
         run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Verify exact and stale developer evidence rendering (no CAD)
+        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py
       - name: Build current templates from source only (no history or CAD)
         shell: bash
         run: |
@@ -60,13 +63,20 @@ jobs:
           cp -R modules/pages/tests/fixtures/current-content/. build/site/content/
           python -m forge_dev_tools.pages.specification_preview --root . \
             --out build/site/content/candidate-specification-preview \
-            --data-out build/site/data --repository "$GITHUB_REPOSITORY"
+            --data-out build/site/data --repository "$GITHUB_REPOSITORY" --developer-preview
           python -m forge_dev_tools.pages.site_build --site site --build build/site --current-only
           python -m forge_dev_tools.pages.chapter_audit \
             --data build/site/data --public build/site/public \
             --chapters site/current/data/forge/specification_chapters.yml \
             --base-path "/${GITHUB_REPOSITORY#*/}/"
           test -f build/site/public/candidate-specification-preview/specifications/solid-modeling/index.html
+          test -f build/site/public/candidate-specification-preview/developer/topics/primitives3d-box/index.html
+          grep -Fq "SPEC-BOX-DIMENSIONS" build/site/public/candidate-specification-preview/developer/topics/primitives3d-box/index.html
+          grep -Fq "TEST-BOX-NATIVE-GEOMETRY" build/site/public/candidate-specification-preview/developer/tests/index.html
+          python -m forge_dev_tools.pages.link_audit \
+            --root build/site/public \
+            --subtree candidate-specification-preview/developer \
+            --base-path "/${GITHUB_REPOSITORY#*/}/"
           python -m forge_dev_tools.pages.link_audit \
             --root build/site/public \
             --subtree candidate-specification-preview/specifications \
@@ -138,6 +148,14 @@ jobs:
               --candidate "build/site/public/${prefix}specifications" \
               --data "build/site/data/forge/modeling/$lane.json"
           done
+      - name: Preview published baseline navigation from already fetched evidence
+        if: github.event_name == 'pull_request'
+        run: python -m forge_dev_tools.published_evidence --build-ref refs/remotes/origin/build/dev --out build/baseline-preview
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: published-baseline-preview
+          path: build/baseline-preview/
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview

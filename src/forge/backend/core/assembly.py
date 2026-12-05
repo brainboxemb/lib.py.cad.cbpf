@@ -54,10 +54,10 @@ def _collect_plan(
         elif isinstance(item, OccurrenceIR):
             # A linked copy inherits the logical source pose at this point,
             # independent of its later native creation or source movement.
-            inherited = poses[id(item.source)]
+            inherited = poses[id(item.source)] if item.inherit_pose else Pose()
             poses[id(item)] = inherited
             copies.append(PlannedCopy(item, owner))
-            if id(item) not in explicit and inherited != Pose():
+            if id(item) not in explicit and inherited.matrix() != Pose().matrix():
                 placements.append(PlannedPlacement(item, inherited))
         elif isinstance(item, PlacementIR):
             pose = poses[id(item.target)].apply(item)

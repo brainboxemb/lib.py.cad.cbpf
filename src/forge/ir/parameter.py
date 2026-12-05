@@ -3,7 +3,7 @@
 import math
 from dataclasses import dataclass
 
-from forge.ir.scalar import LiteralIR, ScalarIR
+from forge.ir.scalar import BinaryIR, FunctionIR, LiteralIR, NegateIR, ScalarIR
 from forge.shared.diagnostics import ForgeError
 
 
@@ -97,3 +97,29 @@ def unit_from_name(name: str) -> str | None:
     if suffix in ("count", "ratio"):
         return ""
     return suffix if suffix in _UNIT_SCALE else None
+
+
+def same_scalar_expression(a: float | ScalarIR, b: float | ScalarIR) -> bool:
+    """Compare authored expressions, including exact named declaration identity."""
+    if isinstance(a, ParameterIR) or isinstance(b, ParameterIR):
+        return a is b
+    if isinstance(a, BinaryIR) and isinstance(b, BinaryIR):
+        return (
+            a.operator == b.operator
+            and same_scalar_expression(a.left, b.left)
+            and same_scalar_expression(a.right, b.right)
+        )
+    if isinstance(a, NegateIR) and isinstance(b, NegateIR):
+        return same_scalar_expression(a.operand, b.operand)
+    if isinstance(a, FunctionIR) and isinstance(b, FunctionIR):
+        return (
+            a.name == b.name
+            and len(a.arguments) == len(b.arguments)
+            and all(
+                same_scalar_expression(x, y)
+                for x, y in zip(a.arguments, b.arguments, strict=True)
+            )
+        )
+    if isinstance(a, (LiteralIR, DimensionedLiteralIR)):
+        return type(a) is type(b) and a == b
+    return not isinstance(a, ScalarIR) and not isinstance(b, ScalarIR) and a == b

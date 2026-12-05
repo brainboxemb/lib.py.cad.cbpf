@@ -18,6 +18,20 @@ description: |
   Defaults, overrides and constructors preserve member identity. Only the
   selected branch authors features; no native enum parameter is created.
   Optional decorator name sets the definition name; invocation name sets the occurrence label.
+  The decorated callable also exposes instance(), with_material(Material), and
+  with_appearance(color). Repeated instance() calls with compatible arguments
+  and presentation in one authoring owner share one definition; every fresh
+  occurrence starts at identity. copy() instead inherits the source pose.
+  Ordinary Part() calls remain independent definitions. Literal types, defaults,
+  immutable tuples, enums and symbolic binding identities are significant;
+  mutable/custom arguments and variadic constructors are not reusable instance
+  inputs. Explicit model = Part.instance(...) (also imported or variant roots)
+  retains editable parameter binding. A selected standalone editable root is
+  authored independently of any earlier fixed instance.
+  Factory presentation methods return new callable variants without building
+  geometry or mutating the original. Factory colors accept opaque #RRGGBB and
+  Red/Blue (case-insensitive). Completed Component methods retain their original
+  pre-exposure behavior. Separate presentation variants are separate definitions.
 usage:
   - description: Declare and author a bracket.
     code: |
@@ -29,6 +43,18 @@ usage:
               return Box(60, 40, 10)
 
       Bracket()
+  - description: Reuse an immutable red definition with independent placements.
+    code: |
+      from forge import Box, component
+
+      @component
+      class Part:
+          def build(self):
+              return Box(10, 6, 4)
+
+      RedPart = Part.with_appearance("Red")
+      left = RedPart.instance().at(x=-40)
+      right = RedPart.instance().at(x=40)
 parameters:
   - {name: cls, type: "type | None", default: null, description: Model class with build().}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional definition name.}
@@ -41,3 +67,27 @@ examples:
   - name: Editable class-based plate
     file: examples/component_parameter_model/model.py
     expected_file: examples/component_parameter_model/expected-ir.yml
+  - name: Explicit fresh instances
+    code: |
+      from forge import Box, component
+
+      @component
+      class Part:
+          def build(self):
+              return Box(10, 6, 4)
+
+      RedPart = Part.with_appearance("Red")
+      left = RedPart.instance().at(x=-40)
+      right = RedPart.instance().at(x=40)
+    expected:
+      type: model
+      objects:
+        - type: component
+          name: Part
+          objects:
+            - geometry: {type: box, length: 10, width: 6, height: 4}
+              position: [0, 0, 0]
+          appearance: "#FF0000"
+        - {type: placement, target: 0, operation: at, xyz: [-40, 0, 0]}
+        - {type: occurrence, source: 0, inherit_pose: false}
+        - {type: placement, target: 2, operation: at, xyz: [40, 0, 0]}

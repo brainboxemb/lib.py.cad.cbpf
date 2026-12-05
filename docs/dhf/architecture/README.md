@@ -182,3 +182,24 @@ or CAD command framework is introduced. See [Change 0198](../changes/0198-generi
 ## S99 assembly realization order
 
 The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See [Change 0202](../changes/0202-assembly-execution-planning.md).
+
+## S101 backend operation ownership (M2)
+
+Change 0210 separates native planning families (patterns, modifiers, rigid transforms, Booleans and standalone sketch features) from ShapeTranslator's one dependency and copy coordinator. The immutable plan DTOs retain their original aliases and metadata. One narrow per-plan context exposes the exact dependencies, prior indices and native emission; no global registry, duplicate history state or runtime query in a translator. The positive direct-primitive eligibility is equivalent over the validated neutral ShapeIR union; the registered primitive translator remains the capability owner. S99/S100 assembly planning and instance semantics are not changed.
+
+SolidCraft results.py owns standard immutable BodyResponse normalization and pure ValidatedTransition checks. The executor alone performs native commands and demanded independent owner/topology/feature observations. Exact body effects and feature identity are validated before the neutral BodyExecution ledger records them together; rejected local transitions do not partially record a feature. Existing native name, owner and mirror-removal policies remain. The native document is not a transaction and a failed native reply is not a rollback guarantee. Feature-ID domains are preserved, including the legacy pattern exception; no new native capability is asserted. See Change 0210 and compact unit contracts in tests/unit/backend/test_native_result_contracts.py and test_atomic_operation_commit.py. REQ-002/008/012/014/024/027 remain the governing requirements.
+
+
+## S102 neutral geometry and parameter ownership (M3)
+
+Change 0212 consolidates the symbolic occurrence Pose used by both the authored relative resolver and backend-neutral assembly planning; evaluation stays at numeric matrix/inspection boundaries. Copy chronology, fresh identity and native editable guards are preserved. Direct relative snapshots must agree with the prior validated owner prefix, including exact parameter declaration identity and derived rotation. This is validation of existing intent, not a live constraint solver.
+
+Qualified primitive support is separate from world-axis bounds and from native observed topology. Anchor owns cardinal directions, Frame owns cardinal orientation, and Box/Cylinder/Sphere own local support extents. Extrude owns signed authored interval and exact profile-side extent; Loft owns section-axis support. Reference retains closed history eligibility/resolution and the literal-only direct primitive inspection boundary. Scalar coordinate arithmetic is shared but preserves the two existing near-cardinal coefficient policies. Backend observed-face and through-cut capability checks remain explicit and independent.
+
+Existing dataclass fields declare exceptional dimension roles; generic parameter traversal uses object identity and role with cycle checks, preserving declaration identity, order and unit conflict rules. No new public modeling API, IR fields or adapter capability. REQ-001/002/003/010/011/013/017; exact source and native qualification required.
+
+## S103 residual family and component ownership (M4 candidate)
+
+Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.
+
+Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See [Change 0213](../changes/0213-residual-family-and-component-ownership.md); qualification pending.

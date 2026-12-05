@@ -1,0 +1,138 @@
+"""Exercise the actual Hugo evidence join with isolated synthetic inputs."""
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[3]
+SHA = "a" * 40
+SOURCE = "tests/test_demo.py"
+
+
+@pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
+def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
+    """Matching formal and diagnostic cases render; stale or mismapped do not."""
+    (tmp_path / "hugo.toml").write_text('baseURL = "https://example.invalid/"\n')
+    layouts = tmp_path / "layouts"
+    layouts.mkdir()
+    (layouts / "page.html").write_text("{{ .Content }}")
+    (layouts / "_default").mkdir()
+    (layouts / "_default/single.html").write_text("{{ .Content }}")
+    for relative in (
+        "shortcodes/forge-developer-test-module.html",
+        "partials/forge/developer-provenance.html",
+        "partials/forge/developer-observed.html",
+        "partials/forge/developer-case.html",
+    ):
+        target = layouts / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "site/current/layouts" / relative, target)
+    data = {
+        "source_sha": SHA,
+        "step": "step0102",
+        "repository_url": "https://github.com/example/repo",
+        "test_modules": {
+            "demo": {
+                "source": SOURCE,
+                "definitions": [
+                    _definition("test_formal", "TEST-DEMO", 12),
+                    _definition("test_wrong", "TEST-WRONG", 20),
+                    _definition("test_diagnostic", None, 25),
+                ],
+            }
+        },
+    }
+    observed = {
+        "source_sha": SHA,
+        "source_clean": True,
+        "exploratory": False,
+        "tests": [
+            {
+                "id": "TEST-DEMO",
+                "source": SOURCE,
+                "function": "test_formal",
+                "line": 12,
+                "cases": [_case("test_formal", "formal")],
+            },
+            {
+                "id": "TEST-WRONG",
+                "source": SOURCE,
+                "function": "test_wrong",
+                "line": 21,
+                "cases": [_case("test_wrong", "wrong-line")],
+            },
+        ],
+        "diagnostic_cases": [
+            _case("test_diagnostic[a]", "diagnostic-a"),
+            _case("test_diagnostic[b]", "diagnostic-b"),
+        ],
+    }
+    for lane in ("dev", "candidate"):
+        developer = {
+            **data,
+            "accepted_baseline": {
+                "step": "step0101",
+                "source_sha": "b" * 40,
+                "relationship": "historical-only",
+                "manifest_link": "https://example.invalid/baseline/manifest.json",
+                "verification_link": "https://example.invalid/baseline/verification.json",
+                "index_link": "https://example.invalid/baseline/index.json",
+            },
+        }
+        for kind, value in (
+            ("developer", developer),
+            (
+                "modeling",
+                {
+                    "source_sha": SHA if lane == "dev" else "b" * 40,
+                    "verification": observed,
+                },
+            ),
+        ):
+            target = tmp_path / f"data/forge/{kind}/{lane}.json"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(value))
+        page = tmp_path / f"content/{lane}/test-modules/demo/index.md"
+        page.parent.mkdir(parents=True)
+        page.write_text(
+            "---\ntitle: Demo\n"
+            f"developerLane: {lane}\n"
+            "moduleID: demo\n---\n\n"
+            "{{< forge-developer-test-module >}}\n"
+        )
+    subprocess.run(["hugo", "--source", str(tmp_path)], check=True)
+    public = tmp_path / "public"
+    exact = (public / "dev/test-modules/demo/index.html").read_text()
+    stale = (public / "candidate/test-modules/demo/index.html").read_text()
+    for name in ("formal", "diagnostic-a", "diagnostic-b"):
+        assert f"https://example.invalid/trace/{name}.json" in exact
+        assert f"https://example.invalid/trace/{name}.json" not in stale
+    assert "https://example.invalid/trace/wrong-line.json" not in exact
+    assert "No matching observed cases" in stale
+    assert "Historical evidence only; not qualification" in stale
+    assert "https://example.invalid/baseline/manifest.json" in stale
+    assert "https://example.invalid/baseline/index.json" in stale
+
+
+def _definition(name: str, logical: str | None, line: int) -> dict[str, Any]:
+    return {
+        "function": name,
+        "logical_id": logical,
+        "line": line,
+        "owner": "backend",
+        "scope": "primary",
+        "documentation_status": "documented",
+    }
+
+
+def _case(node: str, label: str) -> dict[str, Any]:
+    return {
+        "nodeid": f"{SOURCE}::{node}",
+        "status": "passed",
+        "native": True,
+        "artifacts": [{"link": f"https://example.invalid/trace/{label}.json"}],
+    }

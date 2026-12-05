@@ -23,3 +23,13 @@ already exist and use normalized revision-bound modeling data.
 - No CAD, historical source/evidence, API or modeling changes. Do not
   remove detailed family Markdown in this slice. Accept after exact
   primary, module and both Hugo previews pass; only then policy squash.
+
+## S103 reconciliation (2026-12-05)
+
+Reapplied the original eleven-file matrix/guide scope to accepted dev
+bdb0dee2 after #505, #514 and #515. All original modified-file hunks
+matched uniquely; the generated developer guides, evidence provenance,
+and current infrastructure were retained. No modeling change. Return to
+draft for current-only and complete Pages previews before exact full
+qualification. S104 modeling work remains independent; refresh at its
+next compatible acceptance boundary.

@@ -1,7 +1,6 @@
 """Deterministic authored datum placement, without native handles or a solver."""
 
 import math
-from dataclasses import dataclass
 from typing import Literal, cast
 
 from forge.ir.component import (
@@ -13,15 +12,21 @@ from forge.ir.component import (
     RelativePlacementIR,
     definition_of,
 )
-from forge.ir.coordinates import ScalarValue, ScalarXYZ
-from forge.ir.primitives3d import BoxIR, CylinderIR, SphereIR
-from forge.ir.scalar import add_scalar, scalar_value, scale_scalar
+from forge.ir.coordinates import (
+    ScalarXYZ,
+    add_xyz,
+    project_xyz,
+    rotate_vector,
+    rotate_xyz,
+    scale_xyz,
+    subtract_xyz,
+)
+from forge.ir.parameter import same_scalar_expression
+from forge.ir.pose import Pose
 from forge.ir.shape import BodyMoveIR, BodyRenameIR, BodyRotateIR, Reference
 from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry.frame import XYZ, Frame, dot
 from forge.shared.geometry.rotation import Matrix3, multiply, rotation_matrix
-
-_IDENTITY: Matrix3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 
 
 def resolve_relative(
@@ -46,61 +51,59 @@ def resolve_relative(
             abs(dot(target_basis.z, child_basis.z)), 1, rel_tol=0, abs_tol=1e-9
         ):
             raise _invalid("Alignment requires parallel datum planes.")
-        delta = _project(_subtract(target_point, child_point), target_basis.z)
-        position = _add(root_pose.position, _scale(delta, target_basis.z))
+        delta = project_xyz(subtract_xyz(target_point, child_point), target_basis.z)
+        position = add_xyz(root_pose.position, scale_xyz(delta, target_basis.z))
         return PlacementIR(root, "at", position, relative=relative)
 
     if child.anchor.value != "bottom":
         raise _invalid("Surface placement requires a local bottom datum.")
     x, y = relative.offset
-    desired = _add(
+    desired = add_xyz(
         target_point,
-        _add(_scale(x, target_basis.x), _scale(y, target_basis.y)),
+        add_xyz(scale_xyz(x, target_basis.x), scale_xyz(y, target_basis.y)),
     )
     mated = target_basis.mated()
     delta_rotation = multiply(_basis(mated), _transpose(_basis(child_basis)))
     rotation = multiply(delta_rotation, root_pose.rotation)
-    lever = _subtract(child_point, root_pose.position)
-    position = _subtract(desired, _rotate(delta_rotation, lever))
+    lever = subtract_xyz(child_point, root_pose.position)
+    position = subtract_xyz(desired, rotate_xyz(delta_rotation, lever))
     return PlacementIR(root, "at", position, _euler(rotation), relative=relative)
 
 
-@dataclass(frozen=True)
-class _Pose:
-    position: ScalarXYZ = (0, 0, 0)
-    rotation: Matrix3 = _IDENTITY
-
-    def apply(self, action: PlacementIR) -> "_Pose":
-        if action.operation == "move":
-            return _Pose(_add(self.position, action.xyz), self.rotation)
-        if action.operation == "rotate":
-            x, y, z = (scalar_value(value) for value in action.xyz)
-            return _Pose(
-                self.position, multiply(rotation_matrix((x, y, z)), self.rotation)
-            )
-        return _Pose(
-            action.xyz,
-            self.rotation
-            if action.rotation is None
-            else rotation_matrix(action.rotation),
-        )
-
-    def compose(self, child: "_Pose") -> "_Pose":
-        return _Pose(
-            _add(self.position, _rotate(self.rotation, child.position)),
-            multiply(self.rotation, child.rotation),
-        )
+def validate_relative_snapshot(
+    action: PlacementIR, objects: tuple[OwnerObject, ...]
+) -> None:
+    """Require derived placement to agree with its exact authored datum history."""
+    assert action.relative is not None
+    expected = resolve_relative(action.relative, objects)
+    if action.target is not expected.target or not all(
+        same_scalar_expression(a, b)
+        for a, b in zip(action.xyz, expected.xyz, strict=True)
+    ):
+        raise _invalid("Relative datum snapshot has inconsistent coordinates.")
+    if action.rotation is None or expected.rotation is None:
+        if action.rotation is not expected.rotation:
+            raise _invalid("Relative datum snapshot has inconsistent rotation.")
+    else:
+        actual_matrix = rotation_matrix(action.rotation)
+        expected_matrix = rotation_matrix(expected.rotation)
+        if any(
+            not math.isclose(a, b, rel_tol=0, abs_tol=1e-8)
+            for actual, wanted in zip(actual_matrix, expected_matrix, strict=True)
+            for a, b in zip(actual, wanted, strict=True)
+        ):
+            raise _invalid("Relative datum snapshot has inconsistent rotation.")
 
 
-def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, _Pose]:
-    poses: dict[int, _Pose] = {}
+def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, Pose]:
+    poses: dict[int, Pose] = {}
     for item in objects:
         if isinstance(item, ComponentIR):
-            poses[id(item)] = _Pose()
+            poses[id(item)] = Pose()
         elif isinstance(item, OccurrenceIR):
             if id(item.source) not in poses:
                 raise _invalid("Linked datum occurrence must retain its source.")
-            poses[id(item)] = poses[id(item.source)]
+            poses[id(item)] = poses[id(item.source)] if item.inherit_pose else Pose()
         elif isinstance(item, PlacementIR):
             if id(item.target) not in poses:
                 raise _invalid("Missing earlier occurrence placement.")
@@ -109,17 +112,17 @@ def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, _Pose]:
 
 
 def _world_datum(
-    datum: OccurrenceDatum, poses: dict[int, _Pose]
+    datum: OccurrenceDatum, poses: dict[int, Pose]
 ) -> tuple[ScalarXYZ, Frame]:
     pose = poses[id(datum.path[0])]
     for parent, child in zip(datum.path, datum.path[1:], strict=False):
         local = _owner_poses(definition_of(parent).objects)
         pose = pose.compose(local[id(child)])
     point, basis = _local_datum(datum)
-    return _add(pose.position, _rotate(pose.rotation, point)), Frame(
-        x=_rotate_vector(pose.rotation, basis.x),
-        y=_rotate_vector(pose.rotation, basis.y),
-        z=_rotate_vector(pose.rotation, basis.z),
+    return add_xyz(pose.position, rotate_xyz(pose.rotation, point)), Frame(
+        x=rotate_vector(pose.rotation, basis.x),
+        y=rotate_vector(pose.rotation, basis.y),
+        z=rotate_vector(pose.rotation, basis.z),
     )
 
 
@@ -131,25 +134,16 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
     reference = Reference(datum.shape, name)
     geometry = datum.shape.geometry
     if reference.is_extrusion_datum or isinstance(
-        geometry, (BoxIR, BodyMoveIR, BodyRotateIR, BodyRenameIR)
+        geometry, (BodyMoveIR, BodyRotateIR, BodyRenameIR)
     ):
-        # The existing authored extrusion datum resolver also handles Box
-        # and supported rigid history. Do not invent bounds for other shapes.
+        # Rigid history retains its existing qualified authored datum policy.
         return reference.extrusion_datum()
-    if isinstance(geometry, CylinderIR):
-        size = geometry.height if datum.anchor.vector[2] else geometry.diameter
-    elif isinstance(geometry, SphereIR):
-        size = scale_scalar(geometry.radius, 2)
-    else:
+    support = reference.primitive_datum()
+    if support is None:
         raise _invalid(
             "Datum requires supported authored primitive or extrusion geometry."
         )
-    basis = reference.orientation_frame()
-    point = _add(
-        datum.shape.primitive_center_coordinates(),
-        _scale(scale_scalar(size, 0.5), basis.z),
-    )
-    return point, basis
+    return support
 
 
 def _basis(frame: Frame) -> Matrix3:
@@ -178,55 +172,6 @@ def _euler(matrix: Matrix3) -> XYZ:
     ):
         raise _invalid("Cannot express datum orientation as a proper rigid rotation.")
     return angles
-
-
-def _factor(value: float) -> float:
-    for exact in (-1.0, 0.0, 1.0):
-        if math.isclose(value, exact, abs_tol=1e-12, rel_tol=0):
-            return exact
-    return value
-
-
-def _add(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
-    return add_scalar(a[0], b[0]), add_scalar(a[1], b[1]), add_scalar(a[2], b[2])
-
-
-def _subtract(a: ScalarXYZ, b: ScalarXYZ) -> ScalarXYZ:
-    return (
-        add_scalar(a[0], scale_scalar(b[0], -1)),
-        add_scalar(a[1], scale_scalar(b[1], -1)),
-        add_scalar(a[2], scale_scalar(b[2], -1)),
-    )
-
-
-def _scale(value: ScalarValue, direction: XYZ) -> ScalarXYZ:
-    x, y, z = direction
-    return (
-        scale_scalar(value, _factor(x)),
-        scale_scalar(value, _factor(y)),
-        scale_scalar(value, _factor(z)),
-    )
-
-
-def _project(point: ScalarXYZ, direction: tuple[float, ...]) -> ScalarValue:
-    x, y, z = (
-        scale_scalar(value, _factor(factor))
-        for value, factor in zip(point, direction, strict=True)
-    )
-    return add_scalar(add_scalar(x, y), z)
-
-
-def _rotate(matrix: Matrix3, point: ScalarXYZ) -> ScalarXYZ:
-    return (
-        _project(point, matrix[0]),
-        _project(point, matrix[1]),
-        _project(point, matrix[2]),
-    )
-
-
-def _rotate_vector(matrix: Matrix3, vector: XYZ) -> XYZ:
-    x, y, z = _rotate(matrix, vector)
-    return scalar_value(x), scalar_value(y), scalar_value(z)
 
 
 def _invalid(message: str) -> ForgeError:

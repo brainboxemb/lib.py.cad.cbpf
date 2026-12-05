@@ -2,23 +2,28 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 from functools import wraps
 from inspect import signature
 from types import TracebackType
-from typing import TypeVar, overload
+from typing import Protocol, TypeVar, cast, overload
 
 from forge.frontend.authoring import (
     active_owner_roots,
+    atomic_registration,
     collect_component,
+    find_definition,
     register,
     register_placement,
+    remember_definition,
     require_copy_source,
     require_final_configuration,
 )
 from forge.frontend.components.parameters import (
+    Declaration,
+    instance_arguments,
     instantiate_component,
     mark_component_factory,
     take_root_binding,
@@ -34,7 +39,6 @@ from forge.ir.component import (
     ComponentIR,
     OccurrenceDatum,
     OccurrenceIR,
-    OwnerObject,
     PlacementIR,
     RelativePlacementIR,
     definition_of,
@@ -223,8 +227,6 @@ class Component:
         child: OccurrenceDatum | None = None,
     ) -> Component:
         """Place a local bottom datum on another occurrence, without a joint."""
-        if child is None:
-            child = self.datum(Anchor.BOTTOM)
         _relative_place(self, "on", target, child, x, y)
         return self
 
@@ -327,10 +329,14 @@ class Occurrence:
     """A distinct placement of an existing component definition."""
 
     def __init__(
-        self, _source: ComponentIR | OccurrenceIR, name: str | None = None
+        self,
+        _source: ComponentIR | OccurrenceIR,
+        name: str | None = None,
+        *,
+        inherit_pose: bool = True,
     ) -> None:
         """Initialize an occurrence from its internal source intent."""
-        self._intent = OccurrenceIR(_source, name)
+        self._intent = OccurrenceIR(_source, name, inherit_pose)
 
     def __add__(self, other: Component | Occurrence) -> Assembly:
         """Compose independent sibling instances without fusing material."""
@@ -366,8 +372,6 @@ class Occurrence:
         child: OccurrenceDatum | None = None,
     ) -> Occurrence:
         """Place a local bottom datum on another occurrence, without a joint."""
-        if child is None:
-            child = self.datum(Anchor.BOTTOM)
         _relative_place(self, "on", target, child, x, y)
         return self
 
@@ -529,18 +533,18 @@ class ChildReference:
 
 
 @overload
-def component(cls: type) -> Callable[..., Component]: ...
+def component(cls: type) -> ComponentFactory[Component]: ...
 
 
 @overload
 def component(
     *, name: str | None = None
-) -> Callable[[type], Callable[..., Component]]: ...
+) -> Callable[[type], ComponentFactory[Component]]: ...
 
 
 def component(
     cls: type | None = None, *, name: str | None = None
-) -> Callable[..., Component] | Callable[[type], Callable[..., Component]]:
+) -> ComponentFactory[Component] | Callable[[type], ComponentFactory[Component]]:
     """Turn a class with build() into a component authoring factory.
 
     Args:
@@ -559,18 +563,18 @@ def component(
 
 
 @overload
-def assembly(cls: type) -> Callable[..., Assembly]: ...
+def assembly(cls: type) -> ComponentFactory[Assembly]: ...
 
 
 @overload
 def assembly(
     *, name: str | None = None
-) -> Callable[[type], Callable[..., Assembly]]: ...
+) -> Callable[[type], ComponentFactory[Assembly]]: ...
 
 
 def assembly(
     cls: type | None = None, *, name: str | None = None
-) -> Callable[..., Assembly] | Callable[[type], Callable[..., Assembly]]:
+) -> ComponentFactory[Assembly] | Callable[[type], ComponentFactory[Assembly]]:
     """Turn a class with build() into a reusable named assembly factory.
 
     Args:
@@ -589,11 +593,70 @@ def assembly(
 
 
 _ComponentT = TypeVar("_ComponentT", bound=Component)
+_FactoryT = TypeVar("_FactoryT", bound=Component, covariant=True)
+
+
+class ComponentFactory(Protocol[_FactoryT]):
+    """Callable decorated definition with explicit instance and variant methods."""
+
+    def __call__(
+        self, *args: object, name: str | None = None, **kwargs: object
+    ) -> _FactoryT:
+        """Create an independent definition using the existing constructor."""
+        ...
+
+    def instance(
+        self, *args: object, name: str | None = None, **kwargs: object
+    ) -> _FactoryT | Occurrence:
+        """Create a fresh identity occurrence of a compatible local definition."""
+        ...
+
+    def with_material(self, material: MaterialIR) -> ComponentFactory[_FactoryT]:
+        """Return a definition variant without creating geometry."""
+        ...
+
+    def with_appearance(self, color: str) -> ComponentFactory[_FactoryT]:
+        """Return a definition variant with a normalized display color."""
+        ...
+
+
+def ordered_occurrence_roots(
+    roots: Iterable[object],
+    *,
+    selected: tuple[Component | Occurrence, ...] | None = None,
+) -> tuple[ComponentIR | OccurrenceIR | PlacementIR, ...]:
+    """Read completed occurrence roots and their actions in authored order."""
+    ordered = tuple(roots)
+    chosen: dict[int, ComponentIR | OccurrenceIR] = {}
+    if selected is not None:
+        handles = {id(obj): obj for obj in ordered}
+        for member in selected:
+            if handles.get(id(member)) is not member:
+                raise ForgeError(
+                    "INVALID_ASSEMBLY_MEMBER",
+                    "Select assembly members in the active design root.",
+                    "model_load",
+                )
+            chosen[id(member)] = member.to_ir()
+    targets = {id(intent) for intent in chosen.values()}
+    objects: list[ComponentIR | OccurrenceIR | PlacementIR] = []
+    for obj in ordered:
+        if isinstance(obj, PlacementIR):
+            if selected is None or id(obj.target) in targets:
+                objects.append(obj)
+        elif selected is not None:
+            if id(obj) in chosen:
+                objects.append(chosen[id(obj)])
+        elif isinstance(obj, Component) and obj._intent is not None:
+            objects.append(obj._intent)
+        elif isinstance(obj, Occurrence):
+            objects.append(obj.to_ir())
+    return tuple(objects)
 
 
 def _component_factory(
     cls: type, definition_name: str | None, owner_type: type[_ComponentT]
-) -> Callable[..., _ComponentT]:
+) -> ComponentFactory[_ComponentT]:
     if not isinstance(cls, type) or not callable(getattr(cls, "build", None)):
         raise ForgeError(
             "INVALID_COMPONENT_CLASS",
@@ -608,20 +671,88 @@ def _component_factory(
             "model_definition",
         )
 
+    return _definition_variant(cls, definition_name, owner_type, object())
+
+
+def _definition_variant(
+    cls: type,
+    definition_name: str | None,
+    owner_type: type[_ComponentT],
+    identity: object,
+    material: MaterialIR | None = None,
+    appearance: str | None = None,
+) -> ComponentFactory[_ComponentT]:
+    def build(
+        args: tuple[object, ...],
+        kwargs: dict[str, object],
+        name: str | None,
+        declare: Declaration | None,
+    ) -> _ComponentT:
+        part = owner_type(definition_name or cls.__name__, occurrence_name=name)
+        with part:
+            model = instantiate_component(cls, args, kwargs, declare)
+            part._validate_build_result(model.build())
+        if material is not None:
+            part.with_material(material)
+        if appearance is not None:
+            part.with_appearance(appearance)
+        return part
+
     @wraps(cls, updated=())
     def factory(
         *args: object, name: str | None = None, **kwargs: object
     ) -> _ComponentT:
-        part = owner_type(definition_name or cls.__name__, occurrence_name=name)
-        with part:
-            instance = instantiate_component(
-                cls, args, kwargs, take_root_binding(factory)
+        return build(args, kwargs, name, take_root_binding(factory))
+
+    def instance(
+        *args: object, name: str | None = None, **kwargs: object
+    ) -> _ComponentT | Occurrence:
+        if active_sketch() is not None:
+            raise ForgeError(
+                "INVALID_COMPONENT_CONTEXT",
+                "Instantiate components outside a Sketch.",
+                "model_definition",
             )
-            part._validate_build_result(instance.build())
+        key = (identity, material, appearance, *instance_arguments(cls, args, kwargs))
+        declare = take_root_binding(instance)
+        source = find_definition(key) if declare is None else None
+        if source is not None:
+            assert isinstance(source, Component)
+            require_copy_source(source)
+            result = Occurrence(source.to_ir(), name, inherit_pose=False)
+            register(result)
+            return result
+        with atomic_registration():
+            part = build(args, kwargs, name, declare)
+            part.to_ir()
+            if declare is None:
+                remember_definition(key, part)
         return part
 
+    def with_material(material: MaterialIR) -> ComponentFactory[_ComponentT]:
+        if not isinstance(material, MaterialIR):
+            raise ForgeError(
+                "INVALID_MATERIAL", "Expected a Material value.", "model_definition"
+            )
+        return _definition_variant(
+            cls, definition_name, owner_type, identity, material, appearance
+        )
+
+    def with_appearance(color: str) -> ComponentFactory[_ComponentT]:
+        palette = {"red": "#FF0000", "blue": "#0000FF"}
+        normalized = (
+            palette.get(color.casefold(), color) if isinstance(color, str) else color
+        )
+        return _definition_variant(
+            cls, definition_name, owner_type, identity, material, rgb_color(normalized)
+        )
+
     mark_component_factory(factory)
-    return factory
+    mark_component_factory(instance)
+    setattr(factory, "instance", instance)
+    setattr(factory, "with_material", with_material)
+    setattr(factory, "with_appearance", with_appearance)
+    return cast(ComponentFactory[_ComponentT], factory)
 
 
 def _datum(
@@ -645,10 +776,12 @@ def _relative_place(
     receiver: Component | Occurrence,
     mode: str,
     support: OccurrenceDatum,
-    child: OccurrenceDatum,
+    child: OccurrenceDatum | None,
     x: Scalar = 0,
     y: Scalar = 0,
 ) -> None:
+    if mode == "on" and child is None:
+        child = receiver.datum(Anchor.BOTTOM)
     if active_sketch() is not None:
         raise ForgeError(
             "INVALID_PLACEMENT_TARGET",
@@ -657,7 +790,10 @@ def _relative_place(
         )
     require_copy_source(receiver)
     relative = RelativePlacementIR(
-        mode, support, child, (dimension_value(x), dimension_value(y))
+        mode,
+        support,
+        cast(OccurrenceDatum, child),
+        (dimension_value(x), dimension_value(y)),
     )
     if relative.child.path[0] is not receiver.to_ir():
         raise ForgeError(
@@ -665,15 +801,7 @@ def _relative_place(
             "Child datum must belong to the receiving occurrence.",
             "model_definition",
         )
-    objects: list[OwnerObject] = []
-    for obj in active_owner_roots():
-        if isinstance(obj, Component) and obj._intent is not None:
-            objects.append(obj._intent)
-        elif isinstance(obj, Occurrence):
-            objects.append(obj.to_ir())
-        elif isinstance(obj, PlacementIR):
-            objects.append(obj)
-    action = resolve_relative(relative, tuple(objects))
+    action = resolve_relative(relative, ordered_occurrence_roots(active_owner_roots()))
     register_placement(receiver, action)
 
 

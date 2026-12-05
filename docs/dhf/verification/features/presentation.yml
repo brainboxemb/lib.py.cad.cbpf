@@ -149,3 +149,9 @@ verifications:
     method: "Supply scripted native material/appearance assignment responses with wrong body, material or color."
     criteria:
       - "Invalid response is rejected; no false successful assignment is recorded."
+  - id: VER-PRES-IMMUTABLE-FACTORY
+    verifies: [SPEC-PRES-IMMUTABLE-FACTORY]
+    owner: unit.frontend
+    method: "Chain material and named/hex appearance variants in both orders, then explicitly instantiate them and the original."
+    criteria:
+      - "No roots are created by variant declaration; equivalent variants share exact identity, distinct colors remain separate and the original defaults remain unchanged."

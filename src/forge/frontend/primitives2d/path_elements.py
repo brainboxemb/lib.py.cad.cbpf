@@ -1,7 +1,24 @@
 """Typed declarative path authoring elements."""
 
-from forge.frontend.parameters import Scalar, dimension_value
+import math
+from dataclasses import dataclass
+
+from forge.frontend.parameters import Expression, Scalar, dimension_value
 from forge.ir.dimensions import positive_scalar_dimension
+from forge.ir.scalar import ScalarIR, add_scalar, scalar_value
+from forge.shared.diagnostics import ForgeError
+
+Point = tuple[float | ScalarIR, float | ScalarIR]
+
+
+@dataclass(frozen=True)
+class NormalizedSegment:
+    """One exact endpoint and optional arc/transition intent."""
+
+    end: Point
+    name: str | None
+    through: Point | None = None
+    radius: float | ScalarIR | None = None
 
 
 class Start:
@@ -53,6 +70,10 @@ class LineTo:
         self.radius = radius
         self.name = name
 
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
+        radius = dimension_value(self.radius) if self.radius is not None else None
+        return NormalizedSegment(_point((self.x, self.y)), self.name, radius=radius)
+
 
 class LineBy:
     """Draw a line by a relative XY displacement."""
@@ -77,6 +98,11 @@ class LineBy:
         self.dy = dy
         self.radius = radius
         self.name = name
+
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
+        radius = dimension_value(self.radius) if self.radius is not None else None
+        end = _add(current, _point((self.dx, self.dy)))
+        return NormalizedSegment(end, self.name, radius=radius)
 
 
 class Right(LineBy):
@@ -168,6 +194,10 @@ class ArcTo:
         self.end = end
         self.name = name
 
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
+        end, through = _point(self.end), _point(self.through)
+        return NormalizedSegment(end, self.name, through)
+
 
 class ArcBy:
     """Draw an exact circular arc through relative coordinates."""
@@ -190,6 +220,10 @@ class ArcBy:
         self.end = end
         self.name = name
 
+    def _normalize_from(self, current: Point) -> NormalizedSegment:
+        end, through = _point(self.end), _point(self.through)
+        return NormalizedSegment(_add(current, end), self.name, _add(current, through))
+
 
 class Close:
     """Close the path with a straight segment if necessary."""
@@ -205,3 +239,32 @@ class Close:
         """
         self.radius = radius
         self.name = name
+
+
+def _point(value: object) -> Point:
+    if not isinstance(value, (tuple, list)) or len(value) != 2:
+        raise _invalid("Expected an XY point.")
+    x, y = value
+    if not all(
+        isinstance(v, (int, float, Expression)) and not isinstance(v, bool)
+        for v in (x, y)
+    ):
+        raise _invalid("Expected finite XY coordinates.")
+    assert isinstance(x, (int, float, Expression))
+    assert isinstance(y, (int, float, Expression))
+    result = (dimension_value(x), dimension_value(y))
+    if not all(math.isfinite(v) for v in _initial_point(result)):
+        raise _invalid("Expected finite XY coordinates.")
+    return result
+
+
+def _add(a: Point, b: Point) -> Point:
+    return add_scalar(a[0], b[0]), add_scalar(a[1], b[1])
+
+
+def _initial_point(point: Point) -> tuple[float, float]:
+    return scalar_value(point[0]), scalar_value(point[1])
+
+
+def _invalid(message: str) -> ForgeError:
+    return ForgeError("INVALID_CONTOUR", message, "model_definition")

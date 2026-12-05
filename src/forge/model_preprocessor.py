@@ -8,6 +8,7 @@ BINDING_NAME = "_forge_bind_parameter"
 ROOT_BINDING_NAME = "_forge_bind_root"
 COMPONENT_ROOT_BINDING_NAME = "_forge_bind_component_root"
 IMPORTED_ROOT_BINDING_NAME = "_forge_bind_imported_root"
+INSTANCE_ROOT_BINDING_NAME = "_forge_bind_instance_root"
 
 
 def preprocess_model(
@@ -15,6 +16,7 @@ def preprocess_model(
     root_call: ast.Call | None = None,
     component_call: ast.Call | None = None,
     imported_calls: tuple[tuple[ast.Call, int, bool], ...] = (),
+    instance_calls: tuple[tuple[ast.Call, int, bool], ...] = (),
 ) -> ast.Module:
     """Wrap each candidate RHS once, retaining its original source location.
 
@@ -31,12 +33,20 @@ def preprocess_model(
                 ast.Name(id=binding, ctx=ast.Load()), function
             )
             selected.args.insert(0, function)
-    for selected, line, ambiguous in imported_calls:
+    instance_ids = {id(selected) for selected, _, _ in instance_calls}
+    ordinary = tuple(item for item in imported_calls if id(item[0]) not in instance_ids)
+    for selected, line, ambiguous in (*ordinary, *instance_calls):
         if selected is root_call or selected is component_call:
             continue
         function = selected.func
         selected.func = ast.copy_location(
-            ast.Name(id=IMPORTED_ROOT_BINDING_NAME, ctx=ast.Load()), function
+            ast.Name(
+                id=INSTANCE_ROOT_BINDING_NAME
+                if id(selected) in instance_ids
+                else IMPORTED_ROOT_BINDING_NAME,
+                ctx=ast.Load(),
+            ),
+            function,
         )
         selected.args[:0] = [
             function,

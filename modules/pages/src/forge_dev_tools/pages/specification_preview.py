@@ -9,10 +9,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from forge_dev_tools.agent_bundle import render_bundle
+from forge_dev_tools.developer_context import checkout_identity, load_context_inventory
 from forge_dev_tools.documentation import generate
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.pages.generator import _modeling_pages, _page, _reader_routes
-from forge_dev_tools.pages.site_data import write_modeling_data
+from forge_dev_tools.pages.site_data import write_developer_data, write_modeling_data
 from forge_dev_tools.verification_links import declarations
 
 
@@ -25,6 +27,7 @@ def render_preview(
     evidence: Path | None = None,
     run_id: int | None = None,
     data_root: Path | None = None,
+    developer_preview: bool = False,
 ) -> None:
     """Reuse the normal family renderer without publishing a permanent lane."""
     observed = _exact_evidence(evidence, step_name(step), source_sha)
@@ -77,6 +80,8 @@ def render_preview(
             walkthroughs=walkthroughs, authoring=False, specifications=True
         ),
     ]
+    if developer_preview:
+        lines.extend(["[Developer workflow preview](developer/)", ""])
     if observed is not None and run_id is not None:
         lines.append(f"[Exact qualification run]({base}/actions/runs/{run_id})")
     _page(output / "_index.md", "Candidate specification preview", "\n".join(lines))
@@ -114,6 +119,7 @@ def main() -> None:
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--run-id", type=int)
     parser.add_argument("--data-out", type=Path)
+    parser.add_argument("--developer-preview", action="store_true")
     args = parser.parse_args()
     step = args.root.resolve()
     source = subprocess.check_output(
@@ -127,7 +133,23 @@ def main() -> None:
         evidence=args.evidence,
         run_id=args.run_id,
         data_root=args.data_out,
+        developer_preview=args.developer_preview,
     )
+    if args.developer_preview:
+        if args.data_out is None:
+            parser.error("--developer-preview requires --data-out")
+        identity = checkout_identity(step)
+        if identity["dirty"] or identity["source_sha"] != source:
+            raise ValueError("Developer preview requires exact clean source")
+        bundle, _ = render_bundle(step, load_context_inventory(step), identity)
+        if checkout_identity(step) != identity:
+            raise RuntimeError("Developer preview source moved")
+        write_developer_data(
+            args.data_out,
+            "candidate",
+            json.loads(bundle["developer-data.json"]),
+            head=source,
+        )
 
 
 def _exact_evidence(

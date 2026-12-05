@@ -2,11 +2,15 @@
 
 import pytest
 
-from forge import Box, Faces, ForgeError, Parameter, Sketch, Text2D
+from forge import Box, Direction, Faces, ForgeError, Parameter, Sketch, Text2D
 from forge.backend.solidcraft.commands.sketch import SketchTextCommand
 from forge.backend.solidcraft.text import observe_text, text_regions
+from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from forge.backend.solidcraft.translators.shape import ShapeTranslator
+from forge.backend.solidcraft.translators.sketch import SketchTranslator
+from forge.ir.extrude import ExtrudeIR
 from forge.ir.model import ModelIR
+from forge.ir.profile_selection import PointProfileSelectionIR
 
 
 def test_symbolic_text_intent():
@@ -60,3 +64,46 @@ def test_native_region_selection_excludes_counter():
     assert text_regions(sketch, link, command, curves) == (("i",), ("o",))
     with pytest.raises(ForgeError):
         text_regions(sketch, link, command, curves | {"unexpected"})
+
+
+def test_text_capability_retains_caller_specific_diagnostics():
+    """Given: A standalone text sketch without attached support.
+    When: Translate the sketch and a finite extrusion of it.
+    Then: Reject both using their existing caller-specific diagnostics.
+    """
+    with Sketch() as sketch:
+        Text2D("IO")
+    with pytest.raises(ForgeError, match="Text requires one entity") as error:
+        SketchTranslator().translate(sketch.to_ir())
+    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    with pytest.raises(
+        ForgeError, match="Text requires finite attached extrusion"
+    ) as error:
+        ExtrudeTranslator().translate(ExtrudeIR(sketch.to_ir(), 1))
+    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+
+
+@pytest.mark.parametrize(
+    "extent",
+    [
+        {"distance": None, "through_all": True},
+        {"distance": 1, "direction": Direction.BOTH},
+        {"distance": (-1, 1)},
+        {"distance": 1, "profiles": PointProfileSelectionIR(((0, 0),))},
+    ],
+)
+def test_attached_text_extrusion_rejects_unqualified_extent(extent):
+    """Given: One supported face-attached text entity and an invalid extent.
+    When: Translate its otherwise valid neutral extrusion intent.
+    Then: Retain the explicit native text capability boundary.
+    """
+    plate = Box(60, 40, 10)
+    with Sketch("Label", plane=plate.top) as sketch:
+        Text2D("IO")
+    intent = ExtrudeIR(sketch.to_ir(), **extent)
+    with pytest.raises(
+        ForgeError, match="Text requires finite attached extrusion"
+    ) as caught:
+        ExtrudeTranslator().translate(intent)
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.phase == "backend_translation"

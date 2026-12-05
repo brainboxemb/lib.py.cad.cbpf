@@ -88,20 +88,31 @@ class ComponentIR:
 
 @dataclass(frozen=True)
 class OccurrenceIR:
-    """Linked copy referring to an earlier definition or occurrence."""
+    """Linked occurrence with copy-time inheritance or fresh identity pose."""
 
     source: ComponentIR | OccurrenceIR
     name: str | None = None
+    inherit_pose: bool = True
 
     def __post_init__(self) -> None:
-        """Normalize an optional semantic label."""
+        """Normalize the label and validate the linked placement policy."""
         object.__setattr__(self, "name", occurrence_label(self.name))
+        if type(self.inherit_pose) is not bool or (
+            not self.inherit_pose and not isinstance(self.source, ComponentIR)
+        ):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_SOURCE",
+                "A fresh instance must reference its completed definition.",
+                "model_definition",
+            )
 
     def to_dict(self, source_index: int) -> dict[str, object]:
         """Serialize a model-local source reference, not a native ID."""
         result: dict[str, object] = {"type": "occurrence", "source": source_index}
         if self.name is not None:
             result["name"] = self.name
+        if not self.inherit_pose:
+            result["inherit_pose"] = False
         return result
 
 
@@ -285,7 +296,7 @@ def validate_owner(
     identities = set() if used is None else used
     seen: set[int] = set()
     labels: set[str] = set()
-    for obj in objects:
+    for index, obj in enumerate(objects):
         if isinstance(obj, PlacementIR) and id(obj.target) not in seen:
             raise ForgeError(
                 "INVALID_PLACEMENT_TARGET",
@@ -300,6 +311,11 @@ def validate_owner(
             raise _invalid_datum(
                 "Relative support must be an earlier root in the same owner."
             )
+        if isinstance(obj, PlacementIR) and obj.relative is not None:
+            # The resolver consumes only the already-validated owner prefix.
+            from forge.ir.assembly_placement import validate_relative_snapshot
+
+            validate_relative_snapshot(obj, objects[:index])
         if isinstance(obj, OccurrenceIR) and (
             not isinstance(obj.source, (ComponentIR, OccurrenceIR))
             or id(obj.source) not in seen
