@@ -1,0 +1,198 @@
+"""Verify developer-context discovery without importing Forge or executing CAD."""
+
+import json
+from pathlib import Path
+from time import perf_counter
+
+import pytest
+import yaml
+
+from forge_dev_tools.developer_context import (
+    _evidence,
+    render_context,
+    select_context,
+    source_context,
+)
+
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+@pytest.mark.parametrize(
+    ("query", "family", "counts", "implementation"),
+    [
+        (
+            "primitives3d.box",
+            "primitives3d/box",
+            (3, 1, 4, 4),
+            "src/forge/frontend/primitives3d/box.py",
+        ),
+        (
+            "features.shell",
+            "features/shell",
+            (6, 3, 13, 13),
+            "src/forge/frontend/primitives3d/shape.py",
+        ),
+        (
+            "components.at-occurrence",
+            "transformations/occurrence-placement",
+            (4, 4, 10, 10),
+            "src/forge/frontend/components/component.py",
+        ),
+    ],
+)
+def test_current_checkout_pilot(
+    query: str, family: str, counts: tuple[int, ...], implementation: str, capsys
+) -> None:
+    """Compare exact S100 reviewed baseline against real source discovery."""
+    started = perf_counter()
+    context = source_context(ROOT, query)
+    elapsed = perf_counter() - started
+    assert family in {row["key"] for row in context["families"]}
+    assert implementation in {
+        item.get("source")
+        for row in context["api"]
+        for item in row["implementation"]
+    }
+    # The counts are an S100 pilot baseline, not a perpetual product constraint.
+    actual = tuple(
+        len(context[key])
+        for key in ("specifications", "backends", "verifications", "tests")
+    )
+    if context["revision"]["step"] == "step0100":
+        assert actual == counts
+    assert context["evidence"]["state"] == "unavailable"
+    for row in context["api"]:
+        assert (ROOT / row["source"]).is_file()
+    for key in ("families", "specifications", "backends", "verifications", "tests"):
+        for row in context[key]:
+            assert (ROOT / row["source"]).is_file()
+    md, js, ym = (render_context(context, fmt) for fmt in ("md", "json", "yaml"))
+    assert json.loads(js) == yaml.safe_load(ym) == context
+    for key in ("specifications", "backends", "verifications", "tests"):
+        for row in context[key]:
+            assert row["id"] in md and row["source"] in md
+    with capsys.disabled():
+        print(
+            f"Context pilot {query}: {actual}, source extraction {elapsed:.3f}s, "
+            f"MD={len(md.encode())} JSON={len(js.encode())} YAML={len(ym.encode())} bytes"
+        )
+
+
+def test_reverse_test_and_contract_navigation() -> None:
+    query = "TEST-BOX-NATIVE-GEOMETRY"
+    context = source_context(ROOT, query)
+    assert query in context["seeds"]
+    assert "VER-BOX-NATIVE-GEOMETRY" in context["seeds"]
+    assert any(row["id"] == "SPEC-BOX-GEOMETRY" for row in context["specifications"])
+    assert any(row["id"] == "primitives3d.box" for row in context["api"])
+    assert context["evidence"]["state"] == "unavailable"
+    assert context["requirements"]
+    assert context["reading"]
+
+
+def test_unmapped_operation_and_unknown_target_are_not_no_impact() -> None:
+    context = source_context(ROOT, "cadmath.abs")
+    assert context["api"]
+    assert context["families"] == []
+    assert any("impact remains unknown" in item for item in context["warnings"])
+    with pytest.raises(ValueError, match="impact is unknown"):
+        source_context(ROOT, "not-a-known-operation")
+
+
+def test_shared_verification_does_not_expand_transitively() -> None:
+    api = [
+        {"id": "a", "implementation": []},
+        {"id": "b", "implementation": []},
+    ]
+    specs = {
+        "families": [
+            {
+                "key": "family-a",
+                "title": "A",
+                "source": "a.yml",
+                "api": ["a"],
+                "specifications": [{"id": "SPEC-A"}],
+            },
+            {
+                "key": "family-b",
+                "title": "B",
+                "source": "b.yml",
+                "api": ["b"],
+                "specifications": [{"id": "SPEC-B"}],
+            },
+        ],
+        "backends": [],
+        "verifications": [{"id": "VER-SHARED", "verifies": ["SPEC-A", "SPEC-B"]}],
+    }
+    tests = [
+        {
+            "id": "TEST-SHARED",
+            "source": "tests/test_shared.py",
+            "function": "test_shared",
+            "verifies": ["VER-SHARED"],
+        }
+    ]
+    from_a = select_context("a", api, specs, tests)
+    assert [row["key"] for row in from_a["families"]] == ["family-a"]
+    assert from_a["tests"] == tests
+    from_test = select_context("TEST-SHARED", api, specs, tests)
+    assert [row["key"] for row in from_test["families"]] == ["family-a", "family-b"]
+
+
+def test_only_exact_clean_evidence_is_joined(tmp_path: Path) -> None:
+    sha = "a" * 40
+    revision = {"step": "step0100", "source_sha": sha, "dirty": False}
+    test = {
+        "id": "TEST-BOX",
+        "source": "tests/test_box.py",
+        "function": "test_box",
+        "line": 7,
+        "verifies": ["VER-BOX"],
+    }
+    manifest = {
+        "step": "step0100",
+        "source_sha": sha,
+        "exploratory": False,
+        "result": "failed",
+    }
+    report = {
+        "schema": 1,
+        "step": "step0100",
+        "source_sha": sha,
+        "source_clean": True,
+        "exploratory": False,
+        "native_scope": "primary",
+        "runtime": {"cli_version": "solidcraft-cli 0.54.1"},
+        "tests": [
+            {
+                **test,
+                "cases": [
+                    {
+                        "nodeid": "tests/test_box.py::test_box",
+                        "status": "failed",
+                        "report": "tests/unit.xml",
+                        "native": False,
+                    }
+                ],
+            }
+        ],
+    }
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    path = tmp_path / "tests/verification.json"
+    path.write_text(json.dumps(report), encoding="utf-8")
+    observed = _evidence(tmp_path, revision, [test])
+    assert observed["state"] == "observed"
+    assert observed["result"] == "failed"
+    assert observed["tests"][0]["cases"][0]["status"] == "failed"
+    assert _evidence(tmp_path, {**revision, "dirty": True}, [test])["state"] == "stale"
+    stale = _evidence(tmp_path, {**revision, "source_sha": "b" * 40}, [test])
+    assert stale["state"] == "stale" and "tests" not in stale
+    report["exploratory"] = True
+    path.write_text(json.dumps(report), encoding="utf-8")
+    assert _evidence(tmp_path, revision, [test])["state"] == "diagnostic"
+    report["tests"][0]["line"] = 8
+    path.write_text(json.dumps(report), encoding="utf-8")
+    with pytest.raises(ValueError, match="declaration differs"):
+        _evidence(tmp_path, revision, [test])
