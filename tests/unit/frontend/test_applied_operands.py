@@ -188,3 +188,75 @@ def test_invalid_relations_keep_existing_diagnostics():
         assert body.__and__(operand) is NotImplemented
         assert body.__or__(operand) is NotImplemented
     assert body.__sub__(boss) is NotImplemented
+
+
+def test_already_captured_feature_keeps_original_operation():
+    """Given: A feature scope with an already captured cut.
+    When: Attempt a second otherwise valid cut and catch the error.
+    Then: Preserve the captured operation and the unrelated tool root.
+    """
+    with collect_roots() as roots:
+        body = Box(20, 20, 4)
+        first = Box(2, 2, 5)
+        second = Box(3, 3, 5)
+        with feature("one") as cut:
+            result = body - first
+            before = _state()
+            with pytest.raises(ForgeError) as caught:
+                result - second
+            assert caught.value.code == "INVALID_FEATURE"
+            assert _state() == before
+            assert cut._intent is result.to_ir()
+        assert tuple(roots.values()) == (second, result)
+
+
+def test_foreign_support_cannot_be_used_to_place_hole():
+    """Given: A face reference authored in a different component.
+    When: Place a native hole on it within the active owner.
+    Then: Reject the foreign support without recording an operand.
+    """
+    with collect_roots():
+        with collect_component():
+            foreign = Box(20, 20, 4)
+            support = foreign.top
+        with collect_component():
+            before = _state()
+            with pytest.raises(ForgeError) as caught:
+                Hole(d=3).on(support)
+            assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
+            assert _state() == before
+
+
+def test_registration_failure_restores_shared_owner_dictionary(monkeypatch):
+    """Given: A valid application and a failure after root registration.
+    When: Catch the commit error inside an active named feature.
+    Then: Restore both ordered dictionaries in place and allow recovery.
+    """
+    import forge.frontend.primitives3d.shape as shape_module
+
+    original = shape_module.register
+
+    def fail_after_register(*args, **kwargs):
+        original(*args, **kwargs)
+        raise ForgeError("INVALID_FEATURE", "Injected failure.", "model_definition")
+
+    with collect_roots() as roots:
+        body = Box(20, 20, 4)
+        tool = Box(2, 2, 5)
+        scope = _SCOPE.get()
+        assert scope is not None
+        owners = scope.owners
+        before = _state()
+        with feature("recover") as cut:
+            with monkeypatch.context() as patch:
+                patch.setattr(shape_module, "register", fail_after_register)
+                with pytest.raises(ForgeError) as caught:
+                    body - tool
+                assert caught.value.code == "INVALID_FEATURE"
+            assert _state() == before
+            assert scope.roots is roots
+            assert scope.owners is owners
+            assert cut._intent is None
+            result = body - tool
+        assert cut._configuration_target() is result.to_ir()
+        assert tuple(roots.values()) == (result,)
