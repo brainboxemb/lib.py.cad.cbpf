@@ -65,3 +65,7 @@ M2 is assigned to S101 following maintainer approval; proposed sheet-metal and s
 Completion requires evidence of eliminated duplicated responsibility, stable public API/IR, exact native plan and observed identity/geometry parity, verified atomic local ledger failure behavior, one governed squash, permanent qualification, snapshot and retrospective. Mere relocation of branches is not acceptance. Record actual changed owners, removed code and comparable trace counts, not invented speed gains.
 
 Next action: B1 source-only implementation, then ordered M2 checkpoints. Refresh accepted baseline and live overlapping PRs before any source edit.
+
+## B1 checkpoint
+
+Move the three immutable plan DTOs verbatim into translators/plan.py, preserve exact shape-module class aliases. Existing plans, metadata, native lowering and command binding unchanged. Add identity test and explicit layer allowlist. No new mutable plan context until extraction proves its narrow required interface. Source-only gate.

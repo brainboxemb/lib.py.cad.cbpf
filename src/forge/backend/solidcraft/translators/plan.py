@@ -1,0 +1,78 @@
+"""Immutable native command plans and exact dependency metadata."""
+
+from dataclasses import dataclass
+
+from forge.backend.solidcraft.commands import Command
+from forge.backend.solidcraft.named_edges import NamedPick
+from forge.backend.solidcraft.translators.extrude import ExtrudePlan
+from forge.backend.solidcraft.translators.loft import LoftPlan
+from forge.backend.solidcraft.translators.revolve import RevolvePlan
+from forge.ir.presentation import MaterialIR
+from forge.ir.shape import Face, ShapeIR, ShellIR
+from forge.ir.sketch import SketchIR
+from forge.shared.geometry import Faces
+from forge.shared.geometry.rotation import Matrix4
+
+
+@dataclass(frozen=True)
+class AttachmentPlan:
+    """Nonconsuming support dependency and exact authored face selectors."""
+
+    support: int
+    child_face: Face
+    target_face: Face
+
+
+@dataclass(frozen=True)
+class JoinEdgePlan:
+    """One demanded cross-operand edge on an exact native join spine."""
+
+    joins: tuple[int, ...]
+    join: int
+    faces: tuple[Faces, ...]
+
+
+@dataclass(frozen=True)
+class PlannedCommand:
+    """One native command with indices of prior observed body results."""
+
+    command: Command
+    target: int | None = None
+    tool: int | None = None
+    extrusion: ExtrudePlan | None = None
+    expected_name: str | None = None
+    named_feature: str | None = None
+    feature_suppressed: bool = False
+    feature_target: ShapeIR | None = None
+    operation_sources: tuple[int | None, ...] = ()
+    face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
+    pattern_source: bool = False
+    pattern_path: SketchIR | None = None
+    named_picks: tuple[NamedPick, ...] = ()
+    named_groups: tuple[tuple[NamedPick, ...], ...] = ()
+    named_source: int | None = None
+    named_transforms: tuple[Matrix4, ...] = ()
+    hole_face: Face | None = None
+    plastic_face: Face | None = None
+    attachment: AttachmentPlan | None = None
+    material: MaterialIR | None = None
+    appearance: str | None = None
+    presentation_owner: int | None = None
+    revolution: RevolvePlan | None = None
+    loft: LoftPlan | None = None
+    shell: ShellIR | None = None
+    edge_owner: ShapeIR | None = None
+    join_edges: tuple[JoinEdgePlan | None, ...] = ()
+
+    def bind(self, results: list[str]) -> Command:
+        """Resolve dependency indices against preceding observed body results.
+
+        Args:
+            results: Actual native body identities in command order.
+
+        Returns:
+            The command with its required native inputs bound.
+        """
+        target = results[self.target] if self.target is not None else None
+        tool = results[self.tool] if self.tool is not None else None
+        return self.command.bind(target, tool)

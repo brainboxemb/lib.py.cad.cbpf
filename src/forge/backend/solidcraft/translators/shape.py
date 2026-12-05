@@ -7,7 +7,6 @@ from typing import Any
 from forge.backend.core.references import local_owner_orientation
 from forge.backend.solidcraft.commands import (
     CombineCommand,
-    Command,
     CylinderCommand,
     MoveCommand,
 )
@@ -20,13 +19,22 @@ from forge.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBody
 from forge.backend.solidcraft.commands.pattern import PatternCommand
 from forge.backend.solidcraft.commands.rotate import RotateCommand
 from forge.backend.solidcraft.commands.shell import ShellCommand
-from forge.backend.solidcraft.named_edges import NamedPick, plan_named_member
+from forge.backend.solidcraft.named_edges import plan_named_member
 from forge.backend.solidcraft.pattern_alignment import native_alignment
 from forge.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
 from forge.backend.solidcraft.presentation import presentation_owners
-from forge.backend.solidcraft.translators.extrude import ExtrudePlan, ExtrudeTranslator
-from forge.backend.solidcraft.translators.loft import LoftPlan, translate_loft
+from forge.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from forge.backend.solidcraft.translators.loft import translate_loft
 from forge.backend.solidcraft.translators.parameters import native_scalar
+from forge.backend.solidcraft.translators.plan import (
+    AttachmentPlan as AttachmentPlan,
+)
+from forge.backend.solidcraft.translators.plan import (
+    JoinEdgePlan as JoinEdgePlan,
+)
+from forge.backend.solidcraft.translators.plan import (
+    PlannedCommand as PlannedCommand,
+)
 from forge.backend.solidcraft.translators.plastic import translate_plastic
 from forge.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from forge.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
@@ -38,7 +46,7 @@ from forge.backend.solidcraft.translators.primitives3d.primitive import (
 )
 from forge.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from forge.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
-from forge.backend.solidcraft.translators.revolve import RevolvePlan, translate_revolve
+from forge.backend.solidcraft.translators.revolve import translate_revolve
 from forge.ir.component import ComponentIR
 from forge.ir.dimensions import literal_dimension
 from forge.ir.extrude import ExtrudeIR
@@ -77,70 +85,6 @@ from forge.shared.diagnostics import ForgeError
 from forge.shared.geometry import Edges, Faces, Plane
 from forge.shared.geometry.frame import Frame
 from forge.shared.geometry.rotation import Matrix4, about_point
-
-
-@dataclass(frozen=True)
-class AttachmentPlan:
-    """Nonconsuming support dependency and exact authored face selectors."""
-
-    support: int
-    child_face: Face
-    target_face: Face
-
-
-@dataclass(frozen=True)
-class JoinEdgePlan:
-    """One demanded cross-operand edge on an exact native join spine."""
-
-    joins: tuple[int, ...]
-    join: int
-    faces: tuple[Faces, ...]
-
-
-@dataclass(frozen=True)
-class PlannedCommand:
-    """One native command with indices of prior observed body results."""
-
-    command: Command
-    target: int | None = None
-    tool: int | None = None
-    extrusion: ExtrudePlan | None = None
-    expected_name: str | None = None
-    named_feature: str | None = None
-    feature_suppressed: bool = False
-    feature_target: ShapeIR | None = None
-    operation_sources: tuple[int | None, ...] = ()
-    face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
-    pattern_source: bool = False
-    pattern_path: SketchIR | None = None
-    named_picks: tuple[NamedPick, ...] = ()
-    named_groups: tuple[tuple[NamedPick, ...], ...] = ()
-    named_source: int | None = None
-    named_transforms: tuple[Matrix4, ...] = ()
-    hole_face: Face | None = None
-    plastic_face: Face | None = None
-    attachment: AttachmentPlan | None = None
-    material: MaterialIR | None = None
-    appearance: str | None = None
-    presentation_owner: int | None = None
-    revolution: RevolvePlan | None = None
-    loft: LoftPlan | None = None
-    shell: ShellIR | None = None
-    edge_owner: ShapeIR | None = None
-    join_edges: tuple[JoinEdgePlan | None, ...] = ()
-
-    def bind(self, results: list[str]) -> Command:
-        """Resolve dependency indices against preceding observed body results.
-
-        Args:
-            results: Actual native body identities in command order.
-
-        Returns:
-            The command with its required native inputs bound.
-        """
-        target = results[self.target] if self.target is not None else None
-        tool = results[self.tool] if self.tool is not None else None
-        return self.command.bind(target, tool)
 
 
 class ShapeTranslator:
