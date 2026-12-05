@@ -148,6 +148,14 @@ jobs:
               --candidate "build/site/public/${prefix}specifications" \
               --data "build/site/data/forge/modeling/$lane.json"
           done
+      - name: Preview published baseline navigation from already fetched evidence
+        if: github.event_name == 'pull_request'
+        run: python -m forge_dev_tools.published_evidence --build-ref refs/remotes/origin/build/dev --out build/baseline-preview
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: published-baseline-preview
+          path: build/baseline-preview/
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
