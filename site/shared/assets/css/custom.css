@@ -304,6 +304,10 @@ main:has(.forge-record) > h1 + div { margin-bottom: 1.25rem !important; }
   .forge-workspace-divider { display: none; }
   .forge-workspace-pane { height: auto; overflow: visible; }
   .forge-workspace-record-picker:not([hidden]) { position: static; }
+  main:has(.forge-workspace) > h1 {
+    text-align: left !important; font-size: 1.65rem; line-height: 1.2;
+  }
+  main:has(.forge-workspace) > h1 + div { margin-bottom: 1rem !important; }
 }
 
 /* Only the dedicated workspace detail uses the full reading width. */

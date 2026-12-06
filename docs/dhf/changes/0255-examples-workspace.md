@@ -103,6 +103,25 @@ unrelated examples or fabricate design intent. Leave missing authored
 information explicit. Add independent rendered checks for the exact related
 SPEC/BKS/REQ record inventory, unique anchors and local target resolution.
 
+## Visual review and exact preview fixture
+
+Reviewed all three actual screenshots from Pages run 47694702479. The
+desktop side-by-side layout is readable; the mobile stacked layout works
+but the large centered heading wastes vertical space. Scope a smaller
+left-aligned heading and shorter spacer to the dedicated mobile workspace.
+The old screenshot intentionally blocked all external requests, so it
+showed a broken image placeholder rather than the published preview.
+Extract one original PNG from the already fetched immutable build commit,
+bind it to the real rendered example URL in a small CI-only fixture, and
+serve those exact bytes in Chromium. Require a decoded image and choose an
+example with explicit VER and REQ links; capture model and two-record views.
+This does not change published artifact URLs or add CAD execution.
+
+A separate read-only S112 artifact-path inventory found 49 examples with
+explicit observed case paths, all linked to SPEC, 30 to BKS and 44 to REQ
+(seven distinct parent requirements). This is an inventory of existing
+evidence, not a new verification claim.
+
 ## Second-slice qualification checkpoint
 
 At `75262750`, source-only templates, independent Python modules and primary

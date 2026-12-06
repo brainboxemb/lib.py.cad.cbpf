@@ -107,7 +107,11 @@ render. It checks the real development lane, retaining
 screenshots as a separate review artifact. Reproduce after rendering:
 `python -m pip install playwright==1.56.0`,
 `python -m playwright install chromium`, then
-`python site/tests/workspace_browser.py build/site/public build/workspace-browser`.
+`python site/tests/workspace_preview_fixture.py build/site/public build/workspace-preview-fixture brainboxemb/lib.py.cad.cbpf`,
+then `python site/tests/workspace_browser.py build/site/public build/workspace-browser build/workspace-preview-fixture`.
+The fixture contains only the selected real native PNG extracted from the
+exact already-fetched build commit. Chromium receives those bytes locally;
+no external network is needed for the screenshot review.
 
 ## Current and history sites
 
