@@ -147,7 +147,9 @@ def test_publish_rejects_invalid_evidence(checkout, defect):
     assert not _git(origin, "branch", "--list", "build/dev")
 
 
-@pytest.mark.parametrize("rejected_path", ["source.txt", ".github/workflows/unknown.yml"])
+@pytest.mark.parametrize(
+    "rejected_path", ["source.txt", ".github/workflows/unknown.yml"]
+)
 def test_frozen_maintenance_preserves_accepted_evidence(checkout, rejected_path):
     origin, seed, repo, previous = checkout
     shutil.rmtree(seed / "step0001")
