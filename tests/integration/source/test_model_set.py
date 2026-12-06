@@ -177,13 +177,18 @@ def test_invalid_model_set(statement, code):
     assert caught.value.code == code
 
 
-@pytest.mark.verifies("VER-PARAM-SET-SWITCH-INVALID", id="TEST-PARAM-SET-SWITCH-INVALID")
+@pytest.mark.verifies(
+    "VER-PARAM-SET-SWITCH-INVALID", id="TEST-PARAM-SET-SWITCH-INVALID"
+)
 @pytest.mark.parametrize(
     ("driver", "threshold"),
     [("other_mm", "60"), ("length_mm", "300"), ("length_mm", "True")],
 )
 def test_invalid_suppression_switch(driver, threshold):
-    """Reject an unrelated input, invalid nominal state, or nonnumeric threshold."""
+    """Given: A nominal cut and an existing length input.
+    When: Author an unrelated input, inactive nominal state or boolean threshold.
+    Then: Reject the invalid rule before native execution.
+    """
     source = (
         "from cbpf import Box, Cylinder, feature\n"
         "length_mm = 250\n"
