@@ -1386,6 +1386,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sheet_metal",
         },
         "backend/solidcraft/backend.py": {
+            "tempfile",
             "cbpf.backend.solidcraft.drawing",
             "cbpf.backend.solidcraft.results",
             "cbpf.backend.solidcraft.assembly_ownership",

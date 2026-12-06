@@ -59,7 +59,7 @@ class PlacementResult:
 
 
 @dataclass(frozen=True)
-class ExecutionResult:
+class Design:
     """Execution identity and body references from the named backend."""
 
     execution_id: str
@@ -74,7 +74,7 @@ class ExecutionResult:
 
 
 @dataclass(frozen=True)
-class DrawingResult:
+class Drawing:
     """Session-owned drawing handle without native transport identifiers."""
 
     execution_id: str
@@ -82,7 +82,9 @@ class DrawingResult:
     artifact_stem: str
 
 
-ExportSource: TypeAlias = ExecutionResult | DrawingResult
+ExecutionResult = Design
+DrawingResult = Drawing
+ExportSource: TypeAlias = Design | Drawing
 
 
 class Backend(ABC):
@@ -103,25 +105,36 @@ class Backend(ABC):
         """Release the CAD session."""
 
     @abstractmethod
-    def execute(self, model: ModelIR) -> ExecutionResult:
+    def execute(self, model: ModelIR) -> Design:
         """Execute model intent without implicit queries or file output."""
 
     def create_drawings(
         self, model: ModelIR, *, name: str | None = None
-    ) -> tuple[DrawingResult, ...]:
+    ) -> tuple[Drawing, ...]:
         """Realize explicitly selected drawing declarations."""
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION", "Drawing creation.", "backend_execution"
         )
 
-    def inspect_drawing(self, drawing: DrawingResult) -> dict[str, object]:
+    def inspect_drawing(self, drawing: Drawing) -> dict[str, object]:
         """Read the actual native drawing state."""
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION", "Drawing inspection.", "backend_execution"
         )
 
-    def export(self, source: ExportSource, path: Path) -> None:
-        """Synchronously export an observed result to the specified file."""
+    def export(
+        self,
+        source: ExportSource,
+        path: Path | None = None,
+        *,
+        format: str | None = None,
+        view: str = "iso",
+        width: int = 800,
+        height: int = 600,
+        grid: bool = False,
+        axes: bool = False,
+    ) -> bytes | None:
+        """Synchronously export a realized design or drawing to file or bytes."""
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION", "Result export.", "backend_execution"
         )

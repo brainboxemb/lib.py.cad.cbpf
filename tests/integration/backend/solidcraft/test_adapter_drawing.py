@@ -96,12 +96,29 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         assert invalid.value.code == "INVALID_EXPORT_FORMAT"
         assert not (output / "foreign.step").exists()
         assert not (output / "wrong.step").exists()
-        backend.save(output / "model.sc")
+        before_files = set(output.iterdir())
+        for source, kind in ((result, "step"), (result, "stl"), (result, "png"),
+                             (technical, "pdf"), (technical, "png"), (result, "sc")):
+            data = backend.export(source, format=kind)
+            assert isinstance(data, bytes) and data
+            if kind == "step":
+                assert data.startswith(b"ISO-10303-21")
+            elif kind == "png":
+                assert data.startswith(bytes.fromhex("89504e470d0a1a0a"))
+            elif kind == "pdf":
+                assert data.startswith(b"%PDF-")
+            elif kind == "sc":
+                (output / "memory.sc").write_bytes(data)
+        assert set(output.iterdir()) == before_files | {output / "memory.sc"}
+        with pytest.raises(ForgeError) as invalid:
+            backend.export(result, output / "bad.step", format="png")
+        assert invalid.value.code == "INVALID_EXPORT_FORMAT"
+        backend.export(result, output / "model.sc")
         native_query(backend, "file.new", {})
         with pytest.raises(ForgeError, match="current executed model"):
             backend.export(technical, output / "stale.pdf")
     with native_session(output, command, "reopen-session.json") as backend:
-        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        native_query(backend, "doc.open", {"path": str(output / "memory.sc")})
         reopened = native_query(backend, "drawing.open", {"drawing": inspected["id"]})
         assert reopened["id"] == inspected["id"]
         assert len(reopened["sheets"][0]["views"]) == 4

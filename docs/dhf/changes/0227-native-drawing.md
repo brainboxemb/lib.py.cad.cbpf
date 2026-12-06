@@ -29,7 +29,8 @@ geometry; creation, inspection, save and export are separate actions in the
 same persistent session. Model result STEP/STL/PNG and drawing result PDF/PNG
 use the same entry point, dispatched by source kind and suffix. Reject invalid
 formats and stale/foreign handles before native side effects; no backend IDs
-or native tool calls in consumer build code. Preserve `save` and `screenshot`.
+or native tool calls in consumer build code. The revised contract below
+supersedes separate save and screenshot as the primary output interface.
 Flat-pattern DXF and unapproved new formats remain deferred.
 
 ## Work plan
@@ -83,3 +84,27 @@ targets by identity index. This tranche initially supports literal numeric
 paper/model picks; production expression-to-initial-value handling still needs
 review and is not claimed complete. Native execution and exports are separate
 subsequent implementation work. No test infrastructure changes.
+
+## Maintainer-approved output revision (2026-12-06 12:50 UTC)
+
+Use canonical realized handles Design and Drawing, and one synchronous
+Forge.export(source, path=None, *, format=None, view="iso", width=800,
+height=600, grid=False, axes=False). A path selects file output and returns
+an absolute Path; no path requires format and returns bytes. Set the output
+root with set_export_dir(directory), defaulting to current working directory.
+Relative paths use that root, absolute paths are honored, parent directories
+are created, and contradictory format/suffix is rejected. Design formats:
+sc, step, stl, png; Drawing formats: pdf, png. PNG render options apply only
+to Design. Memory export uses native PNG bytes or a temporary file within
+the authorized backend workspace, removed after reading; no additional CAD
+process. Native SC saving may update native document name/path; review this
+side effect and host-owned transport support before claiming embedded parity.
+Keep old save/screenshot and ExecutionResult names as compatibility entry
+points during migration, not additional recommended output APIs. Do not
+weaken filesystem permissions. Test actual file and memory output, wrong
+format, stale handles, configurable paths, cleanup and native reopen.
+
+Completion includes chronological history and retrospective, with measured
+CI durations, elapsed checkpoints, source pins, retries and failure causes,
+review of correctness/efficiency and explicit unresolved limitations.
+See docs/notes/archive/step0108-development-review.md (working record).

@@ -34,10 +34,12 @@ def test_public_drawing_saved_dimension(
         ]
         assert len(sheet["notes"]) == 1
         (output / "SamplePlate.json").write_text(json.dumps(inspected, indent=2))
-        forge.export(drawing, output / "SamplePlate.pdf")
-        forge.export(drawing, output / "SamplePlate.png")
-        forge.save(output / "model.sc")
-        forge.export(result, output / "model.step")
+        forge.set_export_dir(output)
+        assert forge.export(drawing, "SamplePlate.pdf") == output / "SamplePlate.pdf"
+        forge.export(drawing, "SamplePlate.png")
+        forge.export(result, "model.sc")
+        forge.export(result, "model.step")
+        assert forge.export(result, "renders/front.png", view="front") == output / "renders/front.png"
         write_model_evidence(output, model, result, body, backend)
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})

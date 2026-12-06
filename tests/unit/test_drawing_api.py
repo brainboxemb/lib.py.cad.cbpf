@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from cbpf.backend import DrawingResult, ExecutionResult
+from cbpf.backend import Design, Drawing, DrawingResult, ExecutionResult
 from cbpf.backend.core.contracts import Backend
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
@@ -11,8 +11,8 @@ from cbpf.ir.model import ModelIR
 class RecordingBackend(Backend):
     def __init__(self):
         self.calls = []
-        self.result = ExecutionResult("execution", "recording", ())
-        self.drawing = DrawingResult("execution", "Plate", "Plate")
+        self.result = Design("execution", "recording", ())
+        self.drawing = Drawing("execution", "Plate", "Plate")
 
     def open(self):
         self.calls.append("open")
@@ -32,8 +32,9 @@ class RecordingBackend(Backend):
         self.calls.append(("inspect", drawing))
         return {"name": drawing.name}
 
-    def export(self, source, path):
-        self.calls.append(("export", source, path))
+    def export(self, source, path=None, **options):
+        self.calls.append(("export", source, path, options))
+        return b"artifact" if path is None else None
 
     def measure(self):
         return ()
@@ -45,29 +46,41 @@ class RecordingBackend(Backend):
         return b""
 
 
-def test_explicit_drawing_actions():
+def test_explicit_drawing_actions(tmp_path, monkeypatch):
+    """Given: A recording backend and a selected export directory.
+    When: Execute, create and export realized handles explicitly.
+    Then: Resolve paths and return bytes without implicit operations.
+    """
+    monkeypatch.chdir(tmp_path)
     forge = Forge()
     backend = RecordingBackend()
     forge.configure_backend(backend)
     model = ModelIR(())
     with forge:
-        result = forge.execute(model)
+        design = forge.execute(model)
         assert backend.calls == ["open", ("execute", model)]
+        assert isinstance(design, Design)
+        assert ExecutionResult is Design
+        assert DrawingResult is Drawing
         drawing = forge.create_drawing(model, name="Plate")
         assert drawing is backend.drawing
         assert forge.create_drawings(model) == (drawing,)
         assert forge.inspect_drawing(drawing) == {"name": "Plate"}
-        forge.export(result, "plate.step")
-        forge.export(drawing, "plate.pdf")
-        forge.save("plate.sc")
-    assert backend.calls == [
-        "open",
-        ("execute", model),
-        ("create", model, "Plate"),
-        ("create", model, None),
-        ("inspect", drawing),
-        ("export", result, Path("plate.step")),
-        ("export", drawing, Path("plate.pdf")),
-        ("save", Path("plate.sc")),
-        "close",
+        assert forge.export(design, "plate.step") == tmp_path / "plate.step"
+        forge.set_export_dir("output")
+        assert forge.export(design, "plate.sc") == tmp_path / "output/plate.sc"
+        absolute = tmp_path / "absolute.pdf"
+        assert forge.export(drawing, absolute) == absolute
+        assert forge.export(drawing, format="pdf") == b"artifact"
+        assert forge.export(design, format="png", view="front", width=1024) == b"artifact"
+        forge.save("legacy.sc")
+    assert [row[2] for row in backend.calls if isinstance(row, tuple) and row[0] == "export"] == [
+        tmp_path / "plate.step",
+        tmp_path / "output/plate.sc",
+        absolute,
+        None,
+        None,
     ]
+    assert backend.calls[-3][3]["view"] == "front"
+    assert backend.calls[-3][3]["width"] == 1024
+    assert backend.calls[-2:] == [("save", Path("legacy.sc")), "close"]
