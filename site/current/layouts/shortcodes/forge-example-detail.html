@@ -25,7 +25,13 @@
   <div class="forge-workspace" data-forge-workspace aria-label="Example traceability workspace">
     <div class="forge-workspace-pane" tabindex="0" aria-label="Model and source">{{ partial "forge/example-primary.html" $context }}</div>
     <div class="forge-workspace-divider" data-forge-divider role="separator" aria-label="Resize model and evidence columns" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0" hidden></div>
-    <div class="forge-workspace-pane" tabindex="0" aria-label="Related verification and API">{{ partial "forge/example-related.html" $context }}</div>
+    <div class="forge-workspace-pane" tabindex="0" aria-label="Related verification and API" data-forge-related-pane>
+      <div class="forge-workspace-picker forge-workspace-record-picker" data-forge-record-picker hidden>
+        <label for="forge-related-select">Related record</label>
+        <select id="forge-related-select"><option value="">Overview</option></select>
+      </div>
+      {{ partial "forge/example-related.html" $context }}
+    </div>
   </div>
   {{ $script := resources.Get "js/forge-workspace.js" | fingerprint }}
   <script src="{{ $script.RelPermalink }}" defer></script>

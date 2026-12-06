@@ -7,7 +7,7 @@
     {{ $operation := index (where $data.operations "id" .) 0 }}
     {{ $category := (index $operation.categories (sub (len $operation.categories) 1)).id }}
     {{ if eq . "primitives2d.move" }}{{ $category = "transformations" }}{{ end }}
-    <li><details class="forge-details"><summary>{{ $operation.name }}</summary>
+    <li><details class="forge-details" id="example-api-{{ replace . "." "-" }}" data-workspace-record="API: {{ $operation.name }}"><summary>{{ $operation.name }}</summary>
       <p>{{ $operation.summary }}</p>
       {{ with $operation.syntax }}<p><code>{{ . }}</code></p>{{ end }}
       {{ with $operation.description }}<p>{{ . }}</p>{{ end }}
@@ -32,7 +32,7 @@
       {{ $records := where $data.specifications.verifications "id" $id }}
       {{ if $records }}
         {{ $record := index $records 0 }}
-        <details class="forge-details" open id="example-{{ lower $id }}" data-example-verification="{{ $id }}">
+        <details class="forge-details" open id="example-{{ lower $id }}" data-example-verification="{{ $id }}" data-workspace-record="{{ $id }}">
           <summary>{{ $id }}</summary>
           <div class="forge-details-body">
             <p>{{ $record.method }}</p>

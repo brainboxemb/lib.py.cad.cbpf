@@ -71,6 +71,48 @@
     apply(values[event.key], true);
   });
 
+  // Select a related record without navigating away from the model.
+  const relatedPane = workspace.querySelector("[data-forge-related-pane]");
+  const recordPicker = workspace.querySelector("[data-forge-record-picker]");
+  if (relatedPane && recordPicker) {
+    const select = recordPicker.querySelector("select");
+    const records = new Map();
+    for (const record of relatedPane.querySelectorAll("[data-workspace-record]")) {
+      records.set(record.id, record);
+      select.add(new Option(record.dataset.workspaceRecord, record.id));
+    }
+    recordPicker.hidden = records.size === 0;
+
+    function selectRecord(id, scroll) {
+      const record = records.get(id);
+      select.value = record ? id : "";
+      if (record) record.open = true;
+      if (!scroll) return;
+      if (getComputedStyle(relatedPane).overflowY === "visible") {
+        (record || recordPicker).scrollIntoView({ block: "start" });
+      } else if (record) {
+        relatedPane.scrollTop += record.getBoundingClientRect().top
+          - relatedPane.getBoundingClientRect().top - recordPicker.offsetHeight - 16;
+      } else {
+        relatedPane.scrollTop = 0;
+      }
+    }
+
+    function restoreRecord() {
+      const id = location.hash.slice(1);
+      if (!id || records.has(id)) selectRecord(id, true);
+    }
+    select.addEventListener("change", () => {
+      const url = new URL(location.href);
+      url.hash = select.value;
+      if (url.href !== location.href) history.pushState(null, "", url);
+      selectRecord(select.value, true);
+    });
+    window.addEventListener("popstate", restoreRecord);
+    window.addEventListener("hashchange", restoreRecord);
+    if (location.hash) restoreRecord();
+  }
+
   const picker = document.querySelector("[data-forge-workspace-picker]");
   if (picker) {
     picker.hidden = false;

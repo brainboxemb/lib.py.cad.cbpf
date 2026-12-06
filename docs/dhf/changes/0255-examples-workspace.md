@@ -47,6 +47,16 @@ from claims of requirement satisfaction.
    requirements or run additional CAD. No product, test-contract or
    qualification-policy change.
 
+## Second slice: related record navigation and browser checks
+
+Extend the existing example workspace with independent selection of related
+API and VER records in the right pane, preserving the model and left scroll
+position. Stable fragments support direct links and browser history. All
+mapped records remain readable without JavaScript. No arbitrary document
+browser or third pane is introduced in this slice. Verify the actual rendered
+lane in Chromium, including resize, persistence, history and mobile fallback.
+Use existing Pages output without CAD execution or changes to evidence semantics.
+
 ## Implementation checkpoint
 
 The first slice is on PR #576. It includes a dedicated optional workspace,
