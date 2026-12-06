@@ -22,7 +22,18 @@ def main() -> None:
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--repo", type=Path)
     parser.add_argument("--current-only", action="store_true")
+    parser.add_argument("--lane", choices=("main", "dev", "test"))
+    parser.add_argument("--projection", type=Path)
     args = parser.parse_args()
+    if args.lane:
+        if args.projection is None or args.repo or args.current_only:
+            parser.error("--lane requires --projection, without --repo or --current-only")
+        render_lane(
+            args.site.resolve(), args.projection.resolve(), args.build.resolve(), args.lane
+        )
+        return
+    if args.projection is not None:
+        parser.error("--projection requires --lane")
     render(
         args.site.resolve(),
         args.build.resolve(),
@@ -85,6 +96,115 @@ def render(
         )
         _legacy_redirects(output, route)
     audit(output, urlsplit(base).path)
+
+
+def render_lane(site: Path, projection: Path, build: Path, lane: str) -> None:
+    """Render one complete site with lane-local URLs, assets, search and history."""
+    from forge_dev_tools.pages.chapter_audit import audit_chapters
+    from forge_dev_tools.pages.reader_audit import audit_readers
+
+    if lane not in {"main", "dev", "test"}:
+        raise ValueError("Unknown render lane")
+    if build.exists():
+        raise ValueError("Independent render destination already exists")
+    content = build / "content"
+    data = build / "data"
+    source = projection / "content"
+    if lane == "dev":
+        source /= "dev"
+    elif lane == "test":
+        choices = [
+            source / name for name in ("test", "pr") if (source / name).is_dir()
+        ]
+        if len(choices) != 1:
+            raise ValueError("Expected one test projection content root")
+        source = choices[0]
+    if not (source / "_index.md").is_file():
+        raise ValueError("Missing projected lane landing page")
+    if lane == "main" and any(
+        (source / name).exists() for name in ("dev", "pr", "test")
+    ):
+        raise ValueError("Stable projection contains another lane")
+    shutil.copytree(source, content)
+    if (projection / "data").is_dir():
+        shutil.copytree(projection / "data", data)
+    (data / "forge").mkdir(parents=True, exist_ok=True)
+    (data / "forge/publication.json").write_text(
+        json.dumps({"lane": lane}) + "\n", encoding="utf-8"
+    )
+    project = _stage(site, build / "projects/current", "current")
+    _stage_current_inputs(project, content, data)
+    base = _lane_configuration(project, lane)
+    output = build / "public"
+    _hugo(project, content, output, base)
+    if lane != "test":
+        source_history = projection / "history-content" / lane
+        if not (source_history / "_index.md").is_file():
+            raise ValueError("Missing projected lane history")
+        history = _stage(site, build / "projects/history", "history")
+        history_base = base + "history/"
+        _hugo(history, source_history, output / "history", history_base)
+        _require_history_pages(output / "history", source_history)
+        _legacy_redirects(output, "history")
+        base_path = urlsplit(base).path
+        audit_chapters(
+            data,
+            output,
+            site / "current/data/forge/specification_chapters.yml",
+            base_path=base_path,
+            lane=lane,
+        )
+        audit_readers(data, output, base_path, lane=lane)
+    _audit_independent_lane(output, urlsplit(base).path, lane)
+
+
+def _lane_configuration(project: Path, lane: str) -> str:
+    """Keep global navigation as external links and all resources lane-local."""
+    config = project / "hugo.toml"
+    text = config.read_text(encoding="utf-8")
+    root = tomllib.loads(text)["baseURL"].rstrip("/") + "/"
+    base = root if lane == "main" else root + lane + "/"
+    for route, target in (("/", root), ("/dev", root + "dev/"), ("/pr", root + "test/")):
+        old = f'pageRef = "{route}"'
+        if text.count(old) != 1:
+            raise ValueError(f"Missing current navigation entry: {route}")
+        text = text.replace(old, f'url = "{target}"')
+    text = text.replace('name = "PR preview"', 'name = "Test"')
+    if lane == "test":
+        text = text.replace('home = ["HTML", "RSS", "JSON"]', 'home = ["HTML"]')
+        text = text.replace(
+            '[[menu.main]]\n  name = "Search"\n  weight = 5\n'
+            '  [menu.main.params]\n    type = "search"\n',
+            "",
+        )
+        text += "\n[params.search]\n  enable = false\n"
+    tomllib.loads(text)
+    config.write_text(text, encoding="utf-8")
+    return base
+
+
+def _audit_independent_lane(output: Path, base_path: str, lane: str) -> None:
+    if not (output / "index.html").is_file():
+        raise ValueError("Missing generated lane landing page")
+    indexes = sorted(output.rglob("*search-data*.json"))
+    if lane == "test":
+        if indexes:
+            raise ValueError("Test evidence unexpectedly contains a search index")
+        return
+    if not indexes:
+        raise ValueError("Current lane search index is missing")
+    for path in indexes:
+        if path.parent != output:
+            raise ValueError(f"Search index outside current lane: {path}")
+        for key in json.loads(path.read_text(encoding="utf-8")):
+            route = urlsplit(key).path
+            if not route.startswith(base_path):
+                raise ValueError(f"Search route outside lane: {key}")
+            relative = route.removeprefix(base_path)
+            if set(relative.strip("/").split("/")).intersection(
+                {"history", "steps", "pr", "test", "candidate-specification-preview"}
+            ) or not (output / relative / "index.html").is_file():
+                raise ValueError(f"Invalid current lane search route: {key}")
 
 
 _HISTORY_MANIFEST = ".forge-history-build.json"

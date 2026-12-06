@@ -102,3 +102,35 @@ def test_search_audit_rejects_non_current_routes(tmp_path: Path) -> None:
     (tmp_path / "history/en.search-data.min.hash.json").write_text("{}")
     with pytest.raises(ValueError, match="History unexpectedly contains"):
         site_build.audit(tmp_path, base)
+
+
+@pytest.mark.parametrize("lane", ["main", "dev", "test"])
+def test_lane_configuration_has_independent_assets_and_navigation(tmp_path, lane):
+    project = site_build._stage(ROOT / "site", tmp_path / lane, "current")
+    base = site_build._lane_configuration(project, lane)
+    config = tomllib.loads((project / "hugo.toml").read_text())
+    root = config["baseURL"].rstrip("/") + "/"
+    assert base == (root if lane == "main" else root + lane + "/")
+    menu = {row["name"]: row for row in config["menu"]["main"]}
+    assert menu["Stable"]["url"] == root
+    assert menu["Development"]["url"] == root + "dev/"
+    assert menu["Test"]["url"] == root + "test/"
+    assert "PR preview" not in menu
+    if lane == "test":
+        assert config["outputs"]["home"] == ["HTML"]
+        assert config["params"]["search"]["enable"] is False
+        assert "Search" not in menu
+
+
+def test_independent_search_only_reads_current_lane(tmp_path):
+    (tmp_path / "index.html").write_text("lane")
+    index = tmp_path / "en.search-data.json"
+    index.write_text(json.dumps({"/forge/dev/": {}}))
+    site_build._audit_independent_lane(tmp_path, "/forge/dev/", "dev")
+    index.write_text(json.dumps({"/forge/": {}}))
+    with pytest.raises(ValueError, match="outside lane"):
+        site_build._audit_independent_lane(tmp_path, "/forge/dev/", "dev")
+    with pytest.raises(ValueError, match="unexpectedly contains"):
+        site_build._audit_independent_lane(tmp_path, "/forge/test/", "test")
+    index.unlink()
+    site_build._audit_independent_lane(tmp_path, "/forge/test/", "test")
