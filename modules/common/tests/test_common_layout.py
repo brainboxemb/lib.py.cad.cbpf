@@ -2,7 +2,12 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.layout import discover_steps, documentation_root, package_name, step_name
+from forge_dev_tools.layout import (
+    discover_steps,
+    documentation_root,
+    package_name,
+    step_name,
+)
 
 
 def test_active_and_legacy_layout(tmp_path: Path) -> None:
