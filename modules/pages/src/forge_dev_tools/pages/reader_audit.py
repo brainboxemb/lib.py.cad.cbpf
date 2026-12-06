@@ -258,9 +258,7 @@ def expected_examples(data: dict[str, Any]) -> dict[str, tuple[str, set[str]]]:
     return examples
 
 
-def expected_related_records(
-    data: dict[str, Any], verifications: set[str]
-) -> set[str]:
+def expected_related_records(data: dict[str, Any], verifications: set[str]) -> set[str]:
     """Independently derive only formally linked record anchors."""
     specifications = data["specifications"]
     targets = {
@@ -423,7 +421,9 @@ class _Reader(HTMLParser):
         if "data-workspace-record" in values:
             record_id = values.get("id")
             if not record_id or record_id in self.workspace_records:
-                raise ValueError(f"Missing or duplicate workspace record ID: {record_id}")
+                raise ValueError(
+                    f"Missing or duplicate workspace record ID: {record_id}"
+                )
             self.workspace_records.add(record_id)
         if "data-forge-record-link" in values:
             href = values.get("href") or ""
