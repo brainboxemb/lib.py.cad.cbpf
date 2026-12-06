@@ -4,7 +4,6 @@ from cbpf import (
     Box,
     Circle2D,
     Faces,
-    Plane,
     Sketch,
     SlotOverall2D,
     cadmath,
@@ -40,12 +39,12 @@ with Sketch("Rail openings", plane=rail.face(Faces.TOP)) as openings:
 rail = rail - openings.extrude(through_all=True)
 
 # The sketch has at least one source; the physical cut is optional.
-with Sketch("Transverse openings", plane=Plane.XY, offset=1.25) as transverse:
+with Sketch("Transverse openings", plane=rail.face(Faces.TOP)) as transverse:
     slot = SlotOverall2D((-7.5, 87.5), (7.5, 87.5), 8.4)
     transverse.linear_pattern(
         slot, count=transverse_count, spacing=REPEAT_PITCH_MM, direction=Axis.Y
     )
-tool = transverse.extrude(-2.5)
+tool = transverse.extrude(through_all=True)
 with feature("Transverse cut") as cut:
     model = rail - tool
 

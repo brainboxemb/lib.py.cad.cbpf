@@ -120,6 +120,10 @@ class ConfigurationIR:
         roots = tuple(obj for obj in objects if not isinstance(obj, PlacementIR))
         if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
             raise invalid_configuration("Configure one final body or component.")
+        if self.switches and roots[0] is not self.switches[0].feature:
+            raise invalid_configuration(
+                "The optional cut must be the final ordinary solid operation."
+            )
         features = feature_paths(objects)
         for column in self.columns:
             if isinstance(column, ParameterIR):

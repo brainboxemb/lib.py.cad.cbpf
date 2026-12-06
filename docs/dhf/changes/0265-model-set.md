@@ -59,3 +59,10 @@ nominal row and complementary native lt/ge rules. The source does not
 need to declare table rows. This slice covers one ordinary solid root with
 one nominally present cut; generalized rule expressions, existing user
 configuration tables, sheet history and child targeting remain follow-ups.
+
+The optional rail sketch uses a face-relative through-all cut on the stable
+web top after the first cut. A detached patterned extrusion would create
+a temporary tool body followed by Combine; suppressing Combine can leave
+the tool body visible. Restrict this slice to the final directly applied
+cut, with no detached tool or later dependent operations. Generalized
+suppression belongs to roadmap #594.

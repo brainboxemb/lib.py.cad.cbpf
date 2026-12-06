@@ -229,6 +229,11 @@ class ShapeTranslator:
                 "Sheet history requires one local sheet root and linear native continuation.",
                 "backend_translation",
             )
+        if model.configuration is not None and model.configuration.switches:
+            if len(roots) != 1 or commands[roots[0]].tool is not None:
+                raise _copy_error(
+                    "Optional suppression requires a direct cut without a tool body."
+                )
         if any(not _available(index, commands) for index in roots):
             raise _copy_error("A final body was consumed by a later operation.")
         expected = {
