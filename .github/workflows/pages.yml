@@ -3,6 +3,7 @@ name: Pages
 on:
   pull_request:
     branches: [main, dev]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "site/**"
       - "modules/pages/**"
@@ -129,7 +130,10 @@ jobs:
           PYTHONPATH: modules/pages/src
         run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - uses: ./.github/actions/render-pages
+        with:
+          current-only: ${{ github.event.pull_request.draft }}
       - name: Verify actual lane-local rendering
+        if: "!github.event.pull_request.draft"
         shell: bash
         run: |
           set -euo pipefail
