@@ -20,7 +20,7 @@ from forge_dev_tools.pages.git_snapshot import (
 )
 
 LABEL = "pr-output"
-BRANCH = "build/pr"
+BRANCH = "build/test"
 MAX_BYTES = 100 * 1024 * 1024
 
 
@@ -32,7 +32,7 @@ class PROutput:
         self.repository = repository
         self.root = root
 
-    def publish(self, *, documentation: bool = False) -> bool:
+    def publish(self) -> bool:
         """Resolve the live claim and report whether evidence was pushed."""
         claim = self.claim()
         with tempfile.TemporaryDirectory(prefix="forge-pr-") as directory:
@@ -46,9 +46,7 @@ class PROutput:
             )
             if self.claim() != claim:
                 raise RuntimeError("PR claim or tested revision changed; retry.")
-            return self.replace(
-                output, claim, project=self._project if documentation else None
-            )
+            return self.replace(output, claim)
 
     def claim(self) -> dict[str, Any]:
         """Resolve the current exclusive label owner and live merge revision."""
@@ -126,37 +124,24 @@ class PROutput:
         *,
         project: Callable[[str, Path], dict[str, str] | None] | None = None,
     ) -> bool:
-        """Replace the shared slot, optionally with its atomic doc projection.
-
-        The trusted caller may supply the read-only projection of the staged
-        evidence commit. Until migration, retain the existing build/pr route.
-        """
-        legacy = f"refs/heads/{BRANCH}"
-        test = "refs/heads/build/test"
+        """Atomically replace test evidence and its documentation projection."""
+        test = f"refs/heads/{BRANCH}"
         doc = "refs/heads/doc/test"
-        targets = (legacy, test, doc) if project is not None else (legacy,)
+        targets = (test, doc)
         expected = self._refs(targets)
         fetch_tips(self.root, expected)
-        parent = expected[legacy]
-        if project is not None:
-            current = expected[test]
-            if current is not None and parent is not None and current != parent:
-                raise RuntimeError("Shared test and compatibility tips diverged.")
-            parent = current or parent
-            if expected[doc] is not None and parent is None:
-                raise RuntimeError("Test documentation has no evidence parent.")
-        evidence = self._stage(output, parent, "build: refresh shared PR output")
-        commits = {legacy: evidence}
-        guards: dict[str, str] = {}
-        if project is not None:
-            commits[test] = evidence
-            with tempfile.TemporaryDirectory(prefix="forge-test-doc-") as directory:
-                projection = Path(directory) / "projection"
-                projection.mkdir()
-                guards = project(evidence, projection) or {}
-                commits[doc] = self._stage(
-                    projection, expected[doc], "docs: refresh shared PR output"
-                )
+        parent = expected[test]
+        if expected[doc] is not None and parent is None:
+            raise RuntimeError("Test documentation has no evidence parent.")
+        evidence = self._stage(output, parent, "build: refresh shared test output")
+        commits = {test: evidence}
+        with tempfile.TemporaryDirectory(prefix="forge-test-doc-") as directory:
+            projection = Path(directory) / "projection"
+            projection.mkdir()
+            guards = (project or self._project)(evidence, projection) or {}
+            commits[doc] = self._stage(
+                projection, expected[doc], "docs: refresh shared test output"
+            )
         if self.claim() != claim:
             raise RuntimeError("PR claim changed before publication.")
         if self._refs(targets) != expected:
@@ -266,12 +251,15 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
                 path.is_absolute()
                 or ".." in path.parts
                 or "\\" in item.filename
-                or any(part.startswith(".") for part in path.parts)
+                or any(
+                    part.startswith(".") or part != part.strip() for part in path.parts
+                )
+                or item.filename != path.as_posix() + ("/" if item.is_dir() else "")
                 or stat.S_ISLNK(item.external_attr >> 16)
                 or item.filename in names
                 or not (
                     item.filename == "summary.json"
-                    or re.fullmatch(r"step[0-9]{4}/[A-Za-z0-9_./-]+", item.filename)
+                    or re.fullmatch(r"step[0-9]{4}/[A-Za-z0-9_./(), -]+", item.filename)
                 )
             ):
                 raise ValueError(f"Unexpected evidence path: {item.filename}")
@@ -297,11 +285,7 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
 def main() -> None:
     """Run from the trusted default-branch workflow."""
     publisher = PROutput(os.environ["GITHUB_REPOSITORY"], Path.cwd())
-    changed = (
-        publisher.publish(documentation=True)
-        if os.environ.get("FORGE_DOCUMENT_TEST_SLOT") == "1"
-        else publisher.publish()
-    )
+    changed = publisher.publish()
     result = "true" if changed else "false"
     print(f"PR evidence changed: {result}")
     if output := os.environ.get("GITHUB_OUTPUT"):

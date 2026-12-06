@@ -2,10 +2,8 @@ name: Shared PR output
 
 on:
   workflow_run:
-    workflows: ["Step qualification"]
+    workflows: ["Step qualification", "PR claim change"]
     types: [completed]
-  pull_request_target:
-    types: [labeled, unlabeled, closed, reopened, synchronize]
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -22,6 +20,8 @@ concurrency:
 
 jobs:
   publish:
+    # A claim notification is a wake-up only; all authority comes from live
+    # API metadata and exact CI evidence resolved by the trusted publisher.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -42,7 +42,6 @@ jobs:
         id: claim
         env:
           GH_TOKEN: ${{ github.token }}
-          FORGE_DOCUMENT_TEST_SLOT: "1"
         run: python -m forge_dev_tools.pr_output
       - name: Request independent Pages refresh
         # A manual dispatch or rerun can recover a previously failed dispatch.

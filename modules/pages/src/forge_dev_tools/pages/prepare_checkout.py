@@ -9,7 +9,7 @@ from pathlib import Path
 
 from forge_dev_tools.pages.git_source import GitSource
 
-_BRANCHES = ("main", "dev", "build/main", "build/dev", "build/pr", "gh-pages")
+_BRANCHES = ("main", "dev", "build/main", "build/dev", "build/test", "gh-pages")
 _INDICES = ("docs/history/snapshots.json", "docs/dhf/history/snapshots.json")
 _SHA = re.compile(r"[0-9a-f]{40}")
 _MANIFEST = re.compile(r"step[0-9]{4}/manifest\.json")
@@ -112,7 +112,7 @@ def _source_sha(value: str) -> str:
 
 
 def _optional_candidate(reader: GitSource, repo: Path) -> None:
-    build = reader.revision("refs/remotes/origin/build/pr")
+    build = reader.revision("refs/remotes/origin/build/test")
     if build is None or "owner.json" not in reader.files(build):
         return
     owner = json.loads(reader.read(build, "owner.json"))

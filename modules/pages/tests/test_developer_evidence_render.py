@@ -83,6 +83,14 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
                 "index_link": "https://example.invalid/baseline/index.json",
             },
         }
+        if lane == "dev":
+            developer["projection_link"] = "https://example.invalid/doc/manifest.json"
+            developer["accepted_baseline"]["index_link"] = (
+                "https://example.invalid/doc/agent/evidence/index.json"
+            )
+            developer["accepted_baseline"]["evidence_root_link"] = (
+                "https://example.invalid/build/root"
+            )
         for kind, value in (
             ("developer", developer),
             (
@@ -116,6 +124,12 @@ def test_module_page_exact_and_stale_observations(tmp_path: Path) -> None:
     assert "Historical evidence only; not qualification" in stale
     assert "https://example.invalid/baseline/manifest.json" in stale
     assert "https://example.invalid/baseline/index.json" in stale
+    assert "https://example.invalid/doc/manifest.json" in exact
+    assert "https://example.invalid/doc/agent/evidence/index.json" in exact
+    assert "https://example.invalid/build/root" in exact
+    assert "not the documentation branch" in exact
+    assert "https://example.invalid/build/root" not in stale
+    assert "https://example.invalid/doc/manifest.json" not in stale
 
 
 def _definition(name: str, logical: str | None, line: int) -> dict[str, Any]:
