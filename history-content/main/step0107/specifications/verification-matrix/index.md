@@ -6,7 +6,7 @@ title: "Verification matrix"
 
 Snapshot: **step0107**
 
-Qualified source: `a333080c69ab2d7494b94ed2b002dc193010d5c9`
+Qualified source: `03978635394232af0fe924f7ffd95c4c0b4edfb7`
 
 Qualification: **passed**
 
