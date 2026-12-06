@@ -22,9 +22,7 @@ def main() -> None:
         generator.generate(args.out, args.history_out, data_root=args.data_out)
     else:
         history = args.history_out or args.out.parent / "history-content"
-        generator.generate_lane(
-            args.lane, args.out, history, data_root=args.data_out
-        )
+        generator.generate_lane(args.lane, args.out, history, data_root=args.data_out)
 
 
 if __name__ == "__main__":
