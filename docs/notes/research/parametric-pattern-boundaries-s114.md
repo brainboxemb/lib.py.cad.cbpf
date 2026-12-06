@@ -155,3 +155,44 @@ consumer rather than automatically changing sheet APIs.
 Research conclusion: count=1 is a narrow verified migration gap.
 The zero-group and short initial creation cases require native
 experiments; they are not yet solved or qualified.
+
+## Pinned native source audit — correction to the schema-only uncertainty
+
+SolidCraft's exact release tag v0.54.1 resolves to
+`c8cf30aafdb524964e11f46a48bc2ccd4009da0f`, not current main.
+The release source is available and resolves two important unknowns:
+
+- [eval.rs:17972](https://github.com/tangency-labs/solidcraft/blob/c8cf30aafdb524964e11f46a48bc2ccd4009da0f/crates/doc/src/eval.rs#L17972)
+  pattern_count accepts 1 through MAX_INSTANCES and explicitly rejects
+  0. Engine pattern_direction at features.rs:4201 calls the native
+  count and row validators. Therefore do not generalize a zero count
+  into the existing API. Rectangular sketch patterns likewise accept
+  1–500; the circular expression path has a separate minimum of 2.
+- [config.rs:1426](https://github.com/tangency-labs/solidcraft/blob/c8cf30aafdb524964e11f46a48bc2ccd4009da0f/crates/engine/src/cmd/config.rs#L1426)
+  test a_switch_parameter_alone_switches_the_features_its_rules_suppress
+  proves the intended mechanism: normal parameters.change sets a
+  parameter, executes matching suppression rules, reports switched
+  feature identities, changes physical volume, and undo/redo restores
+  the feature together with the parameter. No config.activate call is
+  needed for those edits. This is a read of the pinned upstream test,
+  not a locally executed result.
+- [parameters.rs:594](https://github.com/tangency-labs/solidcraft/blob/c8cf30aafdb524964e11f46a48bc2ccd4009da0f/crates/engine/src/cmd/parameters.rs#L594)
+  switch_by_rules applies suppression before one rebuild. This is a
+  legitimate native candidate for the absent group, distinct from
+  discrete user-selected configuration variants. Parameter-dependent
+  suppression of BOTH seed and its pattern is the unresolved sheet
+  composition to test. No repeated activation or Python-side callback.
+- CBPF currently has native configuration bindings and explicit initial
+  feature suppression, but its sheet scope disallows model.configuration.
+  Initial suppression is applied after executing the local geometry;
+  direct 50 mm creation needs separate investigation of seed creation
+  and rule installation, not just removal of that guard. The original
+  plain parameter-change witness uses a normal solid, not a component
+  sheet. Qualify generic mechanism first and document any public
+  contract/architecture impact before implementation.
+
+This replaces the schema-only uncertainty in alternative B above:
+ordinary edits are supported in the exact native source, but actual
+CBPF sheet/feature-pattern execution, initial absence and saved/reopen
+remain unproven. Prefer this existing native mechanism if those
+specific feasibility cases pass, rather than inventing count=0.
