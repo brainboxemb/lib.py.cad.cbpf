@@ -4,11 +4,11 @@ platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
 rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
 configfile: pyproject.toml
 plugins: cov-6.1.1
-collected 365 items
+collected 379 items
 
 modules/common/tests/test_common_layout.py ...                           [  0%]
 modules/verification/tests/test_agent_bundle.py ....                     [  1%]
-modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (3, 1, 4, 4), source extraction 1.388s, MD=6290 JSON=7280 compact JSON=5584 YAML=5517 bytes; grouped MD=5848; index MD=4746 index grouped MD=4260 index compact JSON=4138 bytes
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (3, 1, 4, 4), source extraction 1.093s, MD=6290 JSON=7280 compact JSON=5584 YAML=5517 bytes; grouped MD=5848; index MD=4746 index grouped MD=4260 index compact JSON=4138 bytes
 Example grouped index for review:
 # Developer context
 
@@ -17,7 +17,7 @@ Query: `primitives3d.box`
 ## Revision
 
 - **step:** step0107
-- **source sha:** 03978635394232af0fe924f7ffd95c4c0b4edfb7
+- **source sha:** a79f14bc93f661f7b81bafb50069422d151c8240
 - **dirty:** False
 - **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
 
@@ -151,58 +151,58 @@ family
 - **state:** unavailable
 - **reason:** Source-only query; no observed results
 
-.Context pilot features.shell: (6, 3, 13, 13), source extraction 1.466s, MD=15346 JSON=17811 compact JSON=13742 YAML=13664 bytes; grouped MD=13409; index MD=10895 index grouped MD=8844 index compact JSON=9556 bytes
-.Context pilot components.at-occurrence: (4, 4, 10, 10), source extraction 1.519s, MD=16247 JSON=18424 compact JSON=14818 YAML=14837 bytes; grouped MD=14413; index MD=11013 index grouped MD=9097 index compact JSON=9778 bytes
+.Context pilot features.shell: (6, 3, 13, 13), source extraction 1.135s, MD=15346 JSON=17811 compact JSON=13742 YAML=13664 bytes; grouped MD=13409; index MD=10895 index grouped MD=8844 index compact JSON=9556 bytes
+.Context pilot components.at-occurrence: (4, 4, 10, 10), source extraction 1.108s, MD=16247 JSON=18424 compact JSON=14818 YAML=14837 bytes; grouped MD=14413; index MD=11013 index grouped MD=9097 index compact JSON=9778 bytes
 ...Direct scope SPEC-BOX-DIMENSIONS: family=5854, direct=3160 bytes
 ......         [  4%]
-modules/verification/tests/test_publish_agent.py ....                    [  6%]
+modules/verification/tests/test_publish_agent.py ....                    [  5%]
 modules/verification/tests/test_published_evidence.py .......            [  7%]
 modules/verification/tests/test_test_catalog.py ..                       [  8%]
-modules/verification/tests/test_test_collection.py ......                [ 10%]
+modules/verification/tests/test_test_collection.py ......                [  9%]
 modules/verification/tests/test_verification_artifacts.py ...            [ 10%]
 modules/verification/tests/test_verification_delta.py ..........         [ 13%]
-modules/verification/tests/test_verification_impact.py ..........        [ 16%]
-modules/documentation/tests/test_contract_examples.py ...........        [ 19%]
-modules/documentation/tests/test_documentation.py .......                [ 21%]
-modules/build/tests/test_checks.py .................                     [ 26%]
-modules/build/tests/test_composition.py ............                     [ 29%]
-modules/build/tests/test_developer_smoke.py ..                           [ 29%]
-modules/build/tests/test_developer_trace.py ..                           [ 30%]
-modules/build/tests/test_migration_audit.py ..............               [ 34%]
-modules/build/tests/test_migration_equivalence.py ss                     [ 34%]
-modules/build/tests/test_model_collections.py ..........                 [ 37%]
-modules/build/tests/test_model_probe.py ...                              [ 38%]
-modules/build/tests/test_native_batch.py .........                       [ 40%]
-modules/build/tests/test_native_case.py ...                              [ 41%]
-modules/build/tests/test_native_parallel.py ...........                  [ 44%]
-modules/build/tests/test_publish_evidence.py ........                    [ 46%]
-modules/build/tests/test_qualification_scope.py ....                     [ 47%]
-modules/build/tests/test_runtime.py ...                                  [ 48%]
-modules/build/tests/test_selection.py ..............                     [ 52%]
-modules/build/tests/test_test_layout.py ........................         [ 59%]
-modules/archive/tests/test_archive.py ........                           [ 61%]
-modules/pages/tests/test_chapter_audit.py .....                          [ 62%]
-modules/pages/tests/test_claim_workflows.py ..                           [ 63%]
-modules/pages/tests/test_developer_evidence_render.py s                  [ 63%]
-modules/pages/tests/test_dhf_layout.py ...                               [ 64%]
-modules/pages/tests/test_doc_compose.py .......                          [ 66%]
-modules/pages/tests/test_doc_projection.py ...                           [ 67%]
-modules/pages/tests/test_doc_publish.py ....                             [ 68%]
-modules/pages/tests/test_family_compatibility.py .........               [ 70%]
-modules/pages/tests/test_git_source.py ..                                [ 71%]
-modules/pages/tests/test_modeling_api.py ......sss..ssss                 [ 75%]
-modules/pages/tests/test_pages.py ....................                   [ 80%]
-modules/pages/tests/test_pages_history_reuse.py ..                       [ 81%]
-modules/pages/tests/test_pages_link_audit.py ..                          [ 81%]
-modules/pages/tests/test_pages_publish.py ...                            [ 82%]
-modules/pages/tests/test_pages_site_build.py ....                        [ 83%]
-modules/pages/tests/test_pr_output.py ...............                    [ 87%]
-modules/pages/tests/test_prepare_checkout.py ....                        [ 89%]
-modules/pages/tests/test_reader_audit.py ...                             [ 89%]
-modules/pages/tests/test_site_data.py ...                                [ 90%]
-modules/pages/tests/test_specification_pages_evidence.py ....            [ 91%]
+modules/verification/tests/test_verification_impact.py ..........        [ 15%]
+modules/documentation/tests/test_contract_examples.py ...........        [ 18%]
+modules/documentation/tests/test_documentation.py .......                [ 20%]
+modules/build/tests/test_checks.py .................                     [ 25%]
+modules/build/tests/test_composition.py ............                     [ 28%]
+modules/build/tests/test_developer_smoke.py ..                           [ 28%]
+modules/build/tests/test_developer_trace.py ..                           [ 29%]
+modules/build/tests/test_migration_audit.py ..............               [ 32%]
+modules/build/tests/test_migration_equivalence.py ss                     [ 33%]
+modules/build/tests/test_model_collections.py ..........                 [ 36%]
+modules/build/tests/test_model_probe.py ...                              [ 36%]
+modules/build/tests/test_native_batch.py .........                       [ 39%]
+modules/build/tests/test_native_case.py ...                              [ 40%]
+modules/build/tests/test_native_parallel.py ...........                  [ 43%]
+modules/build/tests/test_publish_evidence.py ........                    [ 45%]
+modules/build/tests/test_qualification_scope.py ....                     [ 46%]
+modules/build/tests/test_runtime.py ...                                  [ 46%]
+modules/build/tests/test_selection.py ..............                     [ 50%]
+modules/build/tests/test_test_layout.py ........................         [ 56%]
+modules/archive/tests/test_archive.py ........                           [ 59%]
+modules/pages/tests/test_chapter_audit.py .....                          [ 60%]
+modules/pages/tests/test_claim_workflows.py ...                          [ 61%]
+modules/pages/tests/test_developer_evidence_render.py s                  [ 61%]
+modules/pages/tests/test_dhf_layout.py ...                               [ 62%]
+modules/pages/tests/test_doc_compose.py ........                         [ 64%]
+modules/pages/tests/test_doc_projection.py ....                          [ 65%]
+modules/pages/tests/test_doc_publish.py .....                            [ 66%]
+modules/pages/tests/test_family_compatibility.py .........               [ 69%]
+modules/pages/tests/test_git_source.py ..                                [ 69%]
+modules/pages/tests/test_modeling_api.py ......sss..ssss                 [ 73%]
+modules/pages/tests/test_pages.py ....................                   [ 78%]
+modules/pages/tests/test_pages_history_reuse.py ..                       [ 79%]
+modules/pages/tests/test_pages_link_audit.py ..                          [ 79%]
+modules/pages/tests/test_pages_publish.py ........                       [ 82%]
+modules/pages/tests/test_pages_site_build.py ........                    [ 84%]
+modules/pages/tests/test_pr_output.py ...............                    [ 88%]
+modules/pages/tests/test_prepare_checkout.py .....                       [ 89%]
+modules/pages/tests/test_reader_audit.py ...                             [ 90%]
+modules/pages/tests/test_site_data.py ...                                [ 91%]
+modules/pages/tests/test_specification_pages_evidence.py ....            [ 92%]
 modules/pages/tests/test_specifications.py ................              [ 96%]
 modules/pages/tests/test_verification_links.py ..............            [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0107/tests/tooling.xml -
-======================= 355 passed, 10 skipped in 58.24s =======================
+======================= 369 passed, 10 skipped in 45.15s =======================
