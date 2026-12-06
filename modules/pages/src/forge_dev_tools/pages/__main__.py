@@ -14,7 +14,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--history-out", type=Path)
     parser.add_argument("--data-out", type=Path)
-    parser.add_argument("--repository", default="brainboxemb/lib.py.cad.forge.DEV")
+    parser.add_argument("--repository", default="brainboxemb/lib.py.cad.cbpf")
     args = parser.parse_args()
     SiteGenerator(GitSource(args.root), args.repository).generate(
         args.out, args.history_out, data_root=args.data_out

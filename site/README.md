@@ -1,4 +1,4 @@
-# Forge evidence site
+# CBPF evidence site
 
 Hugo extended 0.169.0, Go 1.25 and Hextra 0.13.0 match the CAD library
 template. The generator reads exact Git refs and stages normalized evidence data plus
@@ -18,7 +18,7 @@ render at /history/ and /dev/history/. Raw evidence links target
 the exact build commit, and source examples target the qualified commit.
 If a build branch is absent, the page says so.
 
-Pages workflow is independent of CI. It publishes the generated site to
+Pages uses the same render action for read-only PR previews and trusted main publication. No separate renderer commit is pinned. The Pages workflow is independent of CI. It publishes the generated site to
 `gh-pages`, including `.nojekyll`, even before hosting is enabled. Configure
 Settings → Pages → Build and deployment → Source = Deploy from a branch,
 branch = gh-pages, folder = /(root). After pages.yml is on main, use
@@ -88,8 +88,7 @@ by retained manifests and snapshot indices. No unrelated branches or full
 history are necessary. Run `python -m forge_dev_tools.pages.prepare_checkout --repo .`
 on a fresh shallow checkout to obtain the same data. The publisher refreshes
 only the gh-pages tip and preserves its non-force update and source freshness
-checks. Older main/snapshot renderers retain their original bootstrap until
-reviewed promotion.
+checks. Historical snapshot renderers retain their original bootstrap. The active workflow executes the exact checked-out workflow revision.
 
 ## Native current presentation (Change 0201)
 
