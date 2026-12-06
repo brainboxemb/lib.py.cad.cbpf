@@ -283,6 +283,11 @@ def audit_examples(
                 target = f"../../workspace/{slug}/"
             if target not in detail.links:
                 raise ValueError(f"Missing alternate reading route: {route}/{slug}")
+    mapped = sum(bool(ids) for _, ids in examples.values())
+    print(
+        f"Native examples audit: {len(examples)} examples, "
+        f"{mapped} with exact VER links"
+    )
     if base_path is None:
         return
     pages: dict[str, _Reader] = {}

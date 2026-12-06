@@ -92,8 +92,10 @@ source where available.
 
 The separate Workspace renders the same records in two independently
 scrollable panes. Its scoped JavaScript adds a persistent keyboard/pointer
-split and model picker; regular pages, static links and small-screen
-stacking remain usable without it. Workspace pages are excluded from
+split and model picker. A related-record picker selects an API or VER
+detail within the right pane using a stable URL fragment, leaving the left
+model and scroll position unchanged. Regular pages, static links and
+small-screen stacking remain usable without JavaScript. Workspace pages are excluded from
 search; they do not replace the ordinary documentation or alter History.
 No model execution is added to Pages. The rendered reader audit checks
 canonical example identities, exact VER joins, direct API links, and
