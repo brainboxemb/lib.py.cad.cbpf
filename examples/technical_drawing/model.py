@@ -17,7 +17,12 @@ with Component("SamplePlate") as model:
 model.with_drawing(
     name="SamplePlate",
     scale="1:1",
-    views={"iso": DrawingView(at=(220, 130), visual_style="shaded")},
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
     notes=(DrawingNote("All dimensions in mm", (20, 25)),),
     revision=DrawingRevision(revision="A", hidden=True),
     dimensions=(

@@ -34,7 +34,12 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         plate,
         "Technical",
         scale="1:1",
-        views=(("iso", DrawingView(at=(220, 130), visual_style="shaded")),),
+        views=(
+            ("front", DrawingView(at=(65, 110))),
+            ("top", DrawingView(at=(65, 165))),
+            ("right", DrawingView(at=(140, 110))),
+            ("iso", DrawingView(at=(220, 150), visual_style="shaded")),
+        ),
         properties=(("author", "CBPF"),),
         title_block=(("title", "Technical plate"),),
         title_block_style="compact",
@@ -58,7 +63,7 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
                 (3, 4, 4),
                 diameter=True,
                 override_text="DIA {value}",
-                line_through_mm=(100, 80),
+                line_through_mm=(115, 165),
             ),
         ),
     )
@@ -105,9 +110,7 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
                 for identity in view["dimensions"]
             ]
             assert len(dimensions) == 3
-            assert sorted(d["value"] for d in dimensions) == pytest.approx(
-                [10, 80, 80]
-            )
+            assert sorted(d["value"] for d in dimensions) == pytest.approx([10, 80, 80])
             assert all(d["status"] in ("ok", "overridden") for d in dimensions)
             (note_id,) = sheet["notes"]
             note = native_query(backend, "drawing.note.inspect", {"note": note_id})
