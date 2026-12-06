@@ -75,6 +75,7 @@ def test_explicit_drawing_actions(tmp_path, monkeypatch):
         assert (
             forge.export(design, format="png", view="front", width=1024) == b"artifact"
         )
+        assert forge.export(design, format="stl", chord_mm=0.1) == b"artifact"
         forge.save("legacy.sc")
     assert [
         row[2] for row in backend.calls if isinstance(row, tuple) and row[0] == "export"
@@ -84,7 +85,9 @@ def test_explicit_drawing_actions(tmp_path, monkeypatch):
         absolute,
         None,
         None,
+        None,
     ]
-    assert backend.calls[-3][3]["view"] == "front"
-    assert backend.calls[-3][3]["width"] == 1024
+    assert backend.calls[-4][3]["view"] == "front"
+    assert backend.calls[-4][3]["width"] == 1024
+    assert backend.calls[-3][3]["chord_mm"] == 0.1
     assert backend.calls[-2:] == [("save", Path("legacy.sc")), "close"]

@@ -1,11 +1,12 @@
 """Native final-design drawing parity from neutral model intent."""
 
 import json
+import math
 from dataclasses import replace
 
 import pytest
 
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir import BooleanIR, BoxIR, ComponentIR, CylinderIR, ModelIR, ShapeIR
 from cbpf.ir.drawing import (
     DrawingDimension,
     DrawingIR,
@@ -20,10 +21,13 @@ from cbpf.shared.diagnostics import ForgeError
 def test_native_drawing_and_export(native_case, native_session, native_query):
     """Given: Two components, one drawing target and two sheet declarations.
     When: Execute only geometry; create, inspect, export and save explicitly.
-    Then: Four views isolate the target; width is real; both sheets persist.
+    Then: Views isolate the target; three dimension kinds measure real geometry;
+          metadata, export options and persisted sheets match the declaration.
     """
     output, command = native_case("drawing_native")
-    plate = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8), name="PlateBody"),))
+    blank = ShapeIR(BoxIR(80, 50, 8), name="PlateBody")
+    bore = ShapeIR(CylinderIR(10, 12))
+    plate = ComponentIR("Plate", (ShapeIR(BooleanIR(blank, bore, "cut")),))
     other = ComponentIR("Other", (ShapeIR(BoxIR(20, 20, 20), name="OtherBody"),))
     first = DrawingIR(plate, "SamplePlate")
     second = DrawingIR(
@@ -43,6 +47,19 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
                 (40, 0, 0),
                 direction="horizontal",
             ),
+            DrawingDimension.linear(
+                "top",
+                (-40, -25, 4),
+                (40, -25, 4),
+                direction="horizontal",
+            ),
+            DrawingDimension.radial(
+                "top",
+                (3, 4, 4),
+                diameter=True,
+                override_text="DIA {value}",
+                line_through_mm=(100, 80),
+            ),
         ),
     )
     model = ModelIR((plate, other), drawings=(first, second))
@@ -51,7 +68,7 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         before = backend.measure()
         assert len(before) == 2
         assert sorted(body.volume_mm3 for body in before) == pytest.approx(
-            [8000, 32000]
+            [8000, 32000 - math.pi * 25 * 8]
         )
         assert not any(
             row.get("request", {})
@@ -73,9 +90,44 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         inspected = backend.inspect_drawing(technical)
         assert len(inspected["sheets"][0]["views"]) == 4
         assert inspected["sheets"][0]["orientation"] == "landscape"
+        assert inspected["properties"]["author"] == "CBPF"
+        sheet = inspected["sheets"][0]
+        assert sheet["title_block_overrides"]["title"] == "Technical plate"
+        assert inspected["revisions"]["rows"][-1]["revision"] == "A"
+        assert inspected["revisions"]["rows"][-1]["hidden"] is True
+        native_query(backend, "drawing.open", {"drawing": inspected["id"]})
+        try:
+            dimensions = [
+                native_query(
+                    backend, "drawing.dimension.inspect", {"dimension": identity}
+                )
+                for view in sheet["views"]
+                for identity in view["dimensions"]
+            ]
+            assert len(dimensions) == 3
+            assert sorted(d["value"] for d in dimensions) == pytest.approx(
+                [10, 80, 80]
+            )
+            assert all(d["status"] in ("ok", "overridden") for d in dimensions)
+            (note_id,) = sheet["notes"]
+            note = native_query(backend, "drawing.note.inspect", {"note": note_id})
+            assert note["text"] == "All dimensions in mm"
+            assert note["status"] == "ok"
+        finally:
+            native_query(backend, "drawing.close", {})
+        (output / "dimensions.json").write_text(json.dumps(dimensions, indent=2))
         (output / "Technical.json").write_text(json.dumps(inspected, indent=2))
         backend.export(result, output / "model.step")
-        backend.export(result, output / "model.stl")
+        backend.export(result, output / "model.stl", quality="fine")
+        for options in (
+            {"quality": "bad"},
+            {"chord_mm": 0},
+            {"quality": "fine", "chord_mm": 0.1},
+        ):
+            with pytest.raises(ForgeError) as invalid:
+                backend.export(result, output / "bad.stl", **options)
+            assert invalid.value.code == "INVALID_EXPORT_OPTIONS"
+        assert not (output / "bad.stl").exists()
         backend.export(result, output / "model.png")
         for drawing in (sample, technical):
             backend.export(drawing, output / f"{drawing.name}.pdf")
@@ -105,7 +157,8 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
             (technical, "png"),
             (result, "sc"),
         ):
-            data = backend.export(source, format=kind)
+            options = {"chord_mm": 0.1} if kind == "stl" else {}
+            data = backend.export(source, format=kind, **options)
             assert isinstance(data, bytes) and data
             if kind == "step":
                 assert data.startswith(b"ISO-10303-21")

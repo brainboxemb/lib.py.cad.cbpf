@@ -6,6 +6,7 @@ from cbpf import (
     DrawingRevision,
     DrawingView,
     Parameter,
+    num,
 )
 
 width_mm = Parameter("width_mm", 80)
@@ -22,8 +23,8 @@ model.with_drawing(
     dimensions=(
         DrawingDimension.faces(
             "front",
-            (-40, 0, 0),
-            (40, 0, 0),
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
             direction="horizontal",
         ),
     ),

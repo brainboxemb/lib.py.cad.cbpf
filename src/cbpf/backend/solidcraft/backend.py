@@ -358,6 +358,8 @@ class SolidCraftBackend(Backend):
         height: int = 600,
         grid: bool = False,
         axes: bool = False,
+        quality: str | None = None,
+        chord_mm: float | None = None,
     ) -> bytes | None:
         """Export an observed handle without starting another CAD session."""
         suffix = path.suffix.lower().removeprefix(".") if path is not None else None
@@ -397,6 +399,36 @@ class SolidCraftBackend(Backend):
                 "Render options require design PNG.",
                 "backend_execution",
             )
+        mesh_options: dict[str, object] = {}
+        if quality is not None or chord_mm is not None:
+            if (
+                kind != "stl"
+                or (quality is not None and chord_mm is not None)
+                or quality not in (None, "standard", "fine", "finest")
+                or (
+                    chord_mm is not None
+                    and (
+                        type(chord_mm) not in (int, float)
+                        or not math.isfinite(chord_mm)
+                        or not 0.001 <= chord_mm <= 1000
+                    )
+                )
+            ):
+                raise ForgeError(
+                    "INVALID_EXPORT_OPTIONS",
+                    "STL quality and chord_mm are exclusive; chord is 0.001..1000 mm.",
+                    "backend_execution",
+                )
+            if quality is not None:
+                mesh_options["quality"] = quality
+            if chord_mm is not None:
+                mesh_options["chord"] = chord_mm
+        if isinstance(self._connector, EmbeddedConnector):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Export belongs to the host application in embedded mode.",
+                "backend_execution",
+            )
         if render:
             data = self.screenshot(
                 view=view, width=width, height=height, grid=grid, axes=axes
@@ -410,9 +442,7 @@ class SolidCraftBackend(Backend):
             return None
 
         if path is None:
-            if self._workspace is None or isinstance(
-                self._connector, EmbeddedConnector
-            ):
+            if self._workspace is None:
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",
                     "File-backed memory export requires an authorized shared workspace.",
@@ -425,12 +455,12 @@ class SolidCraftBackend(Backend):
                 prefix=".cbpf-export-", dir=self._workspace
             ) as temp:
                 target = Path(temp) / f"artifact.{kind}"
-                self._export_file(kind, target, native)
+                self._export_file(kind, target, native, mesh_options)
                 return target.read_bytes()
 
         path = path.resolve()
         path.parent.mkdir(parents=True, exist_ok=True)
-        self._export_file(kind, path, native)
+        self._export_file(kind, path, native, mesh_options)
         return None
 
     def measure(self) -> tuple[BodyMeasurement, ...]:
@@ -481,14 +511,22 @@ class SolidCraftBackend(Backend):
             raise self._invalid("Invalid PNG response.")
         return png
 
-    def _export_file(self, kind: str, path: Path, native: NativeDrawing | None) -> None:
+    def _export_file(
+        self,
+        kind: str,
+        path: Path,
+        native: NativeDrawing | None,
+        mesh_options: dict[str, object],
+    ) -> None:
         if native is not None:
             export_native_drawing(native, str(path), kind, self._drawing_call)
         elif kind == "sc":
             self.save(path)
         else:
             self._drawing_call(
-                DrawingCommand("file.export", {"path": str(path), "format": kind})
+                DrawingCommand(
+                    "file.export", {"path": str(path), "format": kind, **mesh_options}
+                )
             )
         if not path.is_file() or not path.stat().st_size:
             raise self._invalid("Native export did not create an artifact.")

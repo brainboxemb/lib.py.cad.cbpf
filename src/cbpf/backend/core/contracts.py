@@ -133,6 +133,8 @@ class Backend(ABC):
         height: int = 600,
         grid: bool = False,
         axes: bool = False,
+        quality: str | None = None,
+        chord_mm: float | None = None,
     ) -> bytes | None:
         """Synchronously export a realized design or drawing to file or bytes."""
         raise ForgeError(

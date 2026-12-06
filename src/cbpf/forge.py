@@ -216,11 +216,14 @@ class Forge:
         height: int = 600,
         grid: bool = False,
         axes: bool = False,
+        quality: str | None = None,
+        chord_mm: float | None = None,
     ) -> Path | bytes:
         """Export synchronously to an absolute file path or in-memory bytes.
 
         A filename selects the format by its extension. Without a filename,
         format is required. Render options apply to design PNG only.
+        Mesh quality or chord_mm applies to STL only, and they are exclusive.
         """
         destination = None
         if path is not None:
@@ -237,6 +240,8 @@ class Forge:
                 height=height,
                 grid=grid,
                 axes=axes,
+                quality=quality,
+                chord_mm=chord_mm,
             )
             if destination is not None:
                 return destination

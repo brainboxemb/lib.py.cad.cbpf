@@ -14,6 +14,9 @@ verifications:
     criteria:
       - Explicit creation and actual PDF, PNG, STEP and STL outputs preserve measured geometry.
       - Foreign handles, stale handles and incompatible formats fail.
+      - Linear, face and radial dimensions measure 80, 80 and 10 mm on a known plate.
+      - Native properties, title block override, revision and note are retained.
+      - Existing catalog STL quality/chord options are passed only for STL.
   - id: VER-DRAWING-SC-SAVED-DIMENSION
     title: Native associative dimensions
     verifies: [BKS-SC-DRAWING-DIMENSIONS]

@@ -80,10 +80,12 @@ Component.with_drawing returns the same component (rather than synthesizing
 an assembly), preserving the component's root identity and its configuration;
 unnamed Assembly selection targets one exact member. Existing consumer syntax
 and explicit/implicit root collection are retained. The final model serializes
-targets by identity index. This tranche initially supports literal numeric
-paper/model picks; production expression-to-initial-value handling still needs
-review and is not claimed complete. Native execution and exports are separate
-subsequent implementation work. No test infrastructure changes.
+targets by identity index. Paper/model picks are numeric initial selections. Unlike production's implicit
+scalar evaluation, use the existing CBPF num() helper for expression-valued
+picks; the native associative dimension then follows the actual geometry.
+The executable example exercises this explicit conversion and the saved native
+dimension test checks subsequent edits. No new implicit conversion or dependency
+mechanism is introduced. Native execution and export remain separate actions.
 
 ## Maintainer-approved output revision (2026-12-06 12:50 UTC)
 
@@ -97,8 +99,13 @@ are created, and contradictory format/suffix is rejected. Design formats:
 sc, step, stl, png; Drawing formats: pdf, png. PNG render options apply only
 to Design. Memory export uses native PNG bytes or a temporary file within
 the authorized backend workspace, removed after reading; no additional CAD
-process. Native SC saving may update native document name/path; review this
-side effect and host-owned transport support before claiming embedded parity.
+process. Native SC saving may update native document name/path, including when a temporary
+file is used for memory output. This is an explicit limitation: do not use
+SC memory export as a side-effect-free snapshot of a linked document.
+Embedded output remains host-owned and is rejected by the guest adapter;
+no transport/ABI expansion is included. For existing catalog STL parity,
+quality (standard/fine/finest) or chord_mm (0.001..1000) is optional and
+mutually exclusive, forwarded only for STL.
 Keep old save/screenshot and ExecutionResult names as compatibility entry
 points during migration, not additional recommended output APIs. Do not
 weaken filesystem permissions. Test actual file and memory output, wrong

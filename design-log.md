@@ -15,9 +15,15 @@ approved execution interface; geometry execution does not create drawings.
 Native IDs remain adapter-private. The current result owns the current
 design; STEP/STL export represents the active design rather than a subset.
 
-Unqualified candidate: native output behavior, symbolic pick initial-value
-compatibility, export quality options and source documentation coverage need
-verification. Host-owned external document changes outside the embedded
-connector cannot be observed by session generation alone. Custom templates,
+First green primary candidate eed5aa40 proved file/memory output and saved
+face-dimension association (run 47656985434); the final candidate adds known
+linear/radial dimensions, metadata checks and existing catalog STL options.
+Use explicit num() for initial drawing picks instead of production's implicit
+expression evaluation; native association survives subsequent edits. The
+standalone SC memory export can change the active document filename; embedded
+export is host-owned and unsupported in the guest. Host-owned external
+document changes outside the embedded connector cannot be observed by
+session generation alone. Final candidate qualification and artifact visual
+review remain outstanding. Custom templates,
 new dimension types, flat pattern DXF and unfold/refold remain deferred.
 Consumer adoption, publication and test-infrastructure audit are separate.
