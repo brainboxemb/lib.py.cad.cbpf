@@ -37,8 +37,9 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S106 | Sheet-metal hem, path flange and perforation (#413) | Accepted #523 at `4e177781`; permanent primary passed, `snapshot/step0106` retained. |
 | S107 | CBPF identity migration (#526) | Accepted #527 and promoted; immutable `snapshot/step0107` at `dc18a844`. |
 | S108 | Native drawing parity and unified export (#522) | Accepted #539 at `b1e856fa`; permanent primary 47661322825 and extended 47661887362 passed; immutable `snapshot/step0108` at `8beff013`. [Final review](../dhf/history/reviews/step0108-native-drawing.md). Consumer adoption independent. |
-| S109 | Physical sheet cuts and native rectangular feature pattern before folds (#413; Mounting Rail M8) | Approved 2026-12-06; Change 0240; active implementation. |
-| S110 | Associative in-plane plastic feature placement (#210; Plastic Enclosure) | Approved next, after S109 permanent qualification and archive. Native Point3 association feasibility first. |
+| S109 | Physical sheet cuts and native rectangular feature pattern before folds (#413; Mounting Rail M8) | Accepted #552 at `6a0d6e2f`; primary 47667958572, extended 47668503075 passed; `snapshot/step0109` at `2b5ebfea`, exact tree verified. [Review](../dhf/history/reviews/step0109-sheet-cut-pattern.md). Actual rail consumer remains separate. |
+| S110 | Configurable Python module search directories with glob patterns | Approved 2026-12-06 15:48 UTC. Reuse normal Python imports and the actual catalog `models/**/cbpf` structure; no package manager. |
+| Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |

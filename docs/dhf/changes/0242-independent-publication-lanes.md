@@ -1,4 +1,4 @@
-# Change 0240 — Independent publication lanes
+# Change 0242 — Independent publication lanes
 
 Maintainer approval 2026-12-06. Refs #525, #549, #550, #551.
 
@@ -62,3 +62,6 @@ focused 47667978796 passed (120.9 s), independent Pages module 146 passed,
 8 skipped (22.64 s), actual three-lane Hugo preview 47667978780 passed
 (main 244 and dev 247 verification rows; dev history 51.233 s). Live proof
 remains mandatory. This is a working checkpoint, not final retrospective.
+
+Number 0242 supersedes the draft-only 0240 designation to avoid a collision
+with the accepted S109 sheet-cut change. No accepted record was renumbered.
