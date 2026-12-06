@@ -32,7 +32,7 @@ available if that hosting request is rejected.
 ## Shared PR preview
 
 There is one shared /pr/ lane backed by doc/test and build/test.
-During migration build/pr is an atomic compatibility alias. Apply the pr-output label
+The old build/pr ref is retired from active publication. Apply the pr-output label
 to one open same-repository PR targeting main or dev. Remove it or close
 the PR to release the slot. Two claims cause a conflict rather than
 choosing a winner. The trusted Shared PR output workflow publishes the
@@ -96,12 +96,11 @@ The agent reading surface lives at `doc/dev:agent/index.json`; source_sha
 must still match the active checkout. Raw qualification and source links
 stay pinned to their original immutable commits.
 
-During migration read-only PR previews and an explicitly requested legacy
-Pages dispatch retain the old source/evidence preparation command
+Read-only PR previews retain the source/evidence preparation command
 `python -m forge_dev_tools.pages.prepare_checkout --repo .` followed by
 `python -m forge_dev_tools.pages --root . --out build/site/content --history-out build/site/history-content --data-out build/site/data`.
-The legacy mode changes only the renderer inputs, not the exclusive test
-publisher. Historical snapshots retain their original bootstrap.
+The active production workflow always renders doc/*. Historical snapshots
+retain their original bootstrap.
 
 ## Native current presentation (Change 0201)
 

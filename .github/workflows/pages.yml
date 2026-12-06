@@ -13,11 +13,6 @@ on:
       - ".github/actions/render-pages/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
-    inputs:
-      legacy:
-        description: Use legacy build inputs for rendering during migration
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -112,7 +107,7 @@ jobs:
         run: python -m pytest -q modules/pages/tests/test_pages_publish.py
 
   refresh-documents:
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.legacy != true
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -131,7 +126,7 @@ jobs:
         run: python -m forge_dev_tools.pages.doc_publish --root . --repository "$GITHUB_REPOSITORY"
 
   refresh-test:
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.legacy != true
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
     permissions:
       contents: write
       actions: write
@@ -142,7 +137,7 @@ jobs:
 
   render-preview:
     needs: [refresh-documents, refresh-test]
-    if: always() && (github.event_name == 'pull_request' || inputs.legacy == true || github.ref_name != 'main' || (needs.refresh-documents.result == 'success' && needs.refresh-test.result == 'success'))
+    if: always() && (github.event_name == 'pull_request' || github.ref_name != 'main' || (needs.refresh-documents.result == 'success' && needs.refresh-test.result == 'success'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -158,7 +153,7 @@ jobs:
           fetch-tags: false
           persist-credentials: false
       - name: Compose exact document branch inputs
-        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.legacy != true
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
         id: document-inputs
         env:
           PYTHONPATH: modules/pages/src
@@ -171,18 +166,18 @@ jobs:
             git fetch --depth=1 --no-tags origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
           fi
       - name: Fetch exact Pages inputs
-        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main' || inputs.legacy == true
+        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main'
         env:
           PYTHONPATH: modules/pages/src
         run: python -m forge_dev_tools.pages.prepare_checkout --repo .
       - name: Capture source and evidence identities
-        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main' || inputs.legacy == true
+        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'main'
         id: inputs
         run: |
           python - <<'PY'
           import json, os, subprocess
           refs = {}
-          for ref in ("main", "dev", "build/main", "build/dev", "build/pr"):
+          for ref in ("main", "dev", "build/main", "build/dev", "build/test"):
               result = subprocess.run(
                   ["git", "rev-parse", "--verify", f"refs/remotes/origin/{ref}"],
                   capture_output=True, text=True, check=False,

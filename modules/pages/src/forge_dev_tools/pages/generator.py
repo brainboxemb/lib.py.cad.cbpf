@@ -68,7 +68,7 @@ class SiteGenerator:
         self._lane(lane, folder, history / lane, data_root=data_root)
 
     def _pr_lane(self, folder: Path, *, build: str | None = None) -> None:
-        build = build or self._source.revision("refs/remotes/origin/build/pr")
+        build = build or self._source.revision("refs/remotes/origin/build/test")
         evidence = set(self._source.files(build)) if build else set()
         lines = [
             "# Shared PR preview",
