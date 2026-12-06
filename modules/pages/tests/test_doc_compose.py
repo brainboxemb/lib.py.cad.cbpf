@@ -109,7 +109,9 @@ def test_agent_links_pin_copied_reader_records_only(tmp_path: Path):
     )
     assert data["stale"] is True
     assert data["source_sha"] == old["source_sha"]
-    assert json.loads(_git(origin, "show", "doc/dev:data/forge/developer/dev.json")) == old
+    assert (
+        json.loads(_git(origin, "show", "doc/dev:data/forge/developer/dev.json")) == old
+    )
 
 
 def test_agent_reader_missing_copy_fails_closed(tmp_path: Path):
