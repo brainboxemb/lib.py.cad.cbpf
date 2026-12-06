@@ -6,6 +6,7 @@ from typing import Any
 from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
@@ -81,6 +82,7 @@ from cbpf.ir.sheet_metal import (
     SheetHemIR,
     SheetPathFlangeIR,
     SheetPerforateIR,
+    valid_sheet_history,
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -114,7 +116,7 @@ class ShapeTranslator:
         if (
             len(model.objects) != 1
             or not isinstance(model.objects[0], ShapeIR)
-            or not _valid_sheet_history(model.objects[0])
+            or not valid_sheet_history(model.objects[0])
             or model.configuration is not None
         ):
             raise _copy_error(
@@ -196,15 +198,27 @@ class ShapeTranslator:
             or commands[0].tool is not None
             or any(
                 step.sheet is not None
-                or not isinstance(
-                    step.command,
-                    (
-                        SheetFoldCommand,
-                        SheetEdgeFlangeCommand,
-                        SheetHemCommand,
-                        SheetPathFlangeCommand,
-                        SheetPerforateCommand,
-                    ),
+                or not (
+                    isinstance(
+                        step.command,
+                        (
+                            SheetFoldCommand,
+                            SheetEdgeFlangeCommand,
+                            SheetHemCommand,
+                            SheetPathFlangeCommand,
+                            SheetPerforateCommand,
+                        ),
+                    )
+                    or (
+                        isinstance(step.command, ExtrudeCommand)
+                        and step.command.operation == "cut"
+                        and step.extrusion is not None
+                    )
+                    or (
+                        isinstance(step.command, PatternCommand)
+                        and step.command.kind == "rectangular"
+                        and step.command.feature_sources == (index - 1,)
+                    )
                 )
                 or step.target != index - 1
                 or step.tool is not None
@@ -698,31 +712,6 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
         appearance=shape.appearance,
         presentation_owner=id(shape),
     )
-
-
-def _valid_sheet_history(root: ShapeIR) -> bool:
-    """Accept only a single unshifted sheet creation and its linear continuations."""
-    current = root
-    seen: set[int] = set()
-    while True:
-        if id(current) in seen or current.position != (0, 0, 0):
-            return False
-        seen.add(id(current))
-        geometry = current.geometry
-        if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
-            return True
-        if not isinstance(
-            geometry,
-            (
-                SheetFoldIR,
-                SheetEdgeFlangeIR,
-                SheetHemIR,
-                SheetPathFlangeIR,
-                SheetPerforateIR,
-            ),
-        ):
-            return False
-        current = geometry.source
 
 
 def _contains_sheet(value: object, seen: set[int]) -> bool:

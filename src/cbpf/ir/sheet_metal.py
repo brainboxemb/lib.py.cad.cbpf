@@ -16,7 +16,7 @@ from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.shape import BooleanIR, ShapeIR
 
 FixedPoint = tuple[float, float] | XYZ
 FoldPoints = tuple[FixedPoint, FixedPoint]
@@ -343,21 +343,95 @@ class SheetPerforateIR(SourceOperationIR):
         }
 
 
-def _require_sheet(source: ShapeIR) -> None:
-    from cbpf.ir.shape import ShapeIR
+def valid_sheet_history(root: ShapeIR) -> bool:
+    """Recognize one unshifted sheet and qualified receiver-preserving history."""
+    from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 
-    if not isinstance(source, ShapeIR) or not isinstance(
-        source.geometry,
-        (
-            SheetBaseIR,
-            SheetContourFlangeIR,
-            SheetFoldIR,
-            SheetEdgeFlangeIR,
-            SheetHemIR,
-            SheetPathFlangeIR,
-            SheetPerforateIR,
-        ),
+    if not isinstance(root, ShapeIR):
+        return False
+    current = root
+    seen: set[int] = set()
+    while True:
+        if id(current) in seen or current.position != (0, 0, 0):
+            return False
+        seen.add(id(current))
+        geometry = current.geometry
+        if isinstance(geometry, (SheetBaseIR, SheetContourFlangeIR)):
+            return True
+        if isinstance(geometry, BodyPatternIR):
+            if (
+                geometry.kind != "rectangular"
+                or not geometry.has_feature_source
+                or geometry.feature_source() is not geometry.source
+                or not isinstance(geometry.source.geometry, BooleanIR)
+                or not _is_flat_sheet_cut(geometry.source.geometry)
+            ):
+                return False
+            current = geometry.source
+        elif isinstance(geometry, BooleanIR):
+            if not _is_flat_sheet_cut(geometry):
+                return False
+            current = geometry.left
+        elif isinstance(
+            geometry,
+            (
+                SheetFoldIR,
+                SheetEdgeFlangeIR,
+                SheetHemIR,
+                SheetPathFlangeIR,
+                SheetPerforateIR,
+            ),
+        ):
+            current = geometry.source
+        else:
+            return False
+
+
+def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
+    """Bound the physical cut to one original flat blank and direct extrusion."""
+    from cbpf.ir.extrude import ExtrudeIR
+
+    blank = geometry.left.geometry
+    tool = geometry.right
+    cut = tool.geometry
+    if (
+        geometry.operation != "cut"
+        or not isinstance(blank, SheetBaseIR)
+        or geometry.left.position != (0, 0, 0)
+        or tool.position != (0, 0, 0)
+        or tool.name is not None
+        or tool.feature_name is not None
+        or tool.operation_name is not None
+        or tool.material is not None
+        or tool.appearance is not None
+        or not isinstance(cut, ExtrudeIR)
+        or cut.through_all
+        or cut.taper_deg != 0
+        or cut.profiles is not None
+        or not isinstance(cut.source, SketchIR)
     ):
+        return False
+    sketch = cut.source
+    if (
+        sketch.plane is not Plane.XY
+        or sketch.origin is not None
+        or sketch.rotation is not None
+        or sketch.patterns
+        or len(sketch.entities) < 2
+        or any(isinstance(entity, Text2DIR) for entity in sketch.entities)
+    ):
+        return False
+    lower, upper = cut.authored_interval()
+    thickness = scalar_value(blank.rule.thickness)
+    return (
+        scalar_value(sketch.offset) == thickness
+        and scalar_value(upper) == 0
+        and scalar_value(lower) <= -thickness
+    )
+
+
+def _require_sheet(source: ShapeIR) -> None:
+    if not valid_sheet_history(source):
         raise _invalid("Sheet continuation requires existing sheet material.")
 
 
