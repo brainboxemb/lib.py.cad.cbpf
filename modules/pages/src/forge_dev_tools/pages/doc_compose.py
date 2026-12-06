@@ -36,10 +36,10 @@ def main() -> None:
     parser.add_argument("--doc-sha")
     args = parser.parse_args()
     if args.lane:
-        expected = compose_lane(
+        lane_refs = compose_lane(
             args.root, args.repository, args.lane, args.out, doc_sha=args.doc_sha
         )
-        print(json.dumps(expected, sort_keys=True))
+        print(json.dumps(lane_refs, sort_keys=True))
         return
     if args.doc_sha is not None:
         parser.error("--doc-sha requires --lane")
