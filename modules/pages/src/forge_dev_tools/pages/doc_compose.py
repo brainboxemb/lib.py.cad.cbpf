@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.git_snapshot import remote_refs as snapshot_refs
 
 LANES = ("main", "dev", "test")
 REFS = (
@@ -31,7 +32,17 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--repository", required=True)
+    parser.add_argument("--lane", choices=LANES)
+    parser.add_argument("--doc-sha")
     args = parser.parse_args()
+    if args.lane:
+        expected = compose_lane(
+            args.root, args.repository, args.lane, args.out, doc_sha=args.doc_sha
+        )
+        print(json.dumps(expected, sort_keys=True))
+        return
+    if args.doc_sha is not None:
+        parser.error("--doc-sha requires --lane")
     expected = prepare_documents(args.root)
     compose_documents(args.root, args.repository, expected, args.out)
     print(
@@ -124,6 +135,96 @@ def compose_documents(
         if output.exists() or output.is_symlink():
             raise ValueError("Pages destination appeared during composition")
         shutil.move(str(staged), str(output))
+
+
+def compose_lane(
+    repo: Path,
+    repository: str,
+    lane: str,
+    output: Path,
+    *,
+    doc_sha: str | None = None,
+) -> dict[str, str]:
+    """Read exactly one published projection, with its own freshness boundary."""
+    if lane not in LANES or output.exists() or output.is_symlink():
+        raise ValueError("Invalid lane composition destination")
+    doc = f"doc/{lane}"
+    target = f"refs/heads/{doc}"
+    build = f"build/{lane}"
+    names = {doc, build} | ({lane} if lane != "test" else set())
+    refs = snapshot_refs(repo, tuple(f"refs/heads/{name}" for name in sorted(names)))
+    revision = refs[target]
+    if revision is None or (doc_sha is not None and revision != doc_sha):
+        raise RuntimeError("Documentation lane tip differs")
+    _git(
+        repo,
+        "fetch",
+        "--depth=1",
+        "--no-tags",
+        "origin",
+        f"+{target}:refs/remotes/origin/{doc}",
+    )
+    reader = GitSource(repo)
+    if reader.revision(f"refs/remotes/origin/{doc}") != revision:
+        raise RuntimeError("Documentation lane moved during fetch")
+    manifest = json.loads(reader.read(revision, "manifest.json"))
+    inputs = manifest.get("inputs")
+    if (
+        manifest.get("schema") != 1
+        or manifest.get("kind") != "documentation-projection"
+        or manifest.get("repository") != repository
+        or manifest.get("lane") != lane
+        or not isinstance(inputs, dict)
+        or not isinstance(inputs.get("renderer"), str)
+        or not re.fullmatch(r"[a-f0-9]{40}", inputs["renderer"])
+    ):
+        raise ValueError("Invalid lane projection manifest")
+    if lane == "test":
+        owner = manifest.get("owner")
+        if not isinstance(owner, dict) or owner.get("status") not in {
+            "unclaimed",
+            "conflict",
+            "ineligible",
+            "waiting",
+            "published",
+        }:
+            raise ValueError("Invalid test owner identity")
+        base = owner.get("base")
+        if base is not None:
+            if base not in {"main", "dev"}:
+                raise ValueError("Invalid test base identity")
+            names.add(base)
+            ref = f"refs/heads/{base}"
+            refs.update(snapshot_refs(repo, (ref,)))
+        elif owner["status"] in {"published", "waiting"}:
+            raise ValueError("Missing test base identity")
+    elif inputs.get("renderer") != inputs.get(lane) or (
+        reader.revision("HEAD") != inputs.get(lane)
+    ):
+        raise ValueError("Lane renderer must match its own source")
+    expected = {name: refs[f"refs/heads/{name}"] for name in names if name != doc}
+    if (
+        inputs != {**expected, "renderer": inputs["renderer"]}
+        or (lane == "test" and expected[build] is None)
+        or (lane != "test" and expected[lane] is None)
+    ):
+        raise RuntimeError("Stale documentation lane projection")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(
+        prefix=".lane-compose-", dir=output.parent
+    ) as directory:
+        temporary = Path(directory)
+        staged = temporary / "projection"
+        staged.mkdir()
+        _copy_lane(repo, revision, lane, temporary, staged)
+        if lane == "dev":
+            _agent_links(reader, revision, repository, manifest, staged)
+        if snapshot_refs(repo, tuple(refs)) != refs:
+            raise RuntimeError("Lane inputs moved during composition")
+        if output.exists() or output.is_symlink():
+            raise ValueError("Lane destination appeared during composition")
+        shutil.move(str(staged), str(output))
+    return {name: refs[f"refs/heads/{name}"] or "" for name in sorted(names)}
 
 
 def _agent_links(

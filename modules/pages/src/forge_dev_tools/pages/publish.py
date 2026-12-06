@@ -27,7 +27,15 @@ def main() -> None:
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--expected-refs-json")
+    parser.add_argument("--lane", choices=("main", "dev", "test"))
     args = parser.parse_args()
+    if args.lane:
+        if args.expected_refs_json is None:
+            parser.error("--lane requires --expected-refs-json")
+        publish_lane(
+            args.repo, args.site, args.lane, json.loads(args.expected_refs_json)
+        )
+        return
     expected = None
     if args.expected_refs_json is not None:
         expected = json.loads(args.expected_refs_json)
