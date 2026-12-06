@@ -127,11 +127,21 @@ class PROutput:
         doc = "refs/heads/doc/test"
         targets = (legacy, test, doc) if project is not None else (legacy,)
         expected = self._refs(targets)
+        fetched: set[str] = set()
         for ref, sha in expected.items():
-            if sha is not None:
-                self._git(self.root, "fetch", "--depth=1", "--no-tags", "origin", ref)
+            if sha is not None and sha not in fetched:
+                self._git(
+                    self.root,
+                    "fetch",
+                    "--depth=1",
+                    "--no-tags",
+                    "--filter=blob:none",
+                    "origin",
+                    ref,
+                )
                 if self._git(self.root, "rev-parse", "FETCH_HEAD") != sha:
                     raise RuntimeError("PR output tip moved during fetch.")
+                fetched.add(sha)
         parent = expected[legacy]
         if project is not None:
             current = expected[test]
@@ -163,6 +173,7 @@ class PROutput:
             self.root,
             "push",
             "--atomic",
+            "--no-thin",
             *(f"--force-with-lease={ref}:{expected[ref] or ''}" for ref in targets),
             "origin",
             *(f"{commits[ref]}:{ref}" for ref in targets),
