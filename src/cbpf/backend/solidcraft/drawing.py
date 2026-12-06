@@ -192,7 +192,7 @@ def _select(rows: object, key: str, value: object) -> str:
         raise _invalid("Missing native drawing identity list.")
     matches = [
         row for row in rows
-        if isinstance(row, dict) and key in row and row[key] == value
+        if isinstance(row, dict) and row.get(key) == value
     ]
     if len(matches) != 1:
         raise _invalid("Missing or ambiguous native drawing identity.")

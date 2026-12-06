@@ -35,8 +35,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S104 | Sheet-metal rules, sheet base and contour flange (#413) | Accepted #513 at b18e01874; permanent 47576881865 and archive passed, snapshot/step0104 035656d4 exact tree verified. |
 | S105 | Native sheet fold and edge flange (#413) | Accepted #518 at c06504385; permanent 47580997550 and archive passed, snapshot/step0105 6cedb1d2 exact tree verified. |
 | S106 | Sheet-metal hem, path flange and perforation (#413) | Accepted #523 at `4e177781`; permanent primary passed, `snapshot/step0106` retained. |
-| S107 candidate | CBPF identity migration (#526) | Maintainer-directed before Drawing; Change 0223 / PR #527; repository renamed, namespace qualification pending. |
-| S108 proposed | Native drawing parity (#522) | SamplePlate and Wall Hook, after accepted CBPF baseline. |
+| S107 | CBPF identity migration (#526) | Accepted #527 and promoted; immutable `snapshot/step0107` at `dc18a844`. |
+| S108 candidate | Native drawing parity and unified export (#522) | Change 0227 / draft #539; source and native implementation under qualification. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later | Stabilization and release qualification | Recheck production parity after Assembly and sheet metal; stable public contract |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
@@ -103,7 +103,7 @@ group the six modeling work items in S96, not six numbered snapshots.
 Maintainer follow-up includes #464 and consistent explicit function/component
 root imports as the seventh internal checkpoint.
 S97 is split: static assembly composition and positioning first, mechanical
-joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; S99 is allocated to assembly execution planning, S100 reserved for the requested explicit component-instance API; M2 is assigned to S101 following maintainer approval 2026-12-05; M3 is approved for S102. M4 accepted in S103; S104 accepted the first production sheet-metal parity slice. S105 accepted fold and edge flange; S106 accepted hem/path/perforation; S107 is reserved for the CBPF identity migration (#526), followed by proposed S108 Drawing (#522). New manufacturing/export remains deferred. Knowledge #339 / design PR #459 is a
+joints later. M1 occupies S98 following the maintainer's 2026-12-05 instruction to finish and merge this step; S99 is allocated to assembly execution planning, S100 reserved for the requested explicit component-instance API; M2 is assigned to S101 following maintainer approval 2026-12-05; M3 is approved for S102. M4 accepted in S103; S104 accepted the first production sheet-metal parity slice. S105 accepted fold and edge flange; S106 accepted hem/path/perforation; S107 accepted the CBPF identity migration (#526); S108 Drawing (#522) is active. The broader test audit is parked until Drawing acceptance. New manufacturing/export remains deferred. Knowledge #339 / design PR #459 is a
 parallel workstream, subject to its own review, not a CAD delivery gate.
 
 DEV S90 already supports nested Component/@component, linked occurrences,

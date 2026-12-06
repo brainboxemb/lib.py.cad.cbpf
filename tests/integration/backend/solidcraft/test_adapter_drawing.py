@@ -44,8 +44,9 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         )
         with pytest.raises(ForgeError, match="current executed model"):
             backend.create_drawings(ModelIR((plate, other), drawings=(first, second)))
-        with pytest.raises(ForgeError, match="INVALID_DRAWING"):
+        with pytest.raises(ForgeError) as invalid:
             backend.create_drawings(model, name="unknown")
+        assert invalid.value.code == "INVALID_DRAWING"
         (technical,) = backend.create_drawings(model, name="Technical")
         sample, same = backend.create_drawings(model)
         assert same is technical
@@ -67,8 +68,9 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         assert backend.measure() == before
         with pytest.raises(ForgeError, match="current executed model"):
             backend.export(replace(result), output / "foreign.step")
-        with pytest.raises(ForgeError, match="INVALID_EXPORT_FORMAT"):
+        with pytest.raises(ForgeError) as invalid:
             backend.export(technical, output / "wrong.step")
+        assert invalid.value.code == "INVALID_EXPORT_FORMAT"
         assert not (output / "foreign.step").exists()
         assert not (output / "wrong.step").exists()
         backend.save(output / "model.sc")
