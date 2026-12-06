@@ -382,7 +382,9 @@ def _history_output(site: Path, step: str = "step0113") -> None:
 
 
 @pytest.mark.parametrize("lane", ["main", "dev"])
-def test_current_only_publication_retains_history_trees(tmp_path, lane_repository, lane):
+def test_current_only_publication_retains_history_trees(
+    tmp_path, lane_repository, lane
+):
     origin, repo, refs = lane_repository
     site = _lane_output(tmp_path, lane)
     expected = _lane_refs(refs, lane)
