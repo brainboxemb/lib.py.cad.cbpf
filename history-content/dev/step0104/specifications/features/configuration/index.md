@@ -28,7 +28,7 @@ model.configure(
 
 Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. 
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_body/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_body/verification.json) · [Reopened and restored model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_body/restored.sc) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_body/reopen-session.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_body/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_body/verification.json) · [Reopened and restored model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_body/restored.sc) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_body/reopen-session.json)
 
 ## Expected behavior
 
@@ -106,10 +106,10 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_body/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_body/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_body/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/api-examples/body.configure/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_body/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_body/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_body/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/api-examples/body.configure/1.json)
 
 ### Components
 
@@ -190,10 +190,10 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/api-examples/components.configure/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/api-examples/components.configure/1.json)
 
 #### feature {#components-feature-component}
 
@@ -269,10 +269,10 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/api-examples/components.feature-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/api-examples/components.feature-component/1.json)
 
 #### feature {#components-feature-occurrence}
 
@@ -348,10 +348,10 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/api-examples/components.feature-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/api-examples/components.feature-occurrence/1.json)
 
 #### feature {#components-feature-reference}
 
@@ -427,10 +427,10 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/api-examples/components.feature-reference/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/api-examples/components.feature-reference/1.json)
 
 ### Features
 
@@ -491,10 +491,10 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/shape_pattern_feature/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/shape_pattern_feature/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/examples/shape_pattern_feature/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/api-examples/features.feature/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/shape_pattern_feature/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/shape_pattern_feature/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/examples/shape_pattern_feature/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/api-examples/features.feature/1.json)
 
 
 {{< /forge-details >}}
@@ -555,7 +555,7 @@ Test: **[TEST-CONFIG-FRONTEND-IDENTITY](https://github.com/brainboxemb/lib.py.ca
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_configuration.py::test_final_shape_configuration_uses_authored_handles | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_configuration.py::test_final_shape_configuration_uses_authored_handles | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -577,7 +577,7 @@ Test: **[TEST-CONFIG-UNRELATED-PARAMETER](https://github.com/brainboxemb/lib.py.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_configuration.py::test_configuration_rejects_unrelated_parameter | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_configuration.py::test_configuration_rejects_unrelated_parameter | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -600,7 +600,7 @@ Test: **[TEST-CONFIG-FRONTEND-SUPPRESSION](https://github.com/brainboxemb/lib.py
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
+| tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -622,7 +622,7 @@ Test: **[TEST-CONFIG-SOURCE-INTENT](https://github.com/brainboxemb/lib.py.cad.cb
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -644,12 +644,12 @@ Test: **[TEST-CONFIG-SOURCE-INVALID](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-(60, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
-| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-(60, 0, 1)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
-| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-60&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
-| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(installed, 1)-(Parameter('installed', 0, unit=''), 1)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
-| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(size_mm, installed, pin)-(size_mm, size_mm, pin)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
-| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;active="Medium"-active="Missing"&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-(60, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-(60, 0, 1)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-60&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(installed, 1)-(Parameter('installed', 0, unit=''), 1)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(size_mm, installed, pin)-(size_mm, size_mm, pin)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;active="Medium"-active="Missing"&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -672,7 +672,7 @@ Test: **[TEST-CONFIG-SOURCE-DEFINITION](https://github.com/brainboxemb/lib.py.ca
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -694,7 +694,7 @@ Test: **[TEST-CONFIG-SOURCE-FINAL-OWNER](https://github.com/brainboxemb/lib.py.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -719,7 +719,7 @@ Test: **[TEST-CONFIG-SC-NATIVE-TABLE](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_native_configuration.py::test_native_configuration_combines_all_three_states | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_native_configuration.py::test_native_configuration_combines_all_three_states | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -742,7 +742,7 @@ Test: **[TEST-CONFIG-SC-NATIVE-CLAMP](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_native_configuration.py::test_native_installed_drive_on_actual_clamp_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_native_configuration.py::test_native_installed_drive_on_actual_clamp_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -766,7 +766,7 @@ Test: **[TEST-CONFIG-PUBLIC-ROWS-DRIVE](https://github.com/brainboxemb/lib.py.ca
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_configuration_native.py::test_public_configuration_saved_rows_and_drive | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_public_configuration_saved_rows_and_drive | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -790,7 +790,7 @@ Test: **[TEST-CONFIG-PUBLIC-INITIAL-SUPPRESSION](https://github.com/brainboxemb/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_configuration_native.py::test_public_initial_suppression_of_native_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_public_initial_suppression_of_native_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -813,7 +813,7 @@ Test: **[TEST-CONFIG-PUBLIC-INDEPENDENT-CHILD](https://github.com/brainboxemb/li
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_configuration_native.py::test_component_configuration_targets_independent_child_definition | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_component_configuration_targets_independent_child_definition | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -838,7 +838,7 @@ Test: **[TEST-CONFIG-PUBLIC-BINARY-CLAMP](https://github.com/brainboxemb/lib.py.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_configuration_native.py::test_public_free_installed_clamp_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_public_free_installed_clamp_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -863,7 +863,7 @@ Test: **[TEST-CONFIG-PUBLIC-LINKED-DEFINITION](https://github.com/brainboxemb/li
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -886,7 +886,7 @@ Test: **[TEST-CONFIG-PUBLIC-SIZE-EXAMPLE](https://github.com/brainboxemb/lib.py.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_configuration_native.py::test_public_configured_body_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_configuration_native.py::test_public_configured_body_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -910,14 +910,14 @@ Test: **[TEST-CONFIG-SC-OBSERVED-BINDING](https://github.com/brainboxemb/lib.py.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;None-None-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;activation-Configuration activation failed-9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;columns-Native table columns differ-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;feature-id-did not resolve to the authored identity-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;missing-binding-Missing native feature binding-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;row-value-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;rule-value-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
-| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;target-id-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/54a8d0aaaf6962954ef2a45db92034a7a57e2568/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;None-None-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;activation-Configuration activation failed-9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;columns-Native table columns differ-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;feature-id-did not resolve to the authored identity-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;missing-binding-Missing native feature binding-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;row-value-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;rule-value-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;target-id-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0104/tests/unit.xml) |
 
 {{< /forge-record >}}
 

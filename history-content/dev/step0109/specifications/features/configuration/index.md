@@ -1,0 +1,940 @@
+---
+title: "Model configurations"
+---
+
+Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. 
+
+Snapshot **step0109** · passed
+
+[Modeling Guide](../../../modeling-guide/) · [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
+
+## Create two sizes of the same plate
+
+Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row. 
+
+{{< forge-size-example "Medium" "80 × 20 × 4 mm" 192.000 "Small" "60 × 20 × 4 mm" 144.000 48.000 >}}
+
+```python
+from cbpf import Box, Parameter
+
+size_mm = Parameter("size_mm", 80)
+model = Box(size_mm, 20, 4)
+model.configure(
+    active="Medium", columns=(size_mm,), rows={"Medium": (80,), "Small": (60,)}
+)
+```
+
+{{< /forge-size-example >}}
+
+Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. 
+
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/verification.json) · [Reopened and restored model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/restored.sc) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/reopen-session.json)
+
+{{< forge-variant-previews "https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/preview-medium.png" "https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/preview-small.png" >}}
+
+## Expected behavior
+
+| Behavior | What Forge must do |
+| --- | --- |
+| {{< forge-anchor "spec-config-final-owner" "Attach to the finished model" >}} | Attach one configuration to a completed final body or component. Refer to actual editable model parameters and exact completed history features. Reject unrelated or duplicate targets and subsequent geometry that would silently discard the configuration.  |
+| {{< forge-anchor "spec-config-rows" "Switch named variants" >}} | Define ordered named rows with a declared active row and one cell per column. Parameter cells accept finite numbers in declared display units or nonempty native expression text; suppression cells are boolean. Selecting a row applies its parameter and suppression values.  |
+| {{< forge-anchor "spec-config-drive" "Override a dimension independently" >}} | An independent checkbox overrides one configured parameter when enabled. Disabling the drive and activating a row restores that row's base value. The drive is independent of the named row and does not create alternate bodies.  |
+| {{< forge-anchor "spec-config-suppression" "Turn a named cut off and on" >}} | Name one supported authored history cut; True means suppressed. An initially suppressed cut retains its history and can be restored. This contract does not cover arbitrary feature groups.  |
+| {{< forge-anchor "spec-config-definition" "Configure reusable components" >}} | Resolve named features against their exact component definition. Linked occurrences share definition history; independent definitions may have the same local feature name without sharing suppression state.  |
+
+{{< forge-details "API definition — signatures, parameters and examples" >}}
+
+[Standalone API Reference](../../../api/)
+
+## API definition
+
+Snapshot: **step0109**
+
+Qualified source: `6a0d6e2fd5b3b482aecf00c2a7679940732c7b64`
+
+Qualification: **passed**
+
+### Body operations
+
+#### configure {#body-configure}
+
+One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.
+
+
+```python
+shape.configure(*, active, columns, rows, drives=None)
+```
+
+**Usage**
+
+Define a native size table.
+
+```python
+from cbpf import Box, Parameter
+
+size_mm = Parameter("size_mm", 80)
+model = Box(size_mm, 20, 4)
+model.configure(active="Medium", columns=(size_mm,), rows={"Medium": (80,), "Small": (60,)})
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| active | str | — | Required | Default named row.  |
+| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Exact editable model parameters and completed named features.  |
+| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Ordered row values.  |
+| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox overrides.  |
+
+**Returns:** Shape. The same final shape.
+
+**Complete examples**
+
+**Size table**
+
+```python
+from cbpf import Box, Parameter
+
+size_mm = Parameter("size_mm", 80)
+model = Box(size_mm, 20, 4)
+model.configure(
+    active="Medium", columns=(size_mm,), rows={"Medium": (80,), "Small": (60,)}
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_body/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/api-examples/body.configure/1.json)
+
+### Components
+
+#### configure {#components-configure}
+
+Configure editable parameters and named history features on a completed final component. Linked occurrences share definition history.
+
+
+```python
+component.configure(*, active, columns, rows, drives=None)
+```
+
+**Usage**
+
+Configure a reusable child feature from the final component.
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(active="Medium", columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)})
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| active | str | — | Required | Default named row.  |
+| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Exact parameter and feature handles.  |
+| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Ordered row values.  |
+| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox overrides.  |
+
+**Returns:** Component. Same completed component.
+
+**Complete examples**
+
+**Configured child definition**
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(
+    active="Medium",
+    columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)},
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/api-examples/components.configure/1.json)
+
+#### feature {#components-feature-component}
+
+Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+
+
+```python
+component.feature(name)
+```
+
+**Usage**
+
+Configure a reusable child feature from the final component.
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(active="Medium", columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)})
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Exact local authored feature name.  |
+
+**Returns:** Feature. Exact named history reference.
+
+**Complete examples**
+
+**Configured child definition**
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(
+    active="Medium",
+    columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)},
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/api-examples/components.feature-component/1.json)
+
+#### feature {#components-feature-occurrence}
+
+Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+
+
+```python
+occurrence.feature(name)
+```
+
+**Usage**
+
+Configure a reusable child feature from the final component.
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(active="Medium", columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)})
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Exact local authored feature name.  |
+
+**Returns:** Feature. Exact named history reference.
+
+**Complete examples**
+
+**Configured child definition**
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(
+    active="Medium",
+    columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)},
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/api-examples/components.feature-occurrence/1.json)
+
+#### feature {#components-feature-reference}
+
+Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+
+
+```python
+child_reference.feature(name)
+```
+
+**Usage**
+
+Configure a reusable child feature from the final component.
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(active="Medium", columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)})
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Exact local authored feature name.  |
+
+**Returns:** Feature. Exact named history reference.
+
+**Complete examples**
+
+**Configured child definition**
+
+```python
+from cbpf import Box, Component, Cylinder, Parameter, feature
+
+size_mm = Parameter("size_mm", 80)
+with Component("Assembly") as model:
+    with Component("Coupler", occurrence_name="Left") as left:
+        body = Box(size_mm, 20, 4)
+        cutter = Cylinder(d=5, h=20)
+        with feature("panel_pin"):
+            body = body - cutter
+    right = left.copy(name="Right")
+    right.at(x=120)
+pin = model.child("Right").feature("panel_pin")
+assert pin is not None
+assert left.feature("panel_pin") is not None
+assert right.feature("panel_pin") is not None
+model.configure(
+    active="Medium",
+    columns=(size_mm, pin),
+    rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)},
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/api-examples/components.feature-reference/1.json)
+
+### Features
+
+#### feature {#features-feature}
+
+A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named cuts with feature(name). Exactly one cut is permitted.
+
+
+```python
+feature(name, *, suppressed=False)
+```
+
+**Usage**
+
+Give one applied cut a stable authored history label.
+
+```python
+from cbpf import Box, Cylinder, feature
+
+body = Box(40, 30, 10)
+cutter = Cylinder(d=8, h=20)
+with feature("installed"):
+    body = body - cutter
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| name | str | — | Required | Owner-local feature label.  |
+| suppressed | bool | — | False | Initial native suppression state for cuts.  |
+
+**Returns:** Feature. Named history context.
+
+**Complete examples**
+
+**Legacy named cut pattern**
+
+```python
+from cbpf import Axis, Box, Cylinder, feature
+
+count_count = 4
+pitch_mm = 30
+
+plate = Box(200, 80, 10)
+cutter = Cylinder(d=8, h=20).move(x=-60)
+with feature("hole") as hole:
+    plate = plate - cutter
+
+model = plate.linear_pattern(
+    feature=hole, count=count_count, spacing=pitch_mm, direction=Axis.X
+)
+```
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/shape_pattern_feature/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/shape_pattern_feature/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/examples/shape_pattern_feature/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/api-examples/features.feature/1.json)
+
+
+{{< /forge-details >}}
+
+{{< forge-details "Backend specification — how the contract is realized" >}}
+
+#### solidcraft · Bind exact parameters and features {#bks-sc-config-binding}
+
+Bind authored feature identity to observed native history before table creation. Validate column targets, row values, rule payloads and active state against native observations. Report BACKEND_CONFIGURATION_FAILED on an invalid observation, without claiming transaction rollback. 
+
+Realizes: [`SPEC-CONFIG-FINAL-OWNER`](#spec-config-final-owner), [`SPEC-CONFIG-DEFINITION`](#spec-config-definition), [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`SPEC-CONFIG-DRIVE`](#spec-config-drive)
+
+#### solidcraft · Create and activate native configuration tables {#bks-sc-config-table}
+
+Build a native table with parameter and suppression columns, initially disabled independent drive rules, and the declared active row. Saved documents retain rows and rule state and permit later activation without re-executing the authoring script. 
+
+Realizes: [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`SPEC-CONFIG-DRIVE`](#spec-config-drive)
+
+#### solidcraft · Preserve native feature suppression {#bks-sc-config-suppression}
+
+Preserve the native timeline cut and observed feature identity. Apply suppression to the exact definition history and allow restoring or suppressing that feature in the saved document. 
+
+Realizes: [`SPEC-CONFIG-SUPPRESSION`](#spec-config-suppression), [`SPEC-CONFIG-DEFINITION`](#spec-config-definition)
+
+{{< /forge-details >}}
+
+## Verification evidence
+
+**16 verification obligations** · 5 functional specifications · 3 backend specifications
+
+Snapshot: **step0109** · Qualification: **passed**
+
+Qualified source: `6a0d6e2fd5b3b482aecf00c2a7679940732c7b64`
+
+Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
+
+Native runtime: solidcraft-cli 0.54.1.
+
+[Full verification matrix](../../verification-matrix/)
+
+{{< forge-record "ver-config-frontend-identity" "Retain authored parameter and feature identities" "Frontend unit" "ok" "1 passed" >}}
+
+Construct a final body with a parameter and named cut directly.
+
+**Acceptance criteria**
+
+- Configuration returns the same body.
+- Neutral columns retain the exact parameter and history object identities.
+- ModelIR retains the attached configuration.
+
+Verification ID: `VER-CONFIG-FRONTEND-IDENTITY`
+
+Verifies: [`SPEC-CONFIG-FINAL-OWNER`](#spec-config-final-owner), `body.configure`
+
+Owner: unit.frontend
+
+Test: **[TEST-CONFIG-FRONTEND-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/unit/frontend/test_configuration.py#L14)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_configuration.py::test_final_shape_configuration_uses_authored_handles | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-unrelated-parameter" "Reject unrelated parameters" "Frontend unit" "ok" "1 passed" >}}
+
+Use a distinct same-named parameter declaration in the configuration.
+
+**Acceptance criteria**
+
+- ModelIR construction raises INVALID_CONFIGURATION before backend execution.
+
+Verification ID: `VER-CONFIG-UNRELATED-PARAMETER`
+
+Verifies: [`SPEC-CONFIG-FINAL-OWNER`](#spec-config-final-owner)
+
+Owner: unit.frontend
+
+Test: **[TEST-CONFIG-UNRELATED-PARAMETER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/unit/frontend/test_configuration.py#L42)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_configuration.py::test_configuration_rejects_unrelated_parameter | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-frontend-suppression" "Preserve initially suppressed features" "Frontend unit" "ok" "1 passed" >}}
+
+Construct one initially suppressed named cut.
+
+**Acceptance criteria**
+
+- The exact cut remains the feature target.
+- The neutral history retains and serializes the suppression flag.
+
+Verification ID: `VER-CONFIG-FRONTEND-SUPPRESSION`
+
+Verifies: [`SPEC-CONFIG-SUPPRESSION`](#spec-config-suppression), `features.feature`
+
+Owner: unit.frontend
+
+Test: **[TEST-CONFIG-FRONTEND-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/unit/frontend/test_configuration.py#L60)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-source-intent" "Compile configuration rows and drive intent" "Source integration" "ok" "1 passed" >}}
+
+Compile the public table and drive example without a CAD runtime.
+
+**Acceptance criteria**
+
+- The neutral configuration serializes exact typed rows, ordered column identities, active row and independent drive.
+
+Verification ID: `VER-CONFIG-SOURCE-INTENT`
+
+Verifies: [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`SPEC-CONFIG-DRIVE`](#spec-config-drive), `body.configure`
+
+Owner: integration.source
+
+Test: **[TEST-CONFIG-SOURCE-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/source/test_configuration_source.py#L23)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-source-invalid" "Reject invalid configuration declarations" "Source integration" "ok" "6 passed" >}}
+
+Compile six invalid row, column and drive variations.
+
+**Acceptance criteria**
+
+- Missing active row, wrong suppression type, wrong cell count, scalar row, duplicate column and unrelated drive target each raise INVALID_CONFIGURATION.
+
+Verification ID: `VER-CONFIG-SOURCE-INVALID`
+
+Verifies: [`SPEC-CONFIG-FINAL-OWNER`](#spec-config-final-owner), [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`SPEC-CONFIG-DRIVE`](#spec-config-drive)
+
+Owner: integration.source
+
+Test: **[TEST-CONFIG-SOURCE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/source/test_configuration_source.py#L54)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-(60, 0)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-(60, 0, 1)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(60, 0, True)-60&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(installed, 1)-(Parameter('installed', 0, unit=''), 1)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;(size_mm, installed, pin)-(size_mm, size_mm, pin)&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent&#91;active="Medium"-active="Missing"&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-source-definition" "Resolve exact component definitions" "Source integration" "ok" "1 passed" >}}
+
+Resolve a linked occurrence's feature in compiled model intent.
+
+**Acceptance criteria**
+
+- The column serializes the exact owner-local definition path, not a native ID.
+- The same feature through a second reference is rejected as a duplicate column.
+
+Verification ID: `VER-CONFIG-SOURCE-DEFINITION`
+
+Verifies: [`SPEC-CONFIG-DEFINITION`](#spec-config-definition), `components.configure`, `components.feature-reference`
+
+Owner: integration.source
+
+Test: **[TEST-CONFIG-SOURCE-DEFINITION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/source/test_configuration_source.py#L68)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-source-final-owner" "Reject geometry that discards a configuration" "Source integration" "ok" "1 passed" >}}
+
+Compile a configured body followed by a consuming geometry operation.
+
+**Acceptance criteria**
+
+- The compiler rejects the operation with INVALID_CONFIGURATION instead of discarding the table.
+
+Verification ID: `VER-CONFIG-SOURCE-FINAL-OWNER`
+
+Verifies: [`SPEC-CONFIG-FINAL-OWNER`](#spec-config-final-owner)
+
+Owner: integration.source
+
+Test: **[TEST-CONFIG-SOURCE-FINAL-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/source/test_configuration_source.py#L107)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/integration.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-sc-native-table" "Inspect native tables and saved state" "SolidCraft native" "ok" "1 passed" >}}
+
+Execute direct native configuration commands and saved reopen phases.
+
+**Acceptance criteria**
+
+- The table contains the exact parameter and suppression column names and the three ordered rows.
+- Active row and drive rule state persist across reopen.
+- Independent bounds and volume agree for every tested row and drive state.
+- The same native named cut remains inspectable after restore.
+
+Verification ID: `VER-CONFIG-SC-NATIVE-TABLE`
+
+Verifies: [`BKS-SC-CONFIG-TABLE`](#bks-sc-config-table), [`BKS-SC-CONFIG-SUPPRESSION`](#bks-sc-config-suppression)
+
+Owner: integration.backend.solidcraft
+
+Test: **[TEST-CONFIG-SC-NATIVE-TABLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/backend/solidcraft/test_native_configuration.py#L12)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_native_configuration.py::test_native_configuration_combines_all_three_states | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-sc-native-clamp" "Verify native clamp endpoints" "SolidCraft native" "ok" "1 passed" >}}
+
+Drive the native four-arc clamp control between two binary endpoints.
+
+**Acceptance criteria**
+
+- Repeated activation matches without errors.
+- Independent analytic closed-body volume and bounds agree at both endpoints.
+
+Verification ID: `VER-CONFIG-SC-NATIVE-CLAMP`
+
+Verifies: [`BKS-SC-CONFIG-TABLE`](#bks-sc-config-table), [`SPEC-CONFIG-DRIVE`](#spec-config-drive)
+
+Owner: integration.backend.solidcraft
+
+Test: **[TEST-CONFIG-SC-NATIVE-CLAMP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/backend/solidcraft/test_native_configuration.py#L156)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_native_configuration.py::test_native_installed_drive_on_actual_clamp_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-public-rows-drive" "Apply saved rows and drive overrides" "Forge native" "ok" "1 passed" >}}
+
+Build the configured body once and switch saved rows and drive state.
+
+**Acceptance criteria**
+
+- Initial active row is Medium with the drive disabled.
+- Activation matches without errors and the independent closed-body bounds and cut volume agree.
+- Disabling the drive restores row geometry.
+
+Verification ID: `VER-CONFIG-PUBLIC-ROWS-DRIVE`
+
+Verifies: [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`SPEC-CONFIG-DRIVE`](#spec-config-drive), [`BKS-SC-CONFIG-TABLE`](#bks-sc-config-table)
+
+Owner: integration.forge
+
+Test: **[TEST-CONFIG-PUBLIC-ROWS-DRIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/forge/test_configuration_native.py#L14)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_configuration_native.py::test_public_configuration_saved_rows_and_drive | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-public-initial-suppression" "Restore and suppress the same feature" "Forge native" "ok" "1 passed" >}}
+
+Save an initially suppressed face-relative Hole and restore then suppress it again.
+
+**Acceptance criteria**
+
+- The same native feature ID is returned on each suppression request.
+- The response reports the requested state and no failing feature.
+- Independent through-hole volume returns and disappears as requested.
+
+Verification ID: `VER-CONFIG-PUBLIC-INITIAL-SUPPRESSION`
+
+Verifies: [`SPEC-CONFIG-SUPPRESSION`](#spec-config-suppression), [`BKS-SC-CONFIG-SUPPRESSION`](#bks-sc-config-suppression)
+
+Owner: integration.forge
+
+Test: **[TEST-CONFIG-PUBLIC-INITIAL-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/forge/test_configuration_native.py#L77)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_configuration_native.py::test_public_initial_suppression_of_native_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-public-independent-child" "Configure independent child definitions" "Forge native" "ok" "1 passed" >}}
+
+Configure one of two independent children sharing a local feature label.
+
+**Acceptance criteria**
+
+- The two named closed bodies retain independent bounds.
+- Only the selected RightPlate cut changes volume across saved row activations.
+
+Verification ID: `VER-CONFIG-PUBLIC-INDEPENDENT-CHILD`
+
+Verifies: [`SPEC-CONFIG-DEFINITION`](#spec-config-definition), [`BKS-SC-CONFIG-BINDING`](#bks-sc-config-binding)
+
+Owner: integration.forge
+
+Test: **[TEST-CONFIG-PUBLIC-INDEPENDENT-CHILD](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/forge/test_configuration_native.py#L118)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_configuration_native.py::test_component_configuration_targets_independent_child_definition | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-public-binary-clamp" "Verify public clamp endpoints" "Forge native" "ok" "1 passed" >}}
+
+Activate the public four-arc clamp at its supported Free and Installed endpoints.
+
+**Acceptance criteria**
+
+- Exactly one named clamp body is created.
+- Independent analytic volume and bounds agree in both binary states.
+- All four measured arc radii match the two lip radii and expected inner and outer radii.
+- Repeated toggling restores the expected geometry without claiming continuous interpolation.
+
+Verification ID: `VER-CONFIG-PUBLIC-BINARY-CLAMP`
+
+Verifies: [`SPEC-CONFIG-DRIVE`](#spec-config-drive), [`BKS-SC-CONFIG-TABLE`](#bks-sc-config-table)
+
+Owner: integration.forge
+
+Test: **[TEST-CONFIG-PUBLIC-BINARY-CLAMP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/forge/test_configuration_native.py#L180)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_configuration_native.py::test_public_free_installed_clamp_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-public-linked-definition" "Preserve linked component history" "Forge native" "ok" "1 passed" >}}
+
+Activate saved rows through the linked component feature reference.
+
+**Acceptance criteria**
+
+- Both exact occurrence IDs belong to one definition and one created feature.
+- The observed definition bodies and occurrence records remain unchanged across activation.
+- The shared feature suppression and all returned body volumes match the row.
+- The measurement may report one definition body or two occurrence bodies; no separate placement proof is claimed.
+
+Verification ID: `VER-CONFIG-PUBLIC-LINKED-DEFINITION`
+
+Verifies: [`SPEC-CONFIG-DEFINITION`](#spec-config-definition), [`BKS-SC-CONFIG-SUPPRESSION`](#bks-sc-config-suppression)
+
+Owner: integration.forge
+
+Test: **[TEST-CONFIG-PUBLIC-LINKED-DEFINITION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/forge/test_configuration_native.py#L273)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-public-size-example" "Execute the documented size example" "Forge native" "ok" "1 passed" >}}
+
+Execute the canonical configured body example and activate Small then restore Medium.
+
+**Acceptance criteria**
+
+- One closed body has independent bounds and volume at both sizes.
+- The saved row activation succeeds and matching execution/geometry evidence is retained.
+
+Verification ID: `VER-CONFIG-PUBLIC-SIZE-EXAMPLE`
+
+Verifies: `body.configure`, [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`BKS-SC-CONFIG-TABLE`](#bks-sc-config-table)
+
+Owner: integration.forge
+
+Test: **[TEST-CONFIG-PUBLIC-SIZE-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/integration/forge/test_configuration_native.py#L351)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_configuration_native.py::test_public_configured_body_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/native-workers/worker-1/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-config-sc-observed-binding" "Reject inconsistent native binding observations" "Backend unit" "ok" "8 passed" >}}
+
+Apply neutral configuration to an exact scripted response sequence with one valid and seven altered observations.
+
+**Acceptance criteria**
+
+- The valid sequence matches independent literal native command payloads including typed row expressions, rule and target IDs.
+- Missing binding, wrong feature ID, wrong columns, activation errors, wrong row value, wrong rule expression and wrong target ID raise BACKEND_CONFIGURATION_FAILED in backend_execution.
+- The adapter issues no further commands after detecting the mismatch; no rollback is asserted.
+
+Verification ID: `VER-CONFIG-SC-OBSERVED-BINDING`
+
+Verifies: [`BKS-SC-CONFIG-BINDING`](#bks-sc-config-binding)
+
+Owner: unit.backend
+
+Test: **[TEST-CONFIG-SC-OBSERVED-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a0d6e2fd5b3b482aecf00c2a7679940732c7b64/tests/unit/backend/test_configuration_binding.py#L33)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;None-None-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;activation-Configuration activation failed-9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;columns-Native table columns differ-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;feature-id-did not resolve to the authored identity-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;missing-binding-Missing native feature binding-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;row-value-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;rule-value-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+| tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding&#91;target-id-Native configuration state differs-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/745f447e1d584d769f4b4248d7343f6810d9d81e/step0109/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-details "Controlled specification references" >}}
+
+| Identity | Contract | Refines / realizes |
+| --- | --- | --- |
+| [`SPEC-CONFIG-FINAL-OWNER`](#spec-config-final-owner) | Attach to the finished model | `REQ-014`, `REQ-017` |
+| [`SPEC-CONFIG-ROWS`](#spec-config-rows) | Switch named variants | `REQ-013`, `REQ-017` |
+| [`SPEC-CONFIG-DRIVE`](#spec-config-drive) | Override a dimension independently | `REQ-013`, `REQ-017` |
+| [`SPEC-CONFIG-SUPPRESSION`](#spec-config-suppression) | Turn a named cut off and on | `REQ-014`, `REQ-017` |
+| [`SPEC-CONFIG-DEFINITION`](#spec-config-definition) | Configure reusable components | `REQ-016`, `REQ-017` |
+| [`BKS-SC-CONFIG-BINDING`](#bks-sc-config-binding) | Bind exact parameters and features | [`SPEC-CONFIG-FINAL-OWNER`](#spec-config-final-owner), [`SPEC-CONFIG-DEFINITION`](#spec-config-definition), [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`SPEC-CONFIG-DRIVE`](#spec-config-drive) |
+| [`BKS-SC-CONFIG-TABLE`](#bks-sc-config-table) | Create and activate native configuration tables | [`SPEC-CONFIG-ROWS`](#spec-config-rows), [`SPEC-CONFIG-DRIVE`](#spec-config-drive) |
+| [`BKS-SC-CONFIG-SUPPRESSION`](#bks-sc-config-suppression) | Preserve native feature suppression | [`SPEC-CONFIG-SUPPRESSION`](#spec-config-suppression), [`SPEC-CONFIG-DEFINITION`](#spec-config-definition) |
+
+{{< /forge-details >}}
+

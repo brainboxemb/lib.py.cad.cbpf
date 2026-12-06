@@ -4,11 +4,11 @@ title: "Geometry"
 
 # Modeling API
 
-Snapshot: **step0108**
+Snapshot: **step0109**
 
-Qualified source: `b1e856facff3b642095a4cd9da4a655726977ae4`
+Qualified source: `6a0d6e2fd5b3b482aecf00c2a7679940732c7b64`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 ## Geometry
 
