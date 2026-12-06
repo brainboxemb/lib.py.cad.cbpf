@@ -213,9 +213,10 @@ class PROutput:
                 "origin",
                 f"+refs/heads/{name}:refs/remotes/origin/{name}",
             )
-            if reader.revision(f"refs/remotes/origin/{name}") != observed[
-                f"refs/heads/{name}"
-            ]:
+            if (
+                reader.revision(f"refs/remotes/origin/{name}")
+                != observed[f"refs/heads/{name}"]
+            ):
                 raise RuntimeError("Test base moved during projection fetch.")
         project_test(reader, self.repository, evidence, output)
         guards = {}
