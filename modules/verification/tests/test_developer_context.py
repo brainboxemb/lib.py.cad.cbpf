@@ -9,6 +9,9 @@ import yaml
 
 from forge_dev_tools.developer_context import (
     _evidence,
+    checkout_identity,
+    context_from_inventory,
+    load_context_inventory,
     project_context,
     render_context,
     select_context,
@@ -16,6 +19,22 @@ from forge_dev_tools.developer_context import (
 )
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+@pytest.fixture(scope="module")
+def context_query():
+    """Reuse the exact source inventory for independent projection assertions."""
+    identity = checkout_identity(ROOT)
+    inventory = load_context_inventory(ROOT)
+    assert checkout_identity(ROOT) == identity
+
+    def query(identifier, *, scope="family"):
+        return context_from_inventory(
+            ROOT, identifier, inventory, identity, scope=scope
+        )
+
+    yield query
+    assert checkout_identity(ROOT) == identity
 
 
 @pytest.mark.parametrize(
@@ -42,12 +61,19 @@ ROOT = Path(__file__).resolve().parents[3]
     ],
 )
 def test_current_checkout_pilot(
-    query: str, family: str, counts: tuple[int, ...], implementation: str, capsys
+    query: str,
+    family: str,
+    counts: tuple[int, ...],
+    implementation: str,
+    capsys,
+    context_query,
 ) -> None:
     """Compare exact S100 reviewed baseline against real source discovery."""
     started = perf_counter()
-    context = source_context(ROOT, query)
+    context = context_query(query)
     elapsed = perf_counter() - started
+    if query == "primitives3d.box":
+        assert source_context(ROOT, query) == context
     assert family in {row["key"] for row in context["families"]}
     assert implementation in {
         item.get("source") for row in context["api"] for item in row["implementation"]
@@ -89,7 +115,7 @@ def test_current_checkout_pilot(
     assert len(grouped) < len(md)
     with capsys.disabled():
         print(
-            f"Context pilot {query}: {actual}, source extraction {elapsed:.3f}s, "
+            f"Context pilot {query}: {actual}, context projection {elapsed:.3f}s, "
             f"MD={len(md.encode())} JSON={len(js.encode())} "
             f"compact JSON={len(compact.encode())} YAML={len(ym.encode())} bytes; "
             f"grouped MD={len(grouped.encode())}; "
@@ -101,9 +127,9 @@ def test_current_checkout_pilot(
             print("Example grouped index for review:\n" + index_grouped)
 
 
-def test_reverse_test_and_contract_navigation() -> None:
+def test_reverse_test_and_contract_navigation(context_query) -> None:
     query = "TEST-BOX-NATIVE-GEOMETRY"
-    context = source_context(ROOT, query)
+    context = context_query(query)
     assert query in context["seeds"]
     assert "VER-BOX-NATIVE-GEOMETRY" in context["seeds"]
     assert any(row["id"] == "SPEC-BOX-GEOMETRY" for row in context["specifications"])
@@ -113,8 +139,10 @@ def test_reverse_test_and_contract_navigation() -> None:
     assert context["reading"]
 
 
-def test_unmapped_operation_and_unknown_target_are_not_no_impact() -> None:
-    context = source_context(ROOT, "cadmath.abs")
+def test_unmapped_operation_and_unknown_target_are_not_no_impact(
+    context_query,
+) -> None:
+    context = context_query("cadmath.abs")
     assert context["api"]
     assert context["families"] == []
     assert any("impact remains unknown" in item for item in context["warnings"])
@@ -122,10 +150,12 @@ def test_unmapped_operation_and_unknown_target_are_not_no_impact() -> None:
         source_context(ROOT, "not-a-known-operation")
 
 
-def test_direct_scope_keeps_explicit_change_and_debug_relationships(capsys) -> None:
+def test_direct_scope_keeps_explicit_change_and_debug_relationships(
+    capsys, context_query
+) -> None:
     query = "SPEC-BOX-DIMENSIONS"
-    full = source_context(ROOT, query)
-    focused = source_context(ROOT, query, scope="direct")
+    full = context_query(query)
+    focused = context_query(query, scope="direct")
     assert [row["id"] for row in focused["specifications"]] == [query]
     assert not focused["backends"]
     assert [row["id"] for row in focused["verifications"]] == ["VER-BOX-API-DIMENSIONS"]
@@ -135,7 +165,7 @@ def test_direct_scope_keeps_explicit_change_and_debug_relationships(capsys) -> N
     a = render_context(full, "md-grouped")
     b = render_context(focused, "md-grouped")
     assert len(b) < len(a)
-    case = source_context(ROOT, "TEST-BOX-NATIVE-GEOMETRY", scope="direct")
+    case = context_query("TEST-BOX-NATIVE-GEOMETRY", scope="direct")
     assert [row["id"] for row in case["tests"]] == ["TEST-BOX-NATIVE-GEOMETRY"]
     assert [row["id"] for row in case["verifications"]] == ["VER-BOX-NATIVE-GEOMETRY"]
     assert [row["id"] for row in case["specifications"]] == ["SPEC-BOX-GEOMETRY"]
@@ -145,30 +175,32 @@ def test_direct_scope_keeps_explicit_change_and_debug_relationships(capsys) -> N
         )
 
 
-def test_source_and_parameterized_case_queries() -> None:
+def test_source_and_parameterized_case_queries(context_query) -> None:
     source = "api/modeling/primitives3d/box.yml"
-    context = source_context(ROOT, source)
+    context = context_query(source)
     assert context["seeds"] == ["primitives3d.box"]
-    assert source_context(ROOT, "src/cbpf/frontend/primitives3d/box.py")["api"]
+    assert context_query("src/cbpf/frontend/primitives3d/box.py")["api"]
     node = (
         "tests/integration/backend/solidcraft/test_adapter_shell.py"
         "::test_adapter_shell_saved_edits[rect]"
     )
-    from_case = source_context(ROOT, node)
+    from_case = context_query(node)
     assert "TEST-SC-SHELL-NATIVE-WALL-EDIT" in from_case["seeds"]
     assert from_case["evidence"]["state"] == "unavailable"
-    unmapped = source_context(ROOT, "src/cbpf/ir/__init__.py")
+    unmapped = context_query("src/cbpf/ir/__init__.py")
     assert unmapped["unmapped_source"] == "src/cbpf/ir/__init__.py"
     assert unmapped["seeds"] == []
     assert any("unknown" in warning for warning in unmapped["warnings"])
 
 
-def test_unmarked_native_diagnostic_has_source_without_invented_contract() -> None:
+def test_unmarked_native_diagnostic_has_source_without_invented_contract(
+    context_query,
+) -> None:
     node = (
         "tests/integration/forge/test_component_instances_native.py"
         "::test_path_cut_and_linked_placement_parameter_telemetry"
     )
-    context = source_context(ROOT, node)
+    context = context_query(node)
     assert context["unmapped_test"]["test"] == node.split("::")[-1]
     assert context["unmapped_test"]["line"] > 0
     assert "Given:" in context["unmapped_test"]["contract"]
