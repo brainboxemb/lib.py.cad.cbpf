@@ -45,7 +45,7 @@ Cases linked to multiple verification IDs appear in multiple rows.</p>
         <td>{{ with index ($families.Get "links") $record.id }}{{ range $i, $family := . }}{{ if $i }}, {{ end }}<a href="../{{ $family.key }}/#{{ lower $record.id }}">{{ $family.title }}</a>{{ end }}{{ else }}—{{ end }}</td>
         <td>{{ if not $observed }}Unavailable{{ else if not $linked }}Unmapped{{ else }}{{ len $linked }}{{ end }}</td>
         <td>{{ if $labels }}{{ delimit $labels ", " }}{{ else }}—{{ end }}</td>
-        <td>{{ $linkedExamples := slice }}{{ range $slug, $entry := $catalog.entries }}{{ if in $entry.verifications $record.id }}{{ $linkedExamples = $linkedExamples | append $entry }}{{ end }}{{ end }}{{ range $linkedExamples }}<a href="../../examples/{{ .slug }}/">{{ .example.name }}</a><br>{{ else }}—{{ end }}</td>
+        <td>{{ $linkedExamples := slice }}{{ range $slug, $entry := $catalog.entries }}{{ if in $entry.verifications $record.id }}{{ $linkedExamples = $linkedExamples | append $entry }}{{ end }}{{ end }}{{ range $i, $entry := $linkedExamples }}{{ if $i }}, {{ end }}<a href="../../examples/{{ $entry.slug }}/">{{ $entry.example.name }}</a>{{ else }}—{{ end }}</td>
       </tr>
     {{ end }}
   </tbody>

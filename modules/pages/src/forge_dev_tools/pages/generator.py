@@ -232,7 +232,8 @@ class SiteGenerator:
                     walkthroughs=walkthroughs,
                     authoring=has_guide,
                     specifications=bool(data.get("specifications")),
-                    examples=data_root is not None and bool(data.get("specifications")),
+                    examples=data_root is not None
+                    and bool(data.get("specifications")),
                 )
             else:
                 for name in ("reference", "concepts"):
@@ -1114,7 +1115,11 @@ def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> st
 
 
 def _reader_routes(
-    *, walkthroughs: bool, authoring: bool, specifications: bool, examples: bool = False
+    *,
+    walkthroughs: bool,
+    authoring: bool,
+    specifications: bool,
+    examples: bool = False,
 ) -> list[str]:
     """Expose the reference and cheatsheet before optional documentation."""
     routes = [

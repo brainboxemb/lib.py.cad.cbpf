@@ -49,6 +49,7 @@ def audit_readers(
             raise ValueError("Candidate matrix must not claim qualified source")
         if matrix.rows != expected_matrix(payload):
             raise ValueError(f"Verification matrix rows differ: {lane}")
+        audit_examples(root, payload)
         cards = expected_guide(payload)
         guide = root / "modeling-guide/index.html"
         if cards:
@@ -165,7 +166,7 @@ def audit_navigation(public: Path, base_path: str, lane: str) -> None:
 def expected_matrix(
     data: dict[str, Any],
 ) -> list[tuple[str, tuple[str, ...], tuple[str, ...]]]:
-    """Derive exact counts and family links, without using presentation code."""
+    """Derive exact counts and family/example links independently of Hugo."""
     specs = data["specifications"]
     families: list[tuple[dict[str, Any], set[str]]] = []
     for family in specs["families"]:
@@ -178,6 +179,7 @@ def expected_matrix(
         )
         families.append((family, targets))
     observed = data.get("verification")
+    examples = expected_examples(data)
     rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
     for record in specs["verifications"]:
         identifier = record["id"]
@@ -211,8 +213,70 @@ def expected_matrix(
             ", ".join(f"{key}: {value}" for key, value in sorted(counts.items()))
             or "—",
         )
+        example_links = [
+            (slug, name)
+            for slug, (name, verifications) in sorted(examples.items())
+            if identifier in verifications
+        ]
+        cells += (", ".join(name for _, name in example_links) or "—",)
+        links.extend(f"../../examples/{slug}/" for slug, _ in example_links)
         rows.append((identifier, cells, tuple(links)))
     return rows
+
+
+def expected_examples(data: dict[str, Any]) -> dict[str, tuple[str, set[str]]]:
+    """Independently join observed tests using the exact published artifact URL."""
+    by_link: dict[str, set[str]] = {}
+    observed = data.get("verification") or {}
+    if observed.get("source_sha") == data.get("source_sha"):
+        for test in observed.get("tests", []):
+            for case in test.get("cases", []):
+                for artifact in case.get("artifacts", []):
+                    if link := artifact.get("link"):
+                        by_link.setdefault(link, set()).update(test["verifies"])
+
+    examples: dict[str, tuple[str, set[str]]] = {}
+    for operation in data["operations"]:
+        for example in operation.get("examples", []):
+            if not (file := example.get("file")):
+                continue
+            slug = (
+                "root-model"
+                if file == "examples/model.py"
+                else file.removeprefix("examples/")
+                .removesuffix("/model.py")
+                .replace("/", "-")
+                .replace("_", "-")
+            )
+            _, ids = examples.setdefault(slug, (example["name"], set()))
+            for link in example.get("artifacts", {}).values():
+                ids.update(by_link.get(link, set()))
+    return examples
+
+
+def audit_examples(public: Path, data: dict[str, Any]) -> None:
+    """Check all canonical examples and workspace entry points in rendered HTML."""
+    examples = expected_examples(data)
+    if not examples:
+        return
+    for route in ("examples", "workspace"):
+        index = _read(public / route / "index.html")
+        if index.example_ids != set(examples):
+            raise ValueError(f"Incorrect example inventory: {route}")
+        for slug, (_, verifications) in examples.items():
+            detail = _read(public / route / slug / "index.html")
+            if detail.example_verifications != verifications:
+                raise ValueError(f"Incorrect example evidence: {route}/{slug}")
+            if route == "workspace":
+                if detail.workspace_panes != 2:
+                    raise ValueError(f"Missing workspace panes: {slug}")
+                target = f"../../examples/{slug}/"
+            else:
+                if detail.workspace_panes:
+                    raise ValueError(f"Workspace layout leaked into Examples: {slug}")
+                target = f"../../workspace/{slug}/"
+            if target not in detail.links:
+                raise ValueError(f"Missing alternate reading route: {route}/{slug}")
 
 
 def expected_guide(data: dict[str, Any]) -> list[tuple[str, str, str]]:
@@ -250,6 +314,9 @@ class _Reader(HTMLParser):
         self.ids: set[str] = set()
         self.h1_count = 0
         self.pre_count = 0
+        self.example_ids: set[str] = set()
+        self.example_verifications: set[str] = set()
+        self.workspace_panes = 0
         self.links: set[str] = set()
         self.rows: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
         self.cards: list[tuple[str, str, str]] = []
@@ -271,6 +338,16 @@ class _Reader(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if example_id := values.get("data-example-id"):
+            if example_id in self.example_ids:
+                raise ValueError(f"Duplicate example card: {example_id}")
+            self.example_ids.add(example_id)
+        if verification := values.get("data-example-verification"):
+            if verification in self.example_verifications:
+                raise ValueError(f"Duplicate verification record: {verification}")
+            self.example_verifications.add(verification)
+        if "forge-workspace-pane" in (values.get("class") or "").split():
+            self.workspace_panes += 1
         if tag == "nav":
             if not self._navbar_seen:
                 self._navbar_seen = True

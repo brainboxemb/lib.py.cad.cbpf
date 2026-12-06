@@ -5,7 +5,9 @@
   <h2>API Reference</h2>
   <ul>{{ range $entry.operations }}
     {{ $operation := index (where $data.operations "id" .) 0 }}
-    <li><a href="{{ printf "%sapi/#%s" $prefix (replace . "." "-") | relURL }}">{{ $operation.name }}</a> — {{ $operation.summary }}</li>
+    {{ $category := (index $operation.categories (sub (len $operation.categories) 1)).id }}
+    {{ if eq . "primitives2d.move" }}{{ $category = "transformations" }}{{ end }}
+    <li><a href="{{ printf "%sapi/%s/#%s" $prefix $category (replace . "." "-") | relURL }}">{{ $operation.name }}</a> — {{ $operation.summary }}</li>
   {{ end }}</ul>
   <h2>Verification items</h2>
   <p>Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.</p>

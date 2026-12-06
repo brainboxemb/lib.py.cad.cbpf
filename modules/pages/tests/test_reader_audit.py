@@ -6,6 +6,7 @@ from forge_dev_tools.pages.reader_audit import (
     _Reader,
     audit_navigation,
     audit_reference,
+    expected_examples,
     expected_guide,
     expected_matrix,
 )
@@ -45,7 +46,7 @@ def _data() -> dict:
 
 def test_matrix_keeps_shared_family_links_and_exact_counts() -> None:
     data = _data()
-    assert expected_matrix(data)[0][1][-2:] == ("Unavailable", "—")
+    assert expected_matrix(data)[0][1][-3:] == ("Unavailable", "—", "—")
     data["verification"] = {
         "tests": [
             {
@@ -64,10 +65,11 @@ def test_matrix_keeps_shared_family_links_and_exact_counts() -> None:
             "Box, Other",
             "2",
             "failed: 1, not collected (logical test): 1, passed: 1",
+            "—",
         ),
         ("../primitives3d/box/#ver-box", "../features/other/#ver-box"),
     )
-    assert rows[1][1][-2:] == ("Unmapped", "—")
+    assert rows[1][1][-3:] == ("Unmapped", "—", "—")
 
 
 def test_guide_uses_only_authored_runnable_examples() -> None:
@@ -207,3 +209,45 @@ def test_compact_reference_audits_direct_links_and_old_fragments(tmp_path):
     (api / "index.html").write_text(index_html.replace('id="geometry-axis"', ""))
     with pytest.raises(ValueError, match="Missing API root compatibility link"):
         audit_reference(tmp_path, data)
+
+
+def test_example_links_join_exact_case_artifacts_and_keep_all_verifications() -> None:
+    data = _data()
+    data["source_sha"] = "qualified"
+    example = {
+        "file": "examples/test_box/model.py",
+        "name": "Box",
+        "artifacts": {"Native model": "https://example.invalid/box.sc"},
+    }
+    data["operations"][0]["examples"] = [example, example]
+    data["verification"] = {
+        "source_sha": "qualified",
+        "tests": [
+            {
+                "verifies": ["VER-BOX", "VER-OTHER"],
+                "cases": [
+                    {
+                        "status": "passed",
+                        "artifacts": [{"link": "https://example.invalid/box.sc"}],
+                    },
+                ],
+            },
+            {
+                "verifies": ["VER-UNRELATED"],
+                "cases": [
+                    {
+                        "status": "passed",
+                        "artifacts": [{"link": "https://example.invalid/other.sc"}],
+                    },
+                ],
+            },
+        ],
+    }
+    assert expected_examples(data) == {
+        "test-box": ("Box", {"VER-BOX", "VER-OTHER"}),
+    }
+    for _, cells, links in expected_matrix(data):
+        assert cells[-1] == "Box"
+        assert links[-1] == "../../examples/test-box/"
+    data["verification"]["source_sha"] = "stale"
+    assert expected_examples(data) == {"test-box": ("Box", set())}
