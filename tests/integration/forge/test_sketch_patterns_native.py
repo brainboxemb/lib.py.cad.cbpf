@@ -11,6 +11,7 @@ from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
 
+
 @pytest.mark.parametrize(
     ("case", "count", "diameter", "volume", "height"),
     [
@@ -75,7 +76,7 @@ def test_native_pattern(
         _verify(after, edited_volume, expected_count, diameter, height)
         edited = _centers(reopened, native_query, sketch, expected_count, diameter)
         if case == "rectangular":
-            table = nativenative_query(reopened, "parameters.list", {"filter": "user"})
+            table = native_query(reopened, "parameters.list", {"filter": "user"})
             assert table["cycles"] == []
             assert {row["name"] for row in table["parameters"]} == {
                 "width_cm",
@@ -138,9 +139,7 @@ def test_native_pattern(
 @pytest.mark.verifies(
     "VER-SKPAT-NATIVE-SUPPRESSION", id="TEST-SKPAT-NATIVE-SUPPRESSION"
 )
-def test_native_rectangular_suppression(
-    native_case, native_query, snapshot_examples
-):
+def test_native_rectangular_suppression(native_case, native_query, snapshot_examples):
     """Given: A rectangular pattern with two generated circles suppressed.
     When: Reopen, grow and shrink the grid, then reenable the two circles.
     Then: Suppressed identities and analytic cut volumes match each state.
@@ -200,9 +199,7 @@ def test_native_rectangular_suppression(
 @pytest.mark.verifies(
     "VER-SKPAT-NATIVE-UNEQUAL-PITCH", id="TEST-SKPAT-NATIVE-UNEQUAL-PITCH"
 )
-def test_native_rectangular_unequal_pitches(
-    native_case, native_query, snapshot_examples
-):
+def test_native_rectangular_unequal_pitches(native_case, native_query, snapshot_examples):
     """Given: A 9 by 7 grid with 76 mm X pitch and 70 mm Y pitch.
     When: Execute the modified public model and measure its cut geometry.
     Then: All 63 centers and the closed material volume match expectations.
