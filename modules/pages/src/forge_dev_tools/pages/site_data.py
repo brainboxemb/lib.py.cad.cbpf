@@ -5,7 +5,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-
 # Reader classification is intentionally independent of canonical operation IDs.
 _MATERIAL_CATEGORIES = {
     "sheet-metal": (

@@ -1149,13 +1149,11 @@ def _modeling_pages(
     legacy_features = []
     if compact_reference:
         for op in data["operations"]:
-            if category := material_api_category(op["id"]):
+            if material_category := material_api_category(op["id"]):
                 anchor = operation_anchor(op["id"])
                 marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-                target = f"../{category}/#{anchor}"
-                legacy_features.append(
-                    f"- {marker} [{_cell(op['name'])}]({target})"
-                )
+                target = f"../{material_category}/#{anchor}"
+                legacy_features.append(f"- {marker} [{_cell(op['name'])}]({target})")
     for key, operations in categories.items():
         subset = {**data, "operations": operations}
         children = [

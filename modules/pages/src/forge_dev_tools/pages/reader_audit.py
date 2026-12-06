@@ -113,9 +113,9 @@ def audit_reference(public: Path, data: dict[str, Any]) -> None:
         if anchor not in detail.ids or detail.h1_count != 1:
             raise ValueError(f"Missing detailed API anchor or single heading: {target}")
     moved = [
-        (category, op["id"].replace(".", "-"))
+        (material_category, op["id"].replace(".", "-"))
         for op in data["operations"]
-        if (category := material_api_category(op["id"])) is not None
+        if (material_category := material_api_category(op["id"])) is not None
     ]
     if moved:
         legacy = _read(public / "api/features/index.html")
