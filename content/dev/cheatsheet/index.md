@@ -4,11 +4,11 @@ title: "Cheatsheet"
 
 # Modeling cheatsheet
 
-Snapshot: **step0107**
+Snapshot: **step0108**
 
-Qualified source: `bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0`
+Qualified source: `b1e856facff3b642095a4cd9da4a655726977ae4`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 
 ## Primitives 2D
@@ -117,6 +117,13 @@ Qualification: **passed (stale)**
 | [datum](../api/#components-datum-component) | `component.datum(anchor, *, body=None)` | Select a cardinal datum on one exact final body. |
 | [datum](../api/#components-datum-occurrence) | `occurrence.datum(anchor, *, body=None)` | Select a cardinal datum on one exact final body. |
 | [component](../api/#components-decorator) | `component(cls=None, *, name=None)` | Declare a class as a component factory. |
+| [DrawingDimension](../api/#components-drawing-dimension) | `DrawingDimension(view, kind, a=None, b=None, edge=None, direction='aligned', diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Construct an immutable drawing dimension presentation value. |
+| [faces](../api/#components-drawing-faces) | `DrawingDimension.faces(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Declare a native associative faces dimension from model-space picks. |
+| [linear](../api/#components-drawing-linear) | `DrawingDimension.linear(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Declare a native associative linear dimension from model-space picks. |
+| [DrawingNote](../api/#components-drawing-note) | `DrawingNote(content, at, cap_mm=3.5, align='left')` | Construct an immutable drawing note presentation value. |
+| [radial](../api/#components-drawing-radial) | `DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Declare a native associative radial dimension from model-space picks. |
+| [DrawingRevision](../api/#components-drawing-revision) | `DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)` | Construct an immutable drawing revision presentation value. |
+| [DrawingView](../api/#components-drawing-view) | `DrawingView(at=None, scale=None, visual_style=None)` | Construct an immutable drawing view presentation value. |
 | [feature](../api/#components-feature-component) | `component.feature(name)` | Resolve one exact named cut in the component definition. |
 | [feature](../api/#components-feature-occurrence) | `occurrence.feature(name)` | Resolve one exact named cut in the component definition. |
 | [feature](../api/#components-feature-reference) | `child_reference.feature(name)` | Resolve one exact named cut in the component definition. |
@@ -128,6 +135,7 @@ Qualification: **passed (stale)**
 | [rotate](../api/#components-rotate-component) | `component.rotate(axis, angle) / component.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [rotate](../api/#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
 | [with_appearance](../api/#components-with-appearance) | `component.with_appearance(color)` | Assign an explicit display color default independently of material. |
+| [with_drawing](../api/#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None)` | Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model). |
 | [with_material](../api/#components-with-material) | `component.with_material(material)` | Assign the physical material default for directly owned final bodies. |
 
 ## Features
@@ -1277,6 +1285,293 @@ class Bracket:
 Bracket()
 ```
 
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
+```
+
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
+```
+
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
+```
+
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
+```
+
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
+```
+
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
+```
+
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
+```
+
 **feature**
 
 ```python
@@ -1441,6 +1736,47 @@ from cbpf import Box, Component
 with Component("Bracket") as bracket:
     Box(10, 10, 5)
 bracket.with_appearance("#FF8000")
+```
+
+**Technical plate drawing**
+
+```python
+from cbpf import (
+    Box,
+    Component,
+    DrawingDimension,
+    DrawingNote,
+    DrawingRevision,
+    DrawingView,
+    Parameter,
+    num,
+)
+
+width_mm = Parameter("width_mm", 80)
+
+with Component("SamplePlate") as model:
+    Box(width_mm, 50, 8, name="Plate")
+
+model.with_drawing(
+    name="SamplePlate",
+    scale="1:1",
+    views={
+        "front": DrawingView(at=(65, 110)),
+        "top": DrawingView(at=(65, 165)),
+        "right": DrawingView(at=(140, 110)),
+        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+    },
+    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+    revision=DrawingRevision(revision="A", hidden=True),
+    dimensions=(
+        DrawingDimension.faces(
+            "front",
+            (-num(width_mm) / 2, 0, 0),
+            (num(width_mm) / 2, 0, 0),
+            direction="horizontal",
+        ),
+    ),
+)
 ```
 
 **with_material**
