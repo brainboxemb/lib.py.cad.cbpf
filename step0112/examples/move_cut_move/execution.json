@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "ir_object_index": 0,
+  "execution_id": "0b03a142-7678-4bbb-b27d-ba586991567d",
+  "simulated": false,
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 60.0,
+        "width": 40.0,
+        "height": 10.0,
+        "operation": "new",
+        "corner": [
+          -30.0,
+          -20.0,
+          -5.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 20.0,
+        "height": 5.0,
+        "operation": "join",
+        "corner": [
+          -10.0,
+          -10.0,
+          5.0
+        ],
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "translate": [
+          10.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 10.0,
+        "height": 30.0,
+        "operation": "cut",
+        "corner": [
+          5.0,
+          -5.0,
+          -15.0
+        ],
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "translate": [
+          0.0,
+          4.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "command_types": [
+    "BoxCommand",
+    "BoxCommand",
+    "MoveCommand",
+    "BoxCommand",
+    "MoveCommand"
+  ],
+  "session_evidence": "session.json"
+}
