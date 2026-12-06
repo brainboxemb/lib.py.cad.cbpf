@@ -135,6 +135,19 @@ def require_final_configuration(target: object) -> None:
         )
 
 
+def require_final_drawing(target: object) -> None:
+    """Allow drawing declarations only on a completed final-design root."""
+    scope = _SCOPE.get()
+    if scope is not None and (
+        scope.component or scope.roots.get(id(target)) is not target
+    ):
+        raise ForgeError(
+            "INVALID_DRAWING",
+            "Declare drawings on a completed final document occurrence.",
+            "model_definition",
+        )
+
+
 def require_application(*operands: object) -> None:
     """Preflight ownership and configured roots without changing the scope."""
     if _SCOPE.get() is not None:

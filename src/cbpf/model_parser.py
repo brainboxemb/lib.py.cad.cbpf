@@ -185,7 +185,7 @@ def _root_base_call(value: ast.expr | None) -> ast.Call | None:
     while (
         isinstance(value, ast.Call)
         and isinstance(value.func, ast.Attribute)
-        and value.func.attr in ("with_material", "with_appearance")
+        and value.func.attr in ("with_material", "with_appearance", "with_drawing")
     ):
         value = value.func.value
     return value if isinstance(value, ast.Call) else None

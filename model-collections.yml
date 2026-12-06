@@ -1,5 +1,8 @@
 schema: 1
 collections:
+  drawings:
+    - test_adapter_drawing.py
+    - test_drawing_native.py
   sheet-metal:
     - test_sheet_metal_native.py
     - test_adapter_sheet_continuation.py
@@ -176,6 +179,10 @@ collections:
     - test_historical_cap_native.py
     - test_cardinal_datum_through_all_native.py
 dependencies:
+  src/cbpf/ir/drawing.py: [drawings]
+  src/cbpf/backend/solidcraft/drawing.py: [drawings]
+  tests/integration/backend/solidcraft/test_adapter_drawing.py: [drawings]
+  tests/integration/forge/test_drawing_native.py: [drawings]
   src/forge/ir/sheet_metal.py: [sheet-metal]
   src/forge/ir/primitives2d/open_chain.py: [sheet-metal, sketch]
   src/forge/frontend/coordinates.py: [sheet-metal, sketch]

@@ -1,7 +1,29 @@
-# Step0107 — CBPF identity migration
+# Step0108 — Native drawing parity
 
-Candidate #526 / Change 0223. Accepted S106 source `4e1777810c4a606999a78c7e9c0fe58d9a4865d6`, permanent primary passed, immutable snapshot/step0106. Production parity baseline remains `538faa7e999b5b40c111d1a7c105bbceb15c7ce5`; production scpf is not changed.
+Candidate #522 / Change 0227. Accepted S107 archive:
+`snapshot/step0107` dc18a8448bc26abc7b377490ef59a676cc71464c.
+Production reference: brainboxemb/lib.py.solidcraft.forge
+`538faa7e999b5b40c111d1a7c105bbceb15c7ce5`.
 
-The intended public change is the distribution/import/CLI identity `cbpf` and repository `brainboxemb/lib.py.cad.cbpf`. All S106 modeling behavior, logical specifications/tests, neutral IR, backend commands, saved edits and native artifacts are retained. Historical snapshots use their original `forge` package; documentation and example tooling resolve the namespace from the selected snapshot, not from whichever package happens to be installed in the host interpreter.
+The final model owns neutral drawing declarations targeting exact root
+occurrences. Component definitions and placement semantics remain unchanged.
+Production drawing values, four standard views, paper layout, properties,
+title block, revisions, dimensions and notes are being restored. Standalone
+with_drawing returns the same component, not a synthetic assembly. Explicit
+create_drawing/create_drawings, inspect_drawing and unified export are the
+approved execution interface; geometry execution does not create drawings.
+Native IDs remain adapter-private. The current result owns the current
+design; STEP/STL export represents the active design rather than a subset.
 
-No new geometry, drawing, runtime protocol or consumer migration feature is included. The old import is not provided as an active compatibility package. Internal tool package names and the existing Forge engine class stay unchanged. Remaining production gaps from S106 remain deferred. Drawing (#522) is proposed S108 after accepted S107. Stable promotion and first release remain separately reviewed. Qualification pending.
+First green primary candidate eed5aa40 proved file/memory output and saved
+face-dimension association (run 47656985434); the final candidate adds known
+linear/radial dimensions, metadata checks and existing catalog STL options.
+Use explicit num() for initial drawing picks instead of production's implicit
+expression evaluation; native association survives subsequent edits. The
+standalone SC memory export can change the active document filename; embedded
+export is host-owned and unsupported in the guest. Host-owned external
+document changes outside the embedded connector cannot be observed by
+session generation alone. Final candidate qualification and artifact visual
+review remain outstanding. Custom templates,
+new dimension types, flat pattern DXF and unfold/refold remain deferred.
+Consumer adoption, publication and test-infrastructure audit are separate.

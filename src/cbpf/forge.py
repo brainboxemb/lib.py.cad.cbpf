@@ -15,7 +15,13 @@ from cbpf.shared.logging import Logger, get_logger
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from cbpf.backend import Backend, BodyMeasurement, ExecutionResult
+    from cbpf.backend import (
+        Backend,
+        BodyMeasurement,
+        Design,
+        Drawing,
+        ExportSource,
+    )
     from cbpf.run_log import RunLog
 
 
@@ -31,6 +37,7 @@ class Forge:
         self._log_level = 20
         self._run_log: RunLog | None = None
         self._session_directory: Path | None = None
+        self._export_dir: Path | None = None
 
     def __enter__(self) -> "Forge":
         """Open the configured backend for the lifetime of the context."""
@@ -164,7 +171,7 @@ class Forge:
                     self._finish_after_error(error)
         return self.load_model(source, filename=str(path))
 
-    def execute(self, model: ModelIR) -> ExecutionResult:
+    def execute(self, model: ModelIR) -> Design:
         """Execute model intent without implicit output or measurement."""
         with self._operation("Execute model"):
             backend = self._require_backend()
@@ -176,13 +183,83 @@ class Forge:
             self._logger.info("Execution completed: %s", result.execution_id)
             return result
 
+    def create_drawings(self, model: ModelIR) -> tuple[Drawing, ...]:
+        """Create all declared drawings after successful geometry execution."""
+        with self._operation("Create drawings"):
+            return self._require_backend().create_drawings(model)
+
+    def create_drawing(self, model: ModelIR, *, name: str) -> Drawing:
+        """Create one explicitly named drawing of the executed model."""
+        with self._operation(f"Create drawing {name}"):
+            (drawing,) = self._require_backend().create_drawings(model, name=name)
+            return drawing
+
+    def inspect_drawing(self, drawing: Drawing) -> dict[str, object]:
+        """Inspect one drawing without exporting it."""
+        with self._operation(f"Inspect drawing {drawing.name}"):
+            return self._require_backend().inspect_drawing(drawing)
+
+    def set_export_dir(self, directory: Path | str) -> None:
+        """Set the root for relative file exports; do not write anything yet."""
+        from pathlib import Path
+
+        self._export_dir = Path(directory).resolve()
+
+    def export(
+        self,
+        source: ExportSource,
+        path: Path | str | None = None,
+        *,
+        format: str | None = None,
+        view: str = "iso",
+        width: int = 800,
+        height: int = 600,
+        grid: bool = False,
+        axes: bool = False,
+        quality: str | None = None,
+        chord_mm: float | None = None,
+    ) -> Path | bytes:
+        """Export synchronously to an absolute file path or in-memory bytes.
+
+        A filename selects the format by its extension. Without a filename,
+        format is required. Render options apply to design PNG only.
+        Mesh quality or chord_mm applies to STL only, and they are exclusive.
+        """
+        destination = None
+        if path is not None:
+            from pathlib import Path
+
+            destination = ((self._export_dir or Path.cwd()) / Path(path)).resolve()
+        with self._operation(f"Export {destination or format}"):
+            data = self._require_backend().export(
+                source,
+                destination,
+                format=format,
+                view=view,
+                width=width,
+                height=height,
+                grid=grid,
+                axes=axes,
+                quality=quality,
+                chord_mm=chord_mm,
+            )
+            if destination is not None:
+                return destination
+            if not isinstance(data, bytes):
+                raise ForgeError(
+                    "BACKEND_INVALID_RESPONSE",
+                    "Expected export bytes.",
+                    "backend_execution",
+                )
+            return data
+
     def measure(self) -> tuple[BodyMeasurement, ...]:
         """Measure geometry in the active design."""
         with self._operation("Measure geometry"):
             return self._require_backend().measure()
 
     def save(self, path: Path | str) -> None:
-        """Save the active native design to an explicitly chosen path."""
+        """Compatibility API: save the active native design to a chosen path."""
         from pathlib import Path
 
         with self._operation(f"Save {path}"):
@@ -198,7 +275,7 @@ class Forge:
         grid: bool = False,
         axes: bool = False,
     ) -> None:
-        """Capture an image with caller-selected settings and destination."""
+        """Compatibility API: capture a PNG to a chosen path."""
         from pathlib import Path
 
         with self._operation(f"Screenshot {path}"):

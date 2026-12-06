@@ -1,11 +1,15 @@
 explicit_enum_values: true
 shape: cbpf.frontend.primitives3d.shape.Shape
-method_owners: [cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+method_owners: [cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 result_types: [cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
 functions: [cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
 constructors:
+  - cbpf.DrawingView
+  - cbpf.DrawingNote
+  - cbpf.DrawingRevision
+  - cbpf.DrawingDimension
   - cbpf.Text2D
   - cbpf.SlotArcCenter2D
   - cbpf.SlotArcThreePoint2D
@@ -910,4 +914,64 @@ operations:
     return_type: cbpf.Feature
     evidence: cbpf.ChildReference
     evidence_case: configured_component
+    stub: not verified
+
+  components.drawing-view:
+    symbols: [cbpf.DrawingView.__init__]
+    return_type: cbpf.DrawingView
+    evidence: cbpf.DrawingView
+    native: not verified
+    stub: not verified
+
+  components.drawing-note:
+    symbols: [cbpf.DrawingNote.__init__]
+    return_type: cbpf.DrawingNote
+    evidence: cbpf.DrawingNote
+    native: not verified
+    stub: not verified
+
+  components.drawing-revision:
+    symbols: [cbpf.DrawingRevision.__init__]
+    return_type: cbpf.DrawingRevision
+    evidence: cbpf.DrawingRevision
+    native: not verified
+    stub: not verified
+
+  components.drawing-dimension:
+    symbols: [cbpf.DrawingDimension.__init__]
+    return_type: cbpf.DrawingDimension
+    evidence: cbpf.DrawingDimension
+    native: not verified
+    stub: not verified
+
+  components.drawing-linear:
+    symbols: [cbpf.DrawingDimension.linear]
+    owner: cbpf.DrawingDimension
+    return_type: cbpf.DrawingDimension
+    evidence: cbpf.DrawingDimension
+    native: not verified
+    stub: not verified
+
+  components.drawing-faces:
+    symbols: [cbpf.DrawingDimension.faces]
+    owner: cbpf.DrawingDimension
+    return_type: cbpf.DrawingDimension
+    evidence: cbpf.DrawingDimension
+    native: not verified
+    stub: not verified
+
+  components.drawing-radial:
+    symbols: [cbpf.DrawingDimension.radial]
+    owner: cbpf.DrawingDimension
+    return_type: cbpf.DrawingDimension
+    evidence: cbpf.DrawingDimension
+    native: not verified
+    stub: not verified
+
+  components.with-drawing:
+    symbols: [cbpf.Component.with_drawing]
+    owner: cbpf.Component
+    return_type: cbpf.Component
+    evidence: cbpf.Component
+    native: not verified
     stub: not verified

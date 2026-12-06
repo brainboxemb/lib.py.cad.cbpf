@@ -13,7 +13,9 @@ from cbpf.backend import (
     Backend,
     BodyMeasurement,
     ComponentResult,
-    ExecutionResult,
+    Design,
+    Drawing,
+    ExportSource,
     OccurrenceResult,
     PlacementResult,
 )
@@ -61,6 +63,13 @@ from cbpf.backend.solidcraft.configuration import (
     apply_configuration,
 )
 from cbpf.backend.solidcraft.connector import Connector, SolidCraftConnector
+from cbpf.backend.solidcraft.drawing import (
+    DrawingCommand,
+    NativeDrawing,
+    create_native_drawing,
+    export_native_drawing,
+    inspect_native_drawing,
+)
 from cbpf.backend.solidcraft.edges import (
     generated_faces,
     observe_join_inputs,
@@ -142,12 +151,12 @@ class SolidCraftBackend(Backend):
         connector: Connector | EmbeddedConnector | None = None,
     ) -> None:
         """Configure the executable and native filesystem permission boundary."""
+        self._workspace = workspace.resolve() if workspace is not None else None
         if connector is None:
             from pathlib import Path
 
-            connector = SolidCraftConnector(
-                command, (workspace or Path.cwd()).resolve()
-            )
+            self._workspace = self._workspace or Path.cwd().resolve()
+            connector = SolidCraftConnector(command, self._workspace)
         self._connector = connector
         self._shape_translator = ShapeTranslator()
         self._sketch_translator = SketchTranslator()
@@ -159,6 +168,11 @@ class SolidCraftBackend(Backend):
         self._shell_faces: dict[int, ShellFaceNames] = {}
         self._component_feature_names: set[str] | None = None
         self._completed_body_names: set[str] = set()
+        self._executed_model: ModelIR | None = None
+        self._execution_result: Design | None = None
+        self._document_generation = -1
+        self._drawing_instances: dict[int, tuple[int, int]] = {}
+        self._native_drawings: dict[str, tuple[Drawing, NativeDrawing]] = {}
 
     @property
     def trace(self) -> tuple[dict[str, Any], ...]:
@@ -215,10 +229,12 @@ class SolidCraftBackend(Backend):
                 self._session.close()
             finally:
                 self._active = False
+                self._clear_drawing_state()
 
-    def execute(self, model: ModelIR) -> ExecutionResult:
+    def execute(self, model: ModelIR) -> Design:
         """Translate and execute geometry; return actual native identities."""
         self._require_session()
+        self._clear_drawing_state()
         if isinstance(self._connector, EmbeddedConnector):
             self._execution_sequence += 1
             execution_id = f"embedded-{self._execution_sequence}"
@@ -236,7 +252,9 @@ class SolidCraftBackend(Backend):
             if model.parameters:
                 self._declare_parameters(model)
             if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
-                return self._execute_sketch(model.objects[0], execution_id)
+                return self._remember_execution(
+                    model, self._execute_sketch(model.objects[0], execution_id)
+                )
             if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",
@@ -263,7 +281,7 @@ class SolidCraftBackend(Backend):
                         names,
                         self._configuration_call,
                     )
-                return result
+                return self._remember_execution(model, result)
             bodies, sketches, features = self._execute_solids(
                 model,
                 configuration_names=names if model.configuration is not None else None,
@@ -275,18 +293,175 @@ class SolidCraftBackend(Backend):
                     names,
                     self._configuration_call,
                 )
-            return ExecutionResult(
-                execution_id,
-                "solidcraft",
-                bodies,
-                self._connector.simulated,
-                sketches,
-                features,
+            return self._remember_execution(
+                model,
+                Design(
+                    execution_id,
+                    "solidcraft",
+                    bodies,
+                    self._connector.simulated,
+                    sketches,
+                    features,
+                ),
             )
         except ForgeError as error:
             error.details["execution_id"] = execution_id
             error.details["backend"] = "solidcraft"
             raise
+
+    def create_drawings(
+        self, model: ModelIR, *, name: str | None = None
+    ) -> tuple[Drawing, ...]:
+        """Create declared sheets only after executing the exact model."""
+        self._require_current_execution()
+        if model is not self._executed_model:
+            raise self._stale_result()
+        intents = tuple(
+            drawing
+            for drawing in model.drawings
+            if name is None or drawing.name == name
+        )
+        if name is not None and not intents:
+            raise ForgeError("INVALID_DRAWING", name, "backend_execution")
+        result = self._execution_result
+        assert result is not None
+        handles: list[Drawing] = []
+        for intent in intents:
+            if intent.name in self._native_drawings:
+                handles.append(self._native_drawings[intent.name][0])
+                continue
+            component, occurrence = self._drawing_instances[id(intent.target)]
+            try:
+                native = create_native_drawing(
+                    intent, component, occurrence, self._drawing_call
+                )
+            except Exception:
+                self._clear_drawing_state()
+                raise
+            handle = Drawing(result.execution_id, intent.name, intent.artifact_stem)
+            self._native_drawings[intent.name] = (handle, native)
+            handles.append(handle)
+        return tuple(handles)
+
+    def inspect_drawing(self, drawing: Drawing) -> dict[str, object]:
+        """Read an explicitly created sheet from its native observed identity."""
+        return inspect_native_drawing(self._native_drawing(drawing), self._drawing_call)
+
+    def export(
+        self,
+        source: ExportSource,
+        path: Path | None = None,
+        *,
+        format: str | None = None,
+        view: str = "iso",
+        width: int = 800,
+        height: int = 600,
+        grid: bool = False,
+        axes: bool = False,
+        quality: str | None = None,
+        chord_mm: float | None = None,
+    ) -> bytes | None:
+        """Export an observed handle without starting another CAD session."""
+        suffix = path.suffix.lower().removeprefix(".") if path is not None else None
+        kind = format.lower().removeprefix(".") if format is not None else suffix
+        if not kind or (path is not None and kind != suffix):
+            raise ForgeError(
+                "INVALID_EXPORT_FORMAT",
+                "Missing or conflicting format.",
+                "backend_execution",
+            )
+        native = None
+        if isinstance(source, Drawing):
+            if kind not in ("pdf", "png"):
+                raise ForgeError("INVALID_EXPORT_FORMAT", kind, "backend_execution")
+            native = self._native_drawing(source)
+        elif isinstance(source, Design):
+            if kind not in ("sc", "step", "stl", "png"):
+                raise ForgeError("INVALID_EXPORT_FORMAT", kind, "backend_execution")
+            self._require_current_execution()
+            if source is not self._execution_result:
+                raise self._stale_result()
+        else:
+            raise ForgeError(
+                "INVALID_EXPORT_SOURCE", "Unknown result.", "backend_execution"
+            )
+
+        render = isinstance(source, Design) and kind == "png"
+        if not render and (view, width, height, grid, axes) != (
+            "iso",
+            800,
+            600,
+            False,
+            False,
+        ):
+            raise ForgeError(
+                "INVALID_EXPORT_OPTIONS",
+                "Render options require design PNG.",
+                "backend_execution",
+            )
+        mesh_options: dict[str, object] = {}
+        if quality is not None or chord_mm is not None:
+            if (
+                kind != "stl"
+                or (quality is not None and chord_mm is not None)
+                or quality not in (None, "standard", "fine", "finest")
+                or (
+                    chord_mm is not None
+                    and (
+                        type(chord_mm) not in (int, float)
+                        or not math.isfinite(chord_mm)
+                        or not 0.001 <= chord_mm <= 1000
+                    )
+                )
+            ):
+                raise ForgeError(
+                    "INVALID_EXPORT_OPTIONS",
+                    "STL quality and chord_mm are exclusive; chord is 0.001..1000 mm.",
+                    "backend_execution",
+                )
+            if quality is not None:
+                mesh_options["quality"] = quality
+            if chord_mm is not None:
+                mesh_options["chord"] = chord_mm
+        if isinstance(self._connector, EmbeddedConnector):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Export belongs to the host application in embedded mode.",
+                "backend_execution",
+            )
+        if render:
+            data = self.screenshot(
+                view=view, width=width, height=height, grid=grid, axes=axes
+            )
+            if not data.startswith(bytes.fromhex("89504e470d0a1a0a")):
+                raise self._invalid("Invalid native PNG signature.")
+            if path is None:
+                return data
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            return None
+
+        if path is None:
+            if self._workspace is None:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "File-backed memory export requires an authorized shared workspace.",
+                    "backend_execution",
+                )
+            from pathlib import Path
+            from tempfile import TemporaryDirectory
+
+            with TemporaryDirectory(
+                prefix=".cbpf-export-", dir=self._workspace
+            ) as temp:
+                target = Path(temp) / f"artifact.{kind}"
+                self._export_file(kind, target, native, mesh_options)
+                return target.read_bytes()
+
+        path = path.resolve()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._export_file(kind, path, native, mesh_options)
+        return None
 
     def measure(self) -> tuple[BodyMeasurement, ...]:
         """Query actual geometry without altering the active design."""
@@ -336,6 +511,70 @@ class SolidCraftBackend(Backend):
             raise self._invalid("Invalid PNG response.")
         return png
 
+    def _export_file(
+        self,
+        kind: str,
+        path: Path,
+        native: NativeDrawing | None,
+        mesh_options: dict[str, object],
+    ) -> None:
+        if native is not None:
+            export_native_drawing(native, str(path), kind, self._drawing_call)
+        elif kind == "sc":
+            self.save(path)
+        else:
+            self._drawing_call(
+                DrawingCommand(
+                    "file.export", {"path": str(path), "format": kind, **mesh_options}
+                )
+            )
+        if not path.is_file() or not path.stat().st_size:
+            raise self._invalid("Native export did not create an artifact.")
+        if kind in ("pdf", "png"):
+            with path.open("rb") as stream:
+                header = stream.read(8)
+            magic = b"%PDF-" if kind == "pdf" else bytes.fromhex("89504e470d0a1a0a")
+            if not header.startswith(magic):
+                raise self._invalid("Invalid native export file signature.")
+
+    def _clear_drawing_state(self) -> None:
+        self._executed_model = None
+        self._execution_result = None
+        self._document_generation = -1
+        self._drawing_instances.clear()
+        self._native_drawings.clear()
+
+    def _remember_execution(self, model: ModelIR, result: Design) -> Design:
+        self._executed_model = model
+        self._execution_result = result
+        self._document_generation = self._require_session().document_generation
+        return result
+
+    def _require_current_execution(self) -> None:
+        if (
+            self._execution_result is None
+            or self._require_session().document_generation != self._document_generation
+        ):
+            raise self._stale_result()
+
+    def _native_drawing(self, handle: Drawing) -> NativeDrawing:
+        self._require_current_execution()
+        row = self._native_drawings.get(handle.name)
+        if row is None or row[0] is not handle:
+            raise self._stale_result()
+        return row[1]
+
+    def _drawing_call(self, command: DrawingCommand) -> dict[str, Any]:
+        return self._payload(self._require_session().call("execute", command.to_dict()))
+
+    @staticmethod
+    def _stale_result() -> ForgeError:
+        return ForgeError(
+            "INVALID_EXECUTION_RESULT",
+            "Use the result of the current executed model and active session.",
+            "backend_execution",
+        )
+
     def _execute_components(
         self,
         model: ModelIR,
@@ -345,7 +584,7 @@ class SolidCraftBackend(Backend):
         configuration_names: dict[int, tuple[int, str]] | None = None,
         owner: ComponentIR | None = None,
         native_instances: dict[int, tuple[int, int]] | None = None,
-    ) -> ExecutionResult:
+    ) -> Design:
         """Realize all definitions before any linked copies or captured placements."""
         session = self._require_session()
         root = native_instances is None
@@ -486,7 +725,9 @@ class SolidCraftBackend(Backend):
                     placements.append(PlacementResult(occurrence, observed_pose))
             if occurrences and plan.placements:
                 self._verify_assembly_ownership(components, occurrences)
-        return ExecutionResult(
+        if root:
+            self._drawing_instances = native_instances
+        return Design(
             execution_id,
             "solidcraft",
             tuple(bodies),
@@ -1287,7 +1528,7 @@ class SolidCraftBackend(Backend):
                 )
         return bodies, tuple(sketches), tuple(features)
 
-    def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> ExecutionResult:
+    def _execute_sketch(self, sketch: SketchIR, execution_id: str) -> Design:
         bodies: tuple[str, ...] = ()
         features: tuple[int, ...] = ()
         sketches: tuple[int, ...] = ()
@@ -1300,7 +1541,7 @@ class SolidCraftBackend(Backend):
                 raise self._invalid("Expected one native support body.")
             face = self._resolve_face(sketch.plane, bodies[0])
         identity, _, _, _ = self._create_sketch(sketch, face)
-        return ExecutionResult(
+        return Design(
             execution_id,
             "solidcraft",
             bodies,
