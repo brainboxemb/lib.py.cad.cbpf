@@ -74,6 +74,25 @@ def test_current_projections_do_not_fetch_evidence(monkeypatch, tmp_path: Path):
     assert not doc_publish.refresh(checkout, "owner/repo")
 
 
+def test_only_changed_evidence_lane_is_refreshed(tmp_path: Path) -> None:
+    origin, source, checkout = _repository(tmp_path)
+    assert doc_publish.refresh(checkout, "owner/repo")
+    before = _tips(origin)
+    _git(source, "switch", "--orphan", "new-evidence")
+    (source / "readme.txt").write_text("new development evidence")
+    _git(source, "add", ".")
+    _git(source, "commit", "-m", "development evidence")
+    _git(source, "push", "origin", "HEAD:build/dev")
+    evidence = _git(origin, "rev-parse", "build/dev")
+    assert doc_publish.refresh(checkout, "owner/repo")
+    after = _tips(origin)
+    assert after[0] == before[0]
+    assert after[1] != before[1]
+    manifest = json.loads(_git(origin, "show", "doc/dev:manifest.json"))
+    assert manifest["inputs"]["build/dev"] == evidence
+    assert _git(origin, "show", "build/dev:readme.txt") == "new development evidence"
+
+
 def _repository(tmp_path: Path) -> tuple[Path, Path, Path]:
     origin = tmp_path / "origin.git"
     source = tmp_path / "source"
