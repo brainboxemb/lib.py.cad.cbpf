@@ -30,9 +30,7 @@ def test_public_drawing_saved_dimension(
         inspected = forge.inspect_drawing(drawing)
         (sheet,) = inspected["sheets"]
         (dimension_id,) = [
-            dimension
-            for view in sheet["views"]
-            for dimension in view["dimensions"]
+            dimension for view in sheet["views"] for dimension in view["dimensions"]
         ]
         assert len(sheet["notes"]) == 1
         (output / "SamplePlate.json").write_text(json.dumps(inspected, indent=2))
