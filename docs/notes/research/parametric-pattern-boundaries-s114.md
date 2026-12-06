@@ -1,0 +1,157 @@
+# S114 research — associative pattern cardinality and rail length
+
+Maintainer requested parallel research 2026-12-06 20:28 UTC. S113 merged
+source da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e; permanent run 47697888465
+pending at research start. This is a source/schema audit, not a native
+experiment or accepted change. No active step or implementation changed.
+
+## Two different problems
+
+1. Initial original-inclusive count=1 is rejected by CBPF before native
+   execution. Actual component-owned MFT corner assembly has linked 150 mm
+   rail occurrences, one complete repeat each. Catalog #84 run 47695037438
+   reports the rejection; 47695830435 proves existing native saved 2→1→2
+   recomputation. Production native artifact e510a554:main/models/
+   mft-rail-corner-assembly/solidcraft.json used count1=rail_repeat_count=1.
+2. A generic product rail with continuously editable 50–2000 mm length
+   must include each complete opening, even if a 100 mm group is incomplete.
+   This differs from the original fixed explicit repeat_count option. Do
+   not redefine an existing 250 mm historical STEP with eight openings as
+   having ten or relax its tolerances. Preserve legacy explicit count
+   geometry as its own configuration/reference; qualify the length-driven
+   version independently. Consumer decisions about public parameters
+   belong to the catalog, not a rail-specific upstream primitive.
+
+## Source and native contract
+
+- Production SCPF 538faa7e: cadlib/src/scpf/frontend/patterns.py
+  _pattern_count accepts positive integers and direct Parameters from 1;
+  it does not support arbitrary derived Expressions. CBPF already has
+  derived expressions: S51 examples/mounting_rail_m8/model.py and
+  tests/native_legacy/test_mounting_rail_native.py prove 150–1000 mm
+  flat solid rail, not the full formed component range.
+- CBPF src/cbpf/ir/shape.py BodyPatternIR validates every axis >=1 but
+  then rejects total product <2. plan_pattern in
+  backend/solidcraft/translators/patterns.py already keeps native scalar
+  expressions, original-inclusive product, and exact feature indices.
+  PatternCommand binds the observed feature names or seed body. Do not
+  optimize the count=1 case into an omitted operation: a subsequent edit
+  needs the actual native pattern history.
+- Native SolidCraft 0.54.1 describe/solid.pattern.rectangular.json,
+  solid.pattern.circular.json and solid.pattern.path.json describe
+  original-inclusive whole-number/expression counts. Rectangular native
+  saved count=1 proven above; direct initial creation needs a witness.
+  Response validation currently requires retained target and cardinality
+  (one for applied feature; original-inclusive count for whole-body
+  pattern), plus actual feature identity. Keep these checks. Check if
+  zero-added-copy feature responses differ in their changed-body list.
+- Rectangular sketch count range is 1–500 (explicit native schema);
+  neutral RectangularPatternIR already supports one, CircularPatternIR
+  currently requires >=2. Do not claim universal count=1 for all
+  geometries or accept 0 globally without evidence. The 500 limit and
+  integer/positive pitch validation remain.
+- S109 sheet feature pattern eligibility in valid_sheet_history only
+  permits the exact immediately preceding direct multi-profile flat
+  through-cut. S113 adds sequential standard cuts but retains that
+  specific pattern boundary; it does not yet allow patterned sketch
+  extrusion on a sheet or arbitrary interleaved feature patterns.
+
+## Independent opening oracle
+
+Round: radius 6.25, center y=12.5+50*i. Longitudinal slot: radius 3.2,
+centers y=37.5+100*i ±1.8; end of capsule y=42.5+100*i.
+Transverse slot: radius 4.2, centers x=±3.3, y=87.5+100*i;
+end y=91.7+100*i. For length L, count of complete openings in each
+group is max(0, floor((L-end0)/pitch)+1). Use dimensionally correct
+pitch constants and the one editable length. No rounded floor epsilon
+unless native tolerance evidence establishes a clear boundary contract.
+
+| L mm | Round | Longitudinal | Transverse |
+| --- | --- | --- | --- |
+| 50 | 1 | 1 | 0 |
+| 62.5 | 1 | 1 | 0 |
+| 68.75 | 2 | 1 | 0 |
+| 91.7 | 2 | 1 | 1 |
+| 100 | 2 | 1 | 1 |
+| 150 | 3 | 2 | 1 |
+| 250 | 5 | 3 | 2 |
+| 350 | 7 | 4 | 3 |
+| 1000 | 20 | 10 | 10 |
+| 2000 | 40 | 20 | 20 |
+
+Removed area = nr*pi*6.25² + nl*(6.4*3.6+pi*3.2²) +
+nt*(8.4*6.6+pi*4.2²). Use exact developed area and native sheet
+thickness to derive volume; separately check bend geometry and outer
+bounds. At equality the opening can touch the end edge, creating an
+open notch rather than a separate closed opening in the native flat
+outline. Test ±0.01 mm around 68.75/91.7/142.5 and clarify treatment
+of the tangent boundary using native topology, not a tolerance change.
+
+## Native alternatives to investigate (not yet qualified)
+
+A. Retain one applied feature pattern per group, with positive
+   original-inclusive quantities. Count=1 for no additional copies.
+   The zero total group requires a separate native suppression or
+   equivalent geometry contract; simply max(1,n) is incorrect.
+B. Native config.rule can drive feature suppression from parameter
+   comparison; config.activate explicitly runs rules. The schema does
+   not establish that parameters.change or ordinary UI edits run these
+   rules, nor that initially suppressed seed + dependent pattern
+   regenerate in the right order. Test direct initial 50, subsequent
+   length edits and reopen without a config.activate workaround. CBPF
+   currently rejects configuration on sheet history. Do not introduce
+   mandatory configurations, new public API or change sheet scope
+   without proving necessity and documenting the decision.
+C. Independent native sketch patterns followed by one physical cut,
+   analogous to S51. Native sketch.pattern.rectangular permits positive
+   extent and original-inclusive count 1–500; spacing_extent cannot
+   inherently remove its original. No zero-count or conditional
+   entity-suppression mechanism is specified. Investigate actual native
+   capability before changing IR. Do not accept dummy cutters, clipped
+   slots or off-stock geometry as a claimed generic pattern solution.
+D. Fixed full repeat followed by clipping at the stock end is not
+   equivalent to complete openings: an incomplete last hole could
+   become an unwanted edge notch. Reject that workaround.
+
+## Additional short-rail construction dependency
+
+Catalog #84 MountingRailM8.py at 2c013d18 has fold lines fixed from
+y=0 to 250 and fixed-side pick (0,125,0). Native sheet.fold schema
+requires a pick on the actual sheet unless stays is supplied. The pick
+is outside a direct 50 mm blank. This is independent of count semantics
+and may only affect initial creation, not edits (native preserves side).
+The existing public line-sketch fold can use an associative endpoint;
+a fixed pick in a region common to all lengths (e.g. central web at
+y=25 if clear of openings) avoids length-dependent absolute coordinates.
+Qualify all four actual folds and short initial creation in the
+consumer rather than automatically changing sheet APIs.
+
+## Ordered next work
+
+1. After S113 acceptance/archive, change-first: prove ordinary initial
+   rectangular/linear count=1 on a neutral solid feature and native
+   sheet cut, retained native feature identity, 1→2→1 and reopen,
+   including linked occurrences. Check literal and scalar counts,
+   retain zero, negative, noninteger, >500 and foreign-source rejection.
+   Determine whether terminal whole-body count=1, circular/path count=1
+   are supported independently; scope to the demonstrated contracts.
+2. Isolate the native zero-group problem without the rail or new public
+   API. Compare supported configuration-rule behavior and native
+   sketch/feature pattern/selection semantics. Test direct initial
+   absence and transitions absent→present→absent by ordinary edits.
+   Report a real native blocker rather than hide one with Python.
+3. Qualify generic sheet history combinations actually necessary for
+   length-only rail. Test actual component-owned folded sheet, one
+   editable length, exact opening centers/radii/counts and bounds,
+   native flat pattern, four bends, linked occurrences, saved edits
+   in both directions and reopen. Independently validate the
+   historical explicit-repeat reference and new complete-opening
+   expectation. Include 50 and 2000 direct creation, 50→150→250→
+   1000→2000→50, boundary neighborhoods and a reopened 50→2000 edit.
+4. Keep #175 as primary consumer contract, #475 as related generic
+   pattern provenance, #413 S113 scope unchanged. Do not modify the
+   production SCPF repository or any accepted snapshot.
+
+Research conclusion: count=1 is a narrow verified migration gap.
+The zero-group and short initial creation cases require native
+experiments; they are not yet solved or qualified.
