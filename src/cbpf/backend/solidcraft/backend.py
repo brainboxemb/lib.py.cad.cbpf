@@ -95,6 +95,7 @@ from cbpf.backend.solidcraft.presentation import (
     validate_existing_material,
 )
 from cbpf.backend.solidcraft.results import (
+    allocate_component_sheet_rule,
     feature_identity,
     result_bodies,
     validate_new_sheet_rule,
@@ -1079,6 +1080,9 @@ class SolidCraftBackend(Backend):
                 existing = self._payload(
                     session.call("execute", {"command": "sheet.rules", "params": {}})
                 )
+                if native_owner is not None:
+                    rule = allocate_component_sheet_rule(rule, existing, native_owner)
+                    command = replace(command, rule=rule.name)
                 validate_new_sheet_rule(rule, existing)
                 self._last_commands += (rule,)
                 response = self._payload(session.call("execute", rule.to_dict()))
@@ -1509,6 +1513,9 @@ class SolidCraftBackend(Backend):
                     face_data["faces"],
                 )
         bodies = execution.final(tuple(roots))
+        if native_owner is not None and any(step.sheet is not None for step in plan):
+            for body in bodies:
+                self._verify_native_body_owner(native_owner, body)
         for identity in suppressed_features:
             suppressed = self._configuration_call(
                 ConfigurationCommand(

@@ -6,8 +6,9 @@ specifications:
       Use native sheet.manage_rules and sheet.flange, with explicit rule
       and observed sketch identity. For a contour, bind the ordered observed
       curve IDs and resolve tangent arcs from the observed preceding line.
-      Validate the rule and exact new-body transition. Qualify standalone
-      single-sheet roots first; shared document rule ownership remains deferred.
+      Validate the rule and exact new-body transition. A component-owned
+      sheet uses the observed active definition. Separate physical rules
+      on document-name collisions without changing existing rules.
   - id: BKS-SC-SHEET-CONTINUATION
     realizes: [SPEC-SHEET-FOLD, SPEC-SHEET-EDGE-FLANGE]
     statement: >
@@ -36,3 +37,10 @@ specifications:
       identity for one rectangular feature pattern, then sheet.fold on the
       same linear receiver. Preserve the existing single-body response gates.
       Reject unrelated Boolean, detached tool body and whole-body histories.
+  - id: BKS-SC-SHEET-COMPONENT
+    realizes: [SPEC-SHEET-COMPONENT]
+    statement: >
+      Native sheet creation shall bind its explicit rule and observed sketch
+      in the active component definition. Verify exact native body membership,
+      preserve independent document rules on collisions, and retain the same
+      body through cut, feature pattern, fold and linked occurrences.
