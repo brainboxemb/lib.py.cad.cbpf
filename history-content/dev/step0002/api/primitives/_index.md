@@ -48,8 +48,8 @@ model = Box(12, 8, 4)
 | SolidCraft | observed |
 | Stub | not present |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0002/examples/single_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0002/examples/single_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0002/examples/single_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4dd1f16a31ca8152e53e0938e3dca1e8b2fad8c/step0002/api-examples/primitives.box/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0002/examples/single_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0002/examples/single_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0002/examples/single_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cec6c5f56791906bd719ef492f065808d0e51582/step0002/api-examples/primitives.box/1.json)
 
