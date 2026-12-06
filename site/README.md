@@ -3,7 +3,7 @@
 Hugo extended 0.169.0, Go 1.25 and Hextra 0.13.0 match the CAD library
 template. No model execution or CAD qualification is performed by Pages.
 
-## Independent publication (Change 0240)
+## Independent publication (Change 0242)
 
 | Lane | Evidence | Documents | Published route |
 | --- | --- | --- | --- |
