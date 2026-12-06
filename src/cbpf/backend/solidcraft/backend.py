@@ -437,24 +437,6 @@ class SolidCraftBackend(Backend):
         self._export_file(kind, path, native)
         return None
 
-    def _export_file(self, kind: str, path: Path, native: NativeDrawing | None) -> None:
-        if native is not None:
-            export_native_drawing(native, str(path), kind, self._drawing_call)
-        elif kind == "sc":
-            self.save(path)
-        else:
-            self._drawing_call(
-                DrawingCommand("file.export", {"path": str(path), "format": kind})
-            )
-        if not path.is_file() or not path.stat().st_size:
-            raise self._invalid("Native export did not create an artifact.")
-        if kind in ("pdf", "png"):
-            with path.open("rb") as stream:
-                header = stream.read(8)
-            magic = b"%PDF-" if kind == "pdf" else bytes.fromhex("89504e470d0a1a0a")
-            if not header.startswith(magic):
-                raise self._invalid("Invalid native export file signature.")
-
     def measure(self) -> tuple[BodyMeasurement, ...]:
         """Query actual geometry without altering the active design."""
         value = self._payload(
@@ -502,6 +484,24 @@ class SolidCraftBackend(Backend):
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise self._invalid("Invalid PNG response.")
         return png
+
+    def _export_file(self, kind: str, path: Path, native: NativeDrawing | None) -> None:
+        if native is not None:
+            export_native_drawing(native, str(path), kind, self._drawing_call)
+        elif kind == "sc":
+            self.save(path)
+        else:
+            self._drawing_call(
+                DrawingCommand("file.export", {"path": str(path), "format": kind})
+            )
+        if not path.is_file() or not path.stat().st_size:
+            raise self._invalid("Native export did not create an artifact.")
+        if kind in ("pdf", "png"):
+            with path.open("rb") as stream:
+                header = stream.read(8)
+            magic = b"%PDF-" if kind == "pdf" else bytes.fromhex("89504e470d0a1a0a")
+            if not header.startswith(magic):
+                raise self._invalid("Invalid native export file signature.")
 
     def _clear_drawing_state(self) -> None:
         self._executed_model = None
