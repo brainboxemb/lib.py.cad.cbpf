@@ -7,7 +7,16 @@
     {{ $operation := index (where $data.operations "id" .) 0 }}
     {{ $category := (index $operation.categories (sub (len $operation.categories) 1)).id }}
     {{ if eq . "primitives2d.move" }}{{ $category = "transformations" }}{{ end }}
-    <li><a href="{{ printf "%sapi/%s/#%s" $prefix $category (replace . "." "-") | relURL }}">{{ $operation.name }}</a> — {{ $operation.summary }}</li>
+    <li><details class="forge-details"><summary>{{ $operation.name }}</summary>
+      <p>{{ $operation.summary }}</p>
+      {{ with $operation.syntax }}<p><code>{{ . }}</code></p>{{ end }}
+      {{ with $operation.description }}<p>{{ . }}</p>{{ end }}
+      {{ with $operation.parameters }}
+        <h3>Parameters</h3>
+        <dl>{{ range . }}<dt><code>{{ .name }}</code> · {{ .type }}{{ with .unit }} ({{ . }}){{ end }}</dt><dd>{{ .description }}</dd>{{ end }}</dl>
+      {{ end }}
+      <p><a href="{{ printf "%sapi/%s/#%s" $prefix $category (replace . "." "-") | relURL }}">Full API Reference</a></p>
+    </details></li>
   {{ end }}</ul>
   <h2>Verification items</h2>
   <p>Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.</p>
@@ -23,7 +32,7 @@
       {{ $records := where $data.specifications.verifications "id" $id }}
       {{ if $records }}
         {{ $record := index $records 0 }}
-        <details class="forge-details" open data-example-verification="{{ $id }}">
+        <details class="forge-details" open id="example-{{ lower $id }}" data-example-verification="{{ $id }}">
           <summary>{{ $id }}</summary>
           <div class="forge-details-body">
             <p>{{ $record.method }}</p>

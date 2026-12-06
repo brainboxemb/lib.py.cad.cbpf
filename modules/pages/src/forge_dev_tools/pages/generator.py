@@ -232,8 +232,7 @@ class SiteGenerator:
                     walkthroughs=walkthroughs,
                     authoring=has_guide,
                     specifications=bool(data.get("specifications")),
-                    examples=data_root is not None
-                    and bool(data.get("specifications")),
+                    examples=data_root is not None and bool(data.get("specifications")),
                 )
             else:
                 for name in ("reference", "concepts"):
