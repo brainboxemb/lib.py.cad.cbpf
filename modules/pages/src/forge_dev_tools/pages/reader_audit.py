@@ -90,7 +90,11 @@ def audit_navigation(public: Path, base_path: str, lane: str) -> None:
     trails = (
         ("api/", root, "API Reference"),
         ("cheatsheet/", root, "Cheatsheet"),
-        ("api/primitives3d/", root + [(base_path + "api/", "API Reference")], "Primitives 3D"),
+        (
+            "api/primitives3d/",
+            root + [(base_path + "api/", "API Reference")],
+            "Primitives 3D",
+        ),
         (
             "specifications/primitives3d/box/",
             root
@@ -259,11 +263,7 @@ class _Reader(HTMLParser):
             self._span = []
 
     def handle_endtag(self, tag: str) -> None:
-        if (
-            self._active_links is not None
-            and tag == "a"
-            and self._nav_href is not None
-        ):
+        if self._active_links is not None and tag == "a" and self._nav_href is not None:
             self._active_links.append((self._nav_href, _text(self._nav_parts)))
             self._nav_href = None
         if self._current_crumb and tag == "li":

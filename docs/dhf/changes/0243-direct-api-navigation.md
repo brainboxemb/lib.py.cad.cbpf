@@ -52,3 +52,18 @@ Correct both issues and batch the independently approved breadcrumb fix
 into the same qualification retry instead of a separate full CAD run.
 The actual lane audit additionally checks the root, API category and Box
 specification hierarchy. No gates are waived and no model evidence changed.
+
+## Candidate evidence
+
+- First candidate `95067dc2`: independent Pages module run 47673108158
+  passed; static import formatting rejected, and actual lane rendering
+  run 47673108183 rejected the noncanonical menu paths.
+- Consolidated candidate `fa27091b`: independent Pages module run
+  47673709339 passed, and complete Pages run 47673709250 passed, including
+  actual independently rendered main, dev and test lanes and the new
+  direct menu/breadcrumb audit. The required full primary run 47673709360
+  passed lint but rejected two Python files on formatting; native
+  execution was not performed, and downstream evidence validation
+  correctly did not report native support as observed. Apply the exact
+  formatter diff without changing the audited behavior; rerun required
+  qualification at the resulting head. No merge or publication yet.

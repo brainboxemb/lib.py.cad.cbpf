@@ -113,7 +113,11 @@ def test_rendered_reference_navigation(tmp_path):
     trails = (
         ("api", root, "API Reference"),
         ("cheatsheet", root, "Cheatsheet"),
-        ("api/primitives3d", root + [(base + "api/", "API Reference")], "Primitives 3D"),
+        (
+            "api/primitives3d",
+            root + [(base + "api/", "API Reference")],
+            "Primitives 3D",
+        ),
         (
             "specifications/primitives3d/box",
             root
