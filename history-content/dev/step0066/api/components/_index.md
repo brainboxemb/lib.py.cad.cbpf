@@ -77,11 +77,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.at-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.at-component/1.json)
 
 ### at {#components-at-occurrence}
 
@@ -147,11 +147,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.at-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.at-occurrence/1.json)
 
 ### child {#components-child-component}
 
@@ -238,11 +238,11 @@ assert second.child("Right").name == "Right"
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_nested_components/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.child-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.child-component/1.json)
 
 ### child {#components-child-occurrence}
 
@@ -329,11 +329,11 @@ assert second.child("Right").name == "Right"
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_nested_components/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.child-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.child-occurrence/1.json)
 
 ### child {#components-child-reference}
 
@@ -420,11 +420,11 @@ assert second.child("Right").name == "Right"
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/nested_components/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_nested_components/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.child-reference/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.child-reference/1.json)
 
 ### Component {#components-component}
 
@@ -476,11 +476,11 @@ Box(10, 10, 10).move(x=-50)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/component_context/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/component_context/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/component_context/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_component_context/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/component_context/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/component_context/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/component_context/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_component_context/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.component/1.json)
 
 ### copy {#components-copy}
 
@@ -533,11 +533,11 @@ third = second.copy()
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/linked_copy/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/linked_copy/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/linked_copy/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_linked_copy/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/linked_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/linked_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/linked_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_linked_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.copy/1.json)
 
 ### copy {#components-copy-occurrence}
 
@@ -590,11 +590,11 @@ third = second.copy()
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/linked_copy/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/linked_copy/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/linked_copy/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_linked_copy/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.copy-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/linked_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/linked_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/linked_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_linked_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.copy-occurrence/1.json)
 
 ### component {#components-decorator}
 
@@ -673,12 +673,12 @@ model = Plate(width_mm=80)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/component_decorator/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/component_decorator/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/component_decorator/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_component_decorator/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.decorator/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.decorator/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/component_decorator/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/component_decorator/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/component_decorator/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_component_decorator/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.decorator/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.decorator/2.json)
 
 ### move {#components-move-component}
 
@@ -743,11 +743,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.move-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.move-component/1.json)
 
 ### move {#components-move-occurrence}
 
@@ -812,11 +812,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.move-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.move-occurrence/1.json)
 
 ### rotate {#components-rotate-component}
 
@@ -884,11 +884,11 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.rotate-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.rotate-component/1.json)
 
 ### rotate {#components-rotate-occurrence}
 
@@ -956,9 +956,9 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0066/api-examples/components.rotate-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0066/api-examples/components.rotate-occurrence/1.json)
 

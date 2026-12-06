@@ -6,11 +6,12 @@ title: "Development history"
 
 Lane: **Development**
 
-Evidence revision: `d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0`
+Evidence revision: `fac3eb6b2354a130a36639355116b149a77bdc03`
 
 | Step | Scope | Qualification | Passed | Failed/errors | Skipped |
 | --- | --- | --- | ---: | ---: | ---: |
-| [step0111](step0111/) | Test infrastructure and verification improvement | passed (stale) | 2450 | 0 | 10 |
+| [step0112](step0112/) | Native sheet-metal components | passed | 2456 | 0 | 10 |
+| [step0111](step0111/) | Test infrastructure and verification improvement | passed | 2450 | 0 | 10 |
 | [step0110](step0110/) | Configurable model import paths | passed | 2446 | 0 | 10 |
 | [step0109](step0109/) | Physical sheet cut and pattern composition | passed | 2426 | 0 | 10 |
 | [step0108](step0108/) | Native drawing parity | passed | 2411 | 0 | 10 |

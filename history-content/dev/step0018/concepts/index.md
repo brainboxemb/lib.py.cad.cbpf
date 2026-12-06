@@ -30,14 +30,14 @@ from forge import Box
 model = Box(60, 40, 10)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/single_box/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/single_box/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_single_box/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_single_box/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/single_box/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/single_box/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/single_box/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/single_box/verification.json)
 
 ## Primitives 2D: `forge.Circle2D`
 
@@ -61,14 +61,14 @@ with Component("Bracket"):
 Box(10, 10, 10).move(x=-50)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/component_context/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/component_context/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_component_context/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_component_context/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/component_context/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/component_context/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/component_context/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/component_context/verification.json)
 
 ## Primitives 3D: `forge.Cylinder`
 
@@ -82,14 +82,14 @@ from forge import Cylinder, Vector
 model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/cylinder_diagonal/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/cylinder_diagonal/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_cylinder_diagonal/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_cylinder_diagonal/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/cylinder_diagonal/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/cylinder_diagonal/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/cylinder_diagonal/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/cylinder_diagonal/verification.json)
 
 ## Geometric values: `forge.Direction`
 
@@ -119,14 +119,14 @@ second = plate.copy()
 third = second.copy()
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/linked_copy/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/linked_copy/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_linked_copy/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_linked_copy/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/linked_copy/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/linked_copy/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/linked_copy/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/linked_copy/verification.json)
 
 ## Geometric values: `forge.Plane`
 
@@ -163,14 +163,14 @@ with Sketch(name="Plate", plane=Plane.XY) as sketch:
 model = sketch
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/sketch_plate/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/sketch_plate/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_sketch_plate/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_sketch_plate/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/sketch_plate/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/sketch_plate/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/sketch_plate/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/sketch_plate/verification.json)
 
 ## Primitives 3D: `forge.Sphere`
 
@@ -184,14 +184,14 @@ from forge import Sphere
 model = Sphere(10)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/sphere/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/sphere/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_sphere/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_sphere/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/sphere/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/sphere/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/sphere/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/sphere/verification.json)
 
 ## Geometric values: `forge.Vector`
 
@@ -227,7 +227,7 @@ Backend execution: not present.
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_single_box/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_single_box/execution.json)
 
 ## Components: `forge.component`
 
@@ -256,14 +256,14 @@ Bracket()
 Box(10, 10, 10).move(x=-50)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/component_decorator/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/component_decorator/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_component_decorator/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_component_decorator/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/component_decorator/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/component_decorator/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/component_decorator/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/component_decorator/verification.json)
 
 ## Engine: `forge.forge.Forge`
 
@@ -285,14 +285,14 @@ upper = Box(20, 20, 8).move(z=6.5)
 model = lower | upper
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/join/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/join/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_join/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_join/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/join/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/join/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/join/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/join/verification.json)
 
 ## IR inspection: `forge.ir.AlignmentIR`
 
@@ -314,14 +314,14 @@ cyl = Cylinder(d=8, h=20)
 model = box + cyl.attach(box.right, cyl.bottom)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/attach_side/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/attach_side/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_attach_side/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_attach_side/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/attach_side/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/attach_side/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/attach_side/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/attach_side/verification.json)
 
 ## IR inspection: `forge.ir.BodyMoveIR`
 
@@ -338,14 +338,14 @@ c = Box(10, 10, 5).move(z=13)
 model = (a + (b + c)).move(x=2)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/moved_join/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/moved_join/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_moved_join/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_moved_join/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/moved_join/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/moved_join/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/moved_join/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/moved_join/verification.json)
 
 ## IR inspection: `forge.ir.BooleanIR`
 
@@ -394,10 +394,10 @@ from forge import Rectangle2D
 model = Rectangle2D(60, 40).extrude(40)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/extrude_positive/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/extrude_positive/ir.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/extrude_positive/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/extrude_positive/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/extrude_positive/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/extrude_positive/verification.json)
 
 ## IR inspection: `forge.ir.ModelIR`
 
@@ -435,14 +435,14 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/occurrence_placement/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/occurrence_placement/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_occurrence_placement/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_occurrence_placement/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/occurrence_placement/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/occurrence_placement/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/occurrence_placement/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/occurrence_placement/verification.json)
 
 ## IR inspection: `forge.ir.Rectangle2DIR`
 
@@ -462,14 +462,14 @@ from forge import Box
 model = Box(10, 10, 5).move(x=3, y=-2, z=6.5)
 ```
 
-[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/move/ir.json)
+[IR evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/move/ir.json)
 
 Stub execution: simulated.
 
-[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/stub_move/execution.json)
+[Simulated trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/stub_move/execution.json)
 
-[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/move/execution.json)
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0018/examples/move/verification.json)
+[Execution trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/move/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0018/examples/move/verification.json)
 
 ## IR inspection: `forge.ir.SketchIR`
 

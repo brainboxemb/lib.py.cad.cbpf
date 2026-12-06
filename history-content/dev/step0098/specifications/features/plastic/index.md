@@ -86,7 +86,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/api-examples/features.boss/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/api-examples/features.boss/1.json)
 
 #### Lip {#features-lip}
 
@@ -134,7 +134,7 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/api-examples/features.lip/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/api-examples/features.lip/1.json)
 
 #### Rest {#features-rest}
 
@@ -183,7 +183,7 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/api-examples/features.rest/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/api-examples/features.rest/1.json)
 
 #### SnapFit {#features-snap-fit}
 
@@ -234,7 +234,7 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/api-examples/features.snap-fit/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/api-examples/features.snap-fit/1.json)
 
 #### at {#features-plastic-at}
 
@@ -279,7 +279,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/api-examples/features.plastic-at/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/api-examples/features.plastic-at/1.json)
 
 #### on {#features-plastic-on}
 
@@ -328,7 +328,7 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/api-examples/features.plastic-on/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/api-examples/features.plastic-on/1.json)
 
 
 {{< /forge-details >}}
@@ -381,10 +381,10 @@ Test: **[TEST-PLASTIC-RECEIVER](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -407,7 +407,7 @@ Test: **[TEST-PLASTIC-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/b
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -430,7 +430,7 @@ Test: **[TEST-PLASTIC-INNER-FLOOR](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -454,12 +454,12 @@ Test: **[TEST-PLASTIC-DIMENSIONS](https://github.com/brainboxemb/lib.py.cad.cbpf
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Boss-kwargs0-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Lip-kwargs1-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Rest-kwargs2-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs3-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs4-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs5-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Boss-kwargs0-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Lip-kwargs1-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Rest-kwargs2-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs3-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs4-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs5-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -482,7 +482,7 @@ Test: **[TEST-SC-PLASTIC-POINT-LINEAGE](https://github.com/brainboxemb/lib.py.ca
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -504,8 +504,8 @@ Test: **[TEST-SC-PLASTIC-INVALID-LINEAGE](https://github.com/brainboxemb/lib.py.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
-| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/tests/unit.xml) |
+| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
+| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -529,10 +529,10 @@ Test: **[TEST-SC-PLASTIC-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;rest&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;snap_fit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;rest&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;snap_fit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -556,8 +556,8 @@ Test: **[TEST-SC-PLASTIC-SHELL-SUPPORT](https://github.com/brainboxemb/lib.py.ca
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d26cfe3cc8452be4c9fe0ddec3fd6ebca98f07b0/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fac3eb6b2354a130a36639355116b149a77bdc03/step0098/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
