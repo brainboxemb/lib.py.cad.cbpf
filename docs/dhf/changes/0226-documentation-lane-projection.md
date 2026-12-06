@@ -45,3 +45,35 @@ and stale-agent cases. This is a read-only candidate for size and content
 verification; it neither activates branches nor changes the trusted publisher.
 The exclusive test slot still requires a separate atomic claim-aware
 integration; do not activate doc/test independently of its build owner.
+
+## Live read-only projection evidence (2026-12-06)
+
+[Pages run 47645237698](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47645237698)
+completed successfully. Artifact `doc-dev-projection-pilot` retains the manifest
+and measurement. Tested renderer merge 3aca79d7c3a041df9435ec8a57166c3fd5312b61;
+source c63d4242e59439a083ebd3fb648fb578d1390be4; build/dev
+999014ffad5b0ea9a4a5149a7ba23c4527c96732. The copied agent source matches the
+development source. Content, history content and generated data are byte-equal
+to the existing combined Pages inputs for dev. No publishing or branch writes.
+
+| Tree | Files | Bytes |
+| --- | ---: | ---: |
+| content | 52 | 1,586,470 |
+| history-content | 3,058 | 155,601,003 |
+| data | 2 | 4,948,320 |
+| agent | 821 | 6,620,389 |
+| source | 387 | 1,137,617 |
+| Total (excluding small manifest) | 4,320 | 169,893,799 |
+| build/dev (complete Git tree) | — | 3,961,484,802 |
+
+The projection is 4.29% of the build tree size
+(95.71% reduction); these are logical blob/file bytes,
+not network transfer or disk usage. The complete local Git tree measurement
+supersedes the truncated GitHub listing. History is 91.6% of the
+document tree, so keep its existing independent rendering and avoid fetching
+native evidence for presentation after the cutover. Generation and
+measurement took about 93 s on the real historical corpus; no CAD was run.
+The separate read-only module run 47645237652 passed, including Pages
+111 passed / 8 skipped. The focused primary run 47645237693 passed.
+Remove the temporary live measurement step before final exact-head
+qualification. Do not equate this evidence with durable doc/dev publication.
