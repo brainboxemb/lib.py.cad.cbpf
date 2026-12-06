@@ -157,6 +157,139 @@ def test_main_reports_successful_evidence_change(monkeypatch, tmp_path, changed)
     assert output.read_text(encoding="utf-8") == f"previous=value\nchanged={expected}\n"
 
 
+def test_atomic_test_slot_bootstrap_refresh_release(monkeypatch, tmp_path: Path):
+    origin, root, output, publisher = _slot(tmp_path)
+    claim = {"status": "published", "pr": 7, "merge_sha": SHA}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    (output / "old.json").write_text("candidate result")
+
+    # Existing build/pr is the compatibility ancestor.
+    assert publisher.replace(output, claim)
+    legacy = _git(origin, "rev-parse", "build/pr")
+    assert publisher.replace(output, claim, project=_project)
+    assert _git(origin, "rev-parse", "build/test") == legacy
+    assert _git(origin, "rev-parse", "build/pr") == legacy
+    first_doc = _git(origin, "rev-parse", "doc/test")
+    assert _doc_identity(origin) == legacy
+    assert not publisher.replace(output, claim, project=_project)
+    assert _git(origin, "rev-parse", "doc/test") == first_doc
+
+    # Release the claim: remove all stale evidence and replace both lanes.
+    claim = {"status": "unclaimed", "claims": []}
+    (output / "old.json").unlink()
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    build = _git(origin, "rev-parse", "build/test")
+    assert build != legacy
+    assert _git(origin, "rev-parse", "build/pr") == build
+    assert _git(origin, "rev-parse", "build/test^") == legacy
+    assert _git(origin, "rev-parse", "doc/test^") == first_doc
+    assert _doc_identity(origin) == build
+    assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
+    assert json.loads(_git(origin, "show", "build/test:owner.json")) == claim
+    assert _git(root, "rev-parse", "HEAD") == _git(origin, "rev-parse", "main")
+    for lane in ("main", "dev"):
+        assert _git(origin, "show", f"build/{lane}:source.txt") == "source"
+
+
+def test_atomic_test_slot_rejects_projection_failure_and_claim_loss(
+    monkeypatch, tmp_path: Path
+):
+    origin, _, output, publisher = _slot(tmp_path)
+    claim = {"status": "waiting", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    before = _slot_refs(origin)
+    (output / "owner.json").write_text("new candidate")
+
+    def fail(_evidence, _projection):
+        raise ValueError("projection failed")
+
+    with pytest.raises(ValueError, match="projection failed"):
+        publisher.replace(output, claim, project=fail)
+    assert _slot_refs(origin) == before
+
+    def lost(evidence, projection):
+        _project(evidence, projection)
+        monkeypatch.setattr(publisher, "claim", lambda: {"status": "conflict"})
+
+    with pytest.raises(RuntimeError, match="claim changed"):
+        publisher.replace(output, claim, project=lost)
+    assert _slot_refs(origin) == before
+
+
+def test_atomic_test_slot_rejects_moved_and_divergent_tips(monkeypatch, tmp_path):
+    origin, _, output, publisher = _slot(tmp_path)
+    claim = {"status": "waiting", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    before = _slot_refs(origin)
+    (output / "owner.json").write_text("updated")
+
+    def moved(evidence, projection):
+        _project(evidence, projection)
+        _git(origin, "update-ref", "refs/heads/doc/test", "main")
+
+    with pytest.raises(RuntimeError, match="target moved"):
+        publisher.replace(output, claim, project=moved)
+    assert _slot_refs(origin)[:2] == before[:2]
+    _git(origin, "update-ref", "refs/heads/build/pr", "main")
+    diverged = _slot_refs(origin)
+    with pytest.raises(RuntimeError, match="tips diverged"):
+        publisher.replace(output, claim, project=_project)
+    assert _slot_refs(origin) == diverged
+
+
+def test_atomic_test_slot_rejects_all_refs_if_doc_push_denied(monkeypatch, tmp_path):
+    origin, _, output, publisher = _slot(tmp_path)
+    claim = {"status": "waiting", "pr": 7}
+    monkeypatch.setattr(publisher, "claim", lambda: claim)
+    (output / "owner.json").write_text(json.dumps(claim))
+    assert publisher.replace(output, claim, project=_project)
+    before = _slot_refs(origin)
+    (output / "owner.json").write_text("updated")
+    hook = origin / "hooks/update"
+    hook.write_text('#!/bin/sh\n[ "$1" != "refs/heads/doc/test" ]\n')
+    hook.chmod(0o755)
+    with pytest.raises(subprocess.CalledProcessError):
+        publisher.replace(output, claim, project=_project)
+    assert _slot_refs(origin) == before
+
+
+def _slot(tmp_path):
+    origin = tmp_path / "origin.git"
+    root = tmp_path / "source"
+    output = tmp_path / "evidence"
+    _git(tmp_path, "init", "--bare", str(origin))
+    _git(tmp_path, "init", "-b", "main", str(root))
+    _git(root, "config", "user.name", "Test")
+    _git(root, "config", "user.email", "test@example.invalid")
+    (root / "source.txt").write_text("source")
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "source")
+    _git(root, "remote", "add", "origin", str(origin))
+    _git(root, "push", "origin", "HEAD:main", "HEAD:build/main", "HEAD:build/dev")
+    output.mkdir()
+    return origin, root, output, PROutput(REPO, root)
+
+
+def _project(evidence: str, projection: Path) -> None:
+    (projection / "manifest.json").write_text(json.dumps({"build_sha": evidence}))
+
+
+def _doc_identity(origin: Path) -> str:
+    return json.loads(_git(origin, "show", "doc/test:manifest.json"))["build_sha"]
+
+
+def _slot_refs(origin: Path) -> tuple[str, ...]:
+    return tuple(
+        _git(origin, "rev-parse", ref) for ref in ("build/pr", "build/test", "doc/test")
+    )
+
+
 def _archive(entries: dict[str, str]) -> bytes:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
