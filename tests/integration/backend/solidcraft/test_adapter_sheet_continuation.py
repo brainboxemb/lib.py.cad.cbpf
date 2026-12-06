@@ -437,9 +437,10 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
         backend.save(output / "edited.sc")
 
 
-
 @pytest.mark.verifies("VER-SC-SHEET-COMPONENT-EDIT", id="TEST-SC-SHEET-COMPONENT-EDIT")
-def test_adapter_sheet_components_saved_edits(native_case, native_session, native_query):
+def test_adapter_sheet_components_saved_edits(
+    native_case, native_session, native_query
+):
     """Given: A formed cut sheet, a separate sheet rule and a linked occurrence.
     When: Create both under an assembly, place, save, reopen and edit count.
     Then: Retain exact ownership, separate rules and independent geometry.
@@ -502,26 +503,18 @@ def test_adapter_sheet_components_saved_edits(native_case, native_session, nativ
         assert copy.occurrence != formed.occurrence
         assert formed.component != flat.component
         commands = [c.to_dict() for c in backend.last_commands]
-        rules = [
-            c["params"] for c in commands if c["command"] == "sheet.manage_rules"
-        ]
+        rules = [c["params"] for c in commands if c["command"] == "sheet.manage_rules"]
         assert len(rules) == 2
         assert rules[0]["name"] == "Sheet Rule"
         assert rules[1]["name"] != rules[0]["name"]
         assert [rule["thickness"] for rule in rules] == [2, 3]
-        bases = [
-            c["params"] for c in commands if c["command"] == "sheet.flange"
-        ]
+        bases = [c["params"] for c in commands if c["command"] == "sheet.flange"]
         assert [base["rule"] for base in bases] == [rule["name"] for rule in rules]
-        _verify_sheet_components(
-            backend, native_query, formed, flat, copy, rules, 2
-        )
+        _verify_sheet_components(backend, native_query, formed, flat, copy, rules, 2)
         backend.save(design)
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(design)})
-        _verify_sheet_components(
-            backend, native_query, formed, flat, copy, rules, 2
-        )
+        _verify_sheet_components(backend, native_query, formed, flat, copy, rules, 2)
         for value in (3, 2):
             edit = native_query(
                 backend,
@@ -583,6 +576,7 @@ def _verify_sheet_components(backend, query, formed, flat, copy, rules, count):
             assert bend["allowance"] == pytest.approx(allowance)
         else:
             assert pattern["bends"] == []
+
 
 def _verify_sheet_openings(backend, query, count, pitch):
     # Two circles of radius 2 and two capsule slots, each with a 4 x 2

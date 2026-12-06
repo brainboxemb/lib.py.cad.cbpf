@@ -726,6 +726,7 @@ def _validate_sheet_owner(objects: tuple[object, ...]) -> None:
         if isinstance(obj, ComponentIR):
             _validate_sheet_owner(obj.objects)
 
+
 def _contains_sheet(value: object, seen: set[int]) -> bool:
     if id(value) in seen:
         return False
