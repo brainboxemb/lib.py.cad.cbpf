@@ -4,11 +4,11 @@ platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
 rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
 configfile: pyproject.toml
 plugins: cov-6.1.1
-collected 361 items
+collected 363 items
 
 modules/common/tests/test_common_layout.py ...                           [  0%]
 modules/verification/tests/test_agent_bundle.py ....                     [  1%]
-modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (3, 1, 4, 4), source extraction 1.671s, MD=6290 JSON=7280 compact JSON=5584 YAML=5517 bytes; grouped MD=5848; index MD=4746 index grouped MD=4260 index compact JSON=4138 bytes
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (3, 1, 4, 4), source extraction 1.457s, MD=6290 JSON=7280 compact JSON=5584 YAML=5517 bytes; grouped MD=5848; index MD=4746 index grouped MD=4260 index compact JSON=4138 bytes
 Example grouped index for review:
 # Developer context
 
@@ -17,7 +17,7 @@ Query: `primitives3d.box`
 ## Revision
 
 - **step:** step0107
-- **source sha:** 47cf4a836464a4d84a43a7142f562cfa38b67a5d
+- **source sha:** a333080c69ab2d7494b94ed2b002dc193010d5c9
 - **dirty:** False
 - **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
 
@@ -151,12 +151,12 @@ family
 - **state:** unavailable
 - **reason:** Source-only query; no observed results
 
-.Context pilot features.shell: (6, 3, 13, 13), source extraction 1.749s, MD=15346 JSON=17811 compact JSON=13742 YAML=13664 bytes; grouped MD=13409; index MD=10895 index grouped MD=8844 index compact JSON=9556 bytes
-.Context pilot components.at-occurrence: (4, 4, 10, 10), source extraction 1.685s, MD=16247 JSON=18424 compact JSON=14818 YAML=14837 bytes; grouped MD=14413; index MD=11013 index grouped MD=9097 index compact JSON=9778 bytes
+.Context pilot features.shell: (6, 3, 13, 13), source extraction 1.519s, MD=15346 JSON=17811 compact JSON=13742 YAML=13664 bytes; grouped MD=13409; index MD=10895 index grouped MD=8844 index compact JSON=9556 bytes
+.Context pilot components.at-occurrence: (4, 4, 10, 10), source extraction 1.594s, MD=16247 JSON=18424 compact JSON=14818 YAML=14837 bytes; grouped MD=14413; index MD=11013 index grouped MD=9097 index compact JSON=9778 bytes
 ...Direct scope SPEC-BOX-DIMENSIONS: family=5854, direct=3160 bytes
 ......         [  4%]
 modules/verification/tests/test_publish_agent.py ....                    [  6%]
-modules/verification/tests/test_published_evidence.py .......            [  8%]
+modules/verification/tests/test_published_evidence.py .......            [  7%]
 modules/verification/tests/test_test_catalog.py ..                       [  8%]
 modules/verification/tests/test_test_collection.py ......                [ 10%]
 modules/verification/tests/test_verification_artifacts.py ...            [ 11%]
@@ -169,26 +169,26 @@ modules/build/tests/test_composition.py ............                     [ 29%]
 modules/build/tests/test_developer_smoke.py ..                           [ 30%]
 modules/build/tests/test_developer_trace.py ..                           [ 30%]
 modules/build/tests/test_migration_audit.py ..............               [ 34%]
-modules/build/tests/test_migration_equivalence.py ss                     [ 35%]
+modules/build/tests/test_migration_equivalence.py ss                     [ 34%]
 modules/build/tests/test_model_collections.py ..........                 [ 37%]
 modules/build/tests/test_model_probe.py ...                              [ 38%]
 modules/build/tests/test_native_batch.py .........                       [ 41%]
-modules/build/tests/test_native_case.py ...                              [ 42%]
-modules/build/tests/test_native_parallel.py ...........                  [ 45%]
+modules/build/tests/test_native_case.py ...                              [ 41%]
+modules/build/tests/test_native_parallel.py ...........                  [ 44%]
 modules/build/tests/test_publish_evidence.py ........                    [ 47%]
 modules/build/tests/test_qualification_scope.py ....                     [ 48%]
 modules/build/tests/test_runtime.py ...                                  [ 49%]
-modules/build/tests/test_selection.py ..............                     [ 53%]
+modules/build/tests/test_selection.py ..............                     [ 52%]
 modules/build/tests/test_test_layout.py ........................         [ 59%]
-modules/archive/tests/test_archive.py ........                           [ 62%]
+modules/archive/tests/test_archive.py ........                           [ 61%]
 modules/pages/tests/test_chapter_audit.py .....                          [ 63%]
 modules/pages/tests/test_developer_evidence_render.py s                  [ 63%]
 modules/pages/tests/test_dhf_layout.py ...                               [ 64%]
-modules/pages/tests/test_doc_compose.py .....                            [ 65%]
+modules/pages/tests/test_doc_compose.py .......                          [ 66%]
 modules/pages/tests/test_doc_projection.py ...                           [ 66%]
-modules/pages/tests/test_doc_publish.py ....                             [ 67%]
+modules/pages/tests/test_doc_publish.py ....                             [ 68%]
 modules/pages/tests/test_family_compatibility.py .........               [ 70%]
-modules/pages/tests/test_git_source.py ..                                [ 70%]
+modules/pages/tests/test_git_source.py ..                                [ 71%]
 modules/pages/tests/test_modeling_api.py ......sss..ssss                 [ 75%]
 modules/pages/tests/test_pages.py ....................                   [ 80%]
 modules/pages/tests/test_pages_history_reuse.py ..                       [ 81%]
@@ -204,4 +204,4 @@ modules/pages/tests/test_specifications.py ................              [ 96%]
 modules/pages/tests/test_verification_links.py ..............            [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0107/tests/tooling.xml -
-================== 351 passed, 10 skipped in 67.74s (0:01:07) ==================
+================== 353 passed, 10 skipped in 60.48s (0:01:00) ==================
