@@ -17371,7 +17371,7 @@ The &lt;a href=&#34;../verification-matrix/&#34;&gt;verification matrix&lt;/a&gt
       <description>
         
         
-        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/architecture/README.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/architecture/README.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
 &lt;h1 data-hextra-search-id=&#34;architecture&#34;&gt;Architecture&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;system-context&#34;&gt;System context&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;system-context&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#system-context&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -17506,18 +17506,18 @@ schema; the SolidCraft translator maps the centered definition to its
 corner-based command. Explicit anchor selection is deferred until a
 concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s5-shape-composition-approved-direction&#34;&gt;S5 Shape composition (approved direction)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-shape-composition-approved-direction&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/history/design/shape-ir-backend.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;three end-to-end use cases&lt;/a&gt; and
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/changes/0016-shape-composition.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
+    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/history/design/shape-ir-backend.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;three end-to-end use cases&lt;/a&gt; and
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/changes/0016-shape-composition.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
 will use common immutable ShapeIR with geometry and position, with
 Boolean payloads retaining the operand tree. The S4 section above
 records the earlier snapshot, not the S5 architecture.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s5-connector-substitution-change-0018&#34;&gt;S5 connector substitution (change 0018)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-connector-substitution-change-0018&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s5-connector-substitution-change-0018&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
-See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/changes/0018-connector-substitution.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
+See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/changes/0018-connector-substitution.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
 StubBackend is historical, not the current testing architecture.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s6-ordered-boolean-execution&#34;&gt;S6 ordered Boolean execution&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s6-ordered-boolean-execution&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/changes/0020-ordered-booleans.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
+    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/changes/0020-ordered-booleans.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
 with cut/intersect, preserve the dependency tree, and bind typed native
 commands to earlier observed results. Composite tools can be realized
 before native combine; no new public geometry layer.&lt;/p&gt;
@@ -17527,13 +17527,13 @@ open questions and review triggers. Carry unresolved design items into
 subsequent snapshots by issue reference. A temporary qualification boundary
 must not silently become a permanent API or IR invariant.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;next-modeling-cases-and-catalog-scale-decision&#34;&gt;Next modeling cases and catalog-scale decision&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;next-modeling-cases-and-catalog-scale-decision&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#next-modeling-cases-and-catalog-scale-decision&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/notes/proposals/modeling-next-use-cases.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
+    &lt;a href=&#34;#next-modeling-cases-and-catalog-scale-decision&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/notes/proposals/modeling-next-use-cases.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
 Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
 not current implementation tasks.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;proposed-s7-heterogeneous-primitives&#34;&gt;Proposed S7 heterogeneous primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;proposed-s7-heterogeneous-primitives&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#proposed-s7-heterogeneous-primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/changes/0023-heterogeneous-primitives.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0023&lt;/a&gt; for the next
+    &lt;a href=&#34;#proposed-s7-heterogeneous-primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/changes/0023-heterogeneous-primitives.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0023&lt;/a&gt; for the next
 use-case design. Common ShapeIR and ordered Boolean execution remain;
 primitive-specific typed payloads and native commands are extended only.
 This section records a proposal, not accepted API signatures.&lt;/p&gt;
@@ -17546,9 +17546,9 @@ The adapter plans observed feature spans and binds actual runtime identities;
 capability checks remain backend-owned. Generic backend contracts and services
 live in backend/core; stable compatibility imports re-export the same objects.
 No adapter-specific state enters frontend or IR, and no new public feature class
-or CAD command framework is introduced. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/changes/0198-generic-operations-and-backend-core.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0198&lt;/a&gt;.&lt;/p&gt;
+or CAD command framework is introduced. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/changes/0198-generic-operations-and-backend-core.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0198&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s99-assembly-realization-order&#34;&gt;S99 assembly realization order&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s99-assembly-realization-order&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s99-assembly-realization-order&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/changes/0202-assembly-execution-planning.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0202&lt;/a&gt;.&lt;/p&gt;
+    &lt;a href=&#34;#s99-assembly-realization-order&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/changes/0202-assembly-execution-planning.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0202&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s101-backend-operation-ownership-m2&#34;&gt;S101 backend operation ownership (M2)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s101-backend-operation-ownership-m2&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s101-backend-operation-ownership-m2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Change 0210 separates native planning families (patterns, modifiers, rigid transforms, Booleans and standalone sketch features) from ShapeTranslator&amp;rsquo;s one dependency and copy coordinator. The immutable plan DTOs retain their original aliases and metadata. One narrow per-plan context exposes the exact dependencies, prior indices and native emission; no global registry, duplicate history state or runtime query in a translator. The positive direct-primitive eligibility is equivalent over the validated neutral ShapeIR union; the registered primitive translator remains the capability owner. S99/S100 assembly planning and instance semantics are not changed.&lt;/p&gt;
 &lt;p&gt;SolidCraft results.py owns standard immutable BodyResponse normalization and pure ValidatedTransition checks. The executor alone performs native commands and demanded independent owner/topology/feature observations. Exact body effects and feature identity are validated before the neutral BodyExecution ledger records them together; rejected local transitions do not partially record a feature. Existing native name, owner and mirror-removal policies remain. The native document is not a transaction and a failed native reply is not a rollback guarantee. Feature-ID domains are preserved, including the legacy pattern exception; no new native capability is asserted. See Change 0210 and compact unit contracts in tests/unit/backend/test_native_result_contracts.py and test_atomic_operation_commit.py. REQ-002/008/012/014/024/027 remain the governing requirements.&lt;/p&gt;
@@ -17558,7 +17558,7 @@ or CAD command framework is introduced. See &lt;a href=&#34;https://github.com/b
 &lt;p&gt;Existing dataclass fields declare exceptional dimension roles; generic parameter traversal uses object identity and role with cycle checks, preserving declaration identity, order and unit conflict rules. No new public modeling API, IR fields or adapter capability. REQ-001/002/003/010/011/013/017; exact source and native qualification required.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s103-residual-family-and-component-ownership-m4-candidate&#34;&gt;S103 residual family and component ownership (M4 candidate)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s103-residual-family-and-component-ownership-m4-candidate&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s103-residual-family-and-component-ownership-m4-candidate&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.&lt;/p&gt;
-&lt;p&gt;Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e000430ca2d09bab4a9fbc8486f034812392b6e0/docs/dhf/changes/0213-residual-family-and-component-ownership.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0213&lt;/a&gt;; qualification pending.&lt;/p&gt;
+&lt;p&gt;Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bdf141038cf874045993fbbf8d72fcc9da4fc7d6/docs/dhf/changes/0213-residual-family-and-component-ownership.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0213&lt;/a&gt;; qualification pending.&lt;/p&gt;
 
       </description>
     </item>
@@ -17575,14 +17575,14 @@ or CAD command framework is introduced. See &lt;a href=&#34;https://github.com/b
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20304,14 +20304,14 @@ or failure may start from an architecture owner or a test node instead.&lt;/p&gt
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20420,14 +20420,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20464,14 +20464,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20560,14 +20560,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20604,14 +20604,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20648,14 +20648,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20692,14 +20692,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20736,14 +20736,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -20888,14 +20888,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21040,14 +21040,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21084,14 +21084,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21128,14 +21128,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21172,14 +21172,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21216,14 +21216,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21260,14 +21260,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21304,14 +21304,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -21972,14 +21972,14 @@ a | b&lt;/code&gt;&lt;/pre&gt;
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -22016,14 +22016,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -22060,14 +22060,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -22104,14 +22104,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -22148,14 +22148,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -22192,14 +22192,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -22236,14 +22236,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26390,14 +26390,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26434,14 +26434,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26478,14 +26478,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26522,14 +26522,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26566,14 +26566,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26650,14 +26650,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26734,14 +26734,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26778,14 +26778,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26822,14 +26822,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26866,14 +26866,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26910,14 +26910,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -26954,14 +26954,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
@@ -27070,14 +27070,14 @@ Historical evidence only; not qualification of the developer source above.
         
 
 &lt;p&gt;&lt;strong&gt;Source-only developer context&lt;/strong&gt; — &lt;code&gt;e000430ca2d09bab4a9fbc8486f034812392b6e0&lt;/code&gt; (step0107). Declarations are not test results.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Stale source:&lt;/strong&gt; the current lane is &lt;code&gt;bdf141038cf874045993fbbf8d72fcc9da4fc7d6&lt;/code&gt;. Read the current source before making a change.&lt;/p&gt;
 
-
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/manifest.json&#34;&gt;Exact documentation projection manifest&lt;/a&gt;.&lt;/p&gt;
 
 
 &lt;p&gt;&lt;strong&gt;Published qualification baseline&lt;/strong&gt; — step0107 · &lt;code&gt;bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0&lt;/code&gt;.
 Historical evidence only; not qualification of the developer source above.
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e249c38f20d0413a173e75ea5f25939aad262ec3/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/manifest.json&#34;&gt;Manifest&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a407141e04ab200fd7ee5ce1dba27f178a04d04e/step0107/tests/verification.json&#34;&gt;Observed verification&lt;/a&gt; · &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f604377d100321d03e52c3e8a2578b3badfd1ade/agent/evidence/index.json&#34;&gt;Selective test evidence index&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Relative raw paths in the copied evidence records resolve against the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/tree/a407141e04ab200fd7ee5ce1dba27f178a04d04e&#34;&gt;exact original build revision&lt;/a&gt;, not the documentation branch.&lt;/p&gt;
 
 
