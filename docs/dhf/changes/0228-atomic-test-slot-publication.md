@@ -31,3 +31,11 @@ No new claim mechanism, no CAD execution, no change to product or archive.
 This checkpoint prepares the transaction; the existing workflow uses the
 legacy mode until the projection and trusted publisher cutover are qualified.
 No new modeling milestone or change to accepted S107 evidence.
+
+Initial local Git integration evidence: independent Pages module run
+47645744668 passed 112 tests (8 skipped), and focused primary run
+47645744646 passed. Since each replacement stages a complete new tree,
+fetch only the previous commit/tree metadata (blob:none), reuse duplicate
+tip fetches, and use a non-thin atomic push as in the existing Pages
+publisher. A fresh shallow-checkout regression must prove a removed old
+artifact blob is not downloaded. No change to claim or activation policy.
