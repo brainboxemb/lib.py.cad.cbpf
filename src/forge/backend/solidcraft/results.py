@@ -21,6 +21,9 @@ from forge.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFlangeCommand,
     SheetFoldCommand,
+    SheetHemCommand,
+    SheetPathFlangeCommand,
+    SheetPerforateCommand,
     SheetRuleCommand,
 )
 from forge.backend.solidcraft.commands.shell import ShellCommand
@@ -124,7 +127,15 @@ def validate_transition(
         if target is not None or tool is not None or len(identities) != 1:
             raise _invalid("Sheet creation must create one independent body.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
-    if isinstance(command, (SheetFoldCommand, SheetEdgeFlangeCommand)):
+    if isinstance(
+        command,
+        (
+            SheetFoldCommand,
+            SheetEdgeFlangeCommand,
+            SheetHemCommand,
+            SheetPathFlangeCommand,
+        ),
+    ):
         assert observed is not None
         if (
             target is None
@@ -135,6 +146,21 @@ def validate_transition(
             or observed.removed
         ):
             raise _invalid("Sheet continuation must change only its exact receiver.")
+        feature = feature_identity(response, "Missing native sheet feature identity.")
+    if isinstance(command, SheetPerforateCommand):
+        assert observed is not None
+        if (
+            target is None
+            or command.body != target
+            or target not in live
+            or tool is not None
+            or identities != (target,)
+            or observed.changed
+            or observed.created
+            or observed.removed
+            or set(observed.bodies) != live | completed
+        ):
+            raise _invalid("Perforation must preserve the exact body inventory.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
     if isinstance(command, PatternCommand):
         if (
@@ -184,6 +210,58 @@ def validate_transition(
         if handle is not None
     )
     return ValidatedTransition(identities, consumed, feature, owner_check)
+
+
+def validate_sheet_perforation(
+    command: SheetPerforateCommand,
+    feature: int,
+    before: dict[str, Any],
+    after: dict[str, Any],
+) -> None:
+    """Prove an annotation-only feature belongs to the exact observed sheet."""
+    fields = []
+    for response in (before, after):
+        if response.get("body") != command.body:
+            raise _invalid("Perforation flat-pattern body mismatch.")
+        rows = response.get("perforations")
+        if not isinstance(rows, list) or not all(
+            isinstance(row, dict)
+            and type(row.get("feature")) is int
+            and row["feature"] >= 0
+            for row in rows
+        ):
+            raise _invalid("Invalid native perforation fields.")
+        by_feature = {row["feature"]: row for row in rows}
+        if len(by_feature) != len(rows):
+            raise _invalid("Duplicate native perforation feature identity.")
+        fields.append(by_feature)
+    previous, current = fields
+    if feature in previous or current.keys() != previous.keys() | {feature}:
+        raise _invalid("Expected exactly one newly observed perforation field.")
+    field = current[feature]
+    if field.get("pattern") != command.pattern:
+        raise _invalid("Native perforation pattern mismatch.")
+    for key, expected in zip(
+        ("diameter", "pitch", "margin"), command.expected, strict=True
+    ):
+        value = field.get(key)
+        if (
+            type(value) not in (int, float)
+            or not math.isclose(value, expected, rel_tol=1e-8, abs_tol=1e-8)
+        ):
+            raise _invalid("Native perforation dimensions mismatch.")
+    count = field.get("count")
+    area = field.get("open_area_mm2")
+    if (
+        type(count) is not int
+        or count < 0
+        or type(area) not in (int, float)
+        or not math.isclose(
+            area, count * math.pi * (command.expected[0] / 2) ** 2,
+            rel_tol=1e-8, abs_tol=1e-8,
+        )
+    ):
+        raise _invalid("Invalid native perforation count or open area.")
 
 
 def validate_new_sheet_rule(

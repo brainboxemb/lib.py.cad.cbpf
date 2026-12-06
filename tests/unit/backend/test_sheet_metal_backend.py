@@ -4,6 +4,7 @@ import pytest
 
 from forge.backend.solidcraft.results import (
     validate_new_sheet_rule,
+    validate_sheet_perforation,
     validate_sheet_rule,
     validate_transition,
 )
@@ -21,6 +22,9 @@ from forge.ir.sheet_metal import (
     SheetContourFlangeIR,
     SheetEdgeFlangeIR,
     SheetFoldIR,
+    SheetHemIR,
+    SheetPathFlangeIR,
+    SheetPerforateIR,
     SheetRuleIR,
 )
 from forge.ir.sketch import Rectangle2DIR, SketchIR
@@ -203,7 +207,7 @@ def test_fold_plan_binds_actual_receiver_and_line():
     assert len(plan) == 2
     assert plan[0].sheet is not None
     assert plan[1].sheet is None and plan[1].target == 0
-    assert plan[1].fold_sketch is line
+    assert plan[1].sheet_continuation_sketch is line
     command = plan[1].command.bind("actual-sheet", None).bind_sketch(17, "curve9")
     assert command.to_dict() == {
         "command": "sheet.fold",
@@ -295,3 +299,113 @@ def test_sheet_continuation_requires_exact_changed_body():
     ):
         with pytest.raises(ForgeError):
             validate_transition(command, wrong, **args)
+
+
+def test_new_sheet_commands_preserve_receiver_and_defaults():
+    """Given: A typed sheet, hem, straight path and perforation history.
+    When: Lower and bind the actual receiver and sketch.
+    Then: Keep exact commands and omit only unprovided native defaults.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    hem = ShapeIR(SheetHemIR(sheet, ((40, 0, 2),), 12, 4))
+    path = SketchIR(
+        "Path",
+        Plane.XZ,
+        (),
+        open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
+    )
+    flange = ShapeIR(SheetPathFlangeIR(hem, (40, 0, 2), path, 3))
+    final = ShapeIR(SheetPerforateIR(flange, 5, 10))
+    plan = ShapeTranslator().translate(ModelIR((final,)))
+    assert [step.target for step in plan] == [None, 0, 1, 2]
+    assert sum(step.sheet is not None for step in plan) == 1
+    assert plan[1].command.bind("Sheet", None).to_dict() == {
+        "command": "sheet.hem",
+        "params": {"body": "Sheet", "edges": [[40, 0, 2]], "length": 12, "gap": 4},
+    }
+    assert plan[2].sheet_continuation_sketch is path
+    command = plan[2].command.bind("Sheet", None)
+    with pytest.raises(ValueError):
+        command.bind_sketch(19, ("a", "a"))
+    assert command.bind_sketch(19, ("actual-line",)).to_dict() == {
+        "command": "sheet.path_flange",
+        "params": {
+            "body": "Sheet", "edge": [40, 0, 2], "radius": 3,
+            "sketch": 19, "curves": ["actual-line"],
+        },
+    }
+    assert plan[3].command.bind("Sheet", None).to_dict() == {
+        "command": "sheet.perforate",
+        "params": {"body": "Sheet", "diameter": 5, "pitch": 10},
+    }
+    invalid = ShapeIR(SheetPerforateIR(sheet, 10, 5))
+    with pytest.raises(ForgeError, match="pitch must exceed"):
+        ShapeTranslator().translate(ModelIR((invalid,)))
+
+
+def test_perforation_requires_metadata_only_effect_and_new_field():
+    """Given: Native annotation intent and the exact existing sheet.
+    When: Validate body effects and observed flat-pattern fields.
+    Then: Require retained identity, exact feature and manufacturing metadata.
+    """
+    sheet = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(60, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    root = ShapeIR(SheetPerforateIR(sheet, 5, 10, pattern="square"))
+    command = ShapeTranslator().translate(ModelIR((root,)))[1].command.bind(
+        "Sheet", None
+    )
+    observed = {
+        "bodies": ["Sheet"],
+        "created_bodies": [],
+        "changed_bodies": [],
+        "removed_bodies": [],
+        "feature": 11,
+    }
+    args = {
+        "target": "Sheet",
+        "tool": None,
+        "live": {"Sheet"},
+        "completed": set(),
+        "expected_name": None,
+        "native_owner": None,
+    }
+    transition = validate_transition(command, observed, **args)
+    assert transition.identities == ("Sheet",)
+    assert transition.feature == 11
+    for wrong in (
+        {**observed, "changed_bodies": ["Sheet"]},
+        {**observed, "bodies": ["Sheet", "Other"]},
+        {**observed, "feature": True},
+    ):
+        with pytest.raises(ForgeError):
+            validate_transition(command, wrong, **args)
+    before = {"body": "Sheet", "perforations": []}
+    field = {
+        "feature": 11,
+        "diameter": 5,
+        "pitch": 10,
+        "margin": 5,
+        "pattern": "square",
+        "count": 15,
+        "open_area_mm2": 294.524311274,
+    }
+    after = {"body": "Sheet", "perforations": [field]}
+    validate_sheet_perforation(command, 11, before, after)
+    for wrong in (
+        {**after, "body": "Other"},
+        before,
+        {**after, "perforations": [{**field, "feature": 12}]},
+        {**after, "perforations": [{**field, "diameter": 6}]},
+        {**after, "perforations": [{**field, "open_area_mm2": 0}]},
+    ):
+        with pytest.raises(ForgeError):
+            validate_sheet_perforation(command, 11, before, wrong)
