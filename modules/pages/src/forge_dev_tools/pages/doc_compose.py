@@ -193,7 +193,8 @@ def _copy_lane(
                 path.is_absolute()
                 or "\\" in member.name
                 or any(
-                    part in {"..", ".git"} or part.startswith(".") for part in path.parts
+                    part in {"..", ".git"} or part.startswith(".")
+                    for part in path.parts
                 )
             ):
                 raise ValueError(f"Unsafe documentation path: {member.name}")
@@ -222,11 +223,14 @@ def _owned(lane: str, path: PurePosixPath) -> bool:
         return len(parts) >= 3 and parts[1] == ("dev" if lane == "dev" else "pr")
     if parts[0] == "history-content":
         return lane != "test" and len(parts) >= 3 and parts[1] == lane
-    return path.as_posix() in {
-        "main": {"data/forge/modeling/main.json"},
-        "dev": {"data/forge/modeling/dev.json", "data/forge/developer/dev.json"},
-        "test": set(),
-    }[lane]
+    return (
+        path.as_posix()
+        in {
+            "main": {"data/forge/modeling/main.json"},
+            "dev": {"data/forge/modeling/dev.json", "data/forge/developer/dev.json"},
+            "test": set(),
+        }[lane]
+    )
 
 
 def _git(repo: Path, *args: str) -> str:
