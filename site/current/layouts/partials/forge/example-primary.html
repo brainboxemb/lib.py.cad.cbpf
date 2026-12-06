@@ -1,5 +1,7 @@
 {{ $entry := .entry }}
 {{ $example := $entry.example }}
+{{ $data := .data }}
+{{ $prefix := .prefix }}
 <section class="forge-example-primary">
   <h2>Model</h2>
   {{ if $example.preview }}
@@ -13,21 +15,70 @@
   {{ with $example.variant_previews }}
     <div class="forge-native-variants">
       {{ range $i, $image := . }}
-        <figure><a href="{{ $image }}"><img src="{{ $image }}" alt="Published configuration {{ add $i 1 }}" loading="lazy"></a>
+        {{ $url := $image }}
+        {{ if not (hasPrefix $image "https://") }}{{ $url = printf "%sspecifications/features/configuration/%s" $prefix $image | relURL }}{{ end }}
+        <figure><a href="{{ $url }}"><img src="{{ $url }}" alt="Published configuration {{ add $i 1 }}" loading="lazy"></a>
           <figcaption>Configuration {{ add $i 1 }} — native capture</figcaption></figure>
       {{ end }}
     </div>
   {{ end }}
   <h2>Design information</h2>
-  <p>{{ $example.name }}</p>
-  <p>Separate authored model explanation is not available in this initial catalog. See the linked API documentation and expected model setup.</p>
+  {{ $guideFound := false }}
+  {{ range $family := $data.specifications.families }}
+    {{ with $family.guide }}
+      {{ $guide := . }}
+      {{ with where $data.operations "id" $guide.example_api }}
+        {{ with (index . 0).examples }}
+          {{ if eq (index . 0).file $entry.file }}
+            {{ $guideFound = true }}
+            {{ with $guide.example_title }}<h3>{{ . }}</h3>{{ end }}
+            {{ with $guide.example_intro }}<p>{{ . }}</p>{{ end }}
+            {{ with $guide.example_result }}<p>{{ . }}</p>{{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if not $guideFound }}
+    <p>Separate authored model explanation is not available. See the linked API documentation and expected model setup.</p>
+  {{ end }}
   <h2>Model source</h2>
-  <p><code>{{ $entry.file }}</code></p>
+  <p>{{ with $example.source_link }}<a href="{{ . }}">{{ end }}<code>{{ $entry.file }}</code>{{ if $example.source_link }}</a>{{ end }}</p>
   {{ highlight $example.code "python" "" }}
   {{ with $example.expected }}
     <details class="forge-details"><summary>Expected model setup (IR)</summary>
       <pre>{{ jsonify (dict "indent" "  ") . }}</pre>
     </details>
+  {{ end }}
+  <h2>Geometry evidence</h2>
+  {{ with $example.geometry_verification }}
+    <p>Published geometry report result: <strong>{{ default "Unavailable" .result }}</strong>.
+      This is a model report, not a claim that every formal requirement is verified.</p>
+    {{ $bodies := default (slice) .bodies }}
+    {{ if not $bodies }}
+      {{ if reflect.IsMap .observed }}{{ $bodies = slice .observed }}
+      {{ else if reflect.IsSlice .observed }}{{ $bodies = .observed }}{{ end }}
+    {{ end }}
+    {{ with $bodies }}
+      <table class="forge-geometry-evidence">
+        <thead><tr><th>Body</th><th>Closed</th><th>Volume (mm³)</th><th>Bounds (mm)</th></tr></thead>
+        <tbody>
+        {{ range . }}
+          {{ if reflect.IsMap . }}
+            <tr><td>{{ default "—" .name }}</td>
+              <td>{{ if isset . "closed" }}{{ .closed }}{{ else }}—{{ end }}</td>
+              <td>{{ if isset . "volume_mm3" }}{{ .volume_mm3 }}{{ else }}—{{ end }}</td>
+              <td>{{ with .minimum }}Min: {{ jsonify . }}{{ end }}{{ with .maximum }}<br>Max: {{ jsonify . }}{{ end }}</td></tr>
+          {{ end }}
+        {{ end }}
+        </tbody>
+      </table>
+    {{ end }}
+    <details class="forge-details"><summary>Complete published geometry report</summary>
+      <pre>{{ jsonify (dict "indent" "  ") . }}</pre>
+    </details>
+  {{ else }}
+    <p>No native geometry report is available in this projection.</p>
   {{ end }}
   <h2>Published files</h2>
   {{ with $entry.artifacts }}

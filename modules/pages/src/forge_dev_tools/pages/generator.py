@@ -215,7 +215,9 @@ class SiteGenerator:
                 f"Qualified source: `{_cell(manifest.get('source_sha', 'Unavailable'))}`",
                 "",
             ]
-            data = self._modeling_data(build, latest, evidence, head=head)
+            data = self._modeling_data(
+                build, latest, evidence, head=head, catalog=data_root is not None
+            )
             if data is not None:
                 if data_root is not None:
                     write_modeling_data(data_root, lane, data)
@@ -715,6 +717,7 @@ class SiteGenerator:
         *,
         head: str | None,
         candidate: bool = False,
+        catalog: bool = False,
     ) -> dict[str, Any] | None:
         path = f"{step}/docs/modeling.json"
         if path not in evidence:
@@ -762,6 +765,9 @@ class SiteGenerator:
                     for case in observed.get("diagnostic_cases", []):
                         self._case_evidence_links(case, step, build, evidence)
                     data["verification"] = observed
+        source_ref = self._source.revision(revision) if catalog and revision else None
+        source_files = set(self._source.files(source_ref)) if source_ref else set()
+        geometry_reports: dict[str, Any] = {}
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
@@ -774,6 +780,9 @@ class SiteGenerator:
                 if not re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename):
                     continue
                 prefix = f"{step}/{filename.removesuffix('model.py')}"
+                if catalog and filename == "examples/model.py":
+                    # The root example has always been published as single_box.
+                    prefix = f"{step}/examples/single_box/"
                 artifacts = {}
                 for name, label in (
                     ("model.sc", "Native model"),
@@ -784,6 +793,27 @@ class SiteGenerator:
                     target = prefix + name
                     if target in evidence:
                         artifacts[label] = self._link(build, target)
+                if catalog:
+                    for name, label in (
+                        ("session.json", "Native session trace"),
+                        ("ir.json", "IR"),
+                        ("execution.json", "Execution evidence"),
+                        ("diagnostic.json", "Diagnostic"),
+                        ("exit_status.json", "Exit status"),
+                    ):
+                        target = prefix + name
+                        if target in evidence:
+                            artifacts[label] = self._link(build, target)
+                    report_path = prefix + "verification.json"
+                    if report_path in evidence:
+                        if report_path not in geometry_reports:
+                            geometry_reports[report_path] = json.loads(
+                                self._source.read(build, report_path)
+                            )
+                        example["geometry_verification"] = geometry_reports[report_path]
+                    source_path = _source_prefix(step, source_files) + filename
+                    if source_ref and source_path in source_files:
+                        example["source_link"] = self._link(source_ref, source_path)
                 example["artifacts"] = artifacts
                 raw = self._repo.replace(
                     "https://github.com/", "https://raw.githubusercontent.com/"

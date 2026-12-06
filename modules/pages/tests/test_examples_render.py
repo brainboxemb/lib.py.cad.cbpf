@@ -53,8 +53,7 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
                 f"exampleWorkspace: {workspace}\n"
             )
             (folder / "_index.md").write_text(
-                f"---\ntitle: Index\n{params}---\n\n"
-                "{{< forge-examples-index >}}\n"
+                f"---\ntitle: Index\n{params}---\n\n{{{{< forge-examples-index >}}}}\n"
             )
             for slug in ("demo-box", "unlinked"):
                 (folder / f"{slug}.md").write_text(
